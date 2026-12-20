@@ -480,3 +480,223 @@ runtime_op!(
     Node3dToggleCommandRequest,
     OkResult
 );
+
+runtime_op!(
+    node3d_move_easing_at,
+    "Node3d",
+    "Node3d.moveEasingAt",
+    "/runtime/Node3d.moveEasingAt",
+    "Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_move_x_easing_at,
+    "Node3d",
+    "Node3d.moveXEasingAt",
+    "/runtime/Node3d.moveXEasingAt",
+    "Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_move_y_easing_at,
+    "Node3d",
+    "Node3d.moveYEasingAt",
+    "/runtime/Node3d.moveYEasingAt",
+    "Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_move_z_easing_at,
+    "Node3d",
+    "Node3d.moveZEasingAt",
+    "/runtime/Node3d.moveZEasingAt",
+    "Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_scale_easing_at,
+    "Node3d",
+    "Node3d.scaleEasingAt",
+    "/runtime/Node3d.scaleEasingAt",
+    "Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_scale_vec_easing_at,
+    "Node3d",
+    "Node3d.scaleVecEasingAt",
+    "/runtime/Node3d.scaleVecEasingAt",
+    "Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_scale_x_easing_at,
+    "Node3d",
+    "Node3d.scaleXEasingAt",
+    "/runtime/Node3d.scaleXEasingAt",
+    "Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_scale_y_easing_at,
+    "Node3d",
+    "Node3d.scaleYEasingAt",
+    "/runtime/Node3d.scaleYEasingAt",
+    "Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_scale_z_easing_at,
+    "Node3d",
+    "Node3d.scaleZEasingAt",
+    "/runtime/Node3d.scaleZEasingAt",
+    "Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_rotate_easing_at,
+    "Node3d",
+    "Node3d.rotateEasingAt",
+    "/runtime/Node3d.rotateEasingAt",
+    "Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_rotate_x_easing_at,
+    "Node3d",
+    "Node3d.rotateXEasingAt",
+    "/runtime/Node3d.rotateXEasingAt",
+    "Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_rotate_y_easing_at,
+    "Node3d",
+    "Node3d.rotateYEasingAt",
+    "/runtime/Node3d.rotateYEasingAt",
+    "Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_rotate_z_easing_at,
+    "Node3d",
+    "Node3d.rotateZEasingAt",
+    "/runtime/Node3d.rotateZEasingAt",
+    "Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_orientation_easing_at,
+    "Node3d",
+    "Node3d.orientationEasingAt",
+    "/runtime/Node3d.orientationEasingAt",
+    "Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_anchor_easing_at,
+    "Node3d",
+    "Node3d.anchorEasingAt",
+    "/runtime/Node3d.anchorEasingAt",
+    "Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_anchor_x_easing_at,
+    "Node3d",
+    "Node3d.anchorXEasingAt",
+    "/runtime/Node3d.anchorXEasingAt",
+    "Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_anchor_y_easing_at,
+    "Node3d",
+    "Node3d.anchorYEasingAt",
+    "/runtime/Node3d.anchorYEasingAt",
+    "Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_anchor_z_easing_at,
+    "Node3d",
+    "Node3d.anchorZEasingAt",
+    "/runtime/Node3d.anchorZEasingAt",
+    "Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_parameter_easing_at,
+    "Node3d",
+    "Node3d.parameterEasingAt",
+    "/runtime/Node3d.parameterEasingAt",
+    "Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_additive_easing_at,
+    "Node3d",
+    "Node3d.additiveEasingAt",
+    "/runtime/Node3d.additiveEasingAt",
+    "Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_flip_h_easing_at,
+    "Node3d",
+    "Node3d.flipHEasingAt",
+    "/runtime/Node3d.flipHEasingAt",
+    "Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node3d_flip_v_easing_at,
+    "Node3d",
+    "Node3d.flipVEasingAt",
+    "/runtime/Node3d.flipVEasingAt",
+    "Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);

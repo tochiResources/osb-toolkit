@@ -432,6 +432,39 @@ class Object3d(Disposable, ABC):
         return Object3dAPI(self._configuration).color_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value))).value
 
     @overload
+    def color_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+        """
+        ...
+
+    @overload
+    def color_easing_at(self, options: Object3dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+
+        Args:
+            options: An active-state query for a 3D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+        """
+        ...
+
+    def color_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object3dTimeOptions) else Object3dTimeOptions(*args, **kwargs)
+        return Object3dAPI(self._configuration).color_easing_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value))).value
+
+    @overload
     def color_hsb(self, time: float, color: Color4) -> None:
         """Apply a color-HSB command to the 2D (3D) object and its descendants.
 
@@ -540,6 +573,39 @@ class Object3d(Disposable, ABC):
         options = args[0] if args and isinstance(args[0], Object3dTimeOptions) else Object3dTimeOptions(*args, **kwargs)
         return Object3dAPI(self._configuration).color_hsb_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value))).value
 
+    @overload
+    def color_hsb_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+        """
+        ...
+
+    @overload
+    def color_hsb_easing_at(self, options: Object3dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+
+        Args:
+            options: An active-state query for a 3D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+        """
+        ...
+
+    def color_hsb_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object3dTimeOptions) else Object3dTimeOptions(*args, **kwargs)
+        return Object3dAPI(self._configuration).color_hsb_easing_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value))).value
+
     def configure(self, options: Object3dConfigureOptions) -> Object3dInfo:
         """Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
@@ -623,6 +689,39 @@ class Object3d(Disposable, ABC):
         else:
             raise TypeError("fade: unsupported arguments")
         Object3dAPI(self._configuration).fade(Object3dFadeRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value)))
+
+    @overload
+    def fade_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+        """
+        ...
+
+    @overload
+    def fade_easing_at(self, options: Object3dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+
+        Args:
+            options: An active-state query for a 3D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+        """
+        ...
+
+    def fade_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object3dTimeOptions) else Object3dTimeOptions(*args, **kwargs)
+        return Object3dAPI(self._configuration).fade_easing_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value))).value
 
     @overload
     def get_child(self, index: int) -> Node3d:

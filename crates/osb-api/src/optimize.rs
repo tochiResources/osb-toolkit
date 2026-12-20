@@ -184,7 +184,7 @@ pub struct OptimizeOsuResult {
 }
 
 /// How a keyframe list is reduced (every field optional).
-#[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeSampling {
     /// The reduction algorithm (default `DouglasPeucker`).
@@ -209,6 +209,15 @@ pub struct KeyframeSampling {
     /// Jitter smoothing applied before reducing (default: off).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub smoothing: Option<crate::sampling::MotionSmoothing>,
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        alias = "convertEasings",
+        alias = "easingConversion",
+        alias = "bakeEasings"
+    )]
+    pub easing_bake: Option<crate::sampling::EasingBake>,
 }
 
 impl KeyframeSampling {
@@ -235,6 +244,15 @@ pub struct OptimizeReduceKeyframesRequest {
     /// How they are reduced.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sampling: Option<KeyframeSampling>,
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        alias = "convertEasings",
+        alias = "easingConversion",
+        alias = "bakeEasings"
+    )]
+    pub easing_bake: Option<crate::sampling::EasingBake>,
 }
 
 /// `Optimize.smoothKeyframes`: remove jitter from a keyframe list without
@@ -247,6 +265,15 @@ pub struct OptimizeSmoothKeyframesRequest {
     /// The One Euro filter settings (defaults when absent).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub smoothing: Option<crate::sampling::MotionSmoothing>,
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        alias = "convertEasings",
+        alias = "easingConversion",
+        alias = "bakeEasings"
+    )]
+    pub easing_bake: Option<crate::sampling::EasingBake>,
 }
 
 /// The processed keyframes.
@@ -270,6 +297,15 @@ pub struct OptimizeReduceCommandsRequest {
     /// The sample step in milliseconds when the sampling sets none (default `16`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub time_step: Option<f64>,
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        alias = "convertEasings",
+        alias = "easingConversion",
+        alias = "bakeEasings"
+    )]
+    pub easing_bake: Option<crate::sampling::EasingBake>,
 }
 
 /// The reduced storyboard plus what changed.

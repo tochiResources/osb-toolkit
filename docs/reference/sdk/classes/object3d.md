@@ -7,48 +7,51 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
-| Method                              | Summary                                                                                                                                                                                                                            |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [addChild](#addChild)               | Append a child object to a 3D parent object and return the updated object.                                                                                                                                                         |
-| [addChildren](#addChildren)         | Append several children to a 3D parent object and return the updated object.                                                                                                                                                       |
-| [anchorAt](#anchorAt)               | Sample the 2D (3D) object's local anchor at a time.                                                                                                                                                                                |
-| [anchorXAt](#anchorXAt)             | Sample the 3D object's local X anchor at a time.                                                                                                                                                                                   |
-| [anchorYAt](#anchorYAt)             | Sample the 3D object's local Y anchor at a time.                                                                                                                                                                                   |
-| [anchorZAt](#anchorZAt)             | Sample the 3D object's local Z anchor at a time.                                                                                                                                                                                   |
-| [color](#color)                     | Apply a color command to the 2D (3D) object and its descendants.                                                                                                                                                                   |
-| [colorAt](#colorAt)                 | Sample the 2D (3D) object's color at a time.                                                                                                                                                                                       |
-| [colorHsb](#colorHsb)               | Apply a color-HSB command to the 2D (3D) object and its descendants.                                                                                                                                                               |
-| [colorHsbAt](#colorHsbAt)           | Sample the 2D (3D) object's color-HSB value at a time.                                                                                                                                                                             |
-| [configure](#configure)             | Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations. |
-| [fade](#fade)                       | Apply an opacity fade command to the 2D (3D) object and its descendants.                                                                                                                                                           |
-| [getChild](#getChild)               | Return the child at an index of a 3D parent object, such as one unit of a text.                                                                                                                                                    |
-| [info](#info)                       | Return the 2D (3D) object's identity, hierarchy and configuration information.                                                                                                                                                     |
-| [isActive](#isActive)               | Return whether the 2D (3D) object has active commands at a time.                                                                                                                                                                   |
-| [opacityAt](#opacityAt)             | Sample the 2D (3D) object's opacity at a time.                                                                                                                                                                                     |
-| [parent](#parent)                   | Return the 2D (3D) object's parent in its scene tree, when present.                                                                                                                                                                |
-| [positionAt](#positionAt)           | Sample the 2D (3D) object's local position at a time.                                                                                                                                                                              |
-| [positionXAt](#positionXAt)         | Sample the 3D object's local X position at a time.                                                                                                                                                                                 |
-| [positionYAt](#positionYAt)         | Sample the 3D object's local Y position at a time.                                                                                                                                                                                 |
-| [positionZAt](#positionZAt)         | Sample the 3D object's local Z position at a time.                                                                                                                                                                                 |
-| [removeChild](#removeChild)         | Remove a child by index from a 3D parent object and return the updated object.                                                                                                                                                     |
-| [removeChildren](#removeChildren)   | Remove several children by index from a 3D parent object and return the updated object.                                                                                                                                            |
-| [rotationAt](#rotationAt)           | Sample the 2D (3D) object's local rotation at a time.                                                                                                                                                                              |
-| [rotationXAt](#rotationXAt)         | Sample the 3D object's local X rotation at a time.                                                                                                                                                                                 |
-| [rotationYAt](#rotationYAt)         | Sample the 3D object's local Y rotation at a time.                                                                                                                                                                                 |
-| [rotationZAt](#rotationZAt)         | Sample the 3D object's local Z rotation at a time.                                                                                                                                                                                 |
-| [scaleAt](#scaleAt)                 | Sample the 2D (3D) object's local scale at a time.                                                                                                                                                                                 |
-| [scaleXAt](#scaleXAt)               | Sample the 3D object's local X scale at a time.                                                                                                                                                                                    |
-| [scaleYAt](#scaleYAt)               | Sample the 3D object's local Y scale at a time.                                                                                                                                                                                    |
-| [scaleZAt](#scaleZAt)               | Sample the 3D object's local Z scale at a time.                                                                                                                                                                                    |
-| [setExclude](#setExclude)           | Set whether the 2D (3D) object is excluded from output.                                                                                                                                                                            |
-| [stateAt](#stateAt)                 | Sample a 3D object node's world transform, opacity and depth state at a time.                                                                                                                                                      |
-| [timeRange](#timeRange)             | Return the 2D (3D) object subtree's keyframed time span.                                                                                                                                                                           |
-| [worldAnchorAt](#worldAnchorAt)     | Sample the 2D (3D) object's world anchor at a time.                                                                                                                                                                                |
-| [worldColorAt](#worldColorAt)       | Sample the 2D (3D) object's world color at a time.                                                                                                                                                                                 |
-| [worldOpacityAt](#worldOpacityAt)   | Sample the 2D (3D) object's world opacity at a time.                                                                                                                                                                               |
-| [worldPositionAt](#worldPositionAt) | Sample the 2D (3D) object's world position at a time.                                                                                                                                                                              |
-| [worldRotationAt](#worldRotationAt) | Sample the 2D (3D) object's world rotation at a time.                                                                                                                                                                              |
-| [worldScaleAt](#worldScaleAt)       | Sample the 2D (3D) object's world scale at a time.                                                                                                                                                                                 |
+| Method                                | Summary                                                                                                                                                                                                                            |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [addChild](#addChild)                 | Append a child object to a 3D parent object and return the updated object.                                                                                                                                                         |
+| [addChildren](#addChildren)           | Append several children to a 3D parent object and return the updated object.                                                                                                                                                       |
+| [anchorAt](#anchorAt)                 | Sample the 2D (3D) object's local anchor at a time.                                                                                                                                                                                |
+| [anchorXAt](#anchorXAt)               | Sample the 3D object's local X anchor at a time.                                                                                                                                                                                   |
+| [anchorYAt](#anchorYAt)               | Sample the 3D object's local Y anchor at a time.                                                                                                                                                                                   |
+| [anchorZAt](#anchorZAt)               | Sample the 3D object's local Z anchor at a time.                                                                                                                                                                                   |
+| [color](#color)                       | Apply a color command to the 2D (3D) object and its descendants.                                                                                                                                                                   |
+| [colorAt](#colorAt)                   | Sample the 2D (3D) object's color at a time.                                                                                                                                                                                       |
+| [colorEasingAt](#colorEasingAt)       | Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.                                                                                                                                 |
+| [colorHsb](#colorHsb)                 | Apply a color-HSB command to the 2D (3D) object and its descendants.                                                                                                                                                               |
+| [colorHsbAt](#colorHsbAt)             | Sample the 2D (3D) object's color-HSB value at a time.                                                                                                                                                                             |
+| [colorHsbEasingAt](#colorHsbEasingAt) | Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.                                                                                                                              |
+| [configure](#configure)               | Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations. |
+| [fade](#fade)                         | Apply an opacity fade command to the 2D (3D) object and its descendants.                                                                                                                                                           |
+| [fadeEasingAt](#fadeEasingAt)         | Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.                                                                                                                                  |
+| [getChild](#getChild)                 | Return the child at an index of a 3D parent object, such as one unit of a text.                                                                                                                                                    |
+| [info](#info)                         | Return the 2D (3D) object's identity, hierarchy and configuration information.                                                                                                                                                     |
+| [isActive](#isActive)                 | Return whether the 2D (3D) object has active commands at a time.                                                                                                                                                                   |
+| [opacityAt](#opacityAt)               | Sample the 2D (3D) object's opacity at a time.                                                                                                                                                                                     |
+| [parent](#parent)                     | Return the 2D (3D) object's parent in its scene tree, when present.                                                                                                                                                                |
+| [positionAt](#positionAt)             | Sample the 2D (3D) object's local position at a time.                                                                                                                                                                              |
+| [positionXAt](#positionXAt)           | Sample the 3D object's local X position at a time.                                                                                                                                                                                 |
+| [positionYAt](#positionYAt)           | Sample the 3D object's local Y position at a time.                                                                                                                                                                                 |
+| [positionZAt](#positionZAt)           | Sample the 3D object's local Z position at a time.                                                                                                                                                                                 |
+| [removeChild](#removeChild)           | Remove a child by index from a 3D parent object and return the updated object.                                                                                                                                                     |
+| [removeChildren](#removeChildren)     | Remove several children by index from a 3D parent object and return the updated object.                                                                                                                                            |
+| [rotationAt](#rotationAt)             | Sample the 2D (3D) object's local rotation at a time.                                                                                                                                                                              |
+| [rotationXAt](#rotationXAt)           | Sample the 3D object's local X rotation at a time.                                                                                                                                                                                 |
+| [rotationYAt](#rotationYAt)           | Sample the 3D object's local Y rotation at a time.                                                                                                                                                                                 |
+| [rotationZAt](#rotationZAt)           | Sample the 3D object's local Z rotation at a time.                                                                                                                                                                                 |
+| [scaleAt](#scaleAt)                   | Sample the 2D (3D) object's local scale at a time.                                                                                                                                                                                 |
+| [scaleXAt](#scaleXAt)                 | Sample the 3D object's local X scale at a time.                                                                                                                                                                                    |
+| [scaleYAt](#scaleYAt)                 | Sample the 3D object's local Y scale at a time.                                                                                                                                                                                    |
+| [scaleZAt](#scaleZAt)                 | Sample the 3D object's local Z scale at a time.                                                                                                                                                                                    |
+| [setExclude](#setExclude)             | Set whether the 2D (3D) object is excluded from output.                                                                                                                                                                            |
+| [stateAt](#stateAt)                   | Sample a 3D object node's world transform, opacity and depth state at a time.                                                                                                                                                      |
+| [timeRange](#timeRange)               | Return the 2D (3D) object subtree's keyframed time span.                                                                                                                                                                           |
+| [worldAnchorAt](#worldAnchorAt)       | Sample the 2D (3D) object's world anchor at a time.                                                                                                                                                                                |
+| [worldColorAt](#worldColorAt)         | Sample the 2D (3D) object's world color at a time.                                                                                                                                                                                 |
+| [worldOpacityAt](#worldOpacityAt)     | Sample the 2D (3D) object's world opacity at a time.                                                                                                                                                                               |
+| [worldPositionAt](#worldPositionAt)   | Sample the 2D (3D) object's world position at a time.                                                                                                                                                                              |
+| [worldRotationAt](#worldRotationAt)   | Sample the 2D (3D) object's world rotation at a time.                                                                                                                                                                              |
+| [worldScaleAt](#worldScaleAt)         | Sample the 2D (3D) object's world scale at a time.                                                                                                                                                                                 |
 
 ## addChild {#addChild}
 
@@ -425,6 +428,51 @@ auto result = object3d.color_at(time);
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2D (3D) object's color at a time.
 
+## colorEasingAt {#colorEasingAt}
+
+Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await object3d.colorEasingAt(time);
+```
+
+```csharp [C#]
+var result = object3d.ColorEasingAt(time);
+```
+
+```java [Java]
+var result = object3d.colorEasingAt(time);
+```
+
+```python [Python]
+result = object3d.color_easing_at(time)
+```
+
+```go [Go]
+result, _, err := object3d.ColorEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = object3d.color_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = object3d.color_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+
 ## colorHsb {#colorHsb}
 
 Apply a color-HSB command to the 2D (3D) object and its descendants.
@@ -530,6 +578,51 @@ auto result = object3d.color_hsb_at(time);
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2D (3D) object's color-HSB value at a time.
 
+## colorHsbEasingAt {#colorHsbEasingAt}
+
+Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await object3d.colorHsbEasingAt(time);
+```
+
+```csharp [C#]
+var result = object3d.ColorHsbEasingAt(time);
+```
+
+```java [Java]
+var result = object3d.colorHsbEasingAt(time);
+```
+
+```python [Python]
+result = object3d.color_hsb_easing_at(time)
+```
+
+```go [Go]
+result, _, err := object3d.ColorHsbEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = object3d.color_hsb_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = object3d.color_hsb_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+
 ## configure {#configure}
 
 Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
@@ -627,6 +720,51 @@ auto result = object3d.fade(easing, start_time, end_time, start_fade, end_fade);
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Apply an opacity fade command to the 2D (3D) object and its descendants.
+
+## fadeEasingAt {#fadeEasingAt}
+
+Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await object3d.fadeEasingAt(time);
+```
+
+```csharp [C#]
+var result = object3d.FadeEasingAt(time);
+```
+
+```java [Java]
+var result = object3d.fadeEasingAt(time);
+```
+
+```python [Python]
+result = object3d.fade_easing_at(time)
+```
+
+```go [Go]
+result, _, err := object3d.FadeEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = object3d.fade_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = object3d.fade_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
 
 ## getChild {#getChild}
 

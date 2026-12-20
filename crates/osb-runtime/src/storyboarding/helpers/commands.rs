@@ -80,36 +80,17 @@ pub fn merge_commands(commands: &[KindedCommand], tolerance: f64) -> Vec<KindedC
     crate::optimize::merge_commands(commands, tolerance)
 }
 
-/// Splits any command spanning `at` into two linear pieces at `at`.
+/// Splits any command spanning `at` at `at` without changing its motion. The
+/// two sides of an eased/cubic-bezier span are sampled into linear pieces so
+/// the curve is preserved after the cut.
 pub fn split_commands(commands: &[KindedCommand], at: f64) -> Vec<KindedCommand> {
+    let step = crate::storyboarding::DEFAULT_EASING_STEP;
     let mut out = Vec::new();
     for (kind, command) in commands {
         if command.start_time < at && at < command.end_time {
-            let mid = command.value_at(at);
-            out.push((
-                *kind,
-                Command {
-                    start_time: command.start_time,
-                    end_time: at,
-                    easing: OsbEasing::None,
-                    easing_intensity: 1.0,
-                    cubic_bezier: None,
-                    start_value: command.start_value,
-                    end_value: mid,
-                },
-            ));
-            out.push((
-                *kind,
-                Command {
-                    start_time: at,
-                    end_time: command.end_time,
-                    easing: OsbEasing::None,
-                    easing_intensity: 1.0,
-                    cubic_bezier: None,
-                    start_value: mid,
-                    end_value: command.end_value,
-                },
-            ));
+            let (left, right) = crate::storyboarding::split_command_at(command, at, step);
+            out.extend(left.into_iter().map(|piece| (*kind, piece)));
+            out.extend(right.into_iter().map(|piece| (*kind, piece)));
         } else {
             out.push((*kind, *command));
         }

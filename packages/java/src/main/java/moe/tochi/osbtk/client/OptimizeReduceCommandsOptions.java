@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.CommandSampling;
+import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.Storyboard;
 import java.util.List;
 import java.util.Map;
@@ -10,6 +11,10 @@ import java.util.Map;
  * commands with the generate sampling (per kind; loops and triggers kept).
  */
 public final class OptimizeReduceCommandsOptions {
+    /**
+     * Converts selected easings into sampled linear commands (disabled by default).
+     */
+    public final EasingBake easingBake;
     /**
      * The per-kind sampling (the generate defaults when absent).
      */
@@ -24,6 +29,7 @@ public final class OptimizeReduceCommandsOptions {
     public final Double timeStep;
 
     private OptimizeReduceCommandsOptions(Builder builder) {
+        this.easingBake = builder.easingBake;
         this.sampling = builder.sampling;
         this.storyboard = builder.storyboard;
         this.timeStep = builder.timeStep;
@@ -34,6 +40,7 @@ public final class OptimizeReduceCommandsOptions {
      */
     public OptimizeReduceCommandsOptions(Storyboard storyboard) {
         java.util.Objects.requireNonNull(storyboard, "storyboard");
+        this.easingBake = null;
         this.sampling = null;
         this.storyboard = storyboard;
         this.timeStep = null;
@@ -42,8 +49,20 @@ public final class OptimizeReduceCommandsOptions {
     /**
      * Creates options for `OptimizeReduceCommandsOptions` with positional values.
      */
-    public OptimizeReduceCommandsOptions(Storyboard storyboard, CommandSampling sampling) {
+    public OptimizeReduceCommandsOptions(Storyboard storyboard, EasingBake easingBake) {
         java.util.Objects.requireNonNull(storyboard, "storyboard");
+        this.easingBake = easingBake;
+        this.sampling = null;
+        this.storyboard = storyboard;
+        this.timeStep = null;
+    }
+
+    /**
+     * Creates options for `OptimizeReduceCommandsOptions` with positional values.
+     */
+    public OptimizeReduceCommandsOptions(Storyboard storyboard, EasingBake easingBake, CommandSampling sampling) {
+        java.util.Objects.requireNonNull(storyboard, "storyboard");
+        this.easingBake = easingBake;
         this.sampling = sampling;
         this.storyboard = storyboard;
         this.timeStep = null;
@@ -52,8 +71,9 @@ public final class OptimizeReduceCommandsOptions {
     /**
      * Creates options for `OptimizeReduceCommandsOptions` with positional values.
      */
-    public OptimizeReduceCommandsOptions(Storyboard storyboard, CommandSampling sampling, Double timeStep) {
+    public OptimizeReduceCommandsOptions(Storyboard storyboard, EasingBake easingBake, CommandSampling sampling, Double timeStep) {
         java.util.Objects.requireNonNull(storyboard, "storyboard");
+        this.easingBake = easingBake;
         this.sampling = sampling;
         this.storyboard = storyboard;
         this.timeStep = timeStep;
@@ -72,9 +92,18 @@ public final class OptimizeReduceCommandsOptions {
      * Builder for {@link OptimizeReduceCommandsOptions}.
      */
     public static final class Builder {
+        private EasingBake easingBake;
         private CommandSampling sampling;
         private Storyboard storyboard;
         private Double timeStep;
+
+        /**
+         * Converts selected easings into sampled linear commands (disabled by default).
+         */
+        public Builder easingBake(EasingBake value) {
+            this.easingBake = value;
+            return this;
+        }
 
         /**
          * The per-kind sampling (the generate defaults when absent).

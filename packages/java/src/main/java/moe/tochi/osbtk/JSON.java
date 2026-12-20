@@ -314,6 +314,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Easing.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.EasingAmplifyBezierRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.EasingAmplifyEasingRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.EasingBake.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.EasingBezierValueRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.EasingBlendEasingRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.EasingComposeEasingRequest.CustomTypeAdapterFactory());

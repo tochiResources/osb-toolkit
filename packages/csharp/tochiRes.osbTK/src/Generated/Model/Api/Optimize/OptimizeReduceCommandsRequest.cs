@@ -42,10 +42,11 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="OptimizeReduceCommandsRequest" /> class.
         /// </summary>
+        /// <param name="easingBake">Converts selected easings into sampled linear commands (disabled by default)..</param>
         /// <param name="sampling">The per-kind sampling (the generate defaults when absent)..</param>
         /// <param name="storyboard">The storyboard model. (required).</param>
         /// <param name="timeStep">The sample step in milliseconds when the sampling sets none (default &#x60;16&#x60;)..</param>
-        public OptimizeReduceCommandsRequest(CommandSampling sampling = default, Storyboard storyboard = default, double? timeStep = default)
+        public OptimizeReduceCommandsRequest(EasingBake easingBake = default, CommandSampling sampling = default, Storyboard storyboard = default, double? timeStep = default)
         {
             // to ensure "storyboard" is required (not null)
             if (storyboard == null)
@@ -53,6 +54,7 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("storyboard is a required property for OptimizeReduceCommandsRequest and cannot be null");
             }
             this.Storyboard = storyboard;
+            this.EasingBake = easingBake;
             this.Sampling = sampling;
             this.TimeStep = timeStep;
         }
@@ -65,6 +67,13 @@ namespace tochiRes.osbTK.Model
         {
             this.Storyboard = Storyboard;
         }
+
+        /// <summary>
+        /// Converts selected easings into sampled linear commands (disabled by default).
+        /// </summary>
+        /// <value>Converts selected easings into sampled linear commands (disabled by default).</value>
+        [DataMember(Name = "easingBake", EmitDefaultValue = true)]
+        public EasingBake EasingBake { get; set; }
 
         /// <summary>
         /// The per-kind sampling (the generate defaults when absent).
@@ -95,6 +104,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptimizeReduceCommandsRequest {\n");
+            sb.Append("  EasingBake: ").Append(EasingBake).Append("\n");
             sb.Append("  Sampling: ").Append(Sampling).Append("\n");
             sb.Append("  Storyboard: ").Append(Storyboard).Append("\n");
             sb.Append("  TimeStep: ").Append(TimeStep).Append("\n");

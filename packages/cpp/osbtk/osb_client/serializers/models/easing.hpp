@@ -24,4 +24,22 @@ inline std::string json(const EasingSegment& value) {
     return body;
 }
 
+inline std::string json(const EasingBake& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.enabled) add("enabled", (*value.enabled ? "true" : "false"));
+    if (value.kinds) add("kinds", json(*value.kinds));
+    if (value.mode) add("mode", sdk::detail::quote(*value.mode));
+    if (value.named_easings) add("namedEasings", json(*value.named_easings));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    body += "}";
+    return body;
+}
+
 } // namespace osbtk::osb_client

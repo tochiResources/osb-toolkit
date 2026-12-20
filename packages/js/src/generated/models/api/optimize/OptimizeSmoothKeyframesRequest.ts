@@ -27,6 +27,13 @@ import {
     ChannelKeyframeToJSON,
     ChannelKeyframeToJSONTyped,
 } from '../../keyframe/ChannelKeyframe';
+import type { EasingBake } from '../../easing/EasingBake';
+import {
+    EasingBakeFromJSON,
+    EasingBakeFromJSONTyped,
+    EasingBakeToJSON,
+    EasingBakeToJSONTyped,
+} from '../../easing/EasingBake';
 
 /**
  * `Optimize.smoothKeyframes`: remove jitter from a keyframe list without
@@ -35,6 +42,10 @@ import {
  * @interface OptimizeSmoothKeyframesRequest
  */
 export interface OptimizeSmoothKeyframesRequest {
+    /**
+     * Converts selected easings into sampled linear keyframes (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * The keyframes (any number of value components).
      */
@@ -69,6 +80,7 @@ export function OptimizeSmoothKeyframesRequestFromJSONTyped(json: any, ignoreDis
     }
     return {
         
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
         'keyframes': ((json['keyframes'] as Array<any>).map(ChannelKeyframeFromJSON)),
         'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
     };
@@ -91,6 +103,7 @@ export function OptimizeSmoothKeyframesRequestToJSONTyped(value?: OptimizeSmooth
 
     return {
         
+        'easingBake': EasingBakeToJSON(value['easingBake']),
         'keyframes': ((value['keyframes'] as Array<any>).map(ChannelKeyframeToJSON)),
         'smoothing': MotionSmoothingToJSON(value['smoothing']),
     };

@@ -39,6 +39,11 @@ import {
     OkResultToJSON,
 } from '../../models/api/core/OkResult';
 import {
+    type ScalarResult,
+    ScalarResultFromJSON,
+    ScalarResultToJSON,
+} from '../../models/api/core/ScalarResult';
+import {
     type SpriteBoundsRequest,
     SpriteBoundsRequestFromJSON,
     SpriteBoundsRequestToJSON,
@@ -129,6 +134,20 @@ import {
     TimeRangeResultToJSON,
 } from '../../models/api/timeline/TimeRangeResult';
 
+export interface ApiSpriteAPIAdditiveEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
+export interface ApiSpriteAPIAnchorEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
 export interface ApiSpriteAPIClearAllCommandsRequest {
     /**
      * 
@@ -141,6 +160,20 @@ export interface ApiSpriteAPIClearCommandsRequest {
      * 
      */
     spriteClearCommandsRequest: SpriteClearCommandsRequest;
+}
+
+export interface ApiSpriteAPIColorEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
+export interface ApiSpriteAPIColorHsbEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
 }
 
 export interface ApiSpriteAPICommandOperationRequest {
@@ -178,6 +211,27 @@ export interface ApiSpriteAPIEndGroupRequest {
     handleRequest: HandleRequest;
 }
 
+export interface ApiSpriteAPIFadeEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
+export interface ApiSpriteAPIFlipHEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
+export interface ApiSpriteAPIFlipVEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
 export interface ApiSpriteAPIInScreenBoundsRequest {
     /**
      * 
@@ -193,6 +247,55 @@ export interface ApiSpriteAPIInfoRequest {
 }
 
 export interface ApiSpriteAPIIsActiveRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
+export interface ApiSpriteAPIMoveEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
+export interface ApiSpriteAPIMoveXEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
+export interface ApiSpriteAPIMoveYEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
+export interface ApiSpriteAPIParameterEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
+export interface ApiSpriteAPIRotateEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
+export interface ApiSpriteAPIScaleEasingAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
+}
+
+export interface ApiSpriteAPIScaleVecEasingAtRequest {
     /**
      * 
      */
@@ -266,6 +369,104 @@ export interface ApiSpriteAPIWriteOsbRequest {
  * 
  */
 export class SpriteAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for additiveEasingAt without sending the request
+     */
+    protected async _additiveEasingAtRequestOpts(requestParameters: ApiSpriteAPIAdditiveEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling additiveEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.additiveEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     */
+    protected async _additiveEasingAtRaw(requestParameters: ApiSpriteAPIAdditiveEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._additiveEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     */
+    async additiveEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._additiveEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorEasingAt without sending the request
+     */
+    protected async _anchorEasingAtRequestOpts(requestParameters: ApiSpriteAPIAnchorEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling anchorEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.anchorEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     */
+    protected async _anchorEasingAtRaw(requestParameters: ApiSpriteAPIAnchorEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._anchorEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     */
+    async anchorEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._anchorEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for clearAllCommands without sending the request
@@ -362,6 +563,104 @@ export class SpriteAPI extends runtime.BaseAPI {
      */
     async clearCommands(spriteClearCommandsRequest: SpriteClearCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._clearCommandsRaw({ spriteClearCommandsRequest: spriteClearCommandsRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for colorEasingAt without sending the request
+     */
+    protected async _colorEasingAtRequestOpts(requestParameters: ApiSpriteAPIColorEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling colorEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.colorEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     */
+    protected async _colorEasingAtRaw(requestParameters: ApiSpriteAPIColorEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._colorEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     */
+    async colorEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._colorEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for colorHsbEasingAt without sending the request
+     */
+    protected async _colorHsbEasingAtRequestOpts(requestParameters: ApiSpriteAPIColorHsbEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling colorHsbEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.colorHsbEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     */
+    protected async _colorHsbEasingAtRaw(requestParameters: ApiSpriteAPIColorHsbEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._colorHsbEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     */
+    async colorHsbEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._colorHsbEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -611,6 +910,153 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for fadeEasingAt without sending the request
+     */
+    protected async _fadeEasingAtRequestOpts(requestParameters: ApiSpriteAPIFadeEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling fadeEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.fadeEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     */
+    protected async _fadeEasingAtRaw(requestParameters: ApiSpriteAPIFadeEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._fadeEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     */
+    async fadeEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._fadeEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for flipHEasingAt without sending the request
+     */
+    protected async _flipHEasingAtRequestOpts(requestParameters: ApiSpriteAPIFlipHEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling flipHEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.flipHEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     */
+    protected async _flipHEasingAtRaw(requestParameters: ApiSpriteAPIFlipHEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._flipHEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     */
+    async flipHEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._flipHEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for flipVEasingAt without sending the request
+     */
+    protected async _flipVEasingAtRequestOpts(requestParameters: ApiSpriteAPIFlipVEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling flipVEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.flipVEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     */
+    protected async _flipVEasingAtRaw(requestParameters: ApiSpriteAPIFlipVEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._flipVEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     */
+    async flipVEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._flipVEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for inScreenBounds without sending the request
      */
     protected async _inScreenBoundsRequestOpts(requestParameters: ApiSpriteAPIInScreenBoundsRequest): Promise<runtime.RequestOpts> {
@@ -754,6 +1200,349 @@ export class SpriteAPI extends runtime.BaseAPI {
      */
     async isActive(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._isActiveRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for moveEasingAt without sending the request
+     */
+    protected async _moveEasingAtRequestOpts(requestParameters: ApiSpriteAPIMoveEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling moveEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.moveEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     */
+    protected async _moveEasingAtRaw(requestParameters: ApiSpriteAPIMoveEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._moveEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     */
+    async moveEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._moveEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for moveXEasingAt without sending the request
+     */
+    protected async _moveXEasingAtRequestOpts(requestParameters: ApiSpriteAPIMoveXEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling moveXEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.moveXEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     */
+    protected async _moveXEasingAtRaw(requestParameters: ApiSpriteAPIMoveXEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._moveXEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     */
+    async moveXEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._moveXEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for moveYEasingAt without sending the request
+     */
+    protected async _moveYEasingAtRequestOpts(requestParameters: ApiSpriteAPIMoveYEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling moveYEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.moveYEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     */
+    protected async _moveYEasingAtRaw(requestParameters: ApiSpriteAPIMoveYEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._moveYEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     */
+    async moveYEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._moveYEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for parameterEasingAt without sending the request
+     */
+    protected async _parameterEasingAtRequestOpts(requestParameters: ApiSpriteAPIParameterEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling parameterEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.parameterEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     */
+    protected async _parameterEasingAtRaw(requestParameters: ApiSpriteAPIParameterEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._parameterEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     */
+    async parameterEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._parameterEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotateEasingAt without sending the request
+     */
+    protected async _rotateEasingAtRequestOpts(requestParameters: ApiSpriteAPIRotateEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling rotateEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.rotateEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     */
+    protected async _rotateEasingAtRaw(requestParameters: ApiSpriteAPIRotateEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotateEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     */
+    async rotateEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotateEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleEasingAt without sending the request
+     */
+    protected async _scaleEasingAtRequestOpts(requestParameters: ApiSpriteAPIScaleEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling scaleEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.scaleEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     */
+    protected async _scaleEasingAtRaw(requestParameters: ApiSpriteAPIScaleEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     */
+    async scaleEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleVecEasingAt without sending the request
+     */
+    protected async _scaleVecEasingAtRequestOpts(requestParameters: ApiSpriteAPIScaleVecEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling scaleVecEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.scaleVecEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     */
+    protected async _scaleVecEasingAtRaw(requestParameters: ApiSpriteAPIScaleVecEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleVecEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     */
+    async scaleVecEasingAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleVecEasingAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
         return await response.value();
     }
 

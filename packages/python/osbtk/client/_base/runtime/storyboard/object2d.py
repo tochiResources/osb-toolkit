@@ -399,6 +399,39 @@ class Object2d(Disposable, ABC):
         return Object2dAPI(self._configuration).color_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
 
     @overload
+    def color_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        """
+        ...
+
+    @overload
+    def color_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        """
+        ...
+
+    def color_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Object2dAPI(self._configuration).color_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
+
+    @overload
     def color_hsb(self, time: float, color: Color4) -> None:
         """Apply a color-HSB command to the 2D object and its descendants.
 
@@ -507,6 +540,39 @@ class Object2d(Disposable, ABC):
         options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
         return Object2dAPI(self._configuration).color_hsb_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
 
+    @overload
+    def color_hsb_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        """
+        ...
+
+    @overload
+    def color_hsb_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        """
+        ...
+
+    def color_hsb_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Object2dAPI(self._configuration).color_hsb_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
+
     def configure(self, options: Object2dConfigureOptions) -> Object2dInfo:
         """Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
@@ -590,6 +656,39 @@ class Object2d(Disposable, ABC):
         else:
             raise TypeError("fade: unsupported arguments")
         Object2dAPI(self._configuration).fade(Object2dFadeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value)))
+
+    @overload
+    def fade_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        """
+        ...
+
+    @overload
+    def fade_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        """
+        ...
+
+    def fade_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Object2dAPI(self._configuration).fade_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
 
     @overload
     def get_child(self, index: int) -> Node2d:

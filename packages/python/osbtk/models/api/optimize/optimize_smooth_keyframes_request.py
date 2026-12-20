@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.keyframe.channel_keyframe import ChannelKeyframe
+from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.storyboard.motion_smoothing import MotionSmoothing
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,9 +33,10 @@ class OptimizeSmoothKeyframesRequest(BaseModel):
     """
     `Optimize.smoothKeyframes`: remove jitter from a keyframe list without reducing it.
     """ # noqa: E501
+    easing_bake: Optional[EasingBake] = Field(default=None, description="Converts selected easings into sampled linear keyframes (disabled by default).", alias="easingBake")
     keyframes: List[ChannelKeyframe] = Field(description="The keyframes (any number of value components).")
     smoothing: Optional[MotionSmoothing] = Field(default=None, description="The One Euro filter settings (defaults when absent).")
-    __properties: ClassVar[List[str]] = ["keyframes", "smoothing"]
+    __properties: ClassVar[List[str]] = ["easingBake", "keyframes", "smoothing"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +87,9 @@ class OptimizeSmoothKeyframesRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of easing_bake
+        if self.easing_bake:
+            _dict['easingBake'] = self.easing_bake.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in keyframes (list)
         _items = []
         if self.keyframes:
@@ -94,6 +99,11 @@ class OptimizeSmoothKeyframesRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of smoothing
         if self.smoothing:
             _dict['smoothing'] = self.smoothing.to_dict()
+        # set to None if easing_bake (nullable) is None
+        # and model_fields_set contains the field
+        if self.easing_bake is None and "easing_bake" in self.model_fields_set:
+            _dict['easingBake'] = None
+
         # set to None if smoothing (nullable) is None
         # and model_fields_set contains the field
         if self.smoothing is None and "smoothing" in self.model_fields_set:
@@ -111,6 +121,7 @@ class OptimizeSmoothKeyframesRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "easingBake": EasingBake.from_dict(obj["easingBake"]) if obj.get("easingBake") is not None else None,
             "keyframes": [ChannelKeyframe.from_dict(_item) for _item in obj["keyframes"]] if obj.get("keyframes") is not None else None,
             "smoothing": MotionSmoothing.from_dict(obj["smoothing"]) if obj.get("smoothing") is not None else None
         })

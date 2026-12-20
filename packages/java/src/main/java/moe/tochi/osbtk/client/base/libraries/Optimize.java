@@ -7,6 +7,7 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.OptimizeAPI;
 import moe.tochi.osbtk.model.ChannelKeyframe;
 import moe.tochi.osbtk.model.CommandSampling;
+import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.KeyframeSampling;
 import moe.tochi.osbtk.model.KeyframesResult;
@@ -177,6 +178,7 @@ public abstract class Optimize {
      */
     public static moe.tochi.osbtk.model.OptimizeReduceCommandsResult reduceCommands(OptimizeReduceCommandsOptions options) throws ApiException {
         return new OptimizeAPI(configuration()).reduceCommands(new OptimizeReduceCommandsRequest()
+            .easingBake(options.easingBake)
             .sampling(options.sampling)
             .storyboard(options.storyboard)
             .timeStep(options.timeStep));
@@ -214,6 +216,7 @@ public abstract class Optimize {
      */
     public static moe.tochi.osbtk.model.KeyframesResult reduceKeyframes(OptimizeReduceKeyframesOptions options) throws ApiException {
         return new OptimizeAPI(configuration()).reduceKeyframes(new OptimizeReduceKeyframesRequest()
+            .easingBake(options.easingBake)
             .keyframes(options.keyframes)
             .sampling(options.sampling));
     }
@@ -250,6 +253,7 @@ public abstract class Optimize {
      */
     public static moe.tochi.osbtk.model.KeyframesResult smoothKeyframes(OptimizeSmoothKeyframesOptions options) throws ApiException {
         return new OptimizeAPI(configuration()).smoothKeyframes(new OptimizeSmoothKeyframesRequest()
+            .easingBake(options.easingBake)
             .keyframes(options.keyframes)
             .smoothing(options.smoothing));
     }

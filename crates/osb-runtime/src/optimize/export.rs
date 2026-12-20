@@ -284,10 +284,15 @@ pub(super) fn export_commands(
             continue;
         };
         for command in list {
-            if let Some(line) = command_line(kind, command, formatter) {
-                out.push_str(&pad);
-                out.push_str(&line);
-                out.push('\n');
+            for expanded in crate::storyboarding::expand_command_for_export(
+                command,
+                crate::storyboarding::DEFAULT_EASING_STEP,
+            ) {
+                if let Some(line) = command_line(kind, &expanded, formatter) {
+                    out.push_str(&pad);
+                    out.push_str(&line);
+                    out.push('\n');
+                }
             }
         }
     }
@@ -308,10 +313,15 @@ pub(super) fn export_command_pairs(
             .then(a.1.end_time.total_cmp(&b.1.end_time))
     });
     for (kind, command) in ordered {
-        if let Some(line) = command_line(*kind, command, formatter) {
-            out.push_str(&pad);
-            out.push_str(&line);
-            out.push('\n');
+        for expanded in crate::storyboarding::expand_command_for_export(
+            command,
+            crate::storyboarding::DEFAULT_EASING_STEP,
+        ) {
+            if let Some(line) = command_line(*kind, &expanded, formatter) {
+                out.push_str(&pad);
+                out.push_str(&line);
+                out.push('\n');
+            }
         }
     }
 }

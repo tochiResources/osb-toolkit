@@ -40,6 +40,11 @@ pub(super) fn at_operation(op: &str, value: &Value) -> Option<String> {
             Err(_) => return None,
         };
         let time = value.get("time").and_then(Value::as_f64).unwrap_or(0.0);
+        if name.ends_with("EasingAt") {
+            if let Some(progress) = easing_at_3d(name, &node, time) {
+                return Some(scalar_result(progress));
+            }
+        }
         let state = node3d_state(&node, time);
         let axis_scalar = |field: &str, axis: &str| -> String {
             scalar_result(state[field][axis].as_f64().unwrap_or(if field == "scale" {
@@ -169,6 +174,11 @@ pub(super) fn at_operation(op: &str, value: &Value) -> Option<String> {
         Err(_) => return None,
     };
     let time = value.get("time").and_then(Value::as_f64).unwrap_or(0.0);
+    if name.ends_with("EasingAt") {
+        if let Some(progress) = easing_at_2d(name, &node, time) {
+            return Some(scalar_result(progress));
+        }
+    }
     let state = node2d_state(&node, time);
     let axis2_scalar = |field: &str, axis: &str| -> String {
         scalar_result(state[field][axis].as_f64().unwrap_or(0.0))

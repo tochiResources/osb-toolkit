@@ -95,6 +95,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     */
+    async additiveEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     */
+    async additiveEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     */
+    async additiveEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`additiveEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).additiveEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['additiveEasingAt']>[0])).value;
+    }
+
+    /**
      * Append an anchor command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -155,6 +190,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
                   throw new TypeError(`anchor: unsupported arguments`);
               })();
         await new Node2dAPI(this.configuration).anchor({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['anchor']>[0]), object: this.value } as Parameters<Node2dAPI['anchor']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     */
+    async anchorEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     */
+    async anchorEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     */
+    async anchorEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`anchorEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).anchorEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['anchorEasingAt']>[0])).value;
     }
 
     /**
@@ -221,6 +291,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     */
+    async anchorXEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     */
+    async anchorXEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     */
+    async anchorXEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`anchorXEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).anchorXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['anchorXEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a Y-axis anchor command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -281,6 +386,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
                   throw new TypeError(`anchorY: unsupported arguments`);
               })();
         await new Node2dAPI(this.configuration).anchorY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['anchorY']>[0]), object: this.value } as Parameters<Node2dAPI['anchorY']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     */
+    async anchorYEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     */
+    async anchorYEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     */
+    async anchorYEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`anchorYEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).anchorYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['anchorYEasingAt']>[0])).value;
     }
 
     /**
@@ -556,6 +696,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     */
+    async flipHEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     */
+    async flipHEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     */
+    async flipHEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`flipHEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).flipHEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['flipHEasingAt']>[0])).value;
+    }
+
+    /**
      * Toggle vertical flipping on to the 2d node.
      *
      * @param time The time the toggle starts in milliseconds.
@@ -599,6 +774,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
                   throw new TypeError(`flipV: unsupported arguments`);
               })();
         await new Node2dAPI(this.configuration).flipV({ ...options, object: this.value } as Parameters<Node2dAPI['flipV']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     */
+    async flipVEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     */
+    async flipVEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     */
+    async flipVEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`flipVEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).flipVEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['flipVEasingAt']>[0])).value;
     }
 
     /**
@@ -722,6 +932,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     */
+    async moveEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     */
+    async moveEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     */
+    async moveEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`moveEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).moveEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['moveEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a horizontal move command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -785,6 +1030,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     */
+    async moveXEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     */
+    async moveXEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     */
+    async moveXEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`moveXEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).moveXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['moveXEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a vertical move command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -845,6 +1125,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
                   throw new TypeError(`moveY: unsupported arguments`);
               })();
         await new Node2dAPI(this.configuration).moveY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['moveY']>[0]), object: this.value } as Parameters<Node2dAPI['moveY']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     */
+    async moveYEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     */
+    async moveYEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     */
+    async moveYEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`moveYEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).moveYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['moveYEasingAt']>[0])).value;
     }
 
     /**
@@ -961,6 +1276,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     */
+    async orientationEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     */
+    async orientationEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     */
+    async orientationEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`orientationEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).orientationEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['orientationEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a parameter command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -1019,6 +1369,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
                   throw new TypeError(`parameter: unsupported arguments`);
               })();
         await new Node2dAPI(this.configuration).parameter({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['parameter']>[0]), object: this.value } as Parameters<Node2dAPI['parameter']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     */
+    async parameterEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     */
+    async parameterEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     */
+    async parameterEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`parameterEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).parameterEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['parameterEasingAt']>[0])).value;
     }
 
     /**
@@ -1085,6 +1470,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     */
+    async rotateEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     */
+    async rotateEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     */
+    async rotateEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`rotateEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).rotateEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['rotateEasingAt']>[0])).value;
+    }
+
+    /**
      * Append an X-axis rotation command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -1145,6 +1565,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
                   throw new TypeError(`rotateX: unsupported arguments`);
               })();
         await new Node2dAPI(this.configuration).rotateX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['rotateX']>[0]), object: this.value } as Parameters<Node2dAPI['rotateX']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     */
+    async rotateXEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     */
+    async rotateXEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     */
+    async rotateXEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`rotateXEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).rotateXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['rotateXEasingAt']>[0])).value;
     }
 
     /**
@@ -1211,6 +1666,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     */
+    async rotateYEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     */
+    async rotateYEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     */
+    async rotateYEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`rotateYEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).rotateYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['rotateYEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a uniform scale command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -1271,6 +1761,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
         await new Node2dAPI(this.configuration).scale({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scale']>[0]), object: this.value } as Parameters<Node2dAPI['scale']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     */
+    async scaleEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     */
+    async scaleEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     */
+    async scaleEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`scaleEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).scaleEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleEasingAt']>[0])).value;
     }
 
     /**
@@ -1337,6 +1862,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     */
+    async scaleVecEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     */
+    async scaleVecEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     */
+    async scaleVecEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`scaleVecEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).scaleVecEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleVecEasingAt']>[0])).value;
+    }
+
+    /**
      * Append an X-axis scale command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -1400,6 +1960,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     */
+    async scaleXEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     */
+    async scaleXEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     */
+    async scaleXEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`scaleXEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).scaleXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleXEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a Y-axis scale command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -1460,6 +2055,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
                   throw new TypeError(`scaleY: unsupported arguments`);
               })();
         await new Node2dAPI(this.configuration).scaleY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scaleY']>[0]), object: this.value } as Parameters<Node2dAPI['scaleY']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     */
+    async scaleYEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     */
+    async scaleYEasingAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     */
+    async scaleYEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`scaleYEasingAt: unsupported arguments`);
+              })();
+        return (await new Node2dAPI(this.configuration).scaleYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleYEasingAt']>[0])).value;
     }
 
     /**

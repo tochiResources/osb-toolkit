@@ -20,6 +20,13 @@ import {
     MotionSmoothingToJSON,
     MotionSmoothingToJSONTyped,
 } from '../storyboard/MotionSmoothing';
+import type { EasingBake } from '../easing/EasingBake';
+import {
+    EasingBakeFromJSON,
+    EasingBakeFromJSONTyped,
+    EasingBakeToJSON,
+    EasingBakeToJSONTyped,
+} from '../easing/EasingBake';
 import type { SamplingAlgorithm } from '../storyboard/SamplingAlgorithm';
 import {
     SamplingAlgorithmFromJSON,
@@ -42,6 +49,10 @@ export interface KeyframeSampling {
      * Decimal places kept values are rounded to (default `3`; `7` or more skips rounding).
      */
     decimals?: number | null;
+    /**
+     * Converts selected easings into sampled linear keyframes (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * Milliseconds before the last keyframe kept as sampled (default `0`).
      */
@@ -92,6 +103,7 @@ export function KeyframeSamplingFromJSONTyped(json: any, ignoreDiscriminator: bo
         
         'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromJSON(json['algorithm']),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
         'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
         'startThreshold': json['startThreshold'] === undefined ? undefined : json['startThreshold'] === null ? null : json['startThreshold'],
@@ -119,6 +131,7 @@ export function KeyframeSamplingToJSONTyped(value?: KeyframeSampling | null, ign
         
         'algorithm': SamplingAlgorithmToJSON(value['algorithm']),
         'decimals': value['decimals'],
+        'easingBake': EasingBakeToJSON(value['easingBake']),
         'endThreshold': value['endThreshold'],
         'smoothing': MotionSmoothingToJSON(value['smoothing']),
         'startThreshold': value['startThreshold'],

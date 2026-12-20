@@ -21,6 +21,8 @@ var _ MappedNullable = &OptimizeSmoothKeyframesRequest{}
 
 // OptimizeSmoothKeyframesRequest `Optimize.smoothKeyframes`: remove jitter from a keyframe list without reducing it.
 type OptimizeSmoothKeyframesRequest struct {
+	// Converts selected easings into sampled linear keyframes (disabled by default).
+	EasingBake NullableEasingBake `json:"easingBake,omitempty"`
 	// The keyframes (any number of value components).
 	Keyframes []ChannelKeyframe `json:"keyframes"`
 	// The One Euro filter settings (defaults when absent).
@@ -45,6 +47,49 @@ func NewOptimizeSmoothKeyframesRequest(keyframes []ChannelKeyframe) *OptimizeSmo
 func NewOptimizeSmoothKeyframesRequestWithDefaults() *OptimizeSmoothKeyframesRequest {
 	this := OptimizeSmoothKeyframesRequest{}
 	return &this
+}
+
+// GetEasingBake returns the EasingBake field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeSmoothKeyframesRequest) GetEasingBake() EasingBake {
+	if o == nil || IsNil(o.EasingBake.Get()) {
+		var ret EasingBake
+		return ret
+	}
+	return *o.EasingBake.Get()
+}
+
+// GetEasingBakeOk returns a tuple with the EasingBake field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeSmoothKeyframesRequest) GetEasingBakeOk() (*EasingBake, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EasingBake.Get(), o.EasingBake.IsSet()
+}
+
+// HasEasingBake returns a boolean if a field has been set.
+func (o *OptimizeSmoothKeyframesRequest) HasEasingBake() bool {
+	if o != nil && o.EasingBake.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEasingBake gets a reference to the given NullableEasingBake and assigns it to the EasingBake field.
+func (o *OptimizeSmoothKeyframesRequest) SetEasingBake(v EasingBake) {
+	o.EasingBake.Set(&v)
+}
+
+// SetEasingBakeNil sets the value for EasingBake to be an explicit nil
+func (o *OptimizeSmoothKeyframesRequest) SetEasingBakeNil() {
+	o.EasingBake.Set(nil)
+}
+
+// UnsetEasingBake ensures that no value is present for EasingBake, not even an explicit nil
+func (o *OptimizeSmoothKeyframesRequest) UnsetEasingBake() {
+	o.EasingBake.Unset()
 }
 
 // GetKeyframes returns the Keyframes field value
@@ -124,6 +169,9 @@ func (o OptimizeSmoothKeyframesRequest) MarshalJSON() ([]byte, error) {
 
 func (o OptimizeSmoothKeyframesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.EasingBake.IsSet() {
+		toSerialize["easingBake"] = o.EasingBake.Get()
+	}
 	toSerialize["keyframes"] = o.Keyframes
 	if o.Smoothing.IsSet() {
 		toSerialize["smoothing"] = o.Smoothing.Get()

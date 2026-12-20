@@ -467,6 +467,12 @@ public:
     /// Sample the 2D object's color at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_at(T&& value);
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    double color_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double color_easing_at(T&& value);
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     void color_hsb(const Object2dColorOptions& options);
 
@@ -485,6 +491,12 @@ public:
     /// Sample the 2D object's color-HSB value at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_hsb_at(T&& value);
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    double color_hsb_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double color_hsb_easing_at(T&& value);
+
     /// Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Object2dConfigureOptions& options);
 
@@ -499,6 +511,12 @@ public:
 
     /// Apply an opacity fade command to the 2D object and its descendants.
     void fade(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade);
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    double fade_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double fade_easing_at(T&& value);
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
     Node2d get_child(const Object2dGetChildOptions& options);
@@ -718,6 +736,12 @@ public:
     /// Sample the 2D (3D) object's color at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_at(T&& value);
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    double color_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double color_easing_at(T&& value);
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     void color_hsb(const Object3dColorOptions& options);
 
@@ -736,6 +760,12 @@ public:
     /// Sample the 2D (3D) object's color-HSB value at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_hsb_at(T&& value);
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    double color_hsb_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double color_hsb_easing_at(T&& value);
+
     /// Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Object3dConfigureOptions& options);
 
@@ -750,6 +780,12 @@ public:
 
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     void fade(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade);
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    double fade_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double fade_easing_at(T&& value);
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
     Node3d get_child(const Object3dGetChildOptions& options);
@@ -934,6 +970,12 @@ public:
     /// Toggle additive blending on to the 2d node.
     void additive(double start_time, std::optional<double> end_time);
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+    double additive_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double additive_easing_at(T&& value);
+
     /// Append an anchor command to the 2d node.
     void anchor(const Node2dVectorCommandOptions& options);
 
@@ -945,6 +987,12 @@ public:
 
     /// Append an anchor command to the 2d node.
     void anchor(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector2 start_anchor, std::optional<sdk::Vector2> end_anchor);
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+    double anchor_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double anchor_easing_at(T&& value);
 
     /// Append an X-axis anchor command to the 2d node.
     void anchor_x(const Node2dScalarCommandOptions& options);
@@ -958,6 +1006,12 @@ public:
     /// Append an X-axis anchor command to the 2d node.
     void anchor_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_x, std::optional<double> end_anchor_x);
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+    double anchor_x_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double anchor_x_easing_at(T&& value);
+
     /// Append a Y-axis anchor command to the 2d node.
     void anchor_y(const Node2dScalarCommandOptions& options);
 
@@ -969,6 +1023,12 @@ public:
 
     /// Append a Y-axis anchor command to the 2d node.
     void anchor_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_y, std::optional<double> end_anchor_y);
+
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+    double anchor_y_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double anchor_y_easing_at(T&& value);
 
     /// Remove all commands from the 2d node.
     bool clear_all_commands(const Node2dClearOptions& options);
@@ -1021,6 +1081,12 @@ public:
     /// Toggle horizontal flipping on to the 2d node.
     void flip_h(double start_time, std::optional<double> end_time);
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+    double flip_h_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double flip_h_easing_at(T&& value);
+
     /// Toggle vertical flipping on to the 2d node.
     void flip_v(const Node2dToggleCommandOptions& options);
 
@@ -1029,6 +1095,12 @@ public:
 
     /// Toggle vertical flipping on to the 2d node.
     void flip_v(double start_time, std::optional<double> end_time);
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+    double flip_v_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double flip_v_easing_at(T&& value);
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
     bool in_screen_bounds(const Node2dBoundsOptions& options);
@@ -1054,6 +1126,12 @@ public:
     /// Append a move command to the 2d node.
     void move(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector2 start_position, std::optional<sdk::Vector2> end_position);
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+    double move_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double move_easing_at(T&& value);
+
     /// Append a horizontal move command to the 2d node.
     void move_x(const Node2dScalarCommandOptions& options);
 
@@ -1066,6 +1144,12 @@ public:
     /// Append a horizontal move command to the 2d node.
     void move_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_x, std::optional<double> end_x);
 
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+    double move_x_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double move_x_easing_at(T&& value);
+
     /// Append a vertical move command to the 2d node.
     void move_y(const Node2dScalarCommandOptions& options);
 
@@ -1077,6 +1161,12 @@ public:
 
     /// Append a vertical move command to the 2d node.
     void move_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_y, std::optional<double> end_y);
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+    double move_y_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double move_y_easing_at(T&& value);
 
     /// Append a quaternion orientation command to the 2d node.
     void orientation(const Node2dOrientationOptions& options);
@@ -1096,6 +1186,12 @@ public:
     /// Sample the 2d node's orientation quaternion at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json orientation_at(T&& value);
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+    double orientation_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double orientation_easing_at(T&& value);
+
     /// Append a parameter command to the 2d node.
     void parameter(const Node2dParameterCommandOptions& options);
 
@@ -1107,6 +1203,12 @@ public:
 
     /// Append a parameter command to the 2d node.
     void parameter(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<std::string> parameter);
+
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+    double parameter_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double parameter_easing_at(T&& value);
 
     /// Append a rotation command to the 2d node.
     void rotate(const Node2dScalarCommandOptions& options);
@@ -1120,6 +1222,12 @@ public:
     /// Append a rotation command to the 2d node.
     void rotate(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation, std::optional<double> end_rotation);
 
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+    double rotate_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotate_easing_at(T&& value);
+
     /// Append an X-axis rotation command to the 2d node.
     void rotate_x(const Node2dScalarCommandOptions& options);
 
@@ -1131,6 +1239,12 @@ public:
 
     /// Append an X-axis rotation command to the 2d node.
     void rotate_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_x, std::optional<double> end_rotation_x);
+
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+    double rotate_x_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotate_x_easing_at(T&& value);
 
     /// Append a Y-axis rotation command to the 2d node.
     void rotate_y(const Node2dScalarCommandOptions& options);
@@ -1144,6 +1258,12 @@ public:
     /// Append a Y-axis rotation command to the 2d node.
     void rotate_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_y, std::optional<double> end_rotation_y);
 
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+    double rotate_y_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotate_y_easing_at(T&& value);
+
     /// Append a uniform scale command to the 2d node.
     void scale(const Node2dScalarCommandOptions& options);
 
@@ -1155,6 +1275,12 @@ public:
 
     /// Append a uniform scale command to the 2d node.
     void scale(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale, std::optional<double> end_scale);
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+    double scale_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double scale_easing_at(T&& value);
 
     /// Append a per-axis scale command to the 2d node.
     void scale_vec(const Node2dVectorCommandOptions& options);
@@ -1168,6 +1294,12 @@ public:
     /// Append a per-axis scale command to the 2d node.
     void scale_vec(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector2 start_scale, std::optional<sdk::Vector2> end_scale);
 
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+    double scale_vec_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double scale_vec_easing_at(T&& value);
+
     /// Append an X-axis scale command to the 2d node.
     void scale_x(const Node2dScalarCommandOptions& options);
 
@@ -1180,6 +1312,12 @@ public:
     /// Append an X-axis scale command to the 2d node.
     void scale_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_x, std::optional<double> end_scale_x);
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+    double scale_x_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double scale_x_easing_at(T&& value);
+
     /// Append a Y-axis scale command to the 2d node.
     void scale_y(const Node2dScalarCommandOptions& options);
 
@@ -1191,6 +1329,12 @@ public:
 
     /// Append a Y-axis scale command to the 2d node.
     void scale_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_y, std::optional<double> end_scale_y);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+    double scale_y_easing_at(const Object2dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double scale_y_easing_at(T&& value);
 
     /// Set the 2d node's display name.
     void set_name(const Node2dNameOptions& options);
@@ -1244,6 +1388,12 @@ public:
     /// Toggle additive blending on to the 3d node.
     void additive(double start_time, std::optional<double> end_time);
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    double additive_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double additive_easing_at(T&& value);
+
     /// Append an anchor command to the 3d node.
     void anchor(const Node3dVectorCommandOptions& options);
 
@@ -1255,6 +1405,12 @@ public:
 
     /// Append an anchor command to the 3d node.
     void anchor(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector3 start_anchor, std::optional<sdk::Vector3> end_anchor);
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    double anchor_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double anchor_easing_at(T&& value);
 
     /// Append an X-axis anchor command to the 3d node.
     void anchor_x(const Node3dScalarCommandOptions& options);
@@ -1268,6 +1424,12 @@ public:
     /// Append an X-axis anchor command to the 3d node.
     void anchor_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_x, std::optional<double> end_anchor_x);
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    double anchor_x_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double anchor_x_easing_at(T&& value);
+
     /// Append a Y-axis anchor command to the 3d node.
     void anchor_y(const Node3dScalarCommandOptions& options);
 
@@ -1280,6 +1442,12 @@ public:
     /// Append a Y-axis anchor command to the 3d node.
     void anchor_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_y, std::optional<double> end_anchor_y);
 
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    double anchor_y_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double anchor_y_easing_at(T&& value);
+
     /// Append a Z-axis anchor command to the 3d node.
     void anchor_z(const Node3dScalarCommandOptions& options);
 
@@ -1291,6 +1459,12 @@ public:
 
     /// Append a Z-axis anchor command to the 3d node.
     void anchor_z(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_z, std::optional<double> end_anchor_z);
+
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    double anchor_z_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double anchor_z_easing_at(T&& value);
 
     /// Remove all commands from the 3d node.
     bool clear_all_commands(const Node3dClearOptions& options);
@@ -1349,6 +1523,12 @@ public:
     /// Toggle horizontal flipping on to the 3d node.
     void flip_h(double start_time, std::optional<double> end_time);
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    double flip_h_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double flip_h_easing_at(T&& value);
+
     /// Toggle vertical flipping on to the 3d node.
     void flip_v(const Node3dToggleCommandOptions& options);
 
@@ -1357,6 +1537,12 @@ public:
 
     /// Toggle vertical flipping on to the 3d node.
     void flip_v(double start_time, std::optional<double> end_time);
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    double flip_v_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double flip_v_easing_at(T&& value);
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
     bool in_screen_bounds(const Node3dBoundsOptions& options);
@@ -1382,6 +1568,12 @@ public:
     /// Append a move command to the 3d node.
     void move(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector3 start_position, std::optional<sdk::Vector3> end_position);
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    double move_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double move_easing_at(T&& value);
+
     /// Append a horizontal move command to the 3d node.
     void move_x(const Node3dScalarCommandOptions& options);
 
@@ -1393,6 +1585,12 @@ public:
 
     /// Append a horizontal move command to the 3d node.
     void move_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_x, std::optional<double> end_x);
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    double move_x_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double move_x_easing_at(T&& value);
 
     /// Append a vertical move command to the 3d node.
     void move_y(const Node3dScalarCommandOptions& options);
@@ -1406,6 +1604,12 @@ public:
     /// Append a vertical move command to the 3d node.
     void move_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_y, std::optional<double> end_y);
 
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    double move_y_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double move_y_easing_at(T&& value);
+
     /// Append a Z-axis move command to the 3d node.
     void move_z(const Node3dScalarCommandOptions& options);
 
@@ -1417,6 +1621,12 @@ public:
 
     /// Append a Z-axis move command to the 3d node.
     void move_z(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_z, std::optional<double> end_z);
+
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    double move_z_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double move_z_easing_at(T&& value);
 
     /// Append a quaternion orientation command to the 3d node.
     void orientation(const Node3dOrientationOptions& options);
@@ -1436,6 +1646,12 @@ public:
     /// Sample the 3d node's orientation quaternion at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json orientation_at(T&& value);
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    double orientation_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double orientation_easing_at(T&& value);
+
     /// Append a parameter command to the 3d node.
     void parameter(const Node3dParameterCommandOptions& options);
 
@@ -1447,6 +1663,12 @@ public:
 
     /// Append a parameter command to the 3d node.
     void parameter(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<std::string> parameter);
+
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    double parameter_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double parameter_easing_at(T&& value);
 
     /// Append a rotation command to the 3d node.
     void rotate(const Node3dScalarCommandOptions& options);
@@ -1460,6 +1682,12 @@ public:
     /// Append a rotation command to the 3d node.
     void rotate(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation, std::optional<double> end_rotation);
 
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    double rotate_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotate_easing_at(T&& value);
+
     /// Append an X-axis rotation command to the 3d node.
     void rotate_x(const Node3dScalarCommandOptions& options);
 
@@ -1471,6 +1699,12 @@ public:
 
     /// Append an X-axis rotation command to the 3d node.
     void rotate_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_x, std::optional<double> end_rotation_x);
+
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    double rotate_x_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotate_x_easing_at(T&& value);
 
     /// Append a Y-axis rotation command to the 3d node.
     void rotate_y(const Node3dScalarCommandOptions& options);
@@ -1484,6 +1718,12 @@ public:
     /// Append a Y-axis rotation command to the 3d node.
     void rotate_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_y, std::optional<double> end_rotation_y);
 
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    double rotate_y_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotate_y_easing_at(T&& value);
+
     /// Append a Z-axis rotation command to the 3d node.
     void rotate_z(const Node3dScalarCommandOptions& options);
 
@@ -1495,6 +1735,12 @@ public:
 
     /// Append a Z-axis rotation command to the 3d node.
     void rotate_z(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_z, std::optional<double> end_rotation_z);
+
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    double rotate_z_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotate_z_easing_at(T&& value);
 
     /// Append a uniform scale command to the 3d node.
     void scale(const Node3dScalarCommandOptions& options);
@@ -1508,6 +1754,12 @@ public:
     /// Append a uniform scale command to the 3d node.
     void scale(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale, std::optional<double> end_scale);
 
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    double scale_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double scale_easing_at(T&& value);
+
     /// Append a per-axis scale command to the 3d node.
     void scale_vec(const Node3dVectorCommandOptions& options);
 
@@ -1519,6 +1771,12 @@ public:
 
     /// Append a per-axis scale command to the 3d node.
     void scale_vec(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector3 start_scale, std::optional<sdk::Vector3> end_scale);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    double scale_vec_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double scale_vec_easing_at(T&& value);
 
     /// Append an X-axis scale command to the 3d node.
     void scale_x(const Node3dScalarCommandOptions& options);
@@ -1532,6 +1790,12 @@ public:
     /// Append an X-axis scale command to the 3d node.
     void scale_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_x, std::optional<double> end_scale_x);
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    double scale_x_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double scale_x_easing_at(T&& value);
+
     /// Append a Y-axis scale command to the 3d node.
     void scale_y(const Node3dScalarCommandOptions& options);
 
@@ -1544,6 +1808,12 @@ public:
     /// Append a Y-axis scale command to the 3d node.
     void scale_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_y, std::optional<double> end_scale_y);
 
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    double scale_y_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double scale_y_easing_at(T&& value);
+
     /// Append a Z-axis scale command to the 3d node.
     void scale_z(const Node3dScalarCommandOptions& options);
 
@@ -1555,6 +1825,12 @@ public:
 
     /// Append a Z-axis scale command to the 3d node.
     void scale_z(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_z, std::optional<double> end_scale_z);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    double scale_z_easing_at(const Object3dTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double scale_z_easing_at(T&& value);
 
     /// Set the 3d node's display name.
     void set_name(const Node3dNameOptions& options);
@@ -2118,6 +2394,18 @@ public:
     int sprite() const { return sprite_; }
 
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+    double additive_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double additive_easing_at(T&& value);
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+    double anchor_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double anchor_easing_at(T&& value);
+
     /// Remove all commands from the sprite and report whether any were cleared.
     bool clear_all_commands(const SpriteClearOptions& options);
 
@@ -2135,6 +2423,18 @@ public:
 
     /// Clear sprite commands matching a kind, time range or selector.
     bool clear_commands(std::string kind, SpriteClearCommandsOptions positional_options);
+
+    /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+    double color_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double color_easing_at(T&& value);
+
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+    double color_hsb_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double color_hsb_easing_at(T&& value);
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
     void command(const CommandOptions& options);
@@ -2160,6 +2460,24 @@ public:
     /// Close the most recent loop or trigger command group on the sprite.
     void end_group();
 
+    /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+    double fade_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double fade_easing_at(T&& value);
+
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+    double flip_h_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double flip_h_easing_at(T&& value);
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+    double flip_v_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double flip_v_easing_at(T&& value);
+
     /// Check whether the sprite's sampled bounds intersect the screen at a time.
     bool in_screen_bounds(const SpriteBoundsOptions& options);
 
@@ -2177,6 +2495,48 @@ public:
 
     /// Return whether any sprite command is active at the requested time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> bool is_active(T&& value);
+
+    /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+    double move_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double move_easing_at(T&& value);
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+    double move_x_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double move_x_easing_at(T&& value);
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+    double move_y_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double move_y_easing_at(T&& value);
+
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+    double parameter_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double parameter_easing_at(T&& value);
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+    double rotate_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotate_easing_at(T&& value);
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+    double scale_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double scale_easing_at(T&& value);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+    double scale_vec_easing_at(const SpriteTimeOptions& options);
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double scale_vec_easing_at(T&& value);
 
     /// Set whether the sprite is excluded from storyboard output.
     void set_exclude(const SpriteExcludeOptions& options);

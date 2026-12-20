@@ -47,6 +47,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="algorithm">The default reduction algorithm for every kind (default &#x60;DouglasPeucker&#x60;)..</param>
         /// <param name="color">&#x60;color&#x60; sampling..</param>
         /// <param name="decimals">The default decimal places for every kind (default &#x60;3&#x60;)..</param>
+        /// <param name="easingBake">Converts selected easings into sampled linear commands (disabled by default)..</param>
         /// <param name="endThreshold">The default end threshold (ms before the last keyframe kept as sampled)..</param>
         /// <param name="fade">&#x60;fade&#x60; sampling..</param>
         /// <param name="move">&#x60;move&#x60; sampling..</param>
@@ -59,11 +60,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="startThreshold">The default start threshold (ms from the first keyframe kept as sampled)..</param>
         /// <param name="threshold">The default start and end threshold (ms kept as sampled) for every kind..</param>
         /// <param name="timeStep">The default sample step in milliseconds for every kind (default &#x60;16&#x60;)..</param>
-        public CommandSampling(SamplingAlgorithm? algorithm = default, ColorSampling color = default, int? decimals = default, double? endThreshold = default, FadeSampling fade = default, MoveSampling move = default, MoveXSampling moveX = default, MoveYSampling moveY = default, RotateSampling rotate = default, ScaleSampling scale = default, ScaleVecSampling scaleVec = default, MotionSmoothing smoothing = default, double? startThreshold = default, double? threshold = default, double? timeStep = default)
+        public CommandSampling(SamplingAlgorithm? algorithm = default, ColorSampling color = default, int? decimals = default, EasingBake easingBake = default, double? endThreshold = default, FadeSampling fade = default, MoveSampling move = default, MoveXSampling moveX = default, MoveYSampling moveY = default, RotateSampling rotate = default, ScaleSampling scale = default, ScaleVecSampling scaleVec = default, MotionSmoothing smoothing = default, double? startThreshold = default, double? threshold = default, double? timeStep = default)
         {
             this.Algorithm = algorithm;
             this.Color = color;
             this.Decimals = decimals;
+            this.EasingBake = easingBake;
             this.EndThreshold = endThreshold;
             this.Fade = fade;
             this.Move = move;
@@ -91,6 +93,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The default decimal places for every kind (default &#x60;3&#x60;).</value>
         [DataMember(Name = "decimals", EmitDefaultValue = true)]
         public int? Decimals { get; set; }
+
+        /// <summary>
+        /// Converts selected easings into sampled linear commands (disabled by default).
+        /// </summary>
+        /// <value>Converts selected easings into sampled linear commands (disabled by default).</value>
+        [DataMember(Name = "easingBake", EmitDefaultValue = true)]
+        public EasingBake EasingBake { get; set; }
 
         /// <summary>
         /// The default end threshold (ms before the last keyframe kept as sampled).
@@ -187,6 +196,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Algorithm: ").Append(Algorithm).Append("\n");
             sb.Append("  Color: ").Append(Color).Append("\n");
             sb.Append("  Decimals: ").Append(Decimals).Append("\n");
+            sb.Append("  EasingBake: ").Append(EasingBake).Append("\n");
             sb.Append("  EndThreshold: ").Append(EndThreshold).Append("\n");
             sb.Append("  Fade: ").Append(Fade).Append("\n");
             sb.Append("  Move: ").Append(Move).Append("\n");

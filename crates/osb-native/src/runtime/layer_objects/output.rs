@@ -108,6 +108,7 @@ pub(crate) fn output_storyboard<'a>(
     }
     storyboard.apply_in_out_points();
     crate::generate::apply_to_storyboard(&mut storyboard, options, &identities);
+    crate::generate::apply_sampling_to_storyboard(&mut storyboard, &runtime.sampling, options);
     Ok(Cow::Owned(storyboard))
 }
 
@@ -193,6 +194,8 @@ pub(crate) fn apply_generate(
         .collect();
     runtime.storyboard.apply_in_out_points();
     crate::generate::apply_to_storyboard(&mut runtime.storyboard, options, &identities);
+    let sampling = runtime.sampling.clone();
+    crate::generate::apply_sampling_to_storyboard(&mut runtime.storyboard, &sampling, options);
     let backed: Vec<(usize, SpriteHandle)> = runtime
         .layer_nodes2d
         .iter()

@@ -695,6 +695,8 @@ from osbtk.models.diagnostics.frame_stats_options import FrameStatsOptions
 from osbtk.models.diagnostics.frame_stats_report import FrameStatsReport
 from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_bake import EasingBake
+from osbtk.models.easing.easing_bake_mode import EasingBakeMode
 from osbtk.models.easing.easing_segment import EasingSegment
 from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.easing.osb_easing import OsbEasing

@@ -232,6 +232,8 @@ export * from './scene/DimensionKind';
 export * from './easing/Easing';
 export * from './api/easing/EasingAmplifyBezierRequest';
 export * from './api/easing/EasingAmplifyEasingRequest';
+export * from './easing/EasingBake';
+export * from './easing/EasingBakeMode';
 export * from './api/easing/EasingBezierValueRequest';
 export * from './api/easing/EasingBlendEasingRequest';
 export * from './api/easing/EasingComposeEasingRequest';

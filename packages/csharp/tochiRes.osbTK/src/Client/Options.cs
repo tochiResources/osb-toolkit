@@ -8295,6 +8295,11 @@ public sealed class GenerateFilterCreateOptions
 public sealed class GenerateOptionsCreateOptions
 {
     /// <summary>
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
+
+    /// <summary>
     /// Easing intensities, from `Generator.createEasingIntensity`.
     /// </summary>
     public List<EasingIntensity> EasingIntensities { get; set; }
@@ -8354,20 +8359,32 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, List<EasingIntensity> EasingIntensities)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.EasingBake = EasingBake;
         this.EasingIntensities = EasingIntensities;
     }
 
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.EasingBake = EasingBake;
         this.EasingIntensities = EasingIntensities;
         this.Exclude = Exclude;
     }
@@ -8375,10 +8392,11 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.EasingBake = EasingBake;
         this.EasingIntensities = EasingIntensities;
         this.Exclude = Exclude;
         this.Include = Include;
@@ -8387,10 +8405,11 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.EasingBake = EasingBake;
         this.EasingIntensities = EasingIntensities;
         this.Exclude = Exclude;
         this.Include = Include;
@@ -8400,10 +8419,11 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops, List<CommandOffset> Offsets)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops, List<CommandOffset> Offsets)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.EasingBake = EasingBake;
         this.EasingIntensities = EasingIntensities;
         this.Exclude = Exclude;
         this.Include = Include;
@@ -21783,6 +21803,11 @@ public sealed class OptimizeOsuOptions
 public sealed class OptimizeReduceCommandsOptions
 {
     /// <summary>
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
+
+    /// <summary>
     /// The per-kind sampling (the generate defaults when absent).
     /// </summary>
     public CommandSampling Sampling { get; set; }
@@ -21813,18 +21838,29 @@ public sealed class OptimizeReduceCommandsOptions
     /// <summary>
     /// Initializes a new instance of OptimizeReduceCommandsOptions with positional values.
     /// </summary>
-    public OptimizeReduceCommandsOptions(Storyboard Storyboard, CommandSampling Sampling)
+    public OptimizeReduceCommandsOptions(Storyboard Storyboard, EasingBake EasingBake)
     {
         this.Storyboard = Storyboard;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeReduceCommandsOptions with positional values.
+    /// </summary>
+    public OptimizeReduceCommandsOptions(Storyboard Storyboard, EasingBake EasingBake, CommandSampling Sampling)
+    {
+        this.Storyboard = Storyboard;
+        this.EasingBake = EasingBake;
         this.Sampling = Sampling;
     }
 
     /// <summary>
     /// Initializes a new instance of OptimizeReduceCommandsOptions with positional values.
     /// </summary>
-    public OptimizeReduceCommandsOptions(Storyboard Storyboard, CommandSampling Sampling, double? TimeStep)
+    public OptimizeReduceCommandsOptions(Storyboard Storyboard, EasingBake EasingBake, CommandSampling Sampling, double? TimeStep)
     {
         this.Storyboard = Storyboard;
+        this.EasingBake = EasingBake;
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
     }
@@ -21835,6 +21871,11 @@ public sealed class OptimizeReduceCommandsOptions
 /// </summary>
 public sealed class OptimizeReduceKeyframesOptions
 {
+    /// <summary>
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
+
     /// <summary>
     /// The keyframes (any number of value components).
     /// </summary>
@@ -21861,9 +21902,19 @@ public sealed class OptimizeReduceKeyframesOptions
     /// <summary>
     /// Initializes a new instance of OptimizeReduceKeyframesOptions with positional values.
     /// </summary>
-    public OptimizeReduceKeyframesOptions(List<ChannelKeyframe> Keyframes, KeyframeSampling Sampling)
+    public OptimizeReduceKeyframesOptions(List<ChannelKeyframe> Keyframes, EasingBake EasingBake)
     {
         this.Keyframes = Keyframes;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeReduceKeyframesOptions with positional values.
+    /// </summary>
+    public OptimizeReduceKeyframesOptions(List<ChannelKeyframe> Keyframes, EasingBake EasingBake, KeyframeSampling Sampling)
+    {
+        this.Keyframes = Keyframes;
+        this.EasingBake = EasingBake;
         this.Sampling = Sampling;
     }
 }
@@ -21920,6 +21971,11 @@ public sealed class OptimizeRequestOptions
 public sealed class OptimizeSmoothKeyframesOptions
 {
     /// <summary>
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
+
+    /// <summary>
     /// The keyframes (any number of value components).
     /// </summary>
     public List<ChannelKeyframe> Keyframes { get; set; }
@@ -21945,9 +22001,19 @@ public sealed class OptimizeSmoothKeyframesOptions
     /// <summary>
     /// Initializes a new instance of OptimizeSmoothKeyframesOptions with positional values.
     /// </summary>
-    public OptimizeSmoothKeyframesOptions(List<ChannelKeyframe> Keyframes, MotionSmoothing Smoothing)
+    public OptimizeSmoothKeyframesOptions(List<ChannelKeyframe> Keyframes, EasingBake EasingBake)
     {
         this.Keyframes = Keyframes;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeSmoothKeyframesOptions with positional values.
+    /// </summary>
+    public OptimizeSmoothKeyframesOptions(List<ChannelKeyframe> Keyframes, EasingBake EasingBake, MotionSmoothing Smoothing)
+    {
+        this.Keyframes = Keyframes;
+        this.EasingBake = EasingBake;
         this.Smoothing = Smoothing;
     }
 }
@@ -23334,6 +23400,11 @@ public sealed class SamplingColorOptions
     public int? Decimals { get; set; }
 
     /// <summary>
+    /// Converts easings into sampled linear commands (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
+
+    /// <summary>
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     /// </summary>
     public double? EndThreshold { get; set; }
@@ -23416,24 +23487,38 @@ public sealed class SamplingColorOptions
     /// <summary>
     /// Initializes a new instance of SamplingColorOptions with positional values.
     /// </summary>
-    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingColorOptions with positional values.
+    /// </summary>
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of SamplingColorOptions with positional values.
     /// </summary>
-    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ColorSampling Sampling)
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ColorSampling Sampling)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
     }
@@ -23441,12 +23526,13 @@ public sealed class SamplingColorOptions
     /// <summary>
     /// Initializes a new instance of SamplingColorOptions with positional values.
     /// </summary>
-    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ColorSampling Sampling, MotionSmoothing Smoothing)
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ColorSampling Sampling, MotionSmoothing Smoothing)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23455,12 +23541,13 @@ public sealed class SamplingColorOptions
     /// <summary>
     /// Initializes a new instance of SamplingColorOptions with positional values.
     /// </summary>
-    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ColorSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ColorSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23470,12 +23557,13 @@ public sealed class SamplingColorOptions
     /// <summary>
     /// Initializes a new instance of SamplingColorOptions with positional values.
     /// </summary>
-    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ColorSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ColorSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23498,6 +23586,11 @@ public sealed class SamplingFadeOptions
     /// Decimal places each value is rounded to.
     /// </summary>
     public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Converts easings into sampled linear commands (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
 
     /// <summary>
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
@@ -23582,24 +23675,38 @@ public sealed class SamplingFadeOptions
     /// <summary>
     /// Initializes a new instance of SamplingFadeOptions with positional values.
     /// </summary>
-    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingFadeOptions with positional values.
+    /// </summary>
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of SamplingFadeOptions with positional values.
     /// </summary>
-    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, FadeSampling Sampling)
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Sampling)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
     }
@@ -23607,12 +23714,13 @@ public sealed class SamplingFadeOptions
     /// <summary>
     /// Initializes a new instance of SamplingFadeOptions with positional values.
     /// </summary>
-    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, FadeSampling Sampling, MotionSmoothing Smoothing)
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Sampling, MotionSmoothing Smoothing)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23621,12 +23729,13 @@ public sealed class SamplingFadeOptions
     /// <summary>
     /// Initializes a new instance of SamplingFadeOptions with positional values.
     /// </summary>
-    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, FadeSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23636,12 +23745,13 @@ public sealed class SamplingFadeOptions
     /// <summary>
     /// Initializes a new instance of SamplingFadeOptions with positional values.
     /// </summary>
-    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, FadeSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23664,6 +23774,11 @@ public sealed class SamplingMoveOptions
     /// Decimal places each value is rounded to.
     /// </summary>
     public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Converts easings into sampled linear commands (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
 
     /// <summary>
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
@@ -23748,24 +23863,38 @@ public sealed class SamplingMoveOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveOptions with positional values.
     /// </summary>
-    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveOptions with positional values.
+    /// </summary>
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of SamplingMoveOptions with positional values.
     /// </summary>
-    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveSampling Sampling)
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveSampling Sampling)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
     }
@@ -23773,12 +23902,13 @@ public sealed class SamplingMoveOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveOptions with positional values.
     /// </summary>
-    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveSampling Sampling, MotionSmoothing Smoothing)
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveSampling Sampling, MotionSmoothing Smoothing)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23787,12 +23917,13 @@ public sealed class SamplingMoveOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveOptions with positional values.
     /// </summary>
-    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23802,12 +23933,13 @@ public sealed class SamplingMoveOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveOptions with positional values.
     /// </summary>
-    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23830,6 +23962,11 @@ public sealed class SamplingMoveXOptions
     /// Decimal places each value is rounded to.
     /// </summary>
     public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Converts easings into sampled linear commands (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
 
     /// <summary>
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
@@ -23914,24 +24051,38 @@ public sealed class SamplingMoveXOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveXOptions with positional values.
     /// </summary>
-    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveXOptions with positional values.
+    /// </summary>
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of SamplingMoveXOptions with positional values.
     /// </summary>
-    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveXSampling Sampling)
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveXSampling Sampling)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
     }
@@ -23939,12 +24090,13 @@ public sealed class SamplingMoveXOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveXOptions with positional values.
     /// </summary>
-    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveXSampling Sampling, MotionSmoothing Smoothing)
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveXSampling Sampling, MotionSmoothing Smoothing)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23953,12 +24105,13 @@ public sealed class SamplingMoveXOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveXOptions with positional values.
     /// </summary>
-    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveXSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveXSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23968,12 +24121,13 @@ public sealed class SamplingMoveXOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveXOptions with positional values.
     /// </summary>
-    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveXSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveXSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -23996,6 +24150,11 @@ public sealed class SamplingMoveYOptions
     /// Decimal places each value is rounded to.
     /// </summary>
     public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Converts easings into sampled linear commands (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
 
     /// <summary>
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
@@ -24080,24 +24239,38 @@ public sealed class SamplingMoveYOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveYOptions with positional values.
     /// </summary>
-    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveYOptions with positional values.
+    /// </summary>
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of SamplingMoveYOptions with positional values.
     /// </summary>
-    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveYSampling Sampling)
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveYSampling Sampling)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
     }
@@ -24105,12 +24278,13 @@ public sealed class SamplingMoveYOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveYOptions with positional values.
     /// </summary>
-    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveYSampling Sampling, MotionSmoothing Smoothing)
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveYSampling Sampling, MotionSmoothing Smoothing)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -24119,12 +24293,13 @@ public sealed class SamplingMoveYOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveYOptions with positional values.
     /// </summary>
-    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveYSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveYSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -24134,12 +24309,13 @@ public sealed class SamplingMoveYOptions
     /// <summary>
     /// Initializes a new instance of SamplingMoveYOptions with positional values.
     /// </summary>
-    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveYSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, MoveYSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -24167,6 +24343,11 @@ public sealed class SamplingOptions
     /// The default decimal places for every kind.
     /// </summary>
     public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
 
     /// <summary>
     /// The default end threshold (ms before the last keyframe kept as sampled).
@@ -24279,24 +24460,38 @@ public sealed class SamplingOptions
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Fade)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Fade = Fade;
     }
@@ -24304,12 +24499,13 @@ public sealed class SamplingOptions
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Fade, MoveSampling Move)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Fade = Fade;
         this.Move = Move;
@@ -24318,12 +24514,13 @@ public sealed class SamplingOptions
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Fade = Fade;
         this.Move = Move;
@@ -24333,12 +24530,13 @@ public sealed class SamplingOptions
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Fade = Fade;
         this.Move = Move;
@@ -24349,12 +24547,13 @@ public sealed class SamplingOptions
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Fade = Fade;
         this.Move = Move;
@@ -24366,12 +24565,13 @@ public sealed class SamplingOptions
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Fade = Fade;
         this.Move = Move;
@@ -24384,12 +24584,13 @@ public sealed class SamplingOptions
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Fade = Fade;
         this.Move = Move;
@@ -24403,12 +24604,13 @@ public sealed class SamplingOptions
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale, ScaleVecSampling ScaleVec)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale, ScaleVecSampling ScaleVec)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Fade = Fade;
         this.Move = Move;
@@ -24423,12 +24625,13 @@ public sealed class SamplingOptions
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale, ScaleVecSampling ScaleVec, MotionSmoothing Smoothing)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale, ScaleVecSampling ScaleVec, MotionSmoothing Smoothing)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Fade = Fade;
         this.Move = Move;
@@ -24444,12 +24647,13 @@ public sealed class SamplingOptions
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale, ScaleVecSampling ScaleVec, MotionSmoothing Smoothing, double? StartThreshold)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale, ScaleVecSampling ScaleVec, MotionSmoothing Smoothing, double? StartThreshold)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Fade = Fade;
         this.Move = Move;
@@ -24466,12 +24670,13 @@ public sealed class SamplingOptions
     /// <summary>
     /// Initializes a new instance of SamplingOptions with positional values.
     /// </summary>
-    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale, ScaleVecSampling ScaleVec, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, EasingBake EasingBake, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale, ScaleVecSampling ScaleVec, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
     {
         this.Algorithm = Algorithm;
         this.TimeStep = TimeStep;
         this.Color = Color;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Fade = Fade;
         this.Move = Move;
@@ -24501,6 +24706,11 @@ public sealed class SamplingRotateOptions
     /// Decimal places each value is rounded to.
     /// </summary>
     public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Converts easings into sampled linear commands (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
 
     /// <summary>
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
@@ -24585,24 +24795,38 @@ public sealed class SamplingRotateOptions
     /// <summary>
     /// Initializes a new instance of SamplingRotateOptions with positional values.
     /// </summary>
-    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingRotateOptions with positional values.
+    /// </summary>
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of SamplingRotateOptions with positional values.
     /// </summary>
-    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, RotateSampling Sampling)
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, RotateSampling Sampling)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
     }
@@ -24610,12 +24834,13 @@ public sealed class SamplingRotateOptions
     /// <summary>
     /// Initializes a new instance of SamplingRotateOptions with positional values.
     /// </summary>
-    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, RotateSampling Sampling, MotionSmoothing Smoothing)
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, RotateSampling Sampling, MotionSmoothing Smoothing)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -24624,12 +24849,13 @@ public sealed class SamplingRotateOptions
     /// <summary>
     /// Initializes a new instance of SamplingRotateOptions with positional values.
     /// </summary>
-    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, RotateSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, RotateSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -24639,12 +24865,13 @@ public sealed class SamplingRotateOptions
     /// <summary>
     /// Initializes a new instance of SamplingRotateOptions with positional values.
     /// </summary>
-    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, RotateSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, RotateSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -24667,6 +24894,11 @@ public sealed class SamplingScaleOptions
     /// Decimal places each value is rounded to.
     /// </summary>
     public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Converts easings into sampled linear commands (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
 
     /// <summary>
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
@@ -24751,24 +24983,38 @@ public sealed class SamplingScaleOptions
     /// <summary>
     /// Initializes a new instance of SamplingScaleOptions with positional values.
     /// </summary>
-    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleOptions with positional values.
+    /// </summary>
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of SamplingScaleOptions with positional values.
     /// </summary>
-    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleSampling Sampling)
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ScaleSampling Sampling)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
     }
@@ -24776,12 +25022,13 @@ public sealed class SamplingScaleOptions
     /// <summary>
     /// Initializes a new instance of SamplingScaleOptions with positional values.
     /// </summary>
-    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleSampling Sampling, MotionSmoothing Smoothing)
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ScaleSampling Sampling, MotionSmoothing Smoothing)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -24790,12 +25037,13 @@ public sealed class SamplingScaleOptions
     /// <summary>
     /// Initializes a new instance of SamplingScaleOptions with positional values.
     /// </summary>
-    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ScaleSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -24805,12 +25053,13 @@ public sealed class SamplingScaleOptions
     /// <summary>
     /// Initializes a new instance of SamplingScaleOptions with positional values.
     /// </summary>
-    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ScaleSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -24833,6 +25082,11 @@ public sealed class SamplingScaleVecOptions
     /// Decimal places each value is rounded to.
     /// </summary>
     public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Converts easings into sampled linear commands (disabled by default).
+    /// </summary>
+    public EasingBake EasingBake { get; set; }
 
     /// <summary>
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
@@ -24917,24 +25171,38 @@ public sealed class SamplingScaleVecOptions
     /// <summary>
     /// Initializes a new instance of SamplingScaleVecOptions with positional values.
     /// </summary>
-    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleVecOptions with positional values.
+    /// </summary>
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of SamplingScaleVecOptions with positional values.
     /// </summary>
-    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleVecSampling Sampling)
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ScaleVecSampling Sampling)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
     }
@@ -24942,12 +25210,13 @@ public sealed class SamplingScaleVecOptions
     /// <summary>
     /// Initializes a new instance of SamplingScaleVecOptions with positional values.
     /// </summary>
-    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleVecSampling Sampling, MotionSmoothing Smoothing)
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ScaleVecSampling Sampling, MotionSmoothing Smoothing)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -24956,12 +25225,13 @@ public sealed class SamplingScaleVecOptions
     /// <summary>
     /// Initializes a new instance of SamplingScaleVecOptions with positional values.
     /// </summary>
-    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleVecSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ScaleVecSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;
@@ -24971,12 +25241,13 @@ public sealed class SamplingScaleVecOptions
     /// <summary>
     /// Initializes a new instance of SamplingScaleVecOptions with positional values.
     /// </summary>
-    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleVecSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, EasingBake EasingBake, double? EndThreshold, ScaleVecSampling Sampling, MotionSmoothing Smoothing, double? StartThreshold, double? Threshold)
     {
         this.Algorithm = Algorithm;
         this.Tolerance = Tolerance;
         this.TimeStep = TimeStep;
         this.Decimals = Decimals;
+        this.EasingBake = EasingBake;
         this.EndThreshold = EndThreshold;
         this.Sampling = Sampling;
         this.Smoothing = Smoothing;

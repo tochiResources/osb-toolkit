@@ -21,6 +21,7 @@ from osbtk.models.storyboard.command_sampling import CommandSampling
 from osbtk.models.beatmap.control_point import ControlPoint
 from osbtk.models.api.beatmap.control_point_create_request import ControlPointCreateRequest
 from osbtk.models.api.beatmap.control_points_result import ControlPointsResult
+from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.storyboard.easing_intensity import EasingIntensity
 from osbtk.models.api.storyboard.easing_intensity_create_request import EasingIntensityCreateRequest
 from osbtk.models.storyboard.fade_sampling import FadeSampling
@@ -645,7 +646,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_sampling(self, algorithm: Optional[SamplingAlgorithm], timeStep: Optional[float], *, color: Optional[ColorSampling] = None, decimals: Optional[int] = None, endThreshold: Optional[float] = None, fade: Optional[FadeSampling] = None, move: Optional[MoveSampling] = None, moveX: Optional[MoveXSampling] = None, moveY: Optional[MoveYSampling] = None, rotate: Optional[RotateSampling] = None, sampling: Optional[CommandSampling] = None, scale: Optional[ScaleSampling] = None, scaleVec: Optional[ScaleVecSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+    def configure_sampling(self, algorithm: Optional[SamplingAlgorithm], timeStep: Optional[float], *, color: Optional[ColorSampling] = None, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, fade: Optional[FadeSampling] = None, move: Optional[MoveSampling] = None, moveX: Optional[MoveXSampling] = None, moveY: Optional[MoveYSampling] = None, rotate: Optional[RotateSampling] = None, sampling: Optional[CommandSampling] = None, scale: Optional[ScaleSampling] = None, scaleVec: Optional[ScaleVecSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
         """Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
 
         Args:
@@ -727,7 +728,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_sampling_color(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ColorSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+    def configure_sampling_color(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[ColorSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
         """Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
 
         Args:
@@ -810,7 +811,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_sampling_fade(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[FadeSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+    def configure_sampling_fade(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[FadeSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
         """Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
 
         Args:
@@ -893,7 +894,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_sampling_move(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+    def configure_sampling_move(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
         """Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
 
         Args:
@@ -976,7 +977,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveXSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+    def configure_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveXSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
         """Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
 
         Args:
@@ -1059,7 +1060,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveYSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+    def configure_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveYSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
         """Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
 
         Args:
@@ -1142,7 +1143,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[RotateSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+    def configure_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[RotateSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
         """Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
 
         Args:
@@ -1225,7 +1226,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_sampling_scale(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+    def configure_sampling_scale(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
         """Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
 
         Args:
@@ -1308,7 +1309,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleVecSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+    def configure_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleVecSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
         """Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
 
         Args:
@@ -1857,7 +1858,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float], *, easingIntensities: Optional[List[EasingIntensity]] = None, exclude: Optional[GenerateFilter] = None, include: Optional[GenerateFilter] = None, loops: Optional[List[CommandLoop]] = None, offsets: Optional[List[CommandOffset]] = None) -> GenerateOptions:
+    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float], *, easingBake: Optional[EasingBake] = None, easingIntensities: Optional[List[EasingIntensity]] = None, exclude: Optional[GenerateFilter] = None, include: Optional[GenerateFilter] = None, loops: Optional[List[CommandLoop]] = None, offsets: Optional[List[CommandOffset]] = None) -> GenerateOptions:
         """Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
 
         Args:
@@ -2237,7 +2238,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_sampling(self, algorithm: Optional[SamplingAlgorithm], timeStep: Optional[float], *, color: Optional[ColorSampling] = None, decimals: Optional[int] = None, endThreshold: Optional[float] = None, fade: Optional[FadeSampling] = None, move: Optional[MoveSampling] = None, moveX: Optional[MoveXSampling] = None, moveY: Optional[MoveYSampling] = None, rotate: Optional[RotateSampling] = None, sampling: Optional[CommandSampling] = None, scale: Optional[ScaleSampling] = None, scaleVec: Optional[ScaleVecSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+    def create_sampling(self, algorithm: Optional[SamplingAlgorithm], timeStep: Optional[float], *, color: Optional[ColorSampling] = None, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, fade: Optional[FadeSampling] = None, move: Optional[MoveSampling] = None, moveX: Optional[MoveXSampling] = None, moveY: Optional[MoveYSampling] = None, rotate: Optional[RotateSampling] = None, sampling: Optional[CommandSampling] = None, scale: Optional[ScaleSampling] = None, scaleVec: Optional[ScaleVecSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
         """Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
 
         Args:
@@ -2319,7 +2320,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_sampling_color(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ColorSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> ColorSampling:
+    def create_sampling_color(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[ColorSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> ColorSampling:
         """Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
 
         Args:
@@ -2402,7 +2403,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_sampling_fade(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[FadeSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> FadeSampling:
+    def create_sampling_fade(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[FadeSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> FadeSampling:
         """Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
 
         Args:
@@ -2485,7 +2486,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_sampling_move(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> MoveSampling:
+    def create_sampling_move(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> MoveSampling:
         """Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
 
         Args:
@@ -2568,7 +2569,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveXSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> MoveXSampling:
+    def create_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveXSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> MoveXSampling:
         """Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
 
         Args:
@@ -2651,7 +2652,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveYSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> MoveYSampling:
+    def create_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveYSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> MoveYSampling:
         """Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
 
         Args:
@@ -2734,7 +2735,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[RotateSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> RotateSampling:
+    def create_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[RotateSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> RotateSampling:
         """Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
 
         Args:
@@ -2817,7 +2818,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_sampling_scale(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> ScaleSampling:
+    def create_sampling_scale(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> ScaleSampling:
         """Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
 
         Args:
@@ -2900,7 +2901,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleVecSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> ScaleVecSampling:
+    def create_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, easingBake: Optional[EasingBake] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleVecSampling] = None, smoothing: Optional[MotionSmoothing] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> ScaleVecSampling:
         """Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
 
         Args:

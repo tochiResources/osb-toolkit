@@ -146,6 +146,13 @@ export interface ApiNode2dAPIAdditiveRequest {
     node2dToggleCommandRequest: Node2dToggleCommandRequest;
 }
 
+export interface ApiNode2dAPIAdditiveEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIAnchorRequest {
     /**
      * 
@@ -160,6 +167,13 @@ export interface ApiNode2dAPIAnchorAtRequest {
     object2dTimeRequest: Object2dTimeRequest;
 }
 
+export interface ApiNode2dAPIAnchorEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIAnchorXRequest {
     /**
      * 
@@ -167,11 +181,25 @@ export interface ApiNode2dAPIAnchorXRequest {
     node2dScalarCommandRequest: Node2dScalarCommandRequest;
 }
 
+export interface ApiNode2dAPIAnchorXEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIAnchorYRequest {
     /**
      * 
      */
     node2dScalarCommandRequest: Node2dScalarCommandRequest;
+}
+
+export interface ApiNode2dAPIAnchorYEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
 }
 
 export interface ApiNode2dAPIClearAllCommandsRequest {
@@ -230,11 +258,25 @@ export interface ApiNode2dAPIFlipHRequest {
     node2dToggleCommandRequest: Node2dToggleCommandRequest;
 }
 
+export interface ApiNode2dAPIFlipHEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIFlipVRequest {
     /**
      * 
      */
     node2dToggleCommandRequest: Node2dToggleCommandRequest;
+}
+
+export interface ApiNode2dAPIFlipVEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
 }
 
 export interface ApiNode2dAPIInScreenBoundsRequest {
@@ -258,6 +300,13 @@ export interface ApiNode2dAPIMoveRequest {
     node2dVectorCommandRequest: Node2dVectorCommandRequest;
 }
 
+export interface ApiNode2dAPIMoveEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIMoveXRequest {
     /**
      * 
@@ -265,11 +314,25 @@ export interface ApiNode2dAPIMoveXRequest {
     node2dScalarCommandRequest: Node2dScalarCommandRequest;
 }
 
+export interface ApiNode2dAPIMoveXEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIMoveYRequest {
     /**
      * 
      */
     node2dScalarCommandRequest: Node2dScalarCommandRequest;
+}
+
+export interface ApiNode2dAPIMoveYEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
 }
 
 export interface ApiNode2dAPIOrientationRequest {
@@ -286,11 +349,25 @@ export interface ApiNode2dAPIOrientationAtRequest {
     object2dTimeRequest: Object2dTimeRequest;
 }
 
+export interface ApiNode2dAPIOrientationEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIParameterRequest {
     /**
      * 
      */
     node2dParameterCommandRequest: Node2dParameterCommandRequest;
+}
+
+export interface ApiNode2dAPIParameterEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
 }
 
 export interface ApiNode2dAPIPositionAtRequest {
@@ -307,6 +384,13 @@ export interface ApiNode2dAPIRotateRequest {
     node2dScalarCommandRequest: Node2dScalarCommandRequest;
 }
 
+export interface ApiNode2dAPIRotateEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIRotateXRequest {
     /**
      * 
@@ -314,11 +398,25 @@ export interface ApiNode2dAPIRotateXRequest {
     node2dScalarCommandRequest: Node2dScalarCommandRequest;
 }
 
+export interface ApiNode2dAPIRotateXEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIRotateYRequest {
     /**
      * 
      */
     node2dScalarCommandRequest: Node2dScalarCommandRequest;
+}
+
+export interface ApiNode2dAPIRotateYEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
 }
 
 export interface ApiNode2dAPIRotationAtRequest {
@@ -342,11 +440,25 @@ export interface ApiNode2dAPIScaleAtRequest {
     object2dTimeRequest: Object2dTimeRequest;
 }
 
+export interface ApiNode2dAPIScaleEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIScaleVecRequest {
     /**
      * 
      */
     node2dVectorCommandRequest: Node2dVectorCommandRequest;
+}
+
+export interface ApiNode2dAPIScaleVecEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
 }
 
 export interface ApiNode2dAPIScaleXRequest {
@@ -356,11 +468,25 @@ export interface ApiNode2dAPIScaleXRequest {
     node2dScalarCommandRequest: Node2dScalarCommandRequest;
 }
 
+export interface ApiNode2dAPIScaleXEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIScaleYRequest {
     /**
      * 
      */
     node2dScalarCommandRequest: Node2dScalarCommandRequest;
+}
+
+export interface ApiNode2dAPIScaleYEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
 }
 
 export interface ApiNode2dAPISetNameRequest {
@@ -474,6 +600,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for additiveEasingAt without sending the request
+     */
+    protected async _additiveEasingAtRequestOpts(requestParameters: ApiNode2dAPIAdditiveEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling additiveEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.additiveEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     */
+    protected async _additiveEasingAtRaw(requestParameters: ApiNode2dAPIAdditiveEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._additiveEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     */
+    async additiveEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._additiveEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for anchor without sending the request
      */
     protected async _anchorRequestOpts(requestParameters: ApiNode2dAPIAnchorRequest): Promise<runtime.RequestOpts> {
@@ -572,6 +747,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for anchorEasingAt without sending the request
+     */
+    protected async _anchorEasingAtRequestOpts(requestParameters: ApiNode2dAPIAnchorEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling anchorEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.anchorEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     */
+    protected async _anchorEasingAtRaw(requestParameters: ApiNode2dAPIAnchorEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._anchorEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     */
+    async anchorEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._anchorEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for anchorX without sending the request
      */
     protected async _anchorXRequestOpts(requestParameters: ApiNode2dAPIAnchorXRequest): Promise<runtime.RequestOpts> {
@@ -621,6 +845,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for anchorXEasingAt without sending the request
+     */
+    protected async _anchorXEasingAtRequestOpts(requestParameters: ApiNode2dAPIAnchorXEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling anchorXEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.anchorXEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     */
+    protected async _anchorXEasingAtRaw(requestParameters: ApiNode2dAPIAnchorXEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._anchorXEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     */
+    async anchorXEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._anchorXEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for anchorY without sending the request
      */
     protected async _anchorYRequestOpts(requestParameters: ApiNode2dAPIAnchorYRequest): Promise<runtime.RequestOpts> {
@@ -666,6 +939,55 @@ export class Node2dAPI extends runtime.BaseAPI {
      */
     async anchorY(node2dScalarCommandRequest: Node2dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._anchorYRaw({ node2dScalarCommandRequest: node2dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorYEasingAt without sending the request
+     */
+    protected async _anchorYEasingAtRequestOpts(requestParameters: ApiNode2dAPIAnchorYEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling anchorYEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.anchorYEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     */
+    protected async _anchorYEasingAtRaw(requestParameters: ApiNode2dAPIAnchorYEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._anchorYEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     */
+    async anchorYEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._anchorYEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1062,6 +1384,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for flipHEasingAt without sending the request
+     */
+    protected async _flipHEasingAtRequestOpts(requestParameters: ApiNode2dAPIFlipHEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling flipHEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.flipHEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     */
+    protected async _flipHEasingAtRaw(requestParameters: ApiNode2dAPIFlipHEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._flipHEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     */
+    async flipHEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._flipHEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for flipV without sending the request
      */
     protected async _flipVRequestOpts(requestParameters: ApiNode2dAPIFlipVRequest): Promise<runtime.RequestOpts> {
@@ -1107,6 +1478,55 @@ export class Node2dAPI extends runtime.BaseAPI {
      */
     async flipV(node2dToggleCommandRequest: Node2dToggleCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._flipVRaw({ node2dToggleCommandRequest: node2dToggleCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for flipVEasingAt without sending the request
+     */
+    protected async _flipVEasingAtRequestOpts(requestParameters: ApiNode2dAPIFlipVEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling flipVEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.flipVEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     */
+    protected async _flipVEasingAtRaw(requestParameters: ApiNode2dAPIFlipVEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._flipVEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     */
+    async flipVEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._flipVEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1258,6 +1678,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for moveEasingAt without sending the request
+     */
+    protected async _moveEasingAtRequestOpts(requestParameters: ApiNode2dAPIMoveEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling moveEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.moveEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     */
+    protected async _moveEasingAtRaw(requestParameters: ApiNode2dAPIMoveEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._moveEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     */
+    async moveEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._moveEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for moveX without sending the request
      */
     protected async _moveXRequestOpts(requestParameters: ApiNode2dAPIMoveXRequest): Promise<runtime.RequestOpts> {
@@ -1307,6 +1776,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for moveXEasingAt without sending the request
+     */
+    protected async _moveXEasingAtRequestOpts(requestParameters: ApiNode2dAPIMoveXEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling moveXEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.moveXEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     */
+    protected async _moveXEasingAtRaw(requestParameters: ApiNode2dAPIMoveXEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._moveXEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     */
+    async moveXEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._moveXEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for moveY without sending the request
      */
     protected async _moveYRequestOpts(requestParameters: ApiNode2dAPIMoveYRequest): Promise<runtime.RequestOpts> {
@@ -1352,6 +1870,55 @@ export class Node2dAPI extends runtime.BaseAPI {
      */
     async moveY(node2dScalarCommandRequest: Node2dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._moveYRaw({ node2dScalarCommandRequest: node2dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for moveYEasingAt without sending the request
+     */
+    protected async _moveYEasingAtRequestOpts(requestParameters: ApiNode2dAPIMoveYEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling moveYEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.moveYEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     */
+    protected async _moveYEasingAtRaw(requestParameters: ApiNode2dAPIMoveYEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._moveYEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     */
+    async moveYEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._moveYEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1454,6 +2021,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for orientationEasingAt without sending the request
+     */
+    protected async _orientationEasingAtRequestOpts(requestParameters: ApiNode2dAPIOrientationEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling orientationEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.orientationEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     */
+    protected async _orientationEasingAtRaw(requestParameters: ApiNode2dAPIOrientationEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._orientationEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     */
+    async orientationEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._orientationEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for parameter without sending the request
      */
     protected async _parameterRequestOpts(requestParameters: ApiNode2dAPIParameterRequest): Promise<runtime.RequestOpts> {
@@ -1499,6 +2115,55 @@ export class Node2dAPI extends runtime.BaseAPI {
      */
     async parameter(node2dParameterCommandRequest: Node2dParameterCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._parameterRaw({ node2dParameterCommandRequest: node2dParameterCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for parameterEasingAt without sending the request
+     */
+    protected async _parameterEasingAtRequestOpts(requestParameters: ApiNode2dAPIParameterEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling parameterEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.parameterEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     */
+    protected async _parameterEasingAtRaw(requestParameters: ApiNode2dAPIParameterEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._parameterEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     */
+    async parameterEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._parameterEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1601,6 +2266,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for rotateEasingAt without sending the request
+     */
+    protected async _rotateEasingAtRequestOpts(requestParameters: ApiNode2dAPIRotateEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling rotateEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.rotateEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     */
+    protected async _rotateEasingAtRaw(requestParameters: ApiNode2dAPIRotateEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotateEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     */
+    async rotateEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotateEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for rotateX without sending the request
      */
     protected async _rotateXRequestOpts(requestParameters: ApiNode2dAPIRotateXRequest): Promise<runtime.RequestOpts> {
@@ -1650,6 +2364,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for rotateXEasingAt without sending the request
+     */
+    protected async _rotateXEasingAtRequestOpts(requestParameters: ApiNode2dAPIRotateXEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling rotateXEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.rotateXEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     */
+    protected async _rotateXEasingAtRaw(requestParameters: ApiNode2dAPIRotateXEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotateXEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     */
+    async rotateXEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotateXEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for rotateY without sending the request
      */
     protected async _rotateYRequestOpts(requestParameters: ApiNode2dAPIRotateYRequest): Promise<runtime.RequestOpts> {
@@ -1695,6 +2458,55 @@ export class Node2dAPI extends runtime.BaseAPI {
      */
     async rotateY(node2dScalarCommandRequest: Node2dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._rotateYRaw({ node2dScalarCommandRequest: node2dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotateYEasingAt without sending the request
+     */
+    protected async _rotateYEasingAtRequestOpts(requestParameters: ApiNode2dAPIRotateYEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling rotateYEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.rotateYEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     */
+    protected async _rotateYEasingAtRaw(requestParameters: ApiNode2dAPIRotateYEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotateYEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     */
+    async rotateYEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotateYEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1846,6 +2658,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for scaleEasingAt without sending the request
+     */
+    protected async _scaleEasingAtRequestOpts(requestParameters: ApiNode2dAPIScaleEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling scaleEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.scaleEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     */
+    protected async _scaleEasingAtRaw(requestParameters: ApiNode2dAPIScaleEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     */
+    async scaleEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for scaleVec without sending the request
      */
     protected async _scaleVecRequestOpts(requestParameters: ApiNode2dAPIScaleVecRequest): Promise<runtime.RequestOpts> {
@@ -1891,6 +2752,55 @@ export class Node2dAPI extends runtime.BaseAPI {
      */
     async scaleVec(node2dVectorCommandRequest: Node2dVectorCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._scaleVecRaw({ node2dVectorCommandRequest: node2dVectorCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleVecEasingAt without sending the request
+     */
+    protected async _scaleVecEasingAtRequestOpts(requestParameters: ApiNode2dAPIScaleVecEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling scaleVecEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.scaleVecEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     */
+    protected async _scaleVecEasingAtRaw(requestParameters: ApiNode2dAPIScaleVecEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleVecEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     */
+    async scaleVecEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleVecEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1944,6 +2854,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for scaleXEasingAt without sending the request
+     */
+    protected async _scaleXEasingAtRequestOpts(requestParameters: ApiNode2dAPIScaleXEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling scaleXEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.scaleXEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     */
+    protected async _scaleXEasingAtRaw(requestParameters: ApiNode2dAPIScaleXEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleXEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     */
+    async scaleXEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleXEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for scaleY without sending the request
      */
     protected async _scaleYRequestOpts(requestParameters: ApiNode2dAPIScaleYRequest): Promise<runtime.RequestOpts> {
@@ -1989,6 +2948,55 @@ export class Node2dAPI extends runtime.BaseAPI {
      */
     async scaleY(node2dScalarCommandRequest: Node2dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._scaleYRaw({ node2dScalarCommandRequest: node2dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleYEasingAt without sending the request
+     */
+    protected async _scaleYEasingAtRequestOpts(requestParameters: ApiNode2dAPIScaleYEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling scaleYEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.scaleYEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     */
+    protected async _scaleYEasingAtRaw(requestParameters: ApiNode2dAPIScaleYEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleYEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     */
+    async scaleYEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleYEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
         return await response.value();
     }
 

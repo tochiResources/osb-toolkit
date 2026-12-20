@@ -188,6 +188,13 @@ export interface ApiObject2dAPIColorAtRequest {
     object2dTimeRequest: Object2dTimeRequest;
 }
 
+export interface ApiObject2dAPIColorEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiObject2dAPIColorHsbRequest {
     /**
      * 
@@ -196,6 +203,13 @@ export interface ApiObject2dAPIColorHsbRequest {
 }
 
 export interface ApiObject2dAPIColorHsbAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
+export interface ApiObject2dAPIColorHsbEasingAtRequest {
     /**
      * 
      */
@@ -214,6 +228,13 @@ export interface ApiObject2dAPIFadeRequest {
      * 
      */
     object2dFadeRequest: Object2dFadeRequest;
+}
+
+export interface ApiObject2dAPIFadeEasingAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
 }
 
 export interface ApiObject2dAPIGetChildRequest {
@@ -740,6 +761,55 @@ export class Object2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for colorEasingAt without sending the request
+     */
+    protected async _colorEasingAtRequestOpts(requestParameters: ApiObject2dAPIColorEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling colorEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object2d.colorEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+     * Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+     */
+    protected async _colorEasingAtRaw(requestParameters: ApiObject2dAPIColorEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._colorEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+     * Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+     */
+    async colorEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._colorEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for colorHsb without sending the request
      */
     protected async _colorHsbRequestOpts(requestParameters: ApiObject2dAPIColorHsbRequest): Promise<runtime.RequestOpts> {
@@ -838,6 +908,55 @@ export class Object2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for colorHsbEasingAt without sending the request
+     */
+    protected async _colorHsbEasingAtRequestOpts(requestParameters: ApiObject2dAPIColorHsbEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling colorHsbEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object2d.colorHsbEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+     */
+    protected async _colorHsbEasingAtRaw(requestParameters: ApiObject2dAPIColorHsbEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._colorHsbEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+     */
+    async colorHsbEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._colorHsbEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for configure without sending the request
      */
     protected async _configureRequestOpts(requestParameters: ApiObject2dAPIConfigureRequest): Promise<runtime.RequestOpts> {
@@ -932,6 +1051,55 @@ export class Object2dAPI extends runtime.BaseAPI {
      */
     async fade(object2dFadeRequest: Object2dFadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._fadeRaw({ object2dFadeRequest: object2dFadeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for fadeEasingAt without sending the request
+     */
+    protected async _fadeEasingAtRequestOpts(requestParameters: ApiObject2dAPIFadeEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling fadeEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object2d.fadeEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+     * Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+     */
+    protected async _fadeEasingAtRaw(requestParameters: ApiObject2dAPIFadeEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._fadeEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+     * Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+     */
+    async fadeEasingAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._fadeEasingAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
         return await response.value();
     }
 

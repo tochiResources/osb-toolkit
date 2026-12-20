@@ -80,6 +80,36 @@ public abstract class Sprite : IDisposable
     public int SpriteIndex => sprite;
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double AdditiveEasingAt(double time) =>
+        this.AdditiveEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double AdditiveEasingAt(SpriteTimeOptions options) => api.AdditiveEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double AnchorEasingAt(double time) =>
+        this.AnchorEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double AnchorEasingAt(SpriteTimeOptions options) => api.AnchorEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
     /// Remove all commands from the sprite and report whether any were cleared.
     /// </summary>
     /// <returns>Whether any commands were cleared</returns>
@@ -139,6 +169,36 @@ public abstract class Sprite : IDisposable
     /// <param name="options">Clear commands of one kind on a sprite, optionally within a time range.</param>
     /// <returns>Whether any commands were cleared</returns>
     public bool ClearCommands(SpriteClearCommandsOptions options) => api.ClearCommands(new Model.SpriteClearCommandsRequest(cleanCut: options.CleanCut, fromTime: options.FromTime, kind: options.Kind, layer: this.layer, sprite: this.sprite, toTime: options.ToTime)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double ColorEasingAt(double time) =>
+        this.ColorEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double ColorEasingAt(SpriteTimeOptions options) => api.ColorEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double ColorHsbEasingAt(double time) =>
+        this.ColorHsbEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double ColorHsbEasingAt(SpriteTimeOptions options) => api.ColorHsbEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
 
     /// <summary>
     /// Append a typed sprite command such as move, scale, fade or parameter.
@@ -232,6 +292,51 @@ public abstract class Sprite : IDisposable
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double FadeEasingAt(double time) =>
+        this.FadeEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double FadeEasingAt(SpriteTimeOptions options) => api.FadeEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double FlipHEasingAt(double time) =>
+        this.FlipHEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double FlipHEasingAt(SpriteTimeOptions options) => api.FlipHEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double FlipVEasingAt(double time) =>
+        this.FlipVEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double FlipVEasingAt(SpriteTimeOptions options) => api.FlipVEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
     /// Check whether the sprite's sampled bounds intersect the screen at a time.
     /// </summary>
     /// <param name="time">The sample time in milliseconds.</param>
@@ -281,6 +386,111 @@ public abstract class Sprite : IDisposable
     /// <param name="options">A sprite handle pair plus a sample time.</param>
     /// <returns>Whether any command is active at the time</returns>
     public bool IsActive(SpriteTimeOptions options) => api.IsActive(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double MoveEasingAt(double time) =>
+        this.MoveEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double MoveEasingAt(SpriteTimeOptions options) => api.MoveEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double MoveXEasingAt(double time) =>
+        this.MoveXEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double MoveXEasingAt(SpriteTimeOptions options) => api.MoveXEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double MoveYEasingAt(double time) =>
+        this.MoveYEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double MoveYEasingAt(SpriteTimeOptions options) => api.MoveYEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double ParameterEasingAt(double time) =>
+        this.ParameterEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double ParameterEasingAt(SpriteTimeOptions options) => api.ParameterEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double RotateEasingAt(double time) =>
+        this.RotateEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double RotateEasingAt(SpriteTimeOptions options) => api.RotateEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double ScaleEasingAt(double time) =>
+        this.ScaleEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double ScaleEasingAt(SpriteTimeOptions options) => api.ScaleEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double ScaleVecEasingAt(double time) =>
+        this.ScaleVecEasingAt(new SpriteTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The eased normalized progress at the requested time</returns>
+    public double ScaleVecEasingAt(SpriteTimeOptions options) => api.ScaleVecEasingAt(new Model.SpriteTimeRequest(layer: this.layer, sprite: this.sprite, time: options.Time)).Value;
 
     /// <summary>
     /// Set whether the sprite is excluded from storyboard output.

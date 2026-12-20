@@ -24,6 +24,16 @@ inline void Node3dBase::additive(double start_time, std::optional<double> end_ti
     Node3dBase::additive(positional_options);
 }
 
+inline double Node3dBase::additive_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.additiveEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::additive_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::additive_easing_at(positional_options);
+}
+
 inline void Node3dBase::anchor(const Node3dVectorCommandOptions& options) {
     detail::call(*library_, "Node3d.anchor", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -54,6 +64,16 @@ inline void Node3dBase::anchor(std::optional<sdk::EasingValue> easing, double st
     positional_options.start = start_anchor;
     positional_options.end = end_anchor;
     Node3dBase::anchor(positional_options);
+}
+
+inline double Node3dBase::anchor_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.anchorEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::anchor_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::anchor_easing_at(positional_options);
 }
 
 inline void Node3dBase::anchor_x(const Node3dScalarCommandOptions& options) {
@@ -88,6 +108,16 @@ inline void Node3dBase::anchor_x(std::optional<sdk::EasingValue> easing, double 
     Node3dBase::anchor_x(positional_options);
 }
 
+inline double Node3dBase::anchor_x_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.anchorXEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::anchor_x_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::anchor_x_easing_at(positional_options);
+}
+
 inline void Node3dBase::anchor_y(const Node3dScalarCommandOptions& options) {
     detail::call(*library_, "Node3d.anchorY", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -120,6 +150,16 @@ inline void Node3dBase::anchor_y(std::optional<sdk::EasingValue> easing, double 
     Node3dBase::anchor_y(positional_options);
 }
 
+inline double Node3dBase::anchor_y_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.anchorYEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::anchor_y_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::anchor_y_easing_at(positional_options);
+}
+
 inline void Node3dBase::anchor_z(const Node3dScalarCommandOptions& options) {
     detail::call(*library_, "Node3d.anchorZ", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -150,6 +190,16 @@ inline void Node3dBase::anchor_z(std::optional<sdk::EasingValue> easing, double 
     positional_options.start = start_anchor_z;
     positional_options.end = end_anchor_z;
     Node3dBase::anchor_z(positional_options);
+}
+
+inline double Node3dBase::anchor_z_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.anchorZEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::anchor_z_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::anchor_z_easing_at(positional_options);
 }
 
 inline bool Node3dBase::clear_all_commands(const Node3dClearOptions& options) {
@@ -261,6 +311,16 @@ inline void Node3dBase::flip_h(double start_time, std::optional<double> end_time
     Node3dBase::flip_h(positional_options);
 }
 
+inline double Node3dBase::flip_h_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.flipHEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::flip_h_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::flip_h_easing_at(positional_options);
+}
+
 inline void Node3dBase::flip_v(const Node3dToggleCommandOptions& options) {
     detail::call(*library_, "Node3d.flipV", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -277,6 +337,16 @@ inline void Node3dBase::flip_v(double start_time, std::optional<double> end_time
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
     Node3dBase::flip_v(positional_options);
+}
+
+inline double Node3dBase::flip_v_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.flipVEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::flip_v_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::flip_v_easing_at(positional_options);
 }
 
 inline bool Node3dBase::in_screen_bounds(const Node3dBoundsOptions& options) {
@@ -332,6 +402,16 @@ inline void Node3dBase::move(std::optional<sdk::EasingValue> easing, double star
     Node3dBase::move(positional_options);
 }
 
+inline double Node3dBase::move_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.moveEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::move_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::move_easing_at(positional_options);
+}
+
 inline void Node3dBase::move_x(const Node3dScalarCommandOptions& options) {
     detail::call(*library_, "Node3d.moveX", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -362,6 +442,16 @@ inline void Node3dBase::move_x(std::optional<sdk::EasingValue> easing, double st
     positional_options.start = start_x;
     positional_options.end = end_x;
     Node3dBase::move_x(positional_options);
+}
+
+inline double Node3dBase::move_x_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.moveXEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::move_x_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::move_x_easing_at(positional_options);
 }
 
 inline void Node3dBase::move_y(const Node3dScalarCommandOptions& options) {
@@ -396,6 +486,16 @@ inline void Node3dBase::move_y(std::optional<sdk::EasingValue> easing, double st
     Node3dBase::move_y(positional_options);
 }
 
+inline double Node3dBase::move_y_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.moveYEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::move_y_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::move_y_easing_at(positional_options);
+}
+
 inline void Node3dBase::move_z(const Node3dScalarCommandOptions& options) {
     detail::call(*library_, "Node3d.moveZ", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -426,6 +526,16 @@ inline void Node3dBase::move_z(std::optional<sdk::EasingValue> easing, double st
     positional_options.start = start_z;
     positional_options.end = end_z;
     Node3dBase::move_z(positional_options);
+}
+
+inline double Node3dBase::move_z_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.moveZEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::move_z_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::move_z_easing_at(positional_options);
 }
 
 inline void Node3dBase::orientation(const Node3dOrientationOptions& options) {
@@ -470,6 +580,16 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     return Node3dBase::orientation_at(positional_options);
 }
 
+inline double Node3dBase::orientation_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.orientationEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::orientation_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::orientation_easing_at(positional_options);
+}
+
 inline void Node3dBase::parameter(const Node3dParameterCommandOptions& options) {
     detail::call(*library_, "Node3d.parameter", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -497,6 +617,16 @@ inline void Node3dBase::parameter(std::optional<sdk::EasingValue> easing, double
     positional_options.end_time = end_time;
     positional_options.parameter = parameter;
     Node3dBase::parameter(positional_options);
+}
+
+inline double Node3dBase::parameter_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.parameterEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::parameter_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::parameter_easing_at(positional_options);
 }
 
 inline void Node3dBase::rotate(const Node3dScalarCommandOptions& options) {
@@ -531,6 +661,16 @@ inline void Node3dBase::rotate(std::optional<sdk::EasingValue> easing, double st
     Node3dBase::rotate(positional_options);
 }
 
+inline double Node3dBase::rotate_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.rotateEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::rotate_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::rotate_easing_at(positional_options);
+}
+
 inline void Node3dBase::rotate_x(const Node3dScalarCommandOptions& options) {
     detail::call(*library_, "Node3d.rotateX", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -561,6 +701,16 @@ inline void Node3dBase::rotate_x(std::optional<sdk::EasingValue> easing, double 
     positional_options.start = start_rotation_x;
     positional_options.end = end_rotation_x;
     Node3dBase::rotate_x(positional_options);
+}
+
+inline double Node3dBase::rotate_x_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.rotateXEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::rotate_x_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::rotate_x_easing_at(positional_options);
 }
 
 inline void Node3dBase::rotate_y(const Node3dScalarCommandOptions& options) {
@@ -595,6 +745,16 @@ inline void Node3dBase::rotate_y(std::optional<sdk::EasingValue> easing, double 
     Node3dBase::rotate_y(positional_options);
 }
 
+inline double Node3dBase::rotate_y_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.rotateYEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::rotate_y_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::rotate_y_easing_at(positional_options);
+}
+
 inline void Node3dBase::rotate_z(const Node3dScalarCommandOptions& options) {
     detail::call(*library_, "Node3d.rotateZ", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -625,6 +785,16 @@ inline void Node3dBase::rotate_z(std::optional<sdk::EasingValue> easing, double 
     positional_options.start = start_rotation_z;
     positional_options.end = end_rotation_z;
     Node3dBase::rotate_z(positional_options);
+}
+
+inline double Node3dBase::rotate_z_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.rotateZEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::rotate_z_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::rotate_z_easing_at(positional_options);
 }
 
 inline void Node3dBase::scale(const Node3dScalarCommandOptions& options) {
@@ -659,6 +829,16 @@ inline void Node3dBase::scale(std::optional<sdk::EasingValue> easing, double sta
     Node3dBase::scale(positional_options);
 }
 
+inline double Node3dBase::scale_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.scaleEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::scale_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::scale_easing_at(positional_options);
+}
+
 inline void Node3dBase::scale_vec(const Node3dVectorCommandOptions& options) {
     detail::call(*library_, "Node3d.scaleVec", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -689,6 +869,16 @@ inline void Node3dBase::scale_vec(std::optional<sdk::EasingValue> easing, double
     positional_options.start = start_scale;
     positional_options.end = end_scale;
     Node3dBase::scale_vec(positional_options);
+}
+
+inline double Node3dBase::scale_vec_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.scaleVecEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::scale_vec_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::scale_vec_easing_at(positional_options);
 }
 
 inline void Node3dBase::scale_x(const Node3dScalarCommandOptions& options) {
@@ -723,6 +913,16 @@ inline void Node3dBase::scale_x(std::optional<sdk::EasingValue> easing, double s
     Node3dBase::scale_x(positional_options);
 }
 
+inline double Node3dBase::scale_x_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.scaleXEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::scale_x_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::scale_x_easing_at(positional_options);
+}
+
 inline void Node3dBase::scale_y(const Node3dScalarCommandOptions& options) {
     detail::call(*library_, "Node3d.scaleY", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -755,6 +955,16 @@ inline void Node3dBase::scale_y(std::optional<sdk::EasingValue> easing, double s
     Node3dBase::scale_y(positional_options);
 }
 
+inline double Node3dBase::scale_y_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.scaleYEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::scale_y_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::scale_y_easing_at(positional_options);
+}
+
 inline void Node3dBase::scale_z(const Node3dScalarCommandOptions& options) {
     detail::call(*library_, "Node3d.scaleZ", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -785,6 +995,16 @@ inline void Node3dBase::scale_z(std::optional<sdk::EasingValue> easing, double s
     positional_options.start = start_scale_z;
     positional_options.end = end_scale_z;
     Node3dBase::scale_z(positional_options);
+}
+
+inline double Node3dBase::scale_z_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.scaleZEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::scale_z_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::scale_z_easing_at(positional_options);
 }
 
 inline void Node3dBase::set_name(const Node3dNameOptions& options) {

@@ -1112,3 +1112,183 @@ fn applies_easing_by_name_and_id() {
     );
     assert!((numeric["value"].as_f64().unwrap() - 0.25).abs() < 1e-6);
 }
+
+#[test]
+fn easing_at_samples_cubic_bezier_and_named_progress() {
+    use osb_runtime::animations::CubicBezierEasing;
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let handle = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Layer.createSprite", "layer": "Foreground", "path": "sb/dot.png" }),
+    );
+    let (layer, sprite) = (
+        handle["layer"].as_u64().unwrap(),
+        handle["sprite"].as_u64().unwrap(),
+    );
+    let curve = CubicBezierEasing::new(0.42, 0.0, 0.58, 1.0);
+    for request in [
+        serde_json::json!({
+            "op": "Sprite.command", "kind": "fade", "layer": layer, "sprite": sprite,
+            "startTime": 0, "endTime": 1000, "easing": [0.42, 0.0, 0.58, 1.0],
+            "start": 0, "end": 1
+        }),
+        serde_json::json!({
+            "op": "Sprite.command", "kind": "rotate", "layer": layer, "sprite": sprite,
+            "startTime": 0, "endTime": 1000, "easing": "OutQuad",
+            "start": 0, "end": 1
+        }),
+    ] {
+        let result = run(&mut runtime, request);
+        assert_eq!(result["ok"], true, "{result}");
+    }
+    let fade = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite.fadeEasingAt", "layer": layer, "sprite": sprite, "time": 250 }),
+    );
+    let expected = curve.apply(0.25);
+    assert!(
+        (fade["value"].as_f64().unwrap() - expected).abs() < 1e-6,
+        "{fade}"
+    );
+    let rotate = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite.rotateEasingAt", "layer": layer, "sprite": sprite, "time": 500 }),
+    );
+    assert!(
+        (rotate["value"].as_f64().unwrap() - 0.75).abs() < 1e-6,
+        "{rotate}"
+    );
+
+    // A Layer2d sprite value records commands on its backing sprite and
+    // exposes the same easing progress through Node2d/Object2d operations.
+    let layer2d = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.getLayer2d", "name": "Foreground" }),
+    );
+    let object = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Layer2d.createSprite", "layer": layer2d, "texturePath": "sb/dot.png" }),
+    );
+    let moved = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Node2d.move", "object": object, "easing": "OutQuad",
+            "startTime": 0, "endTime": 1000, "start": { "x": 0, "y": 0 }, "end": { "x": 100, "y": 0 }
+        }),
+    );
+    assert_eq!(moved["ok"], true, "{moved}");
+    let move_progress = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Node2d.moveEasingAt", "object": object, "time": 500 }),
+    );
+    assert!(
+        (move_progress["value"].as_f64().unwrap() - 0.75).abs() < 1e-6,
+        "{move_progress}"
+    );
+}
+
+#[test]
+fn apply_generate_bakes_easings_into_linear_commands() {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let handle = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Layer.createSprite", "layer": "Foreground", "path": "sb/dot.png" }),
+    );
+    let (layer, sprite) = (
+        handle["layer"].as_u64().unwrap(),
+        handle["sprite"].as_u64().unwrap(),
+    );
+    let added = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Sprite.command", "kind": "fade", "layer": layer, "sprite": sprite,
+            "startTime": 0, "endTime": 1000, "easing": "OutQuad", "start": 0, "end": 1
+        }),
+    );
+    assert_eq!(added["ok"], true, "{added}");
+    let applied = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Generator.applyGenerate",
+            "options": { "sampling": { "easingBake": { "mode": "named", "kinds": ["fade"], "timeStep": 100 } } }
+        }),
+    );
+    assert_eq!(applied["ok"], true, "{applied}");
+    let commands = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite.commands", "layer": layer, "sprite": sprite }),
+    );
+    let fades: Vec<&Value> = commands["commands"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|command| command["kind"] == "fade")
+        .collect();
+    assert!(fades.len() >= 4, "{fades:?}");
+    assert!(
+        fades.iter().all(|command| command["easing"] == "None"),
+        "{fades:?}"
+    );
+    let state = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite.stateAt", "layer": layer, "sprite": sprite, "time": 500 }),
+    );
+    assert!(
+        (state["opacity"].as_f64().unwrap() - 0.75).abs() < 1e-6,
+        "{state}"
+    );
+}
+
+#[test]
+fn apply_generate_cuts_commands_crossing_a_loop_start() {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let handle = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Layer.createSprite", "layer": "Foreground", "path": "sb/dot.png" }),
+    );
+    let (layer, sprite) = (
+        handle["layer"].as_u64().unwrap(),
+        handle["sprite"].as_u64().unwrap(),
+    );
+    let added = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Sprite.command", "kind": "move", "layer": layer, "sprite": sprite,
+            "startTime": 0, "endTime": 1000, "easing": "None",
+            "start": { "x": 0, "y": 0 }, "end": { "x": 100, "y": 0 }
+        }),
+    );
+    assert_eq!(added["ok"], true, "{added}");
+    let applied = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Generator.applyGenerate",
+            "options": { "loops": [{ "count": 2, "startTime": 500, "kinds": ["move"] }] }
+        }),
+    );
+    assert_eq!(applied["ok"], true, "{applied}");
+    let commands = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite.commands", "layer": layer, "sprite": sprite }),
+    );
+    let top = commands["commands"].as_array().unwrap();
+    let head = top
+        .iter()
+        .find(|command| command["kind"] == "move")
+        .unwrap();
+    assert_eq!(head["startTime"], 0.0, "{head}");
+    assert_eq!(head["endTime"], 500.0, "{head}");
+    assert_eq!(head["end"]["value"]["x"], 50.0, "{head}");
+    let loops = commands["loops"].as_array().unwrap();
+    assert_eq!(loops.len(), 1, "{loops:?}");
+    let body = loops[0]["commands"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|command| command["kind"] == "move")
+        .unwrap();
+    assert_eq!(body["startTime"], 0.0, "{body}");
+    assert_eq!(body["endTime"], 500.0, "{body}");
+    assert_eq!(body["start"]["value"]["x"], 50.0, "{body}");
+    assert_eq!(body["end"]["value"]["x"], 100.0, "{body}");
+}

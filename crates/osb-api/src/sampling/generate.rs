@@ -75,6 +75,15 @@ pub struct GenerateOptions {
     /// The command sampling, layered over the generator's configured sampling.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sampling: Option<CommandSampling>,
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        alias = "convertEasings",
+        alias = "easingConversion",
+        alias = "bakeEasings"
+    )]
+    pub easing_bake: Option<EasingBake>,
     /// Time offsets applied to the generated commands.
     #[serde(default)]
     pub offsets: Vec<CommandOffset>,
@@ -119,6 +128,15 @@ pub struct GenerateOptionsCreateRequest {
     /// The command sampling, from `Generator.createSampling`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sampling: Option<CommandSampling>,
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        alias = "convertEasings",
+        alias = "easingConversion",
+        alias = "bakeEasings"
+    )]
+    pub easing_bake: Option<EasingBake>,
     /// Time offsets, from `Generator.createCommandOffset`.
     #[serde(default)]
     pub offsets: Vec<CommandOffset>,
@@ -141,6 +159,7 @@ impl From<GenerateOptionsCreateRequest> for GenerateOptions {
         GenerateOptions {
             time_step: request.time_step,
             sampling: request.sampling,
+            easing_bake: request.easing_bake,
             offsets: request.offsets,
             loops: request.loops,
             include: request.include,

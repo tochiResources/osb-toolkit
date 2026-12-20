@@ -224,6 +224,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for additiveEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call additiveEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.additiveEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call additiveEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling additiveEasingAt(Async)");
+        }
+
+        return additiveEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult additiveEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _additiveEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _additiveEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = additiveEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call additiveEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = additiveEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for anchor
      * @param node3dVectorCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -478,6 +605,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for anchorEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.anchorEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling anchorEasingAt(Async)");
+        }
+
+        return anchorEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult anchorEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _anchorEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _anchorEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for anchorX
      * @param node3dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -601,6 +855,133 @@ public class Node3dAPI {
 
         okhttp3.Call localVarCall = anchorXValidateBeforeCall(node3dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for anchorXEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorXEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.anchorXEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorXEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling anchorXEasingAt(Async)");
+        }
+
+        return anchorXEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult anchorXEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _anchorXEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _anchorXEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorXEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorXEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorXEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -732,6 +1113,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for anchorYEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorYEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.anchorYEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorYEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling anchorYEasingAt(Async)");
+        }
+
+        return anchorYEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult anchorYEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _anchorYEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _anchorYEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorYEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorYEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorYEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for anchorZ
      * @param node3dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -855,6 +1363,133 @@ public class Node3dAPI {
 
         okhttp3.Call localVarCall = anchorZValidateBeforeCall(node3dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for anchorZEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorZEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.anchorZEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorZEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling anchorZEasingAt(Async)");
+        }
+
+        return anchorZEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult anchorZEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _anchorZEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _anchorZEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorZEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorZEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorZEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2002,6 +2637,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for flipHEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipHEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.flipHEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call flipHEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling flipHEasingAt(Async)");
+        }
+
+        return flipHEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult flipHEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _flipHEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _flipHEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = flipHEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipHEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = flipHEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for flipV
      * @param node3dToggleCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2125,6 +2887,133 @@ public class Node3dAPI {
 
         okhttp3.Call localVarCall = flipVValidateBeforeCall(node3dToggleCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for flipVEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipVEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.flipVEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call flipVEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling flipVEasingAt(Async)");
+        }
+
+        return flipVEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult flipVEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _flipVEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _flipVEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = flipVEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipVEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = flipVEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2510,6 +3399,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for moveEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.moveEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call moveEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling moveEasingAt(Async)");
+        }
+
+        return moveEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult moveEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _moveEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _moveEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = moveEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for moveX
      * @param node3dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2633,6 +3649,133 @@ public class Node3dAPI {
 
         okhttp3.Call localVarCall = moveXValidateBeforeCall(node3dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for moveXEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveXEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.moveXEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call moveXEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling moveXEasingAt(Async)");
+        }
+
+        return moveXEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult moveXEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _moveXEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _moveXEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveXEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveXEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = moveXEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2764,6 +3907,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for moveYEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveYEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.moveYEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call moveYEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling moveYEasingAt(Async)");
+        }
+
+        return moveYEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult moveYEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _moveYEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _moveYEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveYEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveYEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = moveYEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for moveZ
      * @param node3dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2887,6 +4157,133 @@ public class Node3dAPI {
 
         okhttp3.Call localVarCall = moveZValidateBeforeCall(node3dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for moveZEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveZEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.moveZEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call moveZEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling moveZEasingAt(Async)");
+        }
+
+        return moveZEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult moveZEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _moveZEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _moveZEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveZEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveZEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = moveZEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3145,6 +4542,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for orientationEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call orientationEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.orientationEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call orientationEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling orientationEasingAt(Async)");
+        }
+
+        return orientationEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult orientationEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _orientationEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _orientationEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = orientationEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call orientationEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = orientationEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for parameter
      * @param node3dParameterCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -3268,6 +4792,133 @@ public class Node3dAPI {
 
         okhttp3.Call localVarCall = parameterValidateBeforeCall(node3dParameterCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for parameterEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parameterEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.parameterEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call parameterEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling parameterEasingAt(Async)");
+        }
+
+        return parameterEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult parameterEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _parameterEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _parameterEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = parameterEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parameterEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = parameterEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3526,6 +5177,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for rotateEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.rotateEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling rotateEasingAt(Async)");
+        }
+
+        return rotateEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotateEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotateEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotateEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for rotateX
      * @param node3dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -3649,6 +5427,133 @@ public class Node3dAPI {
 
         okhttp3.Call localVarCall = rotateXValidateBeforeCall(node3dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotateXEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateXEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.rotateXEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateXEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling rotateXEasingAt(Async)");
+        }
+
+        return rotateXEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotateXEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotateXEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotateXEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateXEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateXEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateXEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3780,6 +5685,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for rotateYEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateYEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.rotateYEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateYEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling rotateYEasingAt(Async)");
+        }
+
+        return rotateYEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotateYEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotateYEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotateYEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateYEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateYEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateYEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for rotateZ
      * @param node3dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -3903,6 +5935,133 @@ public class Node3dAPI {
 
         okhttp3.Call localVarCall = rotateZValidateBeforeCall(node3dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotateZEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateZEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.rotateZEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateZEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling rotateZEasingAt(Async)");
+        }
+
+        return rotateZEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotateZEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotateZEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotateZEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateZEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateZEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateZEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -4288,6 +6447,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for scaleEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.scaleEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling scaleEasingAt(Async)");
+        }
+
+        return scaleEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for scaleVec
      * @param node3dVectorCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -4411,6 +6697,133 @@ public class Node3dAPI {
 
         okhttp3.Call localVarCall = scaleVecValidateBeforeCall(node3dVectorCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleVecEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleVecEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.scaleVecEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleVecEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling scaleVecEasingAt(Async)");
+        }
+
+        return scaleVecEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleVecEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleVecEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleVecEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleVecEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleVecEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleVecEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -4542,6 +6955,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for scaleXEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleXEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.scaleXEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleXEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling scaleXEasingAt(Async)");
+        }
+
+        return scaleXEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleXEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleXEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleXEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleXEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleXEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleXEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for scaleY
      * @param node3dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -4669,6 +7209,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for scaleYEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleYEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.scaleYEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleYEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling scaleYEasingAt(Async)");
+        }
+
+        return scaleYEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleYEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleYEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleYEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleYEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleYEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleYEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for scaleZ
      * @param node3dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -4792,6 +7459,133 @@ public class Node3dAPI {
 
         okhttp3.Call localVarCall = scaleZValidateBeforeCall(node3dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleZEasingAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleZEasingAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.scaleZEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleZEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling scaleZEasingAt(Async)");
+        }
+
+        return scaleZEasingAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleZEasingAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleZEasingAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleZEasingAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleZEasingAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleZEasingAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleZEasingAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

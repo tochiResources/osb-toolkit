@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.CommandSampling;
+import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.Storyboard;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -54,6 +55,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class OptimizeReduceCommandsRequest {
+  public static final String SERIALIZED_NAME_EASING_BAKE = "easingBake";
+  @SerializedName(SERIALIZED_NAME_EASING_BAKE)
+  @javax.annotation.Nullable
+  private EasingBake easingBake;
+
   public static final String SERIALIZED_NAME_SAMPLING = "sampling";
   @SerializedName(SERIALIZED_NAME_SAMPLING)
   @javax.annotation.Nullable
@@ -80,6 +86,25 @@ public class OptimizeReduceCommandsRequest {
   public OptimizeReduceCommandsRequest(Storyboard storyboard) {
     this.storyboard = java.util.Objects.requireNonNull(storyboard, "storyboard");
   }
+
+  public OptimizeReduceCommandsRequest easingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
+    return this;
+  }
+
+  /**
+   * Converts selected easings into sampled linear commands (disabled by default).
+   * @return easingBake
+   */
+  @javax.annotation.Nullable
+  public EasingBake getEasingBake() {
+    return easingBake;
+  }
+
+  public void setEasingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
+  }
+
 
   public OptimizeReduceCommandsRequest sampling(@javax.annotation.Nullable CommandSampling sampling) {
     this.sampling = sampling;
@@ -148,7 +173,8 @@ public class OptimizeReduceCommandsRequest {
       return false;
     }
     OptimizeReduceCommandsRequest optimizeReduceCommandsRequest = (OptimizeReduceCommandsRequest) o;
-    return Objects.equals(this.sampling, optimizeReduceCommandsRequest.sampling) &&
+    return Objects.equals(this.easingBake, optimizeReduceCommandsRequest.easingBake) &&
+        Objects.equals(this.sampling, optimizeReduceCommandsRequest.sampling) &&
         Objects.equals(this.storyboard, optimizeReduceCommandsRequest.storyboard) &&
         Objects.equals(this.timeStep, optimizeReduceCommandsRequest.timeStep);
   }
@@ -159,7 +185,7 @@ public class OptimizeReduceCommandsRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(sampling, storyboard, timeStep);
+    return Objects.hash(easingBake, sampling, storyboard, timeStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -173,6 +199,7 @@ public class OptimizeReduceCommandsRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OptimizeReduceCommandsRequest {\n");
+    sb.append("    easingBake: ").append(toIndentedString(easingBake)).append("\n");
     sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
     sb.append("    storyboard: ").append(toIndentedString(storyboard)).append("\n");
     sb.append("    timeStep: ").append(toIndentedString(timeStep)).append("\n");
@@ -194,7 +221,7 @@ public class OptimizeReduceCommandsRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("sampling", "storyboard", "timeStep"));
+    openapiFields = new HashSet<String>(Arrays.asList("easingBake", "sampling", "storyboard", "timeStep"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("storyboard"));
@@ -228,6 +255,10 @@ public class OptimizeReduceCommandsRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `easingBake`
+      if (jsonObj.get("easingBake") != null && !jsonObj.get("easingBake").isJsonNull()) {
+        EasingBake.validateJsonElement(jsonObj.get("easingBake"));
+      }
       // validate the optional field `sampling`
       if (jsonObj.get("sampling") != null && !jsonObj.get("sampling").isJsonNull()) {
         CommandSampling.validateJsonElement(jsonObj.get("sampling"));

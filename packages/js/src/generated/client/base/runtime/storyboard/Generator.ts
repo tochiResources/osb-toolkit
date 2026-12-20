@@ -584,7 +584,7 @@ export abstract class Generator implements Disposable {
      *
      * @param algorithm The default reduction algorithm for every kind.
      * @param timeStep The default sample step in milliseconds for every kind.
-     * @param options The remaining options (`color`, `decimals`, `endThreshold`, `fade`, `move`, `moveX`, `moveY`, `rotate`, `sampling`, `scale`, `scaleVec`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`color`, `decimals`, `easingBake`, `endThreshold`, `fade`, `move`, `moveX`, `moveY`, `rotate`, `sampling`, `scale`, `scaleVec`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -661,7 +661,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -740,7 +740,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -819,7 +819,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -898,7 +898,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -977,7 +977,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -1056,7 +1056,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -1135,7 +1135,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -1214,7 +1214,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -1769,7 +1769,7 @@ export abstract class Generator implements Disposable {
      *
      * @param sampling The command sampling, from `Generator.createSampling`.
      * @param timeStep The sample step in milliseconds for baked objects.
-     * @param options The remaining options (`easingIntensities`, `exclude`, `include`, `loops`, `offsets`).
+     * @param options The remaining options (`easingBake`, `easingIntensities`, `exclude`, `include`, `loops`, `offsets`).
      *
      * @returns The generate options
      */
@@ -2164,7 +2164,7 @@ export abstract class Generator implements Disposable {
      *
      * @param algorithm The default reduction algorithm for every kind.
      * @param timeStep The default sample step in milliseconds for every kind.
-     * @param options The remaining options (`color`, `decimals`, `endThreshold`, `fade`, `move`, `moveX`, `moveY`, `rotate`, `sampling`, `scale`, `scaleVec`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`color`, `decimals`, `easingBake`, `endThreshold`, `fade`, `move`, `moveX`, `moveY`, `rotate`, `sampling`, `scale`, `scaleVec`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The command sampling
      */
@@ -2241,7 +2241,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `color` sampling
      */
@@ -2320,7 +2320,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `fade` sampling
      */
@@ -2399,7 +2399,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `move` sampling
      */
@@ -2478,7 +2478,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `moveX` sampling
      */
@@ -2557,7 +2557,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `moveY` sampling
      */
@@ -2636,7 +2636,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `rotate` sampling
      */
@@ -2715,7 +2715,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `scale` sampling
      */
@@ -2794,7 +2794,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `easingBake`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `scaleVec` sampling
      */

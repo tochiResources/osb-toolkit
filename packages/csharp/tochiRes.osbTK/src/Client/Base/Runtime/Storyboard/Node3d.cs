@@ -51,6 +51,21 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.</returns>
+    public double AdditiveEasingAt(double time) =>
+        this.AdditiveEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.</returns>
+    public double AdditiveEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AdditiveEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Append an anchor command to the 3d node.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -87,6 +102,21 @@ public abstract class Node3d : Object3d
     {
         (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Anchor(new Model.Node3dVectorCommandRequest(easing: options.Easing, end: options.End, endTime: options.EndTime, varObject: BindModel<Model.Object3d>(this.RawValue), start: options.Start, startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.</returns>
+    public double AnchorEasingAt(double time) =>
+        this.AnchorEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.</returns>
+    public double AnchorEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Append an X-axis anchor command to the 3d node.
@@ -127,6 +157,21 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.</returns>
+    public double AnchorXEasingAt(double time) =>
+        this.AnchorXEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.</returns>
+    public double AnchorXEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorXEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Append a Y-axis anchor command to the 3d node.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -165,6 +210,21 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.</returns>
+    public double AnchorYEasingAt(double time) =>
+        this.AnchorYEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.</returns>
+    public double AnchorYEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorYEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Append a Z-axis anchor command to the 3d node.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -201,6 +261,21 @@ public abstract class Node3d : Object3d
     {
         (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorZ(new Model.Node3dScalarCommandRequest(easing: options.Easing, end: options.End, endTime: options.EndTime, varObject: BindModel<Model.Object3d>(this.RawValue), start: options.Start, startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.</returns>
+    public double AnchorZEasingAt(double time) =>
+        this.AnchorZEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.</returns>
+    public double AnchorZEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorZEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Remove all commands from the 3d node.
@@ -399,6 +474,21 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.</returns>
+    public double FlipHEasingAt(double time) =>
+        this.FlipHEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.</returns>
+    public double FlipHEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FlipHEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Toggle vertical flipping on to the 3d node.
     /// </summary>
     /// <param name="time">The time the toggle starts in milliseconds.</param>
@@ -421,6 +511,21 @@ public abstract class Node3d : Object3d
     {
         (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FlipV(new Model.Node3dToggleCommandRequest(endTime: options.EndTime, varObject: BindModel<Model.Object3d>(this.RawValue), startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.</returns>
+    public double FlipVEasingAt(double time) =>
+        this.FlipVEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.</returns>
+    public double FlipVEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FlipVEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Check whether the 3d node's sampled bounds intersect the screen.
@@ -497,6 +602,21 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.</returns>
+    public double MoveEasingAt(double time) =>
+        this.MoveEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.</returns>
+    public double MoveEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Append a horizontal move command to the 3d node.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -533,6 +653,21 @@ public abstract class Node3d : Object3d
     {
         (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveX(new Model.Node3dScalarCommandRequest(easing: options.Easing, end: options.End, endTime: options.EndTime, varObject: BindModel<Model.Object3d>(this.RawValue), start: options.Start, startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.</returns>
+    public double MoveXEasingAt(double time) =>
+        this.MoveXEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.</returns>
+    public double MoveXEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveXEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Append a vertical move command to the 3d node.
@@ -573,6 +708,21 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.</returns>
+    public double MoveYEasingAt(double time) =>
+        this.MoveYEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.</returns>
+    public double MoveYEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveYEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Append a Z-axis move command to the 3d node.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -609,6 +759,21 @@ public abstract class Node3d : Object3d
     {
         (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveZ(new Model.Node3dScalarCommandRequest(easing: options.Easing, end: options.End, endTime: options.EndTime, varObject: BindModel<Model.Object3d>(this.RawValue), start: options.Start, startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.</returns>
+    public double MoveZEasingAt(double time) =>
+        this.MoveZEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.</returns>
+    public double MoveZEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveZEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Append a quaternion orientation command to the 3d node.
@@ -683,6 +848,21 @@ public abstract class Node3d : Object3d
     public Model.Vector4 OrientationAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).OrientationAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.</returns>
+    public double OrientationEasingAt(double time) =>
+        this.OrientationEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.</returns>
+    public double OrientationEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).OrientationEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Append a parameter command to the 3d node.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -717,6 +897,21 @@ public abstract class Node3d : Object3d
     {
         (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CallParameter(new Model.Node3dParameterCommandRequest(easing: options.Easing, end: options.End, endTime: options.EndTime, varObject: BindModel<Model.Object3d>(this.RawValue), varParameter: options.Parameter, start: options.Start, startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.</returns>
+    public double ParameterEasingAt(double time) =>
+        this.ParameterEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.</returns>
+    public double ParameterEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ParameterEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Append a rotation command to the 3d node.
@@ -757,6 +952,21 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.</returns>
+    public double RotateEasingAt(double time) =>
+        this.RotateEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.</returns>
+    public double RotateEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Append an X-axis rotation command to the 3d node.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -793,6 +1003,21 @@ public abstract class Node3d : Object3d
     {
         (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateX(new Model.Node3dScalarCommandRequest(easing: options.Easing, end: options.End, endTime: options.EndTime, varObject: BindModel<Model.Object3d>(this.RawValue), start: options.Start, startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.</returns>
+    public double RotateXEasingAt(double time) =>
+        this.RotateXEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.</returns>
+    public double RotateXEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateXEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Append a Y-axis rotation command to the 3d node.
@@ -833,6 +1058,21 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.</returns>
+    public double RotateYEasingAt(double time) =>
+        this.RotateYEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.</returns>
+    public double RotateYEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateYEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Append a Z-axis rotation command to the 3d node.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -869,6 +1109,21 @@ public abstract class Node3d : Object3d
     {
         (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateZ(new Model.Node3dScalarCommandRequest(easing: options.Easing, end: options.End, endTime: options.EndTime, varObject: BindModel<Model.Object3d>(this.RawValue), start: options.Start, startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.</returns>
+    public double RotateZEasingAt(double time) =>
+        this.RotateZEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.</returns>
+    public double RotateZEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateZEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Append a uniform scale command to the 3d node.
@@ -909,6 +1164,21 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.</returns>
+    public double ScaleEasingAt(double time) =>
+        this.ScaleEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.</returns>
+    public double ScaleEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Append a per-axis scale command to the 3d node.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -945,6 +1215,21 @@ public abstract class Node3d : Object3d
     {
         (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleVec(new Model.Node3dVectorCommandRequest(easing: options.Easing, end: options.End, endTime: options.EndTime, varObject: BindModel<Model.Object3d>(this.RawValue), start: options.Start, startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.</returns>
+    public double ScaleVecEasingAt(double time) =>
+        this.ScaleVecEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.</returns>
+    public double ScaleVecEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleVecEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Append an X-axis scale command to the 3d node.
@@ -985,6 +1270,21 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.</returns>
+    public double ScaleXEasingAt(double time) =>
+        this.ScaleXEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.</returns>
+    public double ScaleXEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleXEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Append a Y-axis scale command to the 3d node.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -1023,6 +1323,21 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.</returns>
+    public double ScaleYEasingAt(double time) =>
+        this.ScaleYEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.</returns>
+    public double ScaleYEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleYEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Append a Z-axis scale command to the 3d node.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -1059,6 +1374,21 @@ public abstract class Node3d : Object3d
     {
         (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleZ(new Model.Node3dScalarCommandRequest(easing: options.Easing, end: options.End, endTime: options.EndTime, varObject: BindModel<Model.Object3d>(this.RawValue), start: options.Start, startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.</returns>
+    public double ScaleZEasingAt(double time) =>
+        this.ScaleZEasingAt(new Object3dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.</returns>
+    public double ScaleZEasingAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleZEasingAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Set the 3d node's display name.

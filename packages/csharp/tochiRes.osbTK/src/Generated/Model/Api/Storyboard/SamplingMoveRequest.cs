@@ -46,6 +46,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="algorithm">The reduction algorithm..</param>
         /// <param name="decimals">Decimal places each value is rounded to..</param>
+        /// <param name="easingBake">Converts easings into sampled linear commands (disabled by default)..</param>
         /// <param name="endThreshold">Milliseconds before the last keyframe kept as sampled (not reduced)..</param>
         /// <param name="sampling">A sampling value to start from; the other fields override it..</param>
         /// <param name="smoothing">Removes jitter before reducing (inherits the sampling default; off by default)..</param>
@@ -53,10 +54,11 @@ namespace tochiRes.osbTK.Model
         /// <param name="threshold">Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when &#x60;startThreshold&#x60;/&#x60;endThreshold&#x60; are unset..</param>
         /// <param name="timeStep">The sample step in milliseconds..</param>
         /// <param name="tolerance">The largest error a reduced command may have, in this kind&#39;s units..</param>
-        public SamplingMoveRequest(SamplingAlgorithm? algorithm = default, int? decimals = default, double? endThreshold = default, MoveSampling sampling = default, MotionSmoothing smoothing = default, double? startThreshold = default, double? threshold = default, double? timeStep = default, double? tolerance = default)
+        public SamplingMoveRequest(SamplingAlgorithm? algorithm = default, int? decimals = default, EasingBake easingBake = default, double? endThreshold = default, MoveSampling sampling = default, MotionSmoothing smoothing = default, double? startThreshold = default, double? threshold = default, double? timeStep = default, double? tolerance = default)
         {
             this.Algorithm = algorithm;
             this.Decimals = decimals;
+            this.EasingBake = easingBake;
             this.EndThreshold = endThreshold;
             this.Sampling = sampling;
             this.Smoothing = smoothing;
@@ -72,6 +74,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Decimal places each value is rounded to.</value>
         [DataMember(Name = "decimals", EmitDefaultValue = true)]
         public int? Decimals { get; set; }
+
+        /// <summary>
+        /// Converts easings into sampled linear commands (disabled by default).
+        /// </summary>
+        /// <value>Converts easings into sampled linear commands (disabled by default).</value>
+        [DataMember(Name = "easingBake", EmitDefaultValue = true)]
+        public EasingBake EasingBake { get; set; }
 
         /// <summary>
         /// Milliseconds before the last keyframe kept as sampled (not reduced).
@@ -132,6 +141,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("class SamplingMoveRequest {\n");
             sb.Append("  Algorithm: ").Append(Algorithm).Append("\n");
             sb.Append("  Decimals: ").Append(Decimals).Append("\n");
+            sb.Append("  EasingBake: ").Append(EasingBake).Append("\n");
             sb.Append("  EndThreshold: ").Append(EndThreshold).Append("\n");
             sb.Append("  Sampling: ").Append(Sampling).Append("\n");
             sb.Append("  Smoothing: ").Append(Smoothing).Append("\n");

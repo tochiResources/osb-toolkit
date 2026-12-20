@@ -38,6 +38,14 @@ pub struct CommandSampling {
         skip_serializing_if = "Option::is_none"
     )]
     pub decimals: Option<Option<i32>>,
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(
+        rename = "easingBake",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub easing_bake: Option<Option<Box<models::EasingBake>>>,
     /// The default end threshold (ms before the last keyframe kept as sampled).
     #[serde(
         rename = "endThreshold",
@@ -143,6 +151,7 @@ impl CommandSampling {
             algorithm: None,
             color: None,
             decimals: None,
+            easing_bake: None,
             end_threshold: None,
             fade: None,
             r#move: None,

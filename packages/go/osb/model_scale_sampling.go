@@ -23,6 +23,8 @@ type ScaleSampling struct {
 	Algorithm NullableSamplingAlgorithm `json:"algorithm,omitempty"`
 	// Decimal places each value is rounded to (inherits the sampling default).
 	Decimals NullableInt32 `json:"decimals,omitempty"`
+	// Converts easings into sampled linear commands (disabled by default).
+	EasingBake NullableEasingBake `json:"easingBake,omitempty"`
 	// Milliseconds before the last keyframe kept as sampled (not reduced).
 	EndThreshold NullableFloat64 `json:"endThreshold,omitempty"`
 	// Removes jitter before reducing (inherits the sampling default; off by default).
@@ -138,6 +140,49 @@ func (o *ScaleSampling) SetDecimalsNil() {
 // UnsetDecimals ensures that no value is present for Decimals, not even an explicit nil
 func (o *ScaleSampling) UnsetDecimals() {
 	o.Decimals.Unset()
+}
+
+// GetEasingBake returns the EasingBake field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ScaleSampling) GetEasingBake() EasingBake {
+	if o == nil || IsNil(o.EasingBake.Get()) {
+		var ret EasingBake
+		return ret
+	}
+	return *o.EasingBake.Get()
+}
+
+// GetEasingBakeOk returns a tuple with the EasingBake field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ScaleSampling) GetEasingBakeOk() (*EasingBake, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EasingBake.Get(), o.EasingBake.IsSet()
+}
+
+// HasEasingBake returns a boolean if a field has been set.
+func (o *ScaleSampling) HasEasingBake() bool {
+	if o != nil && o.EasingBake.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEasingBake gets a reference to the given NullableEasingBake and assigns it to the EasingBake field.
+func (o *ScaleSampling) SetEasingBake(v EasingBake) {
+	o.EasingBake.Set(&v)
+}
+
+// SetEasingBakeNil sets the value for EasingBake to be an explicit nil
+func (o *ScaleSampling) SetEasingBakeNil() {
+	o.EasingBake.Set(nil)
+}
+
+// UnsetEasingBake ensures that no value is present for EasingBake, not even an explicit nil
+func (o *ScaleSampling) UnsetEasingBake() {
+	o.EasingBake.Unset()
 }
 
 // GetEndThreshold returns the EndThreshold field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -413,6 +458,9 @@ func (o ScaleSampling) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Decimals.IsSet() {
 		toSerialize["decimals"] = o.Decimals.Get()
+	}
+	if o.EasingBake.IsSet() {
+		toSerialize["easingBake"] = o.EasingBake.Get()
 	}
 	if o.EndThreshold.IsSet() {
 		toSerialize["endThreshold"] = o.EndThreshold.Get()

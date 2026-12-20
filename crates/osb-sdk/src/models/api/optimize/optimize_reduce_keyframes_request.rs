@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// OptimizeReduceKeyframesRequest : `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct OptimizeReduceKeyframesRequest {
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    #[serde(
+        rename = "easingBake",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub easing_bake: Option<Option<Box<models::EasingBake>>>,
     /// The keyframes (any number of value components).
     #[serde(rename = "keyframes")]
     pub keyframes: Vec<models::ChannelKeyframe>,
@@ -31,6 +39,7 @@ impl OptimizeReduceKeyframesRequest {
     /// `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
     pub fn new(keyframes: Vec<models::ChannelKeyframe>) -> OptimizeReduceKeyframesRequest {
         OptimizeReduceKeyframesRequest {
+            easing_bake: None,
             keyframes,
             sampling: None,
         }

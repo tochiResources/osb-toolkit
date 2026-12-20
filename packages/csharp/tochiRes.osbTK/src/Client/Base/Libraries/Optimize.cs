@@ -120,7 +120,7 @@ public abstract class Optimize
     /// </summary>
     /// <param name="options">`Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).</param>
     /// <returns>The reduced storyboard and counts</returns>
-    public static Model.OptimizeReduceCommandsResult ReduceCommands(OptimizeReduceCommandsOptions options) => Api.ReduceCommands(new Model.OptimizeReduceCommandsRequest(sampling: options.Sampling, storyboard: options.Storyboard, timeStep: options.TimeStep));
+    public static Model.OptimizeReduceCommandsResult ReduceCommands(OptimizeReduceCommandsOptions options) => Api.ReduceCommands(new Model.OptimizeReduceCommandsRequest(easingBake: options.EasingBake, sampling: options.Sampling, storyboard: options.Storyboard, timeStep: options.TimeStep));
 
     /// <summary>
     /// Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
@@ -147,7 +147,7 @@ public abstract class Optimize
     /// </summary>
     /// <param name="options">`Optimize.reduceKeyframes`: simplify a keyframe list on its own.</param>
     /// <returns>The reduced keyframes</returns>
-    public static Model.KeyframesResult ReduceKeyframes(OptimizeReduceKeyframesOptions options) => Api.ReduceKeyframes(new Model.OptimizeReduceKeyframesRequest(keyframes: options.Keyframes, sampling: options.Sampling));
+    public static Model.KeyframesResult ReduceKeyframes(OptimizeReduceKeyframesOptions options) => Api.ReduceKeyframes(new Model.OptimizeReduceKeyframesRequest(easingBake: options.EasingBake, keyframes: options.Keyframes, sampling: options.Sampling));
 
     /// <summary>
     /// Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
@@ -174,5 +174,5 @@ public abstract class Optimize
     /// </summary>
     /// <param name="options">`Optimize.smoothKeyframes`: remove jitter from a keyframe list without reducing it.</param>
     /// <returns>The smoothed keyframes</returns>
-    public static Model.KeyframesResult SmoothKeyframes(OptimizeSmoothKeyframesOptions options) => Api.SmoothKeyframes(new Model.OptimizeSmoothKeyframesRequest(keyframes: options.Keyframes, smoothing: options.Smoothing));
+    public static Model.KeyframesResult SmoothKeyframes(OptimizeSmoothKeyframesOptions options) => Api.SmoothKeyframes(new Model.OptimizeSmoothKeyframesRequest(easingBake: options.EasingBake, keyframes: options.Keyframes, smoothing: options.Smoothing));
 }

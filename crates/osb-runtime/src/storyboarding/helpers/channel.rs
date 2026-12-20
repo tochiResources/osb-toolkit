@@ -28,26 +28,46 @@ pub fn command_channel(commands: &[KindedCommand], kind: CommandType) -> Option<
         }
         any = true;
         let easing = command.easing;
+        // Cubic-bezier curves and non-unit easing intensity cannot live on a
+        // named keyframe channel: sample them to linear keys so helpers never
+        // lose the curve.
+        let sample =
+            command.cubic_bezier.is_some() || (command.easing_intensity - 1.0).abs() > 1e-12;
+        let times: Vec<f64> = if sample && command.end_time > command.start_time {
+            let step = crate::storyboarding::DEFAULT_EASING_STEP;
+            let span = command.end_time - command.start_time;
+            let segments = (span / step).ceil().max(2.0) as usize;
+            (0..=segments)
+                .map(|index| command.start_time + span * index as f64 / segments as f64)
+                .collect()
+        } else {
+            vec![command.start_time, command.end_time]
+        };
+        let sample_easing = if sample { OsbEasing::None } else { easing };
         match (&command.start_value, &command.end_value) {
-            (CommandValue::Vector2(a), CommandValue::Vector2(b)) => {
+            (CommandValue::Vector2(_), CommandValue::Vector2(_)) => {
                 shape = ChannelShape::Vector2;
-                vectors.push((command.start_time, *a, easing));
-                vectors.push((command.end_time, *b, easing));
+                for time in times {
+                    vectors.push((time, command.value_at(time).as_vec2(), sample_easing));
+                }
             }
-            (CommandValue::Color(a), CommandValue::Color(b)) => {
+            (CommandValue::Color(_), CommandValue::Color(_)) => {
                 shape = ChannelShape::Color;
-                colors.push((command.start_time, *a, easing));
-                colors.push((command.end_time, *b, easing));
+                for time in times {
+                    colors.push((time, command.value_at(time).as_color(), sample_easing));
+                }
             }
-            (CommandValue::Parameter(a), CommandValue::Parameter(b)) => {
+            (CommandValue::Parameter(_), CommandValue::Parameter(_)) => {
                 // A parameter payload is numeric; its sub-kind (flip/additive)
                 // is carried by the command kind, not the value.
-                scalars.push((command.start_time, a.value(), easing));
-                scalars.push((command.end_time, b.value(), easing));
+                for time in times {
+                    scalars.push((time, command.value_at(time).as_scalar(), sample_easing));
+                }
             }
-            (CommandValue::Scalar(a), CommandValue::Scalar(b)) => {
-                scalars.push((command.start_time, *a, easing));
-                scalars.push((command.end_time, *b, easing));
+            (CommandValue::Scalar(_), CommandValue::Scalar(_)) => {
+                for time in times {
+                    scalars.push((time, command.value_at(time).as_scalar(), sample_easing));
+                }
             }
             _ => return None,
         }
@@ -152,7 +172,17 @@ pub fn apply_command_channel_eased(
             .iter()
             .find(|command| time >= command.start_time && time < command.end_time)
             .or_else(|| matching.last())
-            .map(|command| command.easing)
+            .map(|command| {
+                // Cubic and intensity-warped easings were already flattened
+                // into sampled keys; re-attaching the base named easing would
+                // bend each sampled segment away from the curve.
+                if command.cubic_bezier.is_some() || (command.easing_intensity - 1.0).abs() > 1e-12
+                {
+                    OsbEasing::None
+                } else {
+                    command.easing
+                }
+            })
             .unwrap_or(OsbEasing::None)
     };
     let fallback = easings.first().copied().unwrap_or(OsbEasing::None);

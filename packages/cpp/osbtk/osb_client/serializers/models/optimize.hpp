@@ -17,6 +17,7 @@ inline std::string json(const KeyframeSampling& value) {
     };
     if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
     if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
     if (value.smoothing) add("smoothing", json(*value.smoothing));
     if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));

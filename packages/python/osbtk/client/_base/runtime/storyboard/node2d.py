@@ -146,6 +146,39 @@ class Node2d(Object2dBase, ABC):
         Node2dAPI(self._configuration).additive(Node2dToggleCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
+    def additive_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def additive_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        """
+        ...
+
+    def additive_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).additive_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
+
+    @overload
     def anchor(self, time: float, anchor: Vector2) -> None:
         """Append an anchor command to the 2d node.
 
@@ -220,6 +253,39 @@ class Node2d(Object2dBase, ABC):
         else:
             raise TypeError("anchor: unsupported arguments")
         Node2dAPI(self._configuration).anchor(Node2dVectorCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
+
+    @overload
+    def anchor_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def anchor_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        """
+        ...
+
+    def anchor_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).anchor_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
     @overload
     def anchor_x(self, time: float, anchorX: float) -> None:
@@ -298,6 +364,39 @@ class Node2d(Object2dBase, ABC):
         Node2dAPI(self._configuration).anchor_x(Node2dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
+    def anchor_x_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def anchor_x_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        """
+        ...
+
+    def anchor_x_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).anchor_x_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
+
+    @overload
     def anchor_y(self, time: float, anchorY: float) -> None:
         """Append a Y-axis anchor command to the 2d node.
 
@@ -372,6 +471,39 @@ class Node2d(Object2dBase, ABC):
         else:
             raise TypeError("anchor_y: unsupported arguments")
         Node2dAPI(self._configuration).anchor_y(Node2dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
+
+    @overload
+    def anchor_y_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def anchor_y_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        """
+        ...
+
+    def anchor_y_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).anchor_y_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
     @overload
     def clear_all_commands(self) -> bool:
@@ -671,6 +803,39 @@ class Node2d(Object2dBase, ABC):
         Node2dAPI(self._configuration).flip_h(Node2dToggleCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
+    def flip_h_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def flip_h_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        """
+        ...
+
+    def flip_h_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).flip_h_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
+
+    @overload
     def flip_v(self, time: float) -> None:
         """Toggle vertical flipping on to the 2d node.
 
@@ -724,6 +889,39 @@ class Node2d(Object2dBase, ABC):
         else:
             raise TypeError("flip_v: unsupported arguments")
         Node2dAPI(self._configuration).flip_v(Node2dToggleCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
+
+    @overload
+    def flip_v_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def flip_v_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        """
+        ...
+
+    def flip_v_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).flip_v_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
     @overload
     def in_screen_bounds(self, time: float, size: Vector3) -> bool:
@@ -857,6 +1055,39 @@ class Node2d(Object2dBase, ABC):
         Node2dAPI(self._configuration).move(Node2dVectorCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
+    def move_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def move_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        """
+        ...
+
+    def move_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).move_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
+
+    @overload
     def move_x(self, time: float, x: float) -> None:
         """Append a horizontal move command to the 2d node.
 
@@ -933,6 +1164,39 @@ class Node2d(Object2dBase, ABC):
         Node2dAPI(self._configuration).move_x(Node2dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
+    def move_x_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def move_x_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        """
+        ...
+
+    def move_x_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).move_x_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
+
+    @overload
     def move_y(self, time: float, y: float) -> None:
         """Append a vertical move command to the 2d node.
 
@@ -1007,6 +1271,39 @@ class Node2d(Object2dBase, ABC):
         else:
             raise TypeError("move_y: unsupported arguments")
         Node2dAPI(self._configuration).move_y(Node2dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
+
+    @overload
+    def move_y_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def move_y_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        """
+        ...
+
+    def move_y_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).move_y_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
     @overload
     def orientation(self, time: float, orientation: Vector4) -> None:
@@ -1136,6 +1433,39 @@ class Node2d(Object2dBase, ABC):
         return Node2dAPI(self._configuration).orientation_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
     @overload
+    def orientation_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def orientation_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        """
+        ...
+
+    def orientation_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).orientation_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
+
+    @overload
     def parameter(self, time: float, parameter: ParameterType) -> None:
         """Append a parameter command to the 2d node.
 
@@ -1208,6 +1538,39 @@ class Node2d(Object2dBase, ABC):
         else:
             raise TypeError("parameter: unsupported arguments")
         Node2dAPI(self._configuration).parameter(Node2dParameterCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
+
+    @overload
+    def parameter_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def parameter_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        """
+        ...
+
+    def parameter_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).parameter_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
     @overload
     def rotate(self, time: float, rotation: float) -> None:
@@ -1286,6 +1649,39 @@ class Node2d(Object2dBase, ABC):
         Node2dAPI(self._configuration).rotate(Node2dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
+    def rotate_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def rotate_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        """
+        ...
+
+    def rotate_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).rotate_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
+
+    @overload
     def rotate_x(self, time: float, rotationX: float) -> None:
         """Append an X-axis rotation command to the 2d node.
 
@@ -1360,6 +1756,39 @@ class Node2d(Object2dBase, ABC):
         else:
             raise TypeError("rotate_x: unsupported arguments")
         Node2dAPI(self._configuration).rotate_x(Node2dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
+
+    @overload
+    def rotate_x_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def rotate_x_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        """
+        ...
+
+    def rotate_x_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).rotate_x_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
     @overload
     def rotate_y(self, time: float, rotationY: float) -> None:
@@ -1438,6 +1867,39 @@ class Node2d(Object2dBase, ABC):
         Node2dAPI(self._configuration).rotate_y(Node2dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
+    def rotate_y_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def rotate_y_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        """
+        ...
+
+    def rotate_y_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).rotate_y_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
+
+    @overload
     def scale(self, time: float, scale: float) -> None:
         """Append a uniform scale command to the 2d node.
 
@@ -1512,6 +1974,39 @@ class Node2d(Object2dBase, ABC):
         else:
             raise TypeError("scale: unsupported arguments")
         Node2dAPI(self._configuration).scale(Node2dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
+
+    @overload
+    def scale_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def scale_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        """
+        ...
+
+    def scale_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).scale_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
     @overload
     def scale_vec(self, time: float, scale: Vector2) -> None:
@@ -1590,6 +2085,39 @@ class Node2d(Object2dBase, ABC):
         Node2dAPI(self._configuration).scale_vec(Node2dVectorCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
+    def scale_vec_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def scale_vec_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        """
+        ...
+
+    def scale_vec_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).scale_vec_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
+
+    @overload
     def scale_x(self, time: float, scaleX: float) -> None:
         """Append an X-axis scale command to the 2d node.
 
@@ -1666,6 +2194,39 @@ class Node2d(Object2dBase, ABC):
         Node2dAPI(self._configuration).scale_x(Node2dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
+    def scale_x_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def scale_x_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        """
+        ...
+
+    def scale_x_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).scale_x_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
+
+    @overload
     def scale_y(self, time: float, scaleY: float) -> None:
         """Append a Y-axis scale command to the 2d node.
 
@@ -1740,6 +2301,39 @@ class Node2d(Object2dBase, ABC):
         else:
             raise TypeError("scale_y: unsupported arguments")
         Node2dAPI(self._configuration).scale_y(Node2dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
+
+    @overload
+    def scale_y_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        """
+        ...
+
+    @overload
+    def scale_y_easing_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        """
+        ...
+
+    def scale_y_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+
+        Returns:
+            Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Node2dAPI(self._configuration).scale_y_easing_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
     @overload
     def set_name(self) -> None:

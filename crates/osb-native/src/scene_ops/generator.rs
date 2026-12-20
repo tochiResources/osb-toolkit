@@ -99,6 +99,8 @@ pub fn generator_generate_scene(value: &Value) -> String {
                 &options,
                 &std::collections::HashMap::new(),
             );
+            let sampling = options.sampling.clone().unwrap_or_default();
+            crate::generate::apply_easing_bake_to_storyboard(&mut storyboard, &sampling, &options);
             to_json(&osb_api::storyboard::Storyboard::from(&storyboard))
         }
         Err(error) => error_json(&error),

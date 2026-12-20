@@ -34,10 +34,13 @@ pub(crate) fn bake_sampling(
     configured: &CommandSampling,
     options: &GenerateOptions,
 ) -> BakeSampling {
-    let sampling = match &options.sampling {
+    let mut sampling = match &options.sampling {
         Some(over) => configured.merged(over),
-        None => *configured,
+        None => configured.clone(),
     };
+    if let Some(bake) = &options.easing_bake {
+        sampling.easing_bake = Some(bake.clone());
+    }
     BakeSampling {
         time_step: sampling.finest_time_step(options.time_step),
         sampling: sampling.to_runtime(options.time_step),
@@ -187,11 +190,27 @@ fn sprite_matches(
 
 fn retain_kinds(sprite: &mut OsbSprite, keep: impl Fn(CommandType) -> bool) {
     sprite.commands_mut().retain(|kind, _| keep(*kind));
-    for group in sprite.loops_mut() {
+    let loops = sprite.take_loops();
+    for mut group in loops {
         group.commands_mut().retain(|kind, _| keep(*kind));
+        if group
+            .commands()
+            .values()
+            .any(|commands| !commands.is_empty())
+        {
+            sprite.push_loop(group);
+        }
     }
-    for trigger in sprite.triggers_mut() {
+    let triggers = sprite.take_triggers();
+    for mut trigger in triggers {
         trigger.commands_mut().retain(|kind, _| keep(*kind));
+        if trigger
+            .commands()
+            .values()
+            .any(|commands| !commands.is_empty())
+        {
+            sprite.push_trigger(trigger);
+        }
     }
 }
 
@@ -245,6 +264,13 @@ fn apply_offset(sprite: &mut OsbSprite, offset: &CommandOffset) {
         for trigger in sprite.triggers_mut() {
             trigger.start_time += delta;
             trigger.end_time += delta;
+            // Trigger-group commands use absolute storyboard times.
+            for commands in trigger.commands_mut().values_mut() {
+                for command in commands {
+                    command.start_time += delta;
+                    command.end_time += delta;
+                }
+            }
         }
         return;
     }
@@ -273,9 +299,26 @@ fn apply_loop(sprite: &mut OsbSprite, wrap: &CommandLoop) {
         if !selects(&kinds, *kind) {
             continue;
         }
-        let (inside, outside): (Vec<Command>, Vec<Command>) = std::mem::take(commands)
-            .into_iter()
-            .partition(|command| command.start_time >= start);
+        let mut inside: Vec<Command> = Vec::new();
+        let mut outside: Vec<Command> = Vec::new();
+        for command in std::mem::take(commands) {
+            if command.start_time >= start {
+                inside.push(command);
+            } else if command.end_time > start {
+                // A command crossing the loop start is cut accurately; its
+                // visible tail is repeated in the loop and its head stays
+                // outside, so the intended motion is never degraded.
+                let (left, right) = osb_runtime::storyboarding::split_command_at(
+                    &command,
+                    start,
+                    osb_runtime::storyboarding::DEFAULT_EASING_STEP,
+                );
+                outside.extend(left);
+                inside.extend(right);
+            } else {
+                outside.push(command);
+            }
+        }
         *commands = outside;
         taken.extend(inside.into_iter().map(|command| (*kind, command)));
     }
@@ -369,6 +412,115 @@ fn respond<T: serde::Serialize>(result: Result<T, String>) -> String {
         Ok(value) => crate::to_json(&value),
         Err(error) => crate::error_json(&error),
     }
+}
+
+/// Every API command kind the easing conversion can target.
+const ALL_COMMAND_KINDS: [StoryboardCommandKind; 11] = [
+    StoryboardCommandKind::Move,
+    StoryboardCommandKind::MoveX,
+    StoryboardCommandKind::MoveY,
+    StoryboardCommandKind::Scale,
+    StoryboardCommandKind::ScaleVec,
+    StoryboardCommandKind::Rotate,
+    StoryboardCommandKind::Fade,
+    StoryboardCommandKind::Color,
+    StoryboardCommandKind::ColorHsb,
+    StoryboardCommandKind::Parameter,
+    StoryboardCommandKind::Anchor,
+];
+
+fn runtime_command_kind(kind: StoryboardCommandKind) -> osb_runtime::storyboarding::CommandType {
+    match kind {
+        StoryboardCommandKind::Move => osb_runtime::storyboarding::CommandType::Move,
+        StoryboardCommandKind::MoveX => osb_runtime::storyboarding::CommandType::MoveX,
+        StoryboardCommandKind::MoveY => osb_runtime::storyboarding::CommandType::MoveY,
+        StoryboardCommandKind::Scale => osb_runtime::storyboarding::CommandType::Scale,
+        StoryboardCommandKind::ScaleVec => osb_runtime::storyboarding::CommandType::ScaleVec,
+        StoryboardCommandKind::Rotate => osb_runtime::storyboarding::CommandType::Rotate,
+        StoryboardCommandKind::Fade => osb_runtime::storyboarding::CommandType::Fade,
+        StoryboardCommandKind::Color => osb_runtime::storyboarding::CommandType::Color,
+        StoryboardCommandKind::ColorHsb => osb_runtime::storyboarding::CommandType::ColorHsb,
+        StoryboardCommandKind::Parameter => osb_runtime::storyboarding::CommandType::Parameter,
+        StoryboardCommandKind::Anchor => osb_runtime::storyboarding::CommandType::Anchor,
+    }
+}
+
+/// Bakes every easing selected by `sampling` in the storyboard's top-level,
+/// loop and trigger commands into sampled linear commands.
+pub(crate) fn apply_easing_bake_to_storyboard(
+    storyboard: &mut Storyboard,
+    sampling: &CommandSampling,
+    options: &GenerateOptions,
+) -> usize {
+    let mut sampling = sampling.clone();
+    if let Some(bake) = &options.easing_bake {
+        sampling.easing_bake = Some(bake.clone());
+    }
+    let sampling = &sampling;
+    let step = sampling.finest_time_step(options.time_step);
+    let mut converted = 0;
+    if let Some(global) = sampling
+        .easing_bake
+        .as_ref()
+        .and_then(|config| config.to_runtime())
+    {
+        converted += osb_runtime::storyboarding::bake_storyboard_easings(storyboard, &global, step);
+    }
+    for kind in ALL_COMMAND_KINDS {
+        let Some(own) = sampling.kind_easing_bake(kind) else {
+            continue;
+        };
+        let Some(mut config) = own.to_runtime() else {
+            continue;
+        };
+        let runtime_kind = runtime_command_kind(kind);
+        if config
+            .kinds
+            .as_ref()
+            .is_some_and(|kinds| !kinds.contains(&runtime_kind))
+        {
+            continue;
+        }
+        config.kinds = Some(vec![runtime_kind]);
+        config.time_step = config.time_step.or(Some(step));
+        converted += osb_runtime::storyboarding::bake_storyboard_easings(storyboard, &config, step);
+    }
+    converted
+}
+
+/// Applies command sampling reduction and easing conversion to a storyboard's
+/// sprites. Plain-sprite reduction runs only when sampling settings other than
+/// easing conversion are present.
+pub(crate) fn apply_sampling_to_storyboard(
+    storyboard: &mut Storyboard,
+    configured: &CommandSampling,
+    options: &GenerateOptions,
+) -> usize {
+    let mut sampling = match &options.sampling {
+        Some(over) => configured.merged(over),
+        None => configured.clone(),
+    };
+    if let Some(bake) = &options.easing_bake {
+        sampling.easing_bake = Some(bake.clone());
+    }
+    let mut channels = 0;
+    if sampling.has_sampling_settings() {
+        let runtime = sampling.to_runtime(options.time_step);
+        let step = sampling.finest_time_step(options.time_step);
+        let handles: Vec<_> = storyboard
+            .layer_handles()
+            .into_iter()
+            .map(|(handle, _)| handle)
+            .collect();
+        for handle in handles {
+            for sprite in storyboard.group_mut(handle).sprites_mut() {
+                channels +=
+                    osb_runtime::command_reduce::reduce_sprite_commands(sprite, &runtime, step);
+            }
+        }
+    }
+    apply_easing_bake_to_storyboard(storyboard, &sampling, options);
+    channels
 }
 
 /// The `Generator.create*` sampling and generate-option factories.

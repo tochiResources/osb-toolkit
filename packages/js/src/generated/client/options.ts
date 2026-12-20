@@ -39,6 +39,7 @@ import type { ControlPoint } from '../models/beatmap/ControlPoint';
 import type { CubicBezierEasing } from '../models/easing/CubicBezierEasing';
 import type { CurveSpec } from '../models/curve/CurveSpec';
 import type { Easing } from '../models/easing/Easing';
+import type { EasingBake } from '../models/easing/EasingBake';
 import type { EasingIntensity } from '../models/storyboard/EasingIntensity';
 import type { EasingSegment } from '../models/easing/EasingSegment';
 import type { ExportSettings } from '../models/io/ExportSettings';
@@ -3613,6 +3614,10 @@ export function isGenerateFilterCreateOptions(value: unknown): value is Generate
  */
 export interface GenerateOptionsCreateOptions {
     /**
+     * Converts selected easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
+    /**
      * Easing intensities, from `Generator.createEasingIntensity`.
      */
     easingIntensities?: EasingIntensity[];
@@ -3644,7 +3649,7 @@ export interface GenerateOptionsCreateOptions {
 
 /** Type guard for {@link GenerateOptionsCreateOptions}. */
 export function isGenerateOptionsCreateOptions(value: unknown): value is GenerateOptionsCreateOptions {
-    return typeof value === 'object' && value !== null && ('easingIntensities' in value || 'exclude' in value || 'include' in value || 'loops' in value || 'offsets' in value || 'sampling' in value || 'timeStep' in value);
+    return typeof value === 'object' && value !== null && ('easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'include' in value || 'loops' in value || 'offsets' in value || 'sampling' in value || 'timeStep' in value);
 }
 
 /**
@@ -9067,6 +9072,10 @@ export function isOptimizeOsuOptions(value: unknown): value is OptimizeOsuOption
  */
 export interface OptimizeReduceCommandsOptions {
     /**
+     * Converts selected easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
+    /**
      * The per-kind sampling (the generate defaults when absent).
      */
     sampling?: CommandSampling | null;
@@ -9089,6 +9098,10 @@ export function isOptimizeReduceCommandsOptions(value: unknown): value is Optimi
  * `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
  */
 export interface OptimizeReduceKeyframesOptions {
+    /**
+     * Converts selected easings into sampled linear keyframes (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * The keyframes (any number of value components).
      */
@@ -9132,6 +9145,10 @@ export function isOptimizeRequestOptions(value: unknown): value is OptimizeReque
  * reducing it.
  */
 export interface OptimizeSmoothKeyframesOptions {
+    /**
+     * Converts selected easings into sampled linear keyframes (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * The keyframes (any number of value components).
      */
@@ -9927,6 +9944,10 @@ export interface SamplingColorOptions {
      */
     decimals?: number | null;
     /**
+     * Converts easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
+    /**
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
     endThreshold?: number | null;
@@ -9960,7 +9981,7 @@ export interface SamplingColorOptions {
 
 /** Type guard for {@link SamplingColorOptions}. */
 export function isSamplingColorOptions(value: unknown): value is SamplingColorOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'easingBake' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -9975,6 +9996,10 @@ export interface SamplingFadeOptions {
      * Decimal places each value is rounded to.
      */
     decimals?: number | null;
+    /**
+     * Converts easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
@@ -10009,7 +10034,7 @@ export interface SamplingFadeOptions {
 
 /** Type guard for {@link SamplingFadeOptions}. */
 export function isSamplingFadeOptions(value: unknown): value is SamplingFadeOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'easingBake' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -10024,6 +10049,10 @@ export interface SamplingMoveOptions {
      * Decimal places each value is rounded to.
      */
     decimals?: number | null;
+    /**
+     * Converts easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
@@ -10058,7 +10087,7 @@ export interface SamplingMoveOptions {
 
 /** Type guard for {@link SamplingMoveOptions}. */
 export function isSamplingMoveOptions(value: unknown): value is SamplingMoveOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'easingBake' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -10073,6 +10102,10 @@ export interface SamplingMoveXOptions {
      * Decimal places each value is rounded to.
      */
     decimals?: number | null;
+    /**
+     * Converts easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
@@ -10107,7 +10140,7 @@ export interface SamplingMoveXOptions {
 
 /** Type guard for {@link SamplingMoveXOptions}. */
 export function isSamplingMoveXOptions(value: unknown): value is SamplingMoveXOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'easingBake' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -10122,6 +10155,10 @@ export interface SamplingMoveYOptions {
      * Decimal places each value is rounded to.
      */
     decimals?: number | null;
+    /**
+     * Converts easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
@@ -10156,7 +10193,7 @@ export interface SamplingMoveYOptions {
 
 /** Type guard for {@link SamplingMoveYOptions}. */
 export function isSamplingMoveYOptions(value: unknown): value is SamplingMoveYOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'easingBake' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -10175,6 +10212,10 @@ export interface SamplingOptions {
      * The default decimal places for every kind.
      */
     decimals?: number | null;
+    /**
+     * Converts selected easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * The default end threshold (ms before the last keyframe kept as sampled).
      */
@@ -10231,7 +10272,7 @@ export interface SamplingOptions {
 
 /** Type guard for {@link SamplingOptions}. */
 export function isSamplingOptions(value: unknown): value is SamplingOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'color' in value || 'decimals' in value || 'endThreshold' in value || 'fade' in value || 'move' in value || 'moveX' in value || 'moveY' in value || 'rotate' in value || 'sampling' in value || 'scale' in value || 'scaleVec' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'color' in value || 'decimals' in value || 'easingBake' in value || 'endThreshold' in value || 'fade' in value || 'move' in value || 'moveX' in value || 'moveY' in value || 'rotate' in value || 'sampling' in value || 'scale' in value || 'scaleVec' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value);
 }
 
 /**
@@ -10246,6 +10287,10 @@ export interface SamplingRotateOptions {
      * Decimal places each value is rounded to.
      */
     decimals?: number | null;
+    /**
+     * Converts easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
@@ -10280,7 +10325,7 @@ export interface SamplingRotateOptions {
 
 /** Type guard for {@link SamplingRotateOptions}. */
 export function isSamplingRotateOptions(value: unknown): value is SamplingRotateOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'easingBake' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -10295,6 +10340,10 @@ export interface SamplingScaleOptions {
      * Decimal places each value is rounded to.
      */
     decimals?: number | null;
+    /**
+     * Converts easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
@@ -10329,7 +10378,7 @@ export interface SamplingScaleOptions {
 
 /** Type guard for {@link SamplingScaleOptions}. */
 export function isSamplingScaleOptions(value: unknown): value is SamplingScaleOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'easingBake' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -10344,6 +10393,10 @@ export interface SamplingScaleVecOptions {
      * Decimal places each value is rounded to.
      */
     decimals?: number | null;
+    /**
+     * Converts easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
@@ -10378,7 +10431,7 @@ export interface SamplingScaleVecOptions {
 
 /** Type guard for {@link SamplingScaleVecOptions}. */
 export function isSamplingScaleVecOptions(value: unknown): value is SamplingScaleVecOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'easingBake' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**

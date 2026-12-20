@@ -6,6 +6,8 @@ from importlib import import_module
 _EXPORTS = {
     "CubicBezierEasing": "cubic_bezier_easing",
     "Easing": "easing",
+    "EasingBake": "easing_bake",
+    "EasingBakeMode": "easing_bake_mode",
     "EasingSegment": "easing_segment",
     "EasingValue": "easing_value",
     "OsbEasing": "osb_easing",

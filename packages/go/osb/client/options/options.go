@@ -2170,6 +2170,8 @@ type GenerateFilterCreateOptions struct {
 
 // `Generator.createGenerateOptions`: build generate options.
 type GenerateOptionsCreateOptions struct {
+	// Converts selected easings into sampled linear commands (disabled by default).
+	EasingBake *osb.EasingBake
 	// Easing intensities, from `Generator.createEasingIntensity`.
 	EasingIntensities []osb.EasingIntensity
 	// What to drop, from `Generator.createGenerateFilter`.
@@ -5376,6 +5378,8 @@ func NewOptimizeOsuOptions(text string) OptimizeOsuOptions {
 // `Optimize.reduceCommands`: resample and simplify an existing storyboard's
 // commands with the generate sampling (per kind; loops and triggers kept).
 type OptimizeReduceCommandsOptions struct {
+	// Converts selected easings into sampled linear commands (disabled by default).
+	EasingBake *osb.EasingBake
 	// The per-kind sampling (the generate defaults when absent).
 	Sampling *osb.CommandSampling
 	// The storyboard model.
@@ -5391,6 +5395,8 @@ func NewOptimizeReduceCommandsOptions(storyboard osb.Storyboard) OptimizeReduceC
 
 // `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
 type OptimizeReduceKeyframesOptions struct {
+	// Converts selected easings into sampled linear keyframes (disabled by default).
+	EasingBake *osb.EasingBake
 	// The keyframes (any number of value components).
 	Keyframes []osb.ChannelKeyframe
 	// How they are reduced.
@@ -5420,6 +5426,8 @@ func NewOptimizeRequestOptions(text string, options osb.OptimizeOptions) Optimiz
 // `Optimize.smoothKeyframes`: remove jitter from a keyframe list without
 // reducing it.
 type OptimizeSmoothKeyframesOptions struct {
+	// Converts selected easings into sampled linear keyframes (disabled by default).
+	EasingBake *osb.EasingBake
 	// The keyframes (any number of value components).
 	Keyframes []osb.ChannelKeyframe
 	// The One Euro filter settings (defaults when absent).
@@ -5936,6 +5944,8 @@ type SamplingColorOptions struct {
 	Algorithm *osb.SamplingAlgorithm
 	// Decimal places each value is rounded to.
 	Decimals *int32
+	// Converts easings into sampled linear commands (disabled by default).
+	EasingBake *osb.EasingBake
 	// Milliseconds before the last keyframe kept as sampled (not reduced).
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
@@ -5960,6 +5970,8 @@ type SamplingFadeOptions struct {
 	Algorithm *osb.SamplingAlgorithm
 	// Decimal places each value is rounded to.
 	Decimals *int32
+	// Converts easings into sampled linear commands (disabled by default).
+	EasingBake *osb.EasingBake
 	// Milliseconds before the last keyframe kept as sampled (not reduced).
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
@@ -5984,6 +5996,8 @@ type SamplingMoveOptions struct {
 	Algorithm *osb.SamplingAlgorithm
 	// Decimal places each value is rounded to.
 	Decimals *int32
+	// Converts easings into sampled linear commands (disabled by default).
+	EasingBake *osb.EasingBake
 	// Milliseconds before the last keyframe kept as sampled (not reduced).
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
@@ -6008,6 +6022,8 @@ type SamplingMoveXOptions struct {
 	Algorithm *osb.SamplingAlgorithm
 	// Decimal places each value is rounded to.
 	Decimals *int32
+	// Converts easings into sampled linear commands (disabled by default).
+	EasingBake *osb.EasingBake
 	// Milliseconds before the last keyframe kept as sampled (not reduced).
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
@@ -6032,6 +6048,8 @@ type SamplingMoveYOptions struct {
 	Algorithm *osb.SamplingAlgorithm
 	// Decimal places each value is rounded to.
 	Decimals *int32
+	// Converts easings into sampled linear commands (disabled by default).
+	EasingBake *osb.EasingBake
 	// Milliseconds before the last keyframe kept as sampled (not reduced).
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
@@ -6058,6 +6076,8 @@ type SamplingOptions struct {
 	Color *osb.ColorSampling
 	// The default decimal places for every kind.
 	Decimals *int32
+	// Converts selected easings into sampled linear commands (disabled by default).
+	EasingBake *osb.EasingBake
 	// The default end threshold (ms before the last keyframe kept as sampled).
 	EndThreshold *float64
 	// `fade` sampling.
@@ -6092,6 +6112,8 @@ type SamplingRotateOptions struct {
 	Algorithm *osb.SamplingAlgorithm
 	// Decimal places each value is rounded to.
 	Decimals *int32
+	// Converts easings into sampled linear commands (disabled by default).
+	EasingBake *osb.EasingBake
 	// Milliseconds before the last keyframe kept as sampled (not reduced).
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
@@ -6116,6 +6138,8 @@ type SamplingScaleOptions struct {
 	Algorithm *osb.SamplingAlgorithm
 	// Decimal places each value is rounded to.
 	Decimals *int32
+	// Converts easings into sampled linear commands (disabled by default).
+	EasingBake *osb.EasingBake
 	// Milliseconds before the last keyframe kept as sampled (not reduced).
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
@@ -6140,6 +6164,8 @@ type SamplingScaleVecOptions struct {
 	Algorithm *osb.SamplingAlgorithm
 	// Decimal places each value is rounded to.
 	Decimals *int32
+	// Converts easings into sampled linear commands (disabled by default).
+	EasingBake *osb.EasingBake
 	// Milliseconds before the last keyframe kept as sampled (not reduced).
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.

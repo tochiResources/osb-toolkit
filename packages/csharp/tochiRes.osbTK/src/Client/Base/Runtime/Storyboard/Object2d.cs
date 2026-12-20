@@ -226,6 +226,21 @@ public abstract class Object2d : IDisposable
     public Model.Color4 ColorAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ColorAt(new Model.Object2dTimeRequest(varObject: BindModel<Model.Object2d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.</returns>
+    public double ColorEasingAt(double time) =>
+        this.ColorEasingAt(new Object2dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.</returns>
+    public double ColorEasingAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ColorEasingAt(new Model.Object2dTimeRequest(varObject: BindModel<Model.Object2d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Apply a color-HSB command to the 2D object and its descendants.
     /// </summary>
     /// <param name="time">The command start time in milliseconds.</param>
@@ -279,6 +294,21 @@ public abstract class Object2d : IDisposable
     public Model.Color4 ColorHsbAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ColorHsbAt(new Model.Object2dTimeRequest(varObject: BindModel<Model.Object2d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.</returns>
+    public double ColorHsbEasingAt(double time) =>
+        this.ColorHsbEasingAt(new Object2dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.</returns>
+    public double ColorHsbEasingAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ColorHsbEasingAt(new Model.Object2dTimeRequest(varObject: BindModel<Model.Object2d>(this.RawValue), time: options.Time)).Value;
+
+    /// <summary>
     /// Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     /// </summary>
     /// <param name="options">Set a 2D object's static configuration and return its information. Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.</param>
@@ -322,6 +352,21 @@ public abstract class Object2d : IDisposable
     {
         (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Fade(new Model.Object2dFadeRequest(easing: options.Easing, end: options.End, endTime: options.EndTime, varObject: BindModel<Model.Object2d>(this.RawValue), opacity: options.Opacity, start: options.Start, startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    /// </summary>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.</returns>
+    public double FadeEasingAt(double time) =>
+        this.FadeEasingAt(new Object2dTimeOptions { Time = time });
+
+    /// <summary>
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.</returns>
+    public double FadeEasingAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FadeEasingAt(new Model.Object2dTimeRequest(varObject: BindModel<Model.Object2d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Return the child at an index of a 2D parent object, such as one unit of a text.

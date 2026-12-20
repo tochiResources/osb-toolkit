@@ -139,6 +139,56 @@ public abstract class Sprite implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double additiveEasingAt(Double time) throws ApiException {
+        return additiveEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double additiveEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.additiveEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double anchorEasingAt(Double time) throws ApiException {
+        return anchorEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double anchorEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.anchorEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Remove all commands from the sprite and report whether any were cleared.
      *
      * @return Whether any commands were cleared
@@ -224,6 +274,56 @@ public abstract class Sprite implements AutoCloseable {
             .layer(this.layer)
             .sprite(this.sprite)
             .toTime(options.toTime)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double colorEasingAt(Double time) throws ApiException {
+        return colorEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double colorEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.colorEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double colorHsbEasingAt(Double time) throws ApiException {
+        return colorHsbEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double colorHsbEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.colorHsbEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
     }
 
     /**
@@ -404,6 +504,81 @@ public abstract class Sprite implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double fadeEasingAt(Double time) throws ApiException {
+        return fadeEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double fadeEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.fadeEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double flipHEasingAt(Double time) throws ApiException {
+        return flipHEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double flipHEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.flipHEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double flipVEasingAt(Double time) throws ApiException {
+        return flipVEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double flipVEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.flipVEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
      * @param time The sample time in milliseconds.
@@ -476,6 +651,181 @@ public abstract class Sprite implements AutoCloseable {
      */
     public boolean isActive(SpriteTimeOptions options) throws ApiException {
         return api.isActive(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double moveEasingAt(Double time) throws ApiException {
+        return moveEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double moveEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.moveEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double moveXEasingAt(Double time) throws ApiException {
+        return moveXEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double moveXEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.moveXEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double moveYEasingAt(Double time) throws ApiException {
+        return moveYEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double moveYEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.moveYEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double parameterEasingAt(Double time) throws ApiException {
+        return parameterEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double parameterEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.parameterEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double rotateEasingAt(Double time) throws ApiException {
+        return rotateEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double rotateEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.rotateEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double scaleEasingAt(Double time) throws ApiException {
+        return scaleEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double scaleEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.scaleEasingAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double scaleVecEasingAt(Double time) throws ApiException {
+        return scaleVecEasingAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The eased normalized progress at the requested time
+     */
+    public double scaleVecEasingAt(SpriteTimeOptions options) throws ApiException {
+        return api.scaleVecEasingAt(new SpriteTimeRequest()
             .layer(this.layer)
             .sprite(this.sprite)
             .time(options.time)).getValue();

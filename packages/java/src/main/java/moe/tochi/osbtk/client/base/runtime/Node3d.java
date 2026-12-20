@@ -146,6 +146,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     */
+    public double additiveEasingAt(Double time) throws ApiException {
+        return additiveEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     */
+    public double additiveEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.additiveEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append an anchor command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -219,6 +243,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     */
+    public double anchorEasingAt(Double time) throws ApiException {
+        return anchorEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     */
+    public double anchorEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.anchorEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -298,6 +346,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     */
+    public double anchorXEasingAt(Double time) throws ApiException {
+        return anchorXEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     */
+    public double anchorXEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.anchorXEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a Y-axis anchor command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -374,6 +446,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     */
+    public double anchorYEasingAt(Double time) throws ApiException {
+        return anchorYEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     */
+    public double anchorYEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.anchorYEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a Z-axis anchor command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -447,6 +543,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     */
+    public double anchorZEasingAt(Double time) throws ApiException {
+        return anchorZEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     */
+    public double anchorZEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.anchorZEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -783,6 +903,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     */
+    public double flipHEasingAt(Double time) throws ApiException {
+        return flipHEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     */
+    public double flipHEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.flipHEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Toggle vertical flipping on to the 3d node.
      *
      * @param time The time the toggle starts in milliseconds.
@@ -811,6 +955,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             .endTime(options.endTime)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     */
+    public double flipVEasingAt(Double time) throws ApiException {
+        return flipVEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     */
+    public double flipVEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.flipVEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -941,6 +1109,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     */
+    public double moveEasingAt(Double time) throws ApiException {
+        return moveEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     */
+    public double moveEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.moveEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a horizontal move command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1014,6 +1206,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     */
+    public double moveXEasingAt(Double time) throws ApiException {
+        return moveXEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     */
+    public double moveXEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.moveXEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -1093,6 +1309,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     */
+    public double moveYEasingAt(Double time) throws ApiException {
+        return moveYEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     */
+    public double moveYEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.moveYEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a Z-axis move command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1166,6 +1406,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     */
+    public double moveZEasingAt(Double time) throws ApiException {
+        return moveZEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     */
+    public double moveZEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.moveZEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -1312,6 +1576,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     */
+    public double orientationEasingAt(Double time) throws ApiException {
+        return orientationEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     */
+    public double orientationEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.orientationEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a parameter command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1382,6 +1670,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             .parameter(options.parameter)
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     */
+    public double parameterEasingAt(Double time) throws ApiException {
+        return parameterEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     */
+    public double parameterEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.parameterEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -1461,6 +1773,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     */
+    public double rotateEasingAt(Double time) throws ApiException {
+        return rotateEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     */
+    public double rotateEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.rotateEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append an X-axis rotation command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1534,6 +1870,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     */
+    public double rotateXEasingAt(Double time) throws ApiException {
+        return rotateXEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     */
+    public double rotateXEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.rotateXEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -1613,6 +1973,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     */
+    public double rotateYEasingAt(Double time) throws ApiException {
+        return rotateYEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     */
+    public double rotateYEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.rotateYEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a Z-axis rotation command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1686,6 +2070,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     */
+    public double rotateZEasingAt(Double time) throws ApiException {
+        return rotateZEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     */
+    public double rotateZEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.rotateZEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -1765,6 +2173,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     */
+    public double scaleEasingAt(Double time) throws ApiException {
+        return scaleEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     */
+    public double scaleEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.scaleEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a per-axis scale command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1838,6 +2270,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     */
+    public double scaleVecEasingAt(Double time) throws ApiException {
+        return scaleVecEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     */
+    public double scaleVecEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.scaleVecEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -1917,6 +2373,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     */
+    public double scaleXEasingAt(Double time) throws ApiException {
+        return scaleXEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     */
+    public double scaleXEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.scaleXEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a Y-axis scale command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1993,6 +2473,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     */
+    public double scaleYEasingAt(Double time) throws ApiException {
+        return scaleYEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     */
+    public double scaleYEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.scaleYEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a Z-axis scale command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -2066,6 +2570,30 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     */
+    public double scaleZEasingAt(Double time) throws ApiException {
+        return scaleZEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     */
+    public double scaleZEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.scaleZEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**

@@ -166,3 +166,28 @@ fn loop_animates_the_anchor() {
     assert!((sprite.anchor_at(50.0).x - 5.0).abs() < 1e-4);
     assert!((sprite.anchor_at(150.0).x - 5.0).abs() < 1e-4);
 }
+
+#[test]
+fn clipping_cubic_bezier_preserves_its_motion() {
+    use crate::animations::CubicBezierEasing;
+    let curve = CubicBezierEasing::new(0.42, 0.0, 0.58, 1.0);
+    let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+    sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+    sprite.set_last_cubic_bezier(CommandType::Fade, Some(curve));
+    assert!(sprite.clip_to(Some(250.0), Some(750.0)));
+    for t in [250.0, 375.0, 500.0, 625.0, 750.0] {
+        let expected = curve.apply(t / 1000.0);
+        assert!(
+            (sprite.opacity_at(t) - expected).abs() < 1e-3,
+            "at {t}ms expected {expected}, got {}",
+            sprite.opacity_at(t)
+        );
+    }
+    assert_eq!(
+        sprite.commands()[&CommandType::Fade]
+            .iter()
+            .filter(|command| command.cubic_bezier.is_some())
+            .count(),
+        1
+    );
+}

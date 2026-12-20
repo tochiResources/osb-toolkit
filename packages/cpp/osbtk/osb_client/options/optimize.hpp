@@ -18,6 +18,8 @@ struct OptimizeOsuOptions {
 
 /// `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
 struct OptimizeReduceCommandsOptions {
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// The per-kind sampling (the generate defaults when absent).
     std::optional<CommandSampling> sampling;
     /// The storyboard model.
@@ -28,6 +30,8 @@ struct OptimizeReduceCommandsOptions {
 
 /// `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
 struct OptimizeReduceKeyframesOptions {
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// The keyframes (any number of value components).
     std::vector<ChannelKeyframe> keyframes = {};
     /// How they are reduced.
@@ -58,6 +62,8 @@ struct OptimizeRequestOptions {
 
 /// `Optimize.smoothKeyframes`: remove jitter from a keyframe list without reducing it.
 struct OptimizeSmoothKeyframesOptions {
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// The keyframes (any number of value components).
     std::vector<ChannelKeyframe> keyframes = {};
     /// The One Euro filter settings (defaults when absent).

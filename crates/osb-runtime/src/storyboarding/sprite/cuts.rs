@@ -73,6 +73,10 @@ impl OsbSprite {
         {
             return false;
         }
+        // Loops are deterministic motion: flatten them into absolute top-level
+        // commands first so cutting at the in/out points clips their motion
+        // instead of mangling the loop group's relative times and count.
+        self.flatten_loops_for_clip();
         if let Some(start) = in_point {
             let mut held: Vec<(CommandType, CommandValue)> = self
                 .commands
@@ -146,48 +150,73 @@ impl OsbSprite {
         if from_time.zip(to_time).is_some_and(|(from, to)| from > to) {
             return false;
         }
-        let clear_all = kinds.is_none();
         let before = self.command_count();
+        // A time-range cut on looped motion first expands the loops into
+        // absolute commands so the cut applies to the real motion instead of
+        // mangling relative loop command times.
+        if from_time.is_some() || to_time.is_some() {
+            self.flatten_loops_for_clip();
+        }
         clear_command_map(&mut self.commands, kinds, from_time, to_time, clean_cut);
-        if clear_all {
-            for loop_group in &mut self.loops {
-                clear_command_map(
-                    &mut loop_group.commands,
-                    None,
-                    from_time.map(|time| time - loop_group.start_time),
-                    to_time.map(|time| time - loop_group.start_time),
-                    clean_cut,
-                );
-            }
-            for trigger in &mut self.triggers {
-                clear_command_map(
-                    &mut trigger.commands,
-                    None,
-                    from_time.map(|time| time - trigger.start_time),
-                    to_time.map(|time| time - trigger.start_time),
-                    clean_cut,
-                );
-            }
-            if from_time.is_none() && to_time.is_none() {
-                self.loops.clear();
-                self.triggers.clear();
-                self.active_group = None;
-            } else {
-                self.loops.retain(|loop_group| {
-                    !loop_group
-                        .commands
-                        .values()
-                        .all(|commands| commands.is_empty())
-                });
-                self.triggers.retain(|trigger| {
-                    !trigger
-                        .commands
-                        .values()
-                        .all(|commands| commands.is_empty())
-                });
-            }
+        for loop_group in &mut self.loops {
+            clear_command_map(
+                &mut loop_group.commands,
+                kinds,
+                from_time.map(|time| time - loop_group.start_time),
+                to_time.map(|time| time - loop_group.start_time),
+                clean_cut,
+            );
+        }
+        for trigger in &mut self.triggers {
+            // Trigger-group commands use absolute storyboard times.
+            clear_command_map(&mut trigger.commands, kinds, from_time, to_time, clean_cut);
+        }
+        if from_time.is_none() && to_time.is_none() && kinds.is_none() {
+            self.loops.clear();
+            self.triggers.clear();
+            self.active_group = None;
+        } else {
+            self.loops.retain(|loop_group| {
+                !loop_group
+                    .commands
+                    .values()
+                    .all(|commands| commands.is_empty())
+            });
+            self.triggers.retain(|trigger| {
+                !trigger
+                    .commands
+                    .values()
+                    .all(|commands| commands.is_empty())
+            });
         }
         self.command_count() != before
+    }
+
+    /// Expands loop groups into repeated absolute-time commands so a clip cut
+    /// can slice their motion accurately.
+    fn flatten_loops_for_clip(&mut self) {
+        let loops = std::mem::take(&mut self.loops);
+        for group in loops {
+            let span = group.iteration_span();
+            if group.count <= 0 || !span.is_finite() || span <= 0.0 {
+                self.loops.push(group);
+                continue;
+            }
+            for iteration in 0..group.count {
+                let offset = group.start_time + span * iteration as f64;
+                for (kind, commands) in group.commands() {
+                    for command in commands {
+                        let mut shifted = *command;
+                        shifted.start_time += offset;
+                        shifted.end_time += offset;
+                        self.commands.entry(*kind).or_default().push(shifted);
+                    }
+                }
+            }
+        }
+        for commands in self.commands.values_mut() {
+            commands.sort_by(|a, b| a.start_time.total_cmp(&b.start_time));
+        }
     }
 }
 
@@ -216,6 +245,7 @@ pub(super) fn clear_command_map(
         }
         let lower = from_time.unwrap_or(f64::NEG_INFINITY);
         let upper = to_time.unwrap_or(f64::INFINITY);
+        let step = crate::storyboarding::DEFAULT_EASING_STEP;
         let mut retained = Vec::with_capacity(commands.len());
         for command in commands.drain(..) {
             let start = command.start_time;
@@ -230,17 +260,20 @@ pub(super) fn clear_command_map(
                 continue;
             }
             if start < lower {
-                let mut left = command;
-                let value_at_cut = left.value_at(lower);
-                left.end_time = lower;
-                left.end_value = value_at_cut;
-                retained.push(left);
+                retained.extend(crate::storyboarding::slice_command(
+                    &command,
+                    command.start_time,
+                    lower,
+                    step,
+                ));
             }
             if end > upper {
-                let mut right = command;
-                right.start_time = upper;
-                right.start_value = command.value_at(upper);
-                retained.push(right);
+                retained.extend(crate::storyboarding::slice_command(
+                    &command,
+                    upper,
+                    command.end_time,
+                    step,
+                ));
             }
         }
         *commands = retained;

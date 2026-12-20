@@ -3,10 +3,10 @@ use super::*;
 
 /// Applies the post-process to a stored 2D object and its children.
 pub(crate) fn apply_node2d(node: &mut Node2d, context: &ApplyContext, activity: &Activity) {
-    // Keyframes are clipped to the hull of the active spans; the spans stay on
-    // the node (shifted with it), so the gaps between them are cut at output.
+    // Keyframes are clipped to each active span; the spans stay on the node
+    // (shifted with it), so the gaps between them are cut at output.
     let activity = activity.within(&node.active_spans);
-    let range = activity.hull();
+    let ranges = activity_ranges(&activity);
     let transform = node.transform.get_or_insert_with(Transform2d::default);
     let mut channels = Channels(vec![
         (ChannelKind::Position, from_channel(&transform.position)),
@@ -16,7 +16,7 @@ pub(crate) fn apply_node2d(node: &mut Node2d, context: &ApplyContext, activity: 
         (ChannelKind::Color, from_channel(&transform.color)),
         (ChannelKind::Other, from_channel(&transform.anchor)),
     ]);
-    let shifted = channels.apply(context, range);
+    let shifted = channels.apply(context, &ranges);
     let mut keys = channels.0.into_iter().map(|(_, keys)| keys);
     for channel in [
         &mut transform.position,
@@ -46,6 +46,7 @@ pub(super) fn keys1(keys: &[Keyframe1]) -> Vec<Key> {
             time: key.time,
             value: vec![key.value],
             easing: OsbEasing::None,
+            bezier: None,
         })
         .collect()
 }
@@ -56,6 +57,7 @@ pub(super) fn keys2(keys: &[Keyframe2]) -> Vec<Key> {
             time: key.time,
             value: key.value.to_vec(),
             easing: OsbEasing::None,
+            bezier: None,
         })
         .collect()
 }
@@ -66,6 +68,7 @@ pub(super) fn keys3(keys: &[Keyframe3]) -> Vec<Key> {
             time: key.time,
             value: key.value.to_vec(),
             easing: OsbEasing::None,
+            bezier: None,
         })
         .collect()
 }
@@ -76,6 +79,7 @@ pub(super) fn keys4(keys: &[Keyframe4]) -> Vec<Key> {
             time: key.time,
             value: key.value.to_vec(),
             easing: OsbEasing::None,
+            bezier: None,
         })
         .collect()
 }
@@ -87,13 +91,16 @@ pub(super) fn component(value: &[f64], index: usize) -> f64 {
 /// 3D keyframes are linear: eased keys (from a reduction) are sampled back to
 /// linear keys.
 pub(super) fn linearized(keys: Vec<Key>, step: f64) -> Vec<Key> {
-    if keys.iter().all(|key| key.easing == OsbEasing::None) {
+    if keys
+        .iter()
+        .all(|key| key.easing == OsbEasing::None && key.bezier.is_none())
+    {
         return keys;
     }
     let mut out: Vec<Key> = Vec::new();
     for pair in keys.windows(2) {
         let (a, b) = (&pair[0], &pair[1]);
-        let mut samples = if a.easing == OsbEasing::None {
+        let mut samples = if a.easing == OsbEasing::None && a.bezier.is_none() {
             vec![a.clone(), b.clone()]
         } else {
             sample_segment(a, b, a.time, b.time, step, 1.0)
@@ -123,10 +130,10 @@ pub(crate) fn apply_ae_project(
         .iter_mut()
         .flat_map(|item| item.layers.iter_mut())
     {
-        let range = if clip {
-            (Some(layer.start_time), Some(layer.end_time))
+        let ranges = if clip {
+            vec![(Some(layer.start_time), Some(layer.end_time))]
         } else {
-            (None, None)
+            vec![(None, None)]
         };
         let numeric: Vec<usize> = layer
             .channels
@@ -154,13 +161,14 @@ pub(crate) fn apply_ae_project(
                             time: key.time,
                             value: vec![key.value],
                             easing: key.easing,
+                            bezier: key.bezier,
                         })
                         .collect();
                     (kind, keys)
                 })
                 .collect(),
         );
-        channels.apply(context, range);
+        channels.apply(context, &ranges);
         for (&index, (_, keys)) in numeric.iter().zip(channels.0) {
             let channel = &mut layer.channels[index];
             channel.keyframes = keys
@@ -169,6 +177,7 @@ pub(crate) fn apply_ae_project(
                     time: key.time,
                     value: key.value.first().copied().unwrap_or(0.0),
                     easing: key.easing,
+                    bezier: key.bezier,
                     ..Default::default()
                 })
                 .collect();
@@ -177,10 +186,10 @@ pub(crate) fn apply_ae_project(
 }
 
 pub(crate) fn apply_node3d(node: &mut Node3d, context: &ApplyContext, activity: &Activity) {
-    // Keyframes are clipped to the hull of the active spans; the spans stay on
-    // the node (shifted with it), so the gaps between them are cut at output.
+    // Keyframes are clipped to each active span; the spans stay on the node
+    // (shifted with it), so the gaps between them are cut at output.
     let activity = activity.within(&node.active_spans);
-    let range = activity.hull();
+    let ranges = activity_ranges(&activity);
     let mut channels = Channels(vec![
         (ChannelKind::Position, keys3(&node.position)),
         (ChannelKind::Scale, keys3(&node.scale)),
@@ -196,7 +205,7 @@ pub(crate) fn apply_node3d(node: &mut Node3d, context: &ApplyContext, activity: 
         (ChannelKind::Other, keys3(&node.pivot)),
         (ChannelKind::Other, keys1(&node.z_depth)),
     ]);
-    let shifted = channels.apply(context, range);
+    let shifted = channels.apply(context, &ranges);
     let step = context.time_step;
     let mut keys = channels
         .0

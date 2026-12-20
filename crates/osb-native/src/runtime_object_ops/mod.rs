@@ -520,6 +520,8 @@ mod results;
 use results::*;
 mod sampling;
 use sampling::*;
+mod easing_at;
+use easing_at::*;
 mod info;
 use info::*;
 mod lookup;

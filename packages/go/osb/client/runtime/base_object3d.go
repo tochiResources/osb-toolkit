@@ -191,6 +191,21 @@ func (c *object3dBase) ColorAt(ctx context.Context, options osbClient.Object3dTi
 	return &result, resp, nil
 }
 
+// ColorEasingAt: Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+func (c *object3dBase) ColorEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.ColorEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // ColorHsb: Apply a color-HSB command to the 2D (3D) object and its descendants.
 //
 // ctx: The request context.
@@ -235,6 +250,21 @@ func (c *object3dBase) ColorHsbAt(ctx context.Context, options osbClient.Object3
 	}
 	result := value.GetValue()
 	return &result, resp, nil
+}
+
+// ColorHsbEasingAt: Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+func (c *object3dBase) ColorHsbEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.ColorHsbEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // Configure: Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
@@ -306,6 +336,21 @@ func (c *object3dBase) Fade(ctx context.Context, options osbClient.Object3dFadeO
 	}
 	_, resp, err := c.api.Fade(ctx).Object3dFadeRequest(*body).Execute()
 	return resp, err
+}
+
+// FadeEasingAt: Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+func (c *object3dBase) FadeEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.FadeEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // GetChild: Return the child at an index of a 3D parent object, such as one unit of a text.

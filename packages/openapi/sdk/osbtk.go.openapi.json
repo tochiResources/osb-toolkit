@@ -6599,6 +6599,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -7943,6 +7956,19 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Decimals"
+          },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts selected easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts selected easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
           },
           "endThreshold": {
             "description": "The default end threshold (ms before the last keyframe kept as sampled).",
@@ -9394,6 +9420,77 @@
         ],
         "type": "object"
       },
+      "EasingBake": {
+        "description": "Converts selected command easings into plain linear commands sampled along\ntheir easing curve, so output no longer depends on runtime easing evaluation.",
+        "properties": {
+          "decimals": {
+            "description": "Decimal places each sampled value is rounded to.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Decimals"
+          },
+          "enabled": {
+            "description": "Whether the conversion is enabled (default `true`).",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Enabled"
+          },
+          "kinds": {
+            "description": "Command kinds to convert; empty converts every command kind.",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommandKind"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Kinds"
+          },
+          "mode": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBakeMode",
+                "description": "Which easing kinds to convert (default `both`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Which easing kinds to convert (default `both`).",
+            "x-osbtk-sdk-name": "Mode"
+          },
+          "namedEasings": {
+            "description": "Restrict named-easing conversion to these named easings (empty: all).",
+            "items": {
+              "$ref": "#/components/schemas/OsbEasing"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "NamedEasings"
+          },
+          "timeStep": {
+            "description": "Sample step in milliseconds for the baked commands.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "TimeStep"
+          }
+        },
+        "type": "object"
+      },
+      "EasingBakeMode": {
+        "description": "Which easing kinds [`EasingBake`] converts into sampled linear commands.",
+        "enum": [
+          "named",
+          "cubicBezier",
+          "both"
+        ],
+        "type": "string"
+      },
       "EasingBezierValueRequest": {
         "description": "Evaluate a cubic-bezier easing curve at normalized time t.",
         "properties": {
@@ -10304,6 +10401,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -11160,6 +11270,19 @@
       "GenerateOptions": {
         "description": "Options for `Generator.generate` and `Generator.generateScene`.",
         "properties": {
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts selected easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts selected easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "easingIntensities": {
             "description": "Easing intensities applied to the generated commands.",
             "items": {
@@ -11238,6 +11361,19 @@
       "GenerateOptionsCreateRequest": {
         "description": "`Generator.createGenerateOptions`: build generate options.",
         "properties": {
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts selected easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts selected easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "easingIntensities": {
             "description": "Easing intensities, from `Generator.createEasingIntensity`.",
             "items": {
@@ -15850,6 +15986,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts selected easings into sampled linear keyframes (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts selected easings into sampled linear keyframes (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (default `0`).",
             "format": "double",
@@ -19840,6 +19989,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -19927,6 +20089,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -20013,6 +20188,19 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Decimals"
+          },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
           },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
@@ -24105,6 +24293,19 @@
       "OptimizeReduceCommandsRequest": {
         "description": "`Optimize.reduceCommands`: resample and simplify an existing storyboard's\ncommands with the generate sampling (per kind; loops and triggers kept).",
         "properties": {
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts selected easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts selected easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "sampling": {
             "oneOf": [
               {
@@ -24176,6 +24377,19 @@
       "OptimizeReduceKeyframesRequest": {
         "description": "`Optimize.reduceKeyframes`: simplify a keyframe list on its own.",
         "properties": {
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts selected easings into sampled linear keyframes (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts selected easings into sampled linear keyframes (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "keyframes": {
             "description": "The keyframes (any number of value components).",
             "items": {
@@ -24259,6 +24473,19 @@
       "OptimizeSmoothKeyframesRequest": {
         "description": "`Optimize.smoothKeyframes`: remove jitter from a keyframe list without\nreducing it.",
         "properties": {
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts selected easings into sampled linear keyframes (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts selected easings into sampled linear keyframes (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "keyframes": {
             "description": "The keyframes (any number of value components).",
             "items": {
@@ -26152,6 +26379,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -26510,6 +26750,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -26609,6 +26862,19 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Decimals"
+          },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
           },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
@@ -26710,6 +26976,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -26810,6 +27089,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -26909,6 +27201,19 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Decimals"
+          },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
           },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
@@ -27022,6 +27327,19 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Decimals"
+          },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts selected easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts selected easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
           },
           "endThreshold": {
             "description": "The default end threshold (ms before the last keyframe kept as sampled).",
@@ -27205,6 +27523,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -27305,6 +27636,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -27404,6 +27748,19 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Decimals"
+          },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
           },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
@@ -27520,6 +27877,19 @@
             ],
             "x-osbtk-sdk-name": "Decimals"
           },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
+          },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -27606,6 +27976,19 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Decimals"
+          },
+          "easingBake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EasingBake",
+                "description": "Converts easings into sampled linear commands (disabled by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Converts easings into sampled linear commands (disabled by default).",
+            "x-osbtk-sdk-name": "EasingBake"
           },
           "endThreshold": {
             "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
@@ -71216,6 +71599,53 @@
         }
       }
     },
+    "/runtime/Node2d.additiveEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.",
+        "operationId": "Node2d.additiveEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "AdditiveEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node2d.anchor": {
       "post": {
         "description": "Append an anchor command to the 2d node.",
@@ -71314,6 +71744,53 @@
         }
       }
     },
+    "/runtime/Node2d.anchorEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.",
+        "operationId": "Node2d.anchorEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "AnchorEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node2d.anchorX": {
       "post": {
         "description": "Append an X-axis anchor command to the 2d node.",
@@ -71365,6 +71842,53 @@
         }
       }
     },
+    "/runtime/Node2d.anchorXEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.",
+        "operationId": "Node2d.anchorXEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "AnchorXEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node2d.anchorY": {
       "post": {
         "description": "Append a Y-axis anchor command to the 2d node.",
@@ -71412,6 +71936,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node2d.anchorYEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.",
+        "operationId": "Node2d.anchorYEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "AnchorYEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -71741,6 +72312,53 @@
         }
       }
     },
+    "/runtime/Node2d.flipHEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.",
+        "operationId": "Node2d.flipHEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "FlipHEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node2d.flipV": {
       "post": {
         "description": "Toggle vertical flipping on to the 2d node.",
@@ -71786,6 +72404,53 @@
             "defaults": {
               "endTime": "startTime"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node2d.flipVEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.",
+        "operationId": "Node2d.flipVEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "FlipVEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -71928,6 +72593,53 @@
         }
       }
     },
+    "/runtime/Node2d.moveEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.",
+        "operationId": "Node2d.moveEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "MoveEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node2d.moveX": {
       "post": {
         "description": "Append a horizontal move command to the 2d node.",
@@ -71979,6 +72691,53 @@
         }
       }
     },
+    "/runtime/Node2d.moveXEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.",
+        "operationId": "Node2d.moveXEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "MoveXEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node2d.moveY": {
       "post": {
         "description": "Append a vertical move command to the 2d node.",
@@ -72026,6 +72785,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node2d.moveYEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.",
+        "operationId": "Node2d.moveYEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "MoveYEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -72117,6 +72923,53 @@
         }
       }
     },
+    "/runtime/Node2d.orientationEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.",
+        "operationId": "Node2d.orientationEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "OrientationEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node2d.parameter": {
       "post": {
         "description": "Append a parameter command to the 2d node.",
@@ -72162,6 +73015,53 @@
             "defaults": {
               "endTime": "startTime"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node2d.parameterEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.",
+        "operationId": "Node2d.parameterEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "ParameterEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -72264,6 +73164,53 @@
         }
       }
     },
+    "/runtime/Node2d.rotateEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.",
+        "operationId": "Node2d.rotateEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "RotateEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node2d.rotateX": {
       "post": {
         "description": "Append an X-axis rotation command to the 2d node.",
@@ -72315,6 +73262,53 @@
         }
       }
     },
+    "/runtime/Node2d.rotateXEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.",
+        "operationId": "Node2d.rotateXEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "RotateXEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node2d.rotateY": {
       "post": {
         "description": "Append a Y-axis rotation command to the 2d node.",
@@ -72362,6 +73356,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node2d.rotateYEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.",
+        "operationId": "Node2d.rotateYEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "RotateYEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -72511,6 +73552,53 @@
         }
       }
     },
+    "/runtime/Node2d.scaleEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.",
+        "operationId": "Node2d.scaleEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "ScaleEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node2d.scaleVec": {
       "post": {
         "description": "Append a per-axis scale command to the 2d node.",
@@ -72558,6 +73646,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node2d.scaleVecEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.",
+        "operationId": "Node2d.scaleVecEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "ScaleVecEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -72613,6 +73748,53 @@
         }
       }
     },
+    "/runtime/Node2d.scaleXEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.",
+        "operationId": "Node2d.scaleXEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "ScaleXEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node2d.scaleY": {
       "post": {
         "description": "Append a Y-axis scale command to the 2d node.",
@@ -72660,6 +73842,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node2d.scaleYEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.",
+        "operationId": "Node2d.scaleYEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time."
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node2d",
+          "method": "ScaleYEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -73068,6 +74297,53 @@
         }
       }
     },
+    "/runtime/Node3d.additiveEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.",
+        "operationId": "Node3d.additiveEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "AdditiveEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.anchor": {
       "post": {
         "description": "Append an anchor command to the 3d node.",
@@ -73166,6 +74442,53 @@
         }
       }
     },
+    "/runtime/Node3d.anchorEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.",
+        "operationId": "Node3d.anchorEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "AnchorEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.anchorX": {
       "post": {
         "description": "Append an X-axis anchor command to the 3d node.",
@@ -73213,6 +74536,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node3d.anchorXEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.",
+        "operationId": "Node3d.anchorXEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "AnchorXEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -73268,6 +74638,53 @@
         }
       }
     },
+    "/runtime/Node3d.anchorYEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.",
+        "operationId": "Node3d.anchorYEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "AnchorYEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.anchorZ": {
       "post": {
         "description": "Append a Z-axis anchor command to the 3d node.",
@@ -73315,6 +74732,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node3d.anchorZEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.",
+        "operationId": "Node3d.anchorZEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "AnchorZEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -73691,6 +75155,53 @@
         }
       }
     },
+    "/runtime/Node3d.flipHEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.",
+        "operationId": "Node3d.flipHEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "FlipHEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.flipV": {
       "post": {
         "description": "Toggle vertical flipping on to the 3d node.",
@@ -73736,6 +75247,53 @@
             "defaults": {
               "endTime": "startTime"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node3d.flipVEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.",
+        "operationId": "Node3d.flipVEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "FlipVEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -73878,6 +75436,53 @@
         }
       }
     },
+    "/runtime/Node3d.moveEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.",
+        "operationId": "Node3d.moveEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "MoveEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.moveX": {
       "post": {
         "description": "Append a horizontal move command to the 3d node.",
@@ -73925,6 +75530,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node3d.moveXEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.",
+        "operationId": "Node3d.moveXEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "MoveXEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -73980,6 +75632,53 @@
         }
       }
     },
+    "/runtime/Node3d.moveYEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.",
+        "operationId": "Node3d.moveYEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "MoveYEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.moveZ": {
       "post": {
         "description": "Append a Z-axis move command to the 3d node.",
@@ -74027,6 +75726,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node3d.moveZEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.",
+        "operationId": "Node3d.moveZEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "MoveZEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -74118,6 +75864,53 @@
         }
       }
     },
+    "/runtime/Node3d.orientationEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.",
+        "operationId": "Node3d.orientationEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "OrientationEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.parameter": {
       "post": {
         "description": "Append a parameter command to the 3d node.",
@@ -74163,6 +75956,53 @@
             "defaults": {
               "endTime": "startTime"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node3d.parameterEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.",
+        "operationId": "Node3d.parameterEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "ParameterEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -74265,6 +76105,53 @@
         }
       }
     },
+    "/runtime/Node3d.rotateEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.",
+        "operationId": "Node3d.rotateEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "RotateEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.rotateX": {
       "post": {
         "description": "Append an X-axis rotation command to the 3d node.",
@@ -74312,6 +76199,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node3d.rotateXEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.",
+        "operationId": "Node3d.rotateXEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "RotateXEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -74367,6 +76301,53 @@
         }
       }
     },
+    "/runtime/Node3d.rotateYEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.",
+        "operationId": "Node3d.rotateYEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "RotateYEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.rotateZ": {
       "post": {
         "description": "Append a Z-axis rotation command to the 3d node.",
@@ -74414,6 +76395,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node3d.rotateZEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.",
+        "operationId": "Node3d.rotateZEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "RotateZEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -74563,6 +76591,53 @@
         }
       }
     },
+    "/runtime/Node3d.scaleEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.",
+        "operationId": "Node3d.scaleEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "ScaleEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.scaleVec": {
       "post": {
         "description": "Append a per-axis scale command to the 3d node.",
@@ -74610,6 +76685,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node3d.scaleVecEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.",
+        "operationId": "Node3d.scaleVecEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "ScaleVecEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -74665,6 +76787,53 @@
         }
       }
     },
+    "/runtime/Node3d.scaleXEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.",
+        "operationId": "Node3d.scaleXEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "ScaleXEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.scaleY": {
       "post": {
         "description": "Append a Y-axis scale command to the 3d node.",
@@ -74716,6 +76885,53 @@
         }
       }
     },
+    "/runtime/Node3d.scaleYEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.",
+        "operationId": "Node3d.scaleYEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "ScaleYEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Node3d.scaleZ": {
       "post": {
         "description": "Append a Z-axis scale command to the 3d node.",
@@ -74763,6 +76979,53 @@
               "endTime": "startTime",
               "end": "start"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Node3d.scaleZEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.",
+        "operationId": "Node3d.scaleZEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Node3d",
+          "method": "ScaleZEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -75594,6 +77857,53 @@
         }
       }
     },
+    "/runtime/Object2d.colorEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.",
+        "operationId": "Object2d.colorEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time."
+          }
+        },
+        "tags": [
+          "Object2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Object2d",
+          "method": "ColorEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Object2d.colorHsb": {
       "post": {
         "description": "Apply a color-HSB command to the 2D object and its descendants.",
@@ -75677,6 +77987,53 @@
         "x-osbtk-sdk-method": {
           "class": "Object2d",
           "method": "ColorHsbAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Object2d.colorHsbEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.",
+        "operationId": "Object2d.colorHsbEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time."
+          }
+        },
+        "tags": [
+          "Object2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Object2d",
+          "method": "ColorHsbEasingAt",
           "static": false,
           "runtime": true,
           "options": "Object2dTimeOptions",
@@ -75774,6 +78131,53 @@
             "defaults": {
               "endTime": "startTime"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Object2d.fadeEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.",
+        "operationId": "Object2d.fadeEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time."
+          }
+        },
+        "tags": [
+          "Object2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Object2d",
+          "method": "FadeEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dTimeOptions",
+          "constructor": {
+            "call": "NewObject2dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -77261,6 +79665,53 @@
         }
       }
     },
+    "/runtime/Object3d.colorEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.",
+        "operationId": "Object3d.colorEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time."
+          }
+        },
+        "tags": [
+          "Object3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Object3d",
+          "method": "ColorEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Object3d.colorHsb": {
       "post": {
         "description": "Apply a color-HSB command to the 2D (3D) object and its descendants.",
@@ -77344,6 +79795,53 @@
         "x-osbtk-sdk-method": {
           "class": "Object3d",
           "method": "ColorHsbAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Object3d.colorHsbEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.",
+        "operationId": "Object3d.colorHsbEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time."
+          }
+        },
+        "tags": [
+          "Object3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Object3d",
+          "method": "ColorHsbEasingAt",
           "static": false,
           "runtime": true,
           "options": "Object3dTimeOptions",
@@ -77441,6 +79939,53 @@
             "defaults": {
               "endTime": "startTime"
             }
+          }
+        }
+      }
+    },
+    "/runtime/Object3d.fadeEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.",
+        "operationId": "Object3d.fadeEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time."
+          }
+        },
+        "tags": [
+          "Object3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Object3d",
+          "method": "FadeEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dTimeOptions",
+          "constructor": {
+            "call": "NewObject3dTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
           }
         }
       }
@@ -80654,6 +83199,100 @@
         }
       }
     },
+    "/runtime/Sprite.additiveEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.",
+        "operationId": "Sprite.additiveEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "AdditiveEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.anchorEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.",
+        "operationId": "Sprite.anchorEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "AnchorEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Sprite.clearAllCommands": {
       "post": {
         "description": "Remove all commands from the sprite and report whether any were cleared.",
@@ -80735,6 +83374,100 @@
             "call": "NewSpriteClearCommandsOptions(required fields...)",
             "parameters": [
               "kind"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.colorEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.",
+        "operationId": "Sprite.colorEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "ColorEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.colorHsbEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.",
+        "operationId": "Sprite.colorHsbEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "ColorHsbEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
             ],
             "defaults": {}
           }
@@ -80946,6 +83679,147 @@
         }
       }
     },
+    "/runtime/Sprite.fadeEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.",
+        "operationId": "Sprite.fadeEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "FadeEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.flipHEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.",
+        "operationId": "Sprite.flipHEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "FlipHEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.flipVEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.",
+        "operationId": "Sprite.flipVEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "FlipVEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Sprite.inScreenBounds": {
       "post": {
         "description": "Check whether the sprite's sampled bounds intersect the screen at a time.",
@@ -81067,6 +83941,335 @@
         "x-osbtk-sdk-method": {
           "class": "Sprite",
           "method": "IsActive",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.moveEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.",
+        "operationId": "Sprite.moveEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "MoveEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.moveXEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.",
+        "operationId": "Sprite.moveXEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "MoveXEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.moveYEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.",
+        "operationId": "Sprite.moveYEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "MoveYEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.parameterEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.",
+        "operationId": "Sprite.parameterEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "ParameterEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.rotateEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.",
+        "operationId": "Sprite.rotateEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "RotateEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.scaleEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.",
+        "operationId": "Sprite.scaleEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "ScaleEasingAt",
+          "static": false,
+          "runtime": true,
+          "options": "SpriteTimeOptions",
+          "constructor": {
+            "call": "NewSpriteTimeOptions(required fields...)",
+            "parameters": [
+              "time"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.scaleVecEasingAt": {
+      "post": {
+        "description": "Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.",
+        "operationId": "Sprite.scaleVecEasingAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The eased normalized progress at the requested time"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "ScaleVecEasingAt",
           "static": false,
           "runtime": true,
           "options": "SpriteTimeOptions",

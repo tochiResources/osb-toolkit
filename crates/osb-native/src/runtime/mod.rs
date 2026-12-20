@@ -421,6 +421,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Sprite.configure" => sprite_configure(runtime, &value, false),
         "Animation.configure" => sprite_configure(runtime, &value, true),
         "Sprite.writeOsb" => sprite_write_osb(runtime, &value),
+        op if is_sprite_easing_at(op) => sprite_easing_at(runtime, &value, op),
         "Generator.random" => random(runtime, &value),
         "Easing.applyEasing" => apply_easing(&value),
         "Generator.spriteCount" => to_json(&SpriteCountResult {
@@ -432,10 +433,13 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Audio.audioDuration" => to_json(&AudioDurationResult {
             audio_duration: runtime.context.audio_duration(),
         }),
-        other => match crate::exec::exec(request) {
-            response if !response.contains("unknown op") => response,
-            _ => error_json(&format!("unknown runtime op: {other}")),
-        },
+        other => {
+            let updated = value.to_string();
+            match crate::exec::exec(&updated) {
+                response if !response.contains("unknown op") => response,
+                _ => error_json(&format!("unknown runtime op: {other}")),
+            }
+        }
     }
 }
 

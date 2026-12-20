@@ -209,6 +209,11 @@ impl Channel {
             let radius = window / 2;
             let mut out = KeyframedValue::new();
             for (i, keyframe) in keys.iter().enumerate() {
+                if i == 0 || i + 1 == keys.len() {
+                    // The channel's in/out keyframes stay exact.
+                    out.add_eased(keyframe.time, keyframe.value, keyframe.easing);
+                    continue;
+                }
                 let lo = i.saturating_sub(radius);
                 let hi = (i + radius).min(keys.len() - 1);
                 let slice = &keys[lo..=hi];

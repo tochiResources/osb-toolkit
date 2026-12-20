@@ -62,6 +62,9 @@ func (c optimizeBase) OptimizeStoryboard(ctx context.Context, options osbClient.
 // returns: The reduced storyboard and counts
 func (c optimizeBase) ReduceCommands(ctx context.Context, options osbClient.OptimizeReduceCommandsOptions) (*osb.OptimizeReduceCommandsResult, *http.Response, error) {
 	body := osb.NewOptimizeReduceCommandsRequest(options.Storyboard)
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
 	}
@@ -79,6 +82,9 @@ func (c optimizeBase) ReduceCommands(ctx context.Context, options osbClient.Opti
 // returns: The reduced keyframes
 func (c optimizeBase) ReduceKeyframes(ctx context.Context, options osbClient.OptimizeReduceKeyframesOptions) (*osb.KeyframesResult, *http.Response, error) {
 	body := osb.NewOptimizeReduceKeyframesRequest(options.Keyframes)
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
 	}
@@ -93,6 +99,9 @@ func (c optimizeBase) ReduceKeyframes(ctx context.Context, options osbClient.Opt
 // returns: The smoothed keyframes
 func (c optimizeBase) SmoothKeyframes(ctx context.Context, options osbClient.OptimizeSmoothKeyframesOptions) (*osb.KeyframesResult, *http.Response, error) {
 	body := osb.NewOptimizeSmoothKeyframesRequest(options.Keyframes)
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.Smoothing != nil {
 		body.SetSmoothing(*options.Smoothing)
 	}

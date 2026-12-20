@@ -798,6 +798,117 @@ func (a *Object2dService) colorAtExecute(r Object2dAPIColorAtRequest) (*ColorRes
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type Object2dAPIColorEasingAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Object2dAPIColorEasingAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Object2dAPIColorEasingAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Object2dAPIColorEasingAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.colorEasingAtExecute(r)
+}
+
+/*
+ColorEasingAt Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+
+Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object2dAPIColorEasingAtRequest
+*/
+func (a *Object2dService) ColorEasingAt(ctx context.Context) Object2dAPIColorEasingAtRequest {
+	return Object2dAPIColorEasingAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Object2dService) colorEasingAtExecute(r Object2dAPIColorEasingAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object2dService.ColorEasingAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object2d.colorEasingAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type Object2dAPIColorHsbRequest struct {
 	ctx                  context.Context
 	ApiService           *Object2dService
@@ -956,6 +1067,117 @@ func (a *Object2dService) colorHsbAtExecute(r Object2dAPIColorHsbAtRequest) (*Co
 	}
 
 	localVarPath := localBasePath + "/runtime/Object2d.colorHsbAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object2dAPIColorHsbEasingAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Object2dAPIColorHsbEasingAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Object2dAPIColorHsbEasingAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Object2dAPIColorHsbEasingAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.colorHsbEasingAtExecute(r)
+}
+
+/*
+ColorHsbEasingAt Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+
+Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object2dAPIColorHsbEasingAtRequest
+*/
+func (a *Object2dService) ColorHsbEasingAt(ctx context.Context) Object2dAPIColorHsbEasingAtRequest {
+	return Object2dAPIColorHsbEasingAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Object2dService) colorHsbEasingAtExecute(r Object2dAPIColorHsbEasingAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object2dService.ColorHsbEasingAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object2d.colorHsbEasingAt"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1205,6 +1427,117 @@ func (a *Object2dService) fadeExecute(r Object2dAPIFadeRequest) (*OkResult, *htt
 	}
 	// body params
 	localVarPostBody = r.object2dFadeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object2dAPIFadeEasingAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Object2dAPIFadeEasingAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Object2dAPIFadeEasingAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Object2dAPIFadeEasingAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.fadeEasingAtExecute(r)
+}
+
+/*
+FadeEasingAt Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+
+Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object2dAPIFadeEasingAtRequest
+*/
+func (a *Object2dService) FadeEasingAt(ctx context.Context) Object2dAPIFadeEasingAtRequest {
+	return Object2dAPIFadeEasingAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Object2dService) fadeEasingAtExecute(r Object2dAPIFadeEasingAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object2dService.FadeEasingAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object2d.fadeEasingAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -94,6 +94,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     */
+    async additiveEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     */
+    async additiveEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     */
+    async additiveEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`additiveEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).additiveEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['additiveEasingAt']>[0])).value;
+    }
+
+    /**
      * Append an anchor command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -154,6 +189,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
                   throw new TypeError(`anchor: unsupported arguments`);
               })();
         await new Node3dAPI(this.configuration).anchor({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchor']>[0]), object: this.value } as Parameters<Node3dAPI['anchor']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     */
+    async anchorEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     */
+    async anchorEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     */
+    async anchorEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`anchorEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).anchorEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorEasingAt']>[0])).value;
     }
 
     /**
@@ -220,6 +290,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     */
+    async anchorXEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     */
+    async anchorXEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     */
+    async anchorXEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`anchorXEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).anchorXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorXEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a Y-axis anchor command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -283,6 +388,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     */
+    async anchorYEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     */
+    async anchorYEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     */
+    async anchorYEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`anchorYEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).anchorYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorYEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a Z-axis anchor command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -343,6 +483,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
                   throw new TypeError(`anchorZ: unsupported arguments`);
               })();
         await new Node3dAPI(this.configuration).anchorZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorZ']>[0]), object: this.value } as Parameters<Node3dAPI['anchorZ']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     */
+    async anchorZEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     */
+    async anchorZEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     */
+    async anchorZEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`anchorZEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).anchorZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorZEasingAt']>[0])).value;
     }
 
     /**
@@ -653,6 +828,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     */
+    async flipHEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     */
+    async flipHEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     */
+    async flipHEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`flipHEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).flipHEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['flipHEasingAt']>[0])).value;
+    }
+
+    /**
      * Toggle vertical flipping on to the 3d node.
      *
      * @param time The time the toggle starts in milliseconds.
@@ -696,6 +906,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
                   throw new TypeError(`flipV: unsupported arguments`);
               })();
         await new Node3dAPI(this.configuration).flipV({ ...options, object: this.value } as Parameters<Node3dAPI['flipV']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     */
+    async flipVEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     */
+    async flipVEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     */
+    async flipVEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`flipVEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).flipVEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['flipVEasingAt']>[0])).value;
     }
 
     /**
@@ -819,6 +1064,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     */
+    async moveEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     */
+    async moveEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     */
+    async moveEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`moveEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).moveEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a horizontal move command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -879,6 +1159,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
                   throw new TypeError(`moveX: unsupported arguments`);
               })();
         await new Node3dAPI(this.configuration).moveX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveX']>[0]), object: this.value } as Parameters<Node3dAPI['moveX']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     */
+    async moveXEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     */
+    async moveXEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     */
+    async moveXEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`moveXEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).moveXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveXEasingAt']>[0])).value;
     }
 
     /**
@@ -945,6 +1260,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     */
+    async moveYEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     */
+    async moveYEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     */
+    async moveYEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`moveYEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).moveYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveYEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a Z-axis move command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1005,6 +1355,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
                   throw new TypeError(`moveZ: unsupported arguments`);
               })();
         await new Node3dAPI(this.configuration).moveZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveZ']>[0]), object: this.value } as Parameters<Node3dAPI['moveZ']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     */
+    async moveZEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     */
+    async moveZEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     */
+    async moveZEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`moveZEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).moveZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveZEasingAt']>[0])).value;
     }
 
     /**
@@ -1121,6 +1506,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     */
+    async orientationEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     */
+    async orientationEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     */
+    async orientationEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`orientationEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).orientationEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['orientationEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a parameter command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1179,6 +1599,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
                   throw new TypeError(`parameter: unsupported arguments`);
               })();
         await new Node3dAPI(this.configuration).parameter({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['parameter']>[0]), object: this.value } as Parameters<Node3dAPI['parameter']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     */
+    async parameterEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     */
+    async parameterEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     */
+    async parameterEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`parameterEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).parameterEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['parameterEasingAt']>[0])).value;
     }
 
     /**
@@ -1245,6 +1700,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     */
+    async rotateEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     */
+    async rotateEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     */
+    async rotateEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`rotateEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).rotateEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateEasingAt']>[0])).value;
+    }
+
+    /**
      * Append an X-axis rotation command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1305,6 +1795,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
                   throw new TypeError(`rotateX: unsupported arguments`);
               })();
         await new Node3dAPI(this.configuration).rotateX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateX']>[0]), object: this.value } as Parameters<Node3dAPI['rotateX']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     */
+    async rotateXEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     */
+    async rotateXEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     */
+    async rotateXEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`rotateXEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).rotateXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateXEasingAt']>[0])).value;
     }
 
     /**
@@ -1371,6 +1896,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     */
+    async rotateYEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     */
+    async rotateYEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     */
+    async rotateYEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`rotateYEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).rotateYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateYEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a Z-axis rotation command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1431,6 +1991,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
                   throw new TypeError(`rotateZ: unsupported arguments`);
               })();
         await new Node3dAPI(this.configuration).rotateZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateZ']>[0]), object: this.value } as Parameters<Node3dAPI['rotateZ']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     */
+    async rotateZEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     */
+    async rotateZEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     */
+    async rotateZEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`rotateZEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).rotateZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateZEasingAt']>[0])).value;
     }
 
     /**
@@ -1497,6 +2092,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     */
+    async scaleEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     */
+    async scaleEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     */
+    async scaleEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`scaleEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).scaleEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a per-axis scale command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1557,6 +2187,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
                   throw new TypeError(`scaleVec: unsupported arguments`);
               })();
         await new Node3dAPI(this.configuration).scaleVec({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleVec']>[0]), object: this.value } as Parameters<Node3dAPI['scaleVec']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     */
+    async scaleVecEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     */
+    async scaleVecEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     */
+    async scaleVecEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`scaleVecEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).scaleVecEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleVecEasingAt']>[0])).value;
     }
 
     /**
@@ -1623,6 +2288,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     */
+    async scaleXEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     */
+    async scaleXEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     */
+    async scaleXEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`scaleXEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).scaleXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleXEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a Y-axis scale command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1686,6 +2386,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     */
+    async scaleYEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     */
+    async scaleYEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     */
+    async scaleYEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`scaleYEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).scaleYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleYEasingAt']>[0])).value;
+    }
+
+    /**
      * Append a Z-axis scale command to the 3d node.
      *
      * @param time The command start time in milliseconds.
@@ -1746,6 +2481,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
                   throw new TypeError(`scaleZ: unsupported arguments`);
               })();
         await new Node3dAPI(this.configuration).scaleZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleZ']>[0]), object: this.value } as Parameters<Node3dAPI['scaleZ']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     */
+    async scaleZEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     */
+    async scaleZEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     */
+    async scaleZEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`scaleZEasingAt: unsupported arguments`);
+              })();
+        return (await new Node3dAPI(this.configuration).scaleZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleZEasingAt']>[0])).value;
     }
 
     /**

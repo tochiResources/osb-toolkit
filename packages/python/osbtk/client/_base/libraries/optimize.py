@@ -5,6 +5,7 @@ from abc import ABC, abstractmethod
 from osbtk.api.optimize.optimize_api import OptimizeAPI
 from osbtk.models.keyframe.channel_keyframe import ChannelKeyframe
 from osbtk.models.storyboard.command_sampling import CommandSampling
+from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.optimize.keyframe_sampling import KeyframeSampling
 from osbtk.models.api.optimize.keyframes_result import KeyframesResult
@@ -192,7 +193,7 @@ class Optimize(ABC):
 
     @overload
     @classmethod
-    def reduce_commands(cls, storyboard: Storyboard, *, sampling: Optional[CommandSampling] = None, timeStep: Optional[float] = None) -> OptimizeReduceCommandsResult:
+    def reduce_commands(cls, storyboard: Storyboard, *, easingBake: Optional[EasingBake] = None, sampling: Optional[CommandSampling] = None, timeStep: Optional[float] = None) -> OptimizeReduceCommandsResult:
         """Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
 
         Args:
@@ -241,7 +242,7 @@ class Optimize(ABC):
 
     @overload
     @classmethod
-    def reduce_keyframes(cls, keyframes: List[ChannelKeyframe], *, sampling: Optional[KeyframeSampling] = None) -> KeyframesResult:
+    def reduce_keyframes(cls, keyframes: List[ChannelKeyframe], *, easingBake: Optional[EasingBake] = None, sampling: Optional[KeyframeSampling] = None) -> KeyframesResult:
         """Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
 
         Args:
@@ -290,7 +291,7 @@ class Optimize(ABC):
 
     @overload
     @classmethod
-    def smooth_keyframes(cls, keyframes: List[ChannelKeyframe], *, smoothing: Optional[MotionSmoothing] = None) -> KeyframesResult:
+    def smooth_keyframes(cls, keyframes: List[ChannelKeyframe], *, easingBake: Optional[EasingBake] = None, smoothing: Optional[MotionSmoothing] = None) -> KeyframesResult:
         """Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
 
         Args:

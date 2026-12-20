@@ -37,6 +37,26 @@ Strengthen or relax an easing curve toward linear while keeping its endpoints fi
 | `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function.      |
 | `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time.      |
 
+## EasingBake {#EasingBake}
+
+Converts selected command easings into plain linear commands sampled along
+their easing curve, so output no longer depends on runtime easing evaluation.
+
+| Name                                                                                              | Type                                                                     | Required | Description                                                           |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | --------------------------------------------------------------------- |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                            | `integer` \| `null`                                                      |          | Decimal places each sampled value is rounded to.                      |
+| `enabled` (TypeScript, Java, Python, Rust, C++) · `Enabled` (C#, Go)                              | `boolean` \| `null`                                                      |          | Whether the conversion is enabled (default `true`).                   |
+| `kinds` (TypeScript, Java, Python, Rust, C++) · `Kinds` (C#, Go)                                  | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind)[] |          | Command kinds to convert; empty converts every command kind.          |
+| `mode` (TypeScript, Java, Python, Rust, C++) · `Mode` (C#, Go)                                    | [EasingBakeMode](/reference/sdk/models/e#EasingBakeMode) \| `null`       |          | Which easing kinds to convert (default `both`).                       |
+| `namedEasings` (TypeScript, Java, Python) · `NamedEasings` (C#, Go) · `named_easings` (Rust, C++) | [OsbEasing](/reference/sdk/models/o#OsbEasing)[]                         |          | Restrict named-easing conversion to these named easings (empty: all). |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)             | `number` \| `null`                                                       |          | Sample step in milliseconds for the baked commands.                   |
+
+## EasingBakeMode {#EasingBakeMode}
+
+Which easing kinds [`EasingBake`] converts into sampled linear commands.
+
+One of `"named"`, `"cubicBezier"`, `"both"`.
+
 ## EasingBezierValueRequest {#EasingBezierValueRequest}
 
 Evaluate a cubic-bezier easing curve at normalized time t.

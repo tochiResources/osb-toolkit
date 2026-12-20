@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.storyboard.command_sampling import CommandSampling
+from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.storyboard.storyboard import Storyboard
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,10 +33,11 @@ class OptimizeReduceCommandsRequest(BaseModel):
     """
     `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
     """ # noqa: E501
+    easing_bake: Optional[EasingBake] = Field(default=None, description="Converts selected easings into sampled linear commands (disabled by default).", alias="easingBake")
     sampling: Optional[CommandSampling] = Field(default=None, description="The per-kind sampling (the generate defaults when absent).")
     storyboard: Storyboard = Field(description="The storyboard model.")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample step in milliseconds when the sampling sets none (default `16`).", alias="timeStep")
-    __properties: ClassVar[List[str]] = ["sampling", "storyboard", "timeStep"]
+    __properties: ClassVar[List[str]] = ["easingBake", "sampling", "storyboard", "timeStep"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,12 +88,20 @@ class OptimizeReduceCommandsRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of easing_bake
+        if self.easing_bake:
+            _dict['easingBake'] = self.easing_bake.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling
         if self.sampling:
             _dict['sampling'] = self.sampling.to_dict()
         # override the default output from pydantic by calling `to_dict()` of storyboard
         if self.storyboard:
             _dict['storyboard'] = self.storyboard.to_dict()
+        # set to None if easing_bake (nullable) is None
+        # and model_fields_set contains the field
+        if self.easing_bake is None and "easing_bake" in self.model_fields_set:
+            _dict['easingBake'] = None
+
         # set to None if sampling (nullable) is None
         # and model_fields_set contains the field
         if self.sampling is None and "sampling" in self.model_fields_set:
@@ -114,6 +124,7 @@ class OptimizeReduceCommandsRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "easingBake": EasingBake.from_dict(obj["easingBake"]) if obj.get("easingBake") is not None else None,
             "sampling": CommandSampling.from_dict(obj["sampling"]) if obj.get("sampling") is not None else None,
             "storyboard": Storyboard.from_dict(obj["storyboard"]) if obj.get("storyboard") is not None else None,
             "timeStep": obj.get("timeStep")

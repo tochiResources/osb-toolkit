@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.storyboard.motion_smoothing import MotionSmoothing
 from osbtk.models.storyboard.sampling_algorithm import SamplingAlgorithm
 from typing import Optional, Set
@@ -32,13 +33,14 @@ class FadeSampling(BaseModel):
     """ # noqa: E501
     algorithm: Optional[SamplingAlgorithm] = Field(default=None, description="The reduction algorithm (inherits the sampling default, `DouglasPeucker`).")
     decimals: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Decimal places each value is rounded to (inherits the sampling default).")
+    easing_bake: Optional[EasingBake] = Field(default=None, description="Converts easings into sampled linear commands (disabled by default).", alias="easingBake")
     end_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Milliseconds before the last keyframe kept as sampled (not reduced).", alias="endThreshold")
     smoothing: Optional[MotionSmoothing] = Field(default=None, description="Removes jitter before reducing (inherits the sampling default; off by default).")
     start_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Milliseconds from the first keyframe kept as sampled (not reduced).", alias="startThreshold")
     threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample step in milliseconds (inherits the sampling or generate time step, default `16`).", alias="timeStep")
     tolerance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The largest error a reduced command may have, in this kind's units.")
-    __properties: ClassVar[List[str]] = ["algorithm", "decimals", "endThreshold", "smoothing", "startThreshold", "threshold", "timeStep", "tolerance"]
+    __properties: ClassVar[List[str]] = ["algorithm", "decimals", "easingBake", "endThreshold", "smoothing", "startThreshold", "threshold", "timeStep", "tolerance"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +81,9 @@ class FadeSampling(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of easing_bake
+        if self.easing_bake:
+            _dict['easingBake'] = self.easing_bake.to_dict()
         # override the default output from pydantic by calling `to_dict()` of smoothing
         if self.smoothing:
             _dict['smoothing'] = self.smoothing.to_dict()
@@ -91,6 +96,11 @@ class FadeSampling(BaseModel):
         # and model_fields_set contains the field
         if self.decimals is None and "decimals" in self.model_fields_set:
             _dict['decimals'] = None
+
+        # set to None if easing_bake (nullable) is None
+        # and model_fields_set contains the field
+        if self.easing_bake is None and "easing_bake" in self.model_fields_set:
+            _dict['easingBake'] = None
 
         # set to None if end_threshold (nullable) is None
         # and model_fields_set contains the field
@@ -136,6 +146,7 @@ class FadeSampling(BaseModel):
         _obj = cls.model_validate({
             "algorithm": obj.get("algorithm"),
             "decimals": obj.get("decimals"),
+            "easingBake": EasingBake.from_dict(obj["easingBake"]) if obj.get("easingBake") is not None else None,
             "endThreshold": obj.get("endThreshold"),
             "smoothing": MotionSmoothing.from_dict(obj["smoothing"]) if obj.get("smoothing") is not None else None,
             "startThreshold": obj.get("startThreshold"),

@@ -400,3 +400,183 @@ runtime_op!(
     Node2dToggleCommandRequest,
     OkResult
 );
+
+runtime_op!(
+    node2d_move_easing_at,
+    "Node2d",
+    "Node2d.moveEasingAt",
+    "/runtime/Node2d.moveEasingAt",
+    "Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_move_x_easing_at,
+    "Node2d",
+    "Node2d.moveXEasingAt",
+    "/runtime/Node2d.moveXEasingAt",
+    "Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_move_y_easing_at,
+    "Node2d",
+    "Node2d.moveYEasingAt",
+    "/runtime/Node2d.moveYEasingAt",
+    "Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_scale_easing_at,
+    "Node2d",
+    "Node2d.scaleEasingAt",
+    "/runtime/Node2d.scaleEasingAt",
+    "Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_scale_vec_easing_at,
+    "Node2d",
+    "Node2d.scaleVecEasingAt",
+    "/runtime/Node2d.scaleVecEasingAt",
+    "Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_scale_x_easing_at,
+    "Node2d",
+    "Node2d.scaleXEasingAt",
+    "/runtime/Node2d.scaleXEasingAt",
+    "Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_scale_y_easing_at,
+    "Node2d",
+    "Node2d.scaleYEasingAt",
+    "/runtime/Node2d.scaleYEasingAt",
+    "Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_rotate_easing_at,
+    "Node2d",
+    "Node2d.rotateEasingAt",
+    "/runtime/Node2d.rotateEasingAt",
+    "Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_rotate_x_easing_at,
+    "Node2d",
+    "Node2d.rotateXEasingAt",
+    "/runtime/Node2d.rotateXEasingAt",
+    "Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_rotate_y_easing_at,
+    "Node2d",
+    "Node2d.rotateYEasingAt",
+    "/runtime/Node2d.rotateYEasingAt",
+    "Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_anchor_easing_at,
+    "Node2d",
+    "Node2d.anchorEasingAt",
+    "/runtime/Node2d.anchorEasingAt",
+    "Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_anchor_x_easing_at,
+    "Node2d",
+    "Node2d.anchorXEasingAt",
+    "/runtime/Node2d.anchorXEasingAt",
+    "Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_anchor_y_easing_at,
+    "Node2d",
+    "Node2d.anchorYEasingAt",
+    "/runtime/Node2d.anchorYEasingAt",
+    "Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_orientation_easing_at,
+    "Node2d",
+    "Node2d.orientationEasingAt",
+    "/runtime/Node2d.orientationEasingAt",
+    "Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_parameter_easing_at,
+    "Node2d",
+    "Node2d.parameterEasingAt",
+    "/runtime/Node2d.parameterEasingAt",
+    "Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_additive_easing_at,
+    "Node2d",
+    "Node2d.additiveEasingAt",
+    "/runtime/Node2d.additiveEasingAt",
+    "Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_flip_h_easing_at,
+    "Node2d",
+    "Node2d.flipHEasingAt",
+    "/runtime/Node2d.flipHEasingAt",
+    "Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    node2d_flip_v_easing_at,
+    "Node2d",
+    "Node2d.flipVEasingAt",
+    "/runtime/Node2d.flipVEasingAt",
+    "Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);

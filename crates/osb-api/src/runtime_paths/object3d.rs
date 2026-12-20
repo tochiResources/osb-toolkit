@@ -390,3 +390,33 @@ runtime_op!(
     Object3dTimeRequest,
     ScalarResult
 );
+
+runtime_op!(
+    object3d_fade_easing_at,
+    "Object3d",
+    "Object3d.fadeEasingAt",
+    "/runtime/Object3d.fadeEasingAt",
+    "Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_color_easing_at,
+    "Object3d",
+    "Object3d.colorEasingAt",
+    "/runtime/Object3d.colorEasingAt",
+    "Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_color_hsb_easing_at,
+    "Object3d",
+    "Object3d.colorHsbEasingAt",
+    "/runtime/Object3d.colorHsbEasingAt",
+    "Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);

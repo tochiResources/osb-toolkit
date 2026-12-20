@@ -205,11 +205,12 @@ auto result = Optimize::reduce_commands(storyboard, options);
 
 **Parameters** (the fields of `OptimizeReduceCommandsOptions`)
 
-| Name                                                                                  | Type                                                                 | Required | Description                                                                 |
-| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null` |          | The per-kind sampling (the generate defaults when absent).                  |
-| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go)            | [Storyboard](/reference/sdk/models/s#Storyboard)                     | yes      | The storyboard model.                                                       |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++) | `number` \| `null`                                                   |          | The sample step in milliseconds when the sampling sets none (default `16`). |
+| Name                                                                                        | Type                                                                 | Required | Description                                                                   |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------- |
+| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++) | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`           |          | Converts selected easings into sampled linear commands (disabled by default). |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                      | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null` |          | The per-kind sampling (the generate defaults when absent).                    |
+| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go)                  | [Storyboard](/reference/sdk/models/s#Storyboard)                     | yes      | The storyboard model.                                                         |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)       | `number` \| `null`                                                   |          | The sample step in milliseconds when the sampling sets none (default `16`).   |
 
 **Returns** [OptimizeReduceCommandsResult](/reference/sdk/models/o#OptimizeReduceCommandsResult): The reduced storyboard and counts
 
@@ -256,10 +257,11 @@ auto result = Optimize::reduce_keyframes(keyframes, options);
 
 **Parameters** (the fields of `OptimizeReduceKeyframesOptions`)
 
-| Name                                                                     | Type                                                                   | Required | Description                                     |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------------- | -------- | ----------------------------------------------- |
-| `keyframes` (TypeScript, Java, Python, Rust, C++) · `Keyframes` (C#, Go) | [ChannelKeyframe](/reference/sdk/models/c#ChannelKeyframe)[]           | yes      | The keyframes (any number of value components). |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)   | [KeyframeSampling](/reference/sdk/models/k#KeyframeSampling) \| `null` |          | How they are reduced.                           |
+| Name                                                                                        | Type                                                                   | Required | Description                                                                    |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------ |
+| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++) | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`             |          | Converts selected easings into sampled linear keyframes (disabled by default). |
+| `keyframes` (TypeScript, Java, Python, Rust, C++) · `Keyframes` (C#, Go)                    | [ChannelKeyframe](/reference/sdk/models/c#ChannelKeyframe)[]           | yes      | The keyframes (any number of value components).                                |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                      | [KeyframeSampling](/reference/sdk/models/k#KeyframeSampling) \| `null` |          | How they are reduced.                                                          |
 
 **Returns** [KeyframesResult](/reference/sdk/models/k#KeyframesResult): The reduced keyframes
 
@@ -306,9 +308,10 @@ auto result = Optimize::smooth_keyframes(keyframes, options);
 
 **Parameters** (the fields of `OptimizeSmoothKeyframesOptions`)
 
-| Name                                                                     | Type                                                                 | Required | Description                                          |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------- | -------- | ---------------------------------------------------- |
-| `keyframes` (TypeScript, Java, Python, Rust, C++) · `Keyframes` (C#, Go) | [ChannelKeyframe](/reference/sdk/models/c#ChannelKeyframe)[]         | yes      | The keyframes (any number of value components).      |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go) | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null` |          | The One Euro filter settings (defaults when absent). |
+| Name                                                                                        | Type                                                                 | Required | Description                                                                    |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------ |
+| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++) | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`           |          | Converts selected easings into sampled linear keyframes (disabled by default). |
+| `keyframes` (TypeScript, Java, Python, Rust, C++) · `Keyframes` (C#, Go)                    | [ChannelKeyframe](/reference/sdk/models/c#ChannelKeyframe)[]         | yes      | The keyframes (any number of value components).                                |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                    | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null` |          | The One Euro filter settings (defaults when absent).                           |
 
 **Returns** [KeyframesResult](/reference/sdk/models/k#KeyframesResult): The smoothed keyframes

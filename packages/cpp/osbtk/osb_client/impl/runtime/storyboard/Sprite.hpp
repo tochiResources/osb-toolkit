@@ -6,6 +6,26 @@
 
 namespace osbtk::osb_client::detail {
 
+inline double SpriteBase::additive_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.additiveEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::additive_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::additive_easing_at(positional_options);
+}
+
+inline double SpriteBase::anchor_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.anchorEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::anchor_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::anchor_easing_at(positional_options);
+}
+
 inline bool SpriteBase::clear_all_commands(const SpriteClearOptions& options) {
     return sb_->exec("Sprite.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
 }
@@ -34,6 +54,26 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, 
 inline bool SpriteBase::clear_commands(std::string kind, SpriteClearCommandsOptions positional_options) {
     positional_options.kind = kind;
     return SpriteBase::clear_commands(positional_options);
+}
+
+inline double SpriteBase::color_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.colorEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::color_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::color_easing_at(positional_options);
+}
+
+inline double SpriteBase::color_hsb_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.colorHsbEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::color_hsb_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::color_hsb_easing_at(positional_options);
 }
 
 inline void SpriteBase::command(const CommandOptions& options) {
@@ -87,6 +127,36 @@ inline void SpriteBase::end_group() {
     sb_->exec("Sprite.endGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
 }
 
+inline double SpriteBase::fade_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.fadeEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::fade_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::fade_easing_at(positional_options);
+}
+
+inline double SpriteBase::flip_h_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.flipHEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::flip_h_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::flip_h_easing_at(positional_options);
+}
+
+inline double SpriteBase::flip_v_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.flipVEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::flip_v_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::flip_v_easing_at(positional_options);
+}
+
 inline bool SpriteBase::in_screen_bounds(const SpriteBoundsOptions& options) {
     return sb_->exec("Sprite.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
 }
@@ -116,6 +186,76 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     SpriteTimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
     return SpriteBase::is_active(positional_options);
+}
+
+inline double SpriteBase::move_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.moveEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::move_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::move_easing_at(positional_options);
+}
+
+inline double SpriteBase::move_x_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.moveXEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::move_x_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::move_x_easing_at(positional_options);
+}
+
+inline double SpriteBase::move_y_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.moveYEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::move_y_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::move_y_easing_at(positional_options);
+}
+
+inline double SpriteBase::parameter_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.parameterEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::parameter_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::parameter_easing_at(positional_options);
+}
+
+inline double SpriteBase::rotate_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.rotateEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::rotate_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::rotate_easing_at(positional_options);
+}
+
+inline double SpriteBase::scale_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.scaleEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::scale_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::scale_easing_at(positional_options);
+}
+
+inline double SpriteBase::scale_vec_easing_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.scaleVecEasingAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double SpriteBase::scale_vec_easing_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return SpriteBase::scale_vec_easing_at(positional_options);
 }
 
 inline void SpriteBase::set_exclude(const SpriteExcludeOptions& options) {

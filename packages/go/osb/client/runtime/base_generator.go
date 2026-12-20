@@ -297,6 +297,9 @@ func (c *generatorBase) ConfigureSampling(ctx context.Context, options osbClient
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
 	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
 	}
@@ -353,6 +356,9 @@ func (c *generatorBase) ConfigureSamplingColor(ctx context.Context, options osbC
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
 	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
 	}
@@ -390,6 +396,9 @@ func (c *generatorBase) ConfigureSamplingFade(ctx context.Context, options osbCl
 	}
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
+	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
 	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
@@ -429,6 +438,9 @@ func (c *generatorBase) ConfigureSamplingMove(ctx context.Context, options osbCl
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
 	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
 	}
@@ -466,6 +478,9 @@ func (c *generatorBase) ConfigureSamplingMoveX(ctx context.Context, options osbC
 	}
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
+	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
 	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
@@ -505,6 +520,9 @@ func (c *generatorBase) ConfigureSamplingMoveY(ctx context.Context, options osbC
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
 	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
 	}
@@ -542,6 +560,9 @@ func (c *generatorBase) ConfigureSamplingRotate(ctx context.Context, options osb
 	}
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
+	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
 	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
@@ -581,6 +602,9 @@ func (c *generatorBase) ConfigureSamplingScale(ctx context.Context, options osbC
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
 	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
 	}
@@ -618,6 +642,9 @@ func (c *generatorBase) ConfigureSamplingScaleVec(ctx context.Context, options o
 	}
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
+	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
 	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
@@ -956,6 +983,9 @@ func (c *generatorBase) CreateGenerateFilter(ctx context.Context, options osbCli
 // returns: The generate options
 func (c *generatorBase) CreateGenerateOptions(ctx context.Context, options osbClient.GenerateOptionsCreateOptions) (*osb.GenerateOptions, *http.Response, error) {
 	body := osb.NewGenerateOptionsCreateRequest()
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.EasingIntensities != nil {
 		body.SetEasingIntensities(options.EasingIntensities)
 	}
@@ -1105,6 +1135,9 @@ func (c *generatorBase) CreateSampling(ctx context.Context, options osbClient.Sa
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
 	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
 	}
@@ -1161,6 +1194,9 @@ func (c *generatorBase) CreateSamplingColor(ctx context.Context, options osbClie
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
 	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
 	}
@@ -1198,6 +1234,9 @@ func (c *generatorBase) CreateSamplingFade(ctx context.Context, options osbClien
 	}
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
+	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
 	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
@@ -1237,6 +1276,9 @@ func (c *generatorBase) CreateSamplingMove(ctx context.Context, options osbClien
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
 	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
 	}
@@ -1274,6 +1316,9 @@ func (c *generatorBase) CreateSamplingMoveX(ctx context.Context, options osbClie
 	}
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
+	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
 	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
@@ -1313,6 +1358,9 @@ func (c *generatorBase) CreateSamplingMoveY(ctx context.Context, options osbClie
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
 	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
 	}
@@ -1350,6 +1398,9 @@ func (c *generatorBase) CreateSamplingRotate(ctx context.Context, options osbCli
 	}
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
+	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
 	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
@@ -1389,6 +1440,9 @@ func (c *generatorBase) CreateSamplingScale(ctx context.Context, options osbClie
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
 	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
+	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)
 	}
@@ -1426,6 +1480,9 @@ func (c *generatorBase) CreateSamplingScaleVec(ctx context.Context, options osbC
 	}
 	if options.Decimals != nil {
 		body.SetDecimals(*options.Decimals)
+	}
+	if options.EasingBake != nil {
+		body.SetEasingBake(*options.EasingBake)
 	}
 	if options.EndThreshold != nil {
 		body.SetEndThreshold(*options.EndThreshold)

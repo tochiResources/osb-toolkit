@@ -350,3 +350,33 @@ runtime_op!(
     Object2dTimeRequest,
     ScalarResult
 );
+
+runtime_op!(
+    object2d_fade_easing_at,
+    "Object2d",
+    "Object2d.fadeEasingAt",
+    "/runtime/Object2d.fadeEasingAt",
+    "Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object2d_color_easing_at,
+    "Object2d",
+    "Object2d.colorEasingAt",
+    "/runtime/Object2d.colorEasingAt",
+    "Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object2d_color_hsb_easing_at,
+    "Object2d",
+    "Object2d.colorHsbEasingAt",
+    "/runtime/Object2d.colorHsbEasingAt",
+    "Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);

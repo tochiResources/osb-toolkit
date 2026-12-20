@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.MotionSmoothing;
 import moe.tochi.osbtk.model.SamplingAlgorithm;
 import moe.tochi.osbtk.model.ScaleSampling;
@@ -64,6 +65,11 @@ public class SamplingScaleRequest {
   @SerializedName(SERIALIZED_NAME_DECIMALS)
   @javax.annotation.Nullable
   private Integer decimals;
+
+  public static final String SERIALIZED_NAME_EASING_BAKE = "easingBake";
+  @SerializedName(SERIALIZED_NAME_EASING_BAKE)
+  @javax.annotation.Nullable
+  private EasingBake easingBake;
 
   public static final String SERIALIZED_NAME_END_THRESHOLD = "endThreshold";
   @SerializedName(SERIALIZED_NAME_END_THRESHOLD)
@@ -139,6 +145,25 @@ public class SamplingScaleRequest {
 
   public void setDecimals(@javax.annotation.Nullable Integer decimals) {
     this.decimals = decimals;
+  }
+
+
+  public SamplingScaleRequest easingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
+    return this;
+  }
+
+  /**
+   * Converts easings into sampled linear commands (disabled by default).
+   * @return easingBake
+   */
+  @javax.annotation.Nullable
+  public EasingBake getEasingBake() {
+    return easingBake;
+  }
+
+  public void setEasingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
   }
 
 
@@ -287,6 +312,7 @@ public class SamplingScaleRequest {
     SamplingScaleRequest samplingScaleRequest = (SamplingScaleRequest) o;
     return Objects.equals(this.algorithm, samplingScaleRequest.algorithm) &&
         Objects.equals(this.decimals, samplingScaleRequest.decimals) &&
+        Objects.equals(this.easingBake, samplingScaleRequest.easingBake) &&
         Objects.equals(this.endThreshold, samplingScaleRequest.endThreshold) &&
         Objects.equals(this.sampling, samplingScaleRequest.sampling) &&
         Objects.equals(this.smoothing, samplingScaleRequest.smoothing) &&
@@ -302,7 +328,7 @@ public class SamplingScaleRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(algorithm, decimals, endThreshold, sampling, smoothing, startThreshold, threshold, timeStep, tolerance);
+    return Objects.hash(algorithm, decimals, easingBake, endThreshold, sampling, smoothing, startThreshold, threshold, timeStep, tolerance);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -318,6 +344,7 @@ public class SamplingScaleRequest {
     sb.append("class SamplingScaleRequest {\n");
     sb.append("    algorithm: ").append(toIndentedString(algorithm)).append("\n");
     sb.append("    decimals: ").append(toIndentedString(decimals)).append("\n");
+    sb.append("    easingBake: ").append(toIndentedString(easingBake)).append("\n");
     sb.append("    endThreshold: ").append(toIndentedString(endThreshold)).append("\n");
     sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
     sb.append("    smoothing: ").append(toIndentedString(smoothing)).append("\n");
@@ -343,7 +370,7 @@ public class SamplingScaleRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "decimals", "endThreshold", "sampling", "smoothing", "startThreshold", "threshold", "timeStep", "tolerance"));
+    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "decimals", "easingBake", "endThreshold", "sampling", "smoothing", "startThreshold", "threshold", "timeStep", "tolerance"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -373,6 +400,10 @@ public class SamplingScaleRequest {
       // validate the optional field `algorithm`
       if (jsonObj.get("algorithm") != null && !jsonObj.get("algorithm").isJsonNull()) {
         SamplingAlgorithm.validateJsonElement(jsonObj.get("algorithm"));
+      }
+      // validate the optional field `easingBake`
+      if (jsonObj.get("easingBake") != null && !jsonObj.get("easingBake").isJsonNull()) {
+        EasingBake.validateJsonElement(jsonObj.get("easingBake"));
       }
       // validate the optional field `sampling`
       if (jsonObj.get("sampling") != null && !jsonObj.get("sampling").isJsonNull()) {

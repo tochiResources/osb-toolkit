@@ -170,6 +170,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dTimeRequest"></param>
         /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ColorEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Apply a color-HSB command to the 2D object and its descendants.
         /// </summary>
         /// <remarks>
@@ -210,6 +230,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dTimeRequest"></param>
         /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ColorHsbEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Set the 2D object&#39;s static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         /// </summary>
         /// <remarks>
@@ -249,6 +289,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dFadeRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult FadeEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Return the child at an index of a 2D parent object, such as one unit of a text.
         /// </summary>
@@ -913,6 +973,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ColorEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Apply a color-HSB command to the 2D object and its descendants.
         /// </summary>
         /// <remarks>
@@ -957,6 +1039,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ColorHsbEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Set the 2D object&#39;s static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         /// </summary>
         /// <remarks>
@@ -1000,6 +1104,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dFadeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> FadeEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Return the child at an index of a 2D parent object, such as one unit of a text.
         /// </summary>
@@ -2583,6 +2709,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ColorEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ColorEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ColorEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Object2dAPI->ColorEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object2d.colorEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ColorEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ColorEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ColorEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Object2dAPI->ColorEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object2d.colorEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Apply a color-HSB command to the 2D object and its descendants. Apply a color-HSB command to the 2D object and its descendants.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2817,6 +3060,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ColorHsbEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ColorHsbEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ColorHsbEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Object2dAPI->ColorHsbEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object2d.colorHsbEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorHsbEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ColorHsbEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ColorHsbEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ColorHsbEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Object2dAPI->ColorHsbEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object2d.colorHsbEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorHsbEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Set the 2D object&#39;s static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations. Set the 2D object&#39;s static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -3044,6 +3404,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Fade", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult FadeEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _FadeEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _FadeEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Object2dAPI->FadeEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object2d.fadeEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FadeEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> FadeEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _FadeEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time. Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _FadeEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Object2dAPI->FadeEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object2d.fadeEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FadeEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

@@ -264,6 +264,8 @@ struct GenerateFilterCreateOptions {
 
 /// `Generator.createGenerateOptions`: build generate options.
 struct GenerateOptionsCreateOptions {
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Easing intensities, from `Generator.createEasingIntensity`.
     std::optional<std::vector<EasingIntensity>> easing_intensities;
     /// What to drop, from `Generator.createGenerateFilter`.
@@ -1548,6 +1550,8 @@ struct SamplingColorOptions {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to.
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
@@ -1570,6 +1574,8 @@ struct SamplingFadeOptions {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to.
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
@@ -1592,6 +1598,8 @@ struct SamplingMoveOptions {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to.
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
@@ -1614,6 +1622,8 @@ struct SamplingMoveXOptions {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to.
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
@@ -1636,6 +1646,8 @@ struct SamplingMoveYOptions {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to.
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
@@ -1660,6 +1672,8 @@ struct SamplingOptions {
     std::optional<ColorSampling> color;
     /// The default decimal places for every kind.
     std::optional<int> decimals;
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// The default end threshold (ms before the last keyframe kept as sampled).
     std::optional<double> end_threshold;
     /// `fade` sampling.
@@ -1694,6 +1708,8 @@ struct SamplingRotateOptions {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to.
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
@@ -1716,6 +1732,8 @@ struct SamplingScaleOptions {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to.
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
@@ -1738,6 +1756,8 @@ struct SamplingScaleVecOptions {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to.
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.

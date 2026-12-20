@@ -224,6 +224,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for additiveEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call additiveEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.additiveEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call additiveEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling additiveEasingAt(Async)");
+        }
+
+        return additiveEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult additiveEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _additiveEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _additiveEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = additiveEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call additiveEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = additiveEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for anchor
      * @param node2dVectorCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -478,6 +605,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for anchorEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.anchorEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling anchorEasingAt(Async)");
+        }
+
+        return anchorEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult anchorEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _anchorEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _anchorEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for anchorX
      * @param node2dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -605,6 +859,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for anchorXEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorXEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.anchorXEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorXEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling anchorXEasingAt(Async)");
+        }
+
+        return anchorXEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult anchorXEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _anchorXEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _anchorXEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorXEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorXEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorXEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for anchorY
      * @param node2dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -728,6 +1109,133 @@ public class Node2dAPI {
 
         okhttp3.Call localVarCall = anchorYValidateBeforeCall(node2dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for anchorYEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorYEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.anchorYEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorYEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling anchorYEasingAt(Async)");
+        }
+
+        return anchorYEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult anchorYEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _anchorYEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _anchorYEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorYEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorYEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorYEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1748,6 +2256,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for flipHEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipHEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.flipHEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call flipHEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling flipHEasingAt(Async)");
+        }
+
+        return flipHEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult flipHEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _flipHEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _flipHEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = flipHEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipHEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = flipHEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for flipV
      * @param node2dToggleCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -1871,6 +2506,133 @@ public class Node2dAPI {
 
         okhttp3.Call localVarCall = flipVValidateBeforeCall(node2dToggleCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for flipVEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipVEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.flipVEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call flipVEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling flipVEasingAt(Async)");
+        }
+
+        return flipVEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult flipVEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _flipVEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _flipVEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = flipVEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipVEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = flipVEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2256,6 +3018,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for moveEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.moveEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call moveEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling moveEasingAt(Async)");
+        }
+
+        return moveEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult moveEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _moveEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _moveEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = moveEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for moveX
      * @param node2dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2383,6 +3272,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for moveXEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveXEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.moveXEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call moveXEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling moveXEasingAt(Async)");
+        }
+
+        return moveXEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult moveXEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _moveXEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _moveXEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveXEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveXEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = moveXEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for moveY
      * @param node2dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2506,6 +3522,133 @@ public class Node2dAPI {
 
         okhttp3.Call localVarCall = moveYValidateBeforeCall(node2dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for moveYEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveYEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.moveYEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call moveYEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling moveYEasingAt(Async)");
+        }
+
+        return moveYEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult moveYEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _moveYEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _moveYEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveYEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveYEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = moveYEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2764,6 +3907,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for orientationEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call orientationEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.orientationEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call orientationEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling orientationEasingAt(Async)");
+        }
+
+        return orientationEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult orientationEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _orientationEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _orientationEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = orientationEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call orientationEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = orientationEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for parameter
      * @param node2dParameterCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2887,6 +4157,133 @@ public class Node2dAPI {
 
         okhttp3.Call localVarCall = parameterValidateBeforeCall(node2dParameterCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for parameterEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parameterEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.parameterEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call parameterEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling parameterEasingAt(Async)");
+        }
+
+        return parameterEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult parameterEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _parameterEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _parameterEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = parameterEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parameterEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = parameterEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3145,6 +4542,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for rotateEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.rotateEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling rotateEasingAt(Async)");
+        }
+
+        return rotateEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotateEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotateEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotateEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for rotateX
      * @param node2dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -3272,6 +4796,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for rotateXEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateXEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.rotateXEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateXEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling rotateXEasingAt(Async)");
+        }
+
+        return rotateXEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotateXEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotateXEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotateXEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateXEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateXEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateXEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for rotateY
      * @param node2dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -3395,6 +5046,133 @@ public class Node2dAPI {
 
         okhttp3.Call localVarCall = rotateYValidateBeforeCall(node2dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotateYEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateYEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.rotateYEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateYEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling rotateYEasingAt(Async)");
+        }
+
+        return rotateYEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotateYEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotateYEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotateYEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateYEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateYEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateYEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3780,6 +5558,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for scaleEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.scaleEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling scaleEasingAt(Async)");
+        }
+
+        return scaleEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for scaleVec
      * @param node2dVectorCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -3903,6 +5808,133 @@ public class Node2dAPI {
 
         okhttp3.Call localVarCall = scaleVecValidateBeforeCall(node2dVectorCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleVecEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleVecEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.scaleVecEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleVecEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling scaleVecEasingAt(Async)");
+        }
+
+        return scaleVecEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleVecEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleVecEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleVecEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleVecEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleVecEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleVecEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -4034,6 +6066,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for scaleXEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleXEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.scaleXEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleXEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling scaleXEasingAt(Async)");
+        }
+
+        return scaleXEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleXEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleXEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleXEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleXEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleXEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleXEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for scaleY
      * @param node2dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -4157,6 +6316,133 @@ public class Node2dAPI {
 
         okhttp3.Call localVarCall = scaleYValidateBeforeCall(node2dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleYEasingAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleYEasingAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.scaleYEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleYEasingAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling scaleYEasingAt(Async)");
+        }
+
+        return scaleYEasingAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleYEasingAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleYEasingAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleYEasingAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleYEasingAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleYEasingAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleYEasingAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

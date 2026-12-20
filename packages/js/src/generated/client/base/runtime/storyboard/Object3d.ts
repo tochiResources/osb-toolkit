@@ -388,6 +388,41 @@ export abstract class Object3d implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+     */
+    async colorEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+     */
+    async colorEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+     */
+    async colorEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`colorEasingAt: unsupported arguments`);
+              })();
+        return (await new Object3dAPI(this.configuration).colorEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorEasingAt']>[0])).value;
+    }
+
+    /**
      * Apply a color-HSB command to the 2D (3D) object and its descendants.
      *
      * @param time The command start time in milliseconds.
@@ -486,6 +521,41 @@ export abstract class Object3d implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+     */
+    async colorHsbEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+     */
+    async colorHsbEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+     */
+    async colorHsbEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`colorHsbEasingAt: unsupported arguments`);
+              })();
+        return (await new Object3dAPI(this.configuration).colorHsbEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorHsbEasingAt']>[0])).value;
+    }
+
+    /**
      * Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
      * @returns Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
@@ -555,6 +625,41 @@ export abstract class Object3d implements Disposable {
                   throw new TypeError(`fade: unsupported arguments`);
               })();
         await new Object3dAPI(this.configuration).fade({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['fade']>[0]), object: this.value } as Parameters<Object3dAPI['fade']>[0]);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+     */
+    async fadeEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+     */
+    async fadeEasingAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+     */
+    async fadeEasingAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`fadeEasingAt: unsupported arguments`);
+              })();
+        return (await new Object3dAPI(this.configuration).fadeEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['fadeEasingAt']>[0])).value;
     }
 
     /**

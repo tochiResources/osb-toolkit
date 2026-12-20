@@ -50,6 +50,36 @@ func (c *spriteBase) Sprite() int32 {
 	return c.sprite
 }
 
+// AdditiveEasingAt: Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) AdditiveEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.AdditiveEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// AnchorEasingAt: Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) AnchorEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.AnchorEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // ClearAllCommands: Remove all commands from the sprite and report whether any were cleared.
 //
 // ctx: The request context.
@@ -94,6 +124,36 @@ func (c *spriteBase) ClearCommands(ctx context.Context, options osbClient.Sprite
 	value, resp, err := c.api.ClearCommands(ctx).SpriteClearCommandsRequest(*body).Execute()
 	if err != nil {
 		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ColorEasingAt: Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) ColorEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.ColorEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ColorHsbEasingAt: Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) ColorHsbEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.ColorHsbEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -176,6 +236,51 @@ func (c *spriteBase) EndGroup(ctx context.Context) (*http.Response, error) {
 	return resp, err
 }
 
+// FadeEasingAt: Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) FadeEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.FadeEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// FlipHEasingAt: Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) FlipHEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.FlipHEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// FlipVEasingAt: Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) FlipVEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.FlipVEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // InScreenBounds: Check whether the sprite's sampled bounds intersect the screen at a time.
 //
 // ctx: The request context.
@@ -218,6 +323,111 @@ func (c *spriteBase) IsActive(ctx context.Context, options osbClient.SpriteTimeO
 	value, resp, err := c.api.IsActive(ctx).SpriteTimeRequest(*body).Execute()
 	if err != nil {
 		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// MoveEasingAt: Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) MoveEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.MoveEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// MoveXEasingAt: Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) MoveXEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.MoveXEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// MoveYEasingAt: Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) MoveYEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.MoveYEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ParameterEasingAt: Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) ParameterEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.ParameterEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// RotateEasingAt: Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) RotateEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.RotateEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ScaleEasingAt: Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) ScaleEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.ScaleEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ScaleVecEasingAt: Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The eased normalized progress at the requested time
+func (c *spriteBase) ScaleVecEasingAt(ctx context.Context, options osbClient.SpriteTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.ScaleVecEasingAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }

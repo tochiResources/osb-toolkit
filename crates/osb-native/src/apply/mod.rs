@@ -5,7 +5,7 @@
 use osb_api::storyboarding2d::{Channel2d, ChannelKeyframe, Node2d, Transform2d};
 use osb_api::storyboarding3d::{Keyframe1, Keyframe2, Keyframe3, Keyframe4, Node3d};
 use osb_api::{CommandSampling, GenerateOptions, OsbEasing, StoryboardCommandKind};
-use osb_runtime::animations::{intensity_time, Keyframe, KeyframedValue};
+use osb_runtime::animations::{intensity_time, CubicBezierEasing, Keyframe, KeyframedValue};
 use osb_runtime::storyboarding::{ActiveSpan, Activity};
 
 use StoryboardCommandKind as Kind;
@@ -16,6 +16,7 @@ struct Key {
     time: f64,
     value: Vec<f64>,
     easing: OsbEasing,
+    bezier: Option<CubicBezierEasing>,
 }
 
 /// What a keyframed channel animates, for the kind filters and the sampling.
@@ -61,16 +62,40 @@ pub(crate) struct ApplyContext<'a> {
 
 impl<'a> ApplyContext<'a> {
     pub(crate) fn new(configured: &CommandSampling, options: &'a GenerateOptions) -> Self {
-        let sampling = match &options.sampling {
+        let mut sampling = match &options.sampling {
             Some(over) => configured.merged(over),
-            None => *configured,
+            None => configured.clone(),
         };
+        if let Some(bake) = &options.easing_bake {
+            sampling.easing_bake = Some(bake.clone());
+        }
         let time_step = sampling.finest_time_step(options.time_step);
         ApplyContext {
             options,
             sampling,
             time_step,
         }
+    }
+
+    /// The easing-bake options for a keyframe channel, mapped through the
+    /// command kind it writes.
+    fn easing_bake(
+        &self,
+        channel: ChannelKind,
+    ) -> Option<osb_runtime::storyboarding::EasingBakeOptions> {
+        let kind = match channel {
+            ChannelKind::Position => StoryboardCommandKind::Move,
+            ChannelKind::Scale => StoryboardCommandKind::Scale,
+            ChannelKind::Rotation => StoryboardCommandKind::Rotate,
+            ChannelKind::Opacity => StoryboardCommandKind::Fade,
+            ChannelKind::Color => StoryboardCommandKind::Color,
+            ChannelKind::Other => return None,
+        };
+        let mut options = self.sampling.easing_bake_for(kind)?.to_runtime()?;
+        if options.time_step.is_none() {
+            options.time_step = Some(self.time_step);
+        }
+        Some(options)
     }
 
     /// The sampling kind of a channel: position constant on one axis uses

@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.CommandLoop;
 import moe.tochi.osbtk.model.CommandOffset;
 import moe.tochi.osbtk.model.CommandSampling;
+import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.EasingIntensity;
 import moe.tochi.osbtk.model.GenerateFilter;
 import java.util.List;
@@ -12,6 +13,10 @@ import java.util.Map;
  * `Generator.createGenerateOptions`: build generate options.
  */
 public final class GenerateOptionsCreateOptions {
+    /**
+     * Converts selected easings into sampled linear commands (disabled by default).
+     */
+    public final EasingBake easingBake;
     /**
      * Easing intensities, from `Generator.createEasingIntensity`.
      */
@@ -42,6 +47,7 @@ public final class GenerateOptionsCreateOptions {
     public final Double timeStep;
 
     private GenerateOptionsCreateOptions(Builder builder) {
+        this.easingBake = builder.easingBake;
         this.easingIntensities = builder.easingIntensities;
         this.exclude = builder.exclude;
         this.include = builder.include;
@@ -55,6 +61,7 @@ public final class GenerateOptionsCreateOptions {
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
     public GenerateOptionsCreateOptions() {
+        this.easingBake = null;
         this.easingIntensities = null;
         this.exclude = null;
         this.include = null;
@@ -68,6 +75,7 @@ public final class GenerateOptionsCreateOptions {
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
     public GenerateOptionsCreateOptions(CommandSampling sampling) {
+        this.easingBake = null;
         this.easingIntensities = null;
         this.exclude = null;
         this.include = null;
@@ -81,6 +89,7 @@ public final class GenerateOptionsCreateOptions {
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
     public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep) {
+        this.easingBake = null;
         this.easingIntensities = null;
         this.exclude = null;
         this.include = null;
@@ -93,7 +102,22 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, List<EasingIntensity> easingIntensities) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, EasingBake easingBake) {
+        this.easingBake = easingBake;
+        this.easingIntensities = null;
+        this.exclude = null;
+        this.include = null;
+        this.loops = null;
+        this.offsets = null;
+        this.sampling = sampling;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `GenerateOptionsCreateOptions` with positional values.
+     */
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, EasingBake easingBake, List<EasingIntensity> easingIntensities) {
+        this.easingBake = easingBake;
         this.easingIntensities = easingIntensities;
         this.exclude = null;
         this.include = null;
@@ -106,7 +130,8 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, List<EasingIntensity> easingIntensities, GenerateFilter exclude) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude) {
+        this.easingBake = easingBake;
         this.easingIntensities = easingIntensities;
         this.exclude = exclude;
         this.include = null;
@@ -119,7 +144,8 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, List<EasingIntensity> easingIntensities, GenerateFilter exclude, GenerateFilter include) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, GenerateFilter include) {
+        this.easingBake = easingBake;
         this.easingIntensities = easingIntensities;
         this.exclude = exclude;
         this.include = include;
@@ -132,7 +158,8 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, List<EasingIntensity> easingIntensities, GenerateFilter exclude, GenerateFilter include, List<CommandLoop> loops) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, GenerateFilter include, List<CommandLoop> loops) {
+        this.easingBake = easingBake;
         this.easingIntensities = easingIntensities;
         this.exclude = exclude;
         this.include = include;
@@ -145,7 +172,8 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, List<EasingIntensity> easingIntensities, GenerateFilter exclude, GenerateFilter include, List<CommandLoop> loops, List<CommandOffset> offsets) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, GenerateFilter include, List<CommandLoop> loops, List<CommandOffset> offsets) {
+        this.easingBake = easingBake;
         this.easingIntensities = easingIntensities;
         this.exclude = exclude;
         this.include = include;
@@ -168,6 +196,7 @@ public final class GenerateOptionsCreateOptions {
      * Builder for {@link GenerateOptionsCreateOptions}.
      */
     public static final class Builder {
+        private EasingBake easingBake;
         private List<EasingIntensity> easingIntensities;
         private GenerateFilter exclude;
         private GenerateFilter include;
@@ -175,6 +204,14 @@ public final class GenerateOptionsCreateOptions {
         private List<CommandOffset> offsets;
         private CommandSampling sampling;
         private Double timeStep;
+
+        /**
+         * Converts selected easings into sampled linear commands (disabled by default).
+         */
+        public Builder easingBake(EasingBake value) {
+            this.easingBake = value;
+            return this;
+        }
 
         /**
          * Easing intensities, from `Generator.createEasingIntensity`.

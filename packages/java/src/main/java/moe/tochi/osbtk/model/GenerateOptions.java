@@ -26,6 +26,7 @@ import java.util.List;
 import moe.tochi.osbtk.model.CommandLoop;
 import moe.tochi.osbtk.model.CommandOffset;
 import moe.tochi.osbtk.model.CommandSampling;
+import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.EasingIntensity;
 import moe.tochi.osbtk.model.GenerateFilter;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -59,6 +60,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class GenerateOptions {
+  public static final String SERIALIZED_NAME_EASING_BAKE = "easingBake";
+  @SerializedName(SERIALIZED_NAME_EASING_BAKE)
+  @javax.annotation.Nullable
+  private EasingBake easingBake;
+
   public static final String SERIALIZED_NAME_EASING_INTENSITIES = "easingIntensities";
   @SerializedName(SERIALIZED_NAME_EASING_INTENSITIES)
   @javax.annotation.Nullable
@@ -96,6 +102,25 @@ public class GenerateOptions {
 
   public GenerateOptions() {
   }
+
+  public GenerateOptions easingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
+    return this;
+  }
+
+  /**
+   * Converts selected easings into sampled linear commands (disabled by default).
+   * @return easingBake
+   */
+  @javax.annotation.Nullable
+  public EasingBake getEasingBake() {
+    return easingBake;
+  }
+
+  public void setEasingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
+  }
+
 
   public GenerateOptions easingIntensities(@javax.annotation.Nullable List<EasingIntensity> easingIntensities) {
     this.easingIntensities = easingIntensities;
@@ -264,7 +289,8 @@ public class GenerateOptions {
       return false;
     }
     GenerateOptions generateOptions = (GenerateOptions) o;
-    return Objects.equals(this.easingIntensities, generateOptions.easingIntensities) &&
+    return Objects.equals(this.easingBake, generateOptions.easingBake) &&
+        Objects.equals(this.easingIntensities, generateOptions.easingIntensities) &&
         Objects.equals(this.exclude, generateOptions.exclude) &&
         Objects.equals(this.include, generateOptions.include) &&
         Objects.equals(this.loops, generateOptions.loops) &&
@@ -279,7 +305,7 @@ public class GenerateOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(easingIntensities, exclude, include, loops, offsets, sampling, timeStep);
+    return Objects.hash(easingBake, easingIntensities, exclude, include, loops, offsets, sampling, timeStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -293,6 +319,7 @@ public class GenerateOptions {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GenerateOptions {\n");
+    sb.append("    easingBake: ").append(toIndentedString(easingBake)).append("\n");
     sb.append("    easingIntensities: ").append(toIndentedString(easingIntensities)).append("\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    include: ").append(toIndentedString(include)).append("\n");
@@ -318,7 +345,7 @@ public class GenerateOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("easingIntensities", "exclude", "include", "loops", "offsets", "sampling", "timeStep"));
+    openapiFields = new HashSet<String>(Arrays.asList("easingBake", "easingIntensities", "exclude", "include", "loops", "offsets", "sampling", "timeStep"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -345,6 +372,10 @@ public class GenerateOptions {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `easingBake`
+      if (jsonObj.get("easingBake") != null && !jsonObj.get("easingBake").isJsonNull()) {
+        EasingBake.validateJsonElement(jsonObj.get("easingBake"));
+      }
       if (jsonObj.get("easingIntensities") != null && !jsonObj.get("easingIntensities").isJsonNull()) {
         JsonArray jsonArrayeasingIntensities = jsonObj.getAsJsonArray("easingIntensities");
         if (jsonArrayeasingIntensities != null) {

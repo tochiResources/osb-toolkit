@@ -16,7 +16,10 @@ pub(super) fn segment_value(a: &Key, b: &Key, time: f64, intensity: f64) -> Vec<
     } else {
         ((time - a.time) / span).clamp(0.0, 1.0)
     };
-    let t = f64::from(a.easing.apply(intensity_time(t, intensity) as f32));
+    let t = match a.bezier {
+        Some(curve) => curve.apply(t),
+        None => f64::from(a.easing.apply(intensity_time(t, intensity) as f32)),
+    };
     <Vec<f64> as osb_runtime::animations::Interpolate>::lerp(&a.value, &b.value, t)
 }
 
@@ -38,6 +41,7 @@ pub(super) fn sample_segment(
             time: at,
             value: segment_value(a, b, at, intensity),
             easing: OsbEasing::None,
+            bezier: None,
         });
         if at >= to {
             break;
@@ -55,8 +59,27 @@ pub(super) fn clip(keys: &mut Vec<Key>, start: Option<f64>, end: Option<f64>, st
     }
     let start = start.unwrap_or(f64::NEG_INFINITY);
     let end = end.unwrap_or(f64::INFINITY);
+    if start > end {
+        keys.clear();
+        return;
+    }
     let first = keys[0].time;
     let last = keys[keys.len() - 1].time;
+    if keys.len() == 1 {
+        let mut key = keys[0].clone();
+        let time = if key.time < start {
+            start
+        } else if key.time > end {
+            end
+        } else {
+            key.time
+        };
+        if time.is_finite() {
+            key.time = time;
+        }
+        *keys = vec![key];
+        return;
+    }
     if end < first || start > last {
         // The range only sees a held value: keep one key at the range start.
         let time = start.max(first.min(end)).min(end);
@@ -65,6 +88,7 @@ pub(super) fn clip(keys: &mut Vec<Key>, start: Option<f64>, end: Option<f64>, st
             time: if time.is_finite() { time } else { first },
             value,
             easing: OsbEasing::None,
+            bezier: None,
         }];
         return;
     }
@@ -83,32 +107,45 @@ pub(super) fn clip(keys: &mut Vec<Key>, start: Option<f64>, end: Option<f64>, st
             out.push(b.clone());
             continue;
         }
-        // A cut segment: sample its kept part.
+        // A cut segment: sample its kept part so in/out points never mangle
+        // eased or cubic-bezier motion.
         if out.last().is_some_and(|key| key.time >= from) {
             out.pop();
         }
-        if a.easing == OsbEasing::None {
+        if a.easing == OsbEasing::None && a.bezier.is_none() {
             out.push(Key {
                 time: from,
                 value: segment_value(a, b, from, 1.0),
                 easing: OsbEasing::None,
+                bezier: None,
             });
             out.push(Key {
                 time: to,
                 value: segment_value(a, b, to, 1.0),
                 easing: b.easing,
+                bezier: b.bezier,
             });
         } else {
             out.extend(sample_segment(a, b, from, to, step, 1.0));
             if let Some(key) = out.last_mut() {
                 if to == b.time {
                     key.easing = b.easing;
+                    key.bezier = b.bezier;
                 }
             }
         }
     }
-    if keys.len() == 1 {
-        out = keys.clone();
+    if out.is_empty() {
+        // The range was inside the span but produced no overlapping segments
+        // (degenerate ranges): hold the value at the range start.
+        let time = start.max(first).min(end).min(last);
+        let value = value_at(keys, time.clamp(first, last));
+        out.push(Key {
+            time: if time.is_finite() { time } else { first },
+            value,
+            easing: OsbEasing::None,
+            bezier: None,
+        });
     }
     *keys = out;
 }
@@ -141,8 +178,28 @@ pub(super) fn reduce(keys: &mut Vec<Key>, context: &ApplyContext, channel: Chann
     let Some(resolved) = context.sampling.resolve(kind, context.options.time_step) else {
         return;
     };
+    // Cubic-bezier curves cannot live on `Keyframe` channels; sample them
+    // into linear keys before reduction so the curve is not silently lost.
+    let source_keys = if keys.iter().any(|key| key.bezier.is_some()) {
+        super::channels::bake_keys(
+            keys.clone(),
+            &osb_runtime::storyboarding::EasingBakeOptions {
+                named: false,
+                cubic_bezier: true,
+                named_easings: Vec::new(),
+                kinds: None,
+                time_step: Some(context.time_step),
+                decimals: None,
+            },
+            context.time_step,
+            channel,
+        )
+    } else {
+        keys.clone()
+    };
     let mut value = KeyframedValue::from_keyframes(
-        keys.iter()
+        source_keys
+            .iter()
             .map(|key| Keyframe {
                 time: key.time,
                 value: key.value.clone(),
@@ -164,8 +221,9 @@ pub(super) fn reduce(keys: &mut Vec<Key>, context: &ApplyContext, channel: Chann
             time: key.time,
             value: key.value.clone(),
             easing: key.easing,
+            bezier: None,
         })
-        .collect();
+        .collect::<Vec<Key>>();
 }
 
 /// Repeats the keys from `start` `count` times, one period after another, like

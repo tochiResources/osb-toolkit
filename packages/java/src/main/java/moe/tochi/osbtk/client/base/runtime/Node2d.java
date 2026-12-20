@@ -146,6 +146,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     */
+    public double additiveEasingAt(Double time) throws ApiException {
+        return additiveEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+     */
+    public double additiveEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.additiveEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append an anchor command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -219,6 +243,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     */
+    public double anchorEasingAt(Double time) throws ApiException {
+        return anchorEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+     */
+    public double anchorEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.anchorEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -298,6 +346,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     */
+    public double anchorXEasingAt(Double time) throws ApiException {
+        return anchorXEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+     */
+    public double anchorXEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.anchorXEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a Y-axis anchor command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -371,6 +443,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     */
+    public double anchorYEasingAt(Double time) throws ApiException {
+        return anchorYEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+     */
+    public double anchorYEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.anchorYEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -679,6 +775,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     */
+    public double flipHEasingAt(Double time) throws ApiException {
+        return flipHEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+     */
+    public double flipHEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.flipHEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Toggle vertical flipping on to the 2d node.
      *
      * @param time The time the toggle starts in milliseconds.
@@ -707,6 +827,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
             .endTime(options.endTime)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     */
+    public double flipVEasingAt(Double time) throws ApiException {
+        return flipVEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+     */
+    public double flipVEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.flipVEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -837,6 +981,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     */
+    public double moveEasingAt(Double time) throws ApiException {
+        return moveEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+     */
+    public double moveEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.moveEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a horizontal move command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -913,6 +1081,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     */
+    public double moveXEasingAt(Double time) throws ApiException {
+        return moveXEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+     */
+    public double moveXEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.moveXEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a vertical move command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -986,6 +1178,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     */
+    public double moveYEasingAt(Double time) throws ApiException {
+        return moveYEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+     */
+    public double moveYEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.moveYEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -1132,6 +1348,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     */
+    public double orientationEasingAt(Double time) throws ApiException {
+        return orientationEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+     */
+    public double orientationEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.orientationEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a parameter command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -1202,6 +1442,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
             .parameter(options.parameter)
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     */
+    public double parameterEasingAt(Double time) throws ApiException {
+        return parameterEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+     */
+    public double parameterEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.parameterEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -1281,6 +1545,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     */
+    public double rotateEasingAt(Double time) throws ApiException {
+        return rotateEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+     */
+    public double rotateEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.rotateEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append an X-axis rotation command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -1354,6 +1642,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     */
+    public double rotateXEasingAt(Double time) throws ApiException {
+        return rotateXEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+     */
+    public double rotateXEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.rotateXEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -1433,6 +1745,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     */
+    public double rotateYEasingAt(Double time) throws ApiException {
+        return rotateYEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+     */
+    public double rotateYEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.rotateYEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a uniform scale command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -1506,6 +1842,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     */
+    public double scaleEasingAt(Double time) throws ApiException {
+        return scaleEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+     */
+    public double scaleEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.scaleEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -1585,6 +1945,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     */
+    public double scaleVecEasingAt(Double time) throws ApiException {
+        return scaleVecEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+     */
+    public double scaleVecEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.scaleVecEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append an X-axis scale command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -1661,6 +2045,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     */
+    public double scaleXEasingAt(Double time) throws ApiException {
+        return scaleXEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+     */
+    public double scaleXEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.scaleXEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Append a Y-axis scale command to the 2d node.
      *
      * @param time The command start time in milliseconds.
@@ -1734,6 +2142,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     */
+    public double scaleYEasingAt(Double time) throws ApiException {
+        return scaleYEasingAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+     */
+    public double scaleYEasingAt(Object2dTimeOptions options) throws ApiException {
+        return api.scaleYEasingAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**

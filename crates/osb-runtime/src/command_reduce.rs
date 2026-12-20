@@ -106,28 +106,28 @@ fn command_value(kind: CommandType, values: &[f64]) -> CommandValue {
     }
 }
 
-/// Resamples one command kind of `commands` at `time_step` and reduces it;
-/// `None` when the result would not have fewer commands.
-fn reduce_kind(
+/// Resamples one contiguous group of commands and reduces it; `None` when
+/// the result would not have fewer commands.
+fn reduce_group(
     commands: &HashMap<CommandType, Vec<Command>>,
+    group: &[Command],
     kind: CommandType,
     sampling: &ChannelSampling,
     time_step: f64,
 ) -> Option<Vec<Command>> {
-    let list = commands.get(&kind)?;
-    if list.len() < 2 {
+    if group.len() < 2 {
         return None;
     }
-    let first = list
+    let first = group
         .iter()
         .map(|c| c.start_time)
         .fold(f64::INFINITY, f64::min);
-    let last = list
+    let last = group
         .iter()
         .map(|c| c.end_time)
         .fold(f64::NEG_INFINITY, f64::max);
     let step = sampling.time_step.unwrap_or(time_step).max(1.0);
-    let mut times: Vec<f64> = list
+    let mut times: Vec<f64> = group
         .iter()
         .flat_map(|c| [c.start_time, c.end_time])
         .collect();
@@ -168,14 +168,61 @@ fn reduce_kind(
             )
         })
         .collect();
-    (!out.is_empty() && out.len() < list.len()).then_some(out)
+    (!out.is_empty() && out.len() < group.len()).then_some(out)
 }
 
-/// Resamples and reduces a sprite's top-level commands per kind with
-/// `sampling` (loops and triggers are left as they are). A kind is only
-/// replaced when the result has fewer commands. Returns the kinds reduced.
-pub fn reduce_sprite_commands(
-    sprite: &mut OsbSprite,
+/// Resamples one command kind of `commands` at `time_step` and reduces it;
+/// `None` when the result would not have fewer commands. Distinct time ranges
+/// (gaps between commands) are reduced independently so command in/out points
+/// and holds between commands are preserved.
+fn reduce_kind(
+    commands: &HashMap<CommandType, Vec<Command>>,
+    kind: CommandType,
+    sampling: &ChannelSampling,
+    time_step: f64,
+) -> Option<Vec<Command>> {
+    let list = commands.get(&kind)?;
+    if list.len() < 2 {
+        return None;
+    }
+    let mut sorted: Vec<Command> = list.clone();
+    sorted.sort_by(|a, b| a.start_time.total_cmp(&b.start_time));
+    // Overlapping commands of one kind cannot be sampled unambiguously; leave
+    // them untouched rather than mangling their order.
+    if sorted
+        .windows(2)
+        .any(|pair| pair[1].start_time < pair[0].end_time - 1e-9)
+    {
+        return None;
+    }
+    let mut groups: Vec<Vec<Command>> = Vec::new();
+    for command in sorted {
+        if let Some(group) = groups.last_mut() {
+            let previous_end = group
+                .last()
+                .map(|c| c.end_time)
+                .unwrap_or(command.start_time);
+            if command.start_time <= previous_end + 1e-9 {
+                group.push(command);
+                continue;
+            }
+        }
+        groups.push(vec![command]);
+    }
+    if groups.len() == 1 && groups[0].len() < 2 {
+        return None;
+    }
+    let mut reduced: Vec<Command> = Vec::with_capacity(list.len());
+    for group in &groups {
+        let out = reduce_group(commands, group, kind, sampling, time_step)
+            .unwrap_or_else(|| group.clone());
+        reduced.extend(out);
+    }
+    (reduced.len() < list.len()).then_some(reduced)
+}
+
+fn reduce_command_map(
+    map: &mut HashMap<CommandType, Vec<Command>>,
     sampling: &SceneSampling,
     time_step: f64,
 ) -> usize {
@@ -184,10 +231,28 @@ pub fn reduce_sprite_commands(
         let Some(channel) = kind_sampling(sampling, kind) else {
             continue;
         };
-        if let Some(commands) = reduce_kind(sprite.commands(), kind, &channel, time_step) {
-            sprite.commands_mut().insert(kind, commands);
+        if let Some(commands) = reduce_kind(map, kind, &channel, time_step) {
+            map.insert(kind, commands);
             reduced += 1;
         }
+    }
+    reduced
+}
+
+/// Resamples and reduces a sprite's top-level, loop and trigger commands per
+/// kind with `sampling`. A kind is only replaced when the result has fewer
+/// commands. Returns the kinds reduced.
+pub fn reduce_sprite_commands(
+    sprite: &mut OsbSprite,
+    sampling: &SceneSampling,
+    time_step: f64,
+) -> usize {
+    let mut reduced = reduce_command_map(sprite.commands_mut(), sampling, time_step);
+    for group in sprite.loops_mut() {
+        reduced += reduce_command_map(group.commands_mut(), sampling, time_step);
+    }
+    for trigger in sprite.triggers_mut() {
+        reduced += reduce_command_map(trigger.commands_mut(), sampling, time_step);
     }
     reduced
 }
@@ -253,5 +318,40 @@ mod tests {
         assert_eq!(smoothed.len(), keys.len());
         assert_eq!(smoothed[0].value, keys[0].value);
         assert!(smoothed[10].value[0].abs() < 1.0);
+    }
+    #[test]
+    fn reduces_loop_and_trigger_commands_too() {
+        let mut sprite = OsbSprite::new("sb/dot.png", OsbOrigin::Centre);
+        sprite.start_loop_group(0.0, 2.0);
+        for step in 0..10 {
+            let t = step as f64 * 100.0;
+            sprite.fade(
+                t,
+                t + 100.0,
+                step as f64 / 10.0,
+                (step + 1) as f64 / 10.0,
+                OsbEasing::None,
+            );
+        }
+        sprite.end_group();
+        sprite.start_trigger_group("hit", 0.0, 1000.0, 0);
+        for step in 0..10 {
+            let t = step as f64 * 100.0;
+            sprite.fade(
+                t,
+                t + 100.0,
+                step as f64 / 10.0,
+                (step + 1) as f64 / 10.0,
+                OsbEasing::None,
+            );
+        }
+        sprite.end_group();
+        let sampling = SceneSampling {
+            fade: Some(ChannelSampling::douglas_peucker(0.001, 3)),
+            ..SceneSampling::default()
+        };
+        assert!(reduce_sprite_commands(&mut sprite, &sampling, 16.0) >= 2);
+        assert_eq!(sprite.loops()[0].commands()[&CommandType::Fade].len(), 1);
+        assert_eq!(sprite.triggers()[0].commands()[&CommandType::Fade].len(), 1);
     }
 }

@@ -27,6 +27,13 @@ import {
     RotateSamplingToJSON,
     RotateSamplingToJSONTyped,
 } from '../../storyboard/RotateSampling';
+import type { EasingBake } from '../../easing/EasingBake';
+import {
+    EasingBakeFromJSON,
+    EasingBakeFromJSONTyped,
+    EasingBakeToJSON,
+    EasingBakeToJSONTyped,
+} from '../../easing/EasingBake';
 import type { SamplingAlgorithm } from '../../storyboard/SamplingAlgorithm';
 import {
     SamplingAlgorithmFromJSON,
@@ -49,6 +56,10 @@ export interface SamplingRotateRequest {
      * Decimal places each value is rounded to.
      */
     decimals?: number | null;
+    /**
+     * Converts easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
@@ -108,6 +119,7 @@ export function SamplingRotateRequestFromJSONTyped(json: any, ignoreDiscriminato
         
         'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromJSON(json['algorithm']),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : RotateSamplingFromJSON(json['sampling']),
         'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
@@ -137,6 +149,7 @@ export function SamplingRotateRequestToJSONTyped(value?: SamplingRotateRequest |
         
         'algorithm': SamplingAlgorithmToJSON(value['algorithm']),
         'decimals': value['decimals'],
+        'easingBake': EasingBakeToJSON(value['easingBake']),
         'endThreshold': value['endThreshold'],
         'sampling': RotateSamplingToJSON(value['sampling']),
         'smoothing': MotionSmoothingToJSON(value['smoothing']),

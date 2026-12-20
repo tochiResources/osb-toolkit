@@ -30,6 +30,46 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AdditiveEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AnchorEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Remove all commands from the sprite and report whether any were cleared.
         /// </summary>
         /// <remarks>
@@ -69,6 +109,46 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteClearCommandsRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ColorEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ColorHsbEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Append a typed sprite command such as move, scale, fade or parameter.
         /// </summary>
@@ -170,6 +250,66 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult FadeEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult FlipHEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult FlipVEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Check whether the sprite&#39;s sampled bounds intersect the screen at a time.
         /// </summary>
         /// <remarks>
@@ -229,6 +369,146 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult MoveEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult MoveXEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult MoveYEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ParameterEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotateEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleVecEasingAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Set whether the sprite is excluded from storyboard output.
         /// </summary>
@@ -419,6 +699,50 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AdditiveEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AnchorEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Remove all commands from the sprite and report whether any were cleared.
         /// </summary>
         /// <remarks>
@@ -462,6 +786,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="spriteClearCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ColorEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ColorHsbEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Append a typed sprite command such as move, scale, fade or parameter.
         /// </summary>
@@ -573,6 +941,72 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> FadeEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> FlipHEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> FlipVEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Check whether the sprite&#39;s sampled bounds intersect the screen at a time.
         /// </summary>
         /// <remarks>
@@ -638,6 +1072,160 @@ namespace tochiRes.osbTK.Api
         /// <param name="spriteTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> MoveEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> MoveXEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> MoveYEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ParameterEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotateEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleVecEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Set whether the sprite is excluded from storyboard output.
         /// </summary>
@@ -1050,6 +1638,240 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time. Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AdditiveEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AdditiveEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time. Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AdditiveEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->AdditiveEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.additiveEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdditiveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time. Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AdditiveEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AdditiveEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time. Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AdditiveEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->AdditiveEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.additiveEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdditiveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time. Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AnchorEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AnchorEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time. Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AnchorEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->AnchorEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.anchorEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time. Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AnchorEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AnchorEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time. Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AnchorEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->AnchorEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.anchorEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Remove all commands from the sprite and report whether any were cleared. Remove all commands from the sprite and report whether any were cleared.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1277,6 +2099,240 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ClearCommands", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time. Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ColorEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ColorEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time. Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ColorEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->ColorEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.colorEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time. Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ColorEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ColorEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time. Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ColorEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->ColorEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.colorEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time. Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ColorHsbEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ColorHsbEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time. Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ColorHsbEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->ColorHsbEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.colorHsbEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorHsbEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time. Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ColorHsbEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ColorHsbEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time. Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ColorHsbEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->ColorHsbEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.colorHsbEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorHsbEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -1869,6 +2925,357 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time. Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult FadeEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _FadeEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time. Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _FadeEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->FadeEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.fadeEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FadeEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time. Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> FadeEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _FadeEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time. Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _FadeEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->FadeEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.fadeEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FadeEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time. Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult FlipHEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _FlipHEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time. Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _FlipHEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->FlipHEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.flipHEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipHEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time. Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> FlipHEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _FlipHEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time. Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _FlipHEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->FlipHEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.flipHEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipHEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time. Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult FlipVEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _FlipVEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time. Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _FlipVEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->FlipVEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.flipVEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipVEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time. Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> FlipVEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _FlipVEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time. Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _FlipVEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->FlipVEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.flipVEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipVEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Check whether the sprite&#39;s sampled bounds intersect the screen at a time. Check whether the sprite&#39;s sampled bounds intersect the screen at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2213,6 +3620,825 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("IsActive", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time. Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult MoveEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _MoveEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time. Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _MoveEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->MoveEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.moveEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time. Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> MoveEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _MoveEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time. Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _MoveEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->MoveEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.moveEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time. Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult MoveXEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _MoveXEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time. Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _MoveXEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->MoveXEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.moveXEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time. Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> MoveXEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _MoveXEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time. Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _MoveXEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->MoveXEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.moveXEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time. Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult MoveYEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _MoveYEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time. Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _MoveYEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->MoveYEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.moveYEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time. Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> MoveYEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _MoveYEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time. Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _MoveYEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->MoveYEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.moveYEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time. Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ParameterEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ParameterEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time. Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ParameterEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->ParameterEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.parameterEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParameterEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time. Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ParameterEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ParameterEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time. Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ParameterEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->ParameterEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.parameterEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParameterEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time. Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotateEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotateEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time. Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotateEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->RotateEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.rotateEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time. Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotateEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotateEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time. Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotateEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->RotateEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.rotateEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time. Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time. Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->ScaleEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.scaleEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time. Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time. Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->ScaleEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.scaleEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleVecEasingAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleVecEasingAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleVecEasingAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->ScaleVecEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Sprite.scaleVecEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleVecEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleVecEasingAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleVecEasingAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleVecEasingAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling SpriteAPI->ScaleVecEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Sprite.scaleVecEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleVecEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

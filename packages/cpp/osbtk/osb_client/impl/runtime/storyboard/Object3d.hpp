@@ -120,6 +120,16 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     return Object3dBase::color_at(positional_options);
 }
 
+inline double Object3dBase::color_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Object3d.colorEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object3dBase::color_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object3dBase::color_easing_at(positional_options);
+}
+
 inline void Object3dBase::color_hsb(const Object3dColorOptions& options) {
     detail::call(*library_, "Object3d.colorHsb", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -162,6 +172,16 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     return Object3dBase::color_hsb_at(positional_options);
 }
 
+inline double Object3dBase::color_hsb_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Object3d.colorHsbEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object3dBase::color_hsb_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object3dBase::color_hsb_easing_at(positional_options);
+}
+
 inline Json Object3dBase::configure(const Object3dConfigureOptions& options) {
     return detail::call(*library_, "Object3d.configure", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -196,6 +216,16 @@ inline void Object3dBase::fade(std::optional<sdk::EasingValue> easing, double st
     positional_options.start = start_fade;
     positional_options.end = end_fade;
     Object3dBase::fade(positional_options);
+}
+
+inline double Object3dBase::fade_easing_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Object3d.fadeEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object3dBase::fade_easing_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object3dBase::fade_easing_at(positional_options);
 }
 
 inline Node3d Object3dBase::get_child(const Object3dGetChildOptions& options) {

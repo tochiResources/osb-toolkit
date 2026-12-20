@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.ColorSampling;
 import moe.tochi.osbtk.model.CommandSampling;
+import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.FadeSampling;
 import moe.tochi.osbtk.model.MotionSmoothing;
 import moe.tochi.osbtk.model.MoveSampling;
@@ -30,6 +31,10 @@ public final class SamplingOptions {
      * The default decimal places for every kind.
      */
     public final Integer decimals;
+    /**
+     * Converts selected easings into sampled linear commands (disabled by default).
+     */
+    public final EasingBake easingBake;
     /**
      * The default end threshold (ms before the last keyframe kept as sampled).
      */
@@ -87,6 +92,7 @@ public final class SamplingOptions {
         this.algorithm = builder.algorithm;
         this.color = builder.color;
         this.decimals = builder.decimals;
+        this.easingBake = builder.easingBake;
         this.endThreshold = builder.endThreshold;
         this.fade = builder.fade;
         this.move = builder.move;
@@ -109,6 +115,7 @@ public final class SamplingOptions {
         this.algorithm = null;
         this.color = null;
         this.decimals = null;
+        this.easingBake = null;
         this.endThreshold = null;
         this.fade = null;
         this.move = null;
@@ -131,6 +138,7 @@ public final class SamplingOptions {
         this.algorithm = algorithm;
         this.color = null;
         this.decimals = null;
+        this.easingBake = null;
         this.endThreshold = null;
         this.fade = null;
         this.move = null;
@@ -153,6 +161,7 @@ public final class SamplingOptions {
         this.algorithm = algorithm;
         this.color = null;
         this.decimals = null;
+        this.easingBake = null;
         this.endThreshold = null;
         this.fade = null;
         this.move = null;
@@ -175,6 +184,7 @@ public final class SamplingOptions {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = null;
+        this.easingBake = null;
         this.endThreshold = null;
         this.fade = null;
         this.move = null;
@@ -197,6 +207,7 @@ public final class SamplingOptions {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = null;
         this.endThreshold = null;
         this.fade = null;
         this.move = null;
@@ -215,10 +226,34 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
+        this.endThreshold = null;
+        this.fade = null;
+        this.move = null;
+        this.moveX = null;
+        this.moveY = null;
+        this.rotate = null;
+        this.sampling = null;
+        this.scale = null;
+        this.scaleVec = null;
+        this.smoothing = null;
+        this.startThreshold = null;
+        this.threshold = null;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `SamplingOptions` with positional values.
+     */
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold) {
+        this.algorithm = algorithm;
+        this.color = color;
+        this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = null;
         this.move = null;
@@ -237,10 +272,11 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold, FadeSampling fade) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = fade;
         this.move = null;
@@ -259,10 +295,11 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold, FadeSampling fade, MoveSampling move) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = fade;
         this.move = move;
@@ -281,10 +318,11 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = fade;
         this.move = move;
@@ -303,10 +341,11 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = fade;
         this.move = move;
@@ -325,10 +364,11 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = fade;
         this.move = move;
@@ -347,10 +387,11 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = fade;
         this.move = move;
@@ -369,10 +410,11 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = fade;
         this.move = move;
@@ -391,10 +433,11 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = fade;
         this.move = move;
@@ -413,10 +456,11 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec, MotionSmoothing smoothing) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec, MotionSmoothing smoothing) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = fade;
         this.move = move;
@@ -435,10 +479,11 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec, MotionSmoothing smoothing, Double startThreshold) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec, MotionSmoothing smoothing, Double startThreshold) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = fade;
         this.move = move;
@@ -457,10 +502,11 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec, MotionSmoothing smoothing, Double startThreshold, Double threshold) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, EasingBake easingBake, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec, MotionSmoothing smoothing, Double startThreshold, Double threshold) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.fade = fade;
         this.move = move;
@@ -492,6 +538,7 @@ public final class SamplingOptions {
         private SamplingAlgorithm algorithm;
         private ColorSampling color;
         private Integer decimals;
+        private EasingBake easingBake;
         private Double endThreshold;
         private FadeSampling fade;
         private MoveSampling move;
@@ -527,6 +574,14 @@ public final class SamplingOptions {
          */
         public Builder decimals(Integer value) {
             this.decimals = value;
+            return this;
+        }
+
+        /**
+         * Converts selected easings into sampled linear commands (disabled by default).
+         */
+        public Builder easingBake(EasingBake value) {
+            this.easingBake = value;
             return this;
         }
 

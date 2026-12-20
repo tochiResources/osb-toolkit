@@ -10,9 +10,6 @@ pub(super) fn is_sprite_fragmentable(sprite: &OsbSprite) -> bool {
     }
     for (kind, commands) in sprite.commands() {
         for command in commands {
-            if command.cubic_bezier.is_some() {
-                return false;
-            }
             if *kind == CommandType::Scale
                 && (command.start_value.as_scalar() < 0.0 || command.end_value.as_scalar() < 0.0)
             {
@@ -134,35 +131,22 @@ pub(super) fn split_sprite_commands(
             if end < start {
                 continue;
             }
-            let fragment = if (start - command.start_time).abs() < 1e-9
-                && (end - command.end_time).abs() < 1e-9
-            {
-                command
+            let step = crate::storyboarding::DEFAULT_EASING_STEP;
+            if (start - command.start_time).abs() < 1e-9 && (end - command.end_time).abs() < 1e-9 {
+                segment.push((kind, command));
             } else {
-                Command {
-                    start_time: start,
-                    end_time: end,
-                    easing: command.easing,
-                    easing_intensity: command.easing_intensity,
-                    cubic_bezier: command.cubic_bezier,
-                    start_value: command.value_at(start),
-                    end_value: command.value_at(end),
-                }
-            };
-            segment.push((kind, fragment));
+                segment.extend(
+                    crate::storyboarding::slice_command(&command, start, end, step)
+                        .into_iter()
+                        .map(|piece| (kind, piece)),
+                );
+            }
             if command.end_time > seg_end {
-                next.push((
-                    kind,
-                    Command {
-                        start_time: seg_end,
-                        end_time: command.end_time,
-                        easing: command.easing,
-                        easing_intensity: command.easing_intensity,
-                        cubic_bezier: command.cubic_bezier,
-                        start_value: command.value_at(seg_end),
-                        end_value: command.value_at(command.end_time),
-                    },
-                ));
+                next.extend(
+                    crate::storyboarding::slice_command(&command, seg_end, command.end_time, step)
+                        .into_iter()
+                        .map(|piece| (kind, piece)),
+                );
             }
         }
         if segment.is_empty() {

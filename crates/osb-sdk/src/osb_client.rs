@@ -5046,6 +5046,9 @@ pub struct GenerateOptionsCreateOptions {
     /// The sample step in milliseconds for baked objects.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub time_step: Option<f64>,
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// Easing intensities, from `Generator.createEasingIntensity`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub easing_intensities: Option<Vec<models::EasingIntensity>>,
@@ -11870,6 +11873,9 @@ impl From<(String,)> for OptimizeOsuOptions {
 pub struct OptimizeReduceCommandsOptions {
     /// The storyboard model.
     pub storyboard: models::Storyboard,
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// The per-kind sampling (the generate defaults when absent).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<models::CommandSampling>,
@@ -11912,6 +11918,9 @@ impl From<(models::Storyboard,)> for OptimizeReduceCommandsOptions {
 pub struct OptimizeReduceKeyframesOptions {
     /// The keyframes (any number of value components).
     pub keyframes: Vec<models::ChannelKeyframe>,
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// How they are reduced.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<models::KeyframeSampling>,
@@ -11987,6 +11996,9 @@ impl From<(String, models::OptimizeOptions)> for OptimizeRequestOptions {
 pub struct OptimizeSmoothKeyframesOptions {
     /// The keyframes (any number of value components).
     pub keyframes: Vec<models::ChannelKeyframe>,
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// The One Euro filter settings (defaults when absent).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub smoothing: Option<models::MotionSmoothing>,
@@ -13268,6 +13280,9 @@ pub struct SamplingColorOptions {
     /// Decimal places each value is rounded to.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub decimals: Option<i32>,
+    /// Converts easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_threshold: Option<f64>,
@@ -13308,6 +13323,9 @@ pub struct SamplingFadeOptions {
     /// Decimal places each value is rounded to.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub decimals: Option<i32>,
+    /// Converts easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_threshold: Option<f64>,
@@ -13348,6 +13366,9 @@ pub struct SamplingMoveOptions {
     /// Decimal places each value is rounded to.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub decimals: Option<i32>,
+    /// Converts easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_threshold: Option<f64>,
@@ -13388,6 +13409,9 @@ pub struct SamplingMoveXOptions {
     /// Decimal places each value is rounded to.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub decimals: Option<i32>,
+    /// Converts easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_threshold: Option<f64>,
@@ -13428,6 +13452,9 @@ pub struct SamplingMoveYOptions {
     /// Decimal places each value is rounded to.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub decimals: Option<i32>,
+    /// Converts easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_threshold: Option<f64>,
@@ -13468,6 +13495,9 @@ pub struct SamplingOptions {
     /// The default decimal places for every kind.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub decimals: Option<i32>,
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// The default end threshold (ms before the last keyframe kept as sampled).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_threshold: Option<f64>,
@@ -13529,6 +13559,9 @@ pub struct SamplingRotateOptions {
     /// Decimal places each value is rounded to.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub decimals: Option<i32>,
+    /// Converts easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_threshold: Option<f64>,
@@ -13569,6 +13602,9 @@ pub struct SamplingScaleOptions {
     /// Decimal places each value is rounded to.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub decimals: Option<i32>,
+    /// Converts easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_threshold: Option<f64>,
@@ -13609,6 +13645,9 @@ pub struct SamplingScaleVecOptions {
     /// Decimal places each value is rounded to.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub decimals: Option<i32>,
+    /// Converts easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_threshold: Option<f64>,
@@ -18992,6 +19031,24 @@ pub trait Node2dOps: Object2dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+    fn additive_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.additiveEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append an anchor command to the 2d node.
     fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         let options: Node2dVectorCommandOptions = options.into();
@@ -19004,6 +19061,24 @@ pub trait Node2dOps: Object2dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+    fn anchor_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.anchorEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append an X-axis anchor command to the 2d node.
@@ -19020,6 +19095,24 @@ pub trait Node2dOps: Object2dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+    fn anchor_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.anchorXEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a Y-axis anchor command to the 2d node.
     fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node2dScalarCommandOptions = options.into();
@@ -19032,6 +19125,24 @@ pub trait Node2dOps: Object2dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+    fn anchor_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.anchorYEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Remove all commands from the 2d node.
@@ -19142,6 +19253,24 @@ pub trait Node2dOps: Object2dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+    fn flip_h_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.flipHEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Toggle vertical flipping on to the 2d node.
     fn flip_v(&self, options: impl Into<Node2dToggleCommandOptions>) -> Result<(), Error> {
         let options: Node2dToggleCommandOptions = options.into();
@@ -19154,6 +19283,24 @@ pub trait Node2dOps: Object2dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+    fn flip_v_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.flipVEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
@@ -19197,6 +19344,24 @@ pub trait Node2dOps: Object2dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+    fn move_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.moveEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a horizontal move command to the 2d node.
     fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node2dScalarCommandOptions = options.into();
@@ -19211,6 +19376,24 @@ pub trait Node2dOps: Object2dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+    fn move_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.moveXEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a vertical move command to the 2d node.
     fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node2dScalarCommandOptions = options.into();
@@ -19223,6 +19406,24 @@ pub trait Node2dOps: Object2dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+    fn move_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.moveYEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append a quaternion orientation command to the 2d node.
@@ -19260,6 +19461,24 @@ pub trait Node2dOps: Object2dOps {
         Ok(serde_json::from_value::<models::Vector4>(value)?)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+    fn orientation_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.orientationEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a parameter command to the 2d node.
     fn parameter(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
         let options: Node2dParameterCommandOptions = options.into();
@@ -19272,6 +19491,24 @@ pub trait Node2dOps: Object2dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+    fn parameter_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.parameterEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append a rotation command to the 2d node.
@@ -19288,6 +19525,24 @@ pub trait Node2dOps: Object2dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+    fn rotate_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.rotateEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append an X-axis rotation command to the 2d node.
     fn rotate_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node2dScalarCommandOptions = options.into();
@@ -19300,6 +19555,24 @@ pub trait Node2dOps: Object2dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+    fn rotate_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.rotateXEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append a Y-axis rotation command to the 2d node.
@@ -19316,6 +19589,24 @@ pub trait Node2dOps: Object2dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+    fn rotate_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.rotateYEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a uniform scale command to the 2d node.
     fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node2dScalarCommandOptions = options.into();
@@ -19328,6 +19619,24 @@ pub trait Node2dOps: Object2dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+    fn scale_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.scaleEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append a per-axis scale command to the 2d node.
@@ -19344,6 +19653,24 @@ pub trait Node2dOps: Object2dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+    fn scale_vec_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.scaleVecEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append an X-axis scale command to the 2d node.
     fn scale_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node2dScalarCommandOptions = options.into();
@@ -19358,6 +19685,24 @@ pub trait Node2dOps: Object2dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+    fn scale_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.scaleXEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a Y-axis scale command to the 2d node.
     fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node2dScalarCommandOptions = options.into();
@@ -19370,6 +19715,24 @@ pub trait Node2dOps: Object2dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+    fn scale_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.scaleYEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Set the 2d node's display name.
@@ -19447,6 +19810,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    fn additive_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.additiveEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append an anchor command to the 3d node.
     fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         let options: Node3dVectorCommandOptions = options.into();
@@ -19459,6 +19840,24 @@ pub trait Node3dOps: Object3dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    fn anchor_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.anchorEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append an X-axis anchor command to the 3d node.
@@ -19475,6 +19874,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    fn anchor_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.anchorXEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a Y-axis anchor command to the 3d node.
     fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node3dScalarCommandOptions = options.into();
@@ -19489,6 +19906,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    fn anchor_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.anchorYEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a Z-axis anchor command to the 3d node.
     fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node3dScalarCommandOptions = options.into();
@@ -19501,6 +19936,24 @@ pub trait Node3dOps: Object3dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    fn anchor_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.anchorZEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Remove all commands from the 3d node.
@@ -19632,6 +20085,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    fn flip_h_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.flipHEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Toggle vertical flipping on to the 3d node.
     fn flip_v(&self, options: impl Into<Node3dToggleCommandOptions>) -> Result<(), Error> {
         let options: Node3dToggleCommandOptions = options.into();
@@ -19644,6 +20115,24 @@ pub trait Node3dOps: Object3dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    fn flip_v_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.flipVEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
@@ -19687,6 +20176,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    fn move_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.moveEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a horizontal move command to the 3d node.
     fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node3dScalarCommandOptions = options.into();
@@ -19699,6 +20206,24 @@ pub trait Node3dOps: Object3dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    fn move_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.moveXEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append a vertical move command to the 3d node.
@@ -19715,6 +20240,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    fn move_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.moveYEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a Z-axis move command to the 3d node.
     fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node3dScalarCommandOptions = options.into();
@@ -19727,6 +20270,24 @@ pub trait Node3dOps: Object3dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    fn move_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.moveZEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append a quaternion orientation command to the 3d node.
@@ -19764,6 +20325,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(serde_json::from_value::<models::Vector4>(value)?)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    fn orientation_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.orientationEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a parameter command to the 3d node.
     fn parameter(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
         let options: Node3dParameterCommandOptions = options.into();
@@ -19776,6 +20355,24 @@ pub trait Node3dOps: Object3dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    fn parameter_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.parameterEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append a rotation command to the 3d node.
@@ -19792,6 +20389,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    fn rotate_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.rotateEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append an X-axis rotation command to the 3d node.
     fn rotate_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node3dScalarCommandOptions = options.into();
@@ -19804,6 +20419,24 @@ pub trait Node3dOps: Object3dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    fn rotate_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.rotateXEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append a Y-axis rotation command to the 3d node.
@@ -19820,6 +20453,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    fn rotate_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.rotateYEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a Z-axis rotation command to the 3d node.
     fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node3dScalarCommandOptions = options.into();
@@ -19832,6 +20483,24 @@ pub trait Node3dOps: Object3dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    fn rotate_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.rotateZEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append a uniform scale command to the 3d node.
@@ -19848,6 +20517,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    fn scale_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.scaleEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a per-axis scale command to the 3d node.
     fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         let options: Node3dVectorCommandOptions = options.into();
@@ -19860,6 +20547,24 @@ pub trait Node3dOps: Object3dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    fn scale_vec_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.scaleVecEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append an X-axis scale command to the 3d node.
@@ -19876,6 +20581,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    fn scale_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.scaleXEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a Y-axis scale command to the 3d node.
     fn scale_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node3dScalarCommandOptions = options.into();
@@ -19890,6 +20613,24 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    fn scale_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.scaleYEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Append a Z-axis scale command to the 3d node.
     fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node3dScalarCommandOptions = options.into();
@@ -19902,6 +20643,24 @@ pub trait Node3dOps: Object3dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    fn scale_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.scaleZEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Set the 3d node's display name.
@@ -20155,6 +20914,24 @@ pub trait Object2dOps: Sized + Serialize {
         Ok(serde_json::from_value::<models::Color4>(value)?)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    fn color_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.colorEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         let options: Object2dColorOptions = options.into();
@@ -20190,6 +20967,24 @@ pub trait Object2dOps: Sized + Serialize {
         Ok(serde_json::from_value::<models::Color4>(value)?)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    fn color_hsb_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.colorHsbEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     fn configure(
         &self,
@@ -20218,6 +21013,24 @@ pub trait Object2dOps: Sized + Serialize {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    fn fade_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.fadeEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
@@ -20791,6 +21604,24 @@ pub trait Object3dOps: Sized + Serialize {
         Ok(serde_json::from_value::<models::Color4>(value)?)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    fn color_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.colorEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         let options: Object3dColorOptions = options.into();
@@ -20826,6 +21657,24 @@ pub trait Object3dOps: Sized + Serialize {
         Ok(serde_json::from_value::<models::Color4>(value)?)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    fn color_hsb_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.colorHsbEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     fn configure(
         &self,
@@ -20854,6 +21703,24 @@ pub trait Object3dOps: Sized + Serialize {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    fn fade_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.fadeEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
@@ -22961,9 +23828,22 @@ impl Animation2d {
         <Self as Sprite2dOps>::write_osb(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 2d node.
     pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 2d node.
@@ -22971,9 +23851,25 @@ impl Animation2d {
         <Self as Node2dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 2d node.
     pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_y_easing_at(self, options)
     }
 
     /// Remove all commands from the 2d node.
@@ -23014,9 +23910,19 @@ impl Animation2d {
         <Self as Node2dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 2d node.
     pub fn flip_v(&self, options: impl Into<Node2dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
@@ -23029,14 +23935,29 @@ impl Animation2d {
         <Self as Node2dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 2d node.
     pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_x_easing_at(self, options)
+    }
+
     /// Append a vertical move command to the 2d node.
     pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_y_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 2d node.
@@ -23052,6 +23973,14 @@ impl Animation2d {
         <Self as Node2dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -23060,9 +23989,22 @@ impl Animation2d {
         <Self as Node2dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 2d node.
     pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 2d node.
@@ -23070,9 +24012,25 @@ impl Animation2d {
         <Self as Node2dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 2d node.
     pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Append a uniform scale command to the 2d node.
@@ -23080,9 +24038,22 @@ impl Animation2d {
         <Self as Node2dOps>::scale(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_easing_at(self, options)
+    }
+
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_vec_easing_at(self, options)
     }
 
     /// Append an X-axis scale command to the 2d node.
@@ -23090,9 +24061,19 @@ impl Animation2d {
         <Self as Node2dOps>::scale_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis scale command to the 2d node.
     pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_y_easing_at(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -23144,6 +24125,11 @@ impl Animation2d {
         <Self as Object2dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color_hsb(self, options)
@@ -23157,9 +24143,22 @@ impl Animation2d {
         <Self as Object2dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
@@ -23461,9 +24460,22 @@ impl Animation3d {
         <Self as Sprite3dOps>::write_osb(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 3d node.
     pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 3d node.
@@ -23471,14 +24483,38 @@ impl Animation3d {
         <Self as Node3dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 3d node.
     pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis anchor command to the 3d node.
     pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    pub fn anchor_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_z_easing_at(self, options)
     }
 
     /// Remove all commands from the 3d node.
@@ -23527,9 +24563,19 @@ impl Animation3d {
         <Self as Node3dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 3d node.
     pub fn flip_v(&self, options: impl Into<Node3dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
@@ -23542,9 +24588,19 @@ impl Animation3d {
         <Self as Node3dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 3d node.
     pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_x_easing_at(self, options)
     }
 
     /// Append a vertical move command to the 3d node.
@@ -23552,9 +24608,19 @@ impl Animation3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis move command to the 3d node.
     pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    pub fn move_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_z_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 3d node.
@@ -23570,6 +24636,14 @@ impl Animation3d {
         <Self as Node3dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -23578,9 +24652,22 @@ impl Animation3d {
         <Self as Node3dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 3d node.
@@ -23588,9 +24675,25 @@ impl Animation3d {
         <Self as Node3dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 3d node.
     pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Append a Z-axis rotation command to the 3d node.
@@ -23598,9 +24701,22 @@ impl Animation3d {
         <Self as Node3dOps>::rotate_z(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    pub fn rotate_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_z_easing_at(self, options)
+    }
+
     /// Append a uniform scale command to the 3d node.
     pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_easing_at(self, options)
     }
 
     /// Append a per-axis scale command to the 3d node.
@@ -23608,9 +24724,22 @@ impl Animation3d {
         <Self as Node3dOps>::scale_vec(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_vec_easing_at(self, options)
+    }
+
     /// Append an X-axis scale command to the 3d node.
     pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_x_easing_at(self, options)
     }
 
     /// Append a Y-axis scale command to the 3d node.
@@ -23618,9 +24747,19 @@ impl Animation3d {
         <Self as Node3dOps>::scale_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis scale command to the 3d node.
     pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    pub fn scale_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_z_easing_at(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -23695,6 +24834,11 @@ impl Animation3d {
         <Self as Object3dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color_hsb(self, options)
@@ -23708,9 +24852,22 @@ impl Animation3d {
         <Self as Object3dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
@@ -24154,9 +25311,22 @@ impl Camera2d {
         <Self as Node2dOps>::additive(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 2d node.
     pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 2d node.
@@ -24164,9 +25334,25 @@ impl Camera2d {
         <Self as Node2dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 2d node.
     pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_y_easing_at(self, options)
     }
 
     /// Remove all commands from the 2d node.
@@ -24207,9 +25393,19 @@ impl Camera2d {
         <Self as Node2dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 2d node.
     pub fn flip_v(&self, options: impl Into<Node2dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
@@ -24222,14 +25418,29 @@ impl Camera2d {
         <Self as Node2dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 2d node.
     pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_x_easing_at(self, options)
+    }
+
     /// Append a vertical move command to the 2d node.
     pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_y_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 2d node.
@@ -24245,6 +25456,14 @@ impl Camera2d {
         <Self as Node2dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -24253,9 +25472,22 @@ impl Camera2d {
         <Self as Node2dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 2d node.
     pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 2d node.
@@ -24263,9 +25495,25 @@ impl Camera2d {
         <Self as Node2dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 2d node.
     pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Append a uniform scale command to the 2d node.
@@ -24281,9 +25529,22 @@ impl Camera2d {
         <Self as Object2dOps>::scale_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_easing_at(self, options)
+    }
+
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_vec_easing_at(self, options)
     }
 
     /// Append an X-axis scale command to the 2d node.
@@ -24291,9 +25552,19 @@ impl Camera2d {
         <Self as Node2dOps>::scale_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis scale command to the 2d node.
     pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_y_easing_at(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -24358,6 +25629,11 @@ impl Camera2d {
         <Self as Object2dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color_hsb(self, options)
@@ -24371,9 +25647,22 @@ impl Camera2d {
         <Self as Object2dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
@@ -24619,9 +25908,22 @@ impl Camera3d {
         <Self as Node3dOps>::additive(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 3d node.
     pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 3d node.
@@ -24629,14 +25931,38 @@ impl Camera3d {
         <Self as Node3dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 3d node.
     pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis anchor command to the 3d node.
     pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    pub fn anchor_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_z_easing_at(self, options)
     }
 
     /// Remove all commands from the 3d node.
@@ -24685,9 +26011,19 @@ impl Camera3d {
         <Self as Node3dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 3d node.
     pub fn flip_v(&self, options: impl Into<Node3dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
@@ -24700,9 +26036,19 @@ impl Camera3d {
         <Self as Node3dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 3d node.
     pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_x_easing_at(self, options)
     }
 
     /// Append a vertical move command to the 3d node.
@@ -24710,9 +26056,19 @@ impl Camera3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis move command to the 3d node.
     pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    pub fn move_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_z_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 3d node.
@@ -24728,6 +26084,14 @@ impl Camera3d {
         <Self as Node3dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -24736,9 +26100,22 @@ impl Camera3d {
         <Self as Node3dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 3d node.
@@ -24746,14 +26123,38 @@ impl Camera3d {
         <Self as Node3dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 3d node.
     pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis rotation command to the 3d node.
     pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    pub fn rotate_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_z_easing_at(self, options)
     }
 
     /// Append a uniform scale command to the 3d node.
@@ -24769,9 +26170,22 @@ impl Camera3d {
         <Self as Object3dOps>::scale_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_easing_at(self, options)
+    }
+
     /// Append a per-axis scale command to the 3d node.
     pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_vec_easing_at(self, options)
     }
 
     /// Append an X-axis scale command to the 3d node.
@@ -24779,14 +26193,29 @@ impl Camera3d {
         <Self as Node3dOps>::scale_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis scale command to the 3d node.
     pub fn scale_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis scale command to the 3d node.
     pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    pub fn scale_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_z_easing_at(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -24869,6 +26298,11 @@ impl Camera3d {
         <Self as Object3dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color_hsb(self, options)
@@ -24882,9 +26316,22 @@ impl Camera3d {
         <Self as Object3dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
@@ -25512,9 +26959,22 @@ impl Line2d {
         <Self as Sprite2dOps>::write_osb(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 2d node.
     pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 2d node.
@@ -25522,9 +26982,25 @@ impl Line2d {
         <Self as Node2dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 2d node.
     pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_y_easing_at(self, options)
     }
 
     /// Remove all commands from the 2d node.
@@ -25565,9 +27041,19 @@ impl Line2d {
         <Self as Node2dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 2d node.
     pub fn flip_v(&self, options: impl Into<Node2dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
@@ -25580,14 +27066,29 @@ impl Line2d {
         <Self as Node2dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 2d node.
     pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_x_easing_at(self, options)
+    }
+
     /// Append a vertical move command to the 2d node.
     pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_y_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 2d node.
@@ -25603,6 +27104,14 @@ impl Line2d {
         <Self as Node2dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -25611,9 +27120,22 @@ impl Line2d {
         <Self as Node2dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 2d node.
     pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 2d node.
@@ -25621,9 +27143,25 @@ impl Line2d {
         <Self as Node2dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 2d node.
     pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Append a uniform scale command to the 2d node.
@@ -25631,9 +27169,22 @@ impl Line2d {
         <Self as Node2dOps>::scale(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_easing_at(self, options)
+    }
+
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_vec_easing_at(self, options)
     }
 
     /// Append an X-axis scale command to the 2d node.
@@ -25641,9 +27192,19 @@ impl Line2d {
         <Self as Node2dOps>::scale_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis scale command to the 2d node.
     pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_y_easing_at(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -25695,6 +27256,11 @@ impl Line2d {
         <Self as Object2dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color_hsb(self, options)
@@ -25708,9 +27274,22 @@ impl Line2d {
         <Self as Object2dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
@@ -25999,9 +27578,22 @@ impl Line3d {
         <Self as Sprite3dOps>::write_osb(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 3d node.
     pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 3d node.
@@ -26009,14 +27601,38 @@ impl Line3d {
         <Self as Node3dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 3d node.
     pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis anchor command to the 3d node.
     pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    pub fn anchor_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_z_easing_at(self, options)
     }
 
     /// Remove all commands from the 3d node.
@@ -26065,9 +27681,19 @@ impl Line3d {
         <Self as Node3dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 3d node.
     pub fn flip_v(&self, options: impl Into<Node3dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
@@ -26080,9 +27706,19 @@ impl Line3d {
         <Self as Node3dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 3d node.
     pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_x_easing_at(self, options)
     }
 
     /// Append a vertical move command to the 3d node.
@@ -26090,9 +27726,19 @@ impl Line3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis move command to the 3d node.
     pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    pub fn move_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_z_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 3d node.
@@ -26108,6 +27754,14 @@ impl Line3d {
         <Self as Node3dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -26116,9 +27770,22 @@ impl Line3d {
         <Self as Node3dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 3d node.
@@ -26126,9 +27793,25 @@ impl Line3d {
         <Self as Node3dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 3d node.
     pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Append a Z-axis rotation command to the 3d node.
@@ -26136,9 +27819,22 @@ impl Line3d {
         <Self as Node3dOps>::rotate_z(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    pub fn rotate_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_z_easing_at(self, options)
+    }
+
     /// Append a uniform scale command to the 3d node.
     pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_easing_at(self, options)
     }
 
     /// Append a per-axis scale command to the 3d node.
@@ -26146,9 +27842,22 @@ impl Line3d {
         <Self as Node3dOps>::scale_vec(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_vec_easing_at(self, options)
+    }
+
     /// Append an X-axis scale command to the 3d node.
     pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_x_easing_at(self, options)
     }
 
     /// Append a Y-axis scale command to the 3d node.
@@ -26156,9 +27865,19 @@ impl Line3d {
         <Self as Node3dOps>::scale_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis scale command to the 3d node.
     pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    pub fn scale_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_z_easing_at(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -26233,6 +27952,11 @@ impl Line3d {
         <Self as Object3dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color_hsb(self, options)
@@ -26246,9 +27970,22 @@ impl Line3d {
         <Self as Object3dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
@@ -26565,9 +28302,22 @@ impl Mesh2d {
         <Self as Sprite2dOps>::write_osb(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 2d node.
     pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 2d node.
@@ -26575,9 +28325,25 @@ impl Mesh2d {
         <Self as Node2dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 2d node.
     pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_y_easing_at(self, options)
     }
 
     /// Remove all commands from the 2d node.
@@ -26618,9 +28384,19 @@ impl Mesh2d {
         <Self as Node2dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 2d node.
     pub fn flip_v(&self, options: impl Into<Node2dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
@@ -26633,14 +28409,29 @@ impl Mesh2d {
         <Self as Node2dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 2d node.
     pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_x_easing_at(self, options)
+    }
+
     /// Append a vertical move command to the 2d node.
     pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_y_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 2d node.
@@ -26656,6 +28447,14 @@ impl Mesh2d {
         <Self as Node2dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -26664,9 +28463,22 @@ impl Mesh2d {
         <Self as Node2dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 2d node.
     pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 2d node.
@@ -26674,9 +28486,25 @@ impl Mesh2d {
         <Self as Node2dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 2d node.
     pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Append a uniform scale command to the 2d node.
@@ -26684,9 +28512,22 @@ impl Mesh2d {
         <Self as Node2dOps>::scale(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_easing_at(self, options)
+    }
+
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_vec_easing_at(self, options)
     }
 
     /// Append an X-axis scale command to the 2d node.
@@ -26694,9 +28535,19 @@ impl Mesh2d {
         <Self as Node2dOps>::scale_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis scale command to the 2d node.
     pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_y_easing_at(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -26748,6 +28599,11 @@ impl Mesh2d {
         <Self as Object2dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color_hsb(self, options)
@@ -26761,9 +28617,22 @@ impl Mesh2d {
         <Self as Object2dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
@@ -27071,9 +28940,22 @@ impl Mesh3d {
         <Self as Sprite3dOps>::write_osb(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 3d node.
     pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 3d node.
@@ -27081,14 +28963,38 @@ impl Mesh3d {
         <Self as Node3dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 3d node.
     pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis anchor command to the 3d node.
     pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    pub fn anchor_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_z_easing_at(self, options)
     }
 
     /// Remove all commands from the 3d node.
@@ -27137,9 +29043,19 @@ impl Mesh3d {
         <Self as Node3dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 3d node.
     pub fn flip_v(&self, options: impl Into<Node3dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
@@ -27152,9 +29068,19 @@ impl Mesh3d {
         <Self as Node3dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 3d node.
     pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_x_easing_at(self, options)
     }
 
     /// Append a vertical move command to the 3d node.
@@ -27162,9 +29088,19 @@ impl Mesh3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis move command to the 3d node.
     pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    pub fn move_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_z_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 3d node.
@@ -27180,6 +29116,14 @@ impl Mesh3d {
         <Self as Node3dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -27188,9 +29132,22 @@ impl Mesh3d {
         <Self as Node3dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 3d node.
@@ -27198,9 +29155,25 @@ impl Mesh3d {
         <Self as Node3dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 3d node.
     pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Append a Z-axis rotation command to the 3d node.
@@ -27208,9 +29181,22 @@ impl Mesh3d {
         <Self as Node3dOps>::rotate_z(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    pub fn rotate_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_z_easing_at(self, options)
+    }
+
     /// Append a uniform scale command to the 3d node.
     pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_easing_at(self, options)
     }
 
     /// Append a per-axis scale command to the 3d node.
@@ -27218,9 +29204,22 @@ impl Mesh3d {
         <Self as Node3dOps>::scale_vec(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_vec_easing_at(self, options)
+    }
+
     /// Append an X-axis scale command to the 3d node.
     pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_x_easing_at(self, options)
     }
 
     /// Append a Y-axis scale command to the 3d node.
@@ -27228,9 +29227,19 @@ impl Mesh3d {
         <Self as Node3dOps>::scale_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis scale command to the 3d node.
     pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    pub fn scale_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_z_easing_at(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -27305,6 +29314,11 @@ impl Mesh3d {
         <Self as Object3dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color_hsb(self, options)
@@ -27318,9 +29332,22 @@ impl Mesh3d {
         <Self as Object3dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
@@ -27466,6 +29493,14 @@ impl Node2d {
         <Self as Node2dOps>::additive(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 2d node.
     pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor(self, options)
@@ -27479,14 +29514,35 @@ impl Node2d {
         <Self as Object2dOps>::anchor_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_easing_at(self, options)
+    }
+
     /// Append an X-axis anchor command to the 2d node.
     pub fn anchor_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 2d node.
     pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_y_easing_at(self, options)
     }
 
     /// Remove all commands from the 2d node.
@@ -27535,9 +29591,19 @@ impl Node2d {
         <Self as Node2dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 2d node.
     pub fn flip_v(&self, options: impl Into<Node2dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
@@ -27555,14 +29621,29 @@ impl Node2d {
         <Self as Node2dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 2d node.
     pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_x_easing_at(self, options)
+    }
+
     /// Append a vertical move command to the 2d node.
     pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_y_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 2d node.
@@ -27578,12 +29659,28 @@ impl Node2d {
         <Self as Node2dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
         options: impl Into<Node2dParameterCommandOptions>,
     ) -> Result<(), Error> {
         <Self as Node2dOps>::parameter(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::parameter_easing_at(self, options)
     }
 
     /// Sample the 2d node's local position at a time.
@@ -27599,14 +29696,35 @@ impl Node2d {
         <Self as Node2dOps>::rotate(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_easing_at(self, options)
+    }
+
     /// Append an X-axis rotation command to the 2d node.
     pub fn rotate_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 2d node.
     pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Sample the 2d node's local rotation at a time.
@@ -27627,9 +29745,22 @@ impl Node2d {
         <Self as Object2dOps>::scale_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_easing_at(self, options)
+    }
+
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_vec_easing_at(self, options)
     }
 
     /// Append an X-axis scale command to the 2d node.
@@ -27637,9 +29768,19 @@ impl Node2d {
         <Self as Node2dOps>::scale_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis scale command to the 2d node.
     pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_y_easing_at(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -27733,6 +29874,11 @@ impl Node2d {
         <Self as Object2dOps>::color_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color_hsb(self, options)
@@ -27746,9 +29892,22 @@ impl Node2d {
         <Self as Object2dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
@@ -27890,6 +30049,14 @@ impl Node3d {
         <Self as Node3dOps>::additive(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 3d node.
     pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor(self, options)
@@ -27903,9 +30070,22 @@ impl Node3d {
         <Self as Object3dOps>::anchor_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_easing_at(self, options)
+    }
+
     /// Append an X-axis anchor command to the 3d node.
     pub fn anchor_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_x_easing_at(self, options)
     }
 
     /// Append a Y-axis anchor command to the 3d node.
@@ -27913,9 +30093,25 @@ impl Node3d {
         <Self as Node3dOps>::anchor_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis anchor command to the 3d node.
     pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    pub fn anchor_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_z_easing_at(self, options)
     }
 
     /// Remove all commands from the 3d node.
@@ -27972,9 +30168,19 @@ impl Node3d {
         <Self as Node3dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 3d node.
     pub fn flip_v(&self, options: impl Into<Node3dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
@@ -27992,9 +30198,19 @@ impl Node3d {
         <Self as Node3dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 3d node.
     pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_x_easing_at(self, options)
     }
 
     /// Append a vertical move command to the 3d node.
@@ -28002,9 +30218,19 @@ impl Node3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis move command to the 3d node.
     pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    pub fn move_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_z_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 3d node.
@@ -28020,12 +30246,28 @@ impl Node3d {
         <Self as Node3dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
         options: impl Into<Node3dParameterCommandOptions>,
     ) -> Result<(), Error> {
         <Self as Node3dOps>::parameter(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::parameter_easing_at(self, options)
     }
 
     /// Sample the 3d node's local position at a time.
@@ -28041,9 +30283,22 @@ impl Node3d {
         <Self as Node3dOps>::rotate(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_easing_at(self, options)
+    }
+
     /// Append an X-axis rotation command to the 3d node.
     pub fn rotate_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_x_easing_at(self, options)
     }
 
     /// Append a Y-axis rotation command to the 3d node.
@@ -28051,9 +30306,25 @@ impl Node3d {
         <Self as Node3dOps>::rotate_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis rotation command to the 3d node.
     pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    pub fn rotate_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_z_easing_at(self, options)
     }
 
     /// Sample the 3d node's local rotation at a time.
@@ -28077,9 +30348,22 @@ impl Node3d {
         <Self as Object3dOps>::scale_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_easing_at(self, options)
+    }
+
     /// Append a per-axis scale command to the 3d node.
     pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_vec_easing_at(self, options)
     }
 
     /// Append an X-axis scale command to the 3d node.
@@ -28087,14 +30371,29 @@ impl Node3d {
         <Self as Node3dOps>::scale_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis scale command to the 3d node.
     pub fn scale_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis scale command to the 3d node.
     pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    pub fn scale_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_z_easing_at(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -28214,6 +30513,11 @@ impl Node3d {
         <Self as Object3dOps>::color_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color_hsb(self, options)
@@ -28227,9 +30531,22 @@ impl Node3d {
         <Self as Object3dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
@@ -28436,6 +30753,11 @@ impl Object2d {
         <Self as Object2dOps>::color_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color_hsb(self, options)
@@ -28449,6 +30771,14 @@ impl Object2d {
         <Self as Object2dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     pub fn configure(
         &self,
@@ -28460,6 +30790,11 @@ impl Object2d {
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
@@ -28707,6 +31042,11 @@ impl Object3d {
         <Self as Object3dOps>::color_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color_hsb(self, options)
@@ -28720,6 +31060,14 @@ impl Object3d {
         <Self as Object3dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     pub fn configure(
         &self,
@@ -28731,6 +31079,11 @@ impl Object3d {
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
@@ -29138,6 +31491,11 @@ impl Scene2d {
         <Self as Object2dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color_hsb(self, options)
@@ -29151,9 +31509,22 @@ impl Scene2d {
         <Self as Object2dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
@@ -29488,6 +31859,11 @@ impl Scene3d {
         <Self as Object3dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color_hsb(self, options)
@@ -29501,9 +31877,22 @@ impl Scene3d {
         <Self as Object3dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
@@ -29779,9 +32168,22 @@ impl Sprite2d {
         <Self as Sprite2dOps>::write_osb(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 2d node.
     pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 2d node.
@@ -29789,9 +32191,25 @@ impl Sprite2d {
         <Self as Node2dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 2d node.
     pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_y_easing_at(self, options)
     }
 
     /// Remove all commands from the 2d node.
@@ -29832,9 +32250,19 @@ impl Sprite2d {
         <Self as Node2dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 2d node.
     pub fn flip_v(&self, options: impl Into<Node2dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
@@ -29847,14 +32275,29 @@ impl Sprite2d {
         <Self as Node2dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 2d node.
     pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_x_easing_at(self, options)
+    }
+
     /// Append a vertical move command to the 2d node.
     pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_y_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 2d node.
@@ -29870,6 +32313,14 @@ impl Sprite2d {
         <Self as Node2dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -29878,9 +32329,22 @@ impl Sprite2d {
         <Self as Node2dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 2d node.
     pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 2d node.
@@ -29888,9 +32352,25 @@ impl Sprite2d {
         <Self as Node2dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 2d node.
     pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Append a uniform scale command to the 2d node.
@@ -29898,9 +32378,22 @@ impl Sprite2d {
         <Self as Node2dOps>::scale(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_easing_at(self, options)
+    }
+
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_vec_easing_at(self, options)
     }
 
     /// Append an X-axis scale command to the 2d node.
@@ -29908,9 +32401,19 @@ impl Sprite2d {
         <Self as Node2dOps>::scale_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis scale command to the 2d node.
     pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_y_easing_at(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -29962,6 +32465,11 @@ impl Sprite2d {
         <Self as Object2dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color_hsb(self, options)
@@ -29975,9 +32483,22 @@ impl Sprite2d {
         <Self as Object2dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
@@ -30244,9 +32765,22 @@ impl Sprite3d {
         <Self as Sprite3dOps>::write_osb(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 3d node.
     pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 3d node.
@@ -30254,14 +32788,38 @@ impl Sprite3d {
         <Self as Node3dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 3d node.
     pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis anchor command to the 3d node.
     pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    pub fn anchor_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_z_easing_at(self, options)
     }
 
     /// Remove all commands from the 3d node.
@@ -30310,9 +32868,19 @@ impl Sprite3d {
         <Self as Node3dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 3d node.
     pub fn flip_v(&self, options: impl Into<Node3dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
@@ -30325,9 +32893,19 @@ impl Sprite3d {
         <Self as Node3dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 3d node.
     pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_x_easing_at(self, options)
     }
 
     /// Append a vertical move command to the 3d node.
@@ -30335,9 +32913,19 @@ impl Sprite3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis move command to the 3d node.
     pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    pub fn move_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_z_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 3d node.
@@ -30353,6 +32941,14 @@ impl Sprite3d {
         <Self as Node3dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -30361,9 +32957,22 @@ impl Sprite3d {
         <Self as Node3dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 3d node.
@@ -30371,9 +32980,25 @@ impl Sprite3d {
         <Self as Node3dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 3d node.
     pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Append a Z-axis rotation command to the 3d node.
@@ -30381,9 +33006,22 @@ impl Sprite3d {
         <Self as Node3dOps>::rotate_z(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    pub fn rotate_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_z_easing_at(self, options)
+    }
+
     /// Append a uniform scale command to the 3d node.
     pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_easing_at(self, options)
     }
 
     /// Append a per-axis scale command to the 3d node.
@@ -30391,9 +33029,22 @@ impl Sprite3d {
         <Self as Node3dOps>::scale_vec(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_vec_easing_at(self, options)
+    }
+
     /// Append an X-axis scale command to the 3d node.
     pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_x_easing_at(self, options)
     }
 
     /// Append a Y-axis scale command to the 3d node.
@@ -30401,9 +33052,19 @@ impl Sprite3d {
         <Self as Node3dOps>::scale_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis scale command to the 3d node.
     pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    pub fn scale_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_z_easing_at(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -30478,6 +33139,11 @@ impl Sprite3d {
         <Self as Object3dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color_hsb(self, options)
@@ -30491,9 +33157,22 @@ impl Sprite3d {
         <Self as Object3dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
@@ -30746,6 +33425,11 @@ impl StoryboardObjectScene2d {
         <Self as Object2dOps>::color_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color_hsb(self, options)
@@ -30759,6 +33443,14 @@ impl StoryboardObjectScene2d {
         <Self as Object2dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     pub fn configure(
         &self,
@@ -30770,6 +33462,11 @@ impl StoryboardObjectScene2d {
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
@@ -31028,6 +33725,11 @@ impl StoryboardObjectScene3d {
         <Self as Object3dOps>::color_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color_hsb(self, options)
@@ -31041,6 +33743,14 @@ impl StoryboardObjectScene3d {
         <Self as Object3dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     pub fn configure(
         &self,
@@ -31052,6 +33762,11 @@ impl StoryboardObjectScene3d {
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
@@ -31405,9 +34120,22 @@ impl Triangle2d {
         <Self as Sprite2dOps>::write_osb(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 2d node.
     pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 2d node.
@@ -31415,9 +34143,25 @@ impl Triangle2d {
         <Self as Node2dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 2d node.
     pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::anchor_y_easing_at(self, options)
     }
 
     /// Remove all commands from the 2d node.
@@ -31458,9 +34202,19 @@ impl Triangle2d {
         <Self as Node2dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 2d node.
     pub fn flip_v(&self, options: impl Into<Node2dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
@@ -31473,14 +34227,29 @@ impl Triangle2d {
         <Self as Node2dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 2d node.
     pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_x_easing_at(self, options)
+    }
+
     /// Append a vertical move command to the 2d node.
     pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::move_y_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 2d node.
@@ -31496,6 +34265,14 @@ impl Triangle2d {
         <Self as Node2dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -31504,9 +34281,22 @@ impl Triangle2d {
         <Self as Node2dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 2d node.
     pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 2d node.
@@ -31514,9 +34304,25 @@ impl Triangle2d {
         <Self as Node2dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 2d node.
     pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Append a uniform scale command to the 2d node.
@@ -31524,9 +34330,22 @@ impl Triangle2d {
         <Self as Node2dOps>::scale(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_easing_at(self, options)
+    }
+
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_vec_easing_at(self, options)
     }
 
     /// Append an X-axis scale command to the 2d node.
@@ -31534,9 +34353,19 @@ impl Triangle2d {
         <Self as Node2dOps>::scale_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis scale command to the 2d node.
     pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node2dOps>::scale_y_easing_at(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -31588,6 +34417,11 @@ impl Triangle2d {
         <Self as Object2dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color_hsb(self, options)
@@ -31601,9 +34435,22 @@ impl Triangle2d {
         <Self as Object2dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object2dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 2D parent object, such as one unit of a text.
@@ -31879,9 +34726,22 @@ impl Triangle3d {
         <Self as Sprite3dOps>::write_osb(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+    pub fn additive_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::additive_easing_at(self, options)
+    }
+
     /// Append an anchor command to the 3d node.
     pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+    pub fn anchor_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_easing_at(self, options)
     }
 
     /// Append an X-axis anchor command to the 3d node.
@@ -31889,14 +34749,38 @@ impl Triangle3d {
         <Self as Node3dOps>::anchor_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+    pub fn anchor_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis anchor command to the 3d node.
     pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+    pub fn anchor_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis anchor command to the 3d node.
     pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::anchor_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+    pub fn anchor_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::anchor_z_easing_at(self, options)
     }
 
     /// Remove all commands from the 3d node.
@@ -31945,9 +34829,19 @@ impl Triangle3d {
         <Self as Node3dOps>::flip_h(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+    pub fn flip_h_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_h_easing_at(self, options)
+    }
+
     /// Toggle vertical flipping on to the 3d node.
     pub fn flip_v(&self, options: impl Into<Node3dToggleCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+    pub fn flip_v_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::flip_v_easing_at(self, options)
     }
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
@@ -31960,9 +34854,19 @@ impl Triangle3d {
         <Self as Node3dOps>::r#move(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+    pub fn move_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_easing_at(self, options)
+    }
+
     /// Append a horizontal move command to the 3d node.
     pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+    pub fn move_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_x_easing_at(self, options)
     }
 
     /// Append a vertical move command to the 3d node.
@@ -31970,9 +34874,19 @@ impl Triangle3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+    pub fn move_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis move command to the 3d node.
     pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::move_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+    pub fn move_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::move_z_easing_at(self, options)
     }
 
     /// Append a quaternion orientation command to the 3d node.
@@ -31988,6 +34902,14 @@ impl Triangle3d {
         <Self as Node3dOps>::orientation_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+    pub fn orientation_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::orientation_easing_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -31996,9 +34918,22 @@ impl Triangle3d {
         <Self as Node3dOps>::parameter(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+    pub fn parameter_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::parameter_easing_at(self, options)
+    }
+
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+    pub fn rotate_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_easing_at(self, options)
     }
 
     /// Append an X-axis rotation command to the 3d node.
@@ -32006,9 +34941,25 @@ impl Triangle3d {
         <Self as Node3dOps>::rotate_x(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+    pub fn rotate_x_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_x_easing_at(self, options)
+    }
+
     /// Append a Y-axis rotation command to the 3d node.
     pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+    pub fn rotate_y_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_y_easing_at(self, options)
     }
 
     /// Append a Z-axis rotation command to the 3d node.
@@ -32016,9 +34967,22 @@ impl Triangle3d {
         <Self as Node3dOps>::rotate_z(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+    pub fn rotate_z_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotate_z_easing_at(self, options)
+    }
+
     /// Append a uniform scale command to the 3d node.
     pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+    pub fn scale_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_easing_at(self, options)
     }
 
     /// Append a per-axis scale command to the 3d node.
@@ -32026,9 +34990,22 @@ impl Triangle3d {
         <Self as Node3dOps>::scale_vec(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+    pub fn scale_vec_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_vec_easing_at(self, options)
+    }
+
     /// Append an X-axis scale command to the 3d node.
     pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+    pub fn scale_x_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_x_easing_at(self, options)
     }
 
     /// Append a Y-axis scale command to the 3d node.
@@ -32036,9 +35013,19 @@ impl Triangle3d {
         <Self as Node3dOps>::scale_y(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+    pub fn scale_y_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_y_easing_at(self, options)
+    }
+
     /// Append a Z-axis scale command to the 3d node.
     pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_z(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+    pub fn scale_z_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::scale_z_easing_at(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -32113,6 +35100,11 @@ impl Triangle3d {
         <Self as Object3dOps>::color(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+    pub fn color_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_easing_at(self, options)
+    }
+
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color_hsb(self, options)
@@ -32126,9 +35118,22 @@ impl Triangle3d {
         <Self as Object3dOps>::color_hsb_at(self, options)
     }
 
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+    pub fn color_hsb_easing_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<f64, Error> {
+        <Self as Object3dOps>::color_hsb_easing_at(self, options)
+    }
+
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+    pub fn fade_easing_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::fade_easing_at(self, options)
     }
 
     /// Return the child at an index of a 3D parent object, such as one unit of a text.
@@ -41542,6 +44547,50 @@ impl<'a> Sprite<'a> {
         self.handle.sprite
     }
 
+    /// Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+    pub fn additive_easing_at(
+        &mut self,
+        options: impl Into<SpriteTimeOptions>,
+    ) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.additiveEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+    pub fn anchor_easing_at(
+        &mut self,
+        options: impl Into<SpriteTimeOptions>,
+    ) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.anchorEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Remove all commands from the sprite and report whether any were cleared.
     pub fn clear_all_commands(
         &mut self,
@@ -41584,6 +44633,47 @@ impl<'a> Sprite<'a> {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+    pub fn color_easing_at(&mut self, options: impl Into<SpriteTimeOptions>) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.colorEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+    pub fn color_hsb_easing_at(
+        &mut self,
+        options: impl Into<SpriteTimeOptions>,
+    ) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.colorHsbEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
@@ -41654,6 +44744,69 @@ impl<'a> Sprite<'a> {
         Ok(())
     }
 
+    /// Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+    pub fn fade_easing_at(&mut self, options: impl Into<SpriteTimeOptions>) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.fadeEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+    pub fn flip_h_easing_at(
+        &mut self,
+        options: impl Into<SpriteTimeOptions>,
+    ) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.flipHEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+    pub fn flip_v_easing_at(
+        &mut self,
+        options: impl Into<SpriteTimeOptions>,
+    ) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.flipVEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Check whether the sprite's sampled bounds intersect the screen at a time.
     pub fn in_screen_bounds(
         &mut self,
@@ -41698,6 +44851,154 @@ impl<'a> Sprite<'a> {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+    pub fn move_easing_at(&mut self, options: impl Into<SpriteTimeOptions>) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.moveEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+    pub fn move_x_easing_at(
+        &mut self,
+        options: impl Into<SpriteTimeOptions>,
+    ) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.moveXEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+    pub fn move_y_easing_at(
+        &mut self,
+        options: impl Into<SpriteTimeOptions>,
+    ) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.moveYEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+    pub fn parameter_easing_at(
+        &mut self,
+        options: impl Into<SpriteTimeOptions>,
+    ) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.parameterEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+    pub fn rotate_easing_at(
+        &mut self,
+        options: impl Into<SpriteTimeOptions>,
+    ) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.rotateEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+    pub fn scale_easing_at(&mut self, options: impl Into<SpriteTimeOptions>) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.scaleEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+    pub fn scale_vec_easing_at(
+        &mut self,
+        options: impl Into<SpriteTimeOptions>,
+    ) -> Result<f64, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.scaleVecEasingAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Set whether the sprite is excluded from storyboard output.

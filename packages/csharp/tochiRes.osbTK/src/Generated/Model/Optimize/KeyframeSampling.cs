@@ -46,15 +46,17 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="algorithm">The reduction algorithm (default &#x60;DouglasPeucker&#x60;)..</param>
         /// <param name="decimals">Decimal places kept values are rounded to (default &#x60;3&#x60;; &#x60;7&#x60; or more skips rounding)..</param>
+        /// <param name="easingBake">Converts selected easings into sampled linear keyframes (disabled by default)..</param>
         /// <param name="endThreshold">Milliseconds before the last keyframe kept as sampled (default &#x60;0&#x60;)..</param>
         /// <param name="smoothing">Jitter smoothing applied before reducing (default: off)..</param>
         /// <param name="startThreshold">Milliseconds from the first keyframe kept as sampled (default &#x60;0&#x60;)..</param>
         /// <param name="timeStep">Drop samples closer than this many milliseconds first (default: keep all)..</param>
         /// <param name="tolerance">The largest error a reduced segment may have, in the values&#39; units (default &#x60;0.01&#x60;)..</param>
-        public KeyframeSampling(SamplingAlgorithm? algorithm = default, int? decimals = default, double? endThreshold = default, MotionSmoothing smoothing = default, double? startThreshold = default, double? timeStep = default, double? tolerance = default)
+        public KeyframeSampling(SamplingAlgorithm? algorithm = default, int? decimals = default, EasingBake easingBake = default, double? endThreshold = default, MotionSmoothing smoothing = default, double? startThreshold = default, double? timeStep = default, double? tolerance = default)
         {
             this.Algorithm = algorithm;
             this.Decimals = decimals;
+            this.EasingBake = easingBake;
             this.EndThreshold = endThreshold;
             this.Smoothing = smoothing;
             this.StartThreshold = startThreshold;
@@ -68,6 +70,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Decimal places kept values are rounded to (default &#x60;3&#x60;; &#x60;7&#x60; or more skips rounding).</value>
         [DataMember(Name = "decimals", EmitDefaultValue = true)]
         public int? Decimals { get; set; }
+
+        /// <summary>
+        /// Converts selected easings into sampled linear keyframes (disabled by default).
+        /// </summary>
+        /// <value>Converts selected easings into sampled linear keyframes (disabled by default).</value>
+        [DataMember(Name = "easingBake", EmitDefaultValue = true)]
+        public EasingBake EasingBake { get; set; }
 
         /// <summary>
         /// Milliseconds before the last keyframe kept as sampled (default &#x60;0&#x60;).
@@ -114,6 +123,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("class KeyframeSampling {\n");
             sb.Append("  Algorithm: ").Append(Algorithm).Append("\n");
             sb.Append("  Decimals: ").Append(Decimals).Append("\n");
+            sb.Append("  EasingBake: ").Append(EasingBake).Append("\n");
             sb.Append("  EndThreshold: ").Append(EndThreshold).Append("\n");
             sb.Append("  Smoothing: ").Append(Smoothing).Append("\n");
             sb.Append("  StartThreshold: ").Append(StartThreshold).Append("\n");

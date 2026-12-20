@@ -5,6 +5,7 @@ fn key(time: f64, value: f64, easing: OsbEasing) -> Key {
         time,
         value: vec![value],
         easing,
+        bezier: None,
     }
 }
 

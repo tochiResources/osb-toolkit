@@ -20,6 +20,13 @@ import {
     ChannelKeyframeToJSON,
     ChannelKeyframeToJSONTyped,
 } from '../../keyframe/ChannelKeyframe';
+import type { EasingBake } from '../../easing/EasingBake';
+import {
+    EasingBakeFromJSON,
+    EasingBakeFromJSONTyped,
+    EasingBakeToJSON,
+    EasingBakeToJSONTyped,
+} from '../../easing/EasingBake';
 import type { KeyframeSampling } from '../../optimize/KeyframeSampling';
 import {
     KeyframeSamplingFromJSON,
@@ -34,6 +41,10 @@ import {
  * @interface OptimizeReduceKeyframesRequest
  */
 export interface OptimizeReduceKeyframesRequest {
+    /**
+     * Converts selected easings into sampled linear keyframes (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * The keyframes (any number of value components).
      */
@@ -68,6 +79,7 @@ export function OptimizeReduceKeyframesRequestFromJSONTyped(json: any, ignoreDis
     }
     return {
         
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
         'keyframes': ((json['keyframes'] as Array<any>).map(ChannelKeyframeFromJSON)),
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : KeyframeSamplingFromJSON(json['sampling']),
     };
@@ -90,6 +102,7 @@ export function OptimizeReduceKeyframesRequestToJSONTyped(value?: OptimizeReduce
 
     return {
         
+        'easingBake': EasingBakeToJSON(value['easingBake']),
         'keyframes': ((value['keyframes'] as Array<any>).map(ChannelKeyframeToJSON)),
         'sampling': KeyframeSamplingToJSON(value['sampling']),
     };

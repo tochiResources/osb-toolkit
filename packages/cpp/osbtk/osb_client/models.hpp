@@ -1064,6 +1064,22 @@ struct FrameStatsOptions {
     std::optional<std::string> texture_sizes;
 };
 
+/// Converts selected command easings into plain linear commands sampled along their easing curve, so output no longer depends on runtime easing evaluation.
+struct EasingBake {
+    /// Decimal places each sampled value is rounded to.
+    std::optional<int> decimals;
+    /// Whether the conversion is enabled (default `true`).
+    std::optional<bool> enabled;
+    /// Command kinds to convert; empty converts every command kind.
+    std::optional<std::vector<std::string>> kinds;
+    /// Which easing kinds to convert (default `both`).
+    std::optional<std::string> mode;
+    /// Restrict named-easing conversion to these named easings (empty: all).
+    std::optional<std::vector<std::string>> named_easings;
+    /// Sample step in milliseconds for the baked commands.
+    std::optional<double> time_step;
+};
+
 /// Sets the easing intensity of generated commands.
 struct EasingIntensity {
     /// The easing intensity (`1` is the plain easing).
@@ -1120,6 +1136,8 @@ struct ColorSampling {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to (inherits the sampling default).
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// Removes jitter before reducing (inherits the sampling default; off by default).
@@ -1140,6 +1158,8 @@ struct FadeSampling {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to (inherits the sampling default).
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// Removes jitter before reducing (inherits the sampling default; off by default).
@@ -1160,6 +1180,8 @@ struct MoveSampling {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to (inherits the sampling default).
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// Removes jitter before reducing (inherits the sampling default; off by default).
@@ -1180,6 +1202,8 @@ struct MoveXSampling {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to (inherits the sampling default).
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// Removes jitter before reducing (inherits the sampling default; off by default).
@@ -1200,6 +1224,8 @@ struct MoveYSampling {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to (inherits the sampling default).
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// Removes jitter before reducing (inherits the sampling default; off by default).
@@ -1220,6 +1246,8 @@ struct RotateSampling {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to (inherits the sampling default).
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// Removes jitter before reducing (inherits the sampling default; off by default).
@@ -1240,6 +1268,8 @@ struct ScaleSampling {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to (inherits the sampling default).
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// Removes jitter before reducing (inherits the sampling default; off by default).
@@ -1260,6 +1290,8 @@ struct ScaleVecSampling {
     std::optional<std::string> algorithm;
     /// Decimal places each value is rounded to (inherits the sampling default).
     std::optional<int> decimals;
+    /// Converts easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
     /// Removes jitter before reducing (inherits the sampling default; off by default).
@@ -1282,6 +1314,8 @@ struct CommandSampling {
     std::optional<ColorSampling> color;
     /// The default decimal places for every kind (default `3`).
     std::optional<int> decimals;
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// The default end threshold (ms before the last keyframe kept as sampled).
     std::optional<double> end_threshold;
     /// `fade` sampling.
@@ -1318,6 +1352,8 @@ struct Mapset {
 
 /// Options for `Generator.generate` and `Generator.generateScene`.
 struct GenerateOptions {
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Easing intensities applied to the generated commands.
     std::optional<std::vector<EasingIntensity>> easing_intensities;
     /// What to drop (nothing when absent).
@@ -2132,6 +2168,8 @@ struct KeyframeSampling {
     std::optional<std::string> algorithm;
     /// Decimal places kept values are rounded to (default `3`; `7` or more skips rounding).
     std::optional<int> decimals;
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    std::optional<EasingBake> easing_bake;
     /// Milliseconds before the last keyframe kept as sampled (default `0`).
     std::optional<double> end_threshold;
     /// Jitter smoothing applied before reducing (default: off).

@@ -437,6 +437,30 @@ public abstract class Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+     */
+    public double colorEasingAt(Double time) throws ApiException {
+        return colorEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
+     */
+    public double colorEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.colorEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Apply a color-HSB command to the 2D (3D) object and its descendants.
      *
      * @param time The command start time in milliseconds.
@@ -538,6 +562,30 @@ public abstract class Object3d implements AutoCloseable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+     */
+    public double colorHsbEasingAt(Double time) throws ApiException {
+        return colorHsbEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
+     */
+    public double colorHsbEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.colorHsbEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
      * @param options Set a 3D object's static configuration and return its information. Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
@@ -633,6 +681,30 @@ public abstract class Object3d implements AutoCloseable {
             .opacity(options.opacity)
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+     */
+    public double fadeEasingAt(Double time) throws ApiException {
+        return fadeEasingAt(Object3dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @return Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
+     */
+    public double fadeEasingAt(Object3dTimeOptions options) throws ApiException {
+        return api.fadeEasingAt(new Object3dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**

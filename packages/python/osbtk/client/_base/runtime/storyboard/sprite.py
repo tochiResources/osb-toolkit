@@ -96,6 +96,72 @@ class Sprite(Disposable, ABC):
         """The concrete superset client kind."""
 
     @overload
+    def additive_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def additive_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def additive_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.additive_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def anchor_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def anchor_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def anchor_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.anchor_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
     def clear_all_commands(self) -> bool:
         """Remove all commands from the sprite and report whether any were cleared.
 
@@ -193,6 +259,72 @@ class Sprite(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], SpriteClearCommandsOptions) else SpriteClearCommandsOptions(*args, **kwargs)
         return self._api.clear_commands(SpriteClearCommandsRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def color_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def color_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def color_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.color_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def color_hsb_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def color_hsb_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def color_hsb_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.color_hsb_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
 
     @overload
     def command(self, kind: CommandRequestKind, time: float, value: CommandValue) -> None:
@@ -329,6 +461,105 @@ class Sprite(Disposable, ABC):
         self._api.end_group(HandleRequest(layer=self._layer, sprite=self._sprite))
 
     @overload
+    def fade_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def fade_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def fade_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.fade_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def flip_h_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def flip_h_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def flip_h_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.flip_h_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def flip_v_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def flip_v_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def flip_v_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.flip_v_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
     def in_screen_bounds(self, time: float, size: Vector2) -> bool:
         """Check whether the sprite's sampled bounds intersect the screen at a time.
 
@@ -415,6 +646,237 @@ class Sprite(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
         return self._api.is_active(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def move_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def move_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def move_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.move_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def move_x_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def move_x_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def move_x_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.move_x_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def move_y_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def move_y_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def move_y_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.move_y_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def parameter_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def parameter_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def parameter_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.parameter_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def rotate_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def rotate_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def rotate_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.rotate_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def scale_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def scale_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def scale_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.scale_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
+
+    @overload
+    def scale_vec_easing_at(self, time: float) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    @overload
+    def scale_vec_easing_at(self, options: SpriteTimeOptions) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        ...
+
+    def scale_vec_easing_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+
+        Returns:
+            The eased normalized progress at the requested time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.scale_vec_easing_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
 
     @overload
     def set_exclude(self, exclude: bool) -> None:

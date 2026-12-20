@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// GenerateOptionsCreateRequest : `Generator.createGenerateOptions`: build generate options.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GenerateOptionsCreateRequest {
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(
+        rename = "easingBake",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub easing_bake: Option<Option<Box<models::EasingBake>>>,
     /// Easing intensities, from `Generator.createEasingIntensity`.
     #[serde(rename = "easingIntensities", skip_serializing_if = "Option::is_none")]
     pub easing_intensities: Option<Vec<models::EasingIntensity>>,
@@ -61,6 +69,7 @@ impl GenerateOptionsCreateRequest {
     /// `Generator.createGenerateOptions`: build generate options.
     pub fn new() -> GenerateOptionsCreateRequest {
         GenerateOptionsCreateRequest {
+            easing_bake: None,
             easing_intensities: None,
             exclude: None,
             include: None,

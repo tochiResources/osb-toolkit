@@ -146,6 +146,13 @@ export interface ApiNode3dAPIAdditiveRequest {
     node3dToggleCommandRequest: Node3dToggleCommandRequest;
 }
 
+export interface ApiNode3dAPIAdditiveEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIAnchorRequest {
     /**
      * 
@@ -160,11 +167,25 @@ export interface ApiNode3dAPIAnchorAtRequest {
     object3dTimeRequest: Object3dTimeRequest;
 }
 
+export interface ApiNode3dAPIAnchorEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIAnchorXRequest {
     /**
      * 
      */
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIAnchorXEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
 }
 
 export interface ApiNode3dAPIAnchorYRequest {
@@ -174,11 +195,25 @@ export interface ApiNode3dAPIAnchorYRequest {
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
 }
 
+export interface ApiNode3dAPIAnchorYEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIAnchorZRequest {
     /**
      * 
      */
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIAnchorZEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
 }
 
 export interface ApiNode3dAPIClearAllCommandsRequest {
@@ -244,11 +279,25 @@ export interface ApiNode3dAPIFlipHRequest {
     node3dToggleCommandRequest: Node3dToggleCommandRequest;
 }
 
+export interface ApiNode3dAPIFlipHEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIFlipVRequest {
     /**
      * 
      */
     node3dToggleCommandRequest: Node3dToggleCommandRequest;
+}
+
+export interface ApiNode3dAPIFlipVEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
 }
 
 export interface ApiNode3dAPIInScreenBoundsRequest {
@@ -272,11 +321,25 @@ export interface ApiNode3dAPIMoveRequest {
     node3dVectorCommandRequest: Node3dVectorCommandRequest;
 }
 
+export interface ApiNode3dAPIMoveEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIMoveXRequest {
     /**
      * 
      */
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIMoveXEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
 }
 
 export interface ApiNode3dAPIMoveYRequest {
@@ -286,11 +349,25 @@ export interface ApiNode3dAPIMoveYRequest {
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
 }
 
+export interface ApiNode3dAPIMoveYEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIMoveZRequest {
     /**
      * 
      */
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIMoveZEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
 }
 
 export interface ApiNode3dAPIOrientationRequest {
@@ -307,11 +384,25 @@ export interface ApiNode3dAPIOrientationAtRequest {
     object3dTimeRequest: Object3dTimeRequest;
 }
 
+export interface ApiNode3dAPIOrientationEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIParameterRequest {
     /**
      * 
      */
     node3dParameterCommandRequest: Node3dParameterCommandRequest;
+}
+
+export interface ApiNode3dAPIParameterEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
 }
 
 export interface ApiNode3dAPIPositionAtRequest {
@@ -328,11 +419,25 @@ export interface ApiNode3dAPIRotateRequest {
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
 }
 
+export interface ApiNode3dAPIRotateEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIRotateXRequest {
     /**
      * 
      */
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIRotateXEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
 }
 
 export interface ApiNode3dAPIRotateYRequest {
@@ -342,11 +447,25 @@ export interface ApiNode3dAPIRotateYRequest {
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
 }
 
+export interface ApiNode3dAPIRotateYEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIRotateZRequest {
     /**
      * 
      */
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIRotateZEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
 }
 
 export interface ApiNode3dAPIRotationAtRequest {
@@ -370,11 +489,25 @@ export interface ApiNode3dAPIScaleAtRequest {
     object3dTimeRequest: Object3dTimeRequest;
 }
 
+export interface ApiNode3dAPIScaleEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIScaleVecRequest {
     /**
      * 
      */
     node3dVectorCommandRequest: Node3dVectorCommandRequest;
+}
+
+export interface ApiNode3dAPIScaleVecEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
 }
 
 export interface ApiNode3dAPIScaleXRequest {
@@ -384,6 +517,13 @@ export interface ApiNode3dAPIScaleXRequest {
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
 }
 
+export interface ApiNode3dAPIScaleXEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIScaleYRequest {
     /**
      * 
@@ -391,11 +531,25 @@ export interface ApiNode3dAPIScaleYRequest {
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
 }
 
+export interface ApiNode3dAPIScaleYEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiNode3dAPIScaleZRequest {
     /**
      * 
      */
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIScaleZEasingAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
 }
 
 export interface ApiNode3dAPISetNameRequest {
@@ -530,6 +684,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for additiveEasingAt without sending the request
+     */
+    protected async _additiveEasingAtRequestOpts(requestParameters: ApiNode3dAPIAdditiveEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling additiveEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.additiveEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     */
+    protected async _additiveEasingAtRaw(requestParameters: ApiNode3dAPIAdditiveEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._additiveEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+     */
+    async additiveEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._additiveEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for anchor without sending the request
      */
     protected async _anchorRequestOpts(requestParameters: ApiNode3dAPIAnchorRequest): Promise<runtime.RequestOpts> {
@@ -628,6 +831,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for anchorEasingAt without sending the request
+     */
+    protected async _anchorEasingAtRequestOpts(requestParameters: ApiNode3dAPIAnchorEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling anchorEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.anchorEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     */
+    protected async _anchorEasingAtRaw(requestParameters: ApiNode3dAPIAnchorEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._anchorEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+     */
+    async anchorEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._anchorEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for anchorX without sending the request
      */
     protected async _anchorXRequestOpts(requestParameters: ApiNode3dAPIAnchorXRequest): Promise<runtime.RequestOpts> {
@@ -673,6 +925,55 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async anchorX(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._anchorXRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorXEasingAt without sending the request
+     */
+    protected async _anchorXEasingAtRequestOpts(requestParameters: ApiNode3dAPIAnchorXEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling anchorXEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.anchorXEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     */
+    protected async _anchorXEasingAtRaw(requestParameters: ApiNode3dAPIAnchorXEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._anchorXEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+     */
+    async anchorXEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._anchorXEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -726,6 +1027,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for anchorYEasingAt without sending the request
+     */
+    protected async _anchorYEasingAtRequestOpts(requestParameters: ApiNode3dAPIAnchorYEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling anchorYEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.anchorYEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     */
+    protected async _anchorYEasingAtRaw(requestParameters: ApiNode3dAPIAnchorYEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._anchorYEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+     */
+    async anchorYEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._anchorYEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for anchorZ without sending the request
      */
     protected async _anchorZRequestOpts(requestParameters: ApiNode3dAPIAnchorZRequest): Promise<runtime.RequestOpts> {
@@ -771,6 +1121,55 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async anchorZ(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._anchorZRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorZEasingAt without sending the request
+     */
+    protected async _anchorZEasingAtRequestOpts(requestParameters: ApiNode3dAPIAnchorZEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling anchorZEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.anchorZEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     */
+    protected async _anchorZEasingAtRaw(requestParameters: ApiNode3dAPIAnchorZEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._anchorZEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+     */
+    async anchorZEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._anchorZEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1216,6 +1615,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for flipHEasingAt without sending the request
+     */
+    protected async _flipHEasingAtRequestOpts(requestParameters: ApiNode3dAPIFlipHEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling flipHEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.flipHEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     */
+    protected async _flipHEasingAtRaw(requestParameters: ApiNode3dAPIFlipHEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._flipHEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+     */
+    async flipHEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._flipHEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for flipV without sending the request
      */
     protected async _flipVRequestOpts(requestParameters: ApiNode3dAPIFlipVRequest): Promise<runtime.RequestOpts> {
@@ -1261,6 +1709,55 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async flipV(node3dToggleCommandRequest: Node3dToggleCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._flipVRaw({ node3dToggleCommandRequest: node3dToggleCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for flipVEasingAt without sending the request
+     */
+    protected async _flipVEasingAtRequestOpts(requestParameters: ApiNode3dAPIFlipVEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling flipVEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.flipVEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     */
+    protected async _flipVEasingAtRaw(requestParameters: ApiNode3dAPIFlipVEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._flipVEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+     */
+    async flipVEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._flipVEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1412,6 +1909,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for moveEasingAt without sending the request
+     */
+    protected async _moveEasingAtRequestOpts(requestParameters: ApiNode3dAPIMoveEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling moveEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.moveEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     */
+    protected async _moveEasingAtRaw(requestParameters: ApiNode3dAPIMoveEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._moveEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+     */
+    async moveEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._moveEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for moveX without sending the request
      */
     protected async _moveXRequestOpts(requestParameters: ApiNode3dAPIMoveXRequest): Promise<runtime.RequestOpts> {
@@ -1457,6 +2003,55 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async moveX(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._moveXRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for moveXEasingAt without sending the request
+     */
+    protected async _moveXEasingAtRequestOpts(requestParameters: ApiNode3dAPIMoveXEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling moveXEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.moveXEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     */
+    protected async _moveXEasingAtRaw(requestParameters: ApiNode3dAPIMoveXEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._moveXEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+     */
+    async moveXEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._moveXEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1510,6 +2105,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for moveYEasingAt without sending the request
+     */
+    protected async _moveYEasingAtRequestOpts(requestParameters: ApiNode3dAPIMoveYEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling moveYEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.moveYEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     */
+    protected async _moveYEasingAtRaw(requestParameters: ApiNode3dAPIMoveYEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._moveYEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+     */
+    async moveYEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._moveYEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for moveZ without sending the request
      */
     protected async _moveZRequestOpts(requestParameters: ApiNode3dAPIMoveZRequest): Promise<runtime.RequestOpts> {
@@ -1555,6 +2199,55 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async moveZ(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._moveZRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for moveZEasingAt without sending the request
+     */
+    protected async _moveZEasingAtRequestOpts(requestParameters: ApiNode3dAPIMoveZEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling moveZEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.moveZEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     */
+    protected async _moveZEasingAtRaw(requestParameters: ApiNode3dAPIMoveZEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._moveZEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+     */
+    async moveZEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._moveZEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1657,6 +2350,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for orientationEasingAt without sending the request
+     */
+    protected async _orientationEasingAtRequestOpts(requestParameters: ApiNode3dAPIOrientationEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling orientationEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.orientationEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     */
+    protected async _orientationEasingAtRaw(requestParameters: ApiNode3dAPIOrientationEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._orientationEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+     */
+    async orientationEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._orientationEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for parameter without sending the request
      */
     protected async _parameterRequestOpts(requestParameters: ApiNode3dAPIParameterRequest): Promise<runtime.RequestOpts> {
@@ -1702,6 +2444,55 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async parameter(node3dParameterCommandRequest: Node3dParameterCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._parameterRaw({ node3dParameterCommandRequest: node3dParameterCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for parameterEasingAt without sending the request
+     */
+    protected async _parameterEasingAtRequestOpts(requestParameters: ApiNode3dAPIParameterEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling parameterEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.parameterEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     */
+    protected async _parameterEasingAtRaw(requestParameters: ApiNode3dAPIParameterEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._parameterEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+     */
+    async parameterEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._parameterEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1804,6 +2595,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for rotateEasingAt without sending the request
+     */
+    protected async _rotateEasingAtRequestOpts(requestParameters: ApiNode3dAPIRotateEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling rotateEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.rotateEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     */
+    protected async _rotateEasingAtRaw(requestParameters: ApiNode3dAPIRotateEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotateEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+     */
+    async rotateEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotateEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for rotateX without sending the request
      */
     protected async _rotateXRequestOpts(requestParameters: ApiNode3dAPIRotateXRequest): Promise<runtime.RequestOpts> {
@@ -1849,6 +2689,55 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async rotateX(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._rotateXRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotateXEasingAt without sending the request
+     */
+    protected async _rotateXEasingAtRequestOpts(requestParameters: ApiNode3dAPIRotateXEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling rotateXEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.rotateXEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     */
+    protected async _rotateXEasingAtRaw(requestParameters: ApiNode3dAPIRotateXEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotateXEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+     */
+    async rotateXEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotateXEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1902,6 +2791,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for rotateYEasingAt without sending the request
+     */
+    protected async _rotateYEasingAtRequestOpts(requestParameters: ApiNode3dAPIRotateYEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling rotateYEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.rotateYEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     */
+    protected async _rotateYEasingAtRaw(requestParameters: ApiNode3dAPIRotateYEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotateYEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+     */
+    async rotateYEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotateYEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for rotateZ without sending the request
      */
     protected async _rotateZRequestOpts(requestParameters: ApiNode3dAPIRotateZRequest): Promise<runtime.RequestOpts> {
@@ -1947,6 +2885,55 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async rotateZ(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._rotateZRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotateZEasingAt without sending the request
+     */
+    protected async _rotateZEasingAtRequestOpts(requestParameters: ApiNode3dAPIRotateZEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling rotateZEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.rotateZEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     */
+    protected async _rotateZEasingAtRaw(requestParameters: ApiNode3dAPIRotateZEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotateZEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+     */
+    async rotateZEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotateZEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -2098,6 +3085,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for scaleEasingAt without sending the request
+     */
+    protected async _scaleEasingAtRequestOpts(requestParameters: ApiNode3dAPIScaleEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling scaleEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.scaleEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     */
+    protected async _scaleEasingAtRaw(requestParameters: ApiNode3dAPIScaleEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+     */
+    async scaleEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for scaleVec without sending the request
      */
     protected async _scaleVecRequestOpts(requestParameters: ApiNode3dAPIScaleVecRequest): Promise<runtime.RequestOpts> {
@@ -2143,6 +3179,55 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async scaleVec(node3dVectorCommandRequest: Node3dVectorCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._scaleVecRaw({ node3dVectorCommandRequest: node3dVectorCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleVecEasingAt without sending the request
+     */
+    protected async _scaleVecEasingAtRequestOpts(requestParameters: ApiNode3dAPIScaleVecEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling scaleVecEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.scaleVecEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     */
+    protected async _scaleVecEasingAtRaw(requestParameters: ApiNode3dAPIScaleVecEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleVecEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+     */
+    async scaleVecEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleVecEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -2196,6 +3281,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for scaleXEasingAt without sending the request
+     */
+    protected async _scaleXEasingAtRequestOpts(requestParameters: ApiNode3dAPIScaleXEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling scaleXEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.scaleXEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     */
+    protected async _scaleXEasingAtRaw(requestParameters: ApiNode3dAPIScaleXEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleXEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+     */
+    async scaleXEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleXEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for scaleY without sending the request
      */
     protected async _scaleYRequestOpts(requestParameters: ApiNode3dAPIScaleYRequest): Promise<runtime.RequestOpts> {
@@ -2245,6 +3379,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for scaleYEasingAt without sending the request
+     */
+    protected async _scaleYEasingAtRequestOpts(requestParameters: ApiNode3dAPIScaleYEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling scaleYEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.scaleYEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     */
+    protected async _scaleYEasingAtRaw(requestParameters: ApiNode3dAPIScaleYEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleYEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+     */
+    async scaleYEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleYEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for scaleZ without sending the request
      */
     protected async _scaleZRequestOpts(requestParameters: ApiNode3dAPIScaleZRequest): Promise<runtime.RequestOpts> {
@@ -2290,6 +3473,55 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async scaleZ(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._scaleZRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleZEasingAt without sending the request
+     */
+    protected async _scaleZEasingAtRequestOpts(requestParameters: ApiNode3dAPIScaleZEasingAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling scaleZEasingAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.scaleZEasingAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     */
+    protected async _scaleZEasingAtRaw(requestParameters: ApiNode3dAPIScaleZEasingAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleZEasingAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+     */
+    async scaleZEasingAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleZEasingAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 

@@ -13,13 +13,15 @@ use utoipa::ToSchema;
 use crate::storyboard::StoryboardCommandKind;
 
 pub use osb_runtime::animations::{MotionSmoothing, SamplingAlgorithm};
+mod easing;
+pub use easing::*;
 
 /// Defines a per-kind sampling model and the request of its `createSampling*`
 /// and `configureSampling*` factories.
 macro_rules! kind_sampling {
     ($(#[$doc:meta])* $name:ident, $request:ident, $request_doc:literal) => {
         $(#[$doc])*
-        #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+        #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
         #[serde(rename_all = "camelCase")]
         pub struct $name {
             /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
@@ -49,10 +51,13 @@ macro_rules! kind_sampling {
             /// Removes jitter before reducing (inherits the sampling default; off by default).
             #[serde(default, skip_serializing_if = "Option::is_none")]
             pub smoothing: Option<MotionSmoothing>,
+            /// Converts easings into sampled linear commands (disabled by default).
+            #[serde(default, skip_serializing_if = "Option::is_none")]
+            pub easing_bake: Option<EasingBake>,
         }
 
         #[doc = $request_doc]
-        #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+        #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
         #[serde(rename_all = "camelCase")]
         pub struct $request {
             /// The reduction algorithm.
@@ -81,6 +86,9 @@ macro_rules! kind_sampling {
             /// Removes jitter before reducing (inherits the sampling default; off by default).
             #[serde(default, skip_serializing_if = "Option::is_none")]
             pub smoothing: Option<MotionSmoothing>,
+            /// Converts easings into sampled linear commands (disabled by default).
+            #[serde(default, skip_serializing_if = "Option::is_none")]
+            pub easing_bake: Option<EasingBake>,
             /// A sampling value to start from; the other fields override it.
             #[serde(default, skip_serializing_if = "Option::is_none")]
             pub sampling: Option<$name>,
@@ -90,7 +98,7 @@ macro_rules! kind_sampling {
             /// The sampling this request describes: `sampling` overridden by the
             /// explicit fields.
             pub fn resolve(&self) -> $name {
-                let base = self.sampling.unwrap_or_default();
+                let base = self.sampling.clone().unwrap_or_default();
                 $name {
                     algorithm: self.algorithm.or(base.algorithm),
                     tolerance: self.tolerance.or(base.tolerance),
@@ -100,6 +108,7 @@ macro_rules! kind_sampling {
                     start_threshold: self.start_threshold.or(base.start_threshold),
                     end_threshold: self.end_threshold.or(base.end_threshold),
                     smoothing: self.smoothing.or(base.smoothing),
+                    easing_bake: self.easing_bake.clone().or(base.easing_bake),
                 }
             }
         }
@@ -115,6 +124,7 @@ macro_rules! kind_sampling {
                     start_threshold: value.start_threshold,
                     end_threshold: value.end_threshold,
                     smoothing: value.smoothing,
+                    easing_bake: value.easing_bake,
                 }
             }
         }
@@ -130,6 +140,7 @@ macro_rules! kind_sampling {
                     start_threshold: value.start_threshold,
                     end_threshold: value.end_threshold,
                     smoothing: value.smoothing,
+                    easing_bake: value.easing_bake,
                 }
             }
         }
@@ -137,7 +148,7 @@ macro_rules! kind_sampling {
 }
 
 /// The fields every per-kind sampling model shares, used to resolve a kind.
-#[derive(Debug, Clone, Copy, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct KindSampling {
     pub algorithm: Option<SamplingAlgorithm>,
     pub tolerance: Option<f64>,
@@ -147,6 +158,7 @@ pub struct KindSampling {
     pub start_threshold: Option<f64>,
     pub end_threshold: Option<f64>,
     pub smoothing: Option<MotionSmoothing>,
+    pub easing_bake: Option<EasingBake>,
 }
 
 kind_sampling!(
@@ -208,7 +220,7 @@ kind_sampling!(
 
 /// The sampling of every generated command kind. Unset kinds use the defaults
 /// here (`algorithm`, `timeStep`, `decimals`) and then each kind's own default.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandSampling {
     /// The default reduction algorithm for every kind (default `DouglasPeucker`).
@@ -232,6 +244,15 @@ pub struct CommandSampling {
     /// The default jitter smoothing for every kind (off by default).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub smoothing: Option<MotionSmoothing>,
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        alias = "convertEasings",
+        alias = "easingConversion",
+        alias = "bakeEasings"
+    )]
+    pub easing_bake: Option<EasingBake>,
     /// `move` sampling.
     #[serde(rename = "move", default, skip_serializing_if = "Option::is_none")]
     pub move_: Option<MoveSampling>,
@@ -291,7 +312,7 @@ pub const DEFAULT_TIME_STEP: f64 = 16.0;
 impl CommandSampling {
     /// Layers `over` on top of this sampling: every field `over` sets wins.
     pub fn merged(&self, over: &CommandSampling) -> CommandSampling {
-        fn kind<T: Copy + Into<KindSampling> + From<KindSampling>>(
+        fn kind<T: Clone + Into<KindSampling> + From<KindSampling>>(
             base: Option<T>,
             over: Option<T>,
         ) -> Option<T> {
@@ -307,6 +328,7 @@ impl CommandSampling {
                         start_threshold: over.start_threshold.or(base.start_threshold),
                         end_threshold: over.end_threshold.or(base.end_threshold),
                         smoothing: over.smoothing.or(base.smoothing),
+                        easing_bake: over.easing_bake.or(base.easing_bake),
                     }))
                 }
                 (base, over) => over.or(base),
@@ -320,15 +342,124 @@ impl CommandSampling {
             start_threshold: over.start_threshold.or(self.start_threshold),
             end_threshold: over.end_threshold.or(self.end_threshold),
             smoothing: over.smoothing.or(self.smoothing),
-            move_: kind(self.move_, over.move_),
-            move_x: kind(self.move_x, over.move_x),
-            move_y: kind(self.move_y, over.move_y),
-            scale: kind(self.scale, over.scale),
-            scale_vec: kind(self.scale_vec, over.scale_vec),
-            rotate: kind(self.rotate, over.rotate),
-            fade: kind(self.fade, over.fade),
-            color: kind(self.color, over.color),
+            easing_bake: over
+                .easing_bake
+                .clone()
+                .or_else(|| self.easing_bake.clone()),
+            move_: kind(self.move_.clone(), over.move_.clone()),
+            move_x: kind(self.move_x.clone(), over.move_x.clone()),
+            move_y: kind(self.move_y.clone(), over.move_y.clone()),
+            scale: kind(self.scale.clone(), over.scale.clone()),
+            scale_vec: kind(self.scale_vec.clone(), over.scale_vec.clone()),
+            rotate: kind(self.rotate.clone(), over.rotate.clone()),
+            fade: kind(self.fade.clone(), over.fade.clone()),
+            color: kind(self.color.clone(), over.color.clone()),
         }
+    }
+
+    /// The easing-bake option set on `kind`'s own sampling model.
+    pub fn kind_easing_bake(&self, kind: StoryboardCommandKind) -> Option<&EasingBake> {
+        match kind {
+            StoryboardCommandKind::Move => self.move_.as_ref().and_then(|k| k.easing_bake.as_ref()),
+            StoryboardCommandKind::MoveX => {
+                self.move_x.as_ref().and_then(|k| k.easing_bake.as_ref())
+            }
+            StoryboardCommandKind::MoveY => {
+                self.move_y.as_ref().and_then(|k| k.easing_bake.as_ref())
+            }
+            StoryboardCommandKind::Scale => {
+                self.scale.as_ref().and_then(|k| k.easing_bake.as_ref())
+            }
+            StoryboardCommandKind::ScaleVec => {
+                self.scale_vec.as_ref().and_then(|k| k.easing_bake.as_ref())
+            }
+            StoryboardCommandKind::Rotate => {
+                self.rotate.as_ref().and_then(|k| k.easing_bake.as_ref())
+            }
+            StoryboardCommandKind::Fade => self.fade.as_ref().and_then(|k| k.easing_bake.as_ref()),
+            StoryboardCommandKind::Color => {
+                self.color.as_ref().and_then(|k| k.easing_bake.as_ref())
+            }
+            _ => None,
+        }
+    }
+
+    /// The easing-bake option for `kind`: the kind's own option when set
+    /// (restricted to that kind), else the sampling-wide option.
+    pub fn easing_bake_for(&self, kind: StoryboardCommandKind) -> Option<EasingBake> {
+        if let Some(own) = self.kind_easing_bake(kind) {
+            if !own.enabled() {
+                return None;
+            }
+            if !own.kinds.is_empty() && !own.kinds.contains(&kind) {
+                return None;
+            }
+            let mut own = own.clone();
+            own.kinds = vec![kind];
+            return Some(own);
+        }
+        self.easing_bake.clone()
+    }
+
+    /// Whether any per-kind sampling setting (other than easing conversion) is set.
+    pub fn has_sampling_settings(&self) -> bool {
+        fn kind_has(sampling: KindSampling) -> bool {
+            sampling.algorithm.is_some()
+                || sampling.tolerance.is_some()
+                || sampling.time_step.is_some()
+                || sampling.decimals.is_some()
+                || sampling.threshold.is_some()
+                || sampling.start_threshold.is_some()
+                || sampling.end_threshold.is_some()
+                || sampling.smoothing.is_some()
+        }
+        self.algorithm.is_some()
+            || self.time_step.is_some()
+            || self.decimals.is_some()
+            || self.threshold.is_some()
+            || self.start_threshold.is_some()
+            || self.end_threshold.is_some()
+            || self.smoothing.is_some()
+            || self
+                .move_
+                .as_ref()
+                .map(|kind| kind_has(kind.clone().into()))
+                .unwrap_or(false)
+            || self
+                .move_x
+                .as_ref()
+                .map(|kind| kind_has(kind.clone().into()))
+                .unwrap_or(false)
+            || self
+                .move_y
+                .as_ref()
+                .map(|kind| kind_has(kind.clone().into()))
+                .unwrap_or(false)
+            || self
+                .scale
+                .as_ref()
+                .map(|kind| kind_has(kind.clone().into()))
+                .unwrap_or(false)
+            || self
+                .scale_vec
+                .as_ref()
+                .map(|kind| kind_has(kind.clone().into()))
+                .unwrap_or(false)
+            || self
+                .rotate
+                .as_ref()
+                .map(|kind| kind_has(kind.clone().into()))
+                .unwrap_or(false)
+            || self
+                .fade
+                .as_ref()
+                .map(|kind| kind_has(kind.clone().into()))
+                .unwrap_or(false)
+            || self
+                .color
+                .as_ref()
+                .map(|kind| kind_has(kind.clone().into()))
+                .unwrap_or(false)
     }
 
     /// The sampling for `kind`, or `None` for a kind the bake does not sample.
@@ -339,14 +470,31 @@ impl CommandSampling {
         time_step: Option<f64>,
     ) -> Option<ResolvedSampling> {
         let (own, tolerance): (Option<KindSampling>, f64) = match kind {
-            StoryboardCommandKind::Move => (self.move_.map(Into::into), 0.1),
-            StoryboardCommandKind::MoveX => (self.move_x.map(Into::into), 0.1),
-            StoryboardCommandKind::MoveY => (self.move_y.map(Into::into), 0.1),
-            StoryboardCommandKind::Scale => (self.scale.map(Into::into), 0.001),
-            StoryboardCommandKind::ScaleVec => (self.scale_vec.map(Into::into), 0.001),
-            StoryboardCommandKind::Rotate => (self.rotate.map(Into::into), 0.001),
-            StoryboardCommandKind::Fade => (self.fade.map(Into::into), 0.001),
-            StoryboardCommandKind::Color => (self.color.map(Into::into), 0.002),
+            StoryboardCommandKind::Move => {
+                (self.move_.as_ref().map(|kind| kind.clone().into()), 0.1)
+            }
+            StoryboardCommandKind::MoveX => {
+                (self.move_x.as_ref().map(|kind| kind.clone().into()), 0.1)
+            }
+            StoryboardCommandKind::MoveY => {
+                (self.move_y.as_ref().map(|kind| kind.clone().into()), 0.1)
+            }
+            StoryboardCommandKind::Scale => {
+                (self.scale.as_ref().map(|kind| kind.clone().into()), 0.001)
+            }
+            StoryboardCommandKind::ScaleVec => (
+                self.scale_vec.as_ref().map(|kind| kind.clone().into()),
+                0.001,
+            ),
+            StoryboardCommandKind::Rotate => {
+                (self.rotate.as_ref().map(|kind| kind.clone().into()), 0.001)
+            }
+            StoryboardCommandKind::Fade => {
+                (self.fade.as_ref().map(|kind| kind.clone().into()), 0.001)
+            }
+            StoryboardCommandKind::Color => {
+                (self.color.as_ref().map(|kind| kind.clone().into()), 0.002)
+            }
             _ => return None,
         };
         let own = own.unwrap_or_default();
@@ -419,7 +567,7 @@ pub const SAMPLED_KINDS: [StoryboardCommandKind; 8] = [
 ];
 
 /// Create or configure the sampling of every generated command kind.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct SamplingRequest {
     /// The default reduction algorithm for every kind.
@@ -443,6 +591,15 @@ pub struct SamplingRequest {
     /// The default jitter smoothing for every kind (off by default).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub smoothing: Option<MotionSmoothing>,
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        alias = "convertEasings",
+        alias = "easingConversion",
+        alias = "bakeEasings"
+    )]
+    pub easing_bake: Option<EasingBake>,
     /// A sampling value to start from; the other fields override it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sampling: Option<CommandSampling>,
@@ -476,23 +633,27 @@ impl SamplingRequest {
     /// The sampling this request describes: `sampling` overridden by the
     /// explicit fields.
     pub fn resolve(&self) -> CommandSampling {
-        self.sampling.unwrap_or_default().merged(&CommandSampling {
-            algorithm: self.algorithm,
-            time_step: self.time_step,
-            decimals: self.decimals,
-            threshold: self.threshold,
-            start_threshold: self.start_threshold,
-            end_threshold: self.end_threshold,
-            smoothing: self.smoothing,
-            move_: self.move_,
-            move_x: self.move_x,
-            move_y: self.move_y,
-            scale: self.scale,
-            scale_vec: self.scale_vec,
-            rotate: self.rotate,
-            fade: self.fade,
-            color: self.color,
-        })
+        self.sampling
+            .clone()
+            .unwrap_or_default()
+            .merged(&CommandSampling {
+                algorithm: self.algorithm,
+                time_step: self.time_step,
+                decimals: self.decimals,
+                threshold: self.threshold,
+                start_threshold: self.start_threshold,
+                end_threshold: self.end_threshold,
+                smoothing: self.smoothing,
+                easing_bake: self.easing_bake.clone(),
+                move_: self.move_.clone(),
+                move_x: self.move_x.clone(),
+                move_y: self.move_y.clone(),
+                scale: self.scale.clone(),
+                scale_vec: self.scale_vec.clone(),
+                rotate: self.rotate.clone(),
+                fade: self.fade.clone(),
+                color: self.color.clone(),
+            })
     }
 }
 

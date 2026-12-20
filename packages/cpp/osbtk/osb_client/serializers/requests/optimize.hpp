@@ -15,6 +15,7 @@ inline std::string request_json(const OptimizeReduceCommandsOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.sampling) add("sampling", json(*value.sampling));
     add("storyboard", json(value.storyboard));
     if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
@@ -30,6 +31,7 @@ inline std::string request_json(const OptimizeReduceKeyframesOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     add("keyframes", json(value.keyframes));
     if (value.sampling) add("sampling", json(*value.sampling));
     body += "}";
@@ -44,6 +46,7 @@ inline std::string request_json(const OptimizeSmoothKeyframesOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     add("keyframes", json(value.keyframes));
     if (value.smoothing) add("smoothing", json(*value.smoothing));
     body += "}";

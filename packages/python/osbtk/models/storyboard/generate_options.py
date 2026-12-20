@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.storyboard.command_loop import CommandLoop
 from osbtk.models.storyboard.command_offset import CommandOffset
 from osbtk.models.storyboard.command_sampling import CommandSampling
+from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.storyboard.easing_intensity import EasingIntensity
 from osbtk.models.storyboard.generate_filter import GenerateFilter
 from typing import Optional, Set
@@ -32,6 +33,7 @@ class GenerateOptions(BaseModel):
     """
     Options for `Generator.generate` and `Generator.generateScene`.
     """ # noqa: E501
+    easing_bake: Optional[EasingBake] = Field(default=None, description="Converts selected easings into sampled linear commands (disabled by default).", alias="easingBake")
     easing_intensities: Optional[List[EasingIntensity]] = Field(default=None, description="Easing intensities applied to the generated commands.", alias="easingIntensities")
     exclude: Optional[GenerateFilter] = Field(default=None, description="What to drop (nothing when absent).")
     include: Optional[GenerateFilter] = Field(default=None, description="What to keep (everything when absent).")
@@ -39,7 +41,7 @@ class GenerateOptions(BaseModel):
     offsets: Optional[List[CommandOffset]] = Field(default=None, description="Time offsets applied to the generated commands.")
     sampling: Optional[CommandSampling] = Field(default=None, description="The command sampling, layered over the generator's configured sampling.")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample step in milliseconds for baked objects (default `16`).", alias="timeStep")
-    __properties: ClassVar[List[str]] = ["easingIntensities", "exclude", "include", "loops", "offsets", "sampling", "timeStep"]
+    __properties: ClassVar[List[str]] = ["easingBake", "easingIntensities", "exclude", "include", "loops", "offsets", "sampling", "timeStep"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +82,9 @@ class GenerateOptions(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of easing_bake
+        if self.easing_bake:
+            _dict['easingBake'] = self.easing_bake.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in easing_intensities (list)
         _items = []
         if self.easing_intensities:
@@ -107,6 +112,11 @@ class GenerateOptions(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of sampling
         if self.sampling:
             _dict['sampling'] = self.sampling.to_dict()
+        # set to None if easing_bake (nullable) is None
+        # and model_fields_set contains the field
+        if self.easing_bake is None and "easing_bake" in self.model_fields_set:
+            _dict['easingBake'] = None
+
         # set to None if exclude (nullable) is None
         # and model_fields_set contains the field
         if self.exclude is None and "exclude" in self.model_fields_set:
@@ -139,6 +149,7 @@ class GenerateOptions(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "easingBake": EasingBake.from_dict(obj["easingBake"]) if obj.get("easingBake") is not None else None,
             "easingIntensities": [EasingIntensity.from_dict(_item) for _item in obj["easingIntensities"]] if obj.get("easingIntensities") is not None else None,
             "exclude": GenerateFilter.from_dict(obj["exclude"]) if obj.get("exclude") is not None else None,
             "include": GenerateFilter.from_dict(obj["include"]) if obj.get("include") is not None else None,

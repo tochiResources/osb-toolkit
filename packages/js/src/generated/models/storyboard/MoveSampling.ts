@@ -20,6 +20,13 @@ import {
     MotionSmoothingToJSON,
     MotionSmoothingToJSONTyped,
 } from './MotionSmoothing';
+import type { EasingBake } from '../easing/EasingBake';
+import {
+    EasingBakeFromJSON,
+    EasingBakeFromJSONTyped,
+    EasingBakeToJSON,
+    EasingBakeToJSONTyped,
+} from '../easing/EasingBake';
 import type { SamplingAlgorithm } from './SamplingAlgorithm';
 import {
     SamplingAlgorithmFromJSON,
@@ -43,6 +50,10 @@ export interface MoveSampling {
      * Decimal places each value is rounded to (inherits the sampling default).
      */
     decimals?: number | null;
+    /**
+     * Converts easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
@@ -99,6 +110,7 @@ export function MoveSamplingFromJSONTyped(json: any, ignoreDiscriminator: boolea
         
         'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromJSON(json['algorithm']),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
         'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
         'startThreshold': json['startThreshold'] === undefined ? undefined : json['startThreshold'] === null ? null : json['startThreshold'],
@@ -127,6 +139,7 @@ export function MoveSamplingToJSONTyped(value?: MoveSampling | null, ignoreDiscr
         
         'algorithm': SamplingAlgorithmToJSON(value['algorithm']),
         'decimals': value['decimals'],
+        'easingBake': EasingBakeToJSON(value['easingBake']),
         'endThreshold': value['endThreshold'],
         'smoothing': MotionSmoothingToJSON(value['smoothing']),
         'startThreshold': value['startThreshold'],

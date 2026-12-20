@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// OptimizeReduceCommandsRequest : `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct OptimizeReduceCommandsRequest {
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(
+        rename = "easingBake",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub easing_bake: Option<Option<Box<models::EasingBake>>>,
     /// The per-kind sampling (the generate defaults when absent).
     #[serde(
         rename = "sampling",
@@ -39,6 +47,7 @@ impl OptimizeReduceCommandsRequest {
     /// `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
     pub fn new(storyboard: models::Storyboard) -> OptimizeReduceCommandsRequest {
         OptimizeReduceCommandsRequest {
+            easing_bake: None,
             sampling: None,
             storyboard: Box::new(storyboard),
             time_step: None,

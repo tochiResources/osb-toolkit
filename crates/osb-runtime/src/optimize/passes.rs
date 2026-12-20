@@ -19,7 +19,9 @@ pub fn optimize_storyboard(
             if options.flatten_loops {
                 let loops = sprite.take_loops();
                 for group in loops {
-                    flatten_loop(sprite, &group, &mut stats);
+                    if !flatten_loop(sprite, &group, &mut stats) {
+                        sprite.push_loop(group);
+                    }
                 }
             }
             if options.flatten_triggers {
@@ -101,11 +103,17 @@ pub(super) fn flatten_trigger(
     stats.triggers_flattened += 1;
 }
 
-/// Expands one loop group into repeated absolute-time commands.
-pub(super) fn flatten_loop(sprite: &mut OsbSprite, group: &Loop, stats: &mut OptimizeStats) {
+/// Expands one loop group into repeated absolute-time commands. Returns
+/// `false` (leaving the sprite untouched) when the loop has no valid span or
+/// repeat count, so callers can keep the original group.
+pub(super) fn flatten_loop(
+    sprite: &mut OsbSprite,
+    group: &Loop,
+    stats: &mut OptimizeStats,
+) -> bool {
     let span = group.iteration_span();
     if group.count <= 0 || !span.is_finite() || span <= 0.0 {
-        return;
+        return false;
     }
     for iteration in 0..group.count {
         let offset = group.start_time + span * iteration as f64;
@@ -125,6 +133,7 @@ pub(super) fn flatten_loop(sprite: &mut OsbSprite, group: &Loop, stats: &mut Opt
         }
     }
     stats.loops_flattened += 1;
+    true
 }
 
 pub(super) fn optimize_map(
@@ -268,6 +277,15 @@ pub(super) fn split_command(command: &Command, threshold: f64) -> Vec<Command> {
     if threshold <= 0.0 || duration <= threshold {
         return vec![*command];
     }
+    // Eased and cubic-bezier commands cannot keep their original easing after
+    // a cut: sampling their curve into linear pieces preserves the motion.
+    if !command.is_linear() {
+        return crate::storyboarding::bake_command_easing(
+            command,
+            crate::storyboarding::DEFAULT_EASING_STEP.min(threshold),
+            None,
+        );
+    }
     let pieces = (duration / threshold).ceil() as usize;
     let step = duration / pieces as f64;
     (0..pieces)
@@ -279,7 +297,7 @@ pub(super) fn split_command(command: &Command, threshold: f64) -> Vec<Command> {
                 end_time: end,
                 easing: OsbEasing::None,
                 easing_intensity: 1.0,
-                cubic_bezier: command.cubic_bezier,
+                cubic_bezier: None,
                 start_value: command.value_at(start),
                 end_value: command.value_at(end),
             }

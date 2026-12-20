@@ -42,9 +42,10 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="OptimizeSmoothKeyframesRequest" /> class.
         /// </summary>
+        /// <param name="easingBake">Converts selected easings into sampled linear keyframes (disabled by default)..</param>
         /// <param name="keyframes">The keyframes (any number of value components). (required).</param>
         /// <param name="smoothing">The One Euro filter settings (defaults when absent)..</param>
-        public OptimizeSmoothKeyframesRequest(List<ChannelKeyframe> keyframes = default, MotionSmoothing smoothing = default)
+        public OptimizeSmoothKeyframesRequest(EasingBake easingBake = default, List<ChannelKeyframe> keyframes = default, MotionSmoothing smoothing = default)
         {
             // to ensure "keyframes" is required (not null)
             if (keyframes == null)
@@ -52,6 +53,7 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("keyframes is a required property for OptimizeSmoothKeyframesRequest and cannot be null");
             }
             this.Keyframes = keyframes;
+            this.EasingBake = easingBake;
             this.Smoothing = smoothing;
         }
 
@@ -63,6 +65,13 @@ namespace tochiRes.osbTK.Model
         {
             this.Keyframes = Keyframes;
         }
+
+        /// <summary>
+        /// Converts selected easings into sampled linear keyframes (disabled by default).
+        /// </summary>
+        /// <value>Converts selected easings into sampled linear keyframes (disabled by default).</value>
+        [DataMember(Name = "easingBake", EmitDefaultValue = true)]
+        public EasingBake EasingBake { get; set; }
 
         /// <summary>
         /// The keyframes (any number of value components).
@@ -86,6 +95,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptimizeSmoothKeyframesRequest {\n");
+            sb.Append("  EasingBake: ").Append(EasingBake).Append("\n");
             sb.Append("  Keyframes: ").Append(Keyframes).Append("\n");
             sb.Append("  Smoothing: ").Append(Smoothing).Append("\n");
             sb.Append("}\n");

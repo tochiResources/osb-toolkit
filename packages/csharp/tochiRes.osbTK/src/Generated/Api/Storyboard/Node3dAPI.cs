@@ -50,6 +50,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dToggleCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AdditiveEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append an anchor command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -90,6 +110,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dTimeRequest"></param>
         /// <returns>ApiResponse of Vector3Result</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AnchorEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append an X-axis anchor command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -109,6 +149,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AnchorXEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Append a Y-axis anchor command to the 3d node.
         /// </summary>
@@ -130,6 +190,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AnchorYEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a Z-axis anchor command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -149,6 +229,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AnchorZEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Append a parameter command to the 3d node.
         /// </summary>
@@ -350,6 +450,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dToggleCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult FlipHEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Toggle vertical flipping on to the 3d node.
         /// </summary>
         /// <remarks>
@@ -369,6 +489,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dToggleCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult FlipVEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Check whether the 3d node&#39;s sampled bounds intersect the screen.
         /// </summary>
@@ -430,6 +570,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dVectorCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult MoveEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a horizontal move command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -449,6 +609,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult MoveXEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Append a vertical move command to the 3d node.
         /// </summary>
@@ -470,6 +650,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult MoveYEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a Z-axis move command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -489,6 +689,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult MoveZEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Append a quaternion orientation command to the 3d node.
         /// </summary>
@@ -530,6 +750,46 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dTimeRequest"></param>
         /// <returns>ApiResponse of Vector4Result</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult OrientationEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ParameterEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Sample the 3d node&#39;s local position at a time.
         /// </summary>
         /// <remarks>
@@ -570,6 +830,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotateEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append an X-axis rotation command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -589,6 +869,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotateXEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Append a Y-axis rotation command to the 3d node.
         /// </summary>
@@ -610,6 +910,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotateYEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a Z-axis rotation command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -629,6 +949,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotateZEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Sample the 3d node&#39;s local rotation at a time.
         /// </summary>
@@ -690,6 +1030,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dTimeRequest"></param>
         /// <returns>ApiResponse of Vector3Result</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a per-axis scale command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -709,6 +1069,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dVectorCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleVecEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Append an X-axis scale command to the 3d node.
         /// </summary>
@@ -730,6 +1110,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleXEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a Y-axis scale command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -750,6 +1150,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleYEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a Z-axis scale command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -769,6 +1189,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleZEasingAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Set the 3d node&#39;s display name.
         /// </summary>
@@ -1021,6 +1461,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AdditiveEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append an anchor command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1065,6 +1527,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector3Result)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AnchorEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append an X-axis anchor command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1086,6 +1570,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AnchorXEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Append a Y-axis anchor command to the 3d node.
         /// </summary>
@@ -1109,6 +1615,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AnchorYEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a Z-axis anchor command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1130,6 +1658,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AnchorZEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Append a parameter command to the 3d node.
         /// </summary>
@@ -1351,6 +1901,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> FlipHEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Toggle vertical flipping on to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1372,6 +1944,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dToggleCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> FlipVEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Check whether the 3d node&#39;s sampled bounds intersect the screen.
         /// </summary>
@@ -1439,6 +2033,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> MoveEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a horizontal move command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1460,6 +2076,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> MoveXEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Append a vertical move command to the 3d node.
         /// </summary>
@@ -1483,6 +2121,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> MoveYEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a Z-axis move command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1504,6 +2164,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> MoveZEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Append a quaternion orientation command to the 3d node.
         /// </summary>
@@ -1549,6 +2231,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector4Result)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> OrientationEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ParameterEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Sample the 3d node&#39;s local position at a time.
         /// </summary>
         /// <remarks>
@@ -1593,6 +2319,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotateEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append an X-axis rotation command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1614,6 +2362,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotateXEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Append a Y-axis rotation command to the 3d node.
         /// </summary>
@@ -1637,6 +2407,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotateYEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a Z-axis rotation command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1658,6 +2450,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotateZEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Sample the 3d node&#39;s local rotation at a time.
         /// </summary>
@@ -1725,6 +2539,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector3Result)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a per-axis scale command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1746,6 +2582,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dVectorCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleVecEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Append an X-axis scale command to the 3d node.
         /// </summary>
@@ -1769,6 +2627,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleXEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a Y-axis scale command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1791,6 +2671,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleYEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a Z-axis scale command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1812,6 +2714,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleZEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Set the 3d node&#39;s display name.
         /// </summary>
@@ -2385,6 +3309,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AdditiveEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AdditiveEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AdditiveEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->AdditiveEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.additiveEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdditiveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AdditiveEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AdditiveEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AdditiveEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->AdditiveEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.additiveEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdditiveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append an anchor command to the 3d node. Append an anchor command to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2619,6 +3660,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AnchorEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AnchorEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AnchorEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->AnchorEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.anchorEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AnchorEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AnchorEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AnchorEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->AnchorEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.anchorEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append an X-axis anchor command to the 3d node. Append an X-axis anchor command to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2729,6 +3887,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AnchorX", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AnchorXEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AnchorXEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AnchorXEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->AnchorXEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.anchorXEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AnchorXEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AnchorXEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AnchorXEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->AnchorXEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.anchorXEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorXEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -2853,6 +4128,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AnchorYEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AnchorYEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AnchorYEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->AnchorYEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.anchorYEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AnchorYEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AnchorYEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AnchorYEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->AnchorYEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.anchorYEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a Z-axis anchor command to the 3d node. Append a Z-axis anchor command to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2963,6 +4355,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AnchorZ", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AnchorZEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AnchorZEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AnchorZEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->AnchorZEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.anchorZEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorZEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AnchorZEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AnchorZEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AnchorZEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->AnchorZEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.anchorZEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorZEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4140,6 +5649,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult FlipHEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _FlipHEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _FlipHEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->FlipHEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.flipHEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipHEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> FlipHEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _FlipHEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _FlipHEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->FlipHEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.flipHEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipHEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Toggle vertical flipping on to the 3d node. Toggle vertical flipping on to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4250,6 +5876,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("FlipV", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult FlipVEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _FlipVEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _FlipVEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->FlipVEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.flipVEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipVEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> FlipVEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _FlipVEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _FlipVEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->FlipVEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.flipVEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipVEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4608,6 +6351,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult MoveEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _MoveEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _MoveEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->MoveEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.moveEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> MoveEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _MoveEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _MoveEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->MoveEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.moveEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a horizontal move command to the 3d node. Append a horizontal move command to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4718,6 +6578,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("MoveX", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult MoveXEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _MoveXEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _MoveXEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->MoveXEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.moveXEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> MoveXEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _MoveXEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _MoveXEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->MoveXEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.moveXEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveXEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4842,6 +6819,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult MoveYEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _MoveYEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _MoveYEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->MoveYEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.moveYEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> MoveYEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _MoveYEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _MoveYEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->MoveYEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.moveYEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a Z-axis move command to the 3d node. Append a Z-axis move command to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4952,6 +7046,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("MoveZ", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult MoveZEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _MoveZEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _MoveZEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->MoveZEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.moveZEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveZEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> MoveZEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _MoveZEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _MoveZEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->MoveZEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.moveZEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveZEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -5193,6 +7404,240 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult OrientationEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _OrientationEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _OrientationEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->OrientationEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.orientationEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OrientationEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> OrientationEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _OrientationEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _OrientationEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->OrientationEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.orientationEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OrientationEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ParameterEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ParameterEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ParameterEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ParameterEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.parameterEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParameterEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ParameterEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ParameterEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ParameterEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ParameterEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.parameterEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParameterEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Sample the 3d node&#39;s local position at a time. Sample the 3d node&#39;s local position at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -5427,6 +7872,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotateEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotateEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotateEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->RotateEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.rotateEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotateEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotateEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotateEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->RotateEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.rotateEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append an X-axis rotation command to the 3d node. Append an X-axis rotation command to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -5537,6 +8099,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("RotateX", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotateXEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotateXEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotateXEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->RotateXEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.rotateXEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotateXEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotateXEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotateXEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->RotateXEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.rotateXEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateXEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -5661,6 +8340,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotateYEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotateYEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotateYEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->RotateYEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.rotateYEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotateYEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotateYEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotateYEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->RotateYEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.rotateYEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a Z-axis rotation command to the 3d node. Append a Z-axis rotation command to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -5771,6 +8567,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("RotateZ", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotateZEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotateZEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotateZEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->RotateZEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.rotateZEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateZEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotateZEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotateZEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotateZEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->RotateZEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.rotateZEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateZEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -6129,6 +9042,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ScaleEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.scaleEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ScaleEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.scaleEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a per-axis scale command to the 3d node. Append a per-axis scale command to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -6239,6 +9269,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ScaleVec", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleVecEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleVecEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleVecEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ScaleVecEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.scaleVecEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleVecEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleVecEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleVecEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleVecEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ScaleVecEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.scaleVecEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleVecEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -6363,6 +9510,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleXEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleXEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleXEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ScaleXEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.scaleXEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleXEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleXEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleXEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ScaleXEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.scaleXEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a Y-axis scale command to the 3d node. Append a Y-axis scale command to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -6480,6 +9744,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleYEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleYEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleYEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ScaleYEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.scaleYEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleYEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleYEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleYEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ScaleYEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.scaleYEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a Z-axis scale command to the 3d node. Append a Z-axis scale command to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -6590,6 +9971,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ScaleZ", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleZEasingAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleZEasingAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleZEasingAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ScaleZEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node3d.scaleZEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleZEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleZEasingAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleZEasingAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time. Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleZEasingAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Node3dAPI->ScaleZEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node3d.scaleZEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleZEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

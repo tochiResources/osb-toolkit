@@ -30,6 +30,14 @@ pub struct KeyframeSampling {
         skip_serializing_if = "Option::is_none"
     )]
     pub decimals: Option<Option<i32>>,
+    /// Converts selected easings into sampled linear keyframes (disabled by default).
+    #[serde(
+        rename = "easingBake",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub easing_bake: Option<Option<Box<models::EasingBake>>>,
     /// Milliseconds before the last keyframe kept as sampled (default `0`).
     #[serde(
         rename = "endThreshold",
@@ -78,6 +86,7 @@ impl KeyframeSampling {
         KeyframeSampling {
             algorithm: None,
             decimals: None,
+            easing_bake: None,
             end_threshold: None,
             smoothing: None,
             start_threshold: None,

@@ -20,6 +20,13 @@ import {
     CommandSamplingToJSON,
     CommandSamplingToJSONTyped,
 } from '../../storyboard/CommandSampling';
+import type { EasingBake } from '../../easing/EasingBake';
+import {
+    EasingBakeFromJSON,
+    EasingBakeFromJSONTyped,
+    EasingBakeToJSON,
+    EasingBakeToJSONTyped,
+} from '../../easing/EasingBake';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
     StoryboardFromJSON,
@@ -35,6 +42,10 @@ import {
  * @interface OptimizeReduceCommandsRequest
  */
 export interface OptimizeReduceCommandsRequest {
+    /**
+     * Converts selected easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * The per-kind sampling (the generate defaults when absent).
      */
@@ -73,6 +84,7 @@ export function OptimizeReduceCommandsRequestFromJSONTyped(json: any, ignoreDisc
     }
     return {
         
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : CommandSamplingFromJSON(json['sampling']),
         'storyboard': StoryboardFromJSON(json['storyboard']),
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
@@ -96,6 +108,7 @@ export function OptimizeReduceCommandsRequestToJSONTyped(value?: OptimizeReduceC
 
     return {
         
+        'easingBake': EasingBakeToJSON(value['easingBake']),
         'sampling': CommandSamplingToJSON(value['sampling']),
         'storyboard': StoryboardToJSON(value['storyboard']),
         'timeStep': value['timeStep'],

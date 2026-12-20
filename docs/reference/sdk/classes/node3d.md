@@ -7,56 +7,78 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
-| Method                                  | Summary                                                                                                                                                                                                                          |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [additive](#additive)                   | Toggle additive blending on to the 3d node.                                                                                                                                                                                      |
-| [anchor](#anchor)                       | Append an anchor command to the 3d node.                                                                                                                                                                                         |
-| [anchorAt](#anchorAt)                   | Sample the 3d node's local anchor at a time.                                                                                                                                                                                     |
-| [anchorX](#anchorX)                     | Append an X-axis anchor command to the 3d node.                                                                                                                                                                                  |
-| [anchorY](#anchorY)                     | Append a Y-axis anchor command to the 3d node.                                                                                                                                                                                   |
-| [anchorZ](#anchorZ)                     | Append a Z-axis anchor command to the 3d node.                                                                                                                                                                                   |
-| [clearAllCommands](#clearAllCommands)   | Remove all commands from the 3d node.                                                                                                                                                                                            |
-| [clearCommands](#clearCommands)         | Clear matching commands from the 3d node.                                                                                                                                                                                        |
-| [command](#command)                     | Append a transform command to the 3d node.                                                                                                                                                                                       |
-| [commands](#commands)                   | Return the 3d node's commands, loops and triggers.                                                                                                                                                                               |
-| [commandStats](#commandStats)           | Return command statistics for the 3d node.                                                                                                                                                                                       |
-| [configure](#configure)                 | Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations. |
-| [dimensionsAt](#dimensionsAt)           | Sample the 3d node's dimensions at a time.                                                                                                                                                                                       |
-| [endGroup](#endGroup)                   | Close the most recent loop or trigger command group on the 3d node.                                                                                                                                                              |
-| [flipH](#flipH)                         | Toggle horizontal flipping on to the 3d node.                                                                                                                                                                                    |
-| [flipV](#flipV)                         | Toggle vertical flipping on to the 3d node.                                                                                                                                                                                      |
-| [info](#info)                           | Return the 3d node's identity, hierarchy and transform information.                                                                                                                                                              |
-| [inScreenBounds](#inScreenBounds)       | Check whether the 3d node's sampled bounds intersect the screen.                                                                                                                                                                 |
-| [move](#move)                           | Append a move command to the 3d node.                                                                                                                                                                                            |
-| [moveX](#moveX)                         | Append a horizontal move command to the 3d node.                                                                                                                                                                                 |
-| [moveY](#moveY)                         | Append a vertical move command to the 3d node.                                                                                                                                                                                   |
-| [moveZ](#moveZ)                         | Append a Z-axis move command to the 3d node.                                                                                                                                                                                     |
-| [orientation](#orientation)             | Append a quaternion orientation command to the 3d node.                                                                                                                                                                          |
-| [orientationAt](#orientationAt)         | Sample the 3d node's orientation quaternion at a time.                                                                                                                                                                           |
-| [parameter](#parameter)                 | Append a parameter command to the 3d node.                                                                                                                                                                                       |
-| [positionAt](#positionAt)               | Sample the 3d node's local position at a time.                                                                                                                                                                                   |
-| [rotate](#rotate)                       | Append a rotation command to the 3d node.                                                                                                                                                                                        |
-| [rotateX](#rotateX)                     | Append an X-axis rotation command to the 3d node.                                                                                                                                                                                |
-| [rotateY](#rotateY)                     | Append a Y-axis rotation command to the 3d node.                                                                                                                                                                                 |
-| [rotateZ](#rotateZ)                     | Append a Z-axis rotation command to the 3d node.                                                                                                                                                                                 |
-| [rotationAt](#rotationAt)               | Sample the 3d node's local rotation at a time.                                                                                                                                                                                   |
-| [scale](#scale)                         | Append a uniform scale command to the 3d node.                                                                                                                                                                                   |
-| [scaleAt](#scaleAt)                     | Sample the 3d node's local scale at a time.                                                                                                                                                                                      |
-| [scaleVec](#scaleVec)                   | Append a per-axis scale command to the 3d node.                                                                                                                                                                                  |
-| [scaleX](#scaleX)                       | Append an X-axis scale command to the 3d node.                                                                                                                                                                                   |
-| [scaleY](#scaleY)                       | Append a Y-axis scale command to the 3d node.                                                                                                                                                                                    |
-| [scaleZ](#scaleZ)                       | Append a Z-axis scale command to the 3d node.                                                                                                                                                                                    |
-| [setName](#setName)                     | Set the 3d node's display name.                                                                                                                                                                                                  |
-| [startLoopGroup](#startLoopGroup)       | Start a loop command group on the 3d node.                                                                                                                                                                                       |
-| [startTriggerGroup](#startTriggerGroup) | Start a trigger command group on the 3d node.                                                                                                                                                                                    |
-| [stateAt](#stateAt)                     | Sample the 3d node's transform and object state at a time.                                                                                                                                                                       |
-| [worldDimensionsAt](#worldDimensionsAt) | Sample the 3d node's world dimensions at a time.                                                                                                                                                                                 |
-| [worldOpacityAt](#worldOpacityAt)       | Sample the 3d node's world opacity at a time.                                                                                                                                                                                    |
-| [worldPositionAt](#worldPositionAt)     | Sample the 3d node's world position at a time.                                                                                                                                                                                   |
-| [worldRotationAt](#worldRotationAt)     | Sample the 3d node's world rotation at a time.                                                                                                                                                                                   |
-| [worldScaleAt](#worldScaleAt)           | Sample the 3d node's world scale at a time.                                                                                                                                                                                      |
-| [worldZDepthAt](#worldZDepthAt)         | Sample the 3d node's world depth at a time.                                                                                                                                                                                      |
-| [zDepthAt](#zDepthAt)                   | Sample the 3d node's local depth at a time.                                                                                                                                                                                      |
+| Method                                      | Summary                                                                                                                                                                                                                          |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [additive](#additive)                       | Toggle additive blending on to the 3d node.                                                                                                                                                                                      |
+| [additiveEasingAt](#additiveEasingAt)       | Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.                                                                                                                              |
+| [anchor](#anchor)                           | Append an anchor command to the 3d node.                                                                                                                                                                                         |
+| [anchorAt](#anchorAt)                       | Sample the 3d node's local anchor at a time.                                                                                                                                                                                     |
+| [anchorEasingAt](#anchorEasingAt)           | Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.                                                                                                                                |
+| [anchorX](#anchorX)                         | Append an X-axis anchor command to the 3d node.                                                                                                                                                                                  |
+| [anchorXEasingAt](#anchorXEasingAt)         | Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.                                                                                                                               |
+| [anchorY](#anchorY)                         | Append a Y-axis anchor command to the 3d node.                                                                                                                                                                                   |
+| [anchorYEasingAt](#anchorYEasingAt)         | Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.                                                                                                                               |
+| [anchorZ](#anchorZ)                         | Append a Z-axis anchor command to the 3d node.                                                                                                                                                                                   |
+| [anchorZEasingAt](#anchorZEasingAt)         | Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.                                                                                                                               |
+| [clearAllCommands](#clearAllCommands)       | Remove all commands from the 3d node.                                                                                                                                                                                            |
+| [clearCommands](#clearCommands)             | Clear matching commands from the 3d node.                                                                                                                                                                                        |
+| [command](#command)                         | Append a transform command to the 3d node.                                                                                                                                                                                       |
+| [commands](#commands)                       | Return the 3d node's commands, loops and triggers.                                                                                                                                                                               |
+| [commandStats](#commandStats)               | Return command statistics for the 3d node.                                                                                                                                                                                       |
+| [configure](#configure)                     | Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations. |
+| [dimensionsAt](#dimensionsAt)               | Sample the 3d node's dimensions at a time.                                                                                                                                                                                       |
+| [endGroup](#endGroup)                       | Close the most recent loop or trigger command group on the 3d node.                                                                                                                                                              |
+| [flipH](#flipH)                             | Toggle horizontal flipping on to the 3d node.                                                                                                                                                                                    |
+| [flipHEasingAt](#flipHEasingAt)             | Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.                                                                                                                                 |
+| [flipV](#flipV)                             | Toggle vertical flipping on to the 3d node.                                                                                                                                                                                      |
+| [flipVEasingAt](#flipVEasingAt)             | Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.                                                                                                                                 |
+| [info](#info)                               | Return the 3d node's identity, hierarchy and transform information.                                                                                                                                                              |
+| [inScreenBounds](#inScreenBounds)           | Check whether the 3d node's sampled bounds intersect the screen.                                                                                                                                                                 |
+| [move](#move)                               | Append a move command to the 3d node.                                                                                                                                                                                            |
+| [moveEasingAt](#moveEasingAt)               | Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.                                                                                                                                  |
+| [moveX](#moveX)                             | Append a horizontal move command to the 3d node.                                                                                                                                                                                 |
+| [moveXEasingAt](#moveXEasingAt)             | Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.                                                                                                                                 |
+| [moveY](#moveY)                             | Append a vertical move command to the 3d node.                                                                                                                                                                                   |
+| [moveYEasingAt](#moveYEasingAt)             | Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.                                                                                                                                 |
+| [moveZ](#moveZ)                             | Append a Z-axis move command to the 3d node.                                                                                                                                                                                     |
+| [moveZEasingAt](#moveZEasingAt)             | Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.                                                                                                                                 |
+| [orientation](#orientation)                 | Append a quaternion orientation command to the 3d node.                                                                                                                                                                          |
+| [orientationAt](#orientationAt)             | Sample the 3d node's orientation quaternion at a time.                                                                                                                                                                           |
+| [orientationEasingAt](#orientationEasingAt) | Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.                                                                                                                           |
+| [parameter](#parameter)                     | Append a parameter command to the 3d node.                                                                                                                                                                                       |
+| [parameterEasingAt](#parameterEasingAt)     | Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.                                                                                                                             |
+| [positionAt](#positionAt)                   | Sample the 3d node's local position at a time.                                                                                                                                                                                   |
+| [rotate](#rotate)                           | Append a rotation command to the 3d node.                                                                                                                                                                                        |
+| [rotateEasingAt](#rotateEasingAt)           | Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.                                                                                                                                |
+| [rotateX](#rotateX)                         | Append an X-axis rotation command to the 3d node.                                                                                                                                                                                |
+| [rotateXEasingAt](#rotateXEasingAt)         | Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.                                                                                                                               |
+| [rotateY](#rotateY)                         | Append a Y-axis rotation command to the 3d node.                                                                                                                                                                                 |
+| [rotateYEasingAt](#rotateYEasingAt)         | Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.                                                                                                                               |
+| [rotateZ](#rotateZ)                         | Append a Z-axis rotation command to the 3d node.                                                                                                                                                                                 |
+| [rotateZEasingAt](#rotateZEasingAt)         | Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.                                                                                                                               |
+| [rotationAt](#rotationAt)                   | Sample the 3d node's local rotation at a time.                                                                                                                                                                                   |
+| [scale](#scale)                             | Append a uniform scale command to the 3d node.                                                                                                                                                                                   |
+| [scaleAt](#scaleAt)                         | Sample the 3d node's local scale at a time.                                                                                                                                                                                      |
+| [scaleEasingAt](#scaleEasingAt)             | Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.                                                                                                                                 |
+| [scaleVec](#scaleVec)                       | Append a per-axis scale command to the 3d node.                                                                                                                                                                                  |
+| [scaleVecEasingAt](#scaleVecEasingAt)       | Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.                                                                                                                              |
+| [scaleX](#scaleX)                           | Append an X-axis scale command to the 3d node.                                                                                                                                                                                   |
+| [scaleXEasingAt](#scaleXEasingAt)           | Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.                                                                                                                                |
+| [scaleY](#scaleY)                           | Append a Y-axis scale command to the 3d node.                                                                                                                                                                                    |
+| [scaleYEasingAt](#scaleYEasingAt)           | Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.                                                                                                                                |
+| [scaleZ](#scaleZ)                           | Append a Z-axis scale command to the 3d node.                                                                                                                                                                                    |
+| [scaleZEasingAt](#scaleZEasingAt)           | Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.                                                                                                                                |
+| [setName](#setName)                         | Set the 3d node's display name.                                                                                                                                                                                                  |
+| [startLoopGroup](#startLoopGroup)           | Start a loop command group on the 3d node.                                                                                                                                                                                       |
+| [startTriggerGroup](#startTriggerGroup)     | Start a trigger command group on the 3d node.                                                                                                                                                                                    |
+| [stateAt](#stateAt)                         | Sample the 3d node's transform and object state at a time.                                                                                                                                                                       |
+| [worldDimensionsAt](#worldDimensionsAt)     | Sample the 3d node's world dimensions at a time.                                                                                                                                                                                 |
+| [worldOpacityAt](#worldOpacityAt)           | Sample the 3d node's world opacity at a time.                                                                                                                                                                                    |
+| [worldPositionAt](#worldPositionAt)         | Sample the 3d node's world position at a time.                                                                                                                                                                                   |
+| [worldRotationAt](#worldRotationAt)         | Sample the 3d node's world rotation at a time.                                                                                                                                                                                   |
+| [worldScaleAt](#worldScaleAt)               | Sample the 3d node's world scale at a time.                                                                                                                                                                                      |
+| [worldZDepthAt](#worldZDepthAt)             | Sample the 3d node's world depth at a time.                                                                                                                                                                                      |
+| [zDepthAt](#zDepthAt)                       | Sample the 3d node's local depth at a time.                                                                                                                                                                                      |
 
 ## additive {#additive}
 
@@ -108,6 +130,51 @@ auto result = node3d.additive(start_time, end_time);
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle additive blending on to the 3d node.
+
+## additiveEasingAt {#additiveEasingAt}
+
+Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.additiveEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.AdditiveEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.additiveEasingAt(time);
+```
+
+```python [Python]
+result = node3d.additive_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.AdditiveEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.additive_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.additive_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
 
 ## anchor {#anchor}
 
@@ -213,6 +280,51 @@ auto result = node3d.anchor_at(time);
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's local anchor at a time.
 
+## anchorEasingAt {#anchorEasingAt}
+
+Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.anchorEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.AnchorEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.anchorEasingAt(time);
+```
+
+```python [Python]
+result = node3d.anchor_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.AnchorEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.anchor_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.anchor_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+
 ## anchorX {#anchorX}
 
 Append an X-axis anchor command to the 3d node.
@@ -271,6 +383,51 @@ auto result = node3d.anchor_x(easing, start_time, end_time, start_anchor_x, end_
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis anchor command to the 3d node.
+
+## anchorXEasingAt {#anchorXEasingAt}
+
+Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.anchorXEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.AnchorXEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.anchorXEasingAt(time);
+```
+
+```python [Python]
+result = node3d.anchor_x_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.AnchorXEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.anchor_x_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.anchor_x_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
 
 ## anchorY {#anchorY}
 
@@ -331,6 +488,51 @@ auto result = node3d.anchor_y(easing, start_time, end_time, start_anchor_y, end_
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis anchor command to the 3d node.
 
+## anchorYEasingAt {#anchorYEasingAt}
+
+Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.anchorYEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.AnchorYEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.anchorYEasingAt(time);
+```
+
+```python [Python]
+result = node3d.anchor_y_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.AnchorYEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.anchor_y_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.anchor_y_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+
 ## anchorZ {#anchorZ}
 
 Append a Z-axis anchor command to the 3d node.
@@ -389,6 +591,51 @@ auto result = node3d.anchor_z(easing, start_time, end_time, start_anchor_z, end_
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis anchor command to the 3d node.
+
+## anchorZEasingAt {#anchorZEasingAt}
+
+Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.anchorZEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.AnchorZEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.anchorZEasingAt(time);
+```
+
+```python [Python]
+result = node3d.anchor_z_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.AnchorZEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.anchor_z_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.anchor_z_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
 
 ## clearAllCommands {#clearAllCommands}
 
@@ -846,6 +1093,51 @@ auto result = node3d.flip_h(start_time, end_time);
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle horizontal flipping on to the 3d node.
 
+## flipHEasingAt {#flipHEasingAt}
+
+Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.flipHEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.FlipHEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.flipHEasingAt(time);
+```
+
+```python [Python]
+result = node3d.flip_h_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.FlipHEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.flip_h_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.flip_h_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+
 ## flipV {#flipV}
 
 Toggle vertical flipping on to the 3d node.
@@ -896,6 +1188,51 @@ auto result = node3d.flip_v(start_time, end_time);
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle vertical flipping on to the 3d node.
+
+## flipVEasingAt {#flipVEasingAt}
+
+Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.flipVEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.FlipVEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.flipVEasingAt(time);
+```
+
+```python [Python]
+result = node3d.flip_v_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.FlipVEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.flip_v_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.flip_v_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
 
 ## info {#info}
 
@@ -1053,6 +1390,51 @@ auto result = node3d.move(easing, start_time, end_time, start_position, end_posi
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a move command to the 3d node.
 
+## moveEasingAt {#moveEasingAt}
+
+Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.moveEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.MoveEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.moveEasingAt(time);
+```
+
+```python [Python]
+result = node3d.move_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.MoveEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.move_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.move_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+
 ## moveX {#moveX}
 
 Append a horizontal move command to the 3d node.
@@ -1111,6 +1493,51 @@ auto result = node3d.move_x(easing, start_time, end_time, start_x, end_x);
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a horizontal move command to the 3d node.
+
+## moveXEasingAt {#moveXEasingAt}
+
+Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.moveXEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.MoveXEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.moveXEasingAt(time);
+```
+
+```python [Python]
+result = node3d.move_x_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.MoveXEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.move_x_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.move_x_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
 
 ## moveY {#moveY}
 
@@ -1171,6 +1598,51 @@ auto result = node3d.move_y(easing, start_time, end_time, start_y, end_y);
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a vertical move command to the 3d node.
 
+## moveYEasingAt {#moveYEasingAt}
+
+Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.moveYEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.MoveYEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.moveYEasingAt(time);
+```
+
+```python [Python]
+result = node3d.move_y_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.MoveYEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.move_y_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.move_y_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+
 ## moveZ {#moveZ}
 
 Append a Z-axis move command to the 3d node.
@@ -1229,6 +1701,51 @@ auto result = node3d.move_z(easing, start_time, end_time, start_z, end_z);
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis move command to the 3d node.
+
+## moveZEasingAt {#moveZEasingAt}
+
+Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.moveZEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.MoveZEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.moveZEasingAt(time);
+```
+
+```python [Python]
+result = node3d.move_z_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.MoveZEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.move_z_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.move_z_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
 
 ## orientation {#orientation}
 
@@ -1353,6 +1870,51 @@ auto result = node3d.orientation_at(time);
 
 **Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Sample the 3d node's orientation quaternion at a time.
 
+## orientationEasingAt {#orientationEasingAt}
+
+Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.orientationEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.OrientationEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.orientationEasingAt(time);
+```
+
+```python [Python]
+result = node3d.orientation_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.OrientationEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.orientation_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.orientation_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+
 ## parameter {#parameter}
 
 Append a parameter command to the 3d node.
@@ -1412,6 +1974,51 @@ auto result = node3d.parameter(easing, start_time, end_time, parameter);
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a parameter command to the 3d node.
+
+## parameterEasingAt {#parameterEasingAt}
+
+Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.parameterEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.ParameterEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.parameterEasingAt(time);
+```
+
+```python [Python]
+result = node3d.parameter_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.ParameterEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.parameter_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.parameter_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
 
 ## positionAt {#positionAt}
 
@@ -1517,6 +2124,51 @@ auto result = node3d.rotate(easing, start_time, end_time, start_rotation, end_ro
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a rotation command to the 3d node.
 
+## rotateEasingAt {#rotateEasingAt}
+
+Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.rotateEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.RotateEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.rotateEasingAt(time);
+```
+
+```python [Python]
+result = node3d.rotate_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.RotateEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.rotate_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.rotate_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+
 ## rotateX {#rotateX}
 
 Append an X-axis rotation command to the 3d node.
@@ -1575,6 +2227,51 @@ auto result = node3d.rotate_x(easing, start_time, end_time, start_rotation_x, en
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis rotation command to the 3d node.
+
+## rotateXEasingAt {#rotateXEasingAt}
+
+Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.rotateXEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.RotateXEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.rotateXEasingAt(time);
+```
+
+```python [Python]
+result = node3d.rotate_x_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.RotateXEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.rotate_x_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.rotate_x_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
 
 ## rotateY {#rotateY}
 
@@ -1635,6 +2332,51 @@ auto result = node3d.rotate_y(easing, start_time, end_time, start_rotation_y, en
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis rotation command to the 3d node.
 
+## rotateYEasingAt {#rotateYEasingAt}
+
+Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.rotateYEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.RotateYEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.rotateYEasingAt(time);
+```
+
+```python [Python]
+result = node3d.rotate_y_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.RotateYEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.rotate_y_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.rotate_y_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+
 ## rotateZ {#rotateZ}
 
 Append a Z-axis rotation command to the 3d node.
@@ -1693,6 +2435,51 @@ auto result = node3d.rotate_z(easing, start_time, end_time, start_rotation_z, en
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis rotation command to the 3d node.
+
+## rotateZEasingAt {#rotateZEasingAt}
+
+Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.rotateZEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.RotateZEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.rotateZEasingAt(time);
+```
+
+```python [Python]
+result = node3d.rotate_z_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.RotateZEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.rotate_z_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.rotate_z_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
 
 ## rotationAt {#rotationAt}
 
@@ -1843,6 +2630,51 @@ auto result = node3d.scale_at(time);
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's local scale at a time.
 
+## scaleEasingAt {#scaleEasingAt}
+
+Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.scaleEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.ScaleEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.scaleEasingAt(time);
+```
+
+```python [Python]
+result = node3d.scale_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.ScaleEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.scale_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.scale_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+
 ## scaleVec {#scaleVec}
 
 Append a per-axis scale command to the 3d node.
@@ -1901,6 +2733,51 @@ auto result = node3d.scale_vec(easing, start_time, end_time, start_scale, end_sc
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a per-axis scale command to the 3d node.
+
+## scaleVecEasingAt {#scaleVecEasingAt}
+
+Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.scaleVecEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.ScaleVecEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.scaleVecEasingAt(time);
+```
+
+```python [Python]
+result = node3d.scale_vec_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.ScaleVecEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.scale_vec_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.scale_vec_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
 
 ## scaleX {#scaleX}
 
@@ -1961,6 +2838,51 @@ auto result = node3d.scale_x(easing, start_time, end_time, start_scale_x, end_sc
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis scale command to the 3d node.
 
+## scaleXEasingAt {#scaleXEasingAt}
+
+Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.scaleXEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.ScaleXEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.scaleXEasingAt(time);
+```
+
+```python [Python]
+result = node3d.scale_x_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.ScaleXEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.scale_x_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.scale_x_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+
 ## scaleY {#scaleY}
 
 Append a Y-axis scale command to the 3d node.
@@ -2020,6 +2942,51 @@ auto result = node3d.scale_y(easing, start_time, end_time, start_scale_y, end_sc
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis scale command to the 3d node.
 
+## scaleYEasingAt {#scaleYEasingAt}
+
+Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.scaleYEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.ScaleYEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.scaleYEasingAt(time);
+```
+
+```python [Python]
+result = node3d.scale_y_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.ScaleYEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.scale_y_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.scale_y_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+
 ## scaleZ {#scaleZ}
 
 Append a Z-axis scale command to the 3d node.
@@ -2078,6 +3045,51 @@ auto result = node3d.scale_z(easing, start_time, end_time, start_scale_z, end_sc
 | `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis scale command to the 3d node.
+
+## scaleZEasingAt {#scaleZEasingAt}
+
+Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await node3d.scaleZEasingAt(time);
+```
+
+```csharp [C#]
+var result = node3d.ScaleZEasingAt(time);
+```
+
+```java [Java]
+var result = node3d.scaleZEasingAt(time);
+```
+
+```python [Python]
+result = node3d.scale_z_easing_at(time)
+```
+
+```go [Go]
+result, _, err := node3d.ScaleZEasingAt(ctx, options.Object3dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = node3d.scale_z_easing_at(Object3dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = node3d.scale_z_easing_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object3dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
 
 ## setName {#setName}
 

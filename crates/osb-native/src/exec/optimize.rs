@@ -60,15 +60,45 @@ pub(super) fn keyframes_result(keys: Vec<osb_runtime::animations::Keyframe<Vec<f
     to_json(&osb_api::KeyframesResult { keyframes })
 }
 
+fn bake_keyframe_request_easings(
+    keyframes: Vec<osb_runtime::animations::Keyframe<Vec<f64>>>,
+    bake: Option<&osb_api::EasingBake>,
+    fallback_step: Option<f64>,
+) -> Vec<osb_runtime::animations::Keyframe<Vec<f64>>> {
+    let Some(config) = bake.and_then(|config| config.to_runtime()) else {
+        return keyframes;
+    };
+    let step = config
+        .time_step
+        .or(fallback_step)
+        .unwrap_or(osb_runtime::storyboarding::DEFAULT_EASING_STEP);
+    osb_runtime::storyboarding::bake_keyframe_easings(
+        keyframes,
+        config.named,
+        &config.named_easings,
+        step,
+        config.decimals,
+    )
+}
+
 pub(super) fn reduce_keyframes_op(value: &Value) -> String {
     let request: osb_api::OptimizeReduceKeyframesRequest = match parse_request(value) {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let sampling = request.sampling.unwrap_or_default().to_runtime();
-    keyframes_result(osb_runtime::command_reduce::reduce_keyframes(
+    let sampling_wire = request.sampling.clone().unwrap_or_default();
+    let bake = request
+        .easing_bake
+        .as_ref()
+        .or(sampling_wire.easing_bake.as_ref());
+    let keys = bake_keyframe_request_easings(
         wire_keyframes(request.keyframes),
-        &sampling,
+        bake,
+        sampling_wire.time_step,
+    );
+    let sampling = sampling_wire.to_runtime();
+    keyframes_result(osb_runtime::command_reduce::reduce_keyframes(
+        keys, &sampling,
     ))
 }
 
@@ -77,8 +107,13 @@ pub(super) fn smooth_keyframes_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    keyframes_result(osb_runtime::command_reduce::smooth_keyframes(
+    let keys = bake_keyframe_request_easings(
         wire_keyframes(request.keyframes),
+        request.easing_bake.as_ref(),
+        None,
+    );
+    keyframes_result(osb_runtime::command_reduce::smooth_keyframes(
+        keys,
         &request.smoothing.unwrap_or_default(),
     ))
 }
@@ -88,13 +123,29 @@ pub(super) fn reduce_commands_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let sampling = request.sampling.unwrap_or_default();
+    let mut sampling = request.sampling.clone().unwrap_or_default();
+    if let Some(bake) = request.easing_bake.clone() {
+        sampling.easing_bake = Some(bake);
+    }
     let mut storyboard = request.storyboard.to_runtime();
-    let stats = osb_runtime::command_reduce::reduce_storyboard_commands(
+    let mut stats = osb_runtime::command_reduce::reduce_storyboard_commands(
         &mut storyboard,
         &sampling.to_runtime(request.time_step),
         sampling.finest_time_step(request.time_step),
     );
+    let generate = osb_api::GenerateOptions {
+        time_step: request.time_step,
+        sampling: Some(sampling.clone()),
+        ..Default::default()
+    };
+    crate::generate::apply_easing_bake_to_storyboard(&mut storyboard, &sampling, &generate);
+    let mut commands_after = 0;
+    for (_, layer) in storyboard.layer_handles() {
+        for sprite in layer.sprites() {
+            commands_after += sprite.command_count();
+        }
+    }
+    stats.commands_after = commands_after;
     to_json(&osb_api::OptimizeReduceCommandsResult {
         storyboard: osb_api::Storyboard::from(&storyboard),
         commands_before: stats.commands_before,

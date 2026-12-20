@@ -167,7 +167,7 @@ export abstract class Optimize {
      * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
      *
      * @param storyboard The storyboard model.
-     * @param options The remaining options (`sampling`, `timeStep`).
+     * @param options The remaining options (`easingBake`, `sampling`, `timeStep`).
      *
      * @returns The reduced storyboard and counts
      */
@@ -213,7 +213,7 @@ export abstract class Optimize {
      * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
      *
      * @param keyframes The keyframes (any number of value components).
-     * @param options The remaining options (`sampling`).
+     * @param options The remaining options (`easingBake`, `sampling`).
      *
      * @returns The reduced keyframes
      */
@@ -259,7 +259,7 @@ export abstract class Optimize {
      * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
      *
      * @param keyframes The keyframes (any number of value components).
-     * @param options The remaining options (`smoothing`).
+     * @param options The remaining options (`easingBake`, `smoothing`).
      *
      * @returns The smoothed keyframes
      */

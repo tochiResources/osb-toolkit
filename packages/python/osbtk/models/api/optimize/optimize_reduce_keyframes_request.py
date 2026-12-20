@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.keyframe.channel_keyframe import ChannelKeyframe
+from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.optimize.keyframe_sampling import KeyframeSampling
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,9 +33,10 @@ class OptimizeReduceKeyframesRequest(BaseModel):
     """
     `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
     """ # noqa: E501
+    easing_bake: Optional[EasingBake] = Field(default=None, description="Converts selected easings into sampled linear keyframes (disabled by default).", alias="easingBake")
     keyframes: List[ChannelKeyframe] = Field(description="The keyframes (any number of value components).")
     sampling: Optional[KeyframeSampling] = Field(default=None, description="How they are reduced.")
-    __properties: ClassVar[List[str]] = ["keyframes", "sampling"]
+    __properties: ClassVar[List[str]] = ["easingBake", "keyframes", "sampling"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +87,9 @@ class OptimizeReduceKeyframesRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of easing_bake
+        if self.easing_bake:
+            _dict['easingBake'] = self.easing_bake.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in keyframes (list)
         _items = []
         if self.keyframes:
@@ -94,6 +99,11 @@ class OptimizeReduceKeyframesRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of sampling
         if self.sampling:
             _dict['sampling'] = self.sampling.to_dict()
+        # set to None if easing_bake (nullable) is None
+        # and model_fields_set contains the field
+        if self.easing_bake is None and "easing_bake" in self.model_fields_set:
+            _dict['easingBake'] = None
+
         # set to None if sampling (nullable) is None
         # and model_fields_set contains the field
         if self.sampling is None and "sampling" in self.model_fields_set:
@@ -111,6 +121,7 @@ class OptimizeReduceKeyframesRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "easingBake": EasingBake.from_dict(obj["easingBake"]) if obj.get("easingBake") is not None else None,
             "keyframes": [ChannelKeyframe.from_dict(_item) for _item in obj["keyframes"]] if obj.get("keyframes") is not None else None,
             "sampling": KeyframeSampling.from_dict(obj["sampling"]) if obj.get("sampling") is not None else None
         })

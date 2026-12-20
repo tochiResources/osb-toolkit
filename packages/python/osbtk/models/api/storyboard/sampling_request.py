@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.storyboard.color_sampling import ColorSampling
 from osbtk.models.storyboard.command_sampling import CommandSampling
+from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.storyboard.fade_sampling import FadeSampling
 from osbtk.models.storyboard.motion_smoothing import MotionSmoothing
 from osbtk.models.storyboard.move_sampling import MoveSampling
@@ -42,6 +43,7 @@ class SamplingRequest(BaseModel):
     algorithm: Optional[SamplingAlgorithm] = Field(default=None, description="The default reduction algorithm for every kind.")
     color: Optional[ColorSampling] = Field(default=None, description="`color` sampling.")
     decimals: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The default decimal places for every kind.")
+    easing_bake: Optional[EasingBake] = Field(default=None, description="Converts selected easings into sampled linear commands (disabled by default).", alias="easingBake")
     end_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The default end threshold (ms before the last keyframe kept as sampled).", alias="endThreshold")
     fade: Optional[FadeSampling] = Field(default=None, description="`fade` sampling.")
     move: Optional[MoveSampling] = Field(default=None, description="`move` sampling.")
@@ -55,7 +57,7 @@ class SamplingRequest(BaseModel):
     start_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The default start threshold (ms from the first keyframe kept as sampled).", alias="startThreshold")
     threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The default start and end threshold (ms kept as sampled) for every kind.")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The default sample step in milliseconds for every kind.", alias="timeStep")
-    __properties: ClassVar[List[str]] = ["algorithm", "color", "decimals", "endThreshold", "fade", "move", "moveX", "moveY", "rotate", "sampling", "scale", "scaleVec", "smoothing", "startThreshold", "threshold", "timeStep"]
+    __properties: ClassVar[List[str]] = ["algorithm", "color", "decimals", "easingBake", "endThreshold", "fade", "move", "moveX", "moveY", "rotate", "sampling", "scale", "scaleVec", "smoothing", "startThreshold", "threshold", "timeStep"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -99,6 +101,9 @@ class SamplingRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of color
         if self.color:
             _dict['color'] = self.color.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of easing_bake
+        if self.easing_bake:
+            _dict['easingBake'] = self.easing_bake.to_dict()
         # override the default output from pydantic by calling `to_dict()` of fade
         if self.fade:
             _dict['fade'] = self.fade.to_dict()
@@ -140,6 +145,11 @@ class SamplingRequest(BaseModel):
         # and model_fields_set contains the field
         if self.decimals is None and "decimals" in self.model_fields_set:
             _dict['decimals'] = None
+
+        # set to None if easing_bake (nullable) is None
+        # and model_fields_set contains the field
+        if self.easing_bake is None and "easing_bake" in self.model_fields_set:
+            _dict['easingBake'] = None
 
         # set to None if end_threshold (nullable) is None
         # and model_fields_set contains the field
@@ -221,6 +231,7 @@ class SamplingRequest(BaseModel):
             "algorithm": obj.get("algorithm"),
             "color": ColorSampling.from_dict(obj["color"]) if obj.get("color") is not None else None,
             "decimals": obj.get("decimals"),
+            "easingBake": EasingBake.from_dict(obj["easingBake"]) if obj.get("easingBake") is not None else None,
             "endThreshold": obj.get("endThreshold"),
             "fade": FadeSampling.from_dict(obj["fade"]) if obj.get("fade") is not None else None,
             "move": MoveSampling.from_dict(obj["move"]) if obj.get("move") is not None else None,

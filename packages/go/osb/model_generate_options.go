@@ -19,6 +19,8 @@ var _ MappedNullable = &GenerateOptions{}
 
 // GenerateOptions Options for `Generator.generate` and `Generator.generateScene`.
 type GenerateOptions struct {
+	// Converts selected easings into sampled linear commands (disabled by default).
+	EasingBake NullableEasingBake `json:"easingBake,omitempty"`
 	// Easing intensities applied to the generated commands.
 	EasingIntensities []EasingIntensity `json:"easingIntensities,omitempty"`
 	// What to drop (nothing when absent).
@@ -50,6 +52,49 @@ func NewGenerateOptions() *GenerateOptions {
 func NewGenerateOptionsWithDefaults() *GenerateOptions {
 	this := GenerateOptions{}
 	return &this
+}
+
+// GetEasingBake returns the EasingBake field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GenerateOptions) GetEasingBake() EasingBake {
+	if o == nil || IsNil(o.EasingBake.Get()) {
+		var ret EasingBake
+		return ret
+	}
+	return *o.EasingBake.Get()
+}
+
+// GetEasingBakeOk returns a tuple with the EasingBake field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GenerateOptions) GetEasingBakeOk() (*EasingBake, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EasingBake.Get(), o.EasingBake.IsSet()
+}
+
+// HasEasingBake returns a boolean if a field has been set.
+func (o *GenerateOptions) HasEasingBake() bool {
+	if o != nil && o.EasingBake.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEasingBake gets a reference to the given NullableEasingBake and assigns it to the EasingBake field.
+func (o *GenerateOptions) SetEasingBake(v EasingBake) {
+	o.EasingBake.Set(&v)
+}
+
+// SetEasingBakeNil sets the value for EasingBake to be an explicit nil
+func (o *GenerateOptions) SetEasingBakeNil() {
+	o.EasingBake.Set(nil)
+}
+
+// UnsetEasingBake ensures that no value is present for EasingBake, not even an explicit nil
+func (o *GenerateOptions) UnsetEasingBake() {
+	o.EasingBake.Unset()
 }
 
 // GetEasingIntensities returns the EasingIntensities field value if set, zero value otherwise.
@@ -330,6 +375,9 @@ func (o GenerateOptions) MarshalJSON() ([]byte, error) {
 
 func (o GenerateOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.EasingBake.IsSet() {
+		toSerialize["easingBake"] = o.EasingBake.Get()
+	}
 	if !IsNil(o.EasingIntensities) {
 		toSerialize["easingIntensities"] = o.EasingIntensities
 	}

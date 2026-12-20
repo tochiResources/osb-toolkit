@@ -220,6 +220,7 @@ inline std::string request_json(const GenerateOptionsCreateOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.easing_intensities) add("easingIntensities", json(*value.easing_intensities));
     if (value.exclude) add("exclude", json(*value.exclude));
     if (value.include) add("include", json(*value.include));
@@ -1839,6 +1840,7 @@ inline std::string request_json(const SamplingColorOptions& value) {
     };
     if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
     if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
     if (value.sampling) add("sampling", json(*value.sampling));
     if (value.smoothing) add("smoothing", json(*value.smoothing));
@@ -1860,6 +1862,7 @@ inline std::string request_json(const SamplingFadeOptions& value) {
     };
     if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
     if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
     if (value.sampling) add("sampling", json(*value.sampling));
     if (value.smoothing) add("smoothing", json(*value.smoothing));
@@ -1881,6 +1884,7 @@ inline std::string request_json(const SamplingMoveOptions& value) {
     };
     if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
     if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
     if (value.sampling) add("sampling", json(*value.sampling));
     if (value.smoothing) add("smoothing", json(*value.smoothing));
@@ -1902,6 +1906,7 @@ inline std::string request_json(const SamplingMoveXOptions& value) {
     };
     if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
     if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
     if (value.sampling) add("sampling", json(*value.sampling));
     if (value.smoothing) add("smoothing", json(*value.smoothing));
@@ -1923,6 +1928,7 @@ inline std::string request_json(const SamplingMoveYOptions& value) {
     };
     if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
     if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
     if (value.sampling) add("sampling", json(*value.sampling));
     if (value.smoothing) add("smoothing", json(*value.smoothing));
@@ -1945,6 +1951,7 @@ inline std::string request_json(const SamplingOptions& value) {
     if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
     if (value.color) add("color", json(*value.color));
     if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
     if (value.fade) add("fade", json(*value.fade));
     if (value.move) add("move", json(*value.move));
@@ -1972,6 +1979,7 @@ inline std::string request_json(const SamplingRotateOptions& value) {
     };
     if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
     if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
     if (value.sampling) add("sampling", json(*value.sampling));
     if (value.smoothing) add("smoothing", json(*value.smoothing));
@@ -1993,6 +2001,7 @@ inline std::string request_json(const SamplingScaleOptions& value) {
     };
     if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
     if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
     if (value.sampling) add("sampling", json(*value.sampling));
     if (value.smoothing) add("smoothing", json(*value.smoothing));
@@ -2014,6 +2023,7 @@ inline std::string request_json(const SamplingScaleVecOptions& value) {
     };
     if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
     if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.easing_bake) add("easingBake", json(*value.easing_bake));
     if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
     if (value.sampling) add("sampling", json(*value.sampling));
     if (value.smoothing) add("smoothing", json(*value.smoothing));

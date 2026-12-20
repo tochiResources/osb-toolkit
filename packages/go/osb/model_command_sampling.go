@@ -25,6 +25,8 @@ type CommandSampling struct {
 	Color NullableColorSampling `json:"color,omitempty"`
 	// The default decimal places for every kind (default `3`).
 	Decimals NullableInt32 `json:"decimals,omitempty"`
+	// Converts selected easings into sampled linear commands (disabled by default).
+	EasingBake NullableEasingBake `json:"easingBake,omitempty"`
 	// The default end threshold (ms before the last keyframe kept as sampled).
 	EndThreshold NullableFloat64 `json:"endThreshold,omitempty"`
 	// `fade` sampling.
@@ -195,6 +197,49 @@ func (o *CommandSampling) SetDecimalsNil() {
 // UnsetDecimals ensures that no value is present for Decimals, not even an explicit nil
 func (o *CommandSampling) UnsetDecimals() {
 	o.Decimals.Unset()
+}
+
+// GetEasingBake returns the EasingBake field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CommandSampling) GetEasingBake() EasingBake {
+	if o == nil || IsNil(o.EasingBake.Get()) {
+		var ret EasingBake
+		return ret
+	}
+	return *o.EasingBake.Get()
+}
+
+// GetEasingBakeOk returns a tuple with the EasingBake field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CommandSampling) GetEasingBakeOk() (*EasingBake, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EasingBake.Get(), o.EasingBake.IsSet()
+}
+
+// HasEasingBake returns a boolean if a field has been set.
+func (o *CommandSampling) HasEasingBake() bool {
+	if o != nil && o.EasingBake.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEasingBake gets a reference to the given NullableEasingBake and assigns it to the EasingBake field.
+func (o *CommandSampling) SetEasingBake(v EasingBake) {
+	o.EasingBake.Set(&v)
+}
+
+// SetEasingBakeNil sets the value for EasingBake to be an explicit nil
+func (o *CommandSampling) SetEasingBakeNil() {
+	o.EasingBake.Set(nil)
+}
+
+// UnsetEasingBake ensures that no value is present for EasingBake, not even an explicit nil
+func (o *CommandSampling) UnsetEasingBake() {
+	o.EasingBake.Unset()
 }
 
 // GetEndThreshold returns the EndThreshold field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -731,6 +776,9 @@ func (o CommandSampling) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Decimals.IsSet() {
 		toSerialize["decimals"] = o.Decimals.Get()
+	}
+	if o.EasingBake.IsSet() {
+		toSerialize["easingBake"] = o.EasingBake.Get()
 	}
 	if o.EndThreshold.IsSet() {
 		toSerialize["endThreshold"] = o.EndThreshold.Get()

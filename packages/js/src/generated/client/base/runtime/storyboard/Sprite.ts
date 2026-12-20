@@ -41,6 +41,76 @@ export abstract class Sprite implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async additiveEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async additiveEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async additiveEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`additiveEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.additiveEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async anchorEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async anchorEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async anchorEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`anchorEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.anchorEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
      * Remove all commands from the sprite and report whether any were cleared.
      *
      * @returns Whether any commands were cleared
@@ -138,6 +208,76 @@ export abstract class Sprite implements Disposable {
                   throw new TypeError(`clearCommands: unsupported arguments`);
               })();
         return (await this.api.clearCommands({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async colorEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async colorEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async colorEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`colorEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.colorEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async colorHsbEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async colorHsbEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async colorHsbEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`colorHsbEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.colorHsbEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
     }
 
     /**
@@ -259,6 +399,111 @@ export abstract class Sprite implements Disposable {
     }
 
     /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async fadeEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async fadeEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async fadeEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`fadeEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.fadeEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async flipHEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async flipHEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async flipHEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`flipHEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.flipHEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async flipVEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async flipVEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async flipVEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`flipVEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.flipVEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
      * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
      * @param time The sample time in milliseconds.
@@ -348,6 +593,251 @@ export abstract class Sprite implements Disposable {
                   throw new TypeError(`isActive: unsupported arguments`);
               })();
         return (await this.api.isActive({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async moveEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async moveEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async moveEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`moveEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.moveEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async moveXEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async moveXEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async moveXEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`moveXEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.moveXEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async moveYEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async moveYEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async moveYEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`moveYEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.moveYEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async parameterEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async parameterEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async parameterEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`parameterEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.parameterEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async rotateEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async rotateEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async rotateEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`rotateEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.rotateEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async scaleEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async scaleEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async scaleEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`scaleEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.scaleEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async scaleVecEasingAt(time: number): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async scaleVecEasingAt(options: SpriteTimeOptions): Promise<number>;
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The eased normalized progress at the requested time
+     */
+    async scaleVecEasingAt(...args: unknown[]): Promise<number> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`scaleVecEasingAt: unsupported arguments`);
+              })();
+        return (await this.api.scaleVecEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
     }
 
     /**

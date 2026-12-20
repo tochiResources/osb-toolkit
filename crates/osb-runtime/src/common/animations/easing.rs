@@ -156,6 +156,110 @@ impl CubicBezierEasing {
         // Cubic Bezier y component for P0=(0,0), P1=(x1,y1), P2=(x2,y2), P3=(1,1).
         3.0 * omu * omu * u * self.y1 + 3.0 * omu * u * u * self.y2 + u * u * u
     }
+
+    /// The exact cubic-bezier sub-curve between normalized times `t0..t1`
+    /// (for a curve without an intensity warp). Returns `None` when the curve
+    /// has an intensity warp or a flat vertical range.
+    pub fn slice(self, t0: f64, t1: f64) -> Option<CubicBezierEasing> {
+        let t0 = t0.clamp(0.0, 1.0);
+        let t1 = t1.clamp(0.0, 1.0);
+        if t1 <= t0 + 1e-12 {
+            return None;
+        }
+        if (self.intensity - 1.0).abs() > 1e-12 {
+            // With a warped time curve the slice is no longer an exact single
+            // cubic bezier in normalized time. Fit one closely so the cut stays
+            // one command while keeping the motion shape.
+            let f0 = self.apply(t0);
+            let f1 = self.apply(t1);
+            let height = f1 - f0;
+            if height.abs() <= 1e-12 {
+                return None;
+            }
+            let samples = 24usize;
+            let mut best: Option<(f64, f64, f64, f64)> = None;
+            for intensity in [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 4.0] {
+                let mut a = 0.0;
+                let mut b = 0.0;
+                let mut c = 0.0;
+                let mut d = 0.0;
+                let mut e = 0.0;
+                for i in 0..=samples {
+                    let s = i as f64 / samples as f64;
+                    let time = t0 + (t1 - t0) * s;
+                    let target = (self.apply(time) - f0) / height;
+                    let u = crate::common::animations::intensity_time(s, intensity);
+                    let v = 1.0 - u;
+                    let b1 = 3.0 * v * v * u;
+                    let b2 = 3.0 * v * u * u;
+                    let rest = target - u * u * u;
+                    a += b1 * b1;
+                    b += b1 * b2;
+                    c += b2 * b2;
+                    d += b1 * rest;
+                    e += b2 * rest;
+                }
+                let det = a * c - b * b;
+                if det.abs() <= 1e-12 {
+                    continue;
+                }
+                let y1 = (d * c - e * b) / det;
+                let y2 = (e * a - d * b) / det;
+                let mut error = 0.0;
+                for i in 0..=samples {
+                    let s = i as f64 / samples as f64;
+                    let time = t0 + (t1 - t0) * s;
+                    let target = (self.apply(time) - f0) / height;
+                    let u = crate::common::animations::intensity_time(s, intensity);
+                    let v = 1.0 - u;
+                    let fit = 3.0 * v * v * u * y1 + 3.0 * v * u * u * y2 + u * u * u;
+                    error += (fit - target).powi(2);
+                }
+                if best.is_none_or(|(best_error, _, _, _)| error < best_error) {
+                    best = Some((error, y1, y2, intensity));
+                }
+            }
+            let (_, y1, y2, intensity) = best?;
+            return Some(CubicBezierEasing::with_intensity(
+                self.x1, y1, self.x2, y2, intensity,
+            ));
+        }
+        let point = |u: f64| {
+            (
+                bezier_axis(self.x1, self.x2, u),
+                bezier_axis(self.y1, self.y2, u),
+            )
+        };
+        let derivative = |u: f64| {
+            let v = 1.0 - u;
+            let dx = 3.0 * v * v * self.x1
+                + 6.0 * v * u * (self.x2 - self.x1)
+                + 3.0 * u * u * (1.0 - self.x2);
+            let dy = 3.0 * v * v * self.y1
+                + 6.0 * v * u * (self.y2 - self.y1)
+                + 3.0 * u * u * (1.0 - self.y2);
+            (dx, dy)
+        };
+        let (sx0, sy0) = point(t0);
+        let (sx1, sy1) = point(t1);
+        let (dx0, dy0) = derivative(t0);
+        let (dx1, dy1) = derivative(t1);
+        let du = t1 - t0;
+        let (q1x, q1y) = (sx0 + du / 3.0 * dx0, sy0 + du / 3.0 * dy0);
+        let (q2x, q2y) = (sx1 - du / 3.0 * dx1, sy1 - du / 3.0 * dy1);
+        let width = sx1 - sx0;
+        let height = sy1 - sy0;
+        if height.abs() <= 1e-12 {
+            return None;
+        }
+        let width = if width.abs() <= 1e-12 { 1.0 } else { width };
+        Some(CubicBezierEasing::new(
+            (q1x - sx0) / width,
+            (q1y - sy0) / height,
+            (q2x - sx0) / width,
+            (q2y - sy0) / height,
+        ))
+    }
 }
 
 impl From<[f64; 4]> for CubicBezierEasing {
@@ -390,6 +494,12 @@ pub fn cubic_bezier(x1: f64, y1: f64, x2: f64, y2: f64, t: f64) -> f64 {
     if t >= 1.0 {
         return 1.0;
     }
+    let u = bezier_u(x1, x2, t);
+    bezier_axis(y1, y2, u)
+}
+
+/// Solves the x-axis cubic `X(u) = t` for the curve parameter `u`.
+fn bezier_u(x1: f64, x2: f64, t: f64) -> f64 {
     let mut u = t;
     for _ in 0..12 {
         let error = bezier_axis(x1, x2, u) - t;
@@ -404,7 +514,7 @@ pub fn cubic_bezier(x1: f64, y1: f64, x2: f64, y2: f64, t: f64) -> f64 {
         }
         u = next;
     }
-    bezier_axis(y1, y2, u)
+    u
 }
 
 fn bezier_axis(a: f64, b: f64, u: f64) -> f64 {

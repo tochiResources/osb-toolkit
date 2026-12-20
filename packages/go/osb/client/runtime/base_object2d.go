@@ -176,6 +176,21 @@ func (c *object2dBase) ColorAt(ctx context.Context, options osbClient.Object2dTi
 	return &result, resp, nil
 }
 
+// ColorEasingAt: Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 2D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active color command on the Object2d at a time.
+func (c *object2dBase) ColorEasingAt(ctx context.Context, options osbClient.Object2dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject2dTimeRequest(runtimeBindingValue[osb.Object2d](c.value), options.Time)
+	value, resp, err := c.api.ColorEasingAt(ctx).Object2dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // ColorHsb: Apply a color-HSB command to the 2D object and its descendants.
 //
 // ctx: The request context.
@@ -220,6 +235,21 @@ func (c *object2dBase) ColorHsbAt(ctx context.Context, options osbClient.Object2
 	}
 	result := value.GetValue()
 	return &result, resp, nil
+}
+
+// ColorHsbEasingAt: Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 2D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active colorHsb command on the Object2d at a time.
+func (c *object2dBase) ColorHsbEasingAt(ctx context.Context, options osbClient.Object2dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject2dTimeRequest(runtimeBindingValue[osb.Object2d](c.value), options.Time)
+	value, resp, err := c.api.ColorHsbEasingAt(ctx).Object2dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // Configure: Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
@@ -291,6 +321,21 @@ func (c *object2dBase) Fade(ctx context.Context, options osbClient.Object2dFadeO
 	}
 	_, resp, err := c.api.Fade(ctx).Object2dFadeRequest(*body).Execute()
 	return resp, err
+}
+
+// FadeEasingAt: Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 2D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active fade command on the Object2d at a time.
+func (c *object2dBase) FadeEasingAt(ctx context.Context, options osbClient.Object2dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject2dTimeRequest(runtimeBindingValue[osb.Object2d](c.value), options.Time)
+	value, resp, err := c.api.FadeEasingAt(ctx).Object2dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // GetChild: Return the child at an index of a 2D parent object, such as one unit of a text.

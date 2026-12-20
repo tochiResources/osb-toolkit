@@ -444,3 +444,171 @@ pub(crate) fn animation_configure() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn sample_configure() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.moveEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.moveEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_move_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.moveXEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.moveXEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_move_x_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.moveYEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.moveYEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_move_y_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.scaleEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.scaleEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_scale_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.scaleVecEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.scaleVecEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_scale_vec_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.rotateEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.rotateEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_rotate_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.fadeEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.fadeEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_fade_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.colorEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.colorEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_color_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.colorHsbEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.colorHsbEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_color_hsb_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.anchorEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.anchorEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_anchor_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.parameterEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.parameterEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_parameter_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.additiveEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.additiveEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_additive_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.flipHEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.flipHEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_flip_h_easing_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.flipVEasingAt",
+    tag = "Sprite",
+    operation_id = "Sprite.flipVEasingAt",
+    description = "Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The eased normalized progress at the requested time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_flip_v_easing_at() {}

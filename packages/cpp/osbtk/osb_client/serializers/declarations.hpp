@@ -51,6 +51,7 @@ inline std::string json(const Storyboard& value);
 inline std::string json(const EasingSegment& value);
 inline std::string json(const ExportSettings& value);
 inline std::string json(const FrameStatsOptions& value);
+inline std::string json(const EasingBake& value);
 inline std::string json(const EasingIntensity& value);
 inline std::string json(const GenerateFilter& value);
 inline std::string json(const CommandLoop& value);

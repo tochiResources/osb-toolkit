@@ -47,6 +47,7 @@ from osbtk.models.beatmap.control_point import ControlPoint
 from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.curve.curve_spec import CurveSpec
 from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.storyboard.easing_intensity import EasingIntensity
 from osbtk.models.easing.easing_segment import EasingSegment
 from osbtk.models.easing.easing_value import EasingValue
@@ -1686,6 +1687,8 @@ class GenerateOptionsCreateOptions:
     sampling: Optional[CommandSampling] = None
     # The sample step in milliseconds for baked objects.
     timeStep: Optional[float] = None
+    # Converts selected easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # Easing intensities, from `Generator.createEasingIntensity`.
     easingIntensities: Optional[List[EasingIntensity]] = None
     # What to drop, from `Generator.createGenerateFilter`.
@@ -4115,6 +4118,8 @@ class OptimizeReduceCommandsOptions:
 commands with the generate sampling (per kind; loops and triggers kept)."""
     # The storyboard model.
     storyboard: Storyboard
+    # Converts selected easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # The per-kind sampling (the generate defaults when absent).
     sampling: Optional[CommandSampling] = None
     # The sample step in milliseconds when the sampling sets none (default `16`).
@@ -4125,6 +4130,8 @@ class OptimizeReduceKeyframesOptions:
     """`Optimize.reduceKeyframes`: simplify a keyframe list on its own."""
     # The keyframes (any number of value components).
     keyframes: List[ChannelKeyframe]
+    # Converts selected easings into sampled linear keyframes (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # How they are reduced.
     sampling: Optional[KeyframeSampling] = None
 
@@ -4144,6 +4151,8 @@ class OptimizeSmoothKeyframesOptions:
 reducing it."""
     # The keyframes (any number of value components).
     keyframes: List[ChannelKeyframe]
+    # Converts selected easings into sampled linear keyframes (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # The One Euro filter settings (defaults when absent).
     smoothing: Optional[MotionSmoothing] = None
 
@@ -4487,6 +4496,8 @@ class SamplingColorOptions:
     timeStep: Optional[float] = None
     # Decimal places each value is rounded to.
     decimals: Optional[int] = None
+    # Converts easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # Milliseconds before the last keyframe kept as sampled (not reduced).
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
@@ -4511,6 +4522,8 @@ class SamplingFadeOptions:
     timeStep: Optional[float] = None
     # Decimal places each value is rounded to.
     decimals: Optional[int] = None
+    # Converts easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # Milliseconds before the last keyframe kept as sampled (not reduced).
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
@@ -4535,6 +4548,8 @@ class SamplingMoveOptions:
     timeStep: Optional[float] = None
     # Decimal places each value is rounded to.
     decimals: Optional[int] = None
+    # Converts easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # Milliseconds before the last keyframe kept as sampled (not reduced).
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
@@ -4559,6 +4574,8 @@ class SamplingMoveXOptions:
     timeStep: Optional[float] = None
     # Decimal places each value is rounded to.
     decimals: Optional[int] = None
+    # Converts easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # Milliseconds before the last keyframe kept as sampled (not reduced).
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
@@ -4583,6 +4600,8 @@ class SamplingMoveYOptions:
     timeStep: Optional[float] = None
     # Decimal places each value is rounded to.
     decimals: Optional[int] = None
+    # Converts easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # Milliseconds before the last keyframe kept as sampled (not reduced).
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
@@ -4607,6 +4626,8 @@ class SamplingOptions:
     color: Optional[ColorSampling] = None
     # The default decimal places for every kind.
     decimals: Optional[int] = None
+    # Converts selected easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # The default end threshold (ms before the last keyframe kept as sampled).
     endThreshold: Optional[float] = None
     # `fade` sampling.
@@ -4643,6 +4664,8 @@ class SamplingRotateOptions:
     timeStep: Optional[float] = None
     # Decimal places each value is rounded to.
     decimals: Optional[int] = None
+    # Converts easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # Milliseconds before the last keyframe kept as sampled (not reduced).
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
@@ -4667,6 +4690,8 @@ class SamplingScaleOptions:
     timeStep: Optional[float] = None
     # Decimal places each value is rounded to.
     decimals: Optional[int] = None
+    # Converts easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # Milliseconds before the last keyframe kept as sampled (not reduced).
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
@@ -4691,6 +4716,8 @@ class SamplingScaleVecOptions:
     timeStep: Optional[float] = None
     # Decimal places each value is rounded to.
     decimals: Optional[int] = None
+    # Converts easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
     # Milliseconds before the last keyframe kept as sampled (not reduced).
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.

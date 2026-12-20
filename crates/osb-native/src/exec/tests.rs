@@ -1060,3 +1060,106 @@ fn sqlite_ops_round_trip_through_exec() {
         call(serde_json::json!({ "op": "Sqlite.query", "handle": handle, "sql": "SELECT 1" }));
     assert!(gone.get("error").is_some(), "{gone}");
 }
+
+#[test]
+fn standalone_reduce_ops_bake_selected_easings() {
+    let mut sb = osb_runtime::storyboarding::Storyboard::new();
+    let sprite = sb
+        .layer("Foreground")
+        .create_sprite("sb/dot.png", osb_runtime::storyboarding::OsbOrigin::Centre);
+    sprite.fade(
+        0.0,
+        1000.0,
+        0.0,
+        1.0,
+        osb_runtime::animations::OsbEasing::OutQuad,
+    );
+    let wire = osb_api::Storyboard::from(&sb);
+    let request = serde_json::json!({
+        "op": "Optimize.reduceCommands",
+        "storyboard": wire,
+        "sampling": { "easingBake": { "mode": "named", "kinds": ["fade"], "timeStep": 100 } }
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    let layer = value["storyboard"]["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|layer| layer["identifier"] == "Foreground")
+        .unwrap();
+    let commands = layer["sprites"][0]["commands"].as_array().unwrap();
+    assert!(commands.len() >= 4, "{commands:?}");
+    assert!(
+        commands.iter().all(|command| command["easing"] == "None"),
+        "{commands:?}"
+    );
+    assert_eq!(commands.first().unwrap()["startTime"], 0.0);
+    assert_eq!(commands.last().unwrap()["endTime"], 1000.0);
+
+    // Cubic-bezier commands are converted when requested, and named easings
+    // stay intact when the mode only selects cubic beziers.
+    let mut sb = osb_runtime::storyboarding::Storyboard::new();
+    let sprite = sb
+        .layer("Foreground")
+        .create_sprite("sb/dot.png", osb_runtime::storyboarding::OsbOrigin::Centre);
+    sprite.fade(
+        0.0,
+        1000.0,
+        0.0,
+        1.0,
+        osb_runtime::animations::OsbEasing::OutQuad,
+    );
+    sprite.set_last_cubic_bezier(
+        osb_runtime::storyboarding::CommandType::Fade,
+        Some(osb_runtime::animations::CubicBezierEasing::new(
+            0.42, 0.0, 0.58, 1.0,
+        )),
+    );
+    let wire = osb_api::Storyboard::from(&sb);
+    let request = serde_json::json!({
+        "op": "Optimize.reduceCommands",
+        "storyboard": wire,
+        "sampling": {
+            "fade": { "algorithm": "Raw" },
+            "easingBake": { "mode": "cubicBezier", "kinds": ["fade"], "timeStep": 100 }
+        }
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    let layer = value["storyboard"]["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|layer| layer["identifier"] == "Foreground")
+        .unwrap();
+    let commands = layer["sprites"][0]["commands"].as_array().unwrap();
+    assert!(commands.len() >= 4, "{commands:?}");
+    assert!(
+        commands.iter().all(|command| command["easing"] == "None"),
+        "{commands:?}"
+    );
+
+    // Keyframe reduction: bake a named easing before reducing, preserving the
+    // channel endpoints.
+    let request = serde_json::json!({
+        "op": "Optimize.reduceKeyframes",
+        "keyframes": [
+            { "time": 0.0, "value": [0.0], "easing": "OutQuad" },
+            { "time": 1000.0, "value": [1.0] }
+        ],
+        "sampling": { "algorithm": "DouglasPeucker", "tolerance": 0.001 },
+        "easingBake": { "mode": "named", "timeStep": 100 }
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    let keys = value["keyframes"].as_array().unwrap();
+    assert!(keys.len() >= 4, "{keys:?}");
+    assert_eq!(keys.first().unwrap()["time"], 0.0);
+    assert_eq!(keys.last().unwrap()["time"], 1000.0);
+    assert!(
+        keys.iter()
+            .all(|key| key.get("easing").and_then(Value::as_str).is_none()),
+        "{keys:?}"
+    );
+}

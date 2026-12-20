@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.ChannelKeyframe;
+import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.KeyframeSampling;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -56,6 +57,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class OptimizeReduceKeyframesRequest {
+  public static final String SERIALIZED_NAME_EASING_BAKE = "easingBake";
+  @SerializedName(SERIALIZED_NAME_EASING_BAKE)
+  @javax.annotation.Nullable
+  private EasingBake easingBake;
+
   public static final String SERIALIZED_NAME_KEYFRAMES = "keyframes";
   @SerializedName(SERIALIZED_NAME_KEYFRAMES)
   @javax.annotation.Nonnull
@@ -77,6 +83,25 @@ public class OptimizeReduceKeyframesRequest {
   public OptimizeReduceKeyframesRequest(List<ChannelKeyframe> keyframes) {
     this.keyframes = java.util.Objects.requireNonNull(keyframes, "keyframes");
   }
+
+  public OptimizeReduceKeyframesRequest easingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
+    return this;
+  }
+
+  /**
+   * Converts selected easings into sampled linear keyframes (disabled by default).
+   * @return easingBake
+   */
+  @javax.annotation.Nullable
+  public EasingBake getEasingBake() {
+    return easingBake;
+  }
+
+  public void setEasingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
+  }
+
 
   public OptimizeReduceKeyframesRequest keyframes(@javax.annotation.Nonnull List<ChannelKeyframe> keyframes) {
     this.keyframes = keyframes;
@@ -134,7 +159,8 @@ public class OptimizeReduceKeyframesRequest {
       return false;
     }
     OptimizeReduceKeyframesRequest optimizeReduceKeyframesRequest = (OptimizeReduceKeyframesRequest) o;
-    return Objects.equals(this.keyframes, optimizeReduceKeyframesRequest.keyframes) &&
+    return Objects.equals(this.easingBake, optimizeReduceKeyframesRequest.easingBake) &&
+        Objects.equals(this.keyframes, optimizeReduceKeyframesRequest.keyframes) &&
         Objects.equals(this.sampling, optimizeReduceKeyframesRequest.sampling);
   }
 
@@ -144,7 +170,7 @@ public class OptimizeReduceKeyframesRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(keyframes, sampling);
+    return Objects.hash(easingBake, keyframes, sampling);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -158,6 +184,7 @@ public class OptimizeReduceKeyframesRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OptimizeReduceKeyframesRequest {\n");
+    sb.append("    easingBake: ").append(toIndentedString(easingBake)).append("\n");
     sb.append("    keyframes: ").append(toIndentedString(keyframes)).append("\n");
     sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
     sb.append("}");
@@ -178,7 +205,7 @@ public class OptimizeReduceKeyframesRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("keyframes", "sampling"));
+    openapiFields = new HashSet<String>(Arrays.asList("easingBake", "keyframes", "sampling"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("keyframes"));
@@ -212,6 +239,10 @@ public class OptimizeReduceKeyframesRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `easingBake`
+      if (jsonObj.get("easingBake") != null && !jsonObj.get("easingBake").isJsonNull()) {
+        EasingBake.validateJsonElement(jsonObj.get("easingBake"));
+      }
       if (jsonObj.get("keyframes") != null) {
         if (!jsonObj.get("keyframes").isJsonArray()) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `keyframes` to be an array in the JSON string but got `%s`", jsonObj.get("keyframes").toString()));

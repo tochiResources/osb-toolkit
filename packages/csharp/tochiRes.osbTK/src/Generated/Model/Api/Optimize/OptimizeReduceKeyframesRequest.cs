@@ -42,9 +42,10 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="OptimizeReduceKeyframesRequest" /> class.
         /// </summary>
+        /// <param name="easingBake">Converts selected easings into sampled linear keyframes (disabled by default)..</param>
         /// <param name="keyframes">The keyframes (any number of value components). (required).</param>
         /// <param name="sampling">How they are reduced..</param>
-        public OptimizeReduceKeyframesRequest(List<ChannelKeyframe> keyframes = default, KeyframeSampling sampling = default)
+        public OptimizeReduceKeyframesRequest(EasingBake easingBake = default, List<ChannelKeyframe> keyframes = default, KeyframeSampling sampling = default)
         {
             // to ensure "keyframes" is required (not null)
             if (keyframes == null)
@@ -52,6 +53,7 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("keyframes is a required property for OptimizeReduceKeyframesRequest and cannot be null");
             }
             this.Keyframes = keyframes;
+            this.EasingBake = easingBake;
             this.Sampling = sampling;
         }
 
@@ -63,6 +65,13 @@ namespace tochiRes.osbTK.Model
         {
             this.Keyframes = Keyframes;
         }
+
+        /// <summary>
+        /// Converts selected easings into sampled linear keyframes (disabled by default).
+        /// </summary>
+        /// <value>Converts selected easings into sampled linear keyframes (disabled by default).</value>
+        [DataMember(Name = "easingBake", EmitDefaultValue = true)]
+        public EasingBake EasingBake { get; set; }
 
         /// <summary>
         /// The keyframes (any number of value components).
@@ -86,6 +95,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptimizeReduceKeyframesRequest {\n");
+            sb.Append("  EasingBake: ").Append(EasingBake).Append("\n");
             sb.Append("  Keyframes: ").Append(Keyframes).Append("\n");
             sb.Append("  Sampling: ").Append(Sampling).Append("\n");
             sb.Append("}\n");

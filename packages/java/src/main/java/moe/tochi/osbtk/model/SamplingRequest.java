@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.ColorSampling;
 import moe.tochi.osbtk.model.CommandSampling;
+import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.FadeSampling;
 import moe.tochi.osbtk.model.MotionSmoothing;
 import moe.tochi.osbtk.model.MoveSampling;
@@ -77,6 +78,11 @@ public class SamplingRequest {
   @SerializedName(SERIALIZED_NAME_DECIMALS)
   @javax.annotation.Nullable
   private Integer decimals;
+
+  public static final String SERIALIZED_NAME_EASING_BAKE = "easingBake";
+  @SerializedName(SERIALIZED_NAME_EASING_BAKE)
+  @javax.annotation.Nullable
+  private EasingBake easingBake;
 
   public static final String SERIALIZED_NAME_END_THRESHOLD = "endThreshold";
   @SerializedName(SERIALIZED_NAME_END_THRESHOLD)
@@ -201,6 +207,25 @@ public class SamplingRequest {
 
   public void setDecimals(@javax.annotation.Nullable Integer decimals) {
     this.decimals = decimals;
+  }
+
+
+  public SamplingRequest easingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
+    return this;
+  }
+
+  /**
+   * Converts selected easings into sampled linear commands (disabled by default).
+   * @return easingBake
+   */
+  @javax.annotation.Nullable
+  public EasingBake getEasingBake() {
+    return easingBake;
+  }
+
+  public void setEasingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
   }
 
 
@@ -464,6 +489,7 @@ public class SamplingRequest {
     return Objects.equals(this.algorithm, samplingRequest.algorithm) &&
         Objects.equals(this.color, samplingRequest.color) &&
         Objects.equals(this.decimals, samplingRequest.decimals) &&
+        Objects.equals(this.easingBake, samplingRequest.easingBake) &&
         Objects.equals(this.endThreshold, samplingRequest.endThreshold) &&
         Objects.equals(this.fade, samplingRequest.fade) &&
         Objects.equals(this.move, samplingRequest.move) &&
@@ -485,7 +511,7 @@ public class SamplingRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(algorithm, color, decimals, endThreshold, fade, move, moveX, moveY, rotate, sampling, scale, scaleVec, smoothing, startThreshold, threshold, timeStep);
+    return Objects.hash(algorithm, color, decimals, easingBake, endThreshold, fade, move, moveX, moveY, rotate, sampling, scale, scaleVec, smoothing, startThreshold, threshold, timeStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -502,6 +528,7 @@ public class SamplingRequest {
     sb.append("    algorithm: ").append(toIndentedString(algorithm)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    decimals: ").append(toIndentedString(decimals)).append("\n");
+    sb.append("    easingBake: ").append(toIndentedString(easingBake)).append("\n");
     sb.append("    endThreshold: ").append(toIndentedString(endThreshold)).append("\n");
     sb.append("    fade: ").append(toIndentedString(fade)).append("\n");
     sb.append("    move: ").append(toIndentedString(move)).append("\n");
@@ -533,7 +560,7 @@ public class SamplingRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "color", "decimals", "endThreshold", "fade", "move", "moveX", "moveY", "rotate", "sampling", "scale", "scaleVec", "smoothing", "startThreshold", "threshold", "timeStep"));
+    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "color", "decimals", "easingBake", "endThreshold", "fade", "move", "moveX", "moveY", "rotate", "sampling", "scale", "scaleVec", "smoothing", "startThreshold", "threshold", "timeStep"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -567,6 +594,10 @@ public class SamplingRequest {
       // validate the optional field `color`
       if (jsonObj.get("color") != null && !jsonObj.get("color").isJsonNull()) {
         ColorSampling.validateJsonElement(jsonObj.get("color"));
+      }
+      // validate the optional field `easingBake`
+      if (jsonObj.get("easingBake") != null && !jsonObj.get("easingBake").isJsonNull()) {
+        EasingBake.validateJsonElement(jsonObj.get("easingBake"));
       }
       // validate the optional field `fade`
       if (jsonObj.get("fade") != null && !jsonObj.get("fade").isJsonNull()) {

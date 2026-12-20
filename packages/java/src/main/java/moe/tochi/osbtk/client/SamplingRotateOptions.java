@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.MotionSmoothing;
 import moe.tochi.osbtk.model.RotateSampling;
 import moe.tochi.osbtk.model.SamplingAlgorithm;
@@ -18,6 +19,10 @@ public final class SamplingRotateOptions {
      * Decimal places each value is rounded to.
      */
     public final Integer decimals;
+    /**
+     * Converts easings into sampled linear commands (disabled by default).
+     */
+    public final EasingBake easingBake;
     /**
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
@@ -52,6 +57,7 @@ public final class SamplingRotateOptions {
     private SamplingRotateOptions(Builder builder) {
         this.algorithm = builder.algorithm;
         this.decimals = builder.decimals;
+        this.easingBake = builder.easingBake;
         this.endThreshold = builder.endThreshold;
         this.sampling = builder.sampling;
         this.smoothing = builder.smoothing;
@@ -67,6 +73,7 @@ public final class SamplingRotateOptions {
     public SamplingRotateOptions() {
         this.algorithm = null;
         this.decimals = null;
+        this.easingBake = null;
         this.endThreshold = null;
         this.sampling = null;
         this.smoothing = null;
@@ -82,6 +89,7 @@ public final class SamplingRotateOptions {
     public SamplingRotateOptions(SamplingAlgorithm algorithm) {
         this.algorithm = algorithm;
         this.decimals = null;
+        this.easingBake = null;
         this.endThreshold = null;
         this.sampling = null;
         this.smoothing = null;
@@ -97,6 +105,7 @@ public final class SamplingRotateOptions {
     public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance) {
         this.algorithm = algorithm;
         this.decimals = null;
+        this.easingBake = null;
         this.endThreshold = null;
         this.sampling = null;
         this.smoothing = null;
@@ -112,6 +121,7 @@ public final class SamplingRotateOptions {
     public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) {
         this.algorithm = algorithm;
         this.decimals = null;
+        this.easingBake = null;
         this.endThreshold = null;
         this.sampling = null;
         this.smoothing = null;
@@ -127,6 +137,7 @@ public final class SamplingRotateOptions {
     public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals) {
         this.algorithm = algorithm;
         this.decimals = decimals;
+        this.easingBake = null;
         this.endThreshold = null;
         this.sampling = null;
         this.smoothing = null;
@@ -139,9 +150,26 @@ public final class SamplingRotateOptions {
     /**
      * Creates options for `SamplingRotateOptions` with positional values.
      */
-    public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals, Double endThreshold) {
+    public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals, EasingBake easingBake) {
         this.algorithm = algorithm;
         this.decimals = decimals;
+        this.easingBake = easingBake;
+        this.endThreshold = null;
+        this.sampling = null;
+        this.smoothing = null;
+        this.startThreshold = null;
+        this.threshold = null;
+        this.timeStep = timeStep;
+        this.tolerance = tolerance;
+    }
+
+    /**
+     * Creates options for `SamplingRotateOptions` with positional values.
+     */
+    public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals, EasingBake easingBake, Double endThreshold) {
+        this.algorithm = algorithm;
+        this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.sampling = null;
         this.smoothing = null;
@@ -154,9 +182,10 @@ public final class SamplingRotateOptions {
     /**
      * Creates options for `SamplingRotateOptions` with positional values.
      */
-    public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals, Double endThreshold, RotateSampling sampling) {
+    public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals, EasingBake easingBake, Double endThreshold, RotateSampling sampling) {
         this.algorithm = algorithm;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.sampling = sampling;
         this.smoothing = null;
@@ -169,9 +198,10 @@ public final class SamplingRotateOptions {
     /**
      * Creates options for `SamplingRotateOptions` with positional values.
      */
-    public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals, Double endThreshold, RotateSampling sampling, MotionSmoothing smoothing) {
+    public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals, EasingBake easingBake, Double endThreshold, RotateSampling sampling, MotionSmoothing smoothing) {
         this.algorithm = algorithm;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.sampling = sampling;
         this.smoothing = smoothing;
@@ -184,9 +214,10 @@ public final class SamplingRotateOptions {
     /**
      * Creates options for `SamplingRotateOptions` with positional values.
      */
-    public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals, Double endThreshold, RotateSampling sampling, MotionSmoothing smoothing, Double startThreshold) {
+    public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals, EasingBake easingBake, Double endThreshold, RotateSampling sampling, MotionSmoothing smoothing, Double startThreshold) {
         this.algorithm = algorithm;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.sampling = sampling;
         this.smoothing = smoothing;
@@ -199,9 +230,10 @@ public final class SamplingRotateOptions {
     /**
      * Creates options for `SamplingRotateOptions` with positional values.
      */
-    public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals, Double endThreshold, RotateSampling sampling, MotionSmoothing smoothing, Double startThreshold, Double threshold) {
+    public SamplingRotateOptions(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, Integer decimals, EasingBake easingBake, Double endThreshold, RotateSampling sampling, MotionSmoothing smoothing, Double startThreshold, Double threshold) {
         this.algorithm = algorithm;
         this.decimals = decimals;
+        this.easingBake = easingBake;
         this.endThreshold = endThreshold;
         this.sampling = sampling;
         this.smoothing = smoothing;
@@ -226,6 +258,7 @@ public final class SamplingRotateOptions {
     public static final class Builder {
         private SamplingAlgorithm algorithm;
         private Integer decimals;
+        private EasingBake easingBake;
         private Double endThreshold;
         private RotateSampling sampling;
         private MotionSmoothing smoothing;
@@ -247,6 +280,14 @@ public final class SamplingRotateOptions {
          */
         public Builder decimals(Integer value) {
             this.decimals = value;
+            return this;
+        }
+
+        /**
+         * Converts easings into sampled linear commands (disabled by default).
+         */
+        public Builder easingBake(EasingBake value) {
+            this.easingBake = value;
             return this;
         }
 

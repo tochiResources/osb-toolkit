@@ -37,6 +37,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GenerateOptionsCreateRequest" /> class.
         /// </summary>
+        /// <param name="easingBake">Converts selected easings into sampled linear commands (disabled by default)..</param>
         /// <param name="easingIntensities">Easing intensities, from &#x60;Generator.createEasingIntensity&#x60;..</param>
         /// <param name="exclude">What to drop, from &#x60;Generator.createGenerateFilter&#x60;..</param>
         /// <param name="include">What to keep, from &#x60;Generator.createGenerateFilter&#x60;..</param>
@@ -44,8 +45,9 @@ namespace tochiRes.osbTK.Model
         /// <param name="offsets">Time offsets, from &#x60;Generator.createCommandOffset&#x60;..</param>
         /// <param name="sampling">The command sampling, from &#x60;Generator.createSampling&#x60;..</param>
         /// <param name="timeStep">The sample step in milliseconds for baked objects..</param>
-        public GenerateOptionsCreateRequest(List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, GenerateFilter include = default, List<CommandLoop> loops = default, List<CommandOffset> offsets = default, CommandSampling sampling = default, double? timeStep = default)
+        public GenerateOptionsCreateRequest(EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, GenerateFilter include = default, List<CommandLoop> loops = default, List<CommandOffset> offsets = default, CommandSampling sampling = default, double? timeStep = default)
         {
+            this.EasingBake = easingBake;
             this.EasingIntensities = easingIntensities;
             this.Exclude = exclude;
             this.Include = include;
@@ -54,6 +56,13 @@ namespace tochiRes.osbTK.Model
             this.Sampling = sampling;
             this.TimeStep = timeStep;
         }
+
+        /// <summary>
+        /// Converts selected easings into sampled linear commands (disabled by default).
+        /// </summary>
+        /// <value>Converts selected easings into sampled linear commands (disabled by default).</value>
+        [DataMember(Name = "easingBake", EmitDefaultValue = true)]
+        public EasingBake EasingBake { get; set; }
 
         /// <summary>
         /// Easing intensities, from &#x60;Generator.createEasingIntensity&#x60;.
@@ -112,6 +121,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class GenerateOptionsCreateRequest {\n");
+            sb.Append("  EasingBake: ").Append(EasingBake).Append("\n");
             sb.Append("  EasingIntensities: ").Append(EasingIntensities).Append("\n");
             sb.Append("  Exclude: ").Append(Exclude).Append("\n");
             sb.Append("  Include: ").Append(Include).Append("\n");

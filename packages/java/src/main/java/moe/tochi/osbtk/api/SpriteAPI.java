@@ -32,6 +32,7 @@ import moe.tochi.osbtk.model.CommandRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HandleRequest;
 import moe.tochi.osbtk.model.OkResult;
+import moe.tochi.osbtk.model.ScalarResult;
 import moe.tochi.osbtk.model.SpriteBoundsRequest;
 import moe.tochi.osbtk.model.SpriteClearCommandsRequest;
 import moe.tochi.osbtk.model.SpriteClearRequest;
@@ -94,6 +95,260 @@ public class SpriteAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for additiveEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call additiveEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.additiveEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call additiveEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling additiveEasingAt(Async)");
+        }
+
+        return additiveEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult additiveEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _additiveEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _additiveEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = additiveEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call additiveEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = additiveEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for anchorEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.anchorEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling anchorEasingAt(Async)");
+        }
+
+        return anchorEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult anchorEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _anchorEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _anchorEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for clearAllCommands
      * @param spriteClearRequest  (required)
@@ -345,6 +600,260 @@ public class SpriteAPI {
 
         okhttp3.Call localVarCall = clearCommandsValidateBeforeCall(spriteClearCommandsRequest, _callback);
         Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for colorEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.colorEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call colorEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling colorEasingAt(Async)");
+        }
+
+        return colorEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult colorEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _colorEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _colorEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = colorEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = colorEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for colorHsbEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorHsbEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.colorHsbEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call colorHsbEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling colorHsbEasingAt(Async)");
+        }
+
+        return colorHsbEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult colorHsbEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _colorHsbEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _colorHsbEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = colorHsbEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorHsbEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = colorHsbEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -984,6 +1493,387 @@ public class SpriteAPI {
         return localVarCall;
     }
     /**
+     * Build call for fadeEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call fadeEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.fadeEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call fadeEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling fadeEasingAt(Async)");
+        }
+
+        return fadeEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult fadeEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _fadeEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _fadeEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = fadeEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call fadeEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = fadeEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for flipHEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipHEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.flipHEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call flipHEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling flipHEasingAt(Async)");
+        }
+
+        return flipHEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult flipHEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _flipHEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _flipHEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = flipHEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipHEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = flipHEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for flipVEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipVEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.flipVEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call flipVEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling flipVEasingAt(Async)");
+        }
+
+        return flipVEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult flipVEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _flipVEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _flipVEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = flipVEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flipVEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = flipVEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for inScreenBounds
      * @param spriteBoundsRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -1361,6 +2251,895 @@ public class SpriteAPI {
 
         okhttp3.Call localVarCall = isActiveValidateBeforeCall(spriteTimeRequest, _callback);
         Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for moveEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.moveEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call moveEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling moveEasingAt(Async)");
+        }
+
+        return moveEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult moveEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _moveEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _moveEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = moveEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for moveXEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveXEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.moveXEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call moveXEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling moveXEasingAt(Async)");
+        }
+
+        return moveXEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult moveXEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _moveXEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _moveXEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveXEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveXEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = moveXEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for moveYEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveYEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.moveYEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call moveYEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling moveYEasingAt(Async)");
+        }
+
+        return moveYEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult moveYEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _moveYEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _moveYEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveYEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveYEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = moveYEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for parameterEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parameterEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.parameterEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call parameterEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling parameterEasingAt(Async)");
+        }
+
+        return parameterEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult parameterEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _parameterEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _parameterEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = parameterEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parameterEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = parameterEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotateEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.rotateEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling rotateEasingAt(Async)");
+        }
+
+        return rotateEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotateEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotateEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotateEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.scaleEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling scaleEasingAt(Async)");
+        }
+
+        return scaleEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleVecEasingAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleVecEasingAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.scaleVecEasingAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleVecEasingAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling scaleVecEasingAt(Async)");
+        }
+
+        return scaleVecEasingAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleVecEasingAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleVecEasingAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleVecEasingAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleVecEasingAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time. (asynchronously)
+     * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased normalized progress at the requested time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleVecEasingAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleVecEasingAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

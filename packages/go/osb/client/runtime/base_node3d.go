@@ -64,6 +64,21 @@ func (c *node3dBase) Additive(ctx context.Context, options osbClient.Node3dToggl
 	return resp, err
 }
 
+// AdditiveEasingAt: Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
+func (c *node3dBase) AdditiveEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.AdditiveEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // Anchor: Append an anchor command to the 3d node.
 //
 // ctx: The request context.
@@ -86,6 +101,21 @@ func (c *node3dBase) Anchor(ctx context.Context, options osbClient.Node3dVectorC
 	}
 	_, resp, err := c.api.Anchor(ctx).Node3dVectorCommandRequest(*body).Execute()
 	return resp, err
+}
+
+// AnchorEasingAt: Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
+func (c *node3dBase) AnchorEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.AnchorEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // AnchorX: Append an X-axis anchor command to the 3d node.
@@ -112,6 +142,21 @@ func (c *node3dBase) AnchorX(ctx context.Context, options osbClient.Node3dScalar
 	return resp, err
 }
 
+// AnchorXEasingAt: Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
+func (c *node3dBase) AnchorXEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.AnchorXEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // AnchorY: Append a Y-axis anchor command to the 3d node.
 //
 // ctx: The request context.
@@ -136,6 +181,21 @@ func (c *node3dBase) AnchorY(ctx context.Context, options osbClient.Node3dScalar
 	return resp, err
 }
 
+// AnchorYEasingAt: Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
+func (c *node3dBase) AnchorYEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.AnchorYEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // AnchorZ: Append a Z-axis anchor command to the 3d node.
 //
 // ctx: The request context.
@@ -158,6 +218,21 @@ func (c *node3dBase) AnchorZ(ctx context.Context, options osbClient.Node3dScalar
 	}
 	_, resp, err := c.api.AnchorZ(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
+}
+
+// AnchorZEasingAt: Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
+func (c *node3dBase) AnchorZEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.AnchorZEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // ClearAllCommands: Remove all commands from the 3d node.
@@ -377,6 +452,21 @@ func (c *node3dBase) FlipH(ctx context.Context, options osbClient.Node3dToggleCo
 	return resp, err
 }
 
+// FlipHEasingAt: Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
+func (c *node3dBase) FlipHEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.FlipHEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // FlipV: Toggle vertical flipping on to the 3d node.
 //
 // ctx: The request context.
@@ -393,6 +483,21 @@ func (c *node3dBase) FlipV(ctx context.Context, options osbClient.Node3dToggleCo
 	}
 	_, resp, err := c.api.FlipV(ctx).Node3dToggleCommandRequest(*body).Execute()
 	return resp, err
+}
+
+// FlipVEasingAt: Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
+func (c *node3dBase) FlipVEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.FlipVEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // InScreenBounds: Check whether the 3d node's sampled bounds intersect the screen.
@@ -450,6 +555,21 @@ func (c *node3dBase) Move(ctx context.Context, options osbClient.Node3dVectorCom
 	return resp, err
 }
 
+// MoveEasingAt: Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
+func (c *node3dBase) MoveEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.MoveEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // MoveX: Append a horizontal move command to the 3d node.
 //
 // ctx: The request context.
@@ -472,6 +592,21 @@ func (c *node3dBase) MoveX(ctx context.Context, options osbClient.Node3dScalarCo
 	}
 	_, resp, err := c.api.MoveX(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
+}
+
+// MoveXEasingAt: Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
+func (c *node3dBase) MoveXEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.MoveXEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // MoveY: Append a vertical move command to the 3d node.
@@ -498,6 +633,21 @@ func (c *node3dBase) MoveY(ctx context.Context, options osbClient.Node3dScalarCo
 	return resp, err
 }
 
+// MoveYEasingAt: Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
+func (c *node3dBase) MoveYEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.MoveYEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // MoveZ: Append a Z-axis move command to the 3d node.
 //
 // ctx: The request context.
@@ -520,6 +670,21 @@ func (c *node3dBase) MoveZ(ctx context.Context, options osbClient.Node3dScalarCo
 	}
 	_, resp, err := c.api.MoveZ(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
+}
+
+// MoveZEasingAt: Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
+func (c *node3dBase) MoveZEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.MoveZEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // Orientation: Append a quaternion orientation command to the 3d node.
@@ -571,6 +736,21 @@ func (c *node3dBase) OrientationAt(ctx context.Context, options osbClient.Object
 	return &result, resp, nil
 }
 
+// OrientationEasingAt: Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
+func (c *node3dBase) OrientationEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.OrientationEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // Parameter: Append a parameter command to the 3d node.
 //
 // ctx: The request context.
@@ -601,6 +781,21 @@ func (c *node3dBase) Parameter(ctx context.Context, options osbClient.Node3dPara
 	return resp, err
 }
 
+// ParameterEasingAt: Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
+func (c *node3dBase) ParameterEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.ParameterEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // Rotate: Append a rotation command to the 3d node.
 //
 // ctx: The request context.
@@ -623,6 +818,21 @@ func (c *node3dBase) Rotate(ctx context.Context, options osbClient.Node3dScalarC
 	}
 	_, resp, err := c.api.Rotate(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
+}
+
+// RotateEasingAt: Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
+func (c *node3dBase) RotateEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.RotateEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // RotateX: Append an X-axis rotation command to the 3d node.
@@ -649,6 +859,21 @@ func (c *node3dBase) RotateX(ctx context.Context, options osbClient.Node3dScalar
 	return resp, err
 }
 
+// RotateXEasingAt: Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
+func (c *node3dBase) RotateXEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.RotateXEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // RotateY: Append a Y-axis rotation command to the 3d node.
 //
 // ctx: The request context.
@@ -671,6 +896,21 @@ func (c *node3dBase) RotateY(ctx context.Context, options osbClient.Node3dScalar
 	}
 	_, resp, err := c.api.RotateY(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
+}
+
+// RotateYEasingAt: Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
+func (c *node3dBase) RotateYEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.RotateYEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // RotateZ: Append a Z-axis rotation command to the 3d node.
@@ -697,6 +937,21 @@ func (c *node3dBase) RotateZ(ctx context.Context, options osbClient.Node3dScalar
 	return resp, err
 }
 
+// RotateZEasingAt: Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
+func (c *node3dBase) RotateZEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.RotateZEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // Scale: Append a uniform scale command to the 3d node.
 //
 // ctx: The request context.
@@ -719,6 +974,21 @@ func (c *node3dBase) Scale(ctx context.Context, options osbClient.Node3dScalarCo
 	}
 	_, resp, err := c.api.Scale(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
+}
+
+// ScaleEasingAt: Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
+func (c *node3dBase) ScaleEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.ScaleEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // ScaleVec: Append a per-axis scale command to the 3d node.
@@ -745,6 +1015,21 @@ func (c *node3dBase) ScaleVec(ctx context.Context, options osbClient.Node3dVecto
 	return resp, err
 }
 
+// ScaleVecEasingAt: Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
+func (c *node3dBase) ScaleVecEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.ScaleVecEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // ScaleX: Append an X-axis scale command to the 3d node.
 //
 // ctx: The request context.
@@ -767,6 +1052,21 @@ func (c *node3dBase) ScaleX(ctx context.Context, options osbClient.Node3dScalarC
 	}
 	_, resp, err := c.api.ScaleX(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
+}
+
+// ScaleXEasingAt: Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
+func (c *node3dBase) ScaleXEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.ScaleXEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // ScaleY: Append a Y-axis scale command to the 3d node.
@@ -793,6 +1093,21 @@ func (c *node3dBase) ScaleY(ctx context.Context, options osbClient.Node3dScalarC
 	return resp, err
 }
 
+// ScaleYEasingAt: Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
+func (c *node3dBase) ScaleYEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.ScaleYEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // ScaleZ: Append a Z-axis scale command to the 3d node.
 //
 // ctx: The request context.
@@ -815,6 +1130,21 @@ func (c *node3dBase) ScaleZ(ctx context.Context, options osbClient.Node3dScalarC
 	}
 	_, resp, err := c.api.ScaleZ(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
+}
+
+// ScaleZEasingAt: Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
+func (c *node3dBase) ScaleZEasingAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.ScaleZEasingAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // SetName: Set the 3d node's display name.

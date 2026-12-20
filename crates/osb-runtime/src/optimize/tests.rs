@@ -292,3 +292,36 @@ fn adds_a_missing_events_section() {
     );
     assert_eq!(inject_osu_events("[Events]\n", ""), "[Events]\n");
 }
+
+#[test]
+fn export_bakes_cubic_bezier_into_linear_commands() {
+    use crate::animations::CubicBezierEasing;
+    let curve = CubicBezierEasing::new(0.42, 0.0, 0.58, 1.0);
+    let mut storyboard = Storyboard::new();
+    let sprite = storyboard
+        .layer("Foreground")
+        .create_sprite("sb/dot.png", OsbOrigin::Centre);
+    sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+    sprite.set_last_cubic_bezier(CommandType::Fade, Some(curve));
+    let text = export_osb(&storyboard);
+    let fades: Vec<&str> = text
+        .lines()
+        .filter(|line| line.trim_start().starts_with("F,"))
+        .collect();
+    assert!(fades.len() > 2, "cubic bezier should be sampled: {text}");
+    assert!(
+        fades.iter().all(|line| line.split(',').nth(1) == Some("0")),
+        "baked commands must be linear: {text}"
+    );
+    let mut reloaded = Storyboard::new();
+    crate::storyboarding::import_osb(&mut reloaded, &text);
+    let sprite = &reloaded.layer("Foreground").sprites()[0];
+    for t in [100.0, 250.0, 500.0, 750.0, 900.0] {
+        let expected = curve.apply(t / 1000.0);
+        let actual = sprite.opacity_at(t);
+        assert!(
+            (actual - expected).abs() < 0.01,
+            "at {t}ms expected {expected}, got {actual}"
+        );
+    }
+}

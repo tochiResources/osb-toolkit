@@ -50,6 +50,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dToggleCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AdditiveEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append an anchor command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -90,6 +110,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dTimeRequest"></param>
         /// <returns>ApiResponse of Vector2Result</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AnchorEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append an X-axis anchor command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -110,6 +150,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AnchorXEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a Y-axis anchor command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -129,6 +189,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AnchorYEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Append a parameter command to the 2d node.
         /// </summary>
@@ -310,6 +390,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dToggleCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult FlipHEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Toggle vertical flipping on to the 2d node.
         /// </summary>
         /// <remarks>
@@ -329,6 +429,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dToggleCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult FlipVEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Check whether the 2d node&#39;s sampled bounds intersect the screen.
         /// </summary>
@@ -390,6 +510,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dVectorCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult MoveEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a horizontal move command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -410,6 +550,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult MoveXEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a vertical move command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -429,6 +589,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult MoveYEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Append a quaternion orientation command to the 2d node.
         /// </summary>
@@ -470,6 +650,46 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dTimeRequest"></param>
         /// <returns>ApiResponse of Vector4Result</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult OrientationEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ParameterEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Sample the 2d node&#39;s local position at a time.
         /// </summary>
         /// <remarks>
@@ -510,6 +730,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotateEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append an X-axis rotation command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -530,6 +770,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotateXEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a Y-axis rotation command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -549,6 +809,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotateYEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Sample the 2d node&#39;s local rotation at a time.
         /// </summary>
@@ -610,6 +890,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dTimeRequest"></param>
         /// <returns>ApiResponse of Vector2Result</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a per-axis scale command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -629,6 +929,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dVectorCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleVecEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Append an X-axis scale command to the 2d node.
         /// </summary>
@@ -650,6 +970,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleXEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Append a Y-axis scale command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -669,6 +1009,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleYEasingAt(Object2dTimeRequest object2dTimeRequest);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Set the 2d node&#39;s display name.
         /// </summary>
@@ -861,6 +1221,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AdditiveEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append an anchor command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -905,6 +1287,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector2Result)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AnchorEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append an X-axis anchor command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -927,6 +1331,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AnchorXEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a Y-axis anchor command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -948,6 +1374,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AnchorYEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Append a parameter command to the 2d node.
         /// </summary>
@@ -1147,6 +1595,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> FlipHEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Toggle vertical flipping on to the 2d node.
         /// </summary>
         /// <remarks>
@@ -1168,6 +1638,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dToggleCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> FlipVEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Check whether the 2d node&#39;s sampled bounds intersect the screen.
         /// </summary>
@@ -1235,6 +1727,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> MoveEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a horizontal move command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -1257,6 +1771,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> MoveXEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a vertical move command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -1278,6 +1814,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> MoveYEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Append a quaternion orientation command to the 2d node.
         /// </summary>
@@ -1323,6 +1881,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector4Result)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> OrientationEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ParameterEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Sample the 2d node&#39;s local position at a time.
         /// </summary>
         /// <remarks>
@@ -1367,6 +1969,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotateEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append an X-axis rotation command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -1389,6 +2013,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotateXEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a Y-axis rotation command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -1410,6 +2056,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotateYEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Sample the 2d node&#39;s local rotation at a time.
         /// </summary>
@@ -1477,6 +2145,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector2Result)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a per-axis scale command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -1498,6 +2188,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dVectorCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleVecEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Append an X-axis scale command to the 2d node.
         /// </summary>
@@ -1521,6 +2233,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleXEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Append a Y-axis scale command to the 2d node.
         /// </summary>
         /// <remarks>
@@ -1542,6 +2276,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleYEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Set the 2d node&#39;s display name.
         /// </summary>
@@ -2049,6 +2805,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AdditiveEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AdditiveEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AdditiveEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->AdditiveEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.additiveEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdditiveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AdditiveEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AdditiveEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AdditiveEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->AdditiveEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.additiveEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdditiveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append an anchor command to the 2d node. Append an anchor command to the 2d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2283,6 +3156,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AnchorEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AnchorEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AnchorEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->AnchorEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.anchorEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AnchorEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AnchorEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AnchorEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->AnchorEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.anchorEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append an X-axis anchor command to the 2d node. Append an X-axis anchor command to the 2d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2400,6 +3390,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AnchorXEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AnchorXEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AnchorXEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->AnchorXEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.anchorXEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AnchorXEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AnchorXEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AnchorXEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->AnchorXEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.anchorXEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a Y-axis anchor command to the 2d node. Append a Y-axis anchor command to the 2d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2510,6 +3617,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AnchorY", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AnchorYEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AnchorYEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AnchorYEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->AnchorYEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.anchorYEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AnchorYEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AnchorYEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AnchorYEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->AnchorYEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.anchorYEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorYEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -3570,6 +4794,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult FlipHEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _FlipHEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _FlipHEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->FlipHEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.flipHEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipHEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> FlipHEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _FlipHEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _FlipHEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->FlipHEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.flipHEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipHEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Toggle vertical flipping on to the 2d node. Toggle vertical flipping on to the 2d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -3680,6 +5021,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("FlipV", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult FlipVEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _FlipVEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _FlipVEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->FlipVEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.flipVEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipVEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> FlipVEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _FlipVEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _FlipVEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->FlipVEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.flipVEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FlipVEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4038,6 +5496,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult MoveEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _MoveEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _MoveEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->MoveEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.moveEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> MoveEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _MoveEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _MoveEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->MoveEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.moveEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a horizontal move command to the 2d node. Append a horizontal move command to the 2d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4155,6 +5730,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult MoveXEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _MoveXEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _MoveXEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->MoveXEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.moveXEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> MoveXEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _MoveXEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _MoveXEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->MoveXEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.moveXEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a vertical move command to the 2d node. Append a vertical move command to the 2d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4265,6 +5957,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("MoveY", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult MoveYEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _MoveYEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _MoveYEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->MoveYEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.moveYEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> MoveYEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _MoveYEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _MoveYEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->MoveYEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.moveYEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveYEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4506,6 +6315,240 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult OrientationEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _OrientationEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _OrientationEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->OrientationEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.orientationEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OrientationEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> OrientationEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _OrientationEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _OrientationEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->OrientationEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.orientationEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OrientationEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ParameterEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ParameterEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ParameterEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->ParameterEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.parameterEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParameterEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ParameterEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ParameterEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ParameterEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->ParameterEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.parameterEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParameterEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Sample the 2d node&#39;s local position at a time. Sample the 2d node&#39;s local position at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4740,6 +6783,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotateEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotateEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotateEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->RotateEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.rotateEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotateEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotateEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotateEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->RotateEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.rotateEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append an X-axis rotation command to the 2d node. Append an X-axis rotation command to the 2d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4857,6 +7017,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotateXEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotateXEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotateXEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->RotateXEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.rotateXEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotateXEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotateXEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotateXEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->RotateXEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.rotateXEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a Y-axis rotation command to the 2d node. Append a Y-axis rotation command to the 2d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4967,6 +7244,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("RotateY", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotateYEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotateYEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotateYEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->RotateYEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.rotateYEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotateYEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotateYEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotateYEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->RotateYEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.rotateYEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateYEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -5325,6 +7719,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->ScaleEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.scaleEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->ScaleEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.scaleEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a per-axis scale command to the 2d node. Append a per-axis scale command to the 2d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -5435,6 +7946,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ScaleVec", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleVecEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleVecEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleVecEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->ScaleVecEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.scaleVecEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleVecEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleVecEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleVecEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleVecEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->ScaleVecEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.scaleVecEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleVecEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -5559,6 +8187,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleXEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleXEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleXEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->ScaleXEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.scaleXEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleXEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleXEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleXEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->ScaleXEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.scaleXEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleXEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a Y-axis scale command to the 2d node. Append a Y-axis scale command to the 2d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -5669,6 +8414,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ScaleY", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleYEasingAt(Object2dTimeRequest object2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleYEasingAtWithHttpInfo(object2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleYEasingAtWithHttpInfo(Object2dTimeRequest object2dTimeRequest)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->ScaleYEasingAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Node2d.scaleYEasingAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleYEasingAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleYEasingAtAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleYEasingAtWithHttpInfoAsync(object2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time. Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleYEasingAtWithHttpInfoAsync(Object2dTimeRequest object2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dTimeRequest' is set
+            if (object2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dTimeRequest' when calling Node2dAPI->ScaleYEasingAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Node2d.scaleYEasingAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleYEasingAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

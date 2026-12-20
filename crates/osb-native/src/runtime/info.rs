@@ -202,3 +202,128 @@ pub(super) fn command_stats_json(sprite: &OsbSprite) -> String {
         by_kind,
     })
 }
+
+fn easing_kind_matches(
+    kind: &str,
+    command_type: CommandType,
+    value: &osb_runtime::storyboarding::CommandValue,
+) -> bool {
+    use osb_runtime::storyboarding::{CommandValue, ParameterTypeValue};
+    match kind {
+        "move" => command_type == CommandType::Move,
+        "moveX" => command_type == CommandType::MoveX,
+        "moveY" => command_type == CommandType::MoveY,
+        "scale" => command_type == CommandType::Scale,
+        "scaleVec" => command_type == CommandType::ScaleVec,
+        "rotate" => command_type == CommandType::Rotate,
+        "fade" => command_type == CommandType::Fade,
+        "color" => command_type == CommandType::Color,
+        "colorHsb" => command_type == CommandType::ColorHsb,
+        "anchor" => command_type == CommandType::Anchor,
+        "parameter" => command_type == CommandType::Parameter,
+        "additive" => {
+            command_type == CommandType::Parameter
+                && matches!(
+                    value,
+                    CommandValue::Parameter(ParameterTypeValue::Additive(_))
+                )
+        }
+        "flipH" => {
+            command_type == CommandType::Parameter
+                && matches!(
+                    value,
+                    CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(_))
+                )
+        }
+        "flipV" => {
+            command_type == CommandType::Parameter
+                && matches!(
+                    value,
+                    CommandValue::Parameter(ParameterTypeValue::FlipVertical(_))
+                )
+        }
+        _ => false,
+    }
+}
+
+/// Whether `op` is a `Sprite.<kind>EasingAt` operation.
+pub(super) fn is_sprite_easing_at(op: &str) -> bool {
+    op.strip_prefix("Sprite.")
+        .is_some_and(|name| name.ends_with("EasingAt"))
+}
+
+/// `Sprite.<kind>EasingAt`: the eased normalized progress (0..1) of the active
+/// command of `kind` at a time, including top-level, loop and trigger commands.
+pub(super) fn sprite_easing_at(runtime: &OsbTKRuntime, value: &Value, op: &str) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.*EasingAt requires `layer`/`sprite`");
+    };
+    let Some(kind) = op
+        .strip_prefix("Sprite.")
+        .and_then(|name| name.strip_suffix("EasingAt"))
+    else {
+        return error_json("unknown sprite easing operation");
+    };
+    let time = scalar(value, "time");
+    let sprite = runtime.storyboard.sprite(handle);
+    let mut active: Option<(f64, f64)> = None;
+    let mut latest_before: Option<(f64, f64)> = None;
+    let mut consider = |command_type: CommandType,
+                        command: &osb_runtime::storyboarding::Command,
+                        local: f64,
+                        offset: f64| {
+        if !easing_kind_matches(kind, command_type, &command.start_value) {
+            return;
+        }
+        let start = offset + command.start_time;
+        let end = offset + command.end_time;
+        if local >= command.start_time && local <= command.end_time {
+            if active.is_none_or(|(best, _)| start >= best) {
+                active = Some((start, command.eased_progress(local)));
+            }
+        } else if local > command.end_time && latest_before.is_none_or(|(best, _)| start >= best) {
+            latest_before = Some((start, 1.0));
+        }
+        let _ = end;
+    };
+    for (command_type, commands) in sprite.commands() {
+        for command in commands {
+            consider(*command_type, command, time, 0.0);
+        }
+    }
+    for loop_group in sprite.loops() {
+        if time < loop_group.start_time || time > loop_group.end_time {
+            continue;
+        }
+        let span = loop_group.iteration_span();
+        if span <= 0.0 {
+            continue;
+        }
+        let local = if time >= loop_group.end_time {
+            span
+        } else {
+            (time - loop_group.start_time) % span
+        };
+        let offset = time - local;
+        for (command_type, commands) in loop_group.commands() {
+            for command in commands {
+                consider(*command_type, command, local, offset);
+            }
+        }
+    }
+    for trigger in sprite.triggers() {
+        if time < trigger.start_time || time > trigger.end_time {
+            continue;
+        }
+        for (command_type, commands) in trigger.commands() {
+            for command in commands {
+                consider(*command_type, command, time, 0.0);
+            }
+        }
+    }
+    let progress = active
+        .map(|(_, progress)| progress)
+        .or_else(|| latest_before.map(|(_, progress)| progress))
+        .unwrap_or(0.0);
+    to_json(&ScalarResult { value: progress })
+}

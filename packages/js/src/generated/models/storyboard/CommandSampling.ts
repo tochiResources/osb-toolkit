@@ -62,6 +62,13 @@ import {
     ScaleVecSamplingToJSON,
     ScaleVecSamplingToJSONTyped,
 } from './ScaleVecSampling';
+import type { EasingBake } from '../easing/EasingBake';
+import {
+    EasingBakeFromJSON,
+    EasingBakeFromJSONTyped,
+    EasingBakeToJSON,
+    EasingBakeToJSONTyped,
+} from '../easing/EasingBake';
 import type { MoveXSampling } from './MoveXSampling';
 import {
     MoveXSamplingFromJSON,
@@ -103,6 +110,10 @@ export interface CommandSampling {
      * The default decimal places for every kind (default `3`).
      */
     decimals?: number | null;
+    /**
+     * Converts selected easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * The default end threshold (ms before the last keyframe kept as sampled).
      */
@@ -181,6 +192,7 @@ export function CommandSamplingFromJSONTyped(json: any, ignoreDiscriminator: boo
         'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromJSON(json['algorithm']),
         'color': json['color'] === undefined ? undefined : json['color'] === null ? null : ColorSamplingFromJSON(json['color']),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
         'fade': json['fade'] === undefined ? undefined : json['fade'] === null ? null : FadeSamplingFromJSON(json['fade']),
         'move': json['move'] === undefined ? undefined : json['move'] === null ? null : MoveSamplingFromJSON(json['move']),
@@ -216,6 +228,7 @@ export function CommandSamplingToJSONTyped(value?: CommandSampling | null, ignor
         'algorithm': SamplingAlgorithmToJSON(value['algorithm']),
         'color': ColorSamplingToJSON(value['color']),
         'decimals': value['decimals'],
+        'easingBake': EasingBakeToJSON(value['easingBake']),
         'endThreshold': value['endThreshold'],
         'fade': FadeSamplingToJSON(value['fade']),
         'move': MoveSamplingToJSON(value['move']),

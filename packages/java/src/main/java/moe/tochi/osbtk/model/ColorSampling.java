@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.MotionSmoothing;
 import moe.tochi.osbtk.model.SamplingAlgorithm;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -63,6 +64,11 @@ public class ColorSampling {
   @SerializedName(SERIALIZED_NAME_DECIMALS)
   @javax.annotation.Nullable
   private Integer decimals;
+
+  public static final String SERIALIZED_NAME_EASING_BAKE = "easingBake";
+  @SerializedName(SERIALIZED_NAME_EASING_BAKE)
+  @javax.annotation.Nullable
+  private EasingBake easingBake;
 
   public static final String SERIALIZED_NAME_END_THRESHOLD = "endThreshold";
   @SerializedName(SERIALIZED_NAME_END_THRESHOLD)
@@ -133,6 +139,25 @@ public class ColorSampling {
 
   public void setDecimals(@javax.annotation.Nullable Integer decimals) {
     this.decimals = decimals;
+  }
+
+
+  public ColorSampling easingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
+    return this;
+  }
+
+  /**
+   * Converts easings into sampled linear commands (disabled by default).
+   * @return easingBake
+   */
+  @javax.annotation.Nullable
+  public EasingBake getEasingBake() {
+    return easingBake;
+  }
+
+  public void setEasingBake(@javax.annotation.Nullable EasingBake easingBake) {
+    this.easingBake = easingBake;
   }
 
 
@@ -262,6 +287,7 @@ public class ColorSampling {
     ColorSampling colorSampling = (ColorSampling) o;
     return Objects.equals(this.algorithm, colorSampling.algorithm) &&
         Objects.equals(this.decimals, colorSampling.decimals) &&
+        Objects.equals(this.easingBake, colorSampling.easingBake) &&
         Objects.equals(this.endThreshold, colorSampling.endThreshold) &&
         Objects.equals(this.smoothing, colorSampling.smoothing) &&
         Objects.equals(this.startThreshold, colorSampling.startThreshold) &&
@@ -276,7 +302,7 @@ public class ColorSampling {
 
   @Override
   public int hashCode() {
-    return Objects.hash(algorithm, decimals, endThreshold, smoothing, startThreshold, threshold, timeStep, tolerance);
+    return Objects.hash(algorithm, decimals, easingBake, endThreshold, smoothing, startThreshold, threshold, timeStep, tolerance);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -292,6 +318,7 @@ public class ColorSampling {
     sb.append("class ColorSampling {\n");
     sb.append("    algorithm: ").append(toIndentedString(algorithm)).append("\n");
     sb.append("    decimals: ").append(toIndentedString(decimals)).append("\n");
+    sb.append("    easingBake: ").append(toIndentedString(easingBake)).append("\n");
     sb.append("    endThreshold: ").append(toIndentedString(endThreshold)).append("\n");
     sb.append("    smoothing: ").append(toIndentedString(smoothing)).append("\n");
     sb.append("    startThreshold: ").append(toIndentedString(startThreshold)).append("\n");
@@ -316,7 +343,7 @@ public class ColorSampling {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "decimals", "endThreshold", "smoothing", "startThreshold", "threshold", "timeStep", "tolerance"));
+    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "decimals", "easingBake", "endThreshold", "smoothing", "startThreshold", "threshold", "timeStep", "tolerance"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -346,6 +373,10 @@ public class ColorSampling {
       // validate the optional field `algorithm`
       if (jsonObj.get("algorithm") != null && !jsonObj.get("algorithm").isJsonNull()) {
         SamplingAlgorithm.validateJsonElement(jsonObj.get("algorithm"));
+      }
+      // validate the optional field `easingBake`
+      if (jsonObj.get("easingBake") != null && !jsonObj.get("easingBake").isJsonNull()) {
+        EasingBake.validateJsonElement(jsonObj.get("easingBake"));
       }
       // validate the optional field `smoothing`
       if (jsonObj.get("smoothing") != null && !jsonObj.get("smoothing").isJsonNull()) {

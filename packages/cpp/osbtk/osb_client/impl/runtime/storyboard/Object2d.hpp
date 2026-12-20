@@ -110,6 +110,16 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     return Object2dBase::color_at(positional_options);
 }
 
+inline double Object2dBase::color_easing_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Object2d.colorEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object2dBase::color_easing_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object2dBase::color_easing_at(positional_options);
+}
+
 inline void Object2dBase::color_hsb(const Object2dColorOptions& options) {
     detail::call(*library_, "Object2d.colorHsb", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -152,6 +162,16 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     return Object2dBase::color_hsb_at(positional_options);
 }
 
+inline double Object2dBase::color_hsb_easing_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Object2d.colorHsbEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object2dBase::color_hsb_easing_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object2dBase::color_hsb_easing_at(positional_options);
+}
+
 inline Json Object2dBase::configure(const Object2dConfigureOptions& options) {
     return detail::call(*library_, "Object2d.configure", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -186,6 +206,16 @@ inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, double st
     positional_options.start = start_fade;
     positional_options.end = end_fade;
     Object2dBase::fade(positional_options);
+}
+
+inline double Object2dBase::fade_easing_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Object2d.fadeEasingAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object2dBase::fade_easing_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object2dBase::fade_easing_at(positional_options);
 }
 
 inline Node2d Object2dBase::get_child(const Object2dGetChildOptions& options) {

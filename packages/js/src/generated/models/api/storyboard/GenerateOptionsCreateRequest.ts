@@ -34,6 +34,13 @@ import {
     EasingIntensityToJSON,
     EasingIntensityToJSONTyped,
 } from '../../storyboard/EasingIntensity';
+import type { EasingBake } from '../../easing/EasingBake';
+import {
+    EasingBakeFromJSON,
+    EasingBakeFromJSONTyped,
+    EasingBakeToJSON,
+    EasingBakeToJSONTyped,
+} from '../../easing/EasingBake';
 import type { GenerateFilter } from '../../storyboard/GenerateFilter';
 import {
     GenerateFilterFromJSON,
@@ -55,6 +62,10 @@ import {
  * @interface GenerateOptionsCreateRequest
  */
 export interface GenerateOptionsCreateRequest {
+    /**
+     * Converts selected easings into sampled linear commands (disabled by default).
+     */
+    easingBake?: EasingBake | null;
     /**
      * Easing intensities, from `Generator.createEasingIntensity`.
      */
@@ -108,6 +119,7 @@ export function GenerateOptionsCreateRequestFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
         'easingIntensities': json['easingIntensities'] == null ? undefined : ((json['easingIntensities'] as Array<any>).map(EasingIntensityFromJSON)),
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : GenerateFilterFromJSON(json['exclude']),
         'include': json['include'] === undefined ? undefined : json['include'] === null ? null : GenerateFilterFromJSON(json['include']),
@@ -135,6 +147,7 @@ export function GenerateOptionsCreateRequestToJSONTyped(value?: GenerateOptionsC
 
     return {
         
+        'easingBake': EasingBakeToJSON(value['easingBake']),
         'easingIntensities': value['easingIntensities'] == null ? undefined : ((value['easingIntensities'] as Array<any>).map(EasingIntensityToJSON)),
         'exclude': GenerateFilterToJSON(value['exclude']),
         'include': GenerateFilterToJSON(value['include']),

@@ -21,6 +21,8 @@ var _ MappedNullable = &OptimizeReduceCommandsRequest{}
 
 // OptimizeReduceCommandsRequest `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
 type OptimizeReduceCommandsRequest struct {
+	// Converts selected easings into sampled linear commands (disabled by default).
+	EasingBake NullableEasingBake `json:"easingBake,omitempty"`
 	// The per-kind sampling (the generate defaults when absent).
 	Sampling NullableCommandSampling `json:"sampling,omitempty"`
 	// The storyboard model.
@@ -47,6 +49,49 @@ func NewOptimizeReduceCommandsRequest(storyboard Storyboard) *OptimizeReduceComm
 func NewOptimizeReduceCommandsRequestWithDefaults() *OptimizeReduceCommandsRequest {
 	this := OptimizeReduceCommandsRequest{}
 	return &this
+}
+
+// GetEasingBake returns the EasingBake field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeReduceCommandsRequest) GetEasingBake() EasingBake {
+	if o == nil || IsNil(o.EasingBake.Get()) {
+		var ret EasingBake
+		return ret
+	}
+	return *o.EasingBake.Get()
+}
+
+// GetEasingBakeOk returns a tuple with the EasingBake field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeReduceCommandsRequest) GetEasingBakeOk() (*EasingBake, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EasingBake.Get(), o.EasingBake.IsSet()
+}
+
+// HasEasingBake returns a boolean if a field has been set.
+func (o *OptimizeReduceCommandsRequest) HasEasingBake() bool {
+	if o != nil && o.EasingBake.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEasingBake gets a reference to the given NullableEasingBake and assigns it to the EasingBake field.
+func (o *OptimizeReduceCommandsRequest) SetEasingBake(v EasingBake) {
+	o.EasingBake.Set(&v)
+}
+
+// SetEasingBakeNil sets the value for EasingBake to be an explicit nil
+func (o *OptimizeReduceCommandsRequest) SetEasingBakeNil() {
+	o.EasingBake.Set(nil)
+}
+
+// UnsetEasingBake ensures that no value is present for EasingBake, not even an explicit nil
+func (o *OptimizeReduceCommandsRequest) UnsetEasingBake() {
+	o.EasingBake.Unset()
 }
 
 // GetSampling returns the Sampling field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -169,6 +214,9 @@ func (o OptimizeReduceCommandsRequest) MarshalJSON() ([]byte, error) {
 
 func (o OptimizeReduceCommandsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.EasingBake.IsSet() {
+		toSerialize["easingBake"] = o.EasingBake.Get()
+	}
 	if o.Sampling.IsSet() {
 		toSerialize["sampling"] = o.Sampling.Get()
 	}

@@ -30,6 +30,14 @@ pub struct MoveXSampling {
         skip_serializing_if = "Option::is_none"
     )]
     pub decimals: Option<Option<i32>>,
+    /// Converts easings into sampled linear commands (disabled by default).
+    #[serde(
+        rename = "easingBake",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub easing_bake: Option<Option<Box<models::EasingBake>>>,
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     #[serde(
         rename = "endThreshold",
@@ -86,6 +94,7 @@ impl MoveXSampling {
         MoveXSampling {
             algorithm: None,
             decimals: None,
+            easing_bake: None,
             end_threshold: None,
             smoothing: None,
             start_threshold: None,
