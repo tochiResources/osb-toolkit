@@ -128,6 +128,9 @@ export default defineConfig({
                     sync: { tokens: { setupVpVersion: 'v1.23.1' } },
                     ci: {
                         tokens: { setupVpVersion: 'v1.23.1' },
+                        // CI builds the packages only; the umbrella `yarn build` also
+                        // regenerates the SDKs and docs, which is for local runs.
+                        build: 'yarn build:packages',
                         jobOverrides: {
                             ci: {
                                 env: {
@@ -170,6 +173,10 @@ export default defineConfig({
                                     with: { 'dotnet-version': '8.0.x\n10.0.x' },
                                 },
                                 installWasmBindgen(),
+                                {
+                                    name: 'Install clang for the WASM SQLite',
+                                    run: 'sudo apt-get update && sudo apt-get install -y clang llvm',
+                                },
                                 // Caches each compiled crate in the Actions cache; unlike a
                                 // `target/` cache it needs no checkout, so it can run here.
                                 { uses: 'mozilla-actions/sccache-action@v0.0.9' },
@@ -177,16 +184,17 @@ export default defineConfig({
                             ],
                             after: [
                                 { run: 'dotnet tool restore' },
-                                { run: 'yarn typecheck' },
-                                { run: 'yarn lint' },
-                                { run: 'yarn test' },
-                                { run: 'yarn clean:partial' },
-                                { run: 'tsx scripts/cargo.ts test --workspace' },
-                                { run: 'yarn build:native' },
-                                { run: 'yarn test:csharp' },
-                                { run: 'yarn test:cpp' },
-                                { run: 'yarn test:python' },
-                                { run: 'yarn test:wasm' },
+                                // One step per script; the umbrella scripts (test:all,
+                                // check:all) are for local runs.
+                                { name: 'Typecheck', run: 'yarn typecheck' },
+                                { name: 'Lint', run: 'yarn lint' },
+                                { name: 'Test the TypeScript packages', run: 'yarn test' },
+                                { name: 'Test the Rust workspace', run: 'yarn test:rust' },
+                                { name: 'Build the native library', run: 'yarn build:native' },
+                                { name: 'Test the C# SDK', run: 'yarn test:csharp' },
+                                { name: 'Test the C++ SDK', run: 'yarn test:cpp' },
+                                { name: 'Test the Python SDK', run: 'yarn test:python' },
+                                { name: 'Test the WASM SDK', run: 'yarn test:wasm' },
                             ],
                         },
                     },
@@ -404,6 +412,8 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                                     os: 'ubuntu-latest',
                                     platform: 'wasm',
                                     'rust-targets': 'wasm32-unknown-unknown',
+                                    // clang and llvm-ar compile SQLite for wasm32 (osb-sqlite).
+                                    apt: 'clang llvm',
                                     build: 'yarn sdk:build --target wasm32-unknown-unknown --components wasm,js --clean',
                                     test: 'yarn sdk:test --target wasm32-unknown-unknown',
                                 },
@@ -756,6 +766,8 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                                 os: 'ubuntu-latest',
                                 platform: 'wasm',
                                 'rust-targets': 'wasm32-unknown-unknown',
+                                // clang and llvm-ar compile SQLite for wasm32 (osb-sqlite).
+                                apt: 'clang llvm',
                                 build: 'yarn sdk:build --target wasm32-unknown-unknown --components wasm,js',
                                 test: 'yarn sdk:test --target wasm32-unknown-unknown',
                             },

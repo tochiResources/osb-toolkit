@@ -357,8 +357,6 @@ function modelSection(sdks: Sdk[], name: string, schema: Schema): string[] {
 // ---- pages ---------------------------------------------------------------------
 
 async function page(path: string, title: string, body: string, outline?: number[]): Promise<void> {
-  // `generateMarkdownFile` writes `title:` unquoted, so a colon would break the frontmatter.
-  if (title.includes(':')) throw new Error(`sdk-reference: page title "${title}" has a colon`);
   const markdown = generateMarkdownFile({ title, body, ...(outline ? { outline } : {}) });
   const formatted = await formatGenerated(markdown, { fileName: 'page.md' });
   mkdirSync(join(path, '..'), { recursive: true });

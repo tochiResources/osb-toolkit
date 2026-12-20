@@ -37,6 +37,7 @@ jobs:
             os: ubuntu-latest
             platform: wasm
             rust-targets: wasm32-unknown-unknown
+            apt: clang llvm
             build: yarn sdk:build --target wasm32-unknown-unknown --components wasm,js --clean
             test: yarn sdk:test --target wasm32-unknown-unknown
           - name: windows-x86

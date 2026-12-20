@@ -34,6 +34,8 @@ jobs:
         uses: taiki-e/install-action@v2
         with:
           tool: wasm-bindgen@0.2.129
+      - name: Install clang for the WASM SQLite
+        run: sudo apt-get update && sudo apt-get install -y clang llvm
       - uses: mozilla-actions/sccache-action@v0.0.9
       - name: Cache NuGet packages
         uses: actions/cache@v5
@@ -61,18 +63,26 @@ jobs:
       - name: Verify generated files are in sync
         run: yarn dbx sync --check --recursive
       - name: Build
-        run: yarn build
+        run: yarn build:packages
       - run: dotnet tool restore
-      - run: yarn typecheck
-      - run: yarn lint
-      - run: yarn test
-      - run: yarn clean:partial
-      - run: tsx scripts/cargo.ts test --workspace
-      - run: yarn build:native
-      - run: yarn test:csharp
-      - run: yarn test:cpp
-      - run: yarn test:python
-      - run: yarn test:wasm
+      - name: Typecheck
+        run: yarn typecheck
+      - name: Lint
+        run: yarn lint
+      - name: Test the TypeScript packages
+        run: yarn test
+      - name: Test the Rust workspace
+        run: yarn test:rust
+      - name: Build the native library
+        run: yarn build:native
+      - name: Test the C# SDK
+        run: yarn test:csharp
+      - name: Test the C++ SDK
+        run: yarn test:cpp
+      - name: Test the Python SDK
+        run: yarn test:python
+      - name: Test the WASM SDK
+        run: yarn test:wasm
     env:
       RUSTC_WRAPPER: sccache
       SCCACHE_GHA_ENABLED: "true"
