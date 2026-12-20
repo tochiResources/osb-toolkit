@@ -6824,7 +6824,7 @@ type StoryboardVideoOptions struct {
 	// The constant-rate-factor quality (`0`-`51`; lower is better). In the
 	// browser it is the encoder's quantizer.
 	Crf *int32
-	// The end time in seconds (defaults to the storyboard's duration).
+	// The end time in seconds (default: the last command's end time, even past the soundtrack).
 	End *float64
 	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
 	FfmpegPath *string
@@ -6847,7 +6847,7 @@ type StoryboardVideoOptions struct {
 	ResolutionY *float64
 	// The directory textures are resolved against.
 	ResourceDir string
-	// The start time in seconds.
+	// The start time in seconds (default: the first command's start time, clamped to `0`).
 	Start *float64
 	// The `.osb` storyboard text.
 	Text string

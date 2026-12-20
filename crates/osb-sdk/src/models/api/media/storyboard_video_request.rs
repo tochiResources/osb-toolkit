@@ -54,7 +54,7 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub crf: Option<Option<i32>>,
-    /// The end time in seconds (defaults to the storyboard's duration).
+    /// The end time in seconds (default: the last command's end time, even past the soundtrack).
     #[serde(
         rename = "end",
         default,
@@ -127,7 +127,7 @@ pub struct StoryboardVideoRequest {
     /// The directory textures are resolved against.
     #[serde(rename = "resourceDir")]
     pub resource_dir: String,
-    /// The start time in seconds.
+    /// The start time in seconds (default: the first command's start time, clamped to `0`).
     #[serde(
         rename = "start",
         default,

@@ -75,7 +75,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="audioPath">An optional audio track to mux..</param>
         /// <param name="codec">The video codec. Default: &#x60;libx264&#x60; (H.264), or &#x60;libvpx-vp9&#x60; for &#x60;.webm&#x60;. The container follows the output&#39;s extension (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60;, &#x60;.mkv&#x60;, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes)..</param>
         /// <param name="crf">The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better). In the browser it is the encoder&#39;s quantizer..</param>
-        /// <param name="end">The end time in seconds (defaults to the storyboard&#39;s duration)..</param>
+        /// <param name="end">The end time in seconds (default: the last command&#39;s end time, even past the soundtrack)..</param>
         /// <param name="ffmpegPath">The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;)..</param>
         /// <param name="ffprobePath">The &#x60;ffprobe&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then next to &#x60;ffmpeg&#x60;, then &#x60;PATH&#x60;)..</param>
         /// <param name="fps">The frame rate (default &#x60;60&#x60;)..</param>
@@ -86,7 +86,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="resolutionX">The storyboard playfield width (default &#x60;640&#x60;)..</param>
         /// <param name="resolutionY">The storyboard playfield height (default &#x60;480&#x60;)..</param>
         /// <param name="resourceDir">The directory textures are resolved against. (required).</param>
-        /// <param name="start">The start time in seconds..</param>
+        /// <param name="start">The start time in seconds (default: the first command&#39;s start time, clamped to &#x60;0&#x60;)..</param>
         /// <param name="text">The &#x60;.osb&#x60; storyboard text. (required).</param>
         /// <param name="videoBitrate">The video bitrate in kbit/s (unset: quality-based, from &#x60;crf&#x60;)..</param>
         /// <param name="width">The output width in pixels. (required).</param>
@@ -168,9 +168,9 @@ namespace tochiRes.osbTK.Model
         public int? Crf { get; set; }
 
         /// <summary>
-        /// The end time in seconds (defaults to the storyboard&#39;s duration).
+        /// The end time in seconds (default: the last command&#39;s end time, even past the soundtrack).
         /// </summary>
-        /// <value>The end time in seconds (defaults to the storyboard&#39;s duration).</value>
+        /// <value>The end time in seconds (default: the last command&#39;s end time, even past the soundtrack).</value>
         [DataMember(Name = "end", EmitDefaultValue = true)]
         public double? End { get; set; }
 
@@ -231,9 +231,9 @@ namespace tochiRes.osbTK.Model
         public string ResourceDir { get; set; }
 
         /// <summary>
-        /// The start time in seconds.
+        /// The start time in seconds (default: the first command&#39;s start time, clamped to &#x60;0&#x60;).
         /// </summary>
-        /// <value>The start time in seconds.</value>
+        /// <value>The start time in seconds (default: the first command&#39;s start time, clamped to &#x60;0&#x60;).</value>
         [DataMember(Name = "start", EmitDefaultValue = true)]
         public double? Start { get; set; }
 

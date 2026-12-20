@@ -11533,7 +11533,7 @@ export interface StoryboardVideoOptions {
      */
     crf?: number | null;
     /**
-     * The end time in seconds (defaults to the storyboard's duration).
+     * The end time in seconds (default: the last command's end time, even past the soundtrack).
      */
     end?: number | null;
     /**
@@ -11578,7 +11578,7 @@ export interface StoryboardVideoOptions {
      */
     resourceDir: string;
     /**
-     * The start time in seconds.
+     * The start time in seconds (default: the first command's start time, clamped to `0`).
      */
     start?: number | null;
     /**

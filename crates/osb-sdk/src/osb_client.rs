@@ -14700,7 +14700,7 @@ pub struct StoryboardVideoOptions {
     /// The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crf: Option<i32>,
-    /// The end time in seconds (defaults to the storyboard's duration).
+    /// The end time in seconds (default: the last command's end time, even past the soundtrack).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end: Option<f64>,
     /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
@@ -14724,7 +14724,7 @@ pub struct StoryboardVideoOptions {
     /// The storyboard playfield height (default `480`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution_y: Option<f64>,
-    /// The start time in seconds.
+    /// The start time in seconds (default: the first command's start time, clamped to `0`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
     /// The video bitrate in kbit/s (unset: quality-based, from `crf`).

@@ -423,6 +423,36 @@ mod video_tests {
     }
 
     #[test]
+    fn defaults_to_the_storyboard_command_range() {
+        let request = StoryboardVideoRequest {
+            text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,500,1500,1,1\n"
+                .to_string(),
+            output: "x.mp4".to_string(),
+            width: 32,
+            height: 32,
+            fps: Some(10.0),
+            ..Default::default()
+        };
+        let frames = StoryboardFrames::new(&request).unwrap();
+        assert_eq!(frames.start(), 0.5);
+        assert_eq!(frames.frame_count(), 10);
+        let negative = StoryboardVideoRequest {
+            text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,-500,500,1,1\n"
+                .to_string(),
+            ..request.clone()
+        };
+        let frames = StoryboardFrames::new(&negative).unwrap();
+        assert_eq!(frames.start(), 0.0);
+        assert_eq!(frames.frame_count(), 5);
+        let mut clipped = request.clone();
+        clipped.start = Some(0.75);
+        clipped.end = Some(1.25);
+        let frames = StoryboardFrames::new(&clipped).unwrap();
+        assert_eq!(frames.start(), 0.75);
+        assert_eq!(frames.frame_count(), 5);
+    }
+
+    #[test]
     fn maps_the_settings_for_the_browser() {
         let mut request = storyboard("clip.MP4");
         request.video_bitrate = Some(4000);
@@ -500,6 +530,39 @@ mod video_tests {
         assert_eq!(info.video_codec.as_deref(), Some("vp9"));
         assert_eq!(info.audio_codec.as_deref(), Some("opus"));
         assert!((info.duration - 1.0).abs() < 0.15, "{}", info.duration);
+    }
+
+    #[test]
+    fn keeps_the_video_duration_when_the_soundtrack_is_shorter() {
+        if !available() {
+            return;
+        }
+        let directory = osb_core::io::temp_dir().join("osbtk-media-short-audio");
+        osb_core::io::create_dir_all(&directory).unwrap();
+        let audio = directory.join("short.wav");
+        let status = Command::new(tools::ffmpeg(None).unwrap())
+            .args([
+                "-y",
+                "-v",
+                "error",
+                "-f",
+                "lavfi",
+                "-i",
+                "sine=frequency=440:duration=0.5",
+            ])
+            .arg(&audio)
+            .status()
+            .unwrap();
+        assert!(status.success());
+        let output = directory.join("storyboard.mp4");
+        let mut request = storyboard(output.to_str().unwrap());
+        request.resource_dir = directory.to_str().unwrap().to_string();
+        request.audio_path = Some(audio.to_str().unwrap().to_string());
+        request.fps = Some(10.0);
+        request.end = Some(2.0);
+        request.preset = Some(VideoPreset::Ultrafast);
+        let info = export_storyboard_video(&request).unwrap();
+        assert!((info.duration - 2.0).abs() < 0.2, "{}", info.duration);
     }
 
     #[test]

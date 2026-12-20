@@ -285,10 +285,10 @@ pub struct StoryboardVideoRequest {
     /// The frame rate (default `60`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fps: Option<f64>,
-    /// The start time in seconds.
+    /// The start time in seconds (default: the first command's start time, clamped to `0`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
-    /// The end time in seconds (defaults to the storyboard's duration).
+    /// The end time in seconds (default: the last command's end time, even past the soundtrack).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end: Option<f64>,
     /// The output pixel format (default `yuv420p`).

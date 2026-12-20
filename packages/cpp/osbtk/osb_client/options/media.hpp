@@ -106,9 +106,9 @@ struct StoryboardVideoOptions {
     std::optional<double> resolution_y;
     /// The frame rate (default `60`).
     std::optional<double> fps;
-    /// The start time in seconds.
+    /// The start time in seconds (default: the first command's start time, clamped to `0`).
     std::optional<double> start;
-    /// The end time in seconds (defaults to the storyboard's duration).
+    /// The end time in seconds (default: the last command's end time, even past the soundtrack).
     std::optional<double> end;
     /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
     std::optional<std::string> ffmpeg_path;

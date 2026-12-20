@@ -27073,7 +27073,7 @@
             ]
           },
           "end": {
-            "description": "The end time in seconds (defaults to the storyboard's duration).",
+            "description": "The end time in seconds (default: the last command's end time, even past the soundtrack).",
             "format": "double",
             "type": [
               "number",
@@ -27157,7 +27157,7 @@
             "type": "string"
           },
           "start": {
-            "description": "The start time in seconds.",
+            "description": "The start time in seconds (default: the first command's start time, clamped to `0`).",
             "format": "double",
             "type": [
               "number",

@@ -279,7 +279,7 @@ public class StoryboardVideoRequest {
   }
 
   /**
-   * The end time in seconds (defaults to the storyboard&#39;s duration).
+   * The end time in seconds (default: the last command&#39;s end time, even past the soundtrack).
    * @return end
    */
   @javax.annotation.Nullable
@@ -489,7 +489,7 @@ public class StoryboardVideoRequest {
   }
 
   /**
-   * The start time in seconds.
+   * The start time in seconds (default: the first command&#39;s start time, clamped to &#x60;0&#x60;).
    * @return start
    */
   @javax.annotation.Nullable

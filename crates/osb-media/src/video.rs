@@ -40,11 +40,18 @@ impl StoryboardFrames {
         if !(fps.is_finite() && fps > 0.0) {
             return Err(format!("fps must be above 0, got {fps}"));
         }
-        let start = request.start.unwrap_or(0.0).max(0.0);
+        let range = storyboard_range(&storyboard);
+        let default_start = range
+            .map(|(start, _)| (start / 1000.0).max(0.0))
+            .unwrap_or(0.0);
+        let default_end = range
+            .map(|(_, end)| (end / 1000.0).max(default_start + 1.0 / fps))
+            .unwrap_or(default_start + 1.0 / fps);
+        let start = request.start.unwrap_or(default_start).max(0.0);
         let end = request
             .end
             .map(|end| end.max(start))
-            .unwrap_or_else(|| (storyboard_duration(&storyboard) / 1000.0).max(start + 1.0 / fps));
+            .unwrap_or_else(|| default_end.max(start + 1.0 / fps));
         Ok(Self {
             resolution: Vec2::new(
                 request.resolution_x.unwrap_or(640.0),
@@ -131,6 +138,9 @@ impl StoryboardFrames {
                 push(&["-ss", &format!("{}", self.start)]);
             }
             push(&["-i", audio, "-map", "0:v:0", "-map", "1:a:0"]);
+            // Pad a soundtrack shorter than the storyboard with silence so
+            // `-shortest` ends at the video, not at the end of the beatmap audio.
+            push(&["-af", "apad"]);
             push(&["-c:a", audio_codec(request, container.as_deref()).ffmpeg()]);
             if let Some(kbps) = request.audio_bitrate {
                 push(&["-b:a", &format!("{kbps}k")]);
@@ -333,16 +343,18 @@ fn load_textures(storyboard: &Storyboard, resource_dir: &str) -> TextureStore {
     textures
 }
 
-fn storyboard_duration(storyboard: &Storyboard) -> f64 {
-    let mut end = 0.0f64;
+/// The first command's start and the last command's end, in milliseconds.
+fn storyboard_range(storyboard: &Storyboard) -> Option<(f64, f64)> {
+    let mut range: Option<(f64, f64)> = None;
     for layer in storyboard.layers() {
         for sprite in layer.sprites() {
-            for commands in sprite.commands().values() {
-                for command in commands {
-                    end = end.max(command.end_time);
-                }
+            if let Some((start, end)) = sprite.command_time_span() {
+                range = Some(match range {
+                    Some((first, last)) => (first.min(start), last.max(end)),
+                    None => (start, end),
+                });
             }
         }
     }
-    end
+    range
 }

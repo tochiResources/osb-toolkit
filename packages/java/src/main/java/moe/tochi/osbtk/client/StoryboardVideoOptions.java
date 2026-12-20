@@ -36,7 +36,7 @@ public final class StoryboardVideoOptions {
      */
     public final Integer crf;
     /**
-     * The end time in seconds (defaults to the storyboard's duration).
+     * The end time in seconds (default: the last command's end time, even past the soundtrack).
      */
     public final Double end;
     /**
@@ -81,7 +81,7 @@ public final class StoryboardVideoOptions {
      */
     public final String resourceDir;
     /**
-     * The start time in seconds.
+     * The start time in seconds (default: the first command's start time, clamped to `0`).
      */
     public final Double start;
     /**
@@ -695,7 +695,7 @@ public final class StoryboardVideoOptions {
         }
 
         /**
-         * The end time in seconds (defaults to the storyboard's duration).
+         * The end time in seconds (default: the last command's end time, even past the soundtrack).
          */
         public Builder end(Double value) {
             this.end = value;
@@ -784,7 +784,7 @@ public final class StoryboardVideoOptions {
         }
 
         /**
-         * The start time in seconds.
+         * The start time in seconds (default: the first command's start time, clamped to `0`).
          */
         public Builder start(Double value) {
             this.start = value;

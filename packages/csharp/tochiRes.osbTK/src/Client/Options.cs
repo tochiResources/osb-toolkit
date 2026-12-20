@@ -27691,7 +27691,7 @@ public sealed class StoryboardVideoOptions
     public int? Crf { get; set; }
 
     /// <summary>
-    /// The end time in seconds (defaults to the storyboard's duration).
+    /// The end time in seconds (default: the last command's end time, even past the soundtrack).
     /// </summary>
     public double? End { get; set; }
 
@@ -27747,7 +27747,7 @@ public sealed class StoryboardVideoOptions
     public string ResourceDir { get; set; }
 
     /// <summary>
-    /// The start time in seconds.
+    /// The start time in seconds (default: the first command's start time, clamped to `0`).
     /// </summary>
     public double? Start { get; set; }
 

@@ -5241,7 +5241,7 @@ class StoryboardVideoOptions:
     # The constant-rate-factor quality (`0`-`51`; lower is better). In the
     # browser it is the encoder's quantizer.
     crf: Optional[int] = None
-    # The end time in seconds (defaults to the storyboard's duration).
+    # The end time in seconds (default: the last command's end time, even past the soundtrack).
     end: Optional[float] = None
     # The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
     ffmpegPath: Optional[str] = None
@@ -5258,7 +5258,7 @@ class StoryboardVideoOptions:
     resolutionX: Optional[float] = None
     # The storyboard playfield height (default `480`).
     resolutionY: Optional[float] = None
-    # The start time in seconds.
+    # The start time in seconds (default: the first command's start time, clamped to `0`).
     start: Optional[float] = None
     # The video bitrate in kbit/s (unset: quality-based, from `crf`).
     videoBitrate: Optional[int] = None

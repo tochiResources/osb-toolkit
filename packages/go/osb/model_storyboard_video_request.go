@@ -31,7 +31,7 @@ type StoryboardVideoRequest struct {
 	Codec NullableVideoCodec `json:"codec,omitempty"`
 	// The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.
 	Crf NullableInt32 `json:"crf,omitempty"`
-	// The end time in seconds (defaults to the storyboard's duration).
+	// The end time in seconds (default: the last command's end time, even past the soundtrack).
 	End NullableFloat64 `json:"end,omitempty"`
 	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
 	FfmpegPath NullableString `json:"ffmpegPath,omitempty"`
@@ -53,7 +53,7 @@ type StoryboardVideoRequest struct {
 	ResolutionY NullableFloat64 `json:"resolutionY,omitempty"`
 	// The directory textures are resolved against.
 	ResourceDir string `json:"resourceDir"`
-	// The start time in seconds.
+	// The start time in seconds (default: the first command's start time, clamped to `0`).
 	Start NullableFloat64 `json:"start,omitempty"`
 	// The `.osb` storyboard text.
 	Text string `json:"text"`
