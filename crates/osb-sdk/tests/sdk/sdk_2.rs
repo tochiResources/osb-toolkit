@@ -42,6 +42,7 @@ fn probes_and_extracts_media() {
         count: Some(Some(2)),
         width: None,
         height: None,
+        ffmpeg_path: None,
     })
     .unwrap();
     assert_eq!(frames.count, 2);
