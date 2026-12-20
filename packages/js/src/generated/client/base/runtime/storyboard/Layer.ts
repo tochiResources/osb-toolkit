@@ -1,10 +1,13 @@
 import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { LayerAPI } from '../../../../api/storyboard/LayerAPI';
+import type { Beatmap } from '../../../../models/beatmap/Beatmap';
+import type { GameplayOptions } from '../../../../models/media/GameplayOptions';
 import type { GroupIndexesResult } from '../../../../models/api/storyboard/GroupIndexesResult';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
+import type { ReplayMode } from '../../../../models/media/ReplayMode';
 import type { SamplesResult } from '../../../../models/api/storyboard/SamplesResult';
 import type { SpritesResult } from '../../../../models/api/storyboard/SpritesResult';
 import type { TextStyle } from '../../../../models/text/TextStyle';
@@ -14,8 +17,8 @@ import type { Animation } from '../../../runtime/storyboard/Animation';
 import type { Group } from '../../../runtime/storyboard/Group';
 import type { Sample } from '../../../runtime/storyboard/Sample';
 import type { Sprite } from '../../../runtime/storyboard/Sprite';
-import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions, LayerConfigureOptions, LayerObjectOptions, LayerTextCreateOptions } from '../../../options';
-import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupChangePositionOptions, isGroupReverseDepthOptions, isLayerObjectOptions, isLayerTextCreateOptions } from '../../../options';
+import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions, LayerAutopilotCursorCreateOptions, LayerConfigureOptions, LayerHitobjectsCreateOptions, LayerObjectOptions, LayerSpinnerCreateOptions, LayerTextCreateOptions } from '../../../options';
+import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupChangePositionOptions, isGroupReverseDepthOptions, isLayerAutopilotCursorCreateOptions, isLayerHitobjectsCreateOptions, isLayerObjectOptions, isLayerSpinnerCreateOptions, isLayerTextCreateOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Layer` base client.
@@ -204,6 +207,366 @@ export abstract class Layer implements Disposable {
             return { layerHandle: this.handle, ...options } as unknown as Parameters<LayerAPI['createAnimation']>[0];
         })());
         return this.createAnimationClient(handle.layer ?? this.handle, handle.sprite ?? 0);
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @returns The group holding the cursor's sprites and commands
+     */
+    async createGameplayCursor(): Promise<Group>;
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @returns The group holding the cursor's sprites and commands
+     */
+    async createGameplayCursor(beatmap: Beatmap | null): Promise<Group>;
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     *
+     * @returns The group holding the cursor's sprites and commands
+     */
+    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null): Promise<Group>;
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     *
+     * @returns The group holding the cursor's sprites and commands
+     */
+    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null): Promise<Group>;
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @returns The group holding the cursor's sprites and commands
+     */
+    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null): Promise<Group>;
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @returns The group holding the cursor's sprites and commands
+     */
+    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Group>;
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @returns The group holding the cursor's sprites and commands
+     */
+    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Group>;
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @returns The group holding the cursor's sprites and commands
+     */
+    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Group>;
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @returns The group holding the cursor's sprites and commands
+     */
+    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Group>;
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param options Create an autopilot/replay cursor on a layer.
+     *
+     * @returns The group holding the cursor's sprites and commands
+     */
+    async createGameplayCursor(options: LayerAutopilotCursorCreateOptions): Promise<Group>;
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param options Create an autopilot/replay cursor on a layer.
+     *
+     * @returns The group holding the cursor's sprites and commands
+     */
+    async createGameplayCursor(...args: unknown[]): Promise<Group> {
+        const options: LayerAutopilotCursorCreateOptions =
+            args.length === 1 && isLayerAutopilotCursorCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as LayerAutopilotCursorCreateOptions)
+            : args.length === 1
+            ? ({ beatmap: args[0] } as LayerAutopilotCursorCreateOptions)
+            : args.length === 2
+            ? ({ beatmap: args[0], replayPath: args[1] } as LayerAutopilotCursorCreateOptions)
+            : args.length === 3
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2] } as LayerAutopilotCursorCreateOptions)
+            : args.length === 4
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2], gameplay: args[3] } as LayerAutopilotCursorCreateOptions)
+            : args.length === 5
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2], gameplay: args[3], mods: args[4] } as LayerAutopilotCursorCreateOptions)
+            : args.length === 6
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2], gameplay: args[3], mods: args[4], skinPath: args[5] } as LayerAutopilotCursorCreateOptions)
+            : args.length === 7
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2], gameplay: args[3], mods: args[4], skinPath: args[5], directory: args[6] } as LayerAutopilotCursorCreateOptions)
+            : args.length === 8
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2], gameplay: args[3], mods: args[4], skinPath: args[5], directory: args[6], name: args[7] } as LayerAutopilotCursorCreateOptions)
+            : (() => {
+                  throw new TypeError(`createGameplayCursor: unsupported arguments`);
+              })();
+        const handle = await this.api.createGameplayCursor({ layer: this.handle, ...options });
+        return this.createGroupClient(handle.layer ?? this.handle);
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @returns The group holding the gameplay's sprites and commands
+     */
+    async createGameplayHitobjects(): Promise<Group>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @returns The group holding the gameplay's sprites and commands
+     */
+    async createGameplayHitobjects(beatmap: Beatmap | null): Promise<Group>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @returns The group holding the gameplay's sprites and commands
+     */
+    async createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Promise<Group>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @returns The group holding the gameplay's sprites and commands
+     */
+    async createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Group>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @returns The group holding the gameplay's sprites and commands
+     */
+    async createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Group>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @returns The group holding the gameplay's sprites and commands
+     */
+    async createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Group>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @returns The group holding the gameplay's sprites and commands
+     */
+    async createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Group>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param options Create the beatmap's hit objects (circles, sliders and spinners) on a layer.
+     *
+     * @returns The group holding the gameplay's sprites and commands
+     */
+    async createGameplayHitobjects(options: LayerHitobjectsCreateOptions): Promise<Group>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param options Create the beatmap's hit objects (circles, sliders and spinners) on a layer.
+     *
+     * @returns The group holding the gameplay's sprites and commands
+     */
+    async createGameplayHitobjects(...args: unknown[]): Promise<Group> {
+        const options: LayerHitobjectsCreateOptions =
+            args.length === 1 && isLayerHitobjectsCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as LayerHitobjectsCreateOptions)
+            : args.length === 1
+            ? ({ beatmap: args[0] } as LayerHitobjectsCreateOptions)
+            : args.length === 2
+            ? ({ beatmap: args[0], gameplay: args[1] } as LayerHitobjectsCreateOptions)
+            : args.length === 3
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2] } as LayerHitobjectsCreateOptions)
+            : args.length === 4
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3] } as LayerHitobjectsCreateOptions)
+            : args.length === 5
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3], directory: args[4] } as LayerHitobjectsCreateOptions)
+            : args.length === 6
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3], directory: args[4], name: args[5] } as LayerHitobjectsCreateOptions)
+            : (() => {
+                  throw new TypeError(`createGameplayHitobjects: unsupported arguments`);
+              })();
+        const handle = await this.api.createGameplayHitobjects({ layer: this.handle, ...options });
+        return this.createGroupClient(handle.layer ?? this.handle);
+    }
+
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @returns The group holding the spinner sprites and commands
+     */
+    async createGameplaySpinners(): Promise<Group>;
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @returns The group holding the spinner sprites and commands
+     */
+    async createGameplaySpinners(beatmap: Beatmap | null): Promise<Group>;
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @returns The group holding the spinner sprites and commands
+     */
+    async createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Promise<Group>;
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @returns The group holding the spinner sprites and commands
+     */
+    async createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Group>;
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @returns The group holding the spinner sprites and commands
+     */
+    async createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Group>;
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @returns The group holding the spinner sprites and commands
+     */
+    async createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Group>;
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @returns The group holding the spinner sprites and commands
+     */
+    async createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Group>;
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param options Create the beatmap's spinners on a layer.
+     *
+     * @returns The group holding the spinner sprites and commands
+     */
+    async createGameplaySpinners(options: LayerSpinnerCreateOptions): Promise<Group>;
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param options Create the beatmap's spinners on a layer.
+     *
+     * @returns The group holding the spinner sprites and commands
+     */
+    async createGameplaySpinners(...args: unknown[]): Promise<Group> {
+        const options: LayerSpinnerCreateOptions =
+            args.length === 1 && isLayerSpinnerCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as LayerSpinnerCreateOptions)
+            : args.length === 1
+            ? ({ beatmap: args[0] } as LayerSpinnerCreateOptions)
+            : args.length === 2
+            ? ({ beatmap: args[0], gameplay: args[1] } as LayerSpinnerCreateOptions)
+            : args.length === 3
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2] } as LayerSpinnerCreateOptions)
+            : args.length === 4
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3] } as LayerSpinnerCreateOptions)
+            : args.length === 5
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3], directory: args[4] } as LayerSpinnerCreateOptions)
+            : args.length === 6
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3], directory: args[4], name: args[5] } as LayerSpinnerCreateOptions)
+            : (() => {
+                  throw new TypeError(`createGameplaySpinners: unsupported arguments`);
+              })();
+        const handle = await this.api.createGameplaySpinners({ layer: this.handle, ...options });
+        return this.createGroupClient(handle.layer ?? this.handle);
     }
 
     /**

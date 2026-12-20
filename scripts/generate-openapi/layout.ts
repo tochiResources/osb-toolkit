@@ -194,7 +194,10 @@ const modelRules: [RegExp, Category][] = [
   ],
   [/^Subdivision/, 'subdivision'],
   [/^Loop/, 'loops'],
-  [/^Text|^Glyph|^PlacedGlyph|^Layer(?:[23]d)?TextCreateRequest/, 'text'],
+  [
+    /^(?:Text|Glyph|PlacedGlyph)|^Layer(?:[23]d)?(?:TextCreateRequest|HitobjectsCreateRequest|AutopilotCursorCreateRequest|SpinnerCreateRequest)/,
+    'text',
+  ],
   [/^(?:Diagnostic|Diagnose|FrameStats)/, 'diagnostics'],
   [/^(?:Parse|ObjParse|ImportOsb)/, 'parsing'],
   [/^(?:ExportOsu|OszImport|OszExport|ExportOsb|ExportSettings|ExportStoryboard)/, 'io'],

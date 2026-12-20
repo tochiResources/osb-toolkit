@@ -7,28 +7,31 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
-| Method                              | Summary                                                                                                                                                                                                                                                                                                    |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [addIndex](#addIndex)               | Record a depth index on the layer or group for ordering diagnostics and exports.                                                                                                                                                                                                                           |
-| [changePosition](#changePosition)   | Move the layer or group to a different standard osu! layer.                                                                                                                                                                                                                                                |
-| [configure](#configure)             | Set the layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).                                                                                                                                                    |
-| [createAnimation](#createAnimation) | Create an animation sprite on a layer or group and return its layer/sprite handle.                                                                                                                                                                                                                         |
-| [createGroup](#createGroup)         | Create a nested child group under this layer or group and return its handle.                                                                                                                                                                                                                               |
-| [createSample](#createSample)       | Create a sound sample on a layer or group and return its layer/sample handle.                                                                                                                                                                                                                              |
-| [createSprite](#createSprite)       | Create a sprite on a layer or group and return its layer/sprite handle.                                                                                                                                                                                                                                    |
-| [createText](#createText)           | Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units. |
-| [discard](#discard)                 | Discard the layer or group and its contents from the storyboard, returning the top-level layer count.                                                                                                                                                                                                      |
-| [discardSprite](#discardSprite)     | Exclude a sprite from storyboard output and report whether it existed.                                                                                                                                                                                                                                     |
-| [flush](#flush)                     | Flush zero-duration sprites from the layer or group and return the removed count.                                                                                                                                                                                                                          |
-| [getAnimation](#getAnimation)       | Look up a animation on the layer by index.                                                                                                                                                                                                                                                                 |
-| [getSample](#getSample)             | Look up a sample on the layer by index.                                                                                                                                                                                                                                                                    |
-| [getSprite](#getSprite)             | Look up a sprite (animations excluded) on the layer by index.                                                                                                                                                                                                                                              |
-| [indexes](#indexes)                 | Return the layer or group's recorded depth indexes with their lowest and highest bounds.                                                                                                                                                                                                                   |
-| [moveToBottom](#moveToBottom)       | Move the layer or group first among its siblings so it draws below them.                                                                                                                                                                                                                                   |
-| [moveToTop](#moveToTop)             | Move the layer or group last among its siblings so it draws above them.                                                                                                                                                                                                                                    |
-| [reverseDepth](#reverseDepth)       | Set whether the layer or group emits its children in reverse depth order.                                                                                                                                                                                                                                  |
-| [samples](#samples)                 | Return the sound samples attached to the layer or group.                                                                                                                                                                                                                                                   |
-| [sprites](#sprites)                 | Return the sprites attached to the layer or group.                                                                                                                                                                                                                                                         |
+| Method                                                | Summary                                                                                                                                                                                                                                                                                                           |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [addIndex](#addIndex)                                 | Record a depth index on the layer or group for ordering diagnostics and exports.                                                                                                                                                                                                                                  |
+| [changePosition](#changePosition)                     | Move the layer or group to a different standard osu! layer.                                                                                                                                                                                                                                                       |
+| [configure](#configure)                               | Set the layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).                                                                                                                                                           |
+| [createAnimation](#createAnimation)                   | Create an animation sprite on a layer or group and return its layer/sprite handle.                                                                                                                                                                                                                                |
+| [createGameplayCursor](#createGameplayCursor)         | Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.                                   |
+| [createGameplayHitobjects](#createGameplayHitobjects) | Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`. |
+| [createGameplaySpinners](#createGameplaySpinners)     | Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.                                                                                                                                         |
+| [createGroup](#createGroup)                           | Create a nested child group under this layer or group and return its handle.                                                                                                                                                                                                                                      |
+| [createSample](#createSample)                         | Create a sound sample on a layer or group and return its layer/sample handle.                                                                                                                                                                                                                                     |
+| [createSprite](#createSprite)                         | Create a sprite on a layer or group and return its layer/sprite handle.                                                                                                                                                                                                                                           |
+| [createText](#createText)                             | Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.        |
+| [discard](#discard)                                   | Discard the layer or group and its contents from the storyboard, returning the top-level layer count.                                                                                                                                                                                                             |
+| [discardSprite](#discardSprite)                       | Exclude a sprite from storyboard output and report whether it existed.                                                                                                                                                                                                                                            |
+| [flush](#flush)                                       | Flush zero-duration sprites from the layer or group and return the removed count.                                                                                                                                                                                                                                 |
+| [getAnimation](#getAnimation)                         | Look up a animation on the layer by index.                                                                                                                                                                                                                                                                        |
+| [getSample](#getSample)                               | Look up a sample on the layer by index.                                                                                                                                                                                                                                                                           |
+| [getSprite](#getSprite)                               | Look up a sprite (animations excluded) on the layer by index.                                                                                                                                                                                                                                                     |
+| [indexes](#indexes)                                   | Return the layer or group's recorded depth indexes with their lowest and highest bounds.                                                                                                                                                                                                                          |
+| [moveToBottom](#moveToBottom)                         | Move the layer or group first among its siblings so it draws below them.                                                                                                                                                                                                                                          |
+| [moveToTop](#moveToTop)                               | Move the layer or group last among its siblings so it draws above them.                                                                                                                                                                                                                                           |
+| [reverseDepth](#reverseDepth)                         | Set whether the layer or group emits its children in reverse depth order.                                                                                                                                                                                                                                         |
+| [samples](#samples)                                   | Return the sound samples attached to the layer or group.                                                                                                                                                                                                                                                          |
+| [sprites](#sprites)                                   | Return the sprites attached to the layer or group.                                                                                                                                                                                                                                                                |
 
 ## addIndex {#addIndex}
 
@@ -229,6 +232,258 @@ auto result = layer.create_animation(path, frames, frame_delay, loop_type, origi
 | `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)         | yes      | The initial position.                                    |
 
 **Returns** [Handle](/reference/sdk/models/h#Handle): The new animation handle on the layer or group
+
+## createGameplayCursor {#createGameplayCursor}
+
+Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await layer.createGameplayCursor();
+const result = await layer.createGameplayCursor(beatmap);
+const result = await layer.createGameplayCursor(beatmap, replayPath);
+const result = await layer.createGameplayCursor(beatmap, replayPath, replayMode);
+const result = await layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay);
+const result = await layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods);
+const result = await layer.createGameplayCursor(
+  beatmap,
+  replayPath,
+  replayMode,
+  gameplay,
+  mods,
+  skinPath
+);
+const result = await layer.createGameplayCursor(
+  beatmap,
+  replayPath,
+  replayMode,
+  gameplay,
+  mods,
+  skinPath,
+  directory
+);
+const result = await layer.createGameplayCursor(
+  beatmap,
+  replayPath,
+  replayMode,
+  gameplay,
+  mods,
+  skinPath,
+  directory,
+  name
+);
+```
+
+```csharp [C#]
+var result = layer.CreateGameplayCursor();
+var result = layer.CreateGameplayCursor(beatmap);
+var result = layer.CreateGameplayCursor(beatmap, replayPath);
+var result = layer.CreateGameplayCursor(beatmap, replayPath, replayMode);
+var result = layer.CreateGameplayCursor(beatmap, replayPath, replayMode, gameplay);
+var result = layer.CreateGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods);
+var result = layer.CreateGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods, skinPath);
+var result = layer.CreateGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory);
+var result = layer.CreateGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory, name);
+```
+
+```java [Java]
+var result = layer.createGameplayCursor();
+var result = layer.createGameplayCursor(beatmap);
+var result = layer.createGameplayCursor(beatmap, replayPath);
+var result = layer.createGameplayCursor(beatmap, replayPath, replayMode);
+var result = layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay);
+var result = layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods);
+var result = layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods, skinPath);
+var result = layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory);
+var result = layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory, name);
+```
+
+```python [Python]
+result = layer.create_gameplay_cursor()
+result = layer.create_gameplay_cursor(beatmap)
+result = layer.create_gameplay_cursor(beatmap, replayPath)
+result = layer.create_gameplay_cursor(beatmap, replayPath, replayMode)
+result = layer.create_gameplay_cursor(beatmap, replayPath, replayMode, gameplay)
+result = layer.create_gameplay_cursor(beatmap, replayPath, replayMode, gameplay, mods)
+result = layer.create_gameplay_cursor(beatmap, replayPath, replayMode, gameplay, mods, skinPath)
+result = layer.create_gameplay_cursor(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory)
+result = layer.create_gameplay_cursor(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory, name)
+```
+
+```go [Go]
+result, _, err := layer.CreateGameplayCursor(ctx, options.LayerAutopilotCursorCreateOptions{})
+```
+
+```rust [Rust]
+let result = layer.create_gameplay_cursor(LayerAutopilotCursorCreateOptions::default())?;
+```
+
+```cpp [C++]
+auto result = layer.create_gameplay_cursor();
+auto result = layer.create_gameplay_cursor(beatmap);
+auto result = layer.create_gameplay_cursor(beatmap, replay_path);
+auto result = layer.create_gameplay_cursor(beatmap, replay_path, replay_mode);
+auto result = layer.create_gameplay_cursor(beatmap, replay_path, replay_mode, gameplay);
+auto result = layer.create_gameplay_cursor(beatmap, replay_path, replay_mode, gameplay, mods);
+auto result = layer.create_gameplay_cursor(beatmap, replay_path, replay_mode, gameplay, mods, skin_path);
+auto result = layer.create_gameplay_cursor(beatmap, replay_path, replay_mode, gameplay, mods, skin_path, directory);
+auto result = layer.create_gameplay_cursor(beatmap, replay_path, replay_mode, gameplay, mods, skin_path, directory, name);
+```
+
+:::
+
+**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The group holding the cursor's sprites and commands
+
+## createGameplayHitobjects {#createGameplayHitobjects}
+
+Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await layer.createGameplayHitobjects();
+const result = await layer.createGameplayHitobjects(beatmap);
+const result = await layer.createGameplayHitobjects(beatmap, gameplay);
+const result = await layer.createGameplayHitobjects(beatmap, gameplay, mods);
+const result = await layer.createGameplayHitobjects(beatmap, gameplay, mods, skinPath);
+const result = await layer.createGameplayHitobjects(beatmap, gameplay, mods, skinPath, directory);
+const result = await layer.createGameplayHitobjects(
+  beatmap,
+  gameplay,
+  mods,
+  skinPath,
+  directory,
+  name
+);
+```
+
+```csharp [C#]
+var result = layer.CreateGameplayHitobjects();
+var result = layer.CreateGameplayHitobjects(beatmap);
+var result = layer.CreateGameplayHitobjects(beatmap, gameplay);
+var result = layer.CreateGameplayHitobjects(beatmap, gameplay, mods);
+var result = layer.CreateGameplayHitobjects(beatmap, gameplay, mods, skinPath);
+var result = layer.CreateGameplayHitobjects(beatmap, gameplay, mods, skinPath, directory);
+var result = layer.CreateGameplayHitobjects(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```java [Java]
+var result = layer.createGameplayHitobjects();
+var result = layer.createGameplayHitobjects(beatmap);
+var result = layer.createGameplayHitobjects(beatmap, gameplay);
+var result = layer.createGameplayHitobjects(beatmap, gameplay, mods);
+var result = layer.createGameplayHitobjects(beatmap, gameplay, mods, skinPath);
+var result = layer.createGameplayHitobjects(beatmap, gameplay, mods, skinPath, directory);
+var result = layer.createGameplayHitobjects(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```python [Python]
+result = layer.create_gameplay_hitobjects()
+result = layer.create_gameplay_hitobjects(beatmap)
+result = layer.create_gameplay_hitobjects(beatmap, gameplay)
+result = layer.create_gameplay_hitobjects(beatmap, gameplay, mods)
+result = layer.create_gameplay_hitobjects(beatmap, gameplay, mods, skinPath)
+result = layer.create_gameplay_hitobjects(beatmap, gameplay, mods, skinPath, directory)
+result = layer.create_gameplay_hitobjects(beatmap, gameplay, mods, skinPath, directory, name)
+```
+
+```go [Go]
+result, _, err := layer.CreateGameplayHitobjects(ctx, options.LayerHitobjectsCreateOptions{})
+```
+
+```rust [Rust]
+let result = layer.create_gameplay_hitobjects(LayerHitobjectsCreateOptions::default())?;
+```
+
+```cpp [C++]
+auto result = layer.create_gameplay_hitobjects();
+auto result = layer.create_gameplay_hitobjects(beatmap);
+auto result = layer.create_gameplay_hitobjects(beatmap, gameplay);
+auto result = layer.create_gameplay_hitobjects(beatmap, gameplay, mods);
+auto result = layer.create_gameplay_hitobjects(beatmap, gameplay, mods, skin_path);
+auto result = layer.create_gameplay_hitobjects(beatmap, gameplay, mods, skin_path, directory);
+auto result = layer.create_gameplay_hitobjects(beatmap, gameplay, mods, skin_path, directory, name);
+```
+
+:::
+
+**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The group holding the gameplay's sprites and commands
+
+## createGameplaySpinners {#createGameplaySpinners}
+
+Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await layer.createGameplaySpinners();
+const result = await layer.createGameplaySpinners(beatmap);
+const result = await layer.createGameplaySpinners(beatmap, gameplay);
+const result = await layer.createGameplaySpinners(beatmap, gameplay, mods);
+const result = await layer.createGameplaySpinners(beatmap, gameplay, mods, skinPath);
+const result = await layer.createGameplaySpinners(beatmap, gameplay, mods, skinPath, directory);
+const result = await layer.createGameplaySpinners(
+  beatmap,
+  gameplay,
+  mods,
+  skinPath,
+  directory,
+  name
+);
+```
+
+```csharp [C#]
+var result = layer.CreateGameplaySpinners();
+var result = layer.CreateGameplaySpinners(beatmap);
+var result = layer.CreateGameplaySpinners(beatmap, gameplay);
+var result = layer.CreateGameplaySpinners(beatmap, gameplay, mods);
+var result = layer.CreateGameplaySpinners(beatmap, gameplay, mods, skinPath);
+var result = layer.CreateGameplaySpinners(beatmap, gameplay, mods, skinPath, directory);
+var result = layer.CreateGameplaySpinners(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```java [Java]
+var result = layer.createGameplaySpinners();
+var result = layer.createGameplaySpinners(beatmap);
+var result = layer.createGameplaySpinners(beatmap, gameplay);
+var result = layer.createGameplaySpinners(beatmap, gameplay, mods);
+var result = layer.createGameplaySpinners(beatmap, gameplay, mods, skinPath);
+var result = layer.createGameplaySpinners(beatmap, gameplay, mods, skinPath, directory);
+var result = layer.createGameplaySpinners(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```python [Python]
+result = layer.create_gameplay_spinners()
+result = layer.create_gameplay_spinners(beatmap)
+result = layer.create_gameplay_spinners(beatmap, gameplay)
+result = layer.create_gameplay_spinners(beatmap, gameplay, mods)
+result = layer.create_gameplay_spinners(beatmap, gameplay, mods, skinPath)
+result = layer.create_gameplay_spinners(beatmap, gameplay, mods, skinPath, directory)
+result = layer.create_gameplay_spinners(beatmap, gameplay, mods, skinPath, directory, name)
+```
+
+```go [Go]
+result, _, err := layer.CreateGameplaySpinners(ctx, options.LayerSpinnerCreateOptions{})
+```
+
+```rust [Rust]
+let result = layer.create_gameplay_spinners(LayerSpinnerCreateOptions::default())?;
+```
+
+```cpp [C++]
+auto result = layer.create_gameplay_spinners();
+auto result = layer.create_gameplay_spinners(beatmap);
+auto result = layer.create_gameplay_spinners(beatmap, gameplay);
+auto result = layer.create_gameplay_spinners(beatmap, gameplay, mods);
+auto result = layer.create_gameplay_spinners(beatmap, gameplay, mods, skin_path);
+auto result = layer.create_gameplay_spinners(beatmap, gameplay, mods, skin_path, directory);
+auto result = layer.create_gameplay_spinners(beatmap, gameplay, mods, skin_path, directory, name);
+```
+
+:::
+
+**Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The group holding the spinner sprites and commands
 
 ## createGroup {#createGroup}
 

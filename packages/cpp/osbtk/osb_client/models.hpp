@@ -46,7 +46,7 @@ struct AdapterDescriptor {
 struct AeParseOptions {
     /// Whether segments keep their exact After Effects curve (`true` by default); `false` uses the named easing instead (linear when none).
     std::optional<bool> custom_easing;
-    /// The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the plain bezier curve.
+    /// The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the exact speed/influence cubic-bezier curve.
     std::optional<double> easing_intensity;
     /// The project root used to turn absolute footage paths into relative ones.
     std::optional<std::string> project_root;
@@ -1912,6 +1912,80 @@ struct IoBuffer {
     std::vector<int> content = {};
 };
 
+/// Visibility toggles for the individual osu! gameplay elements.
+struct GameplayElementToggles {
+    /// Draw approach circles.
+    std::optional<bool> approach_circle;
+    /// Draw combo numbers.
+    std::optional<bool> combo_numbers;
+    /// Draw the replay cursor.
+    std::optional<bool> cursor;
+    /// Draw the replay cursor trail.
+    std::optional<bool> cursor_trail;
+    /// Draw hit circles.
+    std::optional<bool> hitcircle;
+    /// Draw the hit-circle overlay.
+    std::optional<bool> hitcircle_overlay;
+    /// Draw slider balls.
+    std::optional<bool> slider_ball;
+    /// Draw slider bodies.
+    std::optional<bool> slider_body;
+    /// Draw slider follow circles.
+    std::optional<bool> slider_follow_circle;
+    /// Draw slider reverse arrows.
+    std::optional<bool> slider_reverse_arrow;
+    /// Draw slider ticks.
+    std::optional<bool> slider_ticks;
+    /// Draw the legacy spinner background.
+    std::optional<bool> spinner_background;
+    /// Draw spinner circles and discs.
+    std::optional<bool> spinner_circle;
+    /// Draw the spinner metre.
+    std::optional<bool> spinner_metre;
+};
+
+/// Options for rendering the beatmap's osu! hit objects and replay over a video.
+struct GameplayOptions {
+    /// Whether to draw approach circles.
+    std::optional<bool> approach_circle;
+    /// Additional audio/timing offset in milliseconds applied to all hit objects.
+    std::optional<double> audio_offset;
+    /// Whether to draw combo numbers.
+    std::optional<bool> combo_numbers;
+    /// Whether to draw the replay cursor.
+    std::optional<bool> cursor;
+    /// Whether to draw the replay cursor trail.
+    std::optional<bool> cursor_trail;
+    /// Per-element visibility toggles.
+    std::optional<GameplayElementToggles> elements;
+    /// Whether to draw hit circles.
+    std::optional<bool> hitcircle;
+    /// Whether to draw the hit-circle overlay.
+    std::optional<bool> hitcircle_overlay;
+    /// The storyboard layer the gameplay is drawn on (default `Foreground`).
+    std::optional<sdk::OsbLayer> layer;
+    /// Global hit-object scale multiplier (default `1`).
+    std::optional<double> scale;
+    /// Whether to draw slider balls.
+    std::optional<bool> slider_ball;
+    /// Whether to draw slider bodies.
+    std::optional<bool> slider_body;
+    /// Whether to draw slider follow circles.
+    std::optional<bool> slider_follow_circle;
+    /// Whether to draw slider reverse arrows.
+    std::optional<bool> slider_reverse_arrow;
+    /// Whether to draw slider ticks.
+    std::optional<bool> slider_ticks;
+    /// Whether to draw the spinner background.
+    std::optional<bool> spinner_background;
+    /// Whether to draw spinner circles and discs.
+    std::optional<bool> spinner_circle;
+    /// Whether to draw the spinner metre.
+    std::optional<bool> spinner_metre;
+    /// Darken the storyboard by this amount (`0` = none, `1` = fully black).
+    std::optional<double> storyboard_dim;
+};
+
 /// Where a font comes from. With neither `path` nor `family` the built-in 8x8 bitmap font is used.
 struct TextFont {
     /// An installed system font family or full name, e.g. `Arial` or `Segoe UI Bold`.
@@ -2816,80 +2890,6 @@ struct SqliteFileColumns {
     std::optional<std::string> modified;
     /// The normalized absolute path, the primary key (default `path`).
     std::optional<std::string> path;
-};
-
-/// Visibility toggles for the individual osu! gameplay elements.
-struct GameplayElementToggles {
-    /// Draw approach circles.
-    std::optional<bool> approach_circle;
-    /// Draw combo numbers.
-    std::optional<bool> combo_numbers;
-    /// Draw the replay cursor.
-    std::optional<bool> cursor;
-    /// Draw the replay cursor trail.
-    std::optional<bool> cursor_trail;
-    /// Draw hit circles.
-    std::optional<bool> hitcircle;
-    /// Draw the hit-circle overlay.
-    std::optional<bool> hitcircle_overlay;
-    /// Draw slider balls.
-    std::optional<bool> slider_ball;
-    /// Draw slider bodies.
-    std::optional<bool> slider_body;
-    /// Draw slider follow circles.
-    std::optional<bool> slider_follow_circle;
-    /// Draw slider reverse arrows.
-    std::optional<bool> slider_reverse_arrow;
-    /// Draw slider ticks.
-    std::optional<bool> slider_ticks;
-    /// Draw the legacy spinner background.
-    std::optional<bool> spinner_background;
-    /// Draw spinner circles and discs.
-    std::optional<bool> spinner_circle;
-    /// Draw the spinner metre.
-    std::optional<bool> spinner_metre;
-};
-
-/// Options for rendering the beatmap's osu! hit objects and replay over a video.
-struct GameplayOptions {
-    /// Whether to draw approach circles.
-    std::optional<bool> approach_circle;
-    /// Additional audio/timing offset in milliseconds applied to all hit objects.
-    std::optional<double> audio_offset;
-    /// Whether to draw combo numbers.
-    std::optional<bool> combo_numbers;
-    /// Whether to draw the replay cursor.
-    std::optional<bool> cursor;
-    /// Whether to draw the replay cursor trail.
-    std::optional<bool> cursor_trail;
-    /// Per-element visibility toggles.
-    std::optional<GameplayElementToggles> elements;
-    /// Whether to draw hit circles.
-    std::optional<bool> hitcircle;
-    /// Whether to draw the hit-circle overlay.
-    std::optional<bool> hitcircle_overlay;
-    /// The storyboard layer the gameplay is drawn on (default `Foreground`).
-    std::optional<sdk::OsbLayer> layer;
-    /// Global hit-object scale multiplier (default `1`).
-    std::optional<double> scale;
-    /// Whether to draw slider balls.
-    std::optional<bool> slider_ball;
-    /// Whether to draw slider bodies.
-    std::optional<bool> slider_body;
-    /// Whether to draw slider follow circles.
-    std::optional<bool> slider_follow_circle;
-    /// Whether to draw slider reverse arrows.
-    std::optional<bool> slider_reverse_arrow;
-    /// Whether to draw slider ticks.
-    std::optional<bool> slider_ticks;
-    /// Whether to draw the spinner background.
-    std::optional<bool> spinner_background;
-    /// Whether to draw spinner circles and discs.
-    std::optional<bool> spinner_circle;
-    /// Whether to draw the spinner metre.
-    std::optional<bool> spinner_metre;
-    /// Darken the storyboard by this amount (`0` = none, `1` = fully black).
-    std::optional<double> storyboard_dim;
 };
 
 /// A bitmap glyph atlas keyed by character.

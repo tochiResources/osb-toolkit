@@ -15,9 +15,9 @@ live in [`shared/Examples.java`](https://github.com/tochiResources/osb-toolkit/b
 
 ## Storyboard
 
-| File                                                          | What it shows                                                                                                                                                                                       |
-| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`SimpleStoryboard.java`](./storyboard/SimpleStoryboard) | A runnable minimal storyboard: `createStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and file output. |
+| File                                                          | What it shows                                                                                                                                                                                                                |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`SimpleStoryboard.java`](./storyboard/SimpleStoryboard) | A runnable minimal storyboard: `createStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and file output.                          |
 | [`FullPipeline.java`](./storyboard/FullPipeline)         | Full Angelic Layer storyboard pipeline (storyboard by [tochiii](https://osu.ppy.sh/users/3664366), [mapset](https://osu.ppy.sh/beatmapsets/2301567)): live 2D effects, baked 3D scenes, diagnostics, export and file output. |
 
 ## Runtime

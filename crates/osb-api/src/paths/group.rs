@@ -581,6 +581,42 @@ pub(crate) fn group_create_text() {}
 
 #[utoipa::path(
     post,
+    path = "/runtime/Layer.createGameplayHitobjects",
+    tag = "Layer",
+    operation_id = "Layer.createGameplayHitobjects",
+    description = "Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.",
+    request_body = LayerHitobjectsCreateRequest,
+    responses((status = 200, description = "The group holding the gameplay's sprites and commands", body = LayerHandle))
+)]
+#[allow(dead_code)]
+pub(crate) fn layer_create_gameplay_hitobjects() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Layer.createGameplayCursor",
+    tag = "Layer",
+    operation_id = "Layer.createGameplayCursor",
+    description = "Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.",
+    request_body = LayerAutopilotCursorCreateRequest,
+    responses((status = 200, description = "The group holding the cursor's sprites and commands", body = LayerHandle))
+)]
+#[allow(dead_code)]
+pub(crate) fn layer_create_gameplay_cursor() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Layer.createGameplaySpinners",
+    tag = "Layer",
+    operation_id = "Layer.createGameplaySpinners",
+    description = "Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.",
+    request_body = LayerSpinnerCreateRequest,
+    responses((status = 200, description = "The group holding the spinner sprites and commands", body = LayerHandle))
+)]
+#[allow(dead_code)]
+pub(crate) fn layer_create_gameplay_spinners() {}
+
+#[utoipa::path(
+    post,
     path = "/runtime/Layer.configure",
     tag = "Layer",
     operation_id = "Layer.configure",

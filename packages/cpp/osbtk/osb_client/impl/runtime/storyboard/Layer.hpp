@@ -68,6 +68,199 @@ inline Animation LayerBase::create_animation(std::string path, int frames, doubl
     return LayerBase::create_animation(positional_options);
 }
 
+inline Group LayerBase::create_gameplay_cursor(const LayerAutopilotCursorCreateOptions& options) {
+    sdk::Json handle = sb_->exec("Layer.createGameplayCursor", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int>> inline Group LayerBase::create_gameplay_cursor(T&& value) {
+    LayerAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return LayerBase::create_gameplay_cursor(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path) {
+    LayerAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    return LayerBase::create_gameplay_cursor(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode) {
+    LayerAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    return LayerBase::create_gameplay_cursor(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay) {
+    LayerAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    positional_options.gameplay = gameplay;
+    return LayerBase::create_gameplay_cursor(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods) {
+    LayerAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    return LayerBase::create_gameplay_cursor(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path) {
+    LayerAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    return LayerBase::create_gameplay_cursor(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory) {
+    LayerAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    return LayerBase::create_gameplay_cursor(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name) {
+    LayerAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    positional_options.name = name;
+    return LayerBase::create_gameplay_cursor(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_hitobjects(const LayerHitobjectsCreateOptions& options) {
+    sdk::Json handle = sb_->exec("Layer.createGameplayHitobjects", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int>> inline Group LayerBase::create_gameplay_hitobjects(T&& value) {
+    LayerHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return LayerBase::create_gameplay_hitobjects(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_hitobjects(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay) {
+    LayerHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    return LayerBase::create_gameplay_hitobjects(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_hitobjects(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods) {
+    LayerHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    return LayerBase::create_gameplay_hitobjects(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_hitobjects(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path) {
+    LayerHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    return LayerBase::create_gameplay_hitobjects(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_hitobjects(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory) {
+    LayerHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    return LayerBase::create_gameplay_hitobjects(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_hitobjects(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name) {
+    LayerHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    positional_options.name = name;
+    return LayerBase::create_gameplay_hitobjects(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_spinners(const LayerSpinnerCreateOptions& options) {
+    sdk::Json handle = sb_->exec("Layer.createGameplaySpinners", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int>> inline Group LayerBase::create_gameplay_spinners(T&& value) {
+    LayerSpinnerCreateOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return LayerBase::create_gameplay_spinners(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_spinners(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay) {
+    LayerSpinnerCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    return LayerBase::create_gameplay_spinners(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_spinners(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods) {
+    LayerSpinnerCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    return LayerBase::create_gameplay_spinners(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_spinners(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path) {
+    LayerSpinnerCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    return LayerBase::create_gameplay_spinners(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_spinners(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory) {
+    LayerSpinnerCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    return LayerBase::create_gameplay_spinners(positional_options);
+}
+
+inline Group LayerBase::create_gameplay_spinners(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name) {
+    LayerSpinnerCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    positional_options.name = name;
+    return LayerBase::create_gameplay_spinners(positional_options);
+}
+
 inline Group LayerBase::create_group() {
     sdk::Json handle = sb_->exec("Layer.createGroup",
         "{\"layer\":" + std::to_string(handle_) + "}");

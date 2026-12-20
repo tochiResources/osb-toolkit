@@ -376,6 +376,45 @@ fn sprite_paths(frames: &StoryboardFrames) -> Vec<String> {
 }
 
 #[test]
+fn gameplay_exports_include_spinner_sprites_and_mod_effects() {
+    let directory = osb_core::io::temp_path("osbtk-media-spinner");
+    osb_core::io::create_dir_all(&directory).unwrap();
+    image::RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]))
+        .save(directory.join("dot.png"))
+        .unwrap();
+    let runtime = osb_runtime::mapset::parse_osu(
+        "osu file format v14\n\n[General]\nAudioFilename: song.wav\n\n[Difficulty]\nApproachRate: 8\nCircleSize: 4\nOverallDifficulty: 7\n\n[TimingPoints]\n0,500,4,1,0,80,1,0\n\n[HitObjects]\n256,192,500,8,0,1500,0:0:0:0:\n",
+    )
+    .unwrap();
+    let mut request = StoryboardVideoRequest {
+        text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,400,1,1\n"
+            .to_string(),
+        resource_dir: directory.to_string_lossy().into_owned(),
+        output: directory.join("spinner.mp4").to_string_lossy().into_owned(),
+        beatmap: Some(osb_api::Beatmap::from(&runtime)),
+        width: 32,
+        height: 32,
+        fps: Some(10.0),
+        mods: Some(Vec::new()),
+        ..Default::default()
+    };
+    let frames = StoryboardFrames::new(&request).unwrap();
+    let paths = sprite_paths(&frames);
+    assert!(
+        paths.iter().any(|path| path.contains("spinner-")),
+        "{paths:?}"
+    );
+    request.mods = Some(vec!["HD".to_string(), "DT".to_string()]);
+    let frames = StoryboardFrames::new(&request).unwrap();
+    let paths = sprite_paths(&frames);
+    assert!(
+        paths.iter().any(|path| path.contains("spinner-")),
+        "{paths:?}"
+    );
+    let _ = osb_core::io::remove_dir_all(&directory);
+}
+
+#[test]
 fn cinema_is_the_default_mod_and_auto_replay_mode_shows_the_cursor() {
     let directory = osb_core::io::temp_path("osbtk-media-mods");
     osb_core::io::create_dir_all(&directory).unwrap();

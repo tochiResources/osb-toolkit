@@ -600,8 +600,17 @@ from osbtk.models.api.storyboarding.origin_resolve_anchor_request import OriginR
 from osbtk.models.api.storyboarding.origin_resolve_anchor3d_request import OriginResolveAnchor3dRequest
 from osbtk.models.api.subdivision.subdivision_request import SubdivisionRequest
 from osbtk.models.api.subdivision.subdivision_result import SubdivisionResult
+from osbtk.models.api.text.layer_autopilot_cursor_create_request import LayerAutopilotCursorCreateRequest
+from osbtk.models.api.text.layer_hitobjects_create_request import LayerHitobjectsCreateRequest
+from osbtk.models.api.text.layer_spinner_create_request import LayerSpinnerCreateRequest
 from osbtk.models.api.text.layer_text_create_request import LayerTextCreateRequest
+from osbtk.models.api.text.layer2d_autopilot_cursor_create_request import Layer2dAutopilotCursorCreateRequest
+from osbtk.models.api.text.layer2d_hitobjects_create_request import Layer2dHitobjectsCreateRequest
+from osbtk.models.api.text.layer2d_spinner_create_request import Layer2dSpinnerCreateRequest
 from osbtk.models.api.text.layer2d_text_create_request import Layer2dTextCreateRequest
+from osbtk.models.api.text.layer3d_autopilot_cursor_create_request import Layer3dAutopilotCursorCreateRequest
+from osbtk.models.api.text.layer3d_hitobjects_create_request import Layer3dHitobjectsCreateRequest
+from osbtk.models.api.text.layer3d_spinner_create_request import Layer3dSpinnerCreateRequest
 from osbtk.models.api.text.layer3d_text_create_request import Layer3dTextCreateRequest
 from osbtk.models.api.text.text_layout_request import TextLayoutRequest
 from osbtk.models.api.text.text_layout_result import TextLayoutResult
@@ -791,6 +800,8 @@ from osbtk.models.loops.loop_detection_output import LoopDetectionOutput
 from osbtk.models.loops.loop_sample import LoopSample
 from osbtk.models.media.audio_codec import AudioCodec
 from osbtk.models.media.frame_image_format import FrameImageFormat
+from osbtk.models.media.gameplay_create_options import GameplayCreateOptions
+from osbtk.models.media.gameplay_cursor_create_options import GameplayCursorCreateOptions
 from osbtk.models.media.gameplay_element_toggles import GameplayElementToggles
 from osbtk.models.media.gameplay_options import GameplayOptions
 from osbtk.models.media.media_info import MediaInfo

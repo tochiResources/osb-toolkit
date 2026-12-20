@@ -19,7 +19,7 @@ use crate::types::options::{ElementToggles, GameplayOptions, GameplayStats};
 use crate::types::replay::Replay;
 
 pub use cursor::add_replay as append_replay;
-pub use overlays::append_mod_overlays;
+pub use overlays::{append_blinds_overlay, append_flashlight_overlay, append_mod_overlays};
 
 /// The osu! approach (preempt) time in milliseconds.
 pub fn approach_time(approach_rate: f64) -> f64 {
@@ -96,6 +96,43 @@ pub fn append_gameplay(
             HitObjectKind::Slider(_) => slider::add_slider(&mut ctx, object),
             _ => circle::add_circle(&mut ctx, object),
         }
+    }
+    GameplayStats {
+        hit_objects: objects.len(),
+        sprites_created: storyboard.sprite_count().saturating_sub(before),
+    }
+}
+
+/// Appends only the beatmap's spinner hit objects to an existing storyboard.
+pub fn append_spinners(
+    storyboard: &mut Storyboard,
+    textures: &mut TextureStore,
+    beatmap: &Beatmap,
+    skin: &mut Skin,
+    options: &GameplayOptions,
+) -> GameplayStats {
+    let before = storyboard.sprite_count();
+    let approach = approach_time(beatmap.approach_rate);
+    let fade_in = fade_in_time(approach);
+    let radius = circle_radius(beatmap.circle_size) * options.scale;
+    let mut ctx = Build {
+        storyboard,
+        textures,
+        skin,
+        options,
+        beatmap,
+        approach,
+        fade_in,
+        radius,
+    };
+    let objects: Vec<HitObject> = beatmap
+        .hit_objects
+        .iter()
+        .filter(|object| matches!(object.kind, HitObjectKind::Spinner))
+        .cloned()
+        .collect();
+    for object in &objects {
+        spinner::add_spinner(&mut ctx, object);
     }
     GameplayStats {
         hit_objects: objects.len(),

@@ -28,6 +28,33 @@ pub fn append_mod_overlays(
     created
 }
 
+/// Appends the Flashlight spotlight overlay when the mod is active and a replay exists.
+pub fn append_flashlight_overlay(
+    storyboard: &mut Storyboard,
+    textures: &mut TextureStore,
+    options: &GameplayOptions,
+    replay: &Replay,
+) -> usize {
+    if options.mods.flashlight() {
+        add_flashlight(storyboard, textures, options, replay)
+    } else {
+        0
+    }
+}
+
+/// Appends the Blinds side-bar overlay when the mod is active.
+pub fn append_blinds_overlay(
+    storyboard: &mut Storyboard,
+    textures: &mut TextureStore,
+    options: &GameplayOptions,
+) -> usize {
+    if options.mods.blinds() {
+        add_blinds(storyboard, textures, options)
+    } else {
+        0
+    }
+}
+
 fn add_flashlight(
     storyboard: &mut Storyboard,
     textures: &mut TextureStore,

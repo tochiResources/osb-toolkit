@@ -6,9 +6,11 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.LayerAPI;
 import moe.tochi.osbtk.model.ActiveSpan;
+import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.CreateAnimationRequest;
 import moe.tochi.osbtk.model.CreateSampleRequest;
 import moe.tochi.osbtk.model.CreateSpriteRequest;
+import moe.tochi.osbtk.model.GameplayOptions;
 import moe.tochi.osbtk.model.GroupAddIndexRequest;
 import moe.tochi.osbtk.model.GroupChangePositionRequest;
 import moe.tochi.osbtk.model.GroupIndexesResult;
@@ -16,13 +18,17 @@ import moe.tochi.osbtk.model.GroupRequest;
 import moe.tochi.osbtk.model.GroupReverseDepthRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HandleRequest;
+import moe.tochi.osbtk.model.LayerAutopilotCursorCreateRequest;
 import moe.tochi.osbtk.model.LayerConfigureRequest;
 import moe.tochi.osbtk.model.LayerHandle;
+import moe.tochi.osbtk.model.LayerHitobjectsCreateRequest;
 import moe.tochi.osbtk.model.LayerObjectRequest;
+import moe.tochi.osbtk.model.LayerSpinnerCreateRequest;
 import moe.tochi.osbtk.model.LayerTextCreateRequest;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.ReplayMode;
 import moe.tochi.osbtk.model.SampleHandle;
 import moe.tochi.osbtk.model.SamplesResult;
 import moe.tochi.osbtk.model.SpritesResult;
@@ -35,8 +41,11 @@ import moe.tochi.osbtk.client.CreateSpriteOptions;
 import moe.tochi.osbtk.client.GroupAddIndexOptions;
 import moe.tochi.osbtk.client.GroupChangePositionOptions;
 import moe.tochi.osbtk.client.GroupReverseDepthOptions;
+import moe.tochi.osbtk.client.LayerAutopilotCursorCreateOptions;
 import moe.tochi.osbtk.client.LayerConfigureOptions;
+import moe.tochi.osbtk.client.LayerHitobjectsCreateOptions;
 import moe.tochi.osbtk.client.LayerObjectOptions;
+import moe.tochi.osbtk.client.LayerSpinnerCreateOptions;
 import moe.tochi.osbtk.client.LayerTextCreateOptions;
 import java.util.List;
 import java.util.Map;
@@ -247,6 +256,370 @@ public abstract class Layer implements AutoCloseable {
             .path(options.path)
             .position(options.position));
         return createAnimationClient(handle.getLayer(), handle.getSprite());
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @return The group holding the cursor's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayCursor() throws ApiException {
+        return createGameplayCursor(LayerAutopilotCursorCreateOptions.builder().build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @return The group holding the cursor's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayCursor(Beatmap beatmap) throws ApiException {
+        return createGameplayCursor(LayerAutopilotCursorCreateOptions.builder().beatmap(beatmap).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     *
+     * @return The group holding the cursor's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayCursor(Beatmap beatmap, String replayPath) throws ApiException {
+        return createGameplayCursor(LayerAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     *
+     * @return The group holding the cursor's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayCursor(Beatmap beatmap, String replayPath, ReplayMode replayMode) throws ApiException {
+        return createGameplayCursor(LayerAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @return The group holding the cursor's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayCursor(Beatmap beatmap, String replayPath, ReplayMode replayMode, GameplayOptions gameplay) throws ApiException {
+        return createGameplayCursor(LayerAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).gameplay(gameplay).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @return The group holding the cursor's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayCursor(Beatmap beatmap, String replayPath, ReplayMode replayMode, GameplayOptions gameplay, List<String> mods) throws ApiException {
+        return createGameplayCursor(LayerAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).gameplay(gameplay).mods(mods).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @return The group holding the cursor's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayCursor(Beatmap beatmap, String replayPath, ReplayMode replayMode, GameplayOptions gameplay, List<String> mods, String skinPath) throws ApiException {
+        return createGameplayCursor(LayerAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).gameplay(gameplay).mods(mods).skinPath(skinPath).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @return The group holding the cursor's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayCursor(Beatmap beatmap, String replayPath, ReplayMode replayMode, GameplayOptions gameplay, List<String> mods, String skinPath, String directory) throws ApiException {
+        return createGameplayCursor(LayerAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @return The group holding the cursor's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayCursor(Beatmap beatmap, String replayPath, ReplayMode replayMode, GameplayOptions gameplay, List<String> mods, String skinPath, String directory, String name) throws ApiException {
+        return createGameplayCursor(LayerAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).name(name).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     *
+     * @param options Create an autopilot/replay cursor on a layer.
+     *
+     * @return The group holding the cursor's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayCursor(LayerAutopilotCursorCreateOptions options) throws ApiException {
+        LayerHandle handle = api.createGameplayCursor(new LayerAutopilotCursorCreateRequest()
+            .beatmap(options.beatmap)
+            .directory(options.directory)
+            .gameplay(options.gameplay)
+            .layer(this.handle)
+            .mods(options.mods)
+            .name(options.name)
+            .replayMode(options.replayMode)
+            .replayPath(options.replayPath)
+            .skinPath(options.skinPath));
+        return createGroupClient(handle.getLayer());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @return The group holding the gameplay's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayHitobjects() throws ApiException {
+        return createGameplayHitobjects(LayerHitobjectsCreateOptions.builder().build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @return The group holding the gameplay's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayHitobjects(Beatmap beatmap) throws ApiException {
+        return createGameplayHitobjects(LayerHitobjectsCreateOptions.builder().beatmap(beatmap).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @return The group holding the gameplay's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayHitobjects(Beatmap beatmap, GameplayOptions gameplay) throws ApiException {
+        return createGameplayHitobjects(LayerHitobjectsCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @return The group holding the gameplay's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayHitobjects(Beatmap beatmap, GameplayOptions gameplay, List<String> mods) throws ApiException {
+        return createGameplayHitobjects(LayerHitobjectsCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @return The group holding the gameplay's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayHitobjects(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath) throws ApiException {
+        return createGameplayHitobjects(LayerHitobjectsCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @return The group holding the gameplay's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayHitobjects(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath, String directory) throws ApiException {
+        return createGameplayHitobjects(LayerHitobjectsCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @return The group holding the gameplay's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayHitobjects(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath, String directory, String name) throws ApiException {
+        return createGameplayHitobjects(LayerHitobjectsCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).name(name).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param options Create the beatmap's hit objects (circles, sliders and spinners) on a layer.
+     *
+     * @return The group holding the gameplay's sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplayHitobjects(LayerHitobjectsCreateOptions options) throws ApiException {
+        LayerHandle handle = api.createGameplayHitobjects(new LayerHitobjectsCreateRequest()
+            .beatmap(options.beatmap)
+            .directory(options.directory)
+            .gameplay(options.gameplay)
+            .layer(this.handle)
+            .mods(options.mods)
+            .name(options.name)
+            .skinPath(options.skinPath));
+        return createGroupClient(handle.getLayer());
+    }
+
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @return The group holding the spinner sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplaySpinners() throws ApiException {
+        return createGameplaySpinners(LayerSpinnerCreateOptions.builder().build());
+    }
+
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @return The group holding the spinner sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplaySpinners(Beatmap beatmap) throws ApiException {
+        return createGameplaySpinners(LayerSpinnerCreateOptions.builder().beatmap(beatmap).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @return The group holding the spinner sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplaySpinners(Beatmap beatmap, GameplayOptions gameplay) throws ApiException {
+        return createGameplaySpinners(LayerSpinnerCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @return The group holding the spinner sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplaySpinners(Beatmap beatmap, GameplayOptions gameplay, List<String> mods) throws ApiException {
+        return createGameplaySpinners(LayerSpinnerCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @return The group holding the spinner sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplaySpinners(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath) throws ApiException {
+        return createGameplaySpinners(LayerSpinnerCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @return The group holding the spinner sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplaySpinners(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath, String directory) throws ApiException {
+        return createGameplaySpinners(LayerSpinnerCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @return The group holding the spinner sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplaySpinners(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath, String directory, String name) throws ApiException {
+        return createGameplaySpinners(LayerSpinnerCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).name(name).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     *
+     * @param options Create the beatmap's spinners on a layer.
+     *
+     * @return The group holding the spinner sprites and commands
+     */
+    public moe.tochi.osbtk.client.runtime.Group createGameplaySpinners(LayerSpinnerCreateOptions options) throws ApiException {
+        LayerHandle handle = api.createGameplaySpinners(new LayerSpinnerCreateRequest()
+            .beatmap(options.beatmap)
+            .directory(options.directory)
+            .gameplay(options.gameplay)
+            .layer(this.handle)
+            .mods(options.mods)
+            .name(options.name)
+            .skinPath(options.skinPath));
+        return createGroupClient(handle.getLayer());
     }
 
     /**

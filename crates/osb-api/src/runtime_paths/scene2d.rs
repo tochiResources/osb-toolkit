@@ -382,6 +382,36 @@ runtime_op!(
 );
 
 runtime_op!(
+    layer2d_create_gameplay_hitobjects2d,
+    "Layer2d",
+    "Layer2d.createGameplayHitobjects2d",
+    "/runtime/Layer2d.createGameplayHitobjects2d",
+    "Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.",
+    crate::gameplay::Layer2dHitobjectsCreateRequest,
+    Node2d
+);
+
+runtime_op!(
+    layer2d_create_gameplay_cursor2d,
+    "Layer2d",
+    "Layer2d.createGameplayCursor2d",
+    "/runtime/Layer2d.createGameplayCursor2d",
+    "Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.",
+    crate::gameplay::Layer2dAutopilotCursorCreateRequest,
+    Node2d
+);
+
+runtime_op!(
+    layer2d_create_gameplay_spinners2d,
+    "Layer2d",
+    "Layer2d.createGameplaySpinners2d",
+    "/runtime/Layer2d.createGameplaySpinners2d",
+    "Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.",
+    crate::gameplay::Layer2dSpinnerCreateRequest,
+    Node2d
+);
+
+runtime_op!(
     layer2d_get_sprite,
     "Layer2d",
     "Layer2d.getSprite",

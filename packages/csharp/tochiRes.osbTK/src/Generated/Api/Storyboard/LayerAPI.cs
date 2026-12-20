@@ -110,6 +110,66 @@ namespace tochiRes.osbTK.Api
         /// <param name="createAnimationRequest"></param>
         /// <returns>ApiResponse of Handle</returns>
         /// <summary>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerAutopilotCursorCreateRequest"></param>
+        /// <returns>LayerHandle</returns>
+        LayerHandle CreateGameplayCursor(LayerAutopilotCursorCreateRequest layerAutopilotCursorCreateRequest);
+
+        /// <summary>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerAutopilotCursorCreateRequest"></param>
+        /// <returns>ApiResponse of LayerHandle</returns>
+        /// <summary>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerHitobjectsCreateRequest"></param>
+        /// <returns>LayerHandle</returns>
+        LayerHandle CreateGameplayHitobjects(LayerHitobjectsCreateRequest layerHitobjectsCreateRequest);
+
+        /// <summary>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerHitobjectsCreateRequest"></param>
+        /// <returns>ApiResponse of LayerHandle</returns>
+        /// <summary>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerSpinnerCreateRequest"></param>
+        /// <returns>LayerHandle</returns>
+        LayerHandle CreateGameplaySpinners(LayerSpinnerCreateRequest layerSpinnerCreateRequest);
+
+        /// <summary>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerSpinnerCreateRequest"></param>
+        /// <returns>ApiResponse of LayerHandle</returns>
+        /// <summary>
         /// Create a nested child group under this layer or group and return its handle.
         /// </summary>
         /// <remarks>
@@ -526,6 +586,72 @@ namespace tochiRes.osbTK.Api
         /// <param name="createAnimationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Handle)</returns>
+        /// <summary>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerAutopilotCursorCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LayerHandle</returns>
+        System.Threading.Tasks.Task<LayerHandle> CreateGameplayCursorAsync(LayerAutopilotCursorCreateRequest layerAutopilotCursorCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerAutopilotCursorCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LayerHandle)</returns>
+        /// <summary>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerHitobjectsCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LayerHandle</returns>
+        System.Threading.Tasks.Task<LayerHandle> CreateGameplayHitobjectsAsync(LayerHitobjectsCreateRequest layerHitobjectsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerHitobjectsCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LayerHandle)</returns>
+        /// <summary>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerSpinnerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LayerHandle</returns>
+        System.Threading.Tasks.Task<LayerHandle> CreateGameplaySpinnersAsync(LayerSpinnerCreateRequest layerSpinnerCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerSpinnerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LayerHandle)</returns>
         /// <summary>
         /// Create a nested child group under this layer or group and return its handle.
         /// </summary>
@@ -1553,6 +1679,357 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CreateAnimation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;. Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerAutopilotCursorCreateRequest"></param>
+        /// <returns>LayerHandle</returns>
+        public LayerHandle CreateGameplayCursor(LayerAutopilotCursorCreateRequest layerAutopilotCursorCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = _CreateGameplayCursorWithHttpInfo(layerAutopilotCursorCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;. Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerAutopilotCursorCreateRequest"></param>
+        /// <returns>ApiResponse of LayerHandle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<LayerHandle> _CreateGameplayCursorWithHttpInfo(LayerAutopilotCursorCreateRequest layerAutopilotCursorCreateRequest)
+        {
+            // verify the required parameter 'layerAutopilotCursorCreateRequest' is set
+            if (layerAutopilotCursorCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layerAutopilotCursorCreateRequest' when calling LayerAPI->CreateGameplayCursor");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = layerAutopilotCursorCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<LayerHandle>("/runtime/Layer.createGameplayCursor", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateGameplayCursor", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;. Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerAutopilotCursorCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LayerHandle</returns>
+        public async System.Threading.Tasks.Task<LayerHandle> CreateGameplayCursorAsync(LayerAutopilotCursorCreateRequest layerAutopilotCursorCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = await _CreateGameplayCursorWithHttpInfoAsync(layerAutopilotCursorCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;. Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerAutopilotCursorCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LayerHandle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<LayerHandle>> _CreateGameplayCursorWithHttpInfoAsync(LayerAutopilotCursorCreateRequest layerAutopilotCursorCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'layerAutopilotCursorCreateRequest' is set
+            if (layerAutopilotCursorCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layerAutopilotCursorCreateRequest' when calling LayerAPI->CreateGameplayCursor");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = layerAutopilotCursorCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<LayerHandle>("/runtime/Layer.createGameplayCursor", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateGameplayCursor", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;. Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerHitobjectsCreateRequest"></param>
+        /// <returns>LayerHandle</returns>
+        public LayerHandle CreateGameplayHitobjects(LayerHitobjectsCreateRequest layerHitobjectsCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = _CreateGameplayHitobjectsWithHttpInfo(layerHitobjectsCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;. Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerHitobjectsCreateRequest"></param>
+        /// <returns>ApiResponse of LayerHandle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<LayerHandle> _CreateGameplayHitobjectsWithHttpInfo(LayerHitobjectsCreateRequest layerHitobjectsCreateRequest)
+        {
+            // verify the required parameter 'layerHitobjectsCreateRequest' is set
+            if (layerHitobjectsCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layerHitobjectsCreateRequest' when calling LayerAPI->CreateGameplayHitobjects");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = layerHitobjectsCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<LayerHandle>("/runtime/Layer.createGameplayHitobjects", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateGameplayHitobjects", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;. Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerHitobjectsCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LayerHandle</returns>
+        public async System.Threading.Tasks.Task<LayerHandle> CreateGameplayHitobjectsAsync(LayerHitobjectsCreateRequest layerHitobjectsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = await _CreateGameplayHitobjectsWithHttpInfoAsync(layerHitobjectsCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;. Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerHitobjectsCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LayerHandle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<LayerHandle>> _CreateGameplayHitobjectsWithHttpInfoAsync(LayerHitobjectsCreateRequest layerHitobjectsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'layerHitobjectsCreateRequest' is set
+            if (layerHitobjectsCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layerHitobjectsCreateRequest' when calling LayerAPI->CreateGameplayHitobjects");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = layerHitobjectsCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<LayerHandle>("/runtime/Layer.createGameplayHitobjects", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateGameplayHitobjects", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;. Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerSpinnerCreateRequest"></param>
+        /// <returns>LayerHandle</returns>
+        public LayerHandle CreateGameplaySpinners(LayerSpinnerCreateRequest layerSpinnerCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = _CreateGameplaySpinnersWithHttpInfo(layerSpinnerCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;. Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerSpinnerCreateRequest"></param>
+        /// <returns>ApiResponse of LayerHandle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<LayerHandle> _CreateGameplaySpinnersWithHttpInfo(LayerSpinnerCreateRequest layerSpinnerCreateRequest)
+        {
+            // verify the required parameter 'layerSpinnerCreateRequest' is set
+            if (layerSpinnerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layerSpinnerCreateRequest' when calling LayerAPI->CreateGameplaySpinners");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = layerSpinnerCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<LayerHandle>("/runtime/Layer.createGameplaySpinners", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateGameplaySpinners", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;. Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerSpinnerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LayerHandle</returns>
+        public async System.Threading.Tasks.Task<LayerHandle> CreateGameplaySpinnersAsync(LayerSpinnerCreateRequest layerSpinnerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = await _CreateGameplaySpinnersWithHttpInfoAsync(layerSpinnerCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;. Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layerSpinnerCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LayerHandle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<LayerHandle>> _CreateGameplaySpinnersWithHttpInfoAsync(LayerSpinnerCreateRequest layerSpinnerCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'layerSpinnerCreateRequest' is set
+            if (layerSpinnerCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layerSpinnerCreateRequest' when calling LayerAPI->CreateGameplaySpinners");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = layerSpinnerCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<LayerHandle>("/runtime/Layer.createGameplaySpinners", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateGameplaySpinners", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

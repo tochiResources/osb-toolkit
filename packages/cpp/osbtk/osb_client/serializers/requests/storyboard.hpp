@@ -499,6 +499,44 @@ inline std::string request_json(const GroupTimeOptions& value) {
     return body;
 }
 
+inline std::string request_json(const Layer2dAutopilotCursorCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beatmap) add("beatmap", json(*value.beatmap));
+    if (value.directory) add("directory", sdk::detail::quote(*value.directory));
+    if (value.gameplay) add("gameplay", json(*value.gameplay));
+    if (value.mods) add("mods", json(*value.mods));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.replay_mode) add("replayMode", sdk::detail::quote(*value.replay_mode));
+    if (value.replay_path) add("replayPath", sdk::detail::quote(*value.replay_path));
+    if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Layer2dHitobjectsCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beatmap) add("beatmap", json(*value.beatmap));
+    if (value.directory) add("directory", sdk::detail::quote(*value.directory));
+    if (value.gameplay) add("gameplay", json(*value.gameplay));
+    if (value.mods) add("mods", json(*value.mods));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const Layer2dLineCreateOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -541,6 +579,24 @@ inline std::string request_json(const Layer2dObjectOptions& value) {
     };
     if (value.index) add("index", std::to_string(*value.index));
     if (value.name) add("name", sdk::detail::quote(*value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Layer2dSpinnerCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beatmap) add("beatmap", json(*value.beatmap));
+    if (value.directory) add("directory", sdk::detail::quote(*value.directory));
+    if (value.gameplay) add("gameplay", json(*value.gameplay));
+    if (value.mods) add("mods", json(*value.mods));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
     body += "}";
     return body;
 }
@@ -595,6 +651,44 @@ inline std::string request_json(const Layer2dTriangleCreateOptions& value) {
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
     add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Layer3dAutopilotCursorCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beatmap) add("beatmap", json(*value.beatmap));
+    if (value.directory) add("directory", sdk::detail::quote(*value.directory));
+    if (value.gameplay) add("gameplay", json(*value.gameplay));
+    if (value.mods) add("mods", json(*value.mods));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.replay_mode) add("replayMode", sdk::detail::quote(*value.replay_mode));
+    if (value.replay_path) add("replayPath", sdk::detail::quote(*value.replay_path));
+    if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Layer3dHitobjectsCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beatmap) add("beatmap", json(*value.beatmap));
+    if (value.directory) add("directory", sdk::detail::quote(*value.directory));
+    if (value.gameplay) add("gameplay", json(*value.gameplay));
+    if (value.mods) add("mods", json(*value.mods));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
     body += "}";
     return body;
 }
@@ -666,6 +760,24 @@ inline std::string request_json(const Layer3dObjectOptions& value) {
     return body;
 }
 
+inline std::string request_json(const Layer3dSpinnerCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beatmap) add("beatmap", json(*value.beatmap));
+    if (value.directory) add("directory", sdk::detail::quote(*value.directory));
+    if (value.gameplay) add("gameplay", json(*value.gameplay));
+    if (value.mods) add("mods", json(*value.mods));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const Layer3dSpriteCreateOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -720,6 +832,26 @@ inline std::string request_json(const Layer3dTriangleCreateOptions& value) {
     return body;
 }
 
+inline std::string request_json(const LayerAutopilotCursorCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beatmap) add("beatmap", json(*value.beatmap));
+    if (value.directory) add("directory", sdk::detail::quote(*value.directory));
+    if (value.gameplay) add("gameplay", json(*value.gameplay));
+    if (value.mods) add("mods", json(*value.mods));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.replay_mode) add("replayMode", sdk::detail::quote(*value.replay_mode));
+    if (value.replay_path) add("replayPath", sdk::detail::quote(*value.replay_path));
+    if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const LayerConfigureOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -749,6 +881,24 @@ inline std::string request_json(const LayerHandleOptions& value) {
     return body;
 }
 
+inline std::string request_json(const LayerHitobjectsCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beatmap) add("beatmap", json(*value.beatmap));
+    if (value.directory) add("directory", sdk::detail::quote(*value.directory));
+    if (value.gameplay) add("gameplay", json(*value.gameplay));
+    if (value.mods) add("mods", json(*value.mods));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const LayerObjectOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -758,6 +908,24 @@ inline std::string request_json(const LayerObjectOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("index", std::to_string(value.index));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const LayerSpinnerCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beatmap) add("beatmap", json(*value.beatmap));
+    if (value.directory) add("directory", sdk::detail::quote(*value.directory));
+    if (value.gameplay) add("gameplay", json(*value.gameplay));
+    if (value.mods) add("mods", json(*value.mods));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
     body += "}";
     return body;
 }

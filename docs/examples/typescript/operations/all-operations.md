@@ -3368,6 +3368,27 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
+    operation: 'Layer.createGameplayCursor',
+    tag: 'Layer',
+    client: 'client',
+    method: 'createGameplayCursor',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Layer.createGameplayHitobjects',
+    tag: 'Layer',
+    client: 'client',
+    method: 'createGameplayHitobjects',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Layer.createGameplaySpinners',
+    tag: 'Layer',
+    client: 'client',
+    method: 'createGameplaySpinners',
+    call: 'await client.method(options)',
+  },
+  {
     operation: 'Layer.createGroup',
     tag: 'Layer',
     client: 'client',
@@ -3487,6 +3508,27 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
+    operation: 'Layer2d.createGameplayCursor2d',
+    tag: 'Layer2d',
+    client: 'client',
+    method: 'createGameplayCursor2d',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Layer2d.createGameplayHitobjects2d',
+    tag: 'Layer2d',
+    client: 'client',
+    method: 'createGameplayHitobjects2d',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Layer2d.createGameplaySpinners2d',
+    tag: 'Layer2d',
+    client: 'client',
+    method: 'createGameplaySpinners2d',
+    call: 'await client.method(options)',
+  },
+  {
     operation: 'Layer2d.createLine',
     tag: 'Layer2d',
     client: 'client',
@@ -3561,6 +3603,27 @@ export const OPERATIONS: OperationCoverage[] = [
     tag: 'Layer3d',
     client: 'client',
     method: 'createAnimation',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Layer3d.createGameplayCursor3d',
+    tag: 'Layer3d',
+    client: 'client',
+    method: 'createGameplayCursor3d',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Layer3d.createGameplayHitobjects3d',
+    tag: 'Layer3d',
+    client: 'client',
+    method: 'createGameplayHitobjects3d',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Layer3d.createGameplaySpinners3d',
+    tag: 'Layer3d',
+    client: 'client',
+    method: 'createGameplaySpinners3d',
     call: 'await client.method(options)',
   },
   {
@@ -8140,6 +8203,6 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'client',
     method: 'scaleVecEasingAt',
     call: 'await client.method(options)',
-  }
+  },
 ];
 ```

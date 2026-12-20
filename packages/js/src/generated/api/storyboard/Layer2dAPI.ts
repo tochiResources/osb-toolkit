@@ -14,6 +14,16 @@
 
 import * as runtime from '../../runtime';
 import {
+    type Layer2dAutopilotCursorCreateRequest,
+    Layer2dAutopilotCursorCreateRequestFromJSON,
+    Layer2dAutopilotCursorCreateRequestToJSON,
+} from '../../models/api/text/Layer2dAutopilotCursorCreateRequest';
+import {
+    type Layer2dHitobjectsCreateRequest,
+    Layer2dHitobjectsCreateRequestFromJSON,
+    Layer2dHitobjectsCreateRequestToJSON,
+} from '../../models/api/text/Layer2dHitobjectsCreateRequest';
+import {
     type Layer2dLineCreateRequest,
     Layer2dLineCreateRequestFromJSON,
     Layer2dLineCreateRequestToJSON,
@@ -28,6 +38,11 @@ import {
     Layer2dObjectRequestFromJSON,
     Layer2dObjectRequestToJSON,
 } from '../../models/api/storyboard/Layer2dObjectRequest';
+import {
+    type Layer2dSpinnerCreateRequest,
+    Layer2dSpinnerCreateRequestFromJSON,
+    Layer2dSpinnerCreateRequestToJSON,
+} from '../../models/api/text/Layer2dSpinnerCreateRequest';
 import {
     type Layer2dSpriteCreateRequest,
     Layer2dSpriteCreateRequestFromJSON,
@@ -59,6 +74,27 @@ export interface ApiLayer2dAPICreateAnimationRequest {
      * 
      */
     layer2dSpriteCreateRequest: Layer2dSpriteCreateRequest;
+}
+
+export interface ApiLayer2dAPICreateGameplayCursor2dRequest {
+    /**
+     * 
+     */
+    layer2dAutopilotCursorCreateRequest: Layer2dAutopilotCursorCreateRequest;
+}
+
+export interface ApiLayer2dAPICreateGameplayHitobjects2dRequest {
+    /**
+     * 
+     */
+    layer2dHitobjectsCreateRequest: Layer2dHitobjectsCreateRequest;
+}
+
+export interface ApiLayer2dAPICreateGameplaySpinners2dRequest {
+    /**
+     * 
+     */
+    layer2dSpinnerCreateRequest: Layer2dSpinnerCreateRequest;
 }
 
 export interface ApiLayer2dAPICreateLineRequest {
@@ -182,6 +218,153 @@ export class Layer2dAPI extends runtime.BaseAPI {
      */
     async createAnimation(layer2dSpriteCreateRequest: Layer2dSpriteCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
         const response = await this._createAnimationRaw({ layer2dSpriteCreateRequest: layer2dSpriteCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createGameplayCursor2d without sending the request
+     */
+    protected async _createGameplayCursor2dRequestOpts(requestParameters: ApiLayer2dAPICreateGameplayCursor2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['layer2dAutopilotCursorCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'layer2dAutopilotCursorCreateRequest',
+                'Required parameter "layer2dAutopilotCursorCreateRequest" was null or undefined when calling createGameplayCursor2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer2d.createGameplayCursor2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Layer2dAutopilotCursorCreateRequestToJSON(requestParameters['layer2dAutopilotCursorCreateRequest']),
+        };
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    protected async _createGameplayCursor2dRaw(requestParameters: ApiLayer2dAPICreateGameplayCursor2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
+        const requestOptions = await this._createGameplayCursor2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor2d(layer2dAutopilotCursorCreateRequest: Layer2dAutopilotCursorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
+        const response = await this._createGameplayCursor2dRaw({ layer2dAutopilotCursorCreateRequest: layer2dAutopilotCursorCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createGameplayHitobjects2d without sending the request
+     */
+    protected async _createGameplayHitobjects2dRequestOpts(requestParameters: ApiLayer2dAPICreateGameplayHitobjects2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['layer2dHitobjectsCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'layer2dHitobjectsCreateRequest',
+                'Required parameter "layer2dHitobjectsCreateRequest" was null or undefined when calling createGameplayHitobjects2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer2d.createGameplayHitobjects2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Layer2dHitobjectsCreateRequestToJSON(requestParameters['layer2dHitobjectsCreateRequest']),
+        };
+    }
+
+    /**
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    protected async _createGameplayHitobjects2dRaw(requestParameters: ApiLayer2dAPICreateGameplayHitobjects2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
+        const requestOptions = await this._createGameplayHitobjects2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayHitobjects2d(layer2dHitobjectsCreateRequest: Layer2dHitobjectsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
+        const response = await this._createGameplayHitobjects2dRaw({ layer2dHitobjectsCreateRequest: layer2dHitobjectsCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createGameplaySpinners2d without sending the request
+     */
+    protected async _createGameplaySpinners2dRequestOpts(requestParameters: ApiLayer2dAPICreateGameplaySpinners2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['layer2dSpinnerCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'layer2dSpinnerCreateRequest',
+                'Required parameter "layer2dSpinnerCreateRequest" was null or undefined when calling createGameplaySpinners2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer2d.createGameplaySpinners2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Layer2dSpinnerCreateRequestToJSON(requestParameters['layer2dSpinnerCreateRequest']),
+        };
+    }
+
+    /**
+     * Create the beatmap\'s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    protected async _createGameplaySpinners2dRaw(requestParameters: ApiLayer2dAPICreateGameplaySpinners2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
+        const requestOptions = await this._createGameplaySpinners2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create the beatmap\'s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplaySpinners2d(layer2dSpinnerCreateRequest: Layer2dSpinnerCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
+        const response = await this._createGameplaySpinners2dRaw({ layer2dSpinnerCreateRequest: layer2dSpinnerCreateRequest }, initOverrides);
         return await response.value();
     }
 

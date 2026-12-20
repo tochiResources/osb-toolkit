@@ -3292,6 +3292,45 @@ func NewKeyframeStaggerOptions(index int32, step float64) KeyframeStaggerOptions
 	return KeyframeStaggerOptions{Index: index, Step: step}
 }
 
+// Create an autopilot/replay cursor on a 2D layer as one node of sprite children.
+type Layer2dAutopilotCursorCreateOptions struct {
+	// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+	Beatmap *osb.Beatmap
+	// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+	Directory *string
+	// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+	Gameplay *osb.GameplayOptions
+	// Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`).
+	// Omitting them uses NoMod for layer operations.
+	Mods []string
+	// An optional group/node label for `Layer2d`/`Layer3d` operations.
+	Name *string
+	// How the cursor replay is produced when no `replayPath` is given
+	// (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+	ReplayMode *osb.ReplayMode
+	// An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+	ReplayPath *string
+	// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+	SkinPath *string
+}
+
+// Create the beatmap's hit objects on a 2D layer as one node of sprite children.
+type Layer2dHitobjectsCreateOptions struct {
+	// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+	Beatmap *osb.Beatmap
+	// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+	Directory *string
+	// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+	Gameplay *osb.GameplayOptions
+	// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+	// Omitting them uses NoMod for layer operations.
+	Mods []string
+	// An optional group/node label for `Layer2d`/`Layer3d` operations.
+	Name *string
+	// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+	SkinPath *string
+}
+
 // Create a 2D line on a layer.
 type Layer2dLineCreateOptions struct {
 	// The texture size used for scale conversion.
@@ -3327,6 +3366,23 @@ type Layer2dObjectOptions struct {
 	Index *int32
 	// The object name. Objects without a name never match.
 	Name *string
+}
+
+// Create the beatmap's spinners on a 2D layer as one node of sprite children.
+type Layer2dSpinnerCreateOptions struct {
+	// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+	Beatmap *osb.Beatmap
+	// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+	Directory *string
+	// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+	Gameplay *osb.GameplayOptions
+	// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+	// Omitting them uses NoMod for layer operations.
+	Mods []string
+	// An optional group/node label for `Layer2d`/`Layer3d` operations.
+	Name *string
+	// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+	SkinPath *string
 }
 
 // Create a 2D sprite or animation on a layer.
@@ -3393,6 +3449,45 @@ func NewLayer2dTriangleCreateOptions(texturePath string) Layer2dTriangleCreateOp
 	return Layer2dTriangleCreateOptions{TexturePath: texturePath}
 }
 
+// Create an autopilot/replay cursor on a 3D layer as one node of sprite children.
+type Layer3dAutopilotCursorCreateOptions struct {
+	// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+	Beatmap *osb.Beatmap
+	// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+	Directory *string
+	// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+	Gameplay *osb.GameplayOptions
+	// Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`).
+	// Omitting them uses NoMod for layer operations.
+	Mods []string
+	// An optional group/node label for `Layer2d`/`Layer3d` operations.
+	Name *string
+	// How the cursor replay is produced when no `replayPath` is given
+	// (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+	ReplayMode *osb.ReplayMode
+	// An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+	ReplayPath *string
+	// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+	SkinPath *string
+}
+
+// Create the beatmap's hit objects on a 3D layer as one node of sprite children.
+type Layer3dHitobjectsCreateOptions struct {
+	// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+	Beatmap *osb.Beatmap
+	// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+	Directory *string
+	// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+	Gameplay *osb.GameplayOptions
+	// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+	// Omitting them uses NoMod for layer operations.
+	Mods []string
+	// An optional group/node label for `Layer2d`/`Layer3d` operations.
+	Name *string
+	// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+	SkinPath *string
+}
+
 // Create a 3D line on a layer.
 type Layer3dLineCreateOptions struct {
 	// The texture size used for scale conversion.
@@ -3455,6 +3550,23 @@ type Layer3dObjectOptions struct {
 	Index *int32
 	// The object name. Objects without a name never match.
 	Name *string
+}
+
+// Create the beatmap's spinners on a 3D layer as one node of sprite children.
+type Layer3dSpinnerCreateOptions struct {
+	// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+	Beatmap *osb.Beatmap
+	// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+	Directory *string
+	// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+	Gameplay *osb.GameplayOptions
+	// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+	// Omitting them uses NoMod for layer operations.
+	Mods []string
+	// An optional group/node label for `Layer2d`/`Layer3d` operations.
+	Name *string
+	// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+	SkinPath *string
 }
 
 // Create a 3D sprite or animation on a layer.
@@ -3522,6 +3634,28 @@ func NewLayer3dTriangleCreateOptions(texturePath string) Layer3dTriangleCreateOp
 	return Layer3dTriangleCreateOptions{TexturePath: texturePath}
 }
 
+// Create an autopilot/replay cursor on a layer.
+type LayerAutopilotCursorCreateOptions struct {
+	// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+	Beatmap *osb.Beatmap
+	// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+	Directory *string
+	// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+	Gameplay *osb.GameplayOptions
+	// Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`).
+	// Omitting them uses NoMod for layer operations.
+	Mods []string
+	// An optional group/node label for `Layer2d`/`Layer3d` operations.
+	Name *string
+	// How the cursor replay is produced when no `replayPath` is given
+	// (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+	ReplayMode *osb.ReplayMode
+	// An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+	ReplayPath *string
+	// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+	SkinPath *string
+}
+
 // Set a layer's or group's static configuration: reverse depth and in/out
 // points applied to every sprite and sample in it (intersected with their own).
 type LayerConfigureOptions struct {
@@ -3548,6 +3682,23 @@ type LayerHandleOptions struct {
 	OsbLayer *osb.OsbLayer
 }
 
+// Create the beatmap's hit objects (circles, sliders and spinners) on a layer.
+type LayerHitobjectsCreateOptions struct {
+	// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+	Beatmap *osb.Beatmap
+	// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+	Directory *string
+	// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+	Gameplay *osb.GameplayOptions
+	// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+	// Omitting them uses NoMod for layer operations.
+	Mods []string
+	// An optional group/node label for `Layer2d`/`Layer3d` operations.
+	Name *string
+	// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+	SkinPath *string
+}
+
 // Look up a sprite, animation or sample on a layer or group by index.
 type LayerObjectOptions struct {
 	// The index among the layer's sprites, animations or samples.
@@ -3557,6 +3708,23 @@ type LayerObjectOptions struct {
 // NewLayerObjectOptions creates LayerObjectOptions with its required fields populated.
 func NewLayerObjectOptions(index int32) LayerObjectOptions {
 	return LayerObjectOptions{Index: index}
+}
+
+// Create the beatmap's spinners on a layer.
+type LayerSpinnerCreateOptions struct {
+	// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+	Beatmap *osb.Beatmap
+	// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+	Directory *string
+	// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+	Gameplay *osb.GameplayOptions
+	// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+	// Omitting them uses NoMod for layer operations.
+	Mods []string
+	// An optional group/node label for `Layer2d`/`Layer3d` operations.
+	Name *string
+	// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+	SkinPath *string
 }
 
 // A request to create a text as a sprite group on a layer: one sprite per

@@ -1451,7 +1451,7 @@
             ]
           },
           "easingIntensity": {
-            "description": "The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by\ndefault. `1` keeps the plain bezier curve.",
+            "description": "The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by\ndefault. `1` keeps the exact speed/influence cubic-bezier curve.",
             "format": "double",
             "type": [
               "number",
@@ -9898,6 +9898,141 @@
         ],
         "type": "object"
       },
+      "GameplayCreateOptions": {
+        "description": "Shared gameplay creation options for a layer operation.",
+        "properties": {
+          "beatmap": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Beatmap",
+                "description": "The beatmap whose gameplay is created; omitted uses the runtime's active beatmap."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The beatmap whose gameplay is created; omitted uses the runtime's active beatmap."
+          },
+          "directory": {
+            "description": "The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).",
+            "type": "string"
+          },
+          "gameplay": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GameplayOptions",
+                "description": "Gameplay appearance options shared with `Media.exportStoryboardVideo`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Gameplay appearance options shared with `Media.exportStoryboardVideo`."
+          },
+          "mods": {
+            "description": "Enabled osu!standard mods by acronym or name (for example `[\"HD\", \"DT\"]`).\nOmitting them uses NoMod for layer operations.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "An optional group/node label for `Layer2d`/`Layer3d` operations.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "skinPath": {
+            "description": "A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "GameplayCursorCreateOptions": {
+        "description": "Shared gameplay creation options for an autopilot/replay cursor operation.",
+        "properties": {
+          "beatmap": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Beatmap",
+                "description": "The beatmap whose gameplay is created; omitted uses the runtime's active beatmap."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The beatmap whose gameplay is created; omitted uses the runtime's active beatmap."
+          },
+          "directory": {
+            "description": "The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).",
+            "type": "string"
+          },
+          "gameplay": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GameplayOptions",
+                "description": "Gameplay appearance options shared with `Media.exportStoryboardVideo`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Gameplay appearance options shared with `Media.exportStoryboardVideo`."
+          },
+          "mods": {
+            "description": "Enabled osu!standard mods by acronym or name (for example `[\"AP\", \"DT\"]`).\nOmitting them uses NoMod for layer operations.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "An optional group/node label for `Layer2d`/`Layer3d` operations.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "replayMode": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ReplayMode",
+                "description": "How the cursor replay is produced when no `replayPath` is given\n(default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the cursor replay is produced when no `replayPath` is given\n(default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor)."
+          },
+          "replayPath": {
+            "description": "An `.osr` replay file whose cursor is drawn; wins over `replayMode`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "skinPath": {
+            "description": "A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "GameplayElementToggles": {
         "description": "Visibility toggles for the individual osu! gameplay elements.",
         "properties": {
@@ -14863,6 +14998,48 @@
         ],
         "type": "object"
       },
+      "Layer2dAutopilotCursorCreateRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GameplayCursorCreateOptions",
+            "description": "The shared cursor creation options."
+          },
+          {
+            "properties": {
+              "layer": {
+                "$ref": "#/components/schemas/Layer2d",
+                "description": "The layer to create the cursor on."
+              }
+            },
+            "required": [
+              "layer"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Create an autopilot/replay cursor on a 2D layer as one node of sprite children."
+      },
+      "Layer2dHitobjectsCreateRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GameplayCreateOptions",
+            "description": "The shared gameplay creation options."
+          },
+          {
+            "properties": {
+              "layer": {
+                "$ref": "#/components/schemas/Layer2d",
+                "description": "The layer to create the objects on."
+              }
+            },
+            "required": [
+              "layer"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Create the beatmap's hit objects on a 2D layer as one node of sprite children."
+      },
       "Layer2dLineCreateRequest": {
         "allOf": [
           {
@@ -14932,6 +15109,27 @@
           "layer"
         ],
         "type": "object"
+      },
+      "Layer2dSpinnerCreateRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GameplayCreateOptions",
+            "description": "The shared gameplay creation options."
+          },
+          {
+            "properties": {
+              "layer": {
+                "$ref": "#/components/schemas/Layer2d",
+                "description": "The layer to create the spinners on."
+              }
+            },
+            "required": [
+              "layer"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Create the beatmap's spinners on a 2D layer as one node of sprite children."
       },
       "Layer2dSpriteCreateRequest": {
         "allOf": [
@@ -15042,6 +15240,48 @@
         ],
         "type": "object"
       },
+      "Layer3dAutopilotCursorCreateRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GameplayCursorCreateOptions",
+            "description": "The shared cursor creation options."
+          },
+          {
+            "properties": {
+              "layer": {
+                "$ref": "#/components/schemas/Layer3d",
+                "description": "The layer to create the cursor on."
+              }
+            },
+            "required": [
+              "layer"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Create an autopilot/replay cursor on a 3D layer as one node of sprite children."
+      },
+      "Layer3dHitobjectsCreateRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GameplayCreateOptions",
+            "description": "The shared gameplay creation options."
+          },
+          {
+            "properties": {
+              "layer": {
+                "$ref": "#/components/schemas/Layer3d",
+                "description": "The layer to create the objects on."
+              }
+            },
+            "required": [
+              "layer"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Create the beatmap's hit objects on a 3D layer as one node of sprite children."
+      },
       "Layer3dLineCreateRequest": {
         "allOf": [
           {
@@ -15133,6 +15373,27 @@
         ],
         "type": "object"
       },
+      "Layer3dSpinnerCreateRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GameplayCreateOptions",
+            "description": "The shared gameplay creation options."
+          },
+          {
+            "properties": {
+              "layer": {
+                "$ref": "#/components/schemas/Layer3d",
+                "description": "The layer to create the spinners on."
+              }
+            },
+            "required": [
+              "layer"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Create the beatmap's spinners on a 3D layer as one node of sprite children."
+      },
       "Layer3dSpriteCreateRequest": {
         "allOf": [
           {
@@ -15220,6 +15481,28 @@
         ],
         "description": "Create a 3D triangle on a layer."
       },
+      "LayerAutopilotCursorCreateRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GameplayCursorCreateOptions",
+            "description": "The shared cursor creation options."
+          },
+          {
+            "properties": {
+              "layer": {
+                "description": "The layer (or group) handle to create the sprites in.",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "layer"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Create an autopilot/replay cursor on a layer."
+      },
       "LayerConfigureRequest": {
         "description": "Set a layer's or group's static configuration: reverse depth and in/out\npoints applied to every sprite and sample in it (intersected with their own).",
         "properties": {
@@ -15306,6 +15589,28 @@
         },
         "type": "object"
       },
+      "LayerHitobjectsCreateRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GameplayCreateOptions",
+            "description": "The shared gameplay creation options."
+          },
+          {
+            "properties": {
+              "layer": {
+                "description": "The layer (or group) handle to create the sprites in.",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "layer"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Create the beatmap's hit objects (circles, sliders and spinners) on a layer."
+      },
       "LayerObjectRequest": {
         "description": "Look up a sprite, animation or sample on a layer or group by index.",
         "properties": {
@@ -15325,6 +15630,28 @@
           "index"
         ],
         "type": "object"
+      },
+      "LayerSpinnerCreateRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GameplayCreateOptions",
+            "description": "The shared gameplay creation options."
+          },
+          {
+            "properties": {
+              "layer": {
+                "description": "The layer (or group) handle to create the sprites in.",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "layer"
+            ],
+            "type": "object"
+          }
+        ],
+        "description": "Create the beatmap's spinners on a layer."
       },
       "LayerTextCreateRequest": {
         "description": "A request to create a text as a sprite group on a layer: one sprite per\nunit inside a group positioned at `position`, so group commands move the\nwhole text and sprite commands move single units.",
@@ -75908,6 +76235,689 @@
         }
       }
     },
+    "/runtime/Layer.createGameplayCursor": {
+      "post": {
+        "description": "Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.",
+        "operationId": "Layer.createGameplayCursor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LayerAutopilotCursorCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayerHandle"
+                }
+              }
+            },
+            "description": "The group holding the cursor's sprites and commands"
+          }
+        },
+        "tags": [
+          "Layer"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.",
+        "x-osbtk-sdk-method": {
+          "class": "Layer",
+          "method": "create_gameplay_cursor",
+          "static": false,
+          "runtime": true,
+          "options": "LayerAutopilotCursorCreateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                },
+                {
+                  "name": "name",
+                  "fields": [
+                    "name"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Layer.createGameplayHitobjects": {
+      "post": {
+        "description": "Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.",
+        "operationId": "Layer.createGameplayHitobjects",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LayerHitobjectsCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayerHandle"
+                }
+              }
+            },
+            "description": "The group holding the gameplay's sprites and commands"
+          }
+        },
+        "tags": [
+          "Layer"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.",
+        "x-osbtk-sdk-method": {
+          "class": "Layer",
+          "method": "create_gameplay_hitobjects",
+          "static": false,
+          "runtime": true,
+          "options": "LayerHitobjectsCreateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                },
+                {
+                  "name": "name",
+                  "fields": [
+                    "name"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Layer.createGameplaySpinners": {
+      "post": {
+        "description": "Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.",
+        "operationId": "Layer.createGameplaySpinners",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LayerSpinnerCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayerHandle"
+                }
+              }
+            },
+            "description": "The group holding the spinner sprites and commands"
+          }
+        },
+        "tags": [
+          "Layer"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.",
+        "x-osbtk-sdk-method": {
+          "class": "Layer",
+          "method": "create_gameplay_spinners",
+          "static": false,
+          "runtime": true,
+          "options": "LayerSpinnerCreateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                },
+                {
+                  "name": "name",
+                  "fields": [
+                    "name"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     "/runtime/Layer.createGroup": {
       "post": {
         "description": "Create a nested child group under this layer or group and return its handle.",
@@ -76954,6 +77964,689 @@
                   "loopType"
                 ]
               }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Layer2d.createGameplayCursor2d": {
+      "post": {
+        "description": "Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.",
+        "operationId": "Layer2d.createGameplayCursor2d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Layer2dAutopilotCursorCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods."
+          }
+        },
+        "tags": [
+          "Layer2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.",
+        "x-osbtk-sdk-method": {
+          "class": "Layer2d",
+          "method": "create_gameplay_cursor2d",
+          "static": false,
+          "runtime": true,
+          "options": "Layer2dAutopilotCursorCreateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                },
+                {
+                  "name": "name",
+                  "fields": [
+                    "name"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Layer2d.createGameplayHitobjects2d": {
+      "post": {
+        "description": "Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.",
+        "operationId": "Layer2d.createGameplayHitobjects2d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Layer2dHitobjectsCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods."
+          }
+        },
+        "tags": [
+          "Layer2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.",
+        "x-osbtk-sdk-method": {
+          "class": "Layer2d",
+          "method": "create_gameplay_hitobjects2d",
+          "static": false,
+          "runtime": true,
+          "options": "Layer2dHitobjectsCreateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                },
+                {
+                  "name": "name",
+                  "fields": [
+                    "name"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Layer2d.createGameplaySpinners2d": {
+      "post": {
+        "description": "Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.",
+        "operationId": "Layer2d.createGameplaySpinners2d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Layer2dSpinnerCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods."
+          }
+        },
+        "tags": [
+          "Layer2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.",
+        "x-osbtk-sdk-method": {
+          "class": "Layer2d",
+          "method": "create_gameplay_spinners2d",
+          "static": false,
+          "runtime": true,
+          "options": "Layer2dSpinnerCreateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                },
+                {
+                  "name": "name",
+                  "fields": [
+                    "name"
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -78071,6 +79764,689 @@
                   "loopType"
                 ]
               }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Layer3d.createGameplayCursor3d": {
+      "post": {
+        "description": "Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.",
+        "operationId": "Layer3d.createGameplayCursor3d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Layer3dAutopilotCursorCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3d"
+                }
+              }
+            },
+            "description": "Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods."
+          }
+        },
+        "tags": [
+          "Layer3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.",
+        "x-osbtk-sdk-method": {
+          "class": "Layer3d",
+          "method": "create_gameplay_cursor3d",
+          "static": false,
+          "runtime": true,
+          "options": "Layer3dAutopilotCursorCreateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "replayPath",
+                  "fields": [
+                    "replayPath"
+                  ]
+                },
+                {
+                  "name": "replayMode",
+                  "fields": [
+                    "replayMode"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                },
+                {
+                  "name": "name",
+                  "fields": [
+                    "name"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Layer3d.createGameplayHitobjects3d": {
+      "post": {
+        "description": "Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.",
+        "operationId": "Layer3d.createGameplayHitobjects3d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Layer3dHitobjectsCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3d"
+                }
+              }
+            },
+            "description": "Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods."
+          }
+        },
+        "tags": [
+          "Layer3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.",
+        "x-osbtk-sdk-method": {
+          "class": "Layer3d",
+          "method": "create_gameplay_hitobjects3d",
+          "static": false,
+          "runtime": true,
+          "options": "Layer3dHitobjectsCreateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                },
+                {
+                  "name": "name",
+                  "fields": [
+                    "name"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Layer3d.createGameplaySpinners3d": {
+      "post": {
+        "description": "Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.",
+        "operationId": "Layer3d.createGameplaySpinners3d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Layer3dSpinnerCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3d"
+                }
+              }
+            },
+            "description": "Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods."
+          }
+        },
+        "tags": [
+          "Layer3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.",
+        "x-osbtk-sdk-method": {
+          "class": "Layer3d",
+          "method": "create_gameplay_spinners3d",
+          "static": false,
+          "runtime": true,
+          "options": "Layer3dSpinnerCreateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "beatmap",
+                  "fields": [
+                    "beatmap"
+                  ]
+                },
+                {
+                  "name": "gameplay",
+                  "fields": [
+                    "gameplay"
+                  ]
+                },
+                {
+                  "name": "mods",
+                  "fields": [
+                    "mods"
+                  ]
+                },
+                {
+                  "name": "skinPath",
+                  "fields": [
+                    "skinPath"
+                  ]
+                },
+                {
+                  "name": "directory",
+                  "fields": [
+                    "directory"
+                  ]
+                },
+                {
+                  "name": "name",
+                  "fields": [
+                    "name"
+                  ]
+                }
+              ]
             }
           ]
         }

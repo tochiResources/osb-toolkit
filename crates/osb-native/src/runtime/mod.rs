@@ -41,6 +41,7 @@ use serde_json::Value;
 use crate::json::{apply_easing, easing, enum_field};
 use crate::{error_json, to_json};
 
+mod gameplay;
 mod layer_objects;
 use layer_objects::LayerObject;
 
@@ -221,6 +222,15 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         | "Layer3d.createTriangle"
         | "Layer3d.createMesh" => layer_create_object(runtime, &value),
         "Layer2d.createText" | "Layer3d.createText" => layer_create_text(runtime, &value),
+        "Layer2d.createGameplayHitobjects2d" | "Layer3d.createGameplayHitobjects3d" => {
+            gameplay::create_hitobjects(runtime, &value)
+        }
+        "Layer2d.createGameplayCursor2d" | "Layer3d.createGameplayCursor3d" => {
+            gameplay::create_autopilot_cursor(runtime, &value)
+        }
+        "Layer2d.createGameplaySpinners2d" | "Layer3d.createGameplaySpinners3d" => {
+            gameplay::create_spinner(runtime, &value)
+        }
         "Layer2d.getSprite"
         | "Layer2d.getAnimation"
         | "Layer2d.getLine"
@@ -359,6 +369,9 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Layer.createSample" => create_sample(runtime, &value),
         "Layer.createGroup" => create_group(runtime, &value),
         "Layer.createText" | "Group.createText" => create_text(runtime, &value),
+        "Layer.createGameplayHitobjects" => gameplay::create_hitobjects(runtime, &value),
+        "Layer.createGameplayCursor" => gameplay::create_autopilot_cursor(runtime, &value),
+        "Layer.createGameplaySpinners" => gameplay::create_spinner(runtime, &value),
         "Sprite.switchTexture" => switch_texture(runtime, &value),
         "Layer.reverseDepth" => group_reverse_depth(runtime, &value),
         "Layer.configure" => layer_configure(runtime, &value),

@@ -7,20 +7,23 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
-| Method                              | Summary                                                                                                                                                                                                                                                   |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [createAnimation](#createAnimation) | Create a 3D animation on the layer; the layer is assigned from this layer.                                                                                                                                                                                |
-| [createLine](#createLine)           | Create a 3D line on the layer; the layer is assigned from this layer.                                                                                                                                                                                     |
-| [createLineEx](#createLineEx)       | Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.                                                                                                                                                 |
-| [createMesh](#createMesh)           | Create a 3D mesh on the layer; the layer is assigned from this layer.                                                                                                                                                                                     |
-| [createSprite](#createSprite)       | Create a 3D sprite on the layer; the layer is assigned from this layer.                                                                                                                                                                                   |
-| [createText](#createText)           | Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units. |
-| [createTriangle](#createTriangle)   | Create a 3D triangle on the layer; the layer is assigned from this layer.                                                                                                                                                                                 |
-| [getAnimation](#getAnimation)       | Look up a 3D animation created on the layer by index or name.                                                                                                                                                                                             |
-| [getLine](#getLine)                 | Look up a 3D line created on the layer by index or name.                                                                                                                                                                                                  |
-| [getMesh](#getMesh)                 | Look up a 3D mesh created on the layer by index or name.                                                                                                                                                                                                  |
-| [getSprite](#getSprite)             | Look up a 3D sprite created on the layer by index or name.                                                                                                                                                                                                |
-| [getTriangle](#getTriangle)         | Look up a 3D triangle created on the layer by index or name.                                                                                                                                                                                              |
+| Method                                                    | Summary                                                                                                                                                                                                                                                   |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [createAnimation](#createAnimation)                       | Create a 3D animation on the layer; the layer is assigned from this layer.                                                                                                                                                                                |
+| [createGameplayCursor3d](#createGameplayCursor3d)         | Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.                                                     |
+| [createGameplayHitobjects3d](#createGameplayHitobjects3d) | Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.                                            |
+| [createGameplaySpinners3d](#createGameplaySpinners3d)     | Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.                                                                                |
+| [createLine](#createLine)                                 | Create a 3D line on the layer; the layer is assigned from this layer.                                                                                                                                                                                     |
+| [createLineEx](#createLineEx)                             | Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.                                                                                                                                                 |
+| [createMesh](#createMesh)                                 | Create a 3D mesh on the layer; the layer is assigned from this layer.                                                                                                                                                                                     |
+| [createSprite](#createSprite)                             | Create a 3D sprite on the layer; the layer is assigned from this layer.                                                                                                                                                                                   |
+| [createText](#createText)                                 | Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units. |
+| [createTriangle](#createTriangle)                         | Create a 3D triangle on the layer; the layer is assigned from this layer.                                                                                                                                                                                 |
+| [getAnimation](#getAnimation)                             | Look up a 3D animation created on the layer by index or name.                                                                                                                                                                                             |
+| [getLine](#getLine)                                       | Look up a 3D line created on the layer by index or name.                                                                                                                                                                                                  |
+| [getMesh](#getMesh)                                       | Look up a 3D mesh created on the layer by index or name.                                                                                                                                                                                                  |
+| [getSprite](#getSprite)                                   | Look up a 3D sprite created on the layer by index or name.                                                                                                                                                                                                |
+| [getTriangle](#getTriangle)                               | Look up a 3D triangle created on the layer by index or name.                                                                                                                                                                                              |
 
 ## createAnimation {#createAnimation}
 
@@ -74,6 +77,270 @@ auto result = layer3d.create_animation(texture_path, origin, name, options);
 :::
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Create a 3D animation on the layer; the layer is assigned from this layer.
+
+## createGameplayCursor3d {#createGameplayCursor3d}
+
+Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await layer3d.createGameplayCursor3d();
+const result = await layer3d.createGameplayCursor3d(beatmap);
+const result = await layer3d.createGameplayCursor3d(beatmap, replayPath);
+const result = await layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode);
+const result = await layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode, gameplay);
+const result = await layer3d.createGameplayCursor3d(
+  beatmap,
+  replayPath,
+  replayMode,
+  gameplay,
+  mods
+);
+const result = await layer3d.createGameplayCursor3d(
+  beatmap,
+  replayPath,
+  replayMode,
+  gameplay,
+  mods,
+  skinPath
+);
+const result = await layer3d.createGameplayCursor3d(
+  beatmap,
+  replayPath,
+  replayMode,
+  gameplay,
+  mods,
+  skinPath,
+  directory
+);
+const result = await layer3d.createGameplayCursor3d(
+  beatmap,
+  replayPath,
+  replayMode,
+  gameplay,
+  mods,
+  skinPath,
+  directory,
+  name
+);
+```
+
+```csharp [C#]
+var result = layer3d.CreateGameplayCursor3d();
+var result = layer3d.CreateGameplayCursor3d(beatmap);
+var result = layer3d.CreateGameplayCursor3d(beatmap, replayPath);
+var result = layer3d.CreateGameplayCursor3d(beatmap, replayPath, replayMode);
+var result = layer3d.CreateGameplayCursor3d(beatmap, replayPath, replayMode, gameplay);
+var result = layer3d.CreateGameplayCursor3d(beatmap, replayPath, replayMode, gameplay, mods);
+var result = layer3d.CreateGameplayCursor3d(beatmap, replayPath, replayMode, gameplay, mods, skinPath);
+var result = layer3d.CreateGameplayCursor3d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory);
+var result = layer3d.CreateGameplayCursor3d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory, name);
+```
+
+```java [Java]
+var result = layer3d.createGameplayCursor3d();
+var result = layer3d.createGameplayCursor3d(beatmap);
+var result = layer3d.createGameplayCursor3d(beatmap, replayPath);
+var result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode);
+var result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode, gameplay);
+var result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode, gameplay, mods);
+var result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode, gameplay, mods, skinPath);
+var result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory);
+var result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory, name);
+```
+
+```python [Python]
+result = layer3d.create_gameplay_cursor3d()
+result = layer3d.create_gameplay_cursor3d(beatmap)
+result = layer3d.create_gameplay_cursor3d(beatmap, replayPath)
+result = layer3d.create_gameplay_cursor3d(beatmap, replayPath, replayMode)
+result = layer3d.create_gameplay_cursor3d(beatmap, replayPath, replayMode, gameplay)
+result = layer3d.create_gameplay_cursor3d(beatmap, replayPath, replayMode, gameplay, mods)
+result = layer3d.create_gameplay_cursor3d(beatmap, replayPath, replayMode, gameplay, mods, skinPath)
+result = layer3d.create_gameplay_cursor3d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory)
+result = layer3d.create_gameplay_cursor3d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory, name)
+```
+
+```go [Go]
+result, _, err := layer3d.CreateGameplayCursor3d(ctx, options.Layer3dAutopilotCursorCreateOptions{})
+```
+
+```rust [Rust]
+let result = layer3d.create_gameplay_cursor3d(Layer3dAutopilotCursorCreateOptions::default())?;
+```
+
+```cpp [C++]
+auto result = layer3d.create_gameplay_cursor3d();
+auto result = layer3d.create_gameplay_cursor3d(beatmap);
+auto result = layer3d.create_gameplay_cursor3d(beatmap, replay_path);
+auto result = layer3d.create_gameplay_cursor3d(beatmap, replay_path, replay_mode);
+auto result = layer3d.create_gameplay_cursor3d(beatmap, replay_path, replay_mode, gameplay);
+auto result = layer3d.create_gameplay_cursor3d(beatmap, replay_path, replay_mode, gameplay, mods);
+auto result = layer3d.create_gameplay_cursor3d(beatmap, replay_path, replay_mode, gameplay, mods, skin_path);
+auto result = layer3d.create_gameplay_cursor3d(beatmap, replay_path, replay_mode, gameplay, mods, skin_path, directory);
+auto result = layer3d.create_gameplay_cursor3d(beatmap, replay_path, replay_mode, gameplay, mods, skin_path, directory, name);
+```
+
+:::
+
+**Returns** [Node3d](/reference/sdk/models/n#Node3d): Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+## createGameplayHitobjects3d {#createGameplayHitobjects3d}
+
+Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await layer3d.createGameplayHitobjects3d();
+const result = await layer3d.createGameplayHitobjects3d(beatmap);
+const result = await layer3d.createGameplayHitobjects3d(beatmap, gameplay);
+const result = await layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods);
+const result = await layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods, skinPath);
+const result = await layer3d.createGameplayHitobjects3d(
+  beatmap,
+  gameplay,
+  mods,
+  skinPath,
+  directory
+);
+const result = await layer3d.createGameplayHitobjects3d(
+  beatmap,
+  gameplay,
+  mods,
+  skinPath,
+  directory,
+  name
+);
+```
+
+```csharp [C#]
+var result = layer3d.CreateGameplayHitobjects3d();
+var result = layer3d.CreateGameplayHitobjects3d(beatmap);
+var result = layer3d.CreateGameplayHitobjects3d(beatmap, gameplay);
+var result = layer3d.CreateGameplayHitobjects3d(beatmap, gameplay, mods);
+var result = layer3d.CreateGameplayHitobjects3d(beatmap, gameplay, mods, skinPath);
+var result = layer3d.CreateGameplayHitobjects3d(beatmap, gameplay, mods, skinPath, directory);
+var result = layer3d.CreateGameplayHitobjects3d(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```java [Java]
+var result = layer3d.createGameplayHitobjects3d();
+var result = layer3d.createGameplayHitobjects3d(beatmap);
+var result = layer3d.createGameplayHitobjects3d(beatmap, gameplay);
+var result = layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods);
+var result = layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods, skinPath);
+var result = layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods, skinPath, directory);
+var result = layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```python [Python]
+result = layer3d.create_gameplay_hitobjects3d()
+result = layer3d.create_gameplay_hitobjects3d(beatmap)
+result = layer3d.create_gameplay_hitobjects3d(beatmap, gameplay)
+result = layer3d.create_gameplay_hitobjects3d(beatmap, gameplay, mods)
+result = layer3d.create_gameplay_hitobjects3d(beatmap, gameplay, mods, skinPath)
+result = layer3d.create_gameplay_hitobjects3d(beatmap, gameplay, mods, skinPath, directory)
+result = layer3d.create_gameplay_hitobjects3d(beatmap, gameplay, mods, skinPath, directory, name)
+```
+
+```go [Go]
+result, _, err := layer3d.CreateGameplayHitobjects3d(ctx, options.Layer3dHitobjectsCreateOptions{})
+```
+
+```rust [Rust]
+let result = layer3d.create_gameplay_hitobjects3d(Layer3dHitobjectsCreateOptions::default())?;
+```
+
+```cpp [C++]
+auto result = layer3d.create_gameplay_hitobjects3d();
+auto result = layer3d.create_gameplay_hitobjects3d(beatmap);
+auto result = layer3d.create_gameplay_hitobjects3d(beatmap, gameplay);
+auto result = layer3d.create_gameplay_hitobjects3d(beatmap, gameplay, mods);
+auto result = layer3d.create_gameplay_hitobjects3d(beatmap, gameplay, mods, skin_path);
+auto result = layer3d.create_gameplay_hitobjects3d(beatmap, gameplay, mods, skin_path, directory);
+auto result = layer3d.create_gameplay_hitobjects3d(beatmap, gameplay, mods, skin_path, directory, name);
+```
+
+:::
+
+**Returns** [Node3d](/reference/sdk/models/n#Node3d): Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+## createGameplaySpinners3d {#createGameplaySpinners3d}
+
+Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await layer3d.createGameplaySpinners3d();
+const result = await layer3d.createGameplaySpinners3d(beatmap);
+const result = await layer3d.createGameplaySpinners3d(beatmap, gameplay);
+const result = await layer3d.createGameplaySpinners3d(beatmap, gameplay, mods);
+const result = await layer3d.createGameplaySpinners3d(beatmap, gameplay, mods, skinPath);
+const result = await layer3d.createGameplaySpinners3d(beatmap, gameplay, mods, skinPath, directory);
+const result = await layer3d.createGameplaySpinners3d(
+  beatmap,
+  gameplay,
+  mods,
+  skinPath,
+  directory,
+  name
+);
+```
+
+```csharp [C#]
+var result = layer3d.CreateGameplaySpinners3d();
+var result = layer3d.CreateGameplaySpinners3d(beatmap);
+var result = layer3d.CreateGameplaySpinners3d(beatmap, gameplay);
+var result = layer3d.CreateGameplaySpinners3d(beatmap, gameplay, mods);
+var result = layer3d.CreateGameplaySpinners3d(beatmap, gameplay, mods, skinPath);
+var result = layer3d.CreateGameplaySpinners3d(beatmap, gameplay, mods, skinPath, directory);
+var result = layer3d.CreateGameplaySpinners3d(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```java [Java]
+var result = layer3d.createGameplaySpinners3d();
+var result = layer3d.createGameplaySpinners3d(beatmap);
+var result = layer3d.createGameplaySpinners3d(beatmap, gameplay);
+var result = layer3d.createGameplaySpinners3d(beatmap, gameplay, mods);
+var result = layer3d.createGameplaySpinners3d(beatmap, gameplay, mods, skinPath);
+var result = layer3d.createGameplaySpinners3d(beatmap, gameplay, mods, skinPath, directory);
+var result = layer3d.createGameplaySpinners3d(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```python [Python]
+result = layer3d.create_gameplay_spinners3d()
+result = layer3d.create_gameplay_spinners3d(beatmap)
+result = layer3d.create_gameplay_spinners3d(beatmap, gameplay)
+result = layer3d.create_gameplay_spinners3d(beatmap, gameplay, mods)
+result = layer3d.create_gameplay_spinners3d(beatmap, gameplay, mods, skinPath)
+result = layer3d.create_gameplay_spinners3d(beatmap, gameplay, mods, skinPath, directory)
+result = layer3d.create_gameplay_spinners3d(beatmap, gameplay, mods, skinPath, directory, name)
+```
+
+```go [Go]
+result, _, err := layer3d.CreateGameplaySpinners3d(ctx, options.Layer3dSpinnerCreateOptions{})
+```
+
+```rust [Rust]
+let result = layer3d.create_gameplay_spinners3d(Layer3dSpinnerCreateOptions::default())?;
+```
+
+```cpp [C++]
+auto result = layer3d.create_gameplay_spinners3d();
+auto result = layer3d.create_gameplay_spinners3d(beatmap);
+auto result = layer3d.create_gameplay_spinners3d(beatmap, gameplay);
+auto result = layer3d.create_gameplay_spinners3d(beatmap, gameplay, mods);
+auto result = layer3d.create_gameplay_spinners3d(beatmap, gameplay, mods, skin_path);
+auto result = layer3d.create_gameplay_spinners3d(beatmap, gameplay, mods, skin_path, directory);
+auto result = layer3d.create_gameplay_spinners3d(beatmap, gameplay, mods, skin_path, directory, name);
+```
+
+:::
+
+**Returns** [Node3d](/reference/sdk/models/n#Node3d): Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
 
 ## createLine {#createLine}
 

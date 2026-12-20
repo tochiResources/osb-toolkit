@@ -12793,6 +12793,256 @@ public sealed class KeyframeStaggerOptions
 }
 
 /// <summary>
+/// Create an autopilot/replay cursor on a 2D layer as one node of sprite children.
+/// </summary>
+public sealed class Layer2dAutopilotCursorCreateOptions
+{
+    /// <summary>
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    /// </summary>
+    public GameplayOptions Gameplay { get; set; }
+
+    /// <summary>
+    /// Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`).
+    /// Omitting them uses NoMod for layer operations.
+    /// </summary>
+    public List<string> Mods { get; set; }
+
+    /// <summary>
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// How the cursor replay is produced when no `replayPath` is given
+    /// (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+    /// </summary>
+    public ReplayMode? ReplayMode { get; set; }
+
+    /// <summary>
+    /// An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+    /// </summary>
+    public string ReplayPath { get; set; }
+
+    /// <summary>
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    /// </summary>
+    public string SkinPath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dAutopilotCursorCreateOptions.
+    /// </summary>
+    public Layer2dAutopilotCursorCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer2dAutopilotCursorCreateOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer2dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer2dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer2dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer2dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer2dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods, string SkinPath)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer2dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer2dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory, string Name)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
+/// Create the beatmap's hit objects on a 2D layer as one node of sprite children.
+/// </summary>
+public sealed class Layer2dHitobjectsCreateOptions
+{
+    /// <summary>
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    /// </summary>
+    public GameplayOptions Gameplay { get; set; }
+
+    /// <summary>
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+    /// Omitting them uses NoMod for layer operations.
+    /// </summary>
+    public List<string> Mods { get; set; }
+
+    /// <summary>
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    /// </summary>
+    public string SkinPath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dHitobjectsCreateOptions.
+    /// </summary>
+    public Layer2dHitobjectsCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer2dHitobjectsCreateOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer2dHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer2dHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer2dHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer2dHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer2dHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory, string Name)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
 /// Create a 2D line on a layer.
 /// </summary>
 public sealed class Layer2dLineCreateOptions
@@ -12964,6 +13214,111 @@ public sealed class Layer2dObjectOptions
     public Layer2dObjectOptions(int? Index, string Name)
     {
         this.Index = Index;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
+/// Create the beatmap's spinners on a 2D layer as one node of sprite children.
+/// </summary>
+public sealed class Layer2dSpinnerCreateOptions
+{
+    /// <summary>
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    /// </summary>
+    public GameplayOptions Gameplay { get; set; }
+
+    /// <summary>
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+    /// Omitting them uses NoMod for layer operations.
+    /// </summary>
+    public List<string> Mods { get; set; }
+
+    /// <summary>
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    /// </summary>
+    public string SkinPath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpinnerCreateOptions.
+    /// </summary>
+    public Layer2dSpinnerCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpinnerCreateOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory, string Name)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
         this.Name = Name;
     }
 }
@@ -13280,6 +13635,256 @@ public sealed class Layer2dTriangleCreateOptions
         this.TexturePath = TexturePath;
         this.BitmapSize = BitmapSize;
         this.Origin = Origin;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
+/// Create an autopilot/replay cursor on a 3D layer as one node of sprite children.
+/// </summary>
+public sealed class Layer3dAutopilotCursorCreateOptions
+{
+    /// <summary>
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    /// </summary>
+    public GameplayOptions Gameplay { get; set; }
+
+    /// <summary>
+    /// Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`).
+    /// Omitting them uses NoMod for layer operations.
+    /// </summary>
+    public List<string> Mods { get; set; }
+
+    /// <summary>
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// How the cursor replay is produced when no `replayPath` is given
+    /// (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+    /// </summary>
+    public ReplayMode? ReplayMode { get; set; }
+
+    /// <summary>
+    /// An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+    /// </summary>
+    public string ReplayPath { get; set; }
+
+    /// <summary>
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    /// </summary>
+    public string SkinPath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dAutopilotCursorCreateOptions.
+    /// </summary>
+    public Layer3dAutopilotCursorCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer3dAutopilotCursorCreateOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer3dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer3dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer3dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer3dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer3dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods, string SkinPath)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer3dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public Layer3dAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory, string Name)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
+/// Create the beatmap's hit objects on a 3D layer as one node of sprite children.
+/// </summary>
+public sealed class Layer3dHitobjectsCreateOptions
+{
+    /// <summary>
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    /// </summary>
+    public GameplayOptions Gameplay { get; set; }
+
+    /// <summary>
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+    /// Omitting them uses NoMod for layer operations.
+    /// </summary>
+    public List<string> Mods { get; set; }
+
+    /// <summary>
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    /// </summary>
+    public string SkinPath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dHitobjectsCreateOptions.
+    /// </summary>
+    public Layer3dHitobjectsCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer3dHitobjectsCreateOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer3dHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer3dHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer3dHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer3dHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public Layer3dHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory, string Name)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
         this.Name = Name;
     }
 }
@@ -13649,6 +14254,111 @@ public sealed class Layer3dObjectOptions
 }
 
 /// <summary>
+/// Create the beatmap's spinners on a 3D layer as one node of sprite children.
+/// </summary>
+public sealed class Layer3dSpinnerCreateOptions
+{
+    /// <summary>
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    /// </summary>
+    public GameplayOptions Gameplay { get; set; }
+
+    /// <summary>
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+    /// Omitting them uses NoMod for layer operations.
+    /// </summary>
+    public List<string> Mods { get; set; }
+
+    /// <summary>
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    /// </summary>
+    public string SkinPath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpinnerCreateOptions.
+    /// </summary>
+    public Layer3dSpinnerCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpinnerCreateOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpinnerCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory, string Name)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
 /// Create a 3D sprite or animation on a layer.
 /// </summary>
 public sealed class Layer3dSpriteCreateOptions
@@ -13966,6 +14676,151 @@ public sealed class Layer3dTriangleCreateOptions
 }
 
 /// <summary>
+/// Create an autopilot/replay cursor on a layer.
+/// </summary>
+public sealed class LayerAutopilotCursorCreateOptions
+{
+    /// <summary>
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    /// </summary>
+    public GameplayOptions Gameplay { get; set; }
+
+    /// <summary>
+    /// Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`).
+    /// Omitting them uses NoMod for layer operations.
+    /// </summary>
+    public List<string> Mods { get; set; }
+
+    /// <summary>
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// How the cursor replay is produced when no `replayPath` is given
+    /// (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+    /// </summary>
+    public ReplayMode? ReplayMode { get; set; }
+
+    /// <summary>
+    /// An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+    /// </summary>
+    public string ReplayPath { get; set; }
+
+    /// <summary>
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    /// </summary>
+    public string SkinPath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of LayerAutopilotCursorCreateOptions.
+    /// </summary>
+    public LayerAutopilotCursorCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of LayerAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public LayerAutopilotCursorCreateOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public LayerAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public LayerAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public LayerAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public LayerAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public LayerAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods, string SkinPath)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public LayerAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerAutopilotCursorCreateOptions with positional values.
+    /// </summary>
+    public LayerAutopilotCursorCreateOptions(Beatmap Beatmap, string ReplayPath, ReplayMode? ReplayMode, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory, string Name)
+    {
+        this.Beatmap = Beatmap;
+        this.ReplayPath = ReplayPath;
+        this.ReplayMode = ReplayMode;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
 /// Set a layer's or group's static configuration: reverse depth and in/out
 /// points applied to every sprite and sample in it (intersected with their own).
 /// </summary>
@@ -14065,6 +14920,111 @@ public sealed class LayerHandleOptions
 }
 
 /// <summary>
+/// Create the beatmap's hit objects (circles, sliders and spinners) on a layer.
+/// </summary>
+public sealed class LayerHitobjectsCreateOptions
+{
+    /// <summary>
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    /// </summary>
+    public GameplayOptions Gameplay { get; set; }
+
+    /// <summary>
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+    /// Omitting them uses NoMod for layer operations.
+    /// </summary>
+    public List<string> Mods { get; set; }
+
+    /// <summary>
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    /// </summary>
+    public string SkinPath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of LayerHitobjectsCreateOptions.
+    /// </summary>
+    public LayerHitobjectsCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of LayerHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public LayerHitobjectsCreateOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public LayerHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public LayerHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public LayerHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public LayerHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerHitobjectsCreateOptions with positional values.
+    /// </summary>
+    public LayerHitobjectsCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory, string Name)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
 /// Look up a sprite, animation or sample on a layer or group by index.
 /// </summary>
 public sealed class LayerObjectOptions
@@ -14085,6 +15045,111 @@ public sealed class LayerObjectOptions
     public LayerObjectOptions(int Index)
     {
         this.Index = Index;
+    }
+}
+
+/// <summary>
+/// Create the beatmap's spinners on a layer.
+/// </summary>
+public sealed class LayerSpinnerCreateOptions
+{
+    /// <summary>
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    /// </summary>
+    public GameplayOptions Gameplay { get; set; }
+
+    /// <summary>
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+    /// Omitting them uses NoMod for layer operations.
+    /// </summary>
+    public List<string> Mods { get; set; }
+
+    /// <summary>
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    /// </summary>
+    public string SkinPath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of LayerSpinnerCreateOptions.
+    /// </summary>
+    public LayerSpinnerCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of LayerSpinnerCreateOptions with positional values.
+    /// </summary>
+    public LayerSpinnerCreateOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerSpinnerCreateOptions with positional values.
+    /// </summary>
+    public LayerSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerSpinnerCreateOptions with positional values.
+    /// </summary>
+    public LayerSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerSpinnerCreateOptions with positional values.
+    /// </summary>
+    public LayerSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerSpinnerCreateOptions with positional values.
+    /// </summary>
+    public LayerSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerSpinnerCreateOptions with positional values.
+    /// </summary>
+    public LayerSpinnerCreateOptions(Beatmap Beatmap, GameplayOptions Gameplay, List<string> Mods, string SkinPath, string Directory, string Name)
+    {
+        this.Beatmap = Beatmap;
+        this.Gameplay = Gameplay;
+        this.Mods = Mods;
+        this.SkinPath = SkinPath;
+        this.Directory = Directory;
+        this.Name = Name;
     }
 }
 

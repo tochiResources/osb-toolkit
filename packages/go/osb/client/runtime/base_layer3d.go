@@ -76,6 +76,111 @@ func (c *layer3dBase) CreateAnimation(ctx context.Context, options osbClient.Lay
 	return newRuntimeValueClient(c.session, "Animation3d", value).(*Animation3d), resp, nil
 }
 
+// CreateGameplayCursor3d: Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+//
+// ctx: The request context.
+// options: Create an autopilot/replay cursor on a 3D layer as one node of sprite children.
+//
+// returns: Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+func (c *layer3dBase) CreateGameplayCursor3d(ctx context.Context, options osbClient.Layer3dAutopilotCursorCreateOptions) (*Node3d, *http.Response, error) {
+	body := osb.NewLayer3dAutopilotCursorCreateRequest(runtimeBindingValue[osb.Layer3d](c.value))
+	if options.Beatmap != nil {
+		body.SetBeatmap(*options.Beatmap)
+	}
+	if options.Directory != nil {
+		body.SetDirectory(*options.Directory)
+	}
+	if options.Gameplay != nil {
+		body.SetGameplay(*options.Gameplay)
+	}
+	if options.Mods != nil {
+		body.SetMods(options.Mods)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.ReplayMode != nil {
+		body.SetReplayMode(*options.ReplayMode)
+	}
+	if options.ReplayPath != nil {
+		body.SetReplayPath(*options.ReplayPath)
+	}
+	if options.SkinPath != nil {
+		body.SetSkinPath(*options.SkinPath)
+	}
+	value, resp, err := c.api.CreateGameplayCursor3d(ctx).Layer3dAutopilotCursorCreateRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newRuntimeValueClient(c.session, "Node3d", value).(*Node3d), resp, nil
+}
+
+// CreateGameplayHitobjects3d: Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+//
+// ctx: The request context.
+// options: Create the beatmap's hit objects on a 3D layer as one node of sprite children.
+//
+// returns: Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+func (c *layer3dBase) CreateGameplayHitobjects3d(ctx context.Context, options osbClient.Layer3dHitobjectsCreateOptions) (*Node3d, *http.Response, error) {
+	body := osb.NewLayer3dHitobjectsCreateRequest(runtimeBindingValue[osb.Layer3d](c.value))
+	if options.Beatmap != nil {
+		body.SetBeatmap(*options.Beatmap)
+	}
+	if options.Directory != nil {
+		body.SetDirectory(*options.Directory)
+	}
+	if options.Gameplay != nil {
+		body.SetGameplay(*options.Gameplay)
+	}
+	if options.Mods != nil {
+		body.SetMods(options.Mods)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.SkinPath != nil {
+		body.SetSkinPath(*options.SkinPath)
+	}
+	value, resp, err := c.api.CreateGameplayHitobjects3d(ctx).Layer3dHitobjectsCreateRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newRuntimeValueClient(c.session, "Node3d", value).(*Node3d), resp, nil
+}
+
+// CreateGameplaySpinners3d: Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+//
+// ctx: The request context.
+// options: Create the beatmap's spinners on a 3D layer as one node of sprite children.
+//
+// returns: Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+func (c *layer3dBase) CreateGameplaySpinners3d(ctx context.Context, options osbClient.Layer3dSpinnerCreateOptions) (*Node3d, *http.Response, error) {
+	body := osb.NewLayer3dSpinnerCreateRequest(runtimeBindingValue[osb.Layer3d](c.value))
+	if options.Beatmap != nil {
+		body.SetBeatmap(*options.Beatmap)
+	}
+	if options.Directory != nil {
+		body.SetDirectory(*options.Directory)
+	}
+	if options.Gameplay != nil {
+		body.SetGameplay(*options.Gameplay)
+	}
+	if options.Mods != nil {
+		body.SetMods(options.Mods)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.SkinPath != nil {
+		body.SetSkinPath(*options.SkinPath)
+	}
+	value, resp, err := c.api.CreateGameplaySpinners3d(ctx).Layer3dSpinnerCreateRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newRuntimeValueClient(c.session, "Node3d", value).(*Node3d), resp, nil
+}
+
 // CreateLine: Create a 3D line on the layer; the layer is assigned from this layer.
 //
 // ctx: The request context.

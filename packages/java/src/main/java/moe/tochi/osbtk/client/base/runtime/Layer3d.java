@@ -5,22 +5,31 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Layer3dAPI;
+import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.GameplayOptions;
+import moe.tochi.osbtk.model.Layer3dAutopilotCursorCreateRequest;
+import moe.tochi.osbtk.model.Layer3dHitobjectsCreateRequest;
 import moe.tochi.osbtk.model.Layer3dLineCreateRequest;
 import moe.tochi.osbtk.model.Layer3dLineExCreateRequest;
 import moe.tochi.osbtk.model.Layer3dMeshCreateRequest;
 import moe.tochi.osbtk.model.Layer3dObjectRequest;
+import moe.tochi.osbtk.model.Layer3dSpinnerCreateRequest;
 import moe.tochi.osbtk.model.Layer3dSpriteCreateRequest;
 import moe.tochi.osbtk.model.Layer3dTextCreateRequest;
 import moe.tochi.osbtk.model.Layer3dTriangleCreateRequest;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.ReplayMode;
 import moe.tochi.osbtk.model.TextStyle;
 import moe.tochi.osbtk.model.TextUnit;
 import moe.tochi.osbtk.model.Vector3;
+import moe.tochi.osbtk.client.Layer3dAutopilotCursorCreateOptions;
+import moe.tochi.osbtk.client.Layer3dHitobjectsCreateOptions;
 import moe.tochi.osbtk.client.Layer3dLineCreateOptions;
 import moe.tochi.osbtk.client.Layer3dLineExCreateOptions;
 import moe.tochi.osbtk.client.Layer3dMeshCreateOptions;
 import moe.tochi.osbtk.client.Layer3dObjectOptions;
+import moe.tochi.osbtk.client.Layer3dSpinnerCreateOptions;
 import moe.tochi.osbtk.client.Layer3dSpriteCreateOptions;
 import moe.tochi.osbtk.client.Layer3dTextCreateOptions;
 import moe.tochi.osbtk.client.Layer3dTriangleCreateOptions;
@@ -193,6 +202,367 @@ public abstract class Layer3d implements AutoCloseable {
             .name(options.name)
             .origin(options.origin)
             .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @return Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayCursor3d() throws ApiException {
+        return createGameplayCursor3d(Layer3dAutopilotCursorCreateOptions.builder().build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @return Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayCursor3d(Beatmap beatmap) throws ApiException {
+        return createGameplayCursor3d(Layer3dAutopilotCursorCreateOptions.builder().beatmap(beatmap).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     *
+     * @return Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayCursor3d(Beatmap beatmap, String replayPath) throws ApiException {
+        return createGameplayCursor3d(Layer3dAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     *
+     * @return Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayCursor3d(Beatmap beatmap, String replayPath, ReplayMode replayMode) throws ApiException {
+        return createGameplayCursor3d(Layer3dAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @return Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayCursor3d(Beatmap beatmap, String replayPath, ReplayMode replayMode, GameplayOptions gameplay) throws ApiException {
+        return createGameplayCursor3d(Layer3dAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).gameplay(gameplay).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @return Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayCursor3d(Beatmap beatmap, String replayPath, ReplayMode replayMode, GameplayOptions gameplay, List<String> mods) throws ApiException {
+        return createGameplayCursor3d(Layer3dAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).gameplay(gameplay).mods(mods).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @return Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayCursor3d(Beatmap beatmap, String replayPath, ReplayMode replayMode, GameplayOptions gameplay, List<String> mods, String skinPath) throws ApiException {
+        return createGameplayCursor3d(Layer3dAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).gameplay(gameplay).mods(mods).skinPath(skinPath).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @return Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayCursor3d(Beatmap beatmap, String replayPath, ReplayMode replayMode, GameplayOptions gameplay, List<String> mods, String skinPath, String directory) throws ApiException {
+        return createGameplayCursor3d(Layer3dAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @return Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayCursor3d(Beatmap beatmap, String replayPath, ReplayMode replayMode, GameplayOptions gameplay, List<String> mods, String skinPath, String directory, String name) throws ApiException {
+        return createGameplayCursor3d(Layer3dAutopilotCursorCreateOptions.builder().beatmap(beatmap).replayPath(replayPath).replayMode(replayMode).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).name(name).build());
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param options Create an autopilot/replay cursor on a 3D layer as one node of sprite children.
+     *
+     * @return Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayCursor3d(Layer3dAutopilotCursorCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node3d) createValueClient("Node3d", api.createGameplayCursor3d(new Layer3dAutopilotCursorCreateRequest()
+            .beatmap(options.beatmap)
+            .directory(options.directory)
+            .gameplay(options.gameplay)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .mods(options.mods)
+            .name(options.name)
+            .replayMode(options.replayMode)
+            .replayPath(options.replayPath)
+            .skinPath(options.skinPath)));
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @return Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayHitobjects3d() throws ApiException {
+        return createGameplayHitobjects3d(Layer3dHitobjectsCreateOptions.builder().build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @return Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayHitobjects3d(Beatmap beatmap) throws ApiException {
+        return createGameplayHitobjects3d(Layer3dHitobjectsCreateOptions.builder().beatmap(beatmap).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @return Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayHitobjects3d(Beatmap beatmap, GameplayOptions gameplay) throws ApiException {
+        return createGameplayHitobjects3d(Layer3dHitobjectsCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @return Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayHitobjects3d(Beatmap beatmap, GameplayOptions gameplay, List<String> mods) throws ApiException {
+        return createGameplayHitobjects3d(Layer3dHitobjectsCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @return Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayHitobjects3d(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath) throws ApiException {
+        return createGameplayHitobjects3d(Layer3dHitobjectsCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @return Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayHitobjects3d(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath, String directory) throws ApiException {
+        return createGameplayHitobjects3d(Layer3dHitobjectsCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @return Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayHitobjects3d(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath, String directory, String name) throws ApiException {
+        return createGameplayHitobjects3d(Layer3dHitobjectsCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).name(name).build());
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param options Create the beatmap's hit objects on a 3D layer as one node of sprite children.
+     *
+     * @return Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplayHitobjects3d(Layer3dHitobjectsCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node3d) createValueClient("Node3d", api.createGameplayHitobjects3d(new Layer3dHitobjectsCreateRequest()
+            .beatmap(options.beatmap)
+            .directory(options.directory)
+            .gameplay(options.gameplay)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .mods(options.mods)
+            .name(options.name)
+            .skinPath(options.skinPath)));
+    }
+
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @return Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplaySpinners3d() throws ApiException {
+        return createGameplaySpinners3d(Layer3dSpinnerCreateOptions.builder().build());
+    }
+
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @return Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplaySpinners3d(Beatmap beatmap) throws ApiException {
+        return createGameplaySpinners3d(Layer3dSpinnerCreateOptions.builder().beatmap(beatmap).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @return Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplaySpinners3d(Beatmap beatmap, GameplayOptions gameplay) throws ApiException {
+        return createGameplaySpinners3d(Layer3dSpinnerCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @return Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplaySpinners3d(Beatmap beatmap, GameplayOptions gameplay, List<String> mods) throws ApiException {
+        return createGameplaySpinners3d(Layer3dSpinnerCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @return Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplaySpinners3d(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath) throws ApiException {
+        return createGameplaySpinners3d(Layer3dSpinnerCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @return Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplaySpinners3d(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath, String directory) throws ApiException {
+        return createGameplaySpinners3d(Layer3dSpinnerCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @return Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplaySpinners3d(Beatmap beatmap, GameplayOptions gameplay, List<String> mods, String skinPath, String directory, String name) throws ApiException {
+        return createGameplaySpinners3d(Layer3dSpinnerCreateOptions.builder().beatmap(beatmap).gameplay(gameplay).mods(mods).skinPath(skinPath).directory(directory).name(name).build());
+    }
+
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param options Create the beatmap's spinners on a 3D layer as one node of sprite children.
+     *
+     * @return Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createGameplaySpinners3d(Layer3dSpinnerCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node3d) createValueClient("Node3d", api.createGameplaySpinners3d(new Layer3dSpinnerCreateRequest()
+            .beatmap(options.beatmap)
+            .directory(options.directory)
+            .gameplay(options.gameplay)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .mods(options.mods)
+            .name(options.name)
+            .skinPath(options.skinPath)));
     }
 
     /**

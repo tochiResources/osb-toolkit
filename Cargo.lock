@@ -876,6 +876,7 @@ dependencies = [
  "osb-ae",
  "osb-api",
  "osb-core",
+ "osb-gameplay",
  "osb-image",
  "osb-image-gen",
  "osb-media",

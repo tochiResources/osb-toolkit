@@ -109,6 +109,75 @@ public:
     /// Create a 2D animation on the layer; the layer is assigned from this layer.
     Animation2d create_animation(std::string texture_path, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name, Layer2dSpriteCreateOptions positional_options);
 
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_cursor2d(const Layer2dAutopilotCursorCreateOptions& options);
+
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int> = 0> Node2d create_gameplay_cursor2d(T&& value);
+
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_cursor2d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path);
+
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_cursor2d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode);
+
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_cursor2d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay);
+
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_cursor2d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods);
+
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_cursor2d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path);
+
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_cursor2d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory);
+
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_cursor2d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_hitobjects2d(const Layer2dHitobjectsCreateOptions& options);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int> = 0> Node2d create_gameplay_hitobjects2d(T&& value);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_hitobjects2d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_hitobjects2d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_hitobjects2d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_hitobjects2d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_hitobjects2d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name);
+
+    /// Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_spinners2d(const Layer2dSpinnerCreateOptions& options);
+
+    /// Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int> = 0> Node2d create_gameplay_spinners2d(T&& value);
+
+    /// Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_spinners2d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay);
+
+    /// Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_spinners2d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods);
+
+    /// Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_spinners2d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path);
+
+    /// Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_spinners2d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory);
+
+    /// Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node2d create_gameplay_spinners2d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name);
+
     /// Create a 2D line on the layer; the layer is assigned from this layer.
     Line2d create_line(const Layer2dLineCreateOptions& options);
 
@@ -263,6 +332,75 @@ public:
 
     /// Create a 3D animation on the layer; the layer is assigned from this layer.
     Animation3d create_animation(std::string texture_path, std::optional<int> origin, std::optional<std::string> name, Layer3dSpriteCreateOptions positional_options);
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_cursor3d(const Layer3dAutopilotCursorCreateOptions& options);
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int> = 0> Node3d create_gameplay_cursor3d(T&& value);
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path);
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode);
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay);
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods);
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path);
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory);
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_hitobjects3d(const Layer3dHitobjectsCreateOptions& options);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int> = 0> Node3d create_gameplay_hitobjects3d(T&& value);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_hitobjects3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_hitobjects3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_hitobjects3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_hitobjects3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_hitobjects3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name);
+
+    /// Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_spinners3d(const Layer3dSpinnerCreateOptions& options);
+
+    /// Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int> = 0> Node3d create_gameplay_spinners3d(T&& value);
+
+    /// Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_spinners3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay);
+
+    /// Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_spinners3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods);
+
+    /// Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_spinners3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path);
+
+    /// Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_spinners3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory);
+
+    /// Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    Node3d create_gameplay_spinners3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name);
 
     /// Create a 3D line on the layer; the layer is assigned from this layer.
     Line3d create_line(const Layer3dLineCreateOptions& options);
@@ -2985,6 +3123,75 @@ public:
 
     /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     Animation create_animation(std::string path, int frames, double frame_delay, sdk::OsbLoopType loop_type, sdk::OsbOrigin origin, sdk::Vector2 position, std::string layer);
+
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    Group create_gameplay_cursor(const LayerAutopilotCursorCreateOptions& options);
+
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int> = 0> Group create_gameplay_cursor(T&& value);
+
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    Group create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path);
+
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    Group create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode);
+
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    Group create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay);
+
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    Group create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods);
+
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    Group create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path);
+
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    Group create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory);
+
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    Group create_gameplay_cursor(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_hitobjects(const LayerHitobjectsCreateOptions& options);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int> = 0> Group create_gameplay_hitobjects(T&& value);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_hitobjects(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_hitobjects(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_hitobjects(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_hitobjects(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory);
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_hitobjects(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name);
+
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_spinners(const LayerSpinnerCreateOptions& options);
+
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int> = 0> Group create_gameplay_spinners(T&& value);
+
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_spinners(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay);
+
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_spinners(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods);
+
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_spinners(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path);
+
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_spinners(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory);
+
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    Group create_gameplay_spinners(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name);
 
     /// Create a nested child group under this layer or group and return its handle.
     Group create_group();

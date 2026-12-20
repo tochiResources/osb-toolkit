@@ -105,6 +105,111 @@ func (c *layerBase) CreateAnimation(ctx context.Context, options osbClient.Creat
 	return newAnimationFromSession(c.session, handle.Layer, handle.Sprite, false), resp, nil
 }
 
+// CreateGameplayCursor: Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+//
+// ctx: The request context.
+// options: Create an autopilot/replay cursor on a layer.
+//
+// returns: The group holding the cursor's sprites and commands
+func (c *layerBase) CreateGameplayCursor(ctx context.Context, options osbClient.LayerAutopilotCursorCreateOptions) (*Group, *http.Response, error) {
+	body := osb.NewLayerAutopilotCursorCreateRequest(c.handle)
+	if options.Beatmap != nil {
+		body.SetBeatmap(*options.Beatmap)
+	}
+	if options.Directory != nil {
+		body.SetDirectory(*options.Directory)
+	}
+	if options.Gameplay != nil {
+		body.SetGameplay(*options.Gameplay)
+	}
+	if options.Mods != nil {
+		body.SetMods(options.Mods)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.ReplayMode != nil {
+		body.SetReplayMode(*options.ReplayMode)
+	}
+	if options.ReplayPath != nil {
+		body.SetReplayPath(*options.ReplayPath)
+	}
+	if options.SkinPath != nil {
+		body.SetSkinPath(*options.SkinPath)
+	}
+	handle, resp, err := c.api.CreateGameplayCursor(ctx).LayerAutopilotCursorCreateRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newGroupFromSession(c.session, handle.Layer, false), resp, nil
+}
+
+// CreateGameplayHitobjects: Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+//
+// ctx: The request context.
+// options: Create the beatmap's hit objects (circles, sliders and spinners) on a layer.
+//
+// returns: The group holding the gameplay's sprites and commands
+func (c *layerBase) CreateGameplayHitobjects(ctx context.Context, options osbClient.LayerHitobjectsCreateOptions) (*Group, *http.Response, error) {
+	body := osb.NewLayerHitobjectsCreateRequest(c.handle)
+	if options.Beatmap != nil {
+		body.SetBeatmap(*options.Beatmap)
+	}
+	if options.Directory != nil {
+		body.SetDirectory(*options.Directory)
+	}
+	if options.Gameplay != nil {
+		body.SetGameplay(*options.Gameplay)
+	}
+	if options.Mods != nil {
+		body.SetMods(options.Mods)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.SkinPath != nil {
+		body.SetSkinPath(*options.SkinPath)
+	}
+	handle, resp, err := c.api.CreateGameplayHitobjects(ctx).LayerHitobjectsCreateRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newGroupFromSession(c.session, handle.Layer, false), resp, nil
+}
+
+// CreateGameplaySpinners: Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+//
+// ctx: The request context.
+// options: Create the beatmap's spinners on a layer.
+//
+// returns: The group holding the spinner sprites and commands
+func (c *layerBase) CreateGameplaySpinners(ctx context.Context, options osbClient.LayerSpinnerCreateOptions) (*Group, *http.Response, error) {
+	body := osb.NewLayerSpinnerCreateRequest(c.handle)
+	if options.Beatmap != nil {
+		body.SetBeatmap(*options.Beatmap)
+	}
+	if options.Directory != nil {
+		body.SetDirectory(*options.Directory)
+	}
+	if options.Gameplay != nil {
+		body.SetGameplay(*options.Gameplay)
+	}
+	if options.Mods != nil {
+		body.SetMods(options.Mods)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.SkinPath != nil {
+		body.SetSkinPath(*options.SkinPath)
+	}
+	handle, resp, err := c.api.CreateGameplaySpinners(ctx).LayerSpinnerCreateRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newGroupFromSession(c.session, handle.Layer, false), resp, nil
+}
+
 // CreateGroup: Create a nested child group under this layer or group and return its handle.
 //
 // ctx: The request context.

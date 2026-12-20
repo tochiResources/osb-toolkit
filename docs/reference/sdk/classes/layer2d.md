@@ -7,19 +7,22 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
-| Method                              | Summary                                                                                                                                                                                                                                   |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [createAnimation](#createAnimation) | Create a 2D animation on the layer; the layer is assigned from this layer.                                                                                                                                                                |
-| [createLine](#createLine)           | Create a 2D line on the layer; the layer is assigned from this layer.                                                                                                                                                                     |
-| [createMesh](#createMesh)           | Create a 2D mesh on the layer; the layer is assigned from this layer.                                                                                                                                                                     |
-| [createSprite](#createSprite)       | Create a 2D sprite on the layer; the layer is assigned from this layer.                                                                                                                                                                   |
-| [createText](#createText)           | Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units. |
-| [createTriangle](#createTriangle)   | Create a 2D triangle on the layer; the layer is assigned from this layer.                                                                                                                                                                 |
-| [getAnimation](#getAnimation)       | Look up a 2D animation created on the layer by index or name.                                                                                                                                                                             |
-| [getLine](#getLine)                 | Look up a 2D line created on the layer by index or name.                                                                                                                                                                                  |
-| [getMesh](#getMesh)                 | Look up a 2D mesh created on the layer by index or name.                                                                                                                                                                                  |
-| [getSprite](#getSprite)             | Look up a 2D sprite created on the layer by index or name.                                                                                                                                                                                |
-| [getTriangle](#getTriangle)         | Look up a 2D triangle created on the layer by index or name.                                                                                                                                                                              |
+| Method                                                    | Summary                                                                                                                                                                                                                                   |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [createAnimation](#createAnimation)                       | Create a 2D animation on the layer; the layer is assigned from this layer.                                                                                                                                                                |
+| [createGameplayCursor2d](#createGameplayCursor2d)         | Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.                                     |
+| [createGameplayHitobjects2d](#createGameplayHitobjects2d) | Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.                            |
+| [createGameplaySpinners2d](#createGameplaySpinners2d)     | Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.                                                                |
+| [createLine](#createLine)                                 | Create a 2D line on the layer; the layer is assigned from this layer.                                                                                                                                                                     |
+| [createMesh](#createMesh)                                 | Create a 2D mesh on the layer; the layer is assigned from this layer.                                                                                                                                                                     |
+| [createSprite](#createSprite)                             | Create a 2D sprite on the layer; the layer is assigned from this layer.                                                                                                                                                                   |
+| [createText](#createText)                                 | Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units. |
+| [createTriangle](#createTriangle)                         | Create a 2D triangle on the layer; the layer is assigned from this layer.                                                                                                                                                                 |
+| [getAnimation](#getAnimation)                             | Look up a 2D animation created on the layer by index or name.                                                                                                                                                                             |
+| [getLine](#getLine)                                       | Look up a 2D line created on the layer by index or name.                                                                                                                                                                                  |
+| [getMesh](#getMesh)                                       | Look up a 2D mesh created on the layer by index or name.                                                                                                                                                                                  |
+| [getSprite](#getSprite)                                   | Look up a 2D sprite created on the layer by index or name.                                                                                                                                                                                |
+| [getTriangle](#getTriangle)                               | Look up a 2D triangle created on the layer by index or name.                                                                                                                                                                              |
 
 ## createAnimation {#createAnimation}
 
@@ -73,6 +76,270 @@ auto result = layer2d.create_animation(texture_path, origin, name, options);
 :::
 
 **Returns** [Object2d](/reference/sdk/models/o#Object2d): Create a 2D animation on the layer; the layer is assigned from this layer.
+
+## createGameplayCursor2d {#createGameplayCursor2d}
+
+Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await layer2d.createGameplayCursor2d();
+const result = await layer2d.createGameplayCursor2d(beatmap);
+const result = await layer2d.createGameplayCursor2d(beatmap, replayPath);
+const result = await layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode);
+const result = await layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode, gameplay);
+const result = await layer2d.createGameplayCursor2d(
+  beatmap,
+  replayPath,
+  replayMode,
+  gameplay,
+  mods
+);
+const result = await layer2d.createGameplayCursor2d(
+  beatmap,
+  replayPath,
+  replayMode,
+  gameplay,
+  mods,
+  skinPath
+);
+const result = await layer2d.createGameplayCursor2d(
+  beatmap,
+  replayPath,
+  replayMode,
+  gameplay,
+  mods,
+  skinPath,
+  directory
+);
+const result = await layer2d.createGameplayCursor2d(
+  beatmap,
+  replayPath,
+  replayMode,
+  gameplay,
+  mods,
+  skinPath,
+  directory,
+  name
+);
+```
+
+```csharp [C#]
+var result = layer2d.CreateGameplayCursor2d();
+var result = layer2d.CreateGameplayCursor2d(beatmap);
+var result = layer2d.CreateGameplayCursor2d(beatmap, replayPath);
+var result = layer2d.CreateGameplayCursor2d(beatmap, replayPath, replayMode);
+var result = layer2d.CreateGameplayCursor2d(beatmap, replayPath, replayMode, gameplay);
+var result = layer2d.CreateGameplayCursor2d(beatmap, replayPath, replayMode, gameplay, mods);
+var result = layer2d.CreateGameplayCursor2d(beatmap, replayPath, replayMode, gameplay, mods, skinPath);
+var result = layer2d.CreateGameplayCursor2d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory);
+var result = layer2d.CreateGameplayCursor2d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory, name);
+```
+
+```java [Java]
+var result = layer2d.createGameplayCursor2d();
+var result = layer2d.createGameplayCursor2d(beatmap);
+var result = layer2d.createGameplayCursor2d(beatmap, replayPath);
+var result = layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode);
+var result = layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode, gameplay);
+var result = layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode, gameplay, mods);
+var result = layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode, gameplay, mods, skinPath);
+var result = layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory);
+var result = layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory, name);
+```
+
+```python [Python]
+result = layer2d.create_gameplay_cursor2d()
+result = layer2d.create_gameplay_cursor2d(beatmap)
+result = layer2d.create_gameplay_cursor2d(beatmap, replayPath)
+result = layer2d.create_gameplay_cursor2d(beatmap, replayPath, replayMode)
+result = layer2d.create_gameplay_cursor2d(beatmap, replayPath, replayMode, gameplay)
+result = layer2d.create_gameplay_cursor2d(beatmap, replayPath, replayMode, gameplay, mods)
+result = layer2d.create_gameplay_cursor2d(beatmap, replayPath, replayMode, gameplay, mods, skinPath)
+result = layer2d.create_gameplay_cursor2d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory)
+result = layer2d.create_gameplay_cursor2d(beatmap, replayPath, replayMode, gameplay, mods, skinPath, directory, name)
+```
+
+```go [Go]
+result, _, err := layer2d.CreateGameplayCursor2d(ctx, options.Layer2dAutopilotCursorCreateOptions{})
+```
+
+```rust [Rust]
+let result = layer2d.create_gameplay_cursor2d(Layer2dAutopilotCursorCreateOptions::default())?;
+```
+
+```cpp [C++]
+auto result = layer2d.create_gameplay_cursor2d();
+auto result = layer2d.create_gameplay_cursor2d(beatmap);
+auto result = layer2d.create_gameplay_cursor2d(beatmap, replay_path);
+auto result = layer2d.create_gameplay_cursor2d(beatmap, replay_path, replay_mode);
+auto result = layer2d.create_gameplay_cursor2d(beatmap, replay_path, replay_mode, gameplay);
+auto result = layer2d.create_gameplay_cursor2d(beatmap, replay_path, replay_mode, gameplay, mods);
+auto result = layer2d.create_gameplay_cursor2d(beatmap, replay_path, replay_mode, gameplay, mods, skin_path);
+auto result = layer2d.create_gameplay_cursor2d(beatmap, replay_path, replay_mode, gameplay, mods, skin_path, directory);
+auto result = layer2d.create_gameplay_cursor2d(beatmap, replay_path, replay_mode, gameplay, mods, skin_path, directory, name);
+```
+
+:::
+
+**Returns** [Node2d](/reference/sdk/models/n#Node2d): Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+## createGameplayHitobjects2d {#createGameplayHitobjects2d}
+
+Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await layer2d.createGameplayHitobjects2d();
+const result = await layer2d.createGameplayHitobjects2d(beatmap);
+const result = await layer2d.createGameplayHitobjects2d(beatmap, gameplay);
+const result = await layer2d.createGameplayHitobjects2d(beatmap, gameplay, mods);
+const result = await layer2d.createGameplayHitobjects2d(beatmap, gameplay, mods, skinPath);
+const result = await layer2d.createGameplayHitobjects2d(
+  beatmap,
+  gameplay,
+  mods,
+  skinPath,
+  directory
+);
+const result = await layer2d.createGameplayHitobjects2d(
+  beatmap,
+  gameplay,
+  mods,
+  skinPath,
+  directory,
+  name
+);
+```
+
+```csharp [C#]
+var result = layer2d.CreateGameplayHitobjects2d();
+var result = layer2d.CreateGameplayHitobjects2d(beatmap);
+var result = layer2d.CreateGameplayHitobjects2d(beatmap, gameplay);
+var result = layer2d.CreateGameplayHitobjects2d(beatmap, gameplay, mods);
+var result = layer2d.CreateGameplayHitobjects2d(beatmap, gameplay, mods, skinPath);
+var result = layer2d.CreateGameplayHitobjects2d(beatmap, gameplay, mods, skinPath, directory);
+var result = layer2d.CreateGameplayHitobjects2d(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```java [Java]
+var result = layer2d.createGameplayHitobjects2d();
+var result = layer2d.createGameplayHitobjects2d(beatmap);
+var result = layer2d.createGameplayHitobjects2d(beatmap, gameplay);
+var result = layer2d.createGameplayHitobjects2d(beatmap, gameplay, mods);
+var result = layer2d.createGameplayHitobjects2d(beatmap, gameplay, mods, skinPath);
+var result = layer2d.createGameplayHitobjects2d(beatmap, gameplay, mods, skinPath, directory);
+var result = layer2d.createGameplayHitobjects2d(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```python [Python]
+result = layer2d.create_gameplay_hitobjects2d()
+result = layer2d.create_gameplay_hitobjects2d(beatmap)
+result = layer2d.create_gameplay_hitobjects2d(beatmap, gameplay)
+result = layer2d.create_gameplay_hitobjects2d(beatmap, gameplay, mods)
+result = layer2d.create_gameplay_hitobjects2d(beatmap, gameplay, mods, skinPath)
+result = layer2d.create_gameplay_hitobjects2d(beatmap, gameplay, mods, skinPath, directory)
+result = layer2d.create_gameplay_hitobjects2d(beatmap, gameplay, mods, skinPath, directory, name)
+```
+
+```go [Go]
+result, _, err := layer2d.CreateGameplayHitobjects2d(ctx, options.Layer2dHitobjectsCreateOptions{})
+```
+
+```rust [Rust]
+let result = layer2d.create_gameplay_hitobjects2d(Layer2dHitobjectsCreateOptions::default())?;
+```
+
+```cpp [C++]
+auto result = layer2d.create_gameplay_hitobjects2d();
+auto result = layer2d.create_gameplay_hitobjects2d(beatmap);
+auto result = layer2d.create_gameplay_hitobjects2d(beatmap, gameplay);
+auto result = layer2d.create_gameplay_hitobjects2d(beatmap, gameplay, mods);
+auto result = layer2d.create_gameplay_hitobjects2d(beatmap, gameplay, mods, skin_path);
+auto result = layer2d.create_gameplay_hitobjects2d(beatmap, gameplay, mods, skin_path, directory);
+auto result = layer2d.create_gameplay_hitobjects2d(beatmap, gameplay, mods, skin_path, directory, name);
+```
+
+:::
+
+**Returns** [Node2d](/reference/sdk/models/n#Node2d): Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+## createGameplaySpinners2d {#createGameplaySpinners2d}
+
+Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await layer2d.createGameplaySpinners2d();
+const result = await layer2d.createGameplaySpinners2d(beatmap);
+const result = await layer2d.createGameplaySpinners2d(beatmap, gameplay);
+const result = await layer2d.createGameplaySpinners2d(beatmap, gameplay, mods);
+const result = await layer2d.createGameplaySpinners2d(beatmap, gameplay, mods, skinPath);
+const result = await layer2d.createGameplaySpinners2d(beatmap, gameplay, mods, skinPath, directory);
+const result = await layer2d.createGameplaySpinners2d(
+  beatmap,
+  gameplay,
+  mods,
+  skinPath,
+  directory,
+  name
+);
+```
+
+```csharp [C#]
+var result = layer2d.CreateGameplaySpinners2d();
+var result = layer2d.CreateGameplaySpinners2d(beatmap);
+var result = layer2d.CreateGameplaySpinners2d(beatmap, gameplay);
+var result = layer2d.CreateGameplaySpinners2d(beatmap, gameplay, mods);
+var result = layer2d.CreateGameplaySpinners2d(beatmap, gameplay, mods, skinPath);
+var result = layer2d.CreateGameplaySpinners2d(beatmap, gameplay, mods, skinPath, directory);
+var result = layer2d.CreateGameplaySpinners2d(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```java [Java]
+var result = layer2d.createGameplaySpinners2d();
+var result = layer2d.createGameplaySpinners2d(beatmap);
+var result = layer2d.createGameplaySpinners2d(beatmap, gameplay);
+var result = layer2d.createGameplaySpinners2d(beatmap, gameplay, mods);
+var result = layer2d.createGameplaySpinners2d(beatmap, gameplay, mods, skinPath);
+var result = layer2d.createGameplaySpinners2d(beatmap, gameplay, mods, skinPath, directory);
+var result = layer2d.createGameplaySpinners2d(beatmap, gameplay, mods, skinPath, directory, name);
+```
+
+```python [Python]
+result = layer2d.create_gameplay_spinners2d()
+result = layer2d.create_gameplay_spinners2d(beatmap)
+result = layer2d.create_gameplay_spinners2d(beatmap, gameplay)
+result = layer2d.create_gameplay_spinners2d(beatmap, gameplay, mods)
+result = layer2d.create_gameplay_spinners2d(beatmap, gameplay, mods, skinPath)
+result = layer2d.create_gameplay_spinners2d(beatmap, gameplay, mods, skinPath, directory)
+result = layer2d.create_gameplay_spinners2d(beatmap, gameplay, mods, skinPath, directory, name)
+```
+
+```go [Go]
+result, _, err := layer2d.CreateGameplaySpinners2d(ctx, options.Layer2dSpinnerCreateOptions{})
+```
+
+```rust [Rust]
+let result = layer2d.create_gameplay_spinners2d(Layer2dSpinnerCreateOptions::default())?;
+```
+
+```cpp [C++]
+auto result = layer2d.create_gameplay_spinners2d();
+auto result = layer2d.create_gameplay_spinners2d(beatmap);
+auto result = layer2d.create_gameplay_spinners2d(beatmap, gameplay);
+auto result = layer2d.create_gameplay_spinners2d(beatmap, gameplay, mods);
+auto result = layer2d.create_gameplay_spinners2d(beatmap, gameplay, mods, skin_path);
+auto result = layer2d.create_gameplay_spinners2d(beatmap, gameplay, mods, skin_path, directory);
+auto result = layer2d.create_gameplay_spinners2d(beatmap, gameplay, mods, skin_path, directory, name);
+```
+
+:::
+
+**Returns** [Node2d](/reference/sdk/models/n#Node2d): Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
 
 ## createLine {#createLine}
 

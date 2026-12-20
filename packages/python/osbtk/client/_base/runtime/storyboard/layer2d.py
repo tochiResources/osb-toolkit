@@ -3,21 +3,27 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.layer2d_api import Layer2dAPI
+from osbtk.models.beatmap.beatmap import Beatmap
+from osbtk.models.media.gameplay_options import GameplayOptions
 from osbtk.models.storyboard.layer2d import Layer2d as Layer2dModel
+from osbtk.models.api.text.layer2d_autopilot_cursor_create_request import Layer2dAutopilotCursorCreateRequest
+from osbtk.models.api.text.layer2d_hitobjects_create_request import Layer2dHitobjectsCreateRequest
 from osbtk.models.api.storyboard.layer2d_line_create_request import Layer2dLineCreateRequest
 from osbtk.models.api.storyboard.layer2d_mesh_create_request import Layer2dMeshCreateRequest
 from osbtk.models.api.storyboard.layer2d_object_request import Layer2dObjectRequest
+from osbtk.models.api.text.layer2d_spinner_create_request import Layer2dSpinnerCreateRequest
 from osbtk.models.api.storyboard.layer2d_sprite_create_request import Layer2dSpriteCreateRequest
 from osbtk.models.api.text.layer2d_text_create_request import Layer2dTextCreateRequest
 from osbtk.models.api.storyboard.layer2d_triangle_create_request import Layer2dTriangleCreateRequest
 from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.core.osb_origin import OsbOrigin
+from osbtk.models.media.replay_mode import ReplayMode
 from osbtk.models.text.text_style import TextStyle
 from osbtk.models.text.text_unit import TextUnit
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import Layer2dLineCreateOptions, Layer2dMeshCreateOptions, Layer2dObjectOptions, Layer2dSpriteCreateOptions, Layer2dTextCreateOptions, Layer2dTriangleCreateOptions, to_kwargs
+from osbtk.client.options import Layer2dAutopilotCursorCreateOptions, Layer2dHitobjectsCreateOptions, Layer2dLineCreateOptions, Layer2dMeshCreateOptions, Layer2dObjectOptions, Layer2dSpinnerCreateOptions, Layer2dSpriteCreateOptions, Layer2dTextCreateOptions, Layer2dTriangleCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -148,6 +154,394 @@ class Layer2d(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], Layer2dSpriteCreateOptions) else Layer2dSpriteCreateOptions(*args, **kwargs)
         return self._create_value_client("Animation2d", Layer2dAPI(self._configuration).create_animation(Layer2dSpriteCreateRequest(**to_kwargs(options), layer=self._bind_value(Layer2dModel, self._value))))
+
+    @overload
+    def create_gameplay_cursor2d(self) -> Node2d:
+        """Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+        Returns:
+            Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor2d(self, beatmap: Optional[Beatmap]) -> Node2d:
+        """Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+
+        Returns:
+            Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor2d(self, beatmap: Optional[Beatmap], replayPath: Optional[str]) -> Node2d:
+        """Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+
+        Returns:
+            Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor2d(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode]) -> Node2d:
+        """Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+
+        Returns:
+            Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor2d(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode], gameplay: Optional[GameplayOptions]) -> Node2d:
+        """Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+
+        Returns:
+            Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor2d(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode], gameplay: Optional[GameplayOptions], mods: Optional[List[str]]) -> Node2d:
+        """Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+
+        Returns:
+            Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor2d(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str]) -> Node2d:
+        """Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+
+        Returns:
+            Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor2d(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str]) -> Node2d:
+        """Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+
+        Returns:
+            Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor2d(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str], name: Optional[str]) -> Node2d:
+        """Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+            name: An optional group/node label for `Layer2d`/`Layer3d` operations.
+
+        Returns:
+            Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor2d(self, options: Layer2dAutopilotCursorCreateOptions) -> Node2d:
+        """Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            options: Create an autopilot/replay cursor on a 2D layer as one node of sprite children.
+
+        Returns:
+            Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    def create_gameplay_cursor2d(self, *args: object, **kwargs: object) -> Node2d:
+        """Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+        Returns:
+            Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        options = args[0] if args and isinstance(args[0], Layer2dAutopilotCursorCreateOptions) else Layer2dAutopilotCursorCreateOptions(*args, **kwargs)
+        return self._create_value_client("Node2d", Layer2dAPI(self._configuration).create_gameplay_cursor2d(Layer2dAutopilotCursorCreateRequest(**to_kwargs(options), layer=self._bind_value(Layer2dModel, self._value))))
+
+    @overload
+    def create_gameplay_hitobjects2d(self) -> Node2d:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Returns:
+            Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects2d(self, beatmap: Optional[Beatmap]) -> Node2d:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+
+        Returns:
+            Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects2d(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions]) -> Node2d:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+
+        Returns:
+            Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects2d(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]]) -> Node2d:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+
+        Returns:
+            Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects2d(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str]) -> Node2d:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+
+        Returns:
+            Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects2d(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str]) -> Node2d:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+
+        Returns:
+            Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects2d(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str], name: Optional[str]) -> Node2d:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+            name: An optional group/node label for `Layer2d`/`Layer3d` operations.
+
+        Returns:
+            Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects2d(self, options: Layer2dHitobjectsCreateOptions) -> Node2d:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            options: Create the beatmap's hit objects on a 2D layer as one node of sprite children.
+
+        Returns:
+            Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    def create_gameplay_hitobjects2d(self, *args: object, **kwargs: object) -> Node2d:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Returns:
+            Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        options = args[0] if args and isinstance(args[0], Layer2dHitobjectsCreateOptions) else Layer2dHitobjectsCreateOptions(*args, **kwargs)
+        return self._create_value_client("Node2d", Layer2dAPI(self._configuration).create_gameplay_hitobjects2d(Layer2dHitobjectsCreateRequest(**to_kwargs(options), layer=self._bind_value(Layer2dModel, self._value))))
+
+    @overload
+    def create_gameplay_spinners2d(self) -> Node2d:
+        """Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Returns:
+            Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners2d(self, beatmap: Optional[Beatmap]) -> Node2d:
+        """Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+
+        Returns:
+            Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners2d(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions]) -> Node2d:
+        """Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+
+        Returns:
+            Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners2d(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]]) -> Node2d:
+        """Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+
+        Returns:
+            Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners2d(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str]) -> Node2d:
+        """Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+
+        Returns:
+            Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners2d(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str]) -> Node2d:
+        """Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+
+        Returns:
+            Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners2d(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str], name: Optional[str]) -> Node2d:
+        """Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+            name: An optional group/node label for `Layer2d`/`Layer3d` operations.
+
+        Returns:
+            Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners2d(self, options: Layer2dSpinnerCreateOptions) -> Node2d:
+        """Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Args:
+            options: Create the beatmap's spinners on a 2D layer as one node of sprite children.
+
+        Returns:
+            Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        ...
+
+    def create_gameplay_spinners2d(self, *args: object, **kwargs: object) -> Node2d:
+        """Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+        Returns:
+            Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+        """
+        options = args[0] if args and isinstance(args[0], Layer2dSpinnerCreateOptions) else Layer2dSpinnerCreateOptions(*args, **kwargs)
+        return self._create_value_client("Node2d", Layer2dAPI(self._configuration).create_gameplay_spinners2d(Layer2dSpinnerCreateRequest(**to_kwargs(options), layer=self._bind_value(Layer2dModel, self._value))))
 
     @overload
     def create_line(self, texturePath: str) -> Line2d:

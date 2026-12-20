@@ -39,6 +39,199 @@ inline Animation3d Layer3dBase::create_animation(std::string texture_path, std::
     return Layer3dBase::create_animation(positional_options);
 }
 
+inline Node3d Layer3dBase::create_gameplay_cursor3d(const Layer3dAutopilotCursorCreateOptions& options) {
+    Json response = detail::call(*library_, "Layer3d.createGameplayCursor3d", detail::merge_json("{\"layer\":" + detail::encode_json(value_) + "}", request_json(options)));
+            return Node3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int>> inline Node3d Layer3dBase::create_gameplay_cursor3d(T&& value) {
+    Layer3dAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return Layer3dBase::create_gameplay_cursor3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path) {
+    Layer3dAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    return Layer3dBase::create_gameplay_cursor3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode) {
+    Layer3dAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    return Layer3dBase::create_gameplay_cursor3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay) {
+    Layer3dAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    positional_options.gameplay = gameplay;
+    return Layer3dBase::create_gameplay_cursor3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods) {
+    Layer3dAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    return Layer3dBase::create_gameplay_cursor3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path) {
+    Layer3dAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    return Layer3dBase::create_gameplay_cursor3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory) {
+    Layer3dAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    return Layer3dBase::create_gameplay_cursor3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_cursor3d(std::optional<BeatmapModel> beatmap, std::optional<std::string> replay_path, std::optional<std::string> replay_mode, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name) {
+    Layer3dAutopilotCursorCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.replay_path = replay_path;
+    positional_options.replay_mode = replay_mode;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    positional_options.name = name;
+    return Layer3dBase::create_gameplay_cursor3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_hitobjects3d(const Layer3dHitobjectsCreateOptions& options) {
+    Json response = detail::call(*library_, "Layer3d.createGameplayHitobjects3d", detail::merge_json("{\"layer\":" + detail::encode_json(value_) + "}", request_json(options)));
+            return Node3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int>> inline Node3d Layer3dBase::create_gameplay_hitobjects3d(T&& value) {
+    Layer3dHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return Layer3dBase::create_gameplay_hitobjects3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_hitobjects3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay) {
+    Layer3dHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    return Layer3dBase::create_gameplay_hitobjects3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_hitobjects3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods) {
+    Layer3dHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    return Layer3dBase::create_gameplay_hitobjects3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_hitobjects3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path) {
+    Layer3dHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    return Layer3dBase::create_gameplay_hitobjects3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_hitobjects3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory) {
+    Layer3dHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    return Layer3dBase::create_gameplay_hitobjects3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_hitobjects3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name) {
+    Layer3dHitobjectsCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    positional_options.name = name;
+    return Layer3dBase::create_gameplay_hitobjects3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_spinners3d(const Layer3dSpinnerCreateOptions& options) {
+    Json response = detail::call(*library_, "Layer3d.createGameplaySpinners3d", detail::merge_json("{\"layer\":" + detail::encode_json(value_) + "}", request_json(options)));
+            return Node3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BeatmapModel>, T>, int>> inline Node3d Layer3dBase::create_gameplay_spinners3d(T&& value) {
+    Layer3dSpinnerCreateOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return Layer3dBase::create_gameplay_spinners3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_spinners3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay) {
+    Layer3dSpinnerCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    return Layer3dBase::create_gameplay_spinners3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_spinners3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods) {
+    Layer3dSpinnerCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    return Layer3dBase::create_gameplay_spinners3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_spinners3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path) {
+    Layer3dSpinnerCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    return Layer3dBase::create_gameplay_spinners3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_spinners3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory) {
+    Layer3dSpinnerCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    return Layer3dBase::create_gameplay_spinners3d(positional_options);
+}
+
+inline Node3d Layer3dBase::create_gameplay_spinners3d(std::optional<BeatmapModel> beatmap, std::optional<GameplayOptions> gameplay, std::optional<std::vector<std::string>> mods, std::optional<std::string> skin_path, std::optional<std::string> directory, std::optional<std::string> name) {
+    Layer3dSpinnerCreateOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.gameplay = gameplay;
+    positional_options.mods = mods;
+    positional_options.skin_path = skin_path;
+    positional_options.directory = directory;
+    positional_options.name = name;
+    return Layer3dBase::create_gameplay_spinners3d(positional_options);
+}
+
 inline Line3d Layer3dBase::create_line(const Layer3dLineCreateOptions& options) {
     Json response = detail::call(*library_, "Layer3d.createLine", detail::merge_json("{\"layer\":" + detail::encode_json(value_) + "}", request_json(options)));
             return Line3d(response, *library_);

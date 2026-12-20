@@ -120,6 +120,8 @@ export interface StoryboardVideoExportRequest {
   mapsetPath?: string | null;
   storyboardDim?: number | null;
   gameplay?: GameplayOptionsRequest | null;
+  mods?: string[] | null;
+  replayMode?: string | null;
   thumbnailPath?: string | null;
   thumbnailTime?: number | null;
   embedThumbnail?: boolean | null;

@@ -12,6 +12,7 @@ pub mod conventions;
 pub mod curve;
 pub mod diagnostics;
 pub mod enums;
+pub mod gameplay;
 pub mod helper;
 pub mod image;
 pub mod image_gen;
@@ -61,6 +62,7 @@ pub use enums::{
     OsbEasing, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, PixelFormat, SliderCurveType,
     VideoCodec, VideoPreset,
 };
+pub use gameplay::*;
 pub use helper::*;
 pub use image::{
     ImageBevel, ImageColor, ImageCrop, ImageDropShadow, ImageGlow, ImageGradientMap, ImageInfo,

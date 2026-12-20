@@ -132,6 +132,339 @@ func (a *Layer2dService) createAnimationExecute(r Layer2dAPICreateAnimationReque
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type Layer2dAPICreateGameplayCursor2dRequest struct {
+	ctx                                 context.Context
+	ApiService                          *Layer2dService
+	layer2dAutopilotCursorCreateRequest *Layer2dAutopilotCursorCreateRequest
+}
+
+func (r Layer2dAPICreateGameplayCursor2dRequest) Layer2dAutopilotCursorCreateRequest(layer2dAutopilotCursorCreateRequest Layer2dAutopilotCursorCreateRequest) Layer2dAPICreateGameplayCursor2dRequest {
+	r.layer2dAutopilotCursorCreateRequest = &layer2dAutopilotCursorCreateRequest
+	return r
+}
+
+func (r Layer2dAPICreateGameplayCursor2dRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.createGameplayCursor2dExecute(r)
+}
+
+/*
+CreateGameplayCursor2d Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Layer2dAPICreateGameplayCursor2dRequest
+*/
+func (a *Layer2dService) CreateGameplayCursor2d(ctx context.Context) Layer2dAPICreateGameplayCursor2dRequest {
+	return Layer2dAPICreateGameplayCursor2dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node2d
+func (a *Layer2dService) createGameplayCursor2dExecute(r Layer2dAPICreateGameplayCursor2dRequest) (*Node2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Layer2dService.CreateGameplayCursor2d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Layer2d.createGameplayCursor2d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.layer2dAutopilotCursorCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("layer2dAutopilotCursorCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.layer2dAutopilotCursorCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Layer2dAPICreateGameplayHitobjects2dRequest struct {
+	ctx                            context.Context
+	ApiService                     *Layer2dService
+	layer2dHitobjectsCreateRequest *Layer2dHitobjectsCreateRequest
+}
+
+func (r Layer2dAPICreateGameplayHitobjects2dRequest) Layer2dHitobjectsCreateRequest(layer2dHitobjectsCreateRequest Layer2dHitobjectsCreateRequest) Layer2dAPICreateGameplayHitobjects2dRequest {
+	r.layer2dHitobjectsCreateRequest = &layer2dHitobjectsCreateRequest
+	return r
+}
+
+func (r Layer2dAPICreateGameplayHitobjects2dRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.createGameplayHitobjects2dExecute(r)
+}
+
+/*
+CreateGameplayHitobjects2d Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Layer2dAPICreateGameplayHitobjects2dRequest
+*/
+func (a *Layer2dService) CreateGameplayHitobjects2d(ctx context.Context) Layer2dAPICreateGameplayHitobjects2dRequest {
+	return Layer2dAPICreateGameplayHitobjects2dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node2d
+func (a *Layer2dService) createGameplayHitobjects2dExecute(r Layer2dAPICreateGameplayHitobjects2dRequest) (*Node2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Layer2dService.CreateGameplayHitobjects2d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Layer2d.createGameplayHitobjects2d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.layer2dHitobjectsCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("layer2dHitobjectsCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.layer2dHitobjectsCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Layer2dAPICreateGameplaySpinners2dRequest struct {
+	ctx                         context.Context
+	ApiService                  *Layer2dService
+	layer2dSpinnerCreateRequest *Layer2dSpinnerCreateRequest
+}
+
+func (r Layer2dAPICreateGameplaySpinners2dRequest) Layer2dSpinnerCreateRequest(layer2dSpinnerCreateRequest Layer2dSpinnerCreateRequest) Layer2dAPICreateGameplaySpinners2dRequest {
+	r.layer2dSpinnerCreateRequest = &layer2dSpinnerCreateRequest
+	return r
+}
+
+func (r Layer2dAPICreateGameplaySpinners2dRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.createGameplaySpinners2dExecute(r)
+}
+
+/*
+CreateGameplaySpinners2d Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Layer2dAPICreateGameplaySpinners2dRequest
+*/
+func (a *Layer2dService) CreateGameplaySpinners2d(ctx context.Context) Layer2dAPICreateGameplaySpinners2dRequest {
+	return Layer2dAPICreateGameplaySpinners2dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node2d
+func (a *Layer2dService) createGameplaySpinners2dExecute(r Layer2dAPICreateGameplaySpinners2dRequest) (*Node2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Layer2dService.CreateGameplaySpinners2d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Layer2d.createGameplaySpinners2d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.layer2dSpinnerCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("layer2dSpinnerCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.layer2dSpinnerCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type Layer2dAPICreateLineRequest struct {
 	ctx                      context.Context
 	ApiService               *Layer2dService

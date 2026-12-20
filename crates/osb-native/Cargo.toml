@@ -17,6 +17,7 @@ osb-image = { version = "0.16.2", path = "../osb-image" }
 osb-image-gen = { version = "0.16.2", path = "../osb-image-gen" }
 osb-media = { version = "0.16.2", path = "../osb-media" }
 osb-ae = { version = "0.16.2", path = "../osb-ae" }
+osb-gameplay = { version = "0.16.2", path = "../osb-gameplay" }
 osb-runtime = { version = "0.16.2", path = "../osb-runtime" }
 osb-project = { version = "0.16.2", path = "../osb-project" }
 osb-scriptgen = { version = "0.16.2", path = "../osb-scriptgen" }

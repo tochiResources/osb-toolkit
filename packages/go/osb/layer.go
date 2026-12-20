@@ -465,6 +465,339 @@ func (a *LayerService) createAnimationExecute(r LayerAPICreateAnimationRequest) 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type LayerAPICreateGameplayCursorRequest struct {
+	ctx                               context.Context
+	ApiService                        *LayerService
+	layerAutopilotCursorCreateRequest *LayerAutopilotCursorCreateRequest
+}
+
+func (r LayerAPICreateGameplayCursorRequest) LayerAutopilotCursorCreateRequest(layerAutopilotCursorCreateRequest LayerAutopilotCursorCreateRequest) LayerAPICreateGameplayCursorRequest {
+	r.layerAutopilotCursorCreateRequest = &layerAutopilotCursorCreateRequest
+	return r
+}
+
+func (r LayerAPICreateGameplayCursorRequest) Execute() (*LayerHandle, *http.Response, error) {
+	return r.ApiService.createGameplayCursorExecute(r)
+}
+
+/*
+CreateGameplayCursor Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPICreateGameplayCursorRequest
+*/
+func (a *LayerService) CreateGameplayCursor(ctx context.Context) LayerAPICreateGameplayCursorRequest {
+	return LayerAPICreateGameplayCursorRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return LayerHandle
+func (a *LayerService) createGameplayCursorExecute(r LayerAPICreateGameplayCursorRequest) (*LayerHandle, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LayerHandle
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerService.CreateGameplayCursor")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Layer.createGameplayCursor"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.layerAutopilotCursorCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("layerAutopilotCursorCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.layerAutopilotCursorCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type LayerAPICreateGameplayHitobjectsRequest struct {
+	ctx                          context.Context
+	ApiService                   *LayerService
+	layerHitobjectsCreateRequest *LayerHitobjectsCreateRequest
+}
+
+func (r LayerAPICreateGameplayHitobjectsRequest) LayerHitobjectsCreateRequest(layerHitobjectsCreateRequest LayerHitobjectsCreateRequest) LayerAPICreateGameplayHitobjectsRequest {
+	r.layerHitobjectsCreateRequest = &layerHitobjectsCreateRequest
+	return r
+}
+
+func (r LayerAPICreateGameplayHitobjectsRequest) Execute() (*LayerHandle, *http.Response, error) {
+	return r.ApiService.createGameplayHitobjectsExecute(r)
+}
+
+/*
+CreateGameplayHitobjects Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPICreateGameplayHitobjectsRequest
+*/
+func (a *LayerService) CreateGameplayHitobjects(ctx context.Context) LayerAPICreateGameplayHitobjectsRequest {
+	return LayerAPICreateGameplayHitobjectsRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return LayerHandle
+func (a *LayerService) createGameplayHitobjectsExecute(r LayerAPICreateGameplayHitobjectsRequest) (*LayerHandle, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LayerHandle
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerService.CreateGameplayHitobjects")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Layer.createGameplayHitobjects"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.layerHitobjectsCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("layerHitobjectsCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.layerHitobjectsCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type LayerAPICreateGameplaySpinnersRequest struct {
+	ctx                       context.Context
+	ApiService                *LayerService
+	layerSpinnerCreateRequest *LayerSpinnerCreateRequest
+}
+
+func (r LayerAPICreateGameplaySpinnersRequest) LayerSpinnerCreateRequest(layerSpinnerCreateRequest LayerSpinnerCreateRequest) LayerAPICreateGameplaySpinnersRequest {
+	r.layerSpinnerCreateRequest = &layerSpinnerCreateRequest
+	return r
+}
+
+func (r LayerAPICreateGameplaySpinnersRequest) Execute() (*LayerHandle, *http.Response, error) {
+	return r.ApiService.createGameplaySpinnersExecute(r)
+}
+
+/*
+CreateGameplaySpinners Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPICreateGameplaySpinnersRequest
+*/
+func (a *LayerService) CreateGameplaySpinners(ctx context.Context) LayerAPICreateGameplaySpinnersRequest {
+	return LayerAPICreateGameplaySpinnersRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return LayerHandle
+func (a *LayerService) createGameplaySpinnersExecute(r LayerAPICreateGameplaySpinnersRequest) (*LayerHandle, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LayerHandle
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerService.CreateGameplaySpinners")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Layer.createGameplaySpinners"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.layerSpinnerCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("layerSpinnerCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.layerSpinnerCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type LayerAPICreateGroupRequest struct {
 	ctx          context.Context
 	ApiService   *LayerService

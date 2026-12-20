@@ -1,7 +1,10 @@
 import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Layer3dAPI } from '../../../../api/storyboard/Layer3dAPI';
+import type { Beatmap } from '../../../../models/beatmap/Beatmap';
+import type { GameplayOptions } from '../../../../models/media/GameplayOptions';
 import type { Layer3d as Layer3dModel } from '../../../../models/storyboard/Layer3d';
+import type { ReplayMode } from '../../../../models/media/ReplayMode';
 import type { TextStyle } from '../../../../models/text/TextStyle';
 import type { TextUnit } from '../../../../models/text/TextUnit';
 import type { Vector3 } from '../../../../models/core/Vector3';
@@ -11,8 +14,8 @@ import type { Mesh3d } from '../../../runtime/storyboard/Mesh3d';
 import type { Node3d } from '../../../runtime/storyboard/Node3d';
 import type { Sprite3d } from '../../../runtime/storyboard/Sprite3d';
 import type { Triangle3d } from '../../../runtime/storyboard/Triangle3d';
-import type { Layer3dLineCreateOptions, Layer3dLineExCreateOptions, Layer3dMeshCreateOptions, Layer3dObjectOptions, Layer3dSpriteCreateOptions, Layer3dTextCreateOptions, Layer3dTriangleCreateOptions } from '../../../options';
-import { isLayer3dLineCreateOptions, isLayer3dLineExCreateOptions, isLayer3dMeshCreateOptions, isLayer3dObjectOptions, isLayer3dSpriteCreateOptions, isLayer3dTextCreateOptions, isLayer3dTriangleCreateOptions } from '../../../options';
+import type { Layer3dAutopilotCursorCreateOptions, Layer3dHitobjectsCreateOptions, Layer3dLineCreateOptions, Layer3dLineExCreateOptions, Layer3dMeshCreateOptions, Layer3dObjectOptions, Layer3dSpinnerCreateOptions, Layer3dSpriteCreateOptions, Layer3dTextCreateOptions, Layer3dTriangleCreateOptions } from '../../../options';
+import { isLayer3dAutopilotCursorCreateOptions, isLayer3dHitobjectsCreateOptions, isLayer3dLineCreateOptions, isLayer3dLineExCreateOptions, isLayer3dMeshCreateOptions, isLayer3dObjectOptions, isLayer3dSpinnerCreateOptions, isLayer3dSpriteCreateOptions, isLayer3dTextCreateOptions, isLayer3dTriangleCreateOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Layer3d` base client.
@@ -109,6 +112,366 @@ export abstract class Layer3d implements Disposable {
               })();
         const value = await new Layer3dAPI(this.configuration).createAnimation({ ...options, layer: this.value } as Parameters<Layer3dAPI['createAnimation']>[0]);
         return this.createValueClient('Animation3d', value) as Animation3d;
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(): Promise<Node3d>;
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(beatmap: Beatmap | null): Promise<Node3d>;
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     *
+     * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null): Promise<Node3d>;
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     *
+     * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null): Promise<Node3d>;
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null): Promise<Node3d>;
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Node3d>;
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Node3d>;
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Node3d>;
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param replayPath An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     * @param replayMode How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Node3d>;
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param options Create an autopilot/replay cursor on a 3D layer as one node of sprite children.
+     *
+     * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(options: Layer3dAutopilotCursorCreateOptions): Promise<Node3d>;
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param options Create an autopilot/replay cursor on a 3D layer as one node of sprite children.
+     *
+     * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(...args: unknown[]): Promise<Node3d> {
+        const options: Layer3dAutopilotCursorCreateOptions =
+            args.length === 1 && isLayer3dAutopilotCursorCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Layer3dAutopilotCursorCreateOptions)
+            : args.length === 1
+            ? ({ beatmap: args[0] } as Layer3dAutopilotCursorCreateOptions)
+            : args.length === 2
+            ? ({ beatmap: args[0], replayPath: args[1] } as Layer3dAutopilotCursorCreateOptions)
+            : args.length === 3
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2] } as Layer3dAutopilotCursorCreateOptions)
+            : args.length === 4
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2], gameplay: args[3] } as Layer3dAutopilotCursorCreateOptions)
+            : args.length === 5
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2], gameplay: args[3], mods: args[4] } as Layer3dAutopilotCursorCreateOptions)
+            : args.length === 6
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2], gameplay: args[3], mods: args[4], skinPath: args[5] } as Layer3dAutopilotCursorCreateOptions)
+            : args.length === 7
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2], gameplay: args[3], mods: args[4], skinPath: args[5], directory: args[6] } as Layer3dAutopilotCursorCreateOptions)
+            : args.length === 8
+            ? ({ beatmap: args[0], replayPath: args[1], replayMode: args[2], gameplay: args[3], mods: args[4], skinPath: args[5], directory: args[6], name: args[7] } as Layer3dAutopilotCursorCreateOptions)
+            : (() => {
+                  throw new TypeError(`createGameplayCursor3d: unsupported arguments`);
+              })();
+        const value = await new Layer3dAPI(this.configuration).createGameplayCursor3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplayCursor3d']>[0]);
+        return this.createValueClient('Node3d', value) as Node3d;
+    }
+
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayHitobjects3d(): Promise<Node3d>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayHitobjects3d(beatmap: Beatmap | null): Promise<Node3d>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Promise<Node3d>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Node3d>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Node3d>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Node3d>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Node3d>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param options Create the beatmap's hit objects on a 3D layer as one node of sprite children.
+     *
+     * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayHitobjects3d(options: Layer3dHitobjectsCreateOptions): Promise<Node3d>;
+    /**
+     * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param options Create the beatmap's hit objects on a 3D layer as one node of sprite children.
+     *
+     * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayHitobjects3d(...args: unknown[]): Promise<Node3d> {
+        const options: Layer3dHitobjectsCreateOptions =
+            args.length === 1 && isLayer3dHitobjectsCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Layer3dHitobjectsCreateOptions)
+            : args.length === 1
+            ? ({ beatmap: args[0] } as Layer3dHitobjectsCreateOptions)
+            : args.length === 2
+            ? ({ beatmap: args[0], gameplay: args[1] } as Layer3dHitobjectsCreateOptions)
+            : args.length === 3
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2] } as Layer3dHitobjectsCreateOptions)
+            : args.length === 4
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3] } as Layer3dHitobjectsCreateOptions)
+            : args.length === 5
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3], directory: args[4] } as Layer3dHitobjectsCreateOptions)
+            : args.length === 6
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3], directory: args[4], name: args[5] } as Layer3dHitobjectsCreateOptions)
+            : (() => {
+                  throw new TypeError(`createGameplayHitobjects3d: unsupported arguments`);
+              })();
+        const value = await new Layer3dAPI(this.configuration).createGameplayHitobjects3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplayHitobjects3d']>[0]);
+        return this.createValueClient('Node3d', value) as Node3d;
+    }
+
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplaySpinners3d(): Promise<Node3d>;
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     *
+     * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplaySpinners3d(beatmap: Beatmap | null): Promise<Node3d>;
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     *
+     * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Promise<Node3d>;
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     *
+     * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Node3d>;
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     *
+     * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Node3d>;
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     *
+     * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Node3d>;
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param beatmap The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     * @param gameplay Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     * @param mods Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+     * @param skinPath A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     * @param directory The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     * @param name An optional group/node label for `Layer2d`/`Layer3d` operations.
+     *
+     * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Node3d>;
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param options Create the beatmap's spinners on a 3D layer as one node of sprite children.
+     *
+     * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplaySpinners3d(options: Layer3dSpinnerCreateOptions): Promise<Node3d>;
+    /**
+     * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     *
+     * @param options Create the beatmap's spinners on a 3D layer as one node of sprite children.
+     *
+     * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplaySpinners3d(...args: unknown[]): Promise<Node3d> {
+        const options: Layer3dSpinnerCreateOptions =
+            args.length === 1 && isLayer3dSpinnerCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Layer3dSpinnerCreateOptions)
+            : args.length === 1
+            ? ({ beatmap: args[0] } as Layer3dSpinnerCreateOptions)
+            : args.length === 2
+            ? ({ beatmap: args[0], gameplay: args[1] } as Layer3dSpinnerCreateOptions)
+            : args.length === 3
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2] } as Layer3dSpinnerCreateOptions)
+            : args.length === 4
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3] } as Layer3dSpinnerCreateOptions)
+            : args.length === 5
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3], directory: args[4] } as Layer3dSpinnerCreateOptions)
+            : args.length === 6
+            ? ({ beatmap: args[0], gameplay: args[1], mods: args[2], skinPath: args[3], directory: args[4], name: args[5] } as Layer3dSpinnerCreateOptions)
+            : (() => {
+                  throw new TypeError(`createGameplaySpinners3d: unsupported arguments`);
+              })();
+        const value = await new Layer3dAPI(this.configuration).createGameplaySpinners3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplaySpinners3d']>[0]);
+        return this.createValueClient('Node3d', value) as Node3d;
     }
 
     /**

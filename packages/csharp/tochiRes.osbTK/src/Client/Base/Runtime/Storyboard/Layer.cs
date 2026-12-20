@@ -165,6 +165,278 @@ public abstract class Layer : IDisposable
     }
 
     /// <summary>
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    /// </summary>
+    /// <returns>The group holding the cursor's sprites and commands</returns>
+    public GroupRuntime CreateGameplayCursor() =>
+        this.CreateGameplayCursor(new LayerAutopilotCursorCreateOptions {  });
+
+    /// <summary>
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <returns>The group holding the cursor's sprites and commands</returns>
+    public GroupRuntime CreateGameplayCursor(Model.Beatmap beatmap) =>
+        this.CreateGameplayCursor(new LayerAutopilotCursorCreateOptions { Beatmap = beatmap });
+
+    /// <summary>
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="replayPath">An `.osr` replay file whose cursor is drawn; wins over `replayMode`.</param>
+    /// <returns>The group holding the cursor's sprites and commands</returns>
+    public GroupRuntime CreateGameplayCursor(Model.Beatmap beatmap, string replayPath) =>
+        this.CreateGameplayCursor(new LayerAutopilotCursorCreateOptions { Beatmap = beatmap, ReplayPath = replayPath });
+
+    /// <summary>
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="replayPath">An `.osr` replay file whose cursor is drawn; wins over `replayMode`.</param>
+    /// <param name="replayMode">How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).</param>
+    /// <returns>The group holding the cursor's sprites and commands</returns>
+    public GroupRuntime CreateGameplayCursor(Model.Beatmap beatmap, string replayPath, Model.ReplayMode? replayMode) =>
+        this.CreateGameplayCursor(new LayerAutopilotCursorCreateOptions { Beatmap = beatmap, ReplayPath = replayPath, ReplayMode = replayMode });
+
+    /// <summary>
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="replayPath">An `.osr` replay file whose cursor is drawn; wins over `replayMode`.</param>
+    /// <param name="replayMode">How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <returns>The group holding the cursor's sprites and commands</returns>
+    public GroupRuntime CreateGameplayCursor(Model.Beatmap beatmap, string replayPath, Model.ReplayMode? replayMode, Model.GameplayOptions gameplay) =>
+        this.CreateGameplayCursor(new LayerAutopilotCursorCreateOptions { Beatmap = beatmap, ReplayPath = replayPath, ReplayMode = replayMode, Gameplay = gameplay });
+
+    /// <summary>
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="replayPath">An `.osr` replay file whose cursor is drawn; wins over `replayMode`.</param>
+    /// <param name="replayMode">How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <returns>The group holding the cursor's sprites and commands</returns>
+    public GroupRuntime CreateGameplayCursor(Model.Beatmap beatmap, string replayPath, Model.ReplayMode? replayMode, Model.GameplayOptions gameplay, List<string> mods) =>
+        this.CreateGameplayCursor(new LayerAutopilotCursorCreateOptions { Beatmap = beatmap, ReplayPath = replayPath, ReplayMode = replayMode, Gameplay = gameplay, Mods = mods });
+
+    /// <summary>
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="replayPath">An `.osr` replay file whose cursor is drawn; wins over `replayMode`.</param>
+    /// <param name="replayMode">How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <param name="skinPath">A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).</param>
+    /// <returns>The group holding the cursor's sprites and commands</returns>
+    public GroupRuntime CreateGameplayCursor(Model.Beatmap beatmap, string replayPath, Model.ReplayMode? replayMode, Model.GameplayOptions gameplay, List<string> mods, string skinPath) =>
+        this.CreateGameplayCursor(new LayerAutopilotCursorCreateOptions { Beatmap = beatmap, ReplayPath = replayPath, ReplayMode = replayMode, Gameplay = gameplay, Mods = mods, SkinPath = skinPath });
+
+    /// <summary>
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="replayPath">An `.osr` replay file whose cursor is drawn; wins over `replayMode`.</param>
+    /// <param name="replayMode">How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <param name="skinPath">A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).</param>
+    /// <param name="directory">The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).</param>
+    /// <returns>The group holding the cursor's sprites and commands</returns>
+    public GroupRuntime CreateGameplayCursor(Model.Beatmap beatmap, string replayPath, Model.ReplayMode? replayMode, Model.GameplayOptions gameplay, List<string> mods, string skinPath, string directory) =>
+        this.CreateGameplayCursor(new LayerAutopilotCursorCreateOptions { Beatmap = beatmap, ReplayPath = replayPath, ReplayMode = replayMode, Gameplay = gameplay, Mods = mods, SkinPath = skinPath, Directory = directory });
+
+    /// <summary>
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="replayPath">An `.osr` replay file whose cursor is drawn; wins over `replayMode`.</param>
+    /// <param name="replayMode">How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <param name="skinPath">A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).</param>
+    /// <param name="directory">The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).</param>
+    /// <param name="name">An optional group/node label for `Layer2d`/`Layer3d` operations.</param>
+    /// <returns>The group holding the cursor's sprites and commands</returns>
+    public GroupRuntime CreateGameplayCursor(Model.Beatmap beatmap, string replayPath, Model.ReplayMode? replayMode, Model.GameplayOptions gameplay, List<string> mods, string skinPath, string directory, string name) =>
+        this.CreateGameplayCursor(new LayerAutopilotCursorCreateOptions { Beatmap = beatmap, ReplayPath = replayPath, ReplayMode = replayMode, Gameplay = gameplay, Mods = mods, SkinPath = skinPath, Directory = directory, Name = name });
+
+    /// <summary>
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    /// </summary>
+    /// <param name="options">Create an autopilot/replay cursor on a layer.</param>
+    /// <returns>The group holding the cursor's sprites and commands</returns>
+    public GroupRuntime CreateGameplayCursor(LayerAutopilotCursorCreateOptions options)
+    {
+        var handle = api.CreateGameplayCursor(new Model.LayerAutopilotCursorCreateRequest(beatmap: options.Beatmap, directory: options.Directory, gameplay: options.Gameplay, layer: this.handle, mods: options.Mods, name: options.Name, replayMode: options.ReplayMode, replayPath: options.ReplayPath, skinPath: options.SkinPath));
+        return CreateGroupClient(handle.Layer);
+    }
+
+    /// <summary>
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <returns>The group holding the gameplay's sprites and commands</returns>
+    public GroupRuntime CreateGameplayHitobjects() =>
+        this.CreateGameplayHitobjects(new LayerHitobjectsCreateOptions {  });
+
+    /// <summary>
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <returns>The group holding the gameplay's sprites and commands</returns>
+    public GroupRuntime CreateGameplayHitobjects(Model.Beatmap beatmap) =>
+        this.CreateGameplayHitobjects(new LayerHitobjectsCreateOptions { Beatmap = beatmap });
+
+    /// <summary>
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <returns>The group holding the gameplay's sprites and commands</returns>
+    public GroupRuntime CreateGameplayHitobjects(Model.Beatmap beatmap, Model.GameplayOptions gameplay) =>
+        this.CreateGameplayHitobjects(new LayerHitobjectsCreateOptions { Beatmap = beatmap, Gameplay = gameplay });
+
+    /// <summary>
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <returns>The group holding the gameplay's sprites and commands</returns>
+    public GroupRuntime CreateGameplayHitobjects(Model.Beatmap beatmap, Model.GameplayOptions gameplay, List<string> mods) =>
+        this.CreateGameplayHitobjects(new LayerHitobjectsCreateOptions { Beatmap = beatmap, Gameplay = gameplay, Mods = mods });
+
+    /// <summary>
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <param name="skinPath">A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).</param>
+    /// <returns>The group holding the gameplay's sprites and commands</returns>
+    public GroupRuntime CreateGameplayHitobjects(Model.Beatmap beatmap, Model.GameplayOptions gameplay, List<string> mods, string skinPath) =>
+        this.CreateGameplayHitobjects(new LayerHitobjectsCreateOptions { Beatmap = beatmap, Gameplay = gameplay, Mods = mods, SkinPath = skinPath });
+
+    /// <summary>
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <param name="skinPath">A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).</param>
+    /// <param name="directory">The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).</param>
+    /// <returns>The group holding the gameplay's sprites and commands</returns>
+    public GroupRuntime CreateGameplayHitobjects(Model.Beatmap beatmap, Model.GameplayOptions gameplay, List<string> mods, string skinPath, string directory) =>
+        this.CreateGameplayHitobjects(new LayerHitobjectsCreateOptions { Beatmap = beatmap, Gameplay = gameplay, Mods = mods, SkinPath = skinPath, Directory = directory });
+
+    /// <summary>
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <param name="skinPath">A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).</param>
+    /// <param name="directory">The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).</param>
+    /// <param name="name">An optional group/node label for `Layer2d`/`Layer3d` operations.</param>
+    /// <returns>The group holding the gameplay's sprites and commands</returns>
+    public GroupRuntime CreateGameplayHitobjects(Model.Beatmap beatmap, Model.GameplayOptions gameplay, List<string> mods, string skinPath, string directory, string name) =>
+        this.CreateGameplayHitobjects(new LayerHitobjectsCreateOptions { Beatmap = beatmap, Gameplay = gameplay, Mods = mods, SkinPath = skinPath, Directory = directory, Name = name });
+
+    /// <summary>
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="options">Create the beatmap's hit objects (circles, sliders and spinners) on a layer.</param>
+    /// <returns>The group holding the gameplay's sprites and commands</returns>
+    public GroupRuntime CreateGameplayHitobjects(LayerHitobjectsCreateOptions options)
+    {
+        var handle = api.CreateGameplayHitobjects(new Model.LayerHitobjectsCreateRequest(beatmap: options.Beatmap, directory: options.Directory, gameplay: options.Gameplay, layer: this.handle, mods: options.Mods, name: options.Name, skinPath: options.SkinPath));
+        return CreateGroupClient(handle.Layer);
+    }
+
+    /// <summary>
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <returns>The group holding the spinner sprites and commands</returns>
+    public GroupRuntime CreateGameplaySpinners() =>
+        this.CreateGameplaySpinners(new LayerSpinnerCreateOptions {  });
+
+    /// <summary>
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <returns>The group holding the spinner sprites and commands</returns>
+    public GroupRuntime CreateGameplaySpinners(Model.Beatmap beatmap) =>
+        this.CreateGameplaySpinners(new LayerSpinnerCreateOptions { Beatmap = beatmap });
+
+    /// <summary>
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <returns>The group holding the spinner sprites and commands</returns>
+    public GroupRuntime CreateGameplaySpinners(Model.Beatmap beatmap, Model.GameplayOptions gameplay) =>
+        this.CreateGameplaySpinners(new LayerSpinnerCreateOptions { Beatmap = beatmap, Gameplay = gameplay });
+
+    /// <summary>
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <returns>The group holding the spinner sprites and commands</returns>
+    public GroupRuntime CreateGameplaySpinners(Model.Beatmap beatmap, Model.GameplayOptions gameplay, List<string> mods) =>
+        this.CreateGameplaySpinners(new LayerSpinnerCreateOptions { Beatmap = beatmap, Gameplay = gameplay, Mods = mods });
+
+    /// <summary>
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <param name="skinPath">A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).</param>
+    /// <returns>The group holding the spinner sprites and commands</returns>
+    public GroupRuntime CreateGameplaySpinners(Model.Beatmap beatmap, Model.GameplayOptions gameplay, List<string> mods, string skinPath) =>
+        this.CreateGameplaySpinners(new LayerSpinnerCreateOptions { Beatmap = beatmap, Gameplay = gameplay, Mods = mods, SkinPath = skinPath });
+
+    /// <summary>
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <param name="skinPath">A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).</param>
+    /// <param name="directory">The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).</param>
+    /// <returns>The group holding the spinner sprites and commands</returns>
+    public GroupRuntime CreateGameplaySpinners(Model.Beatmap beatmap, Model.GameplayOptions gameplay, List<string> mods, string skinPath, string directory) =>
+        this.CreateGameplaySpinners(new LayerSpinnerCreateOptions { Beatmap = beatmap, Gameplay = gameplay, Mods = mods, SkinPath = skinPath, Directory = directory });
+
+    /// <summary>
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="beatmap">The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.</param>
+    /// <param name="gameplay">Gameplay appearance options shared with `Media.exportStoryboardVideo`.</param>
+    /// <param name="mods">Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.</param>
+    /// <param name="skinPath">A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).</param>
+    /// <param name="directory">The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).</param>
+    /// <param name="name">An optional group/node label for `Layer2d`/`Layer3d` operations.</param>
+    /// <returns>The group holding the spinner sprites and commands</returns>
+    public GroupRuntime CreateGameplaySpinners(Model.Beatmap beatmap, Model.GameplayOptions gameplay, List<string> mods, string skinPath, string directory, string name) =>
+        this.CreateGameplaySpinners(new LayerSpinnerCreateOptions { Beatmap = beatmap, Gameplay = gameplay, Mods = mods, SkinPath = skinPath, Directory = directory, Name = name });
+
+    /// <summary>
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    /// </summary>
+    /// <param name="options">Create the beatmap's spinners on a layer.</param>
+    /// <returns>The group holding the spinner sprites and commands</returns>
+    public GroupRuntime CreateGameplaySpinners(LayerSpinnerCreateOptions options)
+    {
+        var handle = api.CreateGameplaySpinners(new Model.LayerSpinnerCreateRequest(beatmap: options.Beatmap, directory: options.Directory, gameplay: options.Gameplay, layer: this.handle, mods: options.Mods, name: options.Name, skinPath: options.SkinPath));
+        return CreateGroupClient(handle.Layer);
+    }
+
+    /// <summary>
     /// Create a nested child group under this layer or group and return its handle.
     /// </summary>
     /// <returns>The created group handle inside the parent group</returns>

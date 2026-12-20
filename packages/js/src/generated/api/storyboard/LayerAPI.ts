@@ -79,6 +79,11 @@ import {
     HandleRequestToJSON,
 } from '../../models/api/storyboard/HandleRequest';
 import {
+    type LayerAutopilotCursorCreateRequest,
+    LayerAutopilotCursorCreateRequestFromJSON,
+    LayerAutopilotCursorCreateRequestToJSON,
+} from '../../models/api/text/LayerAutopilotCursorCreateRequest';
+import {
     type LayerConfigureRequest,
     LayerConfigureRequestFromJSON,
     LayerConfigureRequestToJSON,
@@ -89,10 +94,20 @@ import {
     LayerHandleToJSON,
 } from '../../models/storyboard/LayerHandle';
 import {
+    type LayerHitobjectsCreateRequest,
+    LayerHitobjectsCreateRequestFromJSON,
+    LayerHitobjectsCreateRequestToJSON,
+} from '../../models/api/text/LayerHitobjectsCreateRequest';
+import {
     type LayerObjectRequest,
     LayerObjectRequestFromJSON,
     LayerObjectRequestToJSON,
 } from '../../models/api/storyboard/LayerObjectRequest';
+import {
+    type LayerSpinnerCreateRequest,
+    LayerSpinnerCreateRequestFromJSON,
+    LayerSpinnerCreateRequestToJSON,
+} from '../../models/api/text/LayerSpinnerCreateRequest';
 import {
     type LayerTextCreateRequest,
     LayerTextCreateRequestFromJSON,
@@ -145,6 +160,27 @@ export interface ApiLayerAPICreateAnimationOperationRequest {
      * 
      */
     createAnimationRequest: CreateAnimationRequest;
+}
+
+export interface ApiLayerAPICreateGameplayCursorRequest {
+    /**
+     * 
+     */
+    layerAutopilotCursorCreateRequest: LayerAutopilotCursorCreateRequest;
+}
+
+export interface ApiLayerAPICreateGameplayHitobjectsRequest {
+    /**
+     * 
+     */
+    layerHitobjectsCreateRequest: LayerHitobjectsCreateRequest;
+}
+
+export interface ApiLayerAPICreateGameplaySpinnersRequest {
+    /**
+     * 
+     */
+    layerSpinnerCreateRequest: LayerSpinnerCreateRequest;
 }
 
 export interface ApiLayerAPICreateGroupRequest {
@@ -457,6 +493,153 @@ export class LayerAPI extends runtime.BaseAPI {
      */
     async createAnimation(createAnimationRequest: CreateAnimationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Handle> {
         const response = await this._createAnimationRaw({ createAnimationRequest: createAnimationRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createGameplayCursor without sending the request
+     */
+    protected async _createGameplayCursorRequestOpts(requestParameters: ApiLayerAPICreateGameplayCursorRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['layerAutopilotCursorCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'layerAutopilotCursorCreateRequest',
+                'Required parameter "layerAutopilotCursorCreateRequest" was null or undefined when calling createGameplayCursor().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer.createGameplayCursor`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: LayerAutopilotCursorCreateRequestToJSON(requestParameters['layerAutopilotCursorCreateRequest']),
+        };
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     */
+    protected async _createGameplayCursorRaw(requestParameters: ApiLayerAPICreateGameplayCursorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
+        const requestOptions = await this._createGameplayCursorRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     */
+    async createGameplayCursor(layerAutopilotCursorCreateRequest: LayerAutopilotCursorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
+        const response = await this._createGameplayCursorRaw({ layerAutopilotCursorCreateRequest: layerAutopilotCursorCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createGameplayHitobjects without sending the request
+     */
+    protected async _createGameplayHitobjectsRequestOpts(requestParameters: ApiLayerAPICreateGameplayHitobjectsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['layerHitobjectsCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'layerHitobjectsCreateRequest',
+                'Required parameter "layerHitobjectsCreateRequest" was null or undefined when calling createGameplayHitobjects().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer.createGameplayHitobjects`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: LayerHitobjectsCreateRequestToJSON(requestParameters['layerHitobjectsCreateRequest']),
+        };
+    }
+
+    /**
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     */
+    protected async _createGameplayHitobjectsRaw(requestParameters: ApiLayerAPICreateGameplayHitobjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
+        const requestOptions = await this._createGameplayHitobjectsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
+    }
+
+    /**
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     */
+    async createGameplayHitobjects(layerHitobjectsCreateRequest: LayerHitobjectsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
+        const response = await this._createGameplayHitobjectsRaw({ layerHitobjectsCreateRequest: layerHitobjectsCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createGameplaySpinners without sending the request
+     */
+    protected async _createGameplaySpinnersRequestOpts(requestParameters: ApiLayerAPICreateGameplaySpinnersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['layerSpinnerCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'layerSpinnerCreateRequest',
+                'Required parameter "layerSpinnerCreateRequest" was null or undefined when calling createGameplaySpinners().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer.createGameplaySpinners`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: LayerSpinnerCreateRequestToJSON(requestParameters['layerSpinnerCreateRequest']),
+        };
+    }
+
+    /**
+     * Create the beatmap\'s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     * Create the beatmap\'s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     */
+    protected async _createGameplaySpinnersRaw(requestParameters: ApiLayerAPICreateGameplaySpinnersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
+        const requestOptions = await this._createGameplaySpinnersRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
+    }
+
+    /**
+     * Create the beatmap\'s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     * Create the beatmap\'s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     */
+    async createGameplaySpinners(layerSpinnerCreateRequest: LayerSpinnerCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
+        const response = await this._createGameplaySpinnersRaw({ layerSpinnerCreateRequest: layerSpinnerCreateRequest }, initOverrides);
         return await response.value();
     }
 

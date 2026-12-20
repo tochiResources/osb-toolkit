@@ -14,6 +14,16 @@
 
 import * as runtime from '../../runtime';
 import {
+    type Layer3dAutopilotCursorCreateRequest,
+    Layer3dAutopilotCursorCreateRequestFromJSON,
+    Layer3dAutopilotCursorCreateRequestToJSON,
+} from '../../models/api/text/Layer3dAutopilotCursorCreateRequest';
+import {
+    type Layer3dHitobjectsCreateRequest,
+    Layer3dHitobjectsCreateRequestFromJSON,
+    Layer3dHitobjectsCreateRequestToJSON,
+} from '../../models/api/text/Layer3dHitobjectsCreateRequest';
+import {
     type Layer3dLineCreateRequest,
     Layer3dLineCreateRequestFromJSON,
     Layer3dLineCreateRequestToJSON,
@@ -33,6 +43,11 @@ import {
     Layer3dObjectRequestFromJSON,
     Layer3dObjectRequestToJSON,
 } from '../../models/api/storyboard/Layer3dObjectRequest';
+import {
+    type Layer3dSpinnerCreateRequest,
+    Layer3dSpinnerCreateRequestFromJSON,
+    Layer3dSpinnerCreateRequestToJSON,
+} from '../../models/api/text/Layer3dSpinnerCreateRequest';
 import {
     type Layer3dSpriteCreateRequest,
     Layer3dSpriteCreateRequestFromJSON,
@@ -64,6 +79,27 @@ export interface ApiLayer3dAPICreateAnimationRequest {
      * 
      */
     layer3dSpriteCreateRequest: Layer3dSpriteCreateRequest;
+}
+
+export interface ApiLayer3dAPICreateGameplayCursor3dRequest {
+    /**
+     * 
+     */
+    layer3dAutopilotCursorCreateRequest: Layer3dAutopilotCursorCreateRequest;
+}
+
+export interface ApiLayer3dAPICreateGameplayHitobjects3dRequest {
+    /**
+     * 
+     */
+    layer3dHitobjectsCreateRequest: Layer3dHitobjectsCreateRequest;
+}
+
+export interface ApiLayer3dAPICreateGameplaySpinners3dRequest {
+    /**
+     * 
+     */
+    layer3dSpinnerCreateRequest: Layer3dSpinnerCreateRequest;
 }
 
 export interface ApiLayer3dAPICreateLineRequest {
@@ -194,6 +230,153 @@ export class Layer3dAPI extends runtime.BaseAPI {
      */
     async createAnimation(layer3dSpriteCreateRequest: Layer3dSpriteCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
         const response = await this._createAnimationRaw({ layer3dSpriteCreateRequest: layer3dSpriteCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createGameplayCursor3d without sending the request
+     */
+    protected async _createGameplayCursor3dRequestOpts(requestParameters: ApiLayer3dAPICreateGameplayCursor3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['layer3dAutopilotCursorCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'layer3dAutopilotCursorCreateRequest',
+                'Required parameter "layer3dAutopilotCursorCreateRequest" was null or undefined when calling createGameplayCursor3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer3d.createGameplayCursor3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Layer3dAutopilotCursorCreateRequestToJSON(requestParameters['layer3dAutopilotCursorCreateRequest']),
+        };
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    protected async _createGameplayCursor3dRaw(requestParameters: ApiLayer3dAPICreateGameplayCursor3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._createGameplayCursor3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayCursor3d(layer3dAutopilotCursorCreateRequest: Layer3dAutopilotCursorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._createGameplayCursor3dRaw({ layer3dAutopilotCursorCreateRequest: layer3dAutopilotCursorCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createGameplayHitobjects3d without sending the request
+     */
+    protected async _createGameplayHitobjects3dRequestOpts(requestParameters: ApiLayer3dAPICreateGameplayHitobjects3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['layer3dHitobjectsCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'layer3dHitobjectsCreateRequest',
+                'Required parameter "layer3dHitobjectsCreateRequest" was null or undefined when calling createGameplayHitobjects3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer3d.createGameplayHitobjects3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Layer3dHitobjectsCreateRequestToJSON(requestParameters['layer3dHitobjectsCreateRequest']),
+        };
+    }
+
+    /**
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    protected async _createGameplayHitobjects3dRaw(requestParameters: ApiLayer3dAPICreateGameplayHitobjects3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._createGameplayHitobjects3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplayHitobjects3d(layer3dHitobjectsCreateRequest: Layer3dHitobjectsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._createGameplayHitobjects3dRaw({ layer3dHitobjectsCreateRequest: layer3dHitobjectsCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createGameplaySpinners3d without sending the request
+     */
+    protected async _createGameplaySpinners3dRequestOpts(requestParameters: ApiLayer3dAPICreateGameplaySpinners3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['layer3dSpinnerCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'layer3dSpinnerCreateRequest',
+                'Required parameter "layer3dSpinnerCreateRequest" was null or undefined when calling createGameplaySpinners3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer3d.createGameplaySpinners3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Layer3dSpinnerCreateRequestToJSON(requestParameters['layer3dSpinnerCreateRequest']),
+        };
+    }
+
+    /**
+     * Create the beatmap\'s spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    protected async _createGameplaySpinners3dRaw(requestParameters: ApiLayer3dAPICreateGameplaySpinners3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._createGameplaySpinners3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create the beatmap\'s spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     */
+    async createGameplaySpinners3d(layer3dSpinnerCreateRequest: Layer3dSpinnerCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._createGameplaySpinners3dRaw({ layer3dSpinnerCreateRequest: layer3dSpinnerCreateRequest }, initOverrides);
         return await response.value();
     }
 

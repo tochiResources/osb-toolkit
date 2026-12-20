@@ -27,9 +27,12 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.Layer2dAutopilotCursorCreateRequest;
+import moe.tochi.osbtk.model.Layer2dHitobjectsCreateRequest;
 import moe.tochi.osbtk.model.Layer2dLineCreateRequest;
 import moe.tochi.osbtk.model.Layer2dMeshCreateRequest;
 import moe.tochi.osbtk.model.Layer2dObjectRequest;
+import moe.tochi.osbtk.model.Layer2dSpinnerCreateRequest;
 import moe.tochi.osbtk.model.Layer2dSpriteCreateRequest;
 import moe.tochi.osbtk.model.Layer2dTextCreateRequest;
 import moe.tochi.osbtk.model.Layer2dTriangleCreateRequest;
@@ -203,6 +206,387 @@ public class Layer2dAPI {
 
         okhttp3.Call localVarCall = createAnimationValidateBeforeCall(layer2dSpriteCreateRequest, _callback);
         Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createGameplayCursor2d
+     * @param layer2dAutopilotCursorCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplayCursor2dCall(@javax.annotation.Nonnull Layer2dAutopilotCursorCreateRequest layer2dAutopilotCursorCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = layer2dAutopilotCursorCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer2d.createGameplayCursor2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createGameplayCursor2dValidateBeforeCall(@javax.annotation.Nonnull Layer2dAutopilotCursorCreateRequest layer2dAutopilotCursorCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'layer2dAutopilotCursorCreateRequest' is set
+        if (layer2dAutopilotCursorCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'layer2dAutopilotCursorCreateRequest' when calling createGameplayCursor2d(Async)");
+        }
+
+        return createGameplayCursor2dCall(layer2dAutopilotCursorCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dAutopilotCursorCreateRequest  (required)
+     * @return Node2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2d createGameplayCursor2d(@javax.annotation.Nonnull Layer2dAutopilotCursorCreateRequest layer2dAutopilotCursorCreateRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _createGameplayCursor2dWithHttpInfo(layer2dAutopilotCursorCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dAutopilotCursorCreateRequest  (required)
+     * @return ApiResponse&lt;Node2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2d> _createGameplayCursor2dWithHttpInfo(@javax.annotation.Nonnull Layer2dAutopilotCursorCreateRequest layer2dAutopilotCursorCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGameplayCursor2dValidateBeforeCall(layer2dAutopilotCursorCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods. (asynchronously)
+     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dAutopilotCursorCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplayCursor2dAsync(@javax.annotation.Nonnull Layer2dAutopilotCursorCreateRequest layer2dAutopilotCursorCreateRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createGameplayCursor2dValidateBeforeCall(layer2dAutopilotCursorCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createGameplayHitobjects2d
+     * @param layer2dHitobjectsCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create the beatmap&#39;s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplayHitobjects2dCall(@javax.annotation.Nonnull Layer2dHitobjectsCreateRequest layer2dHitobjectsCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = layer2dHitobjectsCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer2d.createGameplayHitobjects2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createGameplayHitobjects2dValidateBeforeCall(@javax.annotation.Nonnull Layer2dHitobjectsCreateRequest layer2dHitobjectsCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'layer2dHitobjectsCreateRequest' is set
+        if (layer2dHitobjectsCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'layer2dHitobjectsCreateRequest' when calling createGameplayHitobjects2d(Async)");
+        }
+
+        return createGameplayHitobjects2dCall(layer2dHitobjectsCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dHitobjectsCreateRequest  (required)
+     * @return Node2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create the beatmap&#39;s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2d createGameplayHitobjects2d(@javax.annotation.Nonnull Layer2dHitobjectsCreateRequest layer2dHitobjectsCreateRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _createGameplayHitobjects2dWithHttpInfo(layer2dHitobjectsCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dHitobjectsCreateRequest  (required)
+     * @return ApiResponse&lt;Node2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create the beatmap&#39;s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2d> _createGameplayHitobjects2dWithHttpInfo(@javax.annotation.Nonnull Layer2dHitobjectsCreateRequest layer2dHitobjectsCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGameplayHitobjects2dValidateBeforeCall(layer2dHitobjectsCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods. (asynchronously)
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dHitobjectsCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create the beatmap&#39;s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplayHitobjects2dAsync(@javax.annotation.Nonnull Layer2dHitobjectsCreateRequest layer2dHitobjectsCreateRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createGameplayHitobjects2dValidateBeforeCall(layer2dHitobjectsCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createGameplaySpinners2d
+     * @param layer2dSpinnerCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create the beatmap&#39;s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplaySpinners2dCall(@javax.annotation.Nonnull Layer2dSpinnerCreateRequest layer2dSpinnerCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = layer2dSpinnerCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer2d.createGameplaySpinners2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createGameplaySpinners2dValidateBeforeCall(@javax.annotation.Nonnull Layer2dSpinnerCreateRequest layer2dSpinnerCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'layer2dSpinnerCreateRequest' is set
+        if (layer2dSpinnerCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'layer2dSpinnerCreateRequest' when calling createGameplaySpinners2d(Async)");
+        }
+
+        return createGameplaySpinners2dCall(layer2dSpinnerCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create the beatmap&#39;s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap&#39;s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dSpinnerCreateRequest  (required)
+     * @return Node2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create the beatmap&#39;s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2d createGameplaySpinners2d(@javax.annotation.Nonnull Layer2dSpinnerCreateRequest layer2dSpinnerCreateRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _createGameplaySpinners2dWithHttpInfo(layer2dSpinnerCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create the beatmap&#39;s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap&#39;s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dSpinnerCreateRequest  (required)
+     * @return ApiResponse&lt;Node2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create the beatmap&#39;s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2d> _createGameplaySpinners2dWithHttpInfo(@javax.annotation.Nonnull Layer2dSpinnerCreateRequest layer2dSpinnerCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGameplaySpinners2dValidateBeforeCall(layer2dSpinnerCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create the beatmap&#39;s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods. (asynchronously)
+     * Create the beatmap&#39;s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dSpinnerCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create the beatmap&#39;s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplaySpinners2dAsync(@javax.annotation.Nonnull Layer2dSpinnerCreateRequest layer2dSpinnerCreateRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createGameplaySpinners2dValidateBeforeCall(layer2dSpinnerCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

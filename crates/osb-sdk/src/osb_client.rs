@@ -7602,6 +7602,74 @@ impl From<(i32, f64)> for KeyframeStaggerOptions {
     }
 }
 
+/// Create an autopilot/replay cursor on a 2D layer as one node of sprite children.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Layer2dAutopilotCursorCreateOptions {
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beatmap: Option<models::Beatmap>,
+    /// An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub replay_path: Option<String>,
+    /// How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub replay_mode: Option<models::ReplayMode>,
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gameplay: Option<models::GameplayOptions>,
+    /// Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mods: Option<Vec<String>>,
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl Layer2dAutopilotCursorCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create the beatmap's hit objects on a 2D layer as one node of sprite children.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Layer2dHitobjectsCreateOptions {
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beatmap: Option<models::Beatmap>,
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gameplay: Option<models::GameplayOptions>,
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mods: Option<Vec<String>>,
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl Layer2dHitobjectsCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Create a 2D line on a layer.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -7685,6 +7753,37 @@ pub struct Layer2dObjectOptions {
 }
 
 impl Layer2dObjectOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create the beatmap's spinners on a 2D layer as one node of sprite children.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Layer2dSpinnerCreateOptions {
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beatmap: Option<models::Beatmap>,
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gameplay: Option<models::GameplayOptions>,
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mods: Option<Vec<String>>,
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl Layer2dSpinnerCreateOptions {
     /// Creates options with its required fields populated.
     pub fn new() -> Self {
         Self::default()
@@ -7844,6 +7943,74 @@ impl From<(String,)> for Layer2dTriangleCreateOptions {
     }
 }
 
+/// Create an autopilot/replay cursor on a 3D layer as one node of sprite children.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Layer3dAutopilotCursorCreateOptions {
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beatmap: Option<models::Beatmap>,
+    /// An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub replay_path: Option<String>,
+    /// How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub replay_mode: Option<models::ReplayMode>,
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gameplay: Option<models::GameplayOptions>,
+    /// Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mods: Option<Vec<String>>,
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl Layer3dAutopilotCursorCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create the beatmap's hit objects on a 3D layer as one node of sprite children.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Layer3dHitobjectsCreateOptions {
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beatmap: Option<models::Beatmap>,
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gameplay: Option<models::GameplayOptions>,
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mods: Option<Vec<String>>,
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl Layer3dHitobjectsCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Create a 3D line on a layer.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -7987,6 +8154,37 @@ pub struct Layer3dObjectOptions {
 }
 
 impl Layer3dObjectOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create the beatmap's spinners on a 3D layer as one node of sprite children.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Layer3dSpinnerCreateOptions {
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beatmap: Option<models::Beatmap>,
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gameplay: Option<models::GameplayOptions>,
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mods: Option<Vec<String>>,
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl Layer3dSpinnerCreateOptions {
     /// Creates options with its required fields populated.
     pub fn new() -> Self {
         Self::default()
@@ -8146,6 +8344,43 @@ impl From<(String,)> for Layer3dTriangleCreateOptions {
     }
 }
 
+/// Create an autopilot/replay cursor on a layer.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LayerAutopilotCursorCreateOptions {
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beatmap: Option<models::Beatmap>,
+    /// An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub replay_path: Option<String>,
+    /// How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub replay_mode: Option<models::ReplayMode>,
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gameplay: Option<models::GameplayOptions>,
+    /// Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mods: Option<Vec<String>>,
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl LayerAutopilotCursorCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Set a layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -8250,6 +8485,37 @@ impl From<i64> for LayerHandleOptions {
     }
 }
 
+/// Create the beatmap's hit objects (circles, sliders and spinners) on a layer.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LayerHitobjectsCreateOptions {
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beatmap: Option<models::Beatmap>,
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gameplay: Option<models::GameplayOptions>,
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mods: Option<Vec<String>>,
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl LayerHitobjectsCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Look up a sprite, animation or sample on a layer or group by index.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -8274,6 +8540,37 @@ impl From<i32> for LayerObjectOptions {
 impl From<(i32,)> for LayerObjectOptions {
     fn from(value: (i32,)) -> Self {
         Self { index: value.0 }
+    }
+}
+
+/// Create the beatmap's spinners on a layer.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LayerSpinnerCreateOptions {
+    /// The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beatmap: Option<models::Beatmap>,
+    /// Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gameplay: Option<models::GameplayOptions>,
+    /// Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mods: Option<Vec<String>>,
+    /// A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+    /// The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// An optional group/node label for `Layer2d`/`Layer3d` operations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl LayerSpinnerCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -18235,6 +18532,60 @@ pub trait Layer2dOps: Sized + Serialize {
         Ok(Animation2d::new(value))
     }
 
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    fn create_gameplay_cursor2d(
+        &self,
+        options: impl Into<Layer2dAutopilotCursorCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        let options: Layer2dAutopilotCursorCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Layer2d.createGameplayCursor2d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node2d>(request)?;
+        Ok(Node2d::new(value))
+    }
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    fn create_gameplay_hitobjects2d(
+        &self,
+        options: impl Into<Layer2dHitobjectsCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        let options: Layer2dHitobjectsCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert(
+            "op".to_string(),
+            json!("Layer2d.createGameplayHitobjects2d"),
+        );
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node2d>(request)?;
+        Ok(Node2d::new(value))
+    }
+
+    /// Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    fn create_gameplay_spinners2d(
+        &self,
+        options: impl Into<Layer2dSpinnerCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        let options: Layer2dSpinnerCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Layer2d.createGameplaySpinners2d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node2d>(request)?;
+        Ok(Node2d::new(value))
+    }
+
     /// Create a 2D line on the layer; the layer is assigned from this layer.
     fn create_line(&self, options: impl Into<Layer2dLineCreateOptions>) -> Result<Line2d, Error> {
         let options: Layer2dLineCreateOptions = options.into();
@@ -18402,6 +18753,60 @@ pub trait Layer3dOps: Sized + Serialize {
         let request = serde_json::Value::Object(request);
         let value = crate::client::call::<models::Node3d>(request)?;
         Ok(Animation3d::new(value))
+    }
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    fn create_gameplay_cursor3d(
+        &self,
+        options: impl Into<Layer3dAutopilotCursorCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        let options: Layer3dAutopilotCursorCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Layer3d.createGameplayCursor3d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Node3d::new(value))
+    }
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    fn create_gameplay_hitobjects3d(
+        &self,
+        options: impl Into<Layer3dHitobjectsCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        let options: Layer3dHitobjectsCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert(
+            "op".to_string(),
+            json!("Layer3d.createGameplayHitobjects3d"),
+        );
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Node3d::new(value))
+    }
+
+    /// Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    fn create_gameplay_spinners3d(
+        &self,
+        options: impl Into<Layer3dSpinnerCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        let options: Layer3dSpinnerCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Layer3d.createGameplaySpinners3d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Node3d::new(value))
     }
 
     /// Create a 3D line on the layer; the layer is assigned from this layer.
@@ -26571,6 +26976,30 @@ impl Layer2d {
         <Self as Layer2dOps>::create_animation(self, options)
     }
 
+    /// Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_cursor2d(
+        &self,
+        options: impl Into<Layer2dAutopilotCursorCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        <Self as Layer2dOps>::create_gameplay_cursor2d(self, options)
+    }
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_hitobjects2d(
+        &self,
+        options: impl Into<Layer2dHitobjectsCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        <Self as Layer2dOps>::create_gameplay_hitobjects2d(self, options)
+    }
+
+    /// Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_spinners2d(
+        &self,
+        options: impl Into<Layer2dSpinnerCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        <Self as Layer2dOps>::create_gameplay_spinners2d(self, options)
+    }
+
     /// Create a 2D line on the layer; the layer is assigned from this layer.
     pub fn create_line(
         &self,
@@ -26686,6 +27115,30 @@ impl Layer3d {
         options: impl Into<Layer3dSpriteCreateOptions>,
     ) -> Result<Animation3d, Error> {
         <Self as Layer3dOps>::create_animation(self, options)
+    }
+
+    /// Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_cursor3d(
+        &self,
+        options: impl Into<Layer3dAutopilotCursorCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        <Self as Layer3dOps>::create_gameplay_cursor3d(self, options)
+    }
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_hitobjects3d(
+        &self,
+        options: impl Into<Layer3dHitobjectsCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        <Self as Layer3dOps>::create_gameplay_hitobjects3d(self, options)
+    }
+
+    /// Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+    pub fn create_gameplay_spinners3d(
+        &self,
+        options: impl Into<Layer3dSpinnerCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        <Self as Layer3dOps>::create_gameplay_spinners3d(self, options)
     }
 
     /// Create a 3D line on the layer; the layer is assigned from this layer.
@@ -43913,6 +44366,66 @@ impl<'a> Layer<'a> {
                 sb: &mut *self.sb,
                 handle,
             },
+        })
+    }
+
+    /// Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+    pub fn create_gameplay_cursor(
+        &mut self,
+        options: impl Into<LayerAutopilotCursorCreateOptions>,
+    ) -> Result<Group<'_>, Error> {
+        let options: LayerAutopilotCursorCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("op".to_string(), json!("Layer.createGameplayCursor"));
+        let request = serde_json::Value::Object(request);
+        let handle = self.sb.exec::<models::LayerHandle>(request)?;
+        Ok(Group {
+            sb: &mut *self.sb,
+            handle,
+        })
+    }
+
+    /// Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    pub fn create_gameplay_hitobjects(
+        &mut self,
+        options: impl Into<LayerHitobjectsCreateOptions>,
+    ) -> Result<Group<'_>, Error> {
+        let options: LayerHitobjectsCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("op".to_string(), json!("Layer.createGameplayHitobjects"));
+        let request = serde_json::Value::Object(request);
+        let handle = self.sb.exec::<models::LayerHandle>(request)?;
+        Ok(Group {
+            sb: &mut *self.sb,
+            handle,
+        })
+    }
+
+    /// Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+    pub fn create_gameplay_spinners(
+        &mut self,
+        options: impl Into<LayerSpinnerCreateOptions>,
+    ) -> Result<Group<'_>, Error> {
+        let options: LayerSpinnerCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("op".to_string(), json!("Layer.createGameplaySpinners"));
+        let request = serde_json::Value::Object(request);
+        let handle = self.sb.exec::<models::LayerHandle>(request)?;
+        Ok(Group {
+            sb: &mut *self.sb,
+            handle,
         })
     }
 

@@ -15,6 +15,18 @@ A storyboard layer bound to the 2D object model.
 | `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                        | `string`                                     |          | The layer name.                                    |
 | `osbLayer` (TypeScript, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++) | [OsbLayer](/reference/sdk/models/o#OsbLayer) |          | The osu! layer the layer's objects are written to. |
 
+## Layer2dAutopilotCursorCreateRequest {#Layer2dAutopilotCursorCreateRequest}
+
+Create an autopilot/replay cursor on a 2D layer as one node of sprite children.
+
+A `object`.
+
+## Layer2dHitobjectsCreateRequest {#Layer2dHitobjectsCreateRequest}
+
+Create the beatmap's hit objects on a 2D layer as one node of sprite children.
+
+A `object`.
+
 ## Layer2dLineCreateRequest {#Layer2dLineCreateRequest}
 
 Create a 2D line on a layer.
@@ -36,6 +48,12 @@ Look up a 2D object created on a layer by index or name.
 | `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
 | `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer2d](/reference/sdk/models/l#Layer2d) | yes      | The layer to search.                                              |
 | `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
+
+## Layer2dSpinnerCreateRequest {#Layer2dSpinnerCreateRequest}
+
+Create the beatmap's spinners on a 2D layer as one node of sprite children.
+
+A `object`.
 
 ## Layer2dSpriteCreateRequest {#Layer2dSpriteCreateRequest}
 
@@ -75,6 +93,18 @@ A storyboard layer bound to the 3D object model.
 | `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                        | `string`                                     |          | The layer name.                                    |
 | `osbLayer` (TypeScript, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++) | [OsbLayer](/reference/sdk/models/o#OsbLayer) |          | The osu! layer the layer's objects are written to. |
 
+## Layer3dAutopilotCursorCreateRequest {#Layer3dAutopilotCursorCreateRequest}
+
+Create an autopilot/replay cursor on a 3D layer as one node of sprite children.
+
+A `object`.
+
+## Layer3dHitobjectsCreateRequest {#Layer3dHitobjectsCreateRequest}
+
+Create the beatmap's hit objects on a 3D layer as one node of sprite children.
+
+A `object`.
+
 ## Layer3dLineCreateRequest {#Layer3dLineCreateRequest}
 
 Create a 3D line on a layer.
@@ -103,6 +133,12 @@ Look up a 3D object created on a layer by index or name.
 | `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
 | `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
+## Layer3dSpinnerCreateRequest {#Layer3dSpinnerCreateRequest}
+
+Create the beatmap's spinners on a 3D layer as one node of sprite children.
+
+A `object`.
+
 ## Layer3dSpriteCreateRequest {#Layer3dSpriteCreateRequest}
 
 Create a 3D sprite or animation on a layer.
@@ -129,6 +165,12 @@ laid out on the node's XY plane.
 ## Layer3dTriangleCreateRequest {#Layer3dTriangleCreateRequest}
 
 Create a 3D triangle on a layer.
+
+A `object`.
+
+## LayerAutopilotCursorCreateRequest {#LayerAutopilotCursorCreateRequest}
+
+Create an autopilot/replay cursor on a layer.
 
 A `object`.
 
@@ -162,6 +204,12 @@ Resolve or create a layer by name or index.
 | `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
 | `osbLayer` (TypeScript, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
+## LayerHitobjectsCreateRequest {#LayerHitobjectsCreateRequest}
+
+Create the beatmap's hit objects (circles, sliders and spinners) on a layer.
+
+A `object`.
+
 ## LayerObjectRequest {#LayerObjectRequest}
 
 Look up a sprite, animation or sample on a layer or group by index.
@@ -170,6 +218,12 @@ Look up a sprite, animation or sample on a layer or group by index.
 | ---------------------------------------------------------------- | --------- | -------- | ----------------------------------------------------------- |
 | `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
 | `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
+
+## LayerSpinnerCreateRequest {#LayerSpinnerCreateRequest}
+
+Create the beatmap's spinners on a layer.
+
+A `object`.
 
 ## LayerTextCreateRequest {#LayerTextCreateRequest}
 

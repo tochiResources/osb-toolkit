@@ -40,9 +40,12 @@ import moe.tochi.osbtk.model.GroupRequest;
 import moe.tochi.osbtk.model.GroupReverseDepthRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HandleRequest;
+import moe.tochi.osbtk.model.LayerAutopilotCursorCreateRequest;
 import moe.tochi.osbtk.model.LayerConfigureRequest;
 import moe.tochi.osbtk.model.LayerHandle;
+import moe.tochi.osbtk.model.LayerHitobjectsCreateRequest;
 import moe.tochi.osbtk.model.LayerObjectRequest;
+import moe.tochi.osbtk.model.LayerSpinnerCreateRequest;
 import moe.tochi.osbtk.model.LayerTextCreateRequest;
 import moe.tochi.osbtk.model.OkResult;
 import moe.tochi.osbtk.model.SampleHandle;
@@ -597,6 +600,387 @@ public class LayerAPI {
 
         okhttp3.Call localVarCall = createAnimationValidateBeforeCall(createAnimationRequest, _callback);
         Type localVarReturnType = new TypeToken<Handle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createGameplayCursor
+     * @param layerAutopilotCursorCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the cursor&#39;s sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplayCursorCall(@javax.annotation.Nonnull LayerAutopilotCursorCreateRequest layerAutopilotCursorCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = layerAutopilotCursorCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer.createGameplayCursor";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createGameplayCursorValidateBeforeCall(@javax.annotation.Nonnull LayerAutopilotCursorCreateRequest layerAutopilotCursorCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'layerAutopilotCursorCreateRequest' is set
+        if (layerAutopilotCursorCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'layerAutopilotCursorCreateRequest' when calling createGameplayCursor(Async)");
+        }
+
+        return createGameplayCursorCall(layerAutopilotCursorCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+     * @param layerAutopilotCursorCreateRequest  (required)
+     * @return LayerHandle
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the cursor&#39;s sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    public LayerHandle createGameplayCursor(@javax.annotation.Nonnull LayerAutopilotCursorCreateRequest layerAutopilotCursorCreateRequest) throws ApiException {
+        ApiResponse<LayerHandle> localVarResp = _createGameplayCursorWithHttpInfo(layerAutopilotCursorCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+     * @param layerAutopilotCursorCreateRequest  (required)
+     * @return ApiResponse&lt;LayerHandle&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the cursor&#39;s sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<LayerHandle> _createGameplayCursorWithHttpInfo(@javax.annotation.Nonnull LayerAutopilotCursorCreateRequest layerAutopilotCursorCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGameplayCursorValidateBeforeCall(layerAutopilotCursorCreateRequest, null);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;. (asynchronously)
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under &#x60;directory&#x60;.
+     * @param layerAutopilotCursorCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the cursor&#39;s sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplayCursorAsync(@javax.annotation.Nonnull LayerAutopilotCursorCreateRequest layerAutopilotCursorCreateRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createGameplayCursorValidateBeforeCall(layerAutopilotCursorCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createGameplayHitobjects
+     * @param layerHitobjectsCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the gameplay&#39;s sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplayHitobjectsCall(@javax.annotation.Nonnull LayerHitobjectsCreateRequest layerHitobjectsCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = layerHitobjectsCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer.createGameplayHitobjects";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createGameplayHitobjectsValidateBeforeCall(@javax.annotation.Nonnull LayerHitobjectsCreateRequest layerHitobjectsCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'layerHitobjectsCreateRequest' is set
+        if (layerHitobjectsCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'layerHitobjectsCreateRequest' when calling createGameplayHitobjects(Async)");
+        }
+
+        return createGameplayHitobjectsCall(layerHitobjectsCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+     * @param layerHitobjectsCreateRequest  (required)
+     * @return LayerHandle
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the gameplay&#39;s sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    public LayerHandle createGameplayHitobjects(@javax.annotation.Nonnull LayerHitobjectsCreateRequest layerHitobjectsCreateRequest) throws ApiException {
+        ApiResponse<LayerHandle> localVarResp = _createGameplayHitobjectsWithHttpInfo(layerHitobjectsCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+     * @param layerHitobjectsCreateRequest  (required)
+     * @return ApiResponse&lt;LayerHandle&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the gameplay&#39;s sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<LayerHandle> _createGameplayHitobjectsWithHttpInfo(@javax.annotation.Nonnull LayerHitobjectsCreateRequest layerHitobjectsCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGameplayHitobjectsValidateBeforeCall(layerHitobjectsCreateRequest, null);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;. (asynchronously)
+     * Create the beatmap&#39;s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+     * @param layerHitobjectsCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the gameplay&#39;s sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplayHitobjectsAsync(@javax.annotation.Nonnull LayerHitobjectsCreateRequest layerHitobjectsCreateRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createGameplayHitobjectsValidateBeforeCall(layerHitobjectsCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createGameplaySpinners
+     * @param layerSpinnerCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the spinner sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplaySpinnersCall(@javax.annotation.Nonnull LayerSpinnerCreateRequest layerSpinnerCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = layerSpinnerCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer.createGameplaySpinners";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createGameplaySpinnersValidateBeforeCall(@javax.annotation.Nonnull LayerSpinnerCreateRequest layerSpinnerCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'layerSpinnerCreateRequest' is set
+        if (layerSpinnerCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'layerSpinnerCreateRequest' when calling createGameplaySpinners(Async)");
+        }
+
+        return createGameplaySpinnersCall(layerSpinnerCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+     * Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+     * @param layerSpinnerCreateRequest  (required)
+     * @return LayerHandle
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the spinner sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    public LayerHandle createGameplaySpinners(@javax.annotation.Nonnull LayerSpinnerCreateRequest layerSpinnerCreateRequest) throws ApiException {
+        ApiResponse<LayerHandle> localVarResp = _createGameplaySpinnersWithHttpInfo(layerSpinnerCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+     * Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+     * @param layerSpinnerCreateRequest  (required)
+     * @return ApiResponse&lt;LayerHandle&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the spinner sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<LayerHandle> _createGameplaySpinnersWithHttpInfo(@javax.annotation.Nonnull LayerSpinnerCreateRequest layerSpinnerCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGameplaySpinnersValidateBeforeCall(layerSpinnerCreateRequest, null);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;. (asynchronously)
+     * Create the beatmap&#39;s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under &#x60;directory&#x60;.
+     * @param layerSpinnerCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The group holding the spinner sprites and commands </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGameplaySpinnersAsync(@javax.annotation.Nonnull LayerSpinnerCreateRequest layerSpinnerCreateRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createGameplaySpinnersValidateBeforeCall(layerSpinnerCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

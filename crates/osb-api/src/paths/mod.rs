@@ -14,6 +14,7 @@ use crate::curve::{
     LineIntersectRequest, OptionalPointResult, StrokeRequest,
 };
 use crate::diagnostics::DiagnosticReport;
+use crate::gameplay::*;
 use crate::helper::{
     ChannelResult, ColorAdjustHueRequest, ColorApplyChannelRequest, ColorApplyRequest,
     ColorComplementRequest, ColorDarkenRequest, ColorDesaturateRequest, ColorFadeInRequest,

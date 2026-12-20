@@ -392,6 +392,36 @@ runtime_op!(
 );
 
 runtime_op!(
+    layer3d_create_gameplay_hitobjects3d,
+    "Layer3d",
+    "Layer3d.createGameplayHitobjects3d",
+    "/runtime/Layer3d.createGameplayHitobjects3d",
+    "Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.",
+    crate::gameplay::Layer3dHitobjectsCreateRequest,
+    Node3d
+);
+
+runtime_op!(
+    layer3d_create_gameplay_cursor3d,
+    "Layer3d",
+    "Layer3d.createGameplayCursor3d",
+    "/runtime/Layer3d.createGameplayCursor3d",
+    "Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.",
+    crate::gameplay::Layer3dAutopilotCursorCreateRequest,
+    Node3d
+);
+
+runtime_op!(
+    layer3d_create_gameplay_spinners3d,
+    "Layer3d",
+    "Layer3d.createGameplaySpinners3d",
+    "/runtime/Layer3d.createGameplaySpinners3d",
+    "Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.",
+    crate::gameplay::Layer3dSpinnerCreateRequest,
+    Node3d
+);
+
+runtime_op!(
     layer3d_get_sprite,
     "Layer3d",
     "Layer3d.getSprite",

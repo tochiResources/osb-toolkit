@@ -396,8 +396,17 @@ export function sceneValueFactoryTag(op: Operation): string | undefined {
 export function layerValueFactoryTag(op: Operation): string | undefined {
   if (op.tag !== 'Layer2d' && op.tag !== 'Layer3d') return undefined;
   const suffix = op.tag === 'Layer2d' ? '2d' : '3d';
-  // A text is a node holding one sprite child per unit.
-  if (op.name === 'createText') return `Node${suffix}`;
+  // A text or gameplay presentation is a node holding one sprite child per unit/part.
+  if (
+    op.name === 'createText' ||
+    op.name === 'createGameplayHitobjects2d' ||
+    op.name === 'createGameplayHitobjects3d' ||
+    op.name === 'createGameplayCursor2d' ||
+    op.name === 'createGameplayCursor3d' ||
+    op.name === 'createGameplaySpinners2d' ||
+    op.name === 'createGameplaySpinners3d'
+  )
+    return `Node${suffix}`;
   const match = /^(?:create|get)(Sprite|Animation|Line|LineEx|Triangle|Mesh)$/.exec(op.name);
   if (!match) return undefined;
   const kind = match[1] === 'LineEx' ? 'Line' : match[1];
@@ -922,8 +931,15 @@ export function osbClientResultInfo(tag: string, op: Operation): ResultInfo {
   if (layerBound && (op.name === 'createSample' || op.name === 'getSample'))
     return { kind: 'sample' };
   if (tag === 'Sample' && op.name === 'create') return { kind: 'sample' };
-  // A created text is a group of unit sprites: callers get the group object back.
-  if (layerBound && (op.name === 'createGroup' || op.name === 'createText'))
+  // A created text or gameplay presentation is a group of sprites: callers get the group object back.
+  if (
+    layerBound &&
+    (op.name === 'createGroup' ||
+      op.name === 'createText' ||
+      op.name === 'createGameplayHitobjects' ||
+      op.name === 'createGameplayCursor' ||
+      op.name === 'createGameplaySpinners')
+  )
     return { kind: 'groupObject' };
   if (tag === 'Generator' && op.name === 'createAudio') return { kind: 'audioClient' };
   if (!op.result) return { kind: 'void' };
@@ -1033,6 +1049,42 @@ const preferredOrder: Record<string, string[]> = {
   LayerTextCreateRequest: ['text', 'position', 'unit', 'style'],
   Layer2dTextCreateRequest: ['text', 'position', 'unit', 'style'],
   Layer3dTextCreateRequest: ['text', 'position', 'unit', 'style'],
+  LayerHitobjectsCreateRequest: ['beatmap', 'gameplay', 'mods', 'skinPath', 'directory', 'name'],
+  Layer2dHitobjectsCreateRequest: ['beatmap', 'gameplay', 'mods', 'skinPath', 'directory', 'name'],
+  Layer3dHitobjectsCreateRequest: ['beatmap', 'gameplay', 'mods', 'skinPath', 'directory', 'name'],
+  LayerSpinnerCreateRequest: ['beatmap', 'gameplay', 'mods', 'skinPath', 'directory', 'name'],
+  Layer2dSpinnerCreateRequest: ['beatmap', 'gameplay', 'mods', 'skinPath', 'directory', 'name'],
+  Layer3dSpinnerCreateRequest: ['beatmap', 'gameplay', 'mods', 'skinPath', 'directory', 'name'],
+  LayerAutopilotCursorCreateRequest: [
+    'beatmap',
+    'replayPath',
+    'replayMode',
+    'gameplay',
+    'mods',
+    'skinPath',
+    'directory',
+    'name',
+  ],
+  Layer2dAutopilotCursorCreateRequest: [
+    'beatmap',
+    'replayPath',
+    'replayMode',
+    'gameplay',
+    'mods',
+    'skinPath',
+    'directory',
+    'name',
+  ],
+  Layer3dAutopilotCursorCreateRequest: [
+    'beatmap',
+    'replayPath',
+    'replayMode',
+    'gameplay',
+    'mods',
+    'skinPath',
+    'directory',
+    'name',
+  ],
   TextMeasureRequest: ['text', 'style'],
   TextRenderRequest: ['text', 'output', 'style'],
   TextUnitsRequest: ['text', 'directory', 'unit', 'style'],

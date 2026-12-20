@@ -5571,6 +5571,87 @@ export function isKeyframeStaggerOptions(value: unknown): value is KeyframeStagg
 }
 
 /**
+ * Create an autopilot/replay cursor on a 2D layer as one node of sprite children.
+ */
+export interface Layer2dAutopilotCursorCreateOptions {
+    /**
+     * The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     */
+    beatmap?: Beatmap | null;
+    /**
+     * The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     */
+    directory?: string;
+    /**
+     * Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     */
+    gameplay?: GameplayOptions | null;
+    /**
+     * Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`).
+     * Omitting them uses NoMod for layer operations.
+     */
+    mods?: string[] | null;
+    /**
+     * An optional group/node label for `Layer2d`/`Layer3d` operations.
+     */
+    name?: string | null;
+    /**
+     * How the cursor replay is produced when no `replayPath` is given
+     * (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     */
+    replayMode?: ReplayMode | null;
+    /**
+     * An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     */
+    replayPath?: string | null;
+    /**
+     * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     */
+    skinPath?: string | null;
+}
+
+/** Type guard for {@link Layer2dAutopilotCursorCreateOptions}. */
+export function isLayer2dAutopilotCursorCreateOptions(value: unknown): value is Layer2dAutopilotCursorCreateOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value || 'directory' in value || 'gameplay' in value || 'mods' in value || 'name' in value || 'replayMode' in value || 'replayPath' in value || 'skinPath' in value);
+}
+
+/**
+ * Create the beatmap's hit objects on a 2D layer as one node of sprite children.
+ */
+export interface Layer2dHitobjectsCreateOptions {
+    /**
+     * The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     */
+    beatmap?: Beatmap | null;
+    /**
+     * The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     */
+    directory?: string;
+    /**
+     * Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     */
+    gameplay?: GameplayOptions | null;
+    /**
+     * Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+     * Omitting them uses NoMod for layer operations.
+     */
+    mods?: string[] | null;
+    /**
+     * An optional group/node label for `Layer2d`/`Layer3d` operations.
+     */
+    name?: string | null;
+    /**
+     * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     */
+    skinPath?: string | null;
+}
+
+/** Type guard for {@link Layer2dHitobjectsCreateOptions}. */
+export function isLayer2dHitobjectsCreateOptions(value: unknown): value is Layer2dHitobjectsCreateOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value || 'directory' in value || 'gameplay' in value || 'mods' in value || 'name' in value || 'skinPath' in value);
+}
+
+/**
  * Create a 2D line on a layer.
  */
 export interface Layer2dLineCreateOptions {
@@ -5641,6 +5722,42 @@ export interface Layer2dObjectOptions {
 /** Type guard for {@link Layer2dObjectOptions}. */
 export function isLayer2dObjectOptions(value: unknown): value is Layer2dObjectOptions {
     return typeof value === 'object' && value !== null && ('index' in value || 'name' in value);
+}
+
+/**
+ * Create the beatmap's spinners on a 2D layer as one node of sprite children.
+ */
+export interface Layer2dSpinnerCreateOptions {
+    /**
+     * The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     */
+    beatmap?: Beatmap | null;
+    /**
+     * The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     */
+    directory?: string;
+    /**
+     * Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     */
+    gameplay?: GameplayOptions | null;
+    /**
+     * Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+     * Omitting them uses NoMod for layer operations.
+     */
+    mods?: string[] | null;
+    /**
+     * An optional group/node label for `Layer2d`/`Layer3d` operations.
+     */
+    name?: string | null;
+    /**
+     * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     */
+    skinPath?: string | null;
+}
+
+/** Type guard for {@link Layer2dSpinnerCreateOptions}. */
+export function isLayer2dSpinnerCreateOptions(value: unknown): value is Layer2dSpinnerCreateOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value || 'directory' in value || 'gameplay' in value || 'mods' in value || 'name' in value || 'skinPath' in value);
 }
 
 /**
@@ -5747,6 +5864,87 @@ export interface Layer2dTriangleCreateOptions {
 /** Type guard for {@link Layer2dTriangleCreateOptions}. */
 export function isLayer2dTriangleCreateOptions(value: unknown): value is Layer2dTriangleCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
+ * Create an autopilot/replay cursor on a 3D layer as one node of sprite children.
+ */
+export interface Layer3dAutopilotCursorCreateOptions {
+    /**
+     * The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     */
+    beatmap?: Beatmap | null;
+    /**
+     * The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     */
+    directory?: string;
+    /**
+     * Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     */
+    gameplay?: GameplayOptions | null;
+    /**
+     * Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`).
+     * Omitting them uses NoMod for layer operations.
+     */
+    mods?: string[] | null;
+    /**
+     * An optional group/node label for `Layer2d`/`Layer3d` operations.
+     */
+    name?: string | null;
+    /**
+     * How the cursor replay is produced when no `replayPath` is given
+     * (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     */
+    replayMode?: ReplayMode | null;
+    /**
+     * An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     */
+    replayPath?: string | null;
+    /**
+     * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     */
+    skinPath?: string | null;
+}
+
+/** Type guard for {@link Layer3dAutopilotCursorCreateOptions}. */
+export function isLayer3dAutopilotCursorCreateOptions(value: unknown): value is Layer3dAutopilotCursorCreateOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value || 'directory' in value || 'gameplay' in value || 'mods' in value || 'name' in value || 'replayMode' in value || 'replayPath' in value || 'skinPath' in value);
+}
+
+/**
+ * Create the beatmap's hit objects on a 3D layer as one node of sprite children.
+ */
+export interface Layer3dHitobjectsCreateOptions {
+    /**
+     * The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     */
+    beatmap?: Beatmap | null;
+    /**
+     * The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     */
+    directory?: string;
+    /**
+     * Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     */
+    gameplay?: GameplayOptions | null;
+    /**
+     * Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+     * Omitting them uses NoMod for layer operations.
+     */
+    mods?: string[] | null;
+    /**
+     * An optional group/node label for `Layer2d`/`Layer3d` operations.
+     */
+    name?: string | null;
+    /**
+     * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     */
+    skinPath?: string | null;
+}
+
+/** Type guard for {@link Layer3dHitobjectsCreateOptions}. */
+export function isLayer3dHitobjectsCreateOptions(value: unknown): value is Layer3dHitobjectsCreateOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value || 'directory' in value || 'gameplay' in value || 'mods' in value || 'name' in value || 'skinPath' in value);
 }
 
 /**
@@ -5870,6 +6068,42 @@ export function isLayer3dObjectOptions(value: unknown): value is Layer3dObjectOp
 }
 
 /**
+ * Create the beatmap's spinners on a 3D layer as one node of sprite children.
+ */
+export interface Layer3dSpinnerCreateOptions {
+    /**
+     * The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     */
+    beatmap?: Beatmap | null;
+    /**
+     * The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     */
+    directory?: string;
+    /**
+     * Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     */
+    gameplay?: GameplayOptions | null;
+    /**
+     * Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+     * Omitting them uses NoMod for layer operations.
+     */
+    mods?: string[] | null;
+    /**
+     * An optional group/node label for `Layer2d`/`Layer3d` operations.
+     */
+    name?: string | null;
+    /**
+     * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     */
+    skinPath?: string | null;
+}
+
+/** Type guard for {@link Layer3dSpinnerCreateOptions}. */
+export function isLayer3dSpinnerCreateOptions(value: unknown): value is Layer3dSpinnerCreateOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value || 'directory' in value || 'gameplay' in value || 'mods' in value || 'name' in value || 'skinPath' in value);
+}
+
+/**
  * Create a 3D sprite or animation on a layer.
  */
 export interface Layer3dSpriteCreateOptions {
@@ -5977,6 +6211,51 @@ export function isLayer3dTriangleCreateOptions(value: unknown): value is Layer3d
 }
 
 /**
+ * Create an autopilot/replay cursor on a layer.
+ */
+export interface LayerAutopilotCursorCreateOptions {
+    /**
+     * The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     */
+    beatmap?: Beatmap | null;
+    /**
+     * The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     */
+    directory?: string;
+    /**
+     * Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     */
+    gameplay?: GameplayOptions | null;
+    /**
+     * Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`).
+     * Omitting them uses NoMod for layer operations.
+     */
+    mods?: string[] | null;
+    /**
+     * An optional group/node label for `Layer2d`/`Layer3d` operations.
+     */
+    name?: string | null;
+    /**
+     * How the cursor replay is produced when no `replayPath` is given
+     * (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+     */
+    replayMode?: ReplayMode | null;
+    /**
+     * An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+     */
+    replayPath?: string | null;
+    /**
+     * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     */
+    skinPath?: string | null;
+}
+
+/** Type guard for {@link LayerAutopilotCursorCreateOptions}. */
+export function isLayerAutopilotCursorCreateOptions(value: unknown): value is LayerAutopilotCursorCreateOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value || 'directory' in value || 'gameplay' in value || 'mods' in value || 'name' in value || 'replayMode' in value || 'replayPath' in value || 'skinPath' in value);
+}
+
+/**
  * Set a layer's or group's static configuration: reverse depth and in/out
  * points applied to every sprite and sample in it (intersected with their own).
  */
@@ -6027,6 +6306,42 @@ export function isLayerHandleOptions(value: unknown): value is LayerHandleOption
 }
 
 /**
+ * Create the beatmap's hit objects (circles, sliders and spinners) on a layer.
+ */
+export interface LayerHitobjectsCreateOptions {
+    /**
+     * The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     */
+    beatmap?: Beatmap | null;
+    /**
+     * The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     */
+    directory?: string;
+    /**
+     * Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     */
+    gameplay?: GameplayOptions | null;
+    /**
+     * Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+     * Omitting them uses NoMod for layer operations.
+     */
+    mods?: string[] | null;
+    /**
+     * An optional group/node label for `Layer2d`/`Layer3d` operations.
+     */
+    name?: string | null;
+    /**
+     * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     */
+    skinPath?: string | null;
+}
+
+/** Type guard for {@link LayerHitobjectsCreateOptions}. */
+export function isLayerHitobjectsCreateOptions(value: unknown): value is LayerHitobjectsCreateOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value || 'directory' in value || 'gameplay' in value || 'mods' in value || 'name' in value || 'skinPath' in value);
+}
+
+/**
  * Look up a sprite, animation or sample on a layer or group by index.
  */
 export interface LayerObjectOptions {
@@ -6039,6 +6354,42 @@ export interface LayerObjectOptions {
 /** Type guard for {@link LayerObjectOptions}. */
 export function isLayerObjectOptions(value: unknown): value is LayerObjectOptions {
     return typeof value === 'object' && value !== null && ('index' in value);
+}
+
+/**
+ * Create the beatmap's spinners on a layer.
+ */
+export interface LayerSpinnerCreateOptions {
+    /**
+     * The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+     */
+    beatmap?: Beatmap | null;
+    /**
+     * The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+     */
+    directory?: string;
+    /**
+     * Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+     */
+    gameplay?: GameplayOptions | null;
+    /**
+     * Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`).
+     * Omitting them uses NoMod for layer operations.
+     */
+    mods?: string[] | null;
+    /**
+     * An optional group/node label for `Layer2d`/`Layer3d` operations.
+     */
+    name?: string | null;
+    /**
+     * A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+     */
+    skinPath?: string | null;
+}
+
+/** Type guard for {@link LayerSpinnerCreateOptions}. */
+export function isLayerSpinnerCreateOptions(value: unknown): value is LayerSpinnerCreateOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value || 'directory' in value || 'gameplay' in value || 'mods' in value || 'name' in value || 'skinPath' in value);
 }
 
 /**

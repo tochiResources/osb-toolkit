@@ -4,21 +4,27 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.layer_api import LayerAPI
 from osbtk.models.storyboard.active_span import ActiveSpan
+from osbtk.models.beatmap.beatmap import Beatmap
 from osbtk.models.api.storyboard.create_animation_request import CreateAnimationRequest
 from osbtk.models.api.storyboard.create_sample_request import CreateSampleRequest
 from osbtk.models.api.storyboard.create_sprite_request import CreateSpriteRequest
+from osbtk.models.media.gameplay_options import GameplayOptions
 from osbtk.models.api.storyboard.group_add_index_request import GroupAddIndexRequest
 from osbtk.models.api.storyboard.group_change_position_request import GroupChangePositionRequest
 from osbtk.models.api.storyboard.group_indexes_result import GroupIndexesResult
 from osbtk.models.api.storyboard.group_request import GroupRequest
 from osbtk.models.api.storyboard.group_reverse_depth_request import GroupReverseDepthRequest
 from osbtk.models.api.storyboard.handle_request import HandleRequest
+from osbtk.models.api.text.layer_autopilot_cursor_create_request import LayerAutopilotCursorCreateRequest
 from osbtk.models.api.storyboard.layer_configure_request import LayerConfigureRequest
+from osbtk.models.api.text.layer_hitobjects_create_request import LayerHitobjectsCreateRequest
 from osbtk.models.api.storyboard.layer_object_request import LayerObjectRequest
+from osbtk.models.api.text.layer_spinner_create_request import LayerSpinnerCreateRequest
 from osbtk.models.api.text.layer_text_create_request import LayerTextCreateRequest
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.core.osb_origin import OsbOrigin
+from osbtk.models.media.replay_mode import ReplayMode
 from osbtk.models.api.storyboard.samples_result import SamplesResult
 from osbtk.models.api.storyboard.sprites_result import SpritesResult
 from osbtk.models.text.text_style import TextStyle
@@ -26,7 +32,7 @@ from osbtk.models.text.text_unit import TextUnit
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions, LayerConfigureOptions, LayerObjectOptions, LayerTextCreateOptions, to_kwargs
+from osbtk.client.options import CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions, LayerAutopilotCursorCreateOptions, LayerConfigureOptions, LayerHitobjectsCreateOptions, LayerObjectOptions, LayerSpinnerCreateOptions, LayerTextCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 from typing import TYPE_CHECKING
@@ -229,6 +235,397 @@ class Layer(Disposable, ABC):
         options = args[0] if args and isinstance(args[0], CreateAnimationOptions) else CreateAnimationOptions(*args, **kwargs)
         handle = self._api.create_animation(CreateAnimationRequest(layer_handle=self._handle, **to_kwargs(options)))
         return self._create_animation_client(handle.layer, handle.sprite)
+
+    @overload
+    def create_gameplay_cursor(self) -> Group:
+        """Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+        Returns:
+            The group holding the cursor's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor(self, beatmap: Optional[Beatmap]) -> Group:
+        """Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+
+        Returns:
+            The group holding the cursor's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor(self, beatmap: Optional[Beatmap], replayPath: Optional[str]) -> Group:
+        """Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+
+        Returns:
+            The group holding the cursor's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode]) -> Group:
+        """Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+
+        Returns:
+            The group holding the cursor's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode], gameplay: Optional[GameplayOptions]) -> Group:
+        """Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+
+        Returns:
+            The group holding the cursor's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode], gameplay: Optional[GameplayOptions], mods: Optional[List[str]]) -> Group:
+        """Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+
+        Returns:
+            The group holding the cursor's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str]) -> Group:
+        """Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+
+        Returns:
+            The group holding the cursor's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str]) -> Group:
+        """Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+
+        Returns:
+            The group holding the cursor's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor(self, beatmap: Optional[Beatmap], replayPath: Optional[str], replayMode: Optional[ReplayMode], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str], name: Optional[str]) -> Group:
+        """Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            replayPath: An `.osr` replay file whose cursor is drawn; wins over `replayMode`.
+            replayMode: How the cursor replay is produced when no `replayPath` is given (default `auto`; `none` without autoplay/autopilot/relax mods draws no cursor).
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["AP", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+            name: An optional group/node label for `Layer2d`/`Layer3d` operations.
+
+        Returns:
+            The group holding the cursor's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_cursor(self, options: LayerAutopilotCursorCreateOptions) -> Group:
+        """Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+        Args:
+            options: Create an autopilot/replay cursor on a layer.
+
+        Returns:
+            The group holding the cursor's sprites and commands
+        """
+        ...
+
+    def create_gameplay_cursor(self, *args: object, **kwargs: object) -> Group:
+        """Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+
+        Returns:
+            The group holding the cursor's sprites and commands
+        """
+        options = args[0] if args and isinstance(args[0], LayerAutopilotCursorCreateOptions) else LayerAutopilotCursorCreateOptions(*args, **kwargs)
+        handle = self._api.create_gameplay_cursor(LayerAutopilotCursorCreateRequest(layer=self._handle, **to_kwargs(options)))
+        return self._create_group_client(handle.layer)
+
+    @overload
+    def create_gameplay_hitobjects(self) -> Group:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Returns:
+            The group holding the gameplay's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects(self, beatmap: Optional[Beatmap]) -> Group:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+
+        Returns:
+            The group holding the gameplay's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions]) -> Group:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+
+        Returns:
+            The group holding the gameplay's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]]) -> Group:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+
+        Returns:
+            The group holding the gameplay's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str]) -> Group:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+
+        Returns:
+            The group holding the gameplay's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str]) -> Group:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+
+        Returns:
+            The group holding the gameplay's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str], name: Optional[str]) -> Group:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+            name: An optional group/node label for `Layer2d`/`Layer3d` operations.
+
+        Returns:
+            The group holding the gameplay's sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_hitobjects(self, options: LayerHitobjectsCreateOptions) -> Group:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            options: Create the beatmap's hit objects (circles, sliders and spinners) on a layer.
+
+        Returns:
+            The group holding the gameplay's sprites and commands
+        """
+        ...
+
+    def create_gameplay_hitobjects(self, *args: object, **kwargs: object) -> Group:
+        """Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Returns:
+            The group holding the gameplay's sprites and commands
+        """
+        options = args[0] if args and isinstance(args[0], LayerHitobjectsCreateOptions) else LayerHitobjectsCreateOptions(*args, **kwargs)
+        handle = self._api.create_gameplay_hitobjects(LayerHitobjectsCreateRequest(layer=self._handle, **to_kwargs(options)))
+        return self._create_group_client(handle.layer)
+
+    @overload
+    def create_gameplay_spinners(self) -> Group:
+        """Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Returns:
+            The group holding the spinner sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners(self, beatmap: Optional[Beatmap]) -> Group:
+        """Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+
+        Returns:
+            The group holding the spinner sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions]) -> Group:
+        """Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+
+        Returns:
+            The group holding the spinner sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]]) -> Group:
+        """Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+
+        Returns:
+            The group holding the spinner sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str]) -> Group:
+        """Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+
+        Returns:
+            The group holding the spinner sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str]) -> Group:
+        """Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+
+        Returns:
+            The group holding the spinner sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners(self, beatmap: Optional[Beatmap], gameplay: Optional[GameplayOptions], mods: Optional[List[str]], skinPath: Optional[str], directory: Optional[str], name: Optional[str]) -> Group:
+        """Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            beatmap: The beatmap whose gameplay is created; omitted uses the runtime's active beatmap.
+            gameplay: Gameplay appearance options shared with `Media.exportStoryboardVideo`.
+            mods: Enabled osu!standard mods by acronym or name (for example `["HD", "DT"]`). Omitting them uses NoMod for layer operations.
+            skinPath: A skin folder path or `.osk` archive (default: the bundled Crystler -reloaded- [mapping] skin).
+            directory: The mapset-relative directory where used skin and generated textures are written (default `sb/gameplay`).
+            name: An optional group/node label for `Layer2d`/`Layer3d` operations.
+
+        Returns:
+            The group holding the spinner sprites and commands
+        """
+        ...
+
+    @overload
+    def create_gameplay_spinners(self, options: LayerSpinnerCreateOptions) -> Group:
+        """Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Args:
+            options: Create the beatmap's spinners on a layer.
+
+        Returns:
+            The group holding the spinner sprites and commands
+        """
+        ...
+
+    def create_gameplay_spinners(self, *args: object, **kwargs: object) -> Group:
+        """Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+
+        Returns:
+            The group holding the spinner sprites and commands
+        """
+        options = args[0] if args and isinstance(args[0], LayerSpinnerCreateOptions) else LayerSpinnerCreateOptions(*args, **kwargs)
+        handle = self._api.create_gameplay_spinners(LayerSpinnerCreateRequest(layer=self._handle, **to_kwargs(options)))
+        return self._create_group_client(handle.layer)
 
     def create_group(self) -> Group:
         """Create a nested child group under this layer or group and return its handle.
