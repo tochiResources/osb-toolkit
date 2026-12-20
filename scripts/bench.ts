@@ -338,9 +338,22 @@ for (const [index, scenario] of scenarios.entries()) {
 
 // ---- report --------------------------------------------------------------------
 
+/** A duration in the largest unit that keeps it at or above 1: ms, s, min or h. */
+function duration(milliseconds: number): string {
+  const units: Array<[string, number]> = [
+    ['h', 3_600_000],
+    ['min', 60_000],
+    ['s', 1000],
+  ];
+  for (const [unit, size] of units) {
+    if (milliseconds >= size) return `${(milliseconds / size).toFixed(2)} ${unit}`;
+  }
+  return `${milliseconds >= 100 ? milliseconds.toFixed(0) : milliseconds.toFixed(1)} ms`;
+}
+
 function ms(value: number, base?: number): string {
   const ratio = base && base > 0 ? ` (${(value / base).toFixed(2)}×)` : '';
-  return `${value >= 100 ? value.toFixed(0) : value.toFixed(1)} ms${ratio}`;
+  return `${duration(value)}${ratio}`;
 }
 
 const sections: string[] = [];
