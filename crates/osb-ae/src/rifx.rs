@@ -58,14 +58,7 @@ impl Block {
         let Some(data) = self.bytes() else {
             return String::new();
         };
-        if data.len() >= 8 && data[..4].eq_ignore_ascii_case(b"utf8") {
-            let length = u32::from_be_bytes([data[4], data[5], data[6], data[7]]) as usize;
-            if length + 8 > self.size as usize || length + 8 > data.len() {
-                return trim_nul(data);
-            }
-            return trim_nul(&data[8..8 + length]);
-        }
-        trim_nul(data)
+        block_text(data)
     }
 
     /// A big-endian `u16` at `offset`, when the payload is long enough.
@@ -138,6 +131,18 @@ impl List {
         }
         merged
     }
+}
+
+/// Decode a chunk payload as text, unwrapping an embedded `Utf8` header.
+pub(crate) fn block_text(data: &[u8]) -> String {
+    if data.len() >= 8 && data[..4].eq_ignore_ascii_case(b"utf8") {
+        let length = u32::from_be_bytes([data[4], data[5], data[6], data[7]]) as usize;
+        if length + 8 > data.len() {
+            return trim_nul(data);
+        }
+        return trim_nul(&data[8..8 + length]);
+    }
+    trim_nul(data)
 }
 
 pub(crate) fn trim_nul(data: &[u8]) -> String {

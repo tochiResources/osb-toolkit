@@ -19,12 +19,13 @@
 //! [`boltframe/aftereffects-aep-parser`](https://github.com/boltframe/aftereffects-aep-parser)
 //! (which builds on `rioam2/rifx`), keeping the same offsets and flag bits.
 
-mod aepx;
+pub mod aepx;
 mod error;
 mod item;
 mod layer;
 mod property;
 pub mod rifx;
+pub mod tree;
 
 use std::collections::HashMap;
 use std::io::Read;
@@ -35,6 +36,7 @@ pub use item::{FootageType, Item, ItemType};
 pub use layer::{Layer, LayerFrameBlendMode, LayerQuality, LayerSamplingMode};
 pub use property::{Interpolation, Keyframe, Marker, Property, PropertyType, Stream, TextDocument};
 pub use rifx::{Block, Data, List};
+pub use tree::{AepFile, Body, Chunk, EntryKind, IndexEntry, Limits, TreeIndex};
 
 /// Bits per channel.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -119,24 +121,33 @@ pub fn open(path: impl AsRef<Path>) -> AeResult<Project> {
 
 /// Parse an After Effects project from a reader.
 pub fn from_reader<R: Read>(mut reader: R) -> AeResult<Project> {
-    let root = rifx::read_root(&mut reader)?;
-    parse_project(&root)
+    let mut bytes = Vec::new();
+    reader.read_to_end(&mut bytes)?;
+    from_bytes(&bytes)
 }
 
 /// Parse an After Effects project from an in-memory buffer.
 pub fn from_bytes(bytes: &[u8]) -> AeResult<Project> {
-    from_reader(std::io::Cursor::new(bytes))
+    let file = tree::parse(bytes)?;
+    parse_project(&file.to_legacy_list())
 }
 
 /// Parse an After Effects XML project (`*.aepx`) from its text.
 pub fn from_aepx(text: &str) -> AeResult<Project> {
-    parse_project(&aepx::read_root(text)?)
+    from_aepx_bytes(text.as_bytes())
+}
+
+/// Parse an After Effects XML project (`*.aepx`) from bytes, rejecting
+/// invalid UTF-8.
+pub fn from_aepx_bytes(bytes: &[u8]) -> AeResult<Project> {
+    let file = aepx::parse(bytes)?;
+    parse_project(&file.to_legacy_list())
 }
 
 /// Open and parse an After Effects XML project file (`*.aepx`).
 pub fn open_aepx(path: impl AsRef<Path>) -> AeResult<Project> {
     let bytes = osb_core::io::read(path).map_err(std::io::Error::from)?;
-    from_aepx(&String::from_utf8_lossy(&bytes))
+    from_aepx_bytes(&bytes)
 }
 
 fn parse_project(root: &List) -> AeResult<Project> {
