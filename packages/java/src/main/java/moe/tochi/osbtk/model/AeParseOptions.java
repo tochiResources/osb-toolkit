@@ -95,7 +95,7 @@ public class AeParseOptions {
   }
 
   /**
-   * The intensity of custom (bezier) easings; [&#x60;AE_EASING_INTENSITY&#x60;] by default. &#x60;1&#x60; keeps the plain bezier curve.
+   * The intensity of custom (bezier) easings; [&#x60;AE_EASING_INTENSITY&#x60;] by default. &#x60;1&#x60; keeps the exact speed/influence cubic-bezier curve.
    * @return easingIntensity
    */
   @javax.annotation.Nullable

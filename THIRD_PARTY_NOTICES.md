@@ -19,6 +19,17 @@ Mediabunny is licensed under the [Mozilla Public License 2.0](https://www.mozill
 its source is available from its repository and npm, and MPL-2.0 covers only
 Mediabunny's own files, not osbTK's code.
 
+## EffectCraft and craft-libs
+
+After Effects keyframe evaluation in
+`crates/osb-runtime/src/after_effects/keyframes/` reimplements ideas and
+numeric behaviour from [EffectCraft](https://github.com/storytold/effectcraft)
+(`crates/keyframe`, `crates/geom`) and
+[craft-libs](https://github.com/storytold/craft-libs) (`crates/aep`), Copyright
+(c) 2026 ArtCraft Team and the EffectCraft/craft-libs contributors. Both
+projects are dual-licensed under MIT OR Apache-2.0; osbTK uses their MIT terms
+and includes no EffectCraft or craft-libs crates.
+
 ## FFmpeg
 
 osbTK does not include FFmpeg. The native SDKs (and the JavaScript SDK on

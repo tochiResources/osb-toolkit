@@ -283,18 +283,17 @@ pub struct AeItem {
     pub layers: Vec<AeLayer>,
 }
 
-/// The default intensity of After Effects custom (bezier) easings. AeBrew
-/// warps them with an exponent of `2 × 2.3`; this is the same exponent in
-/// [`CubicBezierEasing::intensity`] units, which matches After Effects'
-/// speed/influence curves closely.
-pub const AE_EASING_INTENSITY: f64 = 4.6;
+/// The default intensity of After Effects custom (bezier) easings. `1` keeps
+/// the exact speed/influence cubic-bezier curve; a different value warps its
+/// timing about linear (as the older AeBrew-style `4.6` approximation did).
+pub const AE_EASING_INTENSITY: f64 = 1.0;
 
 /// How After Effects keyframes are turned into toolkit keyframes.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AeParseOptions {
     /// The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by
-    /// default. `1` keeps the plain bezier curve.
+    /// default. `1` keeps the exact speed/influence cubic-bezier curve.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub easing_intensity: Option<f64>,
     /// Whether segments keep their exact After Effects curve (`true` by
@@ -348,3 +347,4 @@ mod live_rows;
 pub use live_rows::*;
 mod channels;
 use channels::*;
+pub mod keyframes;

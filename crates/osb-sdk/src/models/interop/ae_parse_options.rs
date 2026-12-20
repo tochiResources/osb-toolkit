@@ -22,7 +22,7 @@ pub struct AeParseOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_easing: Option<Option<bool>>,
-    /// The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the plain bezier curve.
+    /// The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the exact speed/influence cubic-bezier curve.
     #[serde(
         rename = "easingIntensity",
         default,

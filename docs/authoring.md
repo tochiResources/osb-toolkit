@@ -685,11 +685,11 @@ Texture swaps (`switchTexture`) are spans too: the old texture is active until
 the cut and the new one from it.
 
 **Easing intensity.** Easing intensities default to `1`, which leaves named
-easings and cubic-bezier curves unchanged. After Effects custom (bezier)
-easings are the exception. `AfterEffects.parseAep`, `parseAepx` and `parseLive`
-give them an intensity of `4.6` by default, the same curve AeBrew uses. Their
-`options` take `easingIntensity` to change it and `customEasing: false` to use
-the named easing (or linear) instead of the exact After Effects curve.
+easings and cubic-bezier curves unchanged. `AfterEffects.parseAep`, `parseAepx`
+and `parseLive` keep After Effects' exact speed/influence cubic-bezier curves
+at intensity `1` by default; their `options` take `easingIntensity` to warp the
+timing further and `customEasing: false` to use the named easing (or linear)
+instead of the exact After Effects curve.
 
 **Generate options.** `Generator.createGenerateOptions` combines a time step,
 a sampling, include/exclude filters (`createGenerateFilter`: layers, names, ids,

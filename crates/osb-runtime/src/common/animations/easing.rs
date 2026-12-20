@@ -145,16 +145,8 @@ impl CubicBezierEasing {
         if t >= 1.0 {
             return 1.0;
         }
-        if self.x1 == 0.0
-            && self.y1 == 0.0
-            && ((self.x2 == 0.0 && self.y2 == 0.0) || (self.x2 == 1.0 && self.y2 == 1.0))
-        {
-            return t;
-        }
-        let u = intensity_time(t, self.intensity);
-        let omu = 1.0 - u;
-        // Cubic Bezier y component for P0=(0,0), P1=(x1,y1), P2=(x2,y2), P3=(1,1).
-        3.0 * omu * omu * u * self.y1 + 3.0 * omu * u * u * self.y2 + u * u * u
+        let warped = intensity_time(t, self.intensity);
+        cubic_bezier(self.x1, self.y1, self.x2, self.y2, warped)
     }
 
     /// The exact cubic-bezier sub-curve between normalized times `t0..t1`
@@ -240,11 +232,15 @@ impl CubicBezierEasing {
                 + 3.0 * u * u * (1.0 - self.y2);
             (dx, dy)
         };
-        let (sx0, sy0) = point(t0);
-        let (sx1, sy1) = point(t1);
-        let (dx0, dy0) = derivative(t0);
-        let (dx1, dy1) = derivative(t1);
-        let du = t1 - t0;
+        // Slicing is in the curve parameter, not the x-domain t: find the
+        // parameters whose x coordinates are t0 and t1 first.
+        let u0 = bezier_u(self.x1, self.x2, t0);
+        let u1 = bezier_u(self.x1, self.x2, t1);
+        let (sx0, sy0) = point(u0);
+        let (sx1, sy1) = point(u1);
+        let (dx0, dy0) = derivative(u0);
+        let (dx1, dy1) = derivative(u1);
+        let du = u1 - u0;
         let (q1x, q1y) = (sx0 + du / 3.0 * dx0, sy0 + du / 3.0 * dy0);
         let (q2x, q2y) = (sx1 - du / 3.0 * dx1, sy1 - du / 3.0 * dy1);
         let width = sx1 - sx0;
@@ -590,9 +586,7 @@ mod tests {
         .unwrap();
         assert_eq!(intensified.intensity, 2.0);
         let warped = intensity_time(0.25, 2.0);
-        let expected = 3.0 * (1.0 - warped).powi(2) * warped * 0.0
-            + 3.0 * (1.0 - warped) * warped * warped * 1.0
-            + warped.powi(3);
+        let expected = cubic_bezier(0.42, 0.0, 0.58, 1.0, warped);
         assert!((intensified.apply(0.25) - expected).abs() < 1e-9);
         assert!(
             (array.apply(0.25)

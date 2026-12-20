@@ -21,7 +21,7 @@ var _ MappedNullable = &AeParseOptions{}
 type AeParseOptions struct {
 	// Whether segments keep their exact After Effects curve (`true` by default); `false` uses the named easing instead (linear when none).
 	CustomEasing NullableBool `json:"customEasing,omitempty"`
-	// The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the plain bezier curve.
+	// The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the exact speed/influence cubic-bezier curve.
 	EasingIntensity NullableFloat64 `json:"easingIntensity,omitempty"`
 	// The project root used to turn absolute footage paths into relative ones.
 	ProjectRoot NullableString `json:"projectRoot,omitempty"`

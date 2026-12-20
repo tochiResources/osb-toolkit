@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="AeParseOptions" /> class.
         /// </summary>
         /// <param name="customEasing">Whether segments keep their exact After Effects curve (&#x60;true&#x60; by default); &#x60;false&#x60; uses the named easing instead (linear when none)..</param>
-        /// <param name="easingIntensity">The intensity of custom (bezier) easings; [&#x60;AE_EASING_INTENSITY&#x60;] by default. &#x60;1&#x60; keeps the plain bezier curve..</param>
+        /// <param name="easingIntensity">The intensity of custom (bezier) easings; [&#x60;AE_EASING_INTENSITY&#x60;] by default. &#x60;1&#x60; keeps the exact speed/influence cubic-bezier curve..</param>
         /// <param name="projectRoot">The project root used to turn absolute footage paths into relative ones..</param>
         public AeParseOptions(bool? customEasing = default, double? easingIntensity = default, string projectRoot = default)
         {
@@ -55,9 +55,9 @@ namespace tochiRes.osbTK.Model
         public bool? CustomEasing { get; set; }
 
         /// <summary>
-        /// The intensity of custom (bezier) easings; [&#x60;AE_EASING_INTENSITY&#x60;] by default. &#x60;1&#x60; keeps the plain bezier curve.
+        /// The intensity of custom (bezier) easings; [&#x60;AE_EASING_INTENSITY&#x60;] by default. &#x60;1&#x60; keeps the exact speed/influence cubic-bezier curve.
         /// </summary>
-        /// <value>The intensity of custom (bezier) easings; [&#x60;AE_EASING_INTENSITY&#x60;] by default. &#x60;1&#x60; keeps the plain bezier curve.</value>
+        /// <value>The intensity of custom (bezier) easings; [&#x60;AE_EASING_INTENSITY&#x60;] by default. &#x60;1&#x60; keeps the exact speed/influence cubic-bezier curve.</value>
         [DataMember(Name = "easingIntensity", EmitDefaultValue = true)]
         public double? EasingIntensity { get; set; }
 

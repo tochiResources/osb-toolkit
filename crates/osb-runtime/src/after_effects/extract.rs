@@ -50,10 +50,7 @@ pub(super) fn color_channel_from_stream(
             .enumerate()
             .map(|(index, key)| {
                 let hold = key.out_interpolation == osb_ae::Interpolation::Hold;
-                let bezier = keys
-                    .get(index + 1)
-                    .filter(|_| key.out_interpolation == osb_ae::Interpolation::Bezier)
-                    .and_then(|next| segment_bezier(key, next, 0, false));
+                let bezier = crate::after_effects::keyframes::segment_bezier(keys, index, 0, false);
                 AeKeyframe {
                     time: to_ms(key.time_seconds),
                     value: 0.0,

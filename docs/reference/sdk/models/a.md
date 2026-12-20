@@ -378,11 +378,11 @@ A `markers` row of a live After Effects extraction.
 
 How After Effects keyframes are turned into toolkit keyframes.
 
-| Name                                                                                                       | Type                | Required | Description                                                                                                                          |
-| ---------------------------------------------------------------------------------------------------------- | ------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `customEasing` (TypeScript, Java, Python) · `CustomEasing` (C#, Go) · `custom_easing` (Rust, C++)          | `boolean` \| `null` |          | Whether segments keep their exact After Effects curve (`true` by default); `false` uses the named easing instead (linear when none). |
-| `easingIntensity` (TypeScript, Java, Python) · `EasingIntensity` (C#, Go) · `easing_intensity` (Rust, C++) | `number` \| `null`  |          | The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the plain bezier curve.                      |
-| `projectRoot` (TypeScript, Java, Python) · `ProjectRoot` (C#, Go) · `project_root` (Rust, C++)             | `string` \| `null`  |          | The project root used to turn absolute footage paths into relative ones.                                                             |
+| Name                                                                                                       | Type                | Required | Description                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------- | ------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `customEasing` (TypeScript, Java, Python) · `CustomEasing` (C#, Go) · `custom_easing` (Rust, C++)          | `boolean` \| `null` |          | Whether segments keep their exact After Effects curve (`true` by default); `false` uses the named easing instead (linear when none).  |
+| `easingIntensity` (TypeScript, Java, Python) · `EasingIntensity` (C#, Go) · `easing_intensity` (Rust, C++) | `number` \| `null`  |          | The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the exact speed/influence cubic-bezier curve. |
+| `projectRoot` (TypeScript, Java, Python) · `ProjectRoot` (C#, Go) · `project_root` (Rust, C++)             | `string` \| `null`  |          | The project root used to turn absolute footage paths into relative ones.                                                              |
 
 ## AeProject {#AeProject}
 

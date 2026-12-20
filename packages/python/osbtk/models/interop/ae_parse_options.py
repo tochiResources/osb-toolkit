@@ -28,7 +28,7 @@ class AeParseOptions(BaseModel):
     How After Effects keyframes are turned into toolkit keyframes.
     """ # noqa: E501
     custom_easing: Optional[StrictBool] = Field(default=None, description="Whether segments keep their exact After Effects curve (`true` by default); `false` uses the named easing instead (linear when none).", alias="customEasing")
-    easing_intensity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the plain bezier curve.", alias="easingIntensity")
+    easing_intensity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the exact speed/influence cubic-bezier curve.", alias="easingIntensity")
     project_root: Optional[StrictStr] = Field(default=None, description="The project root used to turn absolute footage paths into relative ones.", alias="projectRoot")
     __properties: ClassVar[List[str]] = ["customEasing", "easingIntensity", "projectRoot"]
 

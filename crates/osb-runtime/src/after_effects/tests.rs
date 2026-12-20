@@ -269,3 +269,123 @@ fn normalizes_static_markers_shapes_solids_and_paths() {
     assert_eq!(image.path.as_deref(), Some("assets/bg.jpg"));
     assert_eq!(image.origin, OsbOrigin::TopLeft);
 }
+
+#[test]
+fn curved_spatial_paths_are_sampled_into_shared_axis_keys() {
+    use osb_ae::{Item, ItemType, Keyframe as AeKey, Layer, Project, Property, Stream};
+    let mut keys = vec![
+        AeKey {
+            time_seconds: 0.0,
+            time_units: 0,
+            value: vec![0.0, 0.0, 0.0],
+            in_interpolation: osb_ae::Interpolation::Linear,
+            out_interpolation: osb_ae::Interpolation::Linear,
+            spatial_auto_bezier: true,
+            ..Default::default()
+        },
+        AeKey {
+            time_seconds: 1.0,
+            time_units: 1,
+            value: vec![10.0, 10.0, 0.0],
+            in_interpolation: osb_ae::Interpolation::Linear,
+            out_interpolation: osb_ae::Interpolation::Linear,
+            spatial_auto_bezier: true,
+            ..Default::default()
+        },
+        AeKey {
+            time_seconds: 2.0,
+            time_units: 2,
+            value: vec![20.0, 0.0, 0.0],
+            in_interpolation: osb_ae::Interpolation::Linear,
+            out_interpolation: osb_ae::Interpolation::Linear,
+            spatial_auto_bezier: true,
+            ..Default::default()
+        },
+    ];
+    keys[1].roving = true;
+    let position = Property {
+        match_name: "ADBE Position".into(),
+        name: "Position".into(),
+        stream: Some(Stream {
+            dimensions: 3,
+            animated: true,
+            spatial: true,
+            time_base: 1,
+            keyframes: keys,
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    let layer = Layer {
+        id: 1,
+        index: 1,
+        name: "layer".into(),
+        video_enabled: true,
+        properties: vec![Property {
+            match_name: "ADBE Transform Group".into(),
+            properties: vec![position],
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+    let comp = Item {
+        id: 2,
+        name: "Main".into(),
+        item_type: ItemType::Composition,
+        footage_dimensions: [640, 480],
+        composition_layers: vec![layer],
+        ..Default::default()
+    };
+    let project = Project {
+        expression_engine: String::new(),
+        depth: osb_ae::Bpc::Eight,
+        root_folder: Item {
+            id: 0,
+            name: "root".into(),
+            item_type: ItemType::Folder,
+            folder_contents: vec![comp],
+            ..Default::default()
+        },
+    };
+    let parsed = AeProject::from_parsed(&project, &AeParseOptions::default());
+    let baked = &parsed.compositions().next().unwrap().layers[0];
+    let x = baked
+        .channels
+        .iter()
+        .find(|c| c.property == "position" && c.axis == "x")
+        .unwrap();
+    let y = baked
+        .channels
+        .iter()
+        .find(|c| c.property == "position" && c.axis == "y")
+        .unwrap();
+    assert!(x.keyframes.len() > 100, "expected 60 Hz samples");
+    assert_eq!(x.keyframes.len(), y.keyframes.len());
+    assert!(x
+        .keyframes
+        .iter()
+        .zip(&y.keyframes)
+        .all(|(a, b)| (a.time - b.time).abs() < 1e-9));
+    assert_eq!(x.keyframes[0].time, 0.0);
+    assert!(x.keyframes[0].value.abs() < 1e-9);
+    assert!(y.keyframes[0].value.abs() < 1e-9);
+    let last_x = x.keyframes.last().unwrap();
+    let last_y = y.keyframes.last().unwrap();
+    assert!((last_x.value - 20.0).abs() < 1e-6);
+    assert!(last_y.value.abs() < 1e-6);
+    // The curved path is not the chord: the first second bulges above y = x.
+    let bulges = x
+        .keyframes
+        .iter()
+        .zip(&y.keyframes)
+        .any(|(kx, ky)| ky.value - kx.value > 0.1);
+    assert!(bulges, "expected the curved motion path to leave the chord");
+    assert!(x
+        .keyframes
+        .windows(2)
+        .all(|pair| pair[0].time <= pair[1].time));
+    assert!(x
+        .keyframes
+        .iter()
+        .all(|key| key.bezier.is_none() && key.easing == OsbEasing::None));
+}

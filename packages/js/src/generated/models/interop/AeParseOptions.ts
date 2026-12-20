@@ -26,7 +26,7 @@ export interface AeParseOptions {
     customEasing?: boolean | null;
     /**
      * The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by
-     * default. `1` keeps the plain bezier curve.
+     * default. `1` keeps the exact speed/influence cubic-bezier curve.
      */
     easingIntensity?: number | null;
     /**

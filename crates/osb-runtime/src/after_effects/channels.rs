@@ -323,26 +323,56 @@ pub(super) fn stream_channel(
     to_ms: &dyn Fn(f64) -> f64,
 ) -> Option<AeChannel> {
     let keyframes: Vec<AeKeyframe> = if stream.animated && !stream.keyframes.is_empty() {
-        let keys = &stream.keyframes;
-        keys.iter()
-            .enumerate()
-            .map(|(index, key)| {
-                let value = (axis.map)(key.value.get(axis.dimension).copied().unwrap_or(0.0));
-                let hold = key.out_interpolation == osb_ae::Interpolation::Hold;
-                let bezier = keys
-                    .get(index + 1)
-                    .filter(|_| key.out_interpolation == osb_ae::Interpolation::Bezier)
-                    .and_then(|next| segment_bezier(key, next, axis.dimension, stream.spatial));
-                AeKeyframe {
-                    time: to_ms(key.time_seconds),
-                    value,
-                    text: None,
-                    easing: OsbEasing::None,
-                    bezier,
-                    hold,
-                }
-            })
-            .collect()
+        let retimed = stream.keyframes.iter().any(|key| key.roving).then(|| {
+            let mut keys = stream.keyframes.clone();
+            crate::after_effects::keyframes::retime_roving(&mut keys, stream.spatial);
+            keys
+        });
+        let keys = retimed.as_deref().unwrap_or(&stream.keyframes);
+        if stream.spatial && crate::after_effects::keyframes::has_curved_spatial_segment(keys, true)
+        {
+            // A curved motion path cannot be represented by one cubic-bezier
+            // per axis: sample the path into linear keys so the vector bake
+            // keeps the arc-length motion and both axes share the same times.
+            let times = curved_sample_times(keys);
+            times
+                .into_iter()
+                .filter_map(|seconds| {
+                    let value =
+                        crate::after_effects::keyframes::evaluate_keys(keys, seconds, true)?;
+                    Some(AeKeyframe {
+                        time: to_ms(seconds),
+                        value: (axis.map)(value.get(axis.dimension).copied().unwrap_or(0.0)),
+                        text: None,
+                        easing: OsbEasing::None,
+                        bezier: None,
+                        hold: false,
+                    })
+                })
+                .collect()
+        } else {
+            keys.iter()
+                .enumerate()
+                .map(|(index, key)| {
+                    let value = (axis.map)(key.value.get(axis.dimension).copied().unwrap_or(0.0));
+                    let hold = key.out_interpolation == osb_ae::Interpolation::Hold;
+                    let bezier = crate::after_effects::keyframes::segment_bezier(
+                        keys,
+                        index,
+                        axis.dimension,
+                        stream.spatial,
+                    );
+                    AeKeyframe {
+                        time: to_ms(key.time_seconds),
+                        value,
+                        text: None,
+                        easing: OsbEasing::None,
+                        bezier,
+                        hold,
+                    }
+                })
+                .collect()
+        }
     } else {
         let value = (axis.map)(stream.static_value.get(axis.dimension).copied()?);
         if axis
@@ -364,48 +394,34 @@ pub(super) fn stream_channel(
     })
 }
 
-/// The cubic-bezier ease of the segment `key -> next` from After Effects'
-/// speed/influence pairs, or `None` when it is linear.
-pub(super) fn segment_bezier(
-    key: &osb_ae::Keyframe,
-    next: &osb_ae::Keyframe,
-    dimension: usize,
-    spatial: bool,
-) -> Option<CubicBezierEasing> {
-    let dimension = if spatial { 0 } else { dimension };
-    let duration = next.time_seconds - key.time_seconds;
-    let start = key.value.get(dimension).copied().unwrap_or(0.0);
-    let end = next.value.get(dimension).copied().unwrap_or(0.0);
-    let change = if spatial {
-        // Spatial speeds are along the motion path.
-        key.value
-            .iter()
-            .zip(&next.value)
-            .map(|(a, b)| (b - a) * (b - a))
-            .sum::<f64>()
-            .sqrt()
-    } else {
-        end - start
+/// Sample times for a curved spatial path: every source key time plus a
+/// uniform 60 Hz grid between the first and last keys.
+pub(super) fn curved_sample_times(keys: &[osb_ae::Keyframe]) -> Vec<f64> {
+    let Some(first) = keys.first() else {
+        return Vec::new();
     };
-    if duration <= 0.0 || change.abs() < 1e-12 {
-        return None;
+    let Some(last) = keys.last() else {
+        return Vec::new();
+    };
+    let start = first.time_seconds;
+    let end = last.time_seconds;
+    if !(start.is_finite() && end.is_finite()) || end <= start {
+        return keys.iter().map(|key| key.time_seconds).collect();
     }
-    let out_influence = key
-        .out_influence
-        .get(dimension)
-        .copied()
-        .unwrap_or(1.0 / 3.0);
-    let out_speed = key.out_speed.get(dimension).copied().unwrap_or(0.0);
-    let in_influence = next
-        .in_influence
-        .get(dimension)
-        .copied()
-        .unwrap_or(1.0 / 3.0);
-    let in_speed = next.in_speed.get(dimension).copied().unwrap_or(0.0);
-    let x1 = out_influence.clamp(0.0, 1.0);
-    let y1 = x1 * out_speed * duration / change;
-    let x2 = 1.0 - in_influence.clamp(0.0, 1.0);
-    let y2 = 1.0 - in_influence.clamp(0.0, 1.0) * in_speed * duration / change;
-    let linear = (y1 - x1).abs() < 1e-6 && (y2 - x2).abs() < 1e-6;
-    (!linear).then(|| CubicBezierEasing::new(x1, y1, x2, y2))
+    let step = 1.0 / 60.0;
+    let mut times = Vec::new();
+    let mut t = start;
+    let mut guard = 0usize;
+    while t < end && guard < 200_000 {
+        times.push(t);
+        t += step;
+        guard += 1;
+    }
+    for key in keys {
+        times.push(key.time_seconds);
+    }
+    times.push(end);
+    times.sort_by(f64::total_cmp);
+    times.dedup_by(|a, b| (*a - *b).abs() <= 1e-9);
+    times
 }
