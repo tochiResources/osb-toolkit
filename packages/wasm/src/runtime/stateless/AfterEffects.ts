@@ -22,9 +22,30 @@ export class AfterEffects {
     }
 
     /**
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     */
+    static parseDocument(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.parseDocument' });
+    }
+
+    /**
      * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      */
     static parseLive(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'AfterEffects.parseLive' });
+    }
+
+    /**
+     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     */
+    static writeAep(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.writeAep' });
+    }
+
+    /**
+     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+     */
+    static writeAepx(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.writeAepx' });
     }
 }

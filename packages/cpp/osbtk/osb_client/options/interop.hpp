@@ -22,6 +22,16 @@ struct AdapterRegisterOptions {
     AdapterDescriptor adapter = {};
 };
 
+/// `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
+struct AeDocumentParseOptions {
+    /// The file bytes.
+    std::optional<std::vector<int>> bytes;
+    /// The format; inferred from the path extension or content when absent.
+    std::optional<std::string> format;
+    /// The file path (used when `bytes` is empty).
+    std::optional<std::string> path;
+};
+
 /// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
 struct AeParseAepOptions {
     /// The `.aep` file bytes.
@@ -48,6 +58,16 @@ struct AeParseLiveOptions {
     std::optional<AeParseOptions> options;
     /// The rows (from `Project.snapshotAe` or a live extraction).
     AeLiveSnapshot snapshot = {};
+};
+
+/// `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+struct AeWriteDocumentOptions {
+    /// Write even when the target format reports losses (default false).
+    std::optional<bool> allow_losses;
+    /// The document to serialise.
+    AeDocument document = {};
+    /// Optional file path to write the bytes to as well.
+    std::optional<std::string> path;
 };
 
 /// `ImportPlan.baseName`.

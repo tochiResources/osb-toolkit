@@ -138,6 +138,45 @@ A `compositions` row of a live After Effects extraction.
 | `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)                           | `integer`           |          | The width in pixels.                                          |
 | `within_composition` (TypeScript, Java, Python, Rust, C++) · `Within_composition` (C#, Go) | `boolean`           |          | Whether the composition is nested inside another composition. |
 
+## AeDocument {#AeDocument}
+
+An owned, lossless After Effects project document.
+
+| Name                                                                 | Type                                                         | Required | Description                                                      |
+| -------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------- |
+| `chunks` (TypeScript, Java, Python, Rust, C++) · `Chunks` (C#, Go)   | [AeDocumentChunk](/reference/sdk/models/a#AeDocumentChunk)[] | yes      | The top-level chunks (`nhed`, `Fold`, ...).                      |
+| `trailer` (TypeScript, Java, Python, Rust, C++) · `Trailer` (C#, Go) | `integer`[]                                                  |          | Bytes after the declared container end (usually the XMP packet). |
+
+## AeDocumentChunk {#AeDocumentChunk}
+
+A lossless chunk of an [`AeDocument`].
+
+| Name                                                                                  | Type                                                         | Required | Description                                                                                 |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------- |
+| `children` (TypeScript, Java, Python, Rust, C++) · `Children` (C#, Go)                | [AeDocumentChunk](/reference/sdk/models/a#AeDocumentChunk)[] |          | Child chunks of a parsed list or nested chunk.                                              |
+| `data` (TypeScript, Java, Python, Rust, C++) · `Data` (C#, Go)                        | `integer`[]                                                  |          | Raw body bytes of a data chunk, or bytes after a list type of an opaque list.               |
+| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go)                            | `string`                                                     | yes      | The four-character chunk id (trailing spaces trimmed).                                      |
+| `listType` (TypeScript, Java, Python) · `ListType` (C#, Go) · `list_type` (Rust, C++) | `string` \| `null`                                           |          | The `LIST` list type, when this is a parsed or opaque list.                                 |
+| `nested` (TypeScript, Java, Python, Rust, C++) · `Nested` (C#, Go)                    | `boolean`                                                    |          | True when this is a non-`LIST` chunk whose body is a chunk sequence (`tdsn`/`pdnm`/`fnam`). |
+| `opaque` (TypeScript, Java, Python, Rust, C++) · `Opaque` (C#, Go)                    | `boolean`                                                    |          | True when this is an opaque list whose body could not be parsed as chunks.                  |
+| `pad` (TypeScript, Java, Python, Rust, C++) · `Pad` (C#, Go)                          | `integer` \| `null`                                          |          | The optional odd-size pad byte.                                                             |
+
+## AeDocumentFormat {#AeDocumentFormat}
+
+The on-disk form of a document request (`aep` or `aepx`).
+
+One of `"aep"`, `"aepx"`.
+
+## AeDocumentParseRequest {#AeDocumentParseRequest}
+
+`AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
+
+| Name                                                               | Type                                                                   | Required | Description                                                          |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------- | -------- | -------------------------------------------------------------------- |
+| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go)   | `integer`[]                                                            |          | The file bytes.                                                      |
+| `format` (TypeScript, Java, Python, Rust, C++) · `Format` (C#, Go) | [AeDocumentFormat](/reference/sdk/models/a#AeDocumentFormat) \| `null` |          | The format; inferred from the path extension or content when absent. |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` \| `null`                                                     |          | The file path (used when `bytes` is empty).                          |
+
 ## AeEffect {#AeEffect}
 
 A supported After Effects effect on a layer.
@@ -394,6 +433,27 @@ An After Effects project in storyboard units.
 | `expressionEngine` (TypeScript, Java, Python) · `ExpressionEngine` (C#, Go) · `expression_engine` (Rust, C++) | `string`                                   |          | The expression engine (`javascript-1.0`/`extendscript`), when known. |
 | `items` (TypeScript, Java, Python, Rust, C++) · `Items` (C#, Go)                                              | [AeItem](/reference/sdk/models/a#AeItem)[] | yes      | Every item, depth-first; folders, compositions and footage.          |
 
+## AeReport {#AeReport}
+
+What a document conversion or write would change or drop.
+
+| Name                                                                         | Type                                                   | Required | Description                                                       |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `categories` (TypeScript, Java, Python, Rust, C++) · `Categories` (C#, Go)   | map<string, `integer`>                                 |          | Loss counts by category.                                          |
+| `limitations` (TypeScript, Java, Python, Rust, C++) · `Limitations` (C#, Go) | `string`[]                                             |          | Standing limitations of the writer (not losses of this document). |
+| `losses` (TypeScript, Java, Python, Rust, C++) · `Losses` (C#, Go)           | [AeReportLoss](/reference/sdk/models/a#AeReportLoss)[] |          | Every loss in discovery order.                                    |
+| `lossless` (TypeScript, Java, Python, Rust, C++) · `Lossless` (C#, Go)       | `boolean`                                              | yes      | True when there are no losses.                                    |
+| `total` (TypeScript, Java, Python, Rust, C++) · `Total` (C#, Go)             | `integer`                                              | yes      | The total number of losses.                                       |
+
+## AeReportLoss {#AeReportLoss}
+
+One loss or limitation in an [`AeReport`].
+
+| Name                                                                   | Type     | Required | Description                                               |
+| ---------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------- |
+| `category` (TypeScript, Java, Python, Rust, C++) · `Category` (C#, Go) | `string` | yes      | A stable short category (`pad-byte`, `opaque-list`, ...). |
+| `detail` (TypeScript, Java, Python, Rust, C++) · `Detail` (C#, Go)     | `string` | yes      | A human-readable detail.                                  |
+
 ## AeShape {#AeShape}
 
 A shape geometry item with its paint details.
@@ -553,6 +613,25 @@ A `text` row of a live After Effects extraction.
 | `stroke_thickness` (TypeScript, Java, Python, Rust, C++) · `Stroke_thickness` (C#, Go) | `number` \| `null` |          | The stroke_thickness field of AeTextRow. |
 | `tracking` (TypeScript, Java, Python, Rust, C++) · `Tracking` (C#, Go)                 | `number` \| `null` |          | The tracking field of AeTextRow.         |
 | `tsume` (TypeScript, Java, Python, Rust, C++) · `Tsume` (C#, Go)                       | `number` \| `null` |          | The tsume field of AeTextRow.            |
+
+## AeWriteDocumentRequest {#AeWriteDocumentRequest}
+
+`AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+
+| Name                                                                                           | Type                                             | Required | Description                                                       |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `allowLosses` (TypeScript, Java, Python) · `AllowLosses` (C#, Go) · `allow_losses` (Rust, C++) | `boolean`                                        |          | Write even when the target format reports losses (default false). |
+| `document` (TypeScript, Java, Python, Rust, C++) · `Document` (C#, Go)                         | [AeDocument](/reference/sdk/models/a#AeDocument) | yes      | The document to serialise.                                        |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string` \| `null`                               |          | Optional file path to write the bytes to as well.                 |
+
+## AeWriteResult {#AeWriteResult}
+
+The result of writing an [`AeDocument`].
+
+| Name                                                               | Type                                         | Required | Description                                             |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------------------------------------- |
+| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go)   | `integer`[]                                  |          | The written bytes.                                      |
+| `report` (TypeScript, Java, Python, Rust, C++) · `Report` (C#, Go) | [AeReport](/reference/sdk/models/a#AeReport) | yes      | What the write changed, dropped or could not represent. |
 
 ## Animation2dConfigureRequest {#Animation2dConfigureRequest}
 

@@ -26,6 +26,16 @@ func NewAdapterRegisterOptions(adapter osb.AdapterDescriptor) AdapterRegisterOpt
 	return AdapterRegisterOptions{Adapter: adapter}
 }
 
+// `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
+type AeDocumentParseOptions struct {
+	// The file bytes.
+	Bytes []int32
+	// The format; inferred from the path extension or content when absent.
+	Format *osb.AeDocumentFormat
+	// The file path (used when `bytes` is empty).
+	Path *string
+}
+
 // `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
 type AeParseAepOptions struct {
 	// The `.aep` file bytes.
@@ -57,6 +67,21 @@ type AeParseLiveOptions struct {
 // NewAeParseLiveOptions creates AeParseLiveOptions with its required fields populated.
 func NewAeParseLiveOptions(snapshot osb.AeLiveSnapshot) AeParseLiveOptions {
 	return AeParseLiveOptions{Snapshot: snapshot}
+}
+
+// `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+type AeWriteDocumentOptions struct {
+	// Write even when the target format reports losses (default false).
+	AllowLosses *bool
+	// The document to serialise.
+	Document osb.AeDocument
+	// Optional file path to write the bytes to as well.
+	Path *string
+}
+
+// NewAeWriteDocumentOptions creates AeWriteDocumentOptions with its required fields populated.
+func NewAeWriteDocumentOptions(document osb.AeDocument) AeWriteDocumentOptions {
+	return AeWriteDocumentOptions{Document: document}
 }
 
 // Set a 2D animation's static configuration.

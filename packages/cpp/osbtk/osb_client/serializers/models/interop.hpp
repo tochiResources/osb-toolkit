@@ -299,6 +299,39 @@ inline std::string json(const AeLiveSnapshot& value) {
     return body;
 }
 
+inline std::string json(const AeDocumentChunk& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.children) add("children", json(*value.children));
+    if (value.data) add("data", json(*value.data));
+    add("id", sdk::detail::quote(value.id));
+    if (value.list_type) add("listType", sdk::detail::quote(*value.list_type));
+    if (value.nested) add("nested", (*value.nested ? "true" : "false"));
+    if (value.opaque) add("opaque", (*value.opaque ? "true" : "false"));
+    if (value.pad) add("pad", std::to_string(*value.pad));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AeDocument& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("chunks", json(value.chunks));
+    if (value.trailer) add("trailer", json(*value.trailer));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const ImportPlanOptions& value) {
     std::string body = "{";
     bool first = true;

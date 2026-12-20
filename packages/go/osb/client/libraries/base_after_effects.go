@@ -55,6 +55,26 @@ func (c afterEffectsBase) ParseAepx(ctx context.Context, options osbClient.AePar
 	return c.api().ParseAepx(ctx).AeParseAepxRequest(*body).Execute()
 }
 
+// ParseDocument: Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+//
+// ctx: The request context.
+// options: `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
+//
+// returns: The lossless document
+func (c afterEffectsBase) ParseDocument(ctx context.Context, options osbClient.AeDocumentParseOptions) (*osb.AeDocument, *http.Response, error) {
+	body := osb.NewAeDocumentParseRequest()
+	if options.Bytes != nil {
+		body.SetBytes(options.Bytes)
+	}
+	if options.Format != nil {
+		body.SetFormat(*options.Format)
+	}
+	if options.Path != nil {
+		body.SetPath(*options.Path)
+	}
+	return c.api().ParseDocument(ctx).AeDocumentParseRequest(*body).Execute()
+}
+
 // ParseLive: Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 //
 // ctx: The request context.
@@ -67,4 +87,38 @@ func (c afterEffectsBase) ParseLive(ctx context.Context, options osbClient.AePar
 		body.SetOptions(*options.Options)
 	}
 	return c.api().ParseLive(ctx).AeParseLiveRequest(*body).Execute()
+}
+
+// WriteAep: Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+//
+// ctx: The request context.
+// options: `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+//
+// returns: The written bytes and loss report
+func (c afterEffectsBase) WriteAep(ctx context.Context, options osbClient.AeWriteDocumentOptions) (*osb.AeWriteResult, *http.Response, error) {
+	body := osb.NewAeWriteDocumentRequest(options.Document)
+	if options.AllowLosses != nil {
+		body.SetAllowLosses(*options.AllowLosses)
+	}
+	if options.Path != nil {
+		body.SetPath(*options.Path)
+	}
+	return c.api().WriteAep(ctx).AeWriteDocumentRequest(*body).Execute()
+}
+
+// WriteAepx: Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+//
+// ctx: The request context.
+// options: `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+//
+// returns: The written bytes and loss report
+func (c afterEffectsBase) WriteAepx(ctx context.Context, options osbClient.AeWriteDocumentOptions) (*osb.AeWriteResult, *http.Response, error) {
+	body := osb.NewAeWriteDocumentRequest(options.Document)
+	if options.AllowLosses != nil {
+		body.SetAllowLosses(*options.AllowLosses)
+	}
+	if options.Path != nil {
+		body.SetPath(*options.Path)
+	}
+	return c.api().WriteAepx(ctx).AeWriteDocumentRequest(*body).Execute()
 }

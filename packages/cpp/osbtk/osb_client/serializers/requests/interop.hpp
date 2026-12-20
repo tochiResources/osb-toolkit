@@ -33,6 +33,21 @@ inline std::string request_json(const AdapterRegisterOptions& value) {
     return body;
 }
 
+inline std::string request_json(const AeDocumentParseOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bytes) add("bytes", json(*value.bytes));
+    if (value.format) add("format", sdk::detail::quote(*value.format));
+    if (value.path) add("path", sdk::detail::quote(*value.path));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const AeParseAepOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -73,6 +88,21 @@ inline std::string request_json(const AeParseLiveOptions& value) {
     };
     if (value.options) add("options", json(*value.options));
     add("snapshot", json(value.snapshot));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const AeWriteDocumentOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.allow_losses) add("allowLosses", (*value.allow_losses ? "true" : "false"));
+    add("document", json(value.document));
+    if (value.path) add("path", sdk::detail::quote(*value.path));
     body += "}";
     return body;
 }

@@ -266,9 +266,12 @@ from osbtk.models.api.image.image_resize_request import ImageResizeRequest
 from osbtk.models.api.image.render_shapes_request import RenderShapesRequest
 from osbtk.models.api.interop.adapter_id_request import AdapterIdRequest
 from osbtk.models.api.interop.adapter_register_request import AdapterRegisterRequest
+from osbtk.models.api.interop.ae_document_parse_request import AeDocumentParseRequest
 from osbtk.models.api.interop.ae_parse_aep_request import AeParseAepRequest
 from osbtk.models.api.interop.ae_parse_aepx_request import AeParseAepxRequest
 from osbtk.models.api.interop.ae_parse_live_request import AeParseLiveRequest
+from osbtk.models.api.interop.ae_write_document_request import AeWriteDocumentRequest
+from osbtk.models.api.interop.ae_write_result import AeWriteResult
 from osbtk.models.api.interop.import_plan_base_name_request import ImportPlanBaseNameRequest
 from osbtk.models.api.interop.import_plan_create_request import ImportPlanCreateRequest
 from osbtk.models.api.interop.import_plan_estimate_request import ImportPlanEstimateRequest
@@ -736,6 +739,9 @@ from osbtk.models.interop.ae_brew_composition import AeBrewComposition
 from osbtk.models.interop.ae_brew_script_options import AeBrewScriptOptions
 from osbtk.models.interop.ae_channel import AeChannel
 from osbtk.models.interop.ae_composition_row import AeCompositionRow
+from osbtk.models.interop.ae_document import AeDocument
+from osbtk.models.interop.ae_document_chunk import AeDocumentChunk
+from osbtk.models.interop.ae_document_format import AeDocumentFormat
 from osbtk.models.interop.ae_effect import AeEffect
 from osbtk.models.interop.ae_effect_row import AeEffectRow
 from osbtk.models.interop.ae_item import AeItem
@@ -750,6 +756,8 @@ from osbtk.models.interop.ae_marker import AeMarker
 from osbtk.models.interop.ae_marker_row import AeMarkerRow
 from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_project import AeProject
+from osbtk.models.interop.ae_report import AeReport
+from osbtk.models.interop.ae_report_loss import AeReportLoss
 from osbtk.models.interop.ae_shape import AeShape
 from osbtk.models.interop.ae_shape_row import AeShapeRow
 from osbtk.models.interop.ae_solid import AeSolid

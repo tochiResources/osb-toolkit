@@ -62,6 +62,18 @@ inline std::string json(const std::vector<AeTextRow>& value) {
     });
 }
 
+inline std::string json(const std::vector<AeDocumentChunk>& value) {
+    return detail::array_json(value, [](const AeDocumentChunk& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<int>& value) {
+    return detail::array_json(value, [](const int& item) {
+        return std::to_string(item);
+    });
+}
+
 inline std::string json(const std::vector<sdk::Vector2>& value) {
     return detail::array_json(value, [](const sdk::Vector2& item) {
         return detail::vec(item);
@@ -143,12 +155,6 @@ inline std::string json(const std::vector<StoryboardLayer>& value) {
 inline std::string json(const std::vector<std::string>& value) {
     return detail::array_json(value, [](const std::string& item) {
         return sdk::detail::quote(item);
-    });
-}
-
-inline std::string json(const std::vector<int>& value) {
-    return detail::array_json(value, [](const int& item) {
-        return std::to_string(item);
     });
 }
 

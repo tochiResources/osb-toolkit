@@ -7,11 +7,14 @@ outline: [2]
 
 A library class: its methods are called on the class itself.
 
-| Method                  | Summary                                                                                                                                                                         |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [parseAep](#parseAep)   | Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes. |
-| [parseAepx](#parseAepx) | Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.                                                                                           |
-| [parseLive](#parseLive) | Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).                                 |
+| Method                          | Summary                                                                                                                                                                          |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [parseAep](#parseAep)           | Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.  |
+| [parseAepx](#parseAepx)         | Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.                                                                                            |
+| [parseDocument](#parseDocument) | Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing. |
+| [parseLive](#parseLive)         | Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).                                  |
+| [writeAep](#writeAep)           | Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.                                                                         |
+| [writeAepx](#writeAepx)         | Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.                         |
 
 ## parseAep {#parseAep}
 
@@ -125,6 +128,62 @@ auto result = AfterEffects::parse_aepx(options, more_options);
 
 **Returns** [AeProject](/reference/sdk/models/a#AeProject): The project
 
+## parseDocument {#parseDocument}
+
+Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await AfterEffects.parseDocument();
+const result = await AfterEffects.parseDocument(bytes);
+const result = await AfterEffects.parseDocument(bytes, options);
+```
+
+```csharp [C#]
+var result = AfterEffects.ParseDocument();
+var result = AfterEffects.ParseDocument(bytes);
+var result = AfterEffects.ParseDocument(bytes, options);
+```
+
+```java [Java]
+var result = AfterEffects.parseDocument();
+var result = AfterEffects.parseDocument(bytes);
+var result = AfterEffects.parseDocument(bytes, options);
+```
+
+```python [Python]
+result = AfterEffects.parse_document()
+result = AfterEffects.parse_document(bytes)
+result = AfterEffects.parse_document(bytes, options)
+```
+
+```go [Go]
+result, _, err := client.AfterEffects.ParseDocument(ctx, options.AeDocumentParseOptions{})
+```
+
+```rust [Rust]
+let result = AfterEffects::parse_document(AeDocumentParseOptions::default())?;
+```
+
+```cpp [C++]
+auto result = AfterEffects::parse_document();
+auto result = AfterEffects::parse_document(bytes);
+auto result = AfterEffects::parse_document(bytes, options);
+```
+
+:::
+
+**Parameters** (the fields of `AeDocumentParseOptions`)
+
+| Name                                                               | Type                                                                   | Required | Description                                                          |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------- | -------- | -------------------------------------------------------------------- |
+| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go)   | `integer`[]                                                            |          | The file bytes.                                                      |
+| `format` (TypeScript, Java, Python, Rust, C++) · `Format` (C#, Go) | [AeDocumentFormat](/reference/sdk/models/a#AeDocumentFormat) \| `null` |          | The format; inferred from the path extension or content when absent. |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` \| `null`                                                     |          | The file path (used when `bytes` is empty).                          |
+
+**Returns** [AeDocument](/reference/sdk/models/a#AeDocument): The lossless document
+
 ## parseLive {#parseLive}
 
 Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
@@ -174,3 +233,105 @@ auto result = AfterEffects::parse_live(snapshot, options);
 | `snapshot` (TypeScript, Java, Python, Rust, C++) · `Snapshot` (C#, Go) | [AeLiveSnapshot](/reference/sdk/models/a#AeLiveSnapshot)           | yes      | The rows (from `Project.snapshotAe` or a live extraction). |
 
 **Returns** [AeProject](/reference/sdk/models/a#AeProject): The project
+
+## writeAep {#writeAep}
+
+Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await AfterEffects.writeAep(document);
+const result = await AfterEffects.writeAep(document, options);
+```
+
+```csharp [C#]
+var result = AfterEffects.WriteAep(document);
+var result = AfterEffects.WriteAep(document, options);
+```
+
+```java [Java]
+var result = AfterEffects.writeAep(document);
+var result = AfterEffects.writeAep(document, options);
+```
+
+```python [Python]
+result = AfterEffects.write_aep(document)
+result = AfterEffects.write_aep(document, options)
+```
+
+```go [Go]
+result, _, err := client.AfterEffects.WriteAep(ctx, options.AeWriteDocumentOptions{Document: document})
+```
+
+```rust [Rust]
+let result = AfterEffects::write_aep(AeWriteDocumentOptions::new(document))?;
+```
+
+```cpp [C++]
+auto result = AfterEffects::write_aep(document);
+auto result = AfterEffects::write_aep(document, options);
+```
+
+:::
+
+**Parameters** (the fields of `AeWriteDocumentOptions`)
+
+| Name                                                                                           | Type                                             | Required | Description                                                       |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `allowLosses` (TypeScript, Java, Python) · `AllowLosses` (C#, Go) · `allow_losses` (Rust, C++) | `boolean`                                        |          | Write even when the target format reports losses (default false). |
+| `document` (TypeScript, Java, Python, Rust, C++) · `Document` (C#, Go)                         | [AeDocument](/reference/sdk/models/a#AeDocument) | yes      | The document to serialise.                                        |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string` \| `null`                               |          | Optional file path to write the bytes to as well.                 |
+
+**Returns** [AeWriteResult](/reference/sdk/models/a#AeWriteResult): The written bytes and loss report
+
+## writeAepx {#writeAepx}
+
+Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await AfterEffects.writeAepx(document);
+const result = await AfterEffects.writeAepx(document, options);
+```
+
+```csharp [C#]
+var result = AfterEffects.WriteAepx(document);
+var result = AfterEffects.WriteAepx(document, options);
+```
+
+```java [Java]
+var result = AfterEffects.writeAepx(document);
+var result = AfterEffects.writeAepx(document, options);
+```
+
+```python [Python]
+result = AfterEffects.write_aepx(document)
+result = AfterEffects.write_aepx(document, options)
+```
+
+```go [Go]
+result, _, err := client.AfterEffects.WriteAepx(ctx, options.AeWriteDocumentOptions{Document: document})
+```
+
+```rust [Rust]
+let result = AfterEffects::write_aepx(AeWriteDocumentOptions::new(document))?;
+```
+
+```cpp [C++]
+auto result = AfterEffects::write_aepx(document);
+auto result = AfterEffects::write_aepx(document, options);
+```
+
+:::
+
+**Parameters** (the fields of `AeWriteDocumentOptions`)
+
+| Name                                                                                           | Type                                             | Required | Description                                                       |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `allowLosses` (TypeScript, Java, Python) · `AllowLosses` (C#, Go) · `allow_losses` (Rust, C++) | `boolean`                                        |          | Write even when the target format reports losses (default false). |
+| `document` (TypeScript, Java, Python, Rust, C++) · `Document` (C#, Go)                         | [AeDocument](/reference/sdk/models/a#AeDocument) | yes      | The document to serialise.                                        |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string` \| `null`                               |          | Optional file path to write the bytes to as well.                 |
+
+**Returns** [AeWriteResult](/reference/sdk/models/a#AeWriteResult): The written bytes and loss report

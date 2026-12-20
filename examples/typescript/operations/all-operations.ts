@@ -61,10 +61,31 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
+    operation: 'AfterEffects.parseDocument',
+    tag: 'AfterEffects',
+    client: 'client',
+    method: 'parseDocument',
+    call: 'await client.method(options)',
+  },
+  {
     operation: 'AfterEffects.parseLive',
     tag: 'AfterEffects',
     client: 'client',
     method: 'parseLive',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'AfterEffects.writeAep',
+    tag: 'AfterEffects',
+    client: 'client',
+    method: 'writeAep',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'AfterEffects.writeAepx',
+    tag: 'AfterEffects',
+    client: 'client',
+    method: 'writeAepx',
     call: 'await client.method(options)',
   },
   {

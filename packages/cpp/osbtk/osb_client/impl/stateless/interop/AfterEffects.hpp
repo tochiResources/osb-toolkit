@@ -36,6 +36,21 @@ inline Json AfterEffectsBase::parse_aepx(std::optional<AeParseOptions> options, 
     return AfterEffectsBase::parse_aepx(positional_options);
 }
 
+inline Json AfterEffectsBase::parse_document(const AeDocumentParseOptions& options) {
+    return detail::call(configuration(), "AfterEffects.parseDocument", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<int>>, T>, int>> inline Json AfterEffectsBase::parse_document(T&& value) {
+    AeDocumentParseOptions positional_options;
+    positional_options.bytes = std::forward<T>(value);
+    return AfterEffectsBase::parse_document(positional_options);
+}
+
+inline Json AfterEffectsBase::parse_document(std::optional<std::vector<int>> bytes, AeDocumentParseOptions positional_options) {
+    positional_options.bytes = bytes;
+    return AfterEffectsBase::parse_document(positional_options);
+}
+
 inline Json AfterEffectsBase::parse_live(const AeParseLiveOptions& options) {
     return detail::call(configuration(), "AfterEffects.parseLive", request_json(options));
 }
@@ -49,6 +64,36 @@ template <typename T, std::enable_if_t<std::is_constructible_v<AeLiveSnapshot, T
 inline Json AfterEffectsBase::parse_live(AeLiveSnapshot snapshot, AeParseLiveOptions positional_options) {
     positional_options.snapshot = snapshot;
     return AfterEffectsBase::parse_live(positional_options);
+}
+
+inline Json AfterEffectsBase::write_aep(const AeWriteDocumentOptions& options) {
+    return detail::call(configuration(), "AfterEffects.writeAep", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<AeDocument, T>, int>> inline Json AfterEffectsBase::write_aep(T&& value) {
+    AeWriteDocumentOptions positional_options;
+    positional_options.document = std::forward<T>(value);
+    return AfterEffectsBase::write_aep(positional_options);
+}
+
+inline Json AfterEffectsBase::write_aep(AeDocument document, AeWriteDocumentOptions positional_options) {
+    positional_options.document = document;
+    return AfterEffectsBase::write_aep(positional_options);
+}
+
+inline Json AfterEffectsBase::write_aepx(const AeWriteDocumentOptions& options) {
+    return detail::call(configuration(), "AfterEffects.writeAepx", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<AeDocument, T>, int>> inline Json AfterEffectsBase::write_aepx(T&& value) {
+    AeWriteDocumentOptions positional_options;
+    positional_options.document = std::forward<T>(value);
+    return AfterEffectsBase::write_aepx(positional_options);
+}
+
+inline Json AfterEffectsBase::write_aepx(AeDocument document, AeWriteDocumentOptions positional_options) {
+    positional_options.document = document;
+    return AfterEffectsBase::write_aepx(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

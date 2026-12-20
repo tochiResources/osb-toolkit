@@ -54,6 +54,59 @@ public sealed class AdapterRegisterOptions
 }
 
 /// <summary>
+/// `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
+/// </summary>
+public sealed class AeDocumentParseOptions
+{
+    /// <summary>
+    /// The file bytes.
+    /// </summary>
+    public List<int> Bytes { get; set; }
+
+    /// <summary>
+    /// The format; inferred from the path extension or content when absent.
+    /// </summary>
+    public AeDocumentFormat? Format { get; set; }
+
+    /// <summary>
+    /// The file path (used when `bytes` is empty).
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AeDocumentParseOptions.
+    /// </summary>
+    public AeDocumentParseOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AeDocumentParseOptions with positional values.
+    /// </summary>
+    public AeDocumentParseOptions(List<int> Bytes)
+    {
+        this.Bytes = Bytes;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeDocumentParseOptions with positional values.
+    /// </summary>
+    public AeDocumentParseOptions(List<int> Bytes, AeDocumentFormat? Format)
+    {
+        this.Bytes = Bytes;
+        this.Format = Format;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeDocumentParseOptions with positional values.
+    /// </summary>
+    public AeDocumentParseOptions(List<int> Bytes, AeDocumentFormat? Format, string Path)
+    {
+        this.Bytes = Bytes;
+        this.Format = Format;
+        this.Path = Path;
+    }
+}
+
+/// <summary>
 /// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
 /// </summary>
 public sealed class AeParseAepOptions
@@ -194,6 +247,59 @@ public sealed class AeParseLiveOptions
     {
         this.Snapshot = Snapshot;
         this.Options = Options;
+    }
+}
+
+/// <summary>
+/// `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+/// </summary>
+public sealed class AeWriteDocumentOptions
+{
+    /// <summary>
+    /// Write even when the target format reports losses (default false).
+    /// </summary>
+    public bool AllowLosses { get; set; }
+
+    /// <summary>
+    /// The document to serialise.
+    /// </summary>
+    public AeDocument Document { get; set; }
+
+    /// <summary>
+    /// Optional file path to write the bytes to as well.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AeWriteDocumentOptions.
+    /// </summary>
+    public AeWriteDocumentOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AeWriteDocumentOptions with positional values.
+    /// </summary>
+    public AeWriteDocumentOptions(AeDocument Document)
+    {
+        this.Document = Document;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeWriteDocumentOptions with positional values.
+    /// </summary>
+    public AeWriteDocumentOptions(AeDocument Document, bool AllowLosses)
+    {
+        this.Document = Document;
+        this.AllowLosses = AllowLosses;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeWriteDocumentOptions with positional values.
+    /// </summary>
+    public AeWriteDocumentOptions(AeDocument Document, bool AllowLosses, string Path)
+    {
+        this.Document = Document;
+        this.AllowLosses = AllowLosses;
+        this.Path = Path;
     }
 }
 

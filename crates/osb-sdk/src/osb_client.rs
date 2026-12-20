@@ -65,6 +65,28 @@ impl From<(models::AdapterDescriptor,)> for AdapterRegisterOptions {
     }
 }
 
+/// `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AeDocumentParseOptions {
+    /// The file bytes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bytes: Option<Vec<i32>>,
+    /// The format; inferred from the path extension or content when absent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub format: Option<models::AeDocumentFormat>,
+    /// The file path (used when `bytes` is empty).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+}
+
+impl AeDocumentParseOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -143,6 +165,48 @@ impl From<(models::AeLiveSnapshot,)> for AeParseLiveOptions {
     fn from(value: (models::AeLiveSnapshot,)) -> Self {
         Self {
             snapshot: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AeWriteDocumentOptions {
+    /// The document to serialise.
+    pub document: models::AeDocument,
+    /// Write even when the target format reports losses (default false).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub allow_losses: Option<bool>,
+    /// Optional file path to write the bytes to as well.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+}
+
+impl AeWriteDocumentOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(document: models::AeDocument) -> Self {
+        Self {
+            document,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::AeDocument> for AeWriteDocumentOptions {
+    fn from(value: models::AeDocument) -> Self {
+        Self {
+            document: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::AeDocument,)> for AeWriteDocumentOptions {
+    fn from(value: (models::AeDocument,)) -> Self {
+        Self {
+            document: value.0,
             ..Self::default()
         }
     }
@@ -36166,6 +36230,18 @@ impl AfterEffects {
         crate::client::call::<models::AeProject>(request)
     }
 
+    /// Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+    pub fn parse_document(
+        options: impl Into<AeDocumentParseOptions>,
+    ) -> Result<models::AeDocument, Error> {
+        let options: AeDocumentParseOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AfterEffects.parseDocument"));
+        }
+        crate::client::call::<models::AeDocument>(request)
+    }
+
     /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
     pub fn parse_live(options: impl Into<AeParseLiveOptions>) -> Result<models::AeProject, Error> {
         let options: AeParseLiveOptions = options.into();
@@ -36174,6 +36250,30 @@ impl AfterEffects {
             map.insert("op".to_string(), json!("AfterEffects.parseLive"));
         }
         crate::client::call::<models::AeProject>(request)
+    }
+
+    /// Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+    pub fn write_aep(
+        options: impl Into<AeWriteDocumentOptions>,
+    ) -> Result<models::AeWriteResult, Error> {
+        let options: AeWriteDocumentOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AfterEffects.writeAep"));
+        }
+        crate::client::call::<models::AeWriteResult>(request)
+    }
+
+    /// Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+    pub fn write_aepx(
+        options: impl Into<AeWriteDocumentOptions>,
+    ) -> Result<models::AeWriteResult, Error> {
+        let options: AeWriteDocumentOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AfterEffects.writeAepx"));
+        }
+        crate::client::call::<models::AeWriteResult>(request)
     }
 }
 

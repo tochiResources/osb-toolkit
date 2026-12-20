@@ -358,6 +358,32 @@ struct AeLiveSnapshot {
     std::optional<std::vector<AeTextRow>> text;
 };
 
+/// A lossless chunk of an [`AeDocument`].
+struct AeDocumentChunk {
+    /// Child chunks of a parsed list or nested chunk.
+    std::optional<std::vector<AeDocumentChunk>> children;
+    /// Raw body bytes of a data chunk, or bytes after a list type of an opaque list.
+    std::optional<std::vector<int>> data;
+    /// The four-character chunk id (trailing spaces trimmed).
+    std::string id = "";
+    /// The `LIST` list type, when this is a parsed or opaque list.
+    std::optional<std::string> list_type;
+    /// True when this is a non-`LIST` chunk whose body is a chunk sequence (`tdsn`/`pdnm`/`fnam`).
+    std::optional<bool> nested;
+    /// True when this is an opaque list whose body could not be parsed as chunks.
+    std::optional<bool> opaque;
+    /// The optional odd-size pad byte.
+    std::optional<int> pad;
+};
+
+/// An owned, lossless After Effects project document.
+struct AeDocument {
+    /// The top-level chunks (`nhed`, `Fold`, ...).
+    std::vector<AeDocumentChunk> chunks = {};
+    /// Bytes after the declared container end (usually the XMP packet).
+    std::optional<std::vector<int>> trailer;
+};
+
 /// One in/out point pair in milliseconds; `None` leaves that side open.
 struct ActiveSpan {
     /// The in point; `None` starts at the object's first command.

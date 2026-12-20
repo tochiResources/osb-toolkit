@@ -4,6 +4,8 @@ import type { Layer } from './runtime/storyboard/Layer';
 import type { ActiveSpan } from '../models/storyboard/ActiveSpan';
 import type { AdapterDescriptor } from '../models/interop/AdapterDescriptor';
 import type { AeBrewScriptOptions } from '../models/interop/AeBrewScriptOptions';
+import type { AeDocument } from '../models/interop/AeDocument';
+import type { AeDocumentFormat } from '../models/interop/AeDocumentFormat';
 import type { AeLiveSnapshot } from '../models/interop/AeLiveSnapshot';
 import type { AeParseOptions } from '../models/interop/AeParseOptions';
 import type { AeProject } from '../models/interop/AeProject';
@@ -161,6 +163,29 @@ export function isAdapterRegisterOptions(value: unknown): value is AdapterRegist
 }
 
 /**
+ * `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
+ */
+export interface AeDocumentParseOptions {
+    /**
+     * The file bytes.
+     */
+    bytes?: number[];
+    /**
+     * The format; inferred from the path extension or content when absent.
+     */
+    format?: AeDocumentFormat | null;
+    /**
+     * The file path (used when `bytes` is empty).
+     */
+    path?: string | null;
+}
+
+/** Type guard for {@link AeDocumentParseOptions}. */
+export function isAeDocumentParseOptions(value: unknown): value is AeDocumentParseOptions {
+    return typeof value === 'object' && value !== null && ('bytes' in value || 'format' in value || 'path' in value);
+}
+
+/**
  * `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
  */
 export interface AeParseAepOptions {
@@ -223,6 +248,29 @@ export interface AeParseLiveOptions {
 /** Type guard for {@link AeParseLiveOptions}. */
 export function isAeParseLiveOptions(value: unknown): value is AeParseLiveOptions {
     return typeof value === 'object' && value !== null && ('snapshot' in value);
+}
+
+/**
+ * `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+ */
+export interface AeWriteDocumentOptions {
+    /**
+     * Write even when the target format reports losses (default false).
+     */
+    allowLosses?: boolean;
+    /**
+     * The document to serialise.
+     */
+    document: AeDocument;
+    /**
+     * Optional file path to write the bytes to as well.
+     */
+    path?: string | null;
+}
+
+/** Type guard for {@link AeWriteDocumentOptions}. */
+export function isAeWriteDocumentOptions(value: unknown): value is AeWriteDocumentOptions {
+    return typeof value === 'object' && value !== null && ('document' in value);
 }
 
 /**

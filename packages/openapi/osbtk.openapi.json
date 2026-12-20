@@ -408,6 +408,126 @@
         },
         "type": "object"
       },
+      "AeDocument": {
+        "description": "An owned, lossless After Effects project document.",
+        "properties": {
+          "chunks": {
+            "description": "The top-level chunks (`nhed`, `Fold`, ...).",
+            "items": {
+              "$ref": "#/components/schemas/AeDocumentChunk"
+            },
+            "type": "array"
+          },
+          "trailer": {
+            "description": "Bytes after the declared container end (usually the XMP packet).",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "chunks"
+        ],
+        "type": "object"
+      },
+      "AeDocumentChunk": {
+        "description": "A lossless chunk of an [`AeDocument`].",
+        "properties": {
+          "children": {
+            "description": "Child chunks of a parsed list or nested chunk.",
+            "items": {
+              "$ref": "#/components/schemas/AeDocumentChunk"
+            },
+            "type": "array"
+          },
+          "data": {
+            "description": "Raw body bytes of a data chunk, or bytes after a list type of an opaque list.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "The four-character chunk id (trailing spaces trimmed).",
+            "type": "string"
+          },
+          "listType": {
+            "description": "The `LIST` list type, when this is a parsed or opaque list.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nested": {
+            "description": "True when this is a non-`LIST` chunk whose body is a chunk sequence (`tdsn`/`pdnm`/`fnam`).",
+            "type": "boolean"
+          },
+          "opaque": {
+            "description": "True when this is an opaque list whose body could not be parsed as chunks.",
+            "type": "boolean"
+          },
+          "pad": {
+            "description": "The optional odd-size pad byte.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "AeDocumentFormat": {
+        "description": "The on-disk form of a document request (`aep` or `aepx`).",
+        "enum": [
+          "aep",
+          "aepx"
+        ],
+        "type": "string"
+      },
+      "AeDocumentParseRequest": {
+        "description": "`AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.",
+        "properties": {
+          "bytes": {
+            "description": "The file bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "format": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeDocumentFormat",
+                "description": "The format; inferred from the path extension or content when absent."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The format; inferred from the path extension or content when absent."
+          },
+          "path": {
+            "description": "The file path (used when `bytes` is empty).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "AeEffect": {
         "description": "A supported After Effects effect on a layer.",
         "properties": {
@@ -1494,6 +1614,68 @@
         ],
         "type": "object"
       },
+      "AeReport": {
+        "description": "What a document conversion or write would change or drop.",
+        "properties": {
+          "categories": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "description": "Loss counts by category.",
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "limitations": {
+            "description": "Standing limitations of the writer (not losses of this document).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "losses": {
+            "description": "Every loss in discovery order.",
+            "items": {
+              "$ref": "#/components/schemas/AeReportLoss"
+            },
+            "type": "array"
+          },
+          "lossless": {
+            "description": "True when there are no losses.",
+            "type": "boolean"
+          },
+          "total": {
+            "description": "The total number of losses.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lossless",
+          "total"
+        ],
+        "type": "object"
+      },
+      "AeReportLoss": {
+        "description": "One loss or limitation in an [`AeReport`].",
+        "properties": {
+          "category": {
+            "description": "A stable short category (`pad-byte`, `opaque-list`, ...).",
+            "type": "string"
+          },
+          "detail": {
+            "description": "A human-readable detail.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "detail"
+        ],
+        "type": "object"
+      },
       "AeShape": {
         "description": "A shape geometry item with its paint details.",
         "properties": {
@@ -2394,6 +2576,52 @@
             "description": "The tsume field of AeTextRow."
           }
         },
+        "type": "object"
+      },
+      "AeWriteDocumentRequest": {
+        "description": "`AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.",
+        "properties": {
+          "allowLosses": {
+            "description": "Write even when the target format reports losses (default false).",
+            "type": "boolean"
+          },
+          "document": {
+            "$ref": "#/components/schemas/AeDocument",
+            "description": "The document to serialise."
+          },
+          "path": {
+            "description": "Optional file path to write the bytes to as well.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "document"
+        ],
+        "type": "object"
+      },
+      "AeWriteResult": {
+        "description": "The result of writing an [`AeDocument`].",
+        "properties": {
+          "bytes": {
+            "description": "The written bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "report": {
+            "$ref": "#/components/schemas/AeReport",
+            "description": "What the write changed, dropped or could not represent."
+          }
+        },
+        "required": [
+          "report"
+        ],
         "type": "object"
       },
       "Animation2dConfigureRequest": {
@@ -33370,7 +33598,7 @@
       "name": "MIT"
     },
     "title": "osbTK Native Bridge",
-    "version": "0.16.2"
+    "version": "0.17.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -33556,6 +33784,38 @@
         "summary": "Parse an XML After Effects project (.aepx) into the same project model as `parseAep`."
       }
     },
+    "/bridge/AfterEffects.parseDocument": {
+      "post": {
+        "description": "Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.",
+        "operationId": "AfterEffects.parseDocument",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AeDocumentParseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AeDocument"
+                }
+              }
+            },
+            "description": "The lossless document"
+          }
+        },
+        "tags": [
+          "AfterEffects"
+        ],
+        "summary": "Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing."
+      }
+    },
     "/bridge/AfterEffects.parseLive": {
       "post": {
         "description": "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).",
@@ -33586,6 +33846,70 @@
           "AfterEffects"
         ],
         "summary": "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database)."
+      }
+    },
+    "/bridge/AfterEffects.writeAep": {
+      "post": {
+        "description": "Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.",
+        "operationId": "AfterEffects.writeAep",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AeWriteDocumentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AeWriteResult"
+                }
+              }
+            },
+            "description": "The written bytes and loss report"
+          }
+        },
+        "tags": [
+          "AfterEffects"
+        ],
+        "summary": "Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path."
+      }
+    },
+    "/bridge/AfterEffects.writeAepx": {
+      "post": {
+        "description": "Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.",
+        "operationId": "AfterEffects.writeAepx",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AeWriteDocumentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AeWriteResult"
+                }
+              }
+            },
+            "description": "The written bytes and loss report"
+          }
+        },
+        "tags": [
+          "AfterEffects"
+        ],
+        "summary": "Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent."
       }
     },
     "/bridge/Assets.copy": {

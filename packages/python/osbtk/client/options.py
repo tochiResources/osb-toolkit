@@ -7,6 +7,8 @@ from osbtk.api_client import ApiClient
 from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.interop.adapter_descriptor import AdapterDescriptor
 from osbtk.models.interop.ae_brew_script_options import AeBrewScriptOptions
+from osbtk.models.interop.ae_document import AeDocument
+from osbtk.models.interop.ae_document_format import AeDocumentFormat
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
 from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_project import AeProject
@@ -154,6 +156,16 @@ class AdapterRegisterOptions:
     adapter: AdapterDescriptor
 
 @dataclass
+class AeDocumentParseOptions:
+    """`AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree."""
+    # The file bytes.
+    bytes: Optional[List[int]] = None
+    # The format; inferred from the path extension or content when absent.
+    format: Optional[AeDocumentFormat] = None
+    # The file path (used when `bytes` is empty).
+    path: Optional[str] = None
+
+@dataclass
 class AeParseAepOptions:
     """`AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes."""
     # The `.aep` file bytes.
@@ -180,6 +192,16 @@ class AeParseLiveOptions:
     snapshot: AeLiveSnapshot
     # How keyframes are parsed (custom easing intensity, ...).
     options: Optional[AeParseOptions] = None
+
+@dataclass
+class AeWriteDocumentOptions:
+    """`AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document."""
+    # The document to serialise.
+    document: AeDocument
+    # Write even when the target format reports losses (default false).
+    allowLosses: Optional[bool] = None
+    # Optional file path to write the bytes to as well.
+    path: Optional[str] = None
 
 @dataclass
 class Animation2dConfigureOptions:

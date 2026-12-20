@@ -5,15 +5,22 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.AfterEffectsAPI;
+import moe.tochi.osbtk.model.AeDocument;
+import moe.tochi.osbtk.model.AeDocumentFormat;
+import moe.tochi.osbtk.model.AeDocumentParseRequest;
 import moe.tochi.osbtk.model.AeLiveSnapshot;
 import moe.tochi.osbtk.model.AeParseAepRequest;
 import moe.tochi.osbtk.model.AeParseAepxRequest;
 import moe.tochi.osbtk.model.AeParseLiveRequest;
 import moe.tochi.osbtk.model.AeParseOptions;
 import moe.tochi.osbtk.model.AeProject;
+import moe.tochi.osbtk.model.AeWriteDocumentRequest;
+import moe.tochi.osbtk.model.AeWriteResult;
+import moe.tochi.osbtk.client.AeDocumentParseOptions;
 import moe.tochi.osbtk.client.AeParseAepOptions;
 import moe.tochi.osbtk.client.AeParseAepxOptions;
 import moe.tochi.osbtk.client.AeParseLiveOptions;
+import moe.tochi.osbtk.client.AeWriteDocumentOptions;
 import java.util.List;
 import java.util.Map;
 
@@ -123,6 +130,52 @@ public abstract class AfterEffects {
     }
 
     /**
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     *
+     * @return The lossless document
+     */
+    public static moe.tochi.osbtk.model.AeDocument parseDocument() throws ApiException {
+        return parseDocument(AeDocumentParseOptions.builder().build());
+    }
+
+    /**
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     *
+     * @param bytes The file bytes.
+     *
+     * @return The lossless document
+     */
+    public static moe.tochi.osbtk.model.AeDocument parseDocument(List<Integer> bytes) throws ApiException {
+        return parseDocument(AeDocumentParseOptions.builder().bytes(bytes).build());
+    }
+
+    /**
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     *
+     * @param bytes The file bytes.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The lossless document
+     */
+    public static moe.tochi.osbtk.model.AeDocument parseDocument(List<Integer> bytes, AeDocumentParseOptions.Builder options) throws ApiException {
+        return parseDocument(options.bytes(bytes).build());
+    }
+
+    /**
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     *
+     * @param options `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
+     *
+     * @return The lossless document
+     */
+    public static moe.tochi.osbtk.model.AeDocument parseDocument(AeDocumentParseOptions options) throws ApiException {
+        return new AfterEffectsAPI(configuration()).parseDocument(new AeDocumentParseRequest()
+            .bytes(options.bytes)
+            .format(options.format)
+            .path(options.path));
+    }
+
+    /**
      * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      *
      * @param snapshot The rows (from `Project.snapshotAe` or a live extraction).
@@ -156,5 +209,79 @@ public abstract class AfterEffects {
         return new AfterEffectsAPI(configuration()).parseLive(new AeParseLiveRequest()
             .options(options.options)
             .snapshot(options.snapshot));
+    }
+
+    /**
+     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     *
+     * @param document The document to serialise.
+     *
+     * @return The written bytes and loss report
+     */
+    public static moe.tochi.osbtk.model.AeWriteResult writeAep(AeDocument document) throws ApiException {
+        return writeAep(AeWriteDocumentOptions.builder().document(document).build());
+    }
+
+    /**
+     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     *
+     * @param document The document to serialise.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The written bytes and loss report
+     */
+    public static moe.tochi.osbtk.model.AeWriteResult writeAep(AeDocument document, AeWriteDocumentOptions.Builder options) throws ApiException {
+        return writeAep(options.document(document).build());
+    }
+
+    /**
+     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     *
+     * @param options `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+     *
+     * @return The written bytes and loss report
+     */
+    public static moe.tochi.osbtk.model.AeWriteResult writeAep(AeWriteDocumentOptions options) throws ApiException {
+        return new AfterEffectsAPI(configuration()).writeAep(new AeWriteDocumentRequest()
+            .allowLosses(options.allowLosses)
+            .document(options.document)
+            .path(options.path));
+    }
+
+    /**
+     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+     *
+     * @param document The document to serialise.
+     *
+     * @return The written bytes and loss report
+     */
+    public static moe.tochi.osbtk.model.AeWriteResult writeAepx(AeDocument document) throws ApiException {
+        return writeAepx(AeWriteDocumentOptions.builder().document(document).build());
+    }
+
+    /**
+     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+     *
+     * @param document The document to serialise.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The written bytes and loss report
+     */
+    public static moe.tochi.osbtk.model.AeWriteResult writeAepx(AeDocument document, AeWriteDocumentOptions.Builder options) throws ApiException {
+        return writeAepx(options.document(document).build());
+    }
+
+    /**
+     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+     *
+     * @param options `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+     *
+     * @return The written bytes and loss report
+     */
+    public static moe.tochi.osbtk.model.AeWriteResult writeAepx(AeWriteDocumentOptions options) throws ApiException {
+        return new AfterEffectsAPI(configuration()).writeAepx(new AeWriteDocumentRequest()
+            .allowLosses(options.allowLosses)
+            .document(options.document)
+            .path(options.path));
     }
 }

@@ -89,6 +89,40 @@ public abstract class AfterEffects
     public static Model.AeProject ParseAepx(AeParseAepxOptions options) => Api.ParseAepx(new Model.AeParseAepxRequest(options: options.Options, path: options.Path, text: options.Text));
 
     /// <summary>
+    /// Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+    /// </summary>
+    /// <returns>The lossless document</returns>
+    public static Model.AeDocument ParseDocument() =>
+        ParseDocument(new AeDocumentParseOptions {  });
+
+    /// <summary>
+    /// Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+    /// </summary>
+    /// <param name="bytes">The file bytes.</param>
+    /// <returns>The lossless document</returns>
+    public static Model.AeDocument ParseDocument(List<int> bytes) =>
+        ParseDocument(new AeDocumentParseOptions { Bytes = bytes });
+
+    /// <summary>
+    /// Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+    /// </summary>
+    /// <param name="bytes">The file bytes.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The lossless document</returns>
+    public static Model.AeDocument ParseDocument(List<int> bytes, AeDocumentParseOptions options)
+    {
+        options.Bytes = bytes;
+        return ParseDocument(options);
+    }
+
+    /// <summary>
+    /// Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+    /// </summary>
+    /// <param name="options">`AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.</param>
+    /// <returns>The lossless document</returns>
+    public static Model.AeDocument ParseDocument(AeDocumentParseOptions options) => Api.ParseDocument(new Model.AeDocumentParseRequest(bytes: options.Bytes, format: options.Format, path: options.Path));
+
+    /// <summary>
     /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
     /// </summary>
     /// <param name="snapshot">The rows (from `Project.snapshotAe` or a live extraction).</param>
@@ -114,4 +148,58 @@ public abstract class AfterEffects
     /// <param name="options">`AfterEffects.parseLive`: the live-extraction rows of a project database.</param>
     /// <returns>The project</returns>
     public static Model.AeProject ParseLive(AeParseLiveOptions options) => Api.ParseLive(new Model.AeParseLiveRequest(options: options.Options, snapshot: options.Snapshot));
+
+    /// <summary>
+    /// Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+    /// </summary>
+    /// <param name="document">The document to serialise.</param>
+    /// <returns>The written bytes and loss report</returns>
+    public static Model.AeWriteResult WriteAep(Model.AeDocument document) =>
+        WriteAep(new AeWriteDocumentOptions { Document = document });
+
+    /// <summary>
+    /// Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+    /// </summary>
+    /// <param name="document">The document to serialise.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The written bytes and loss report</returns>
+    public static Model.AeWriteResult WriteAep(Model.AeDocument document, AeWriteDocumentOptions options)
+    {
+        options.Document = document;
+        return WriteAep(options);
+    }
+
+    /// <summary>
+    /// Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+    /// </summary>
+    /// <param name="options">`AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.</param>
+    /// <returns>The written bytes and loss report</returns>
+    public static Model.AeWriteResult WriteAep(AeWriteDocumentOptions options) => Api.WriteAep(new Model.AeWriteDocumentRequest(allowLosses: options.AllowLosses, document: options.Document, path: options.Path));
+
+    /// <summary>
+    /// Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+    /// </summary>
+    /// <param name="document">The document to serialise.</param>
+    /// <returns>The written bytes and loss report</returns>
+    public static Model.AeWriteResult WriteAepx(Model.AeDocument document) =>
+        WriteAepx(new AeWriteDocumentOptions { Document = document });
+
+    /// <summary>
+    /// Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+    /// </summary>
+    /// <param name="document">The document to serialise.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The written bytes and loss report</returns>
+    public static Model.AeWriteResult WriteAepx(Model.AeDocument document, AeWriteDocumentOptions options)
+    {
+        options.Document = document;
+        return WriteAepx(options);
+    }
+
+    /// <summary>
+    /// Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+    /// </summary>
+    /// <param name="options">`AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.</param>
+    /// <returns>The written bytes and loss report</returns>
+    public static Model.AeWriteResult WriteAepx(AeWriteDocumentOptions options) => Api.WriteAepx(new Model.AeWriteDocumentRequest(allowLosses: options.AllowLosses, document: options.Document, path: options.Path));
 }

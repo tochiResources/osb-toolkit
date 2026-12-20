@@ -1,10 +1,12 @@
 import type { Configuration } from '../../../../runtime';
 import { AfterEffectsAPI } from '../../../../api/interop/AfterEffectsAPI';
+import type { AeDocument } from '../../../../models/interop/AeDocument';
 import type { AeLiveSnapshot } from '../../../../models/interop/AeLiveSnapshot';
 import type { AeParseOptions } from '../../../../models/interop/AeParseOptions';
 import type { AeProject } from '../../../../models/interop/AeProject';
-import type { AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions } from '../../../options';
-import { isAeParseAepOptions, isAeParseAepxOptions, isAeParseLiveOptions } from '../../../options';
+import type { AeWriteResult } from '../../../../models/api/interop/AeWriteResult';
+import type { AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeWriteDocumentOptions } from '../../../options';
+import { isAeDocumentParseOptions, isAeParseAepOptions, isAeParseAepxOptions, isAeParseLiveOptions, isAeWriteDocumentOptions } from '../../../options';
 
 /**
  * The stateless osbClient `AfterEffects` base client.
@@ -129,6 +131,60 @@ export abstract class AfterEffects {
     }
 
     /**
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     *
+     * @returns The lossless document
+     */
+    static async parseDocument(): Promise<AeDocument>;
+    /**
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     *
+     * @param bytes The file bytes.
+     *
+     * @returns The lossless document
+     */
+    static async parseDocument(bytes: number[]): Promise<AeDocument>;
+    /**
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     *
+     * @param bytes The file bytes.
+     * @param options The remaining options (`format`, `path`).
+     *
+     * @returns The lossless document
+     */
+    static async parseDocument(bytes: number[], options?: Omit<AeDocumentParseOptions, 'bytes'>): Promise<AeDocument>;
+    /**
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     *
+     * @param options `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
+     *
+     * @returns The lossless document
+     */
+    static async parseDocument(options: AeDocumentParseOptions): Promise<AeDocument>;
+    /**
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     *
+     * @param options `AfterEffects.parseDocument`: parse a lossless `.aep`/`.aepx` chunk tree.
+     *
+     * @returns The lossless document
+     */
+    static async parseDocument(...args: unknown[]): Promise<AeDocument> {
+        const options: AeDocumentParseOptions =
+            args.length === 1 && isAeDocumentParseOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as AeDocumentParseOptions)
+            : args.length === 1
+            ? ({ bytes: args[0] } as AeDocumentParseOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), bytes: args[0] } as AeDocumentParseOptions)
+            : (() => {
+                  throw new TypeError(`parseDocument: unsupported arguments`);
+              })();
+        return new AfterEffectsAPI(this.configuration).parseDocument(options);
+    }
+
+    /**
      * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      *
      * @param snapshot The rows (from `Project.snapshotAe` or a live extraction).
@@ -172,5 +228,97 @@ export abstract class AfterEffects {
                   throw new TypeError(`parseLive: unsupported arguments`);
               })();
         return new AfterEffectsAPI(this.configuration).parseLive(options);
+    }
+
+    /**
+     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     *
+     * @param document The document to serialise.
+     *
+     * @returns The written bytes and loss report
+     */
+    static async writeAep(document: AeDocument): Promise<AeWriteResult>;
+    /**
+     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     *
+     * @param document The document to serialise.
+     * @param options The remaining options (`allowLosses`, `path`).
+     *
+     * @returns The written bytes and loss report
+     */
+    static async writeAep(document: AeDocument, options?: Omit<AeWriteDocumentOptions, 'document'>): Promise<AeWriteResult>;
+    /**
+     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     *
+     * @param options `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+     *
+     * @returns The written bytes and loss report
+     */
+    static async writeAep(options: AeWriteDocumentOptions): Promise<AeWriteResult>;
+    /**
+     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     *
+     * @param options `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+     *
+     * @returns The written bytes and loss report
+     */
+    static async writeAep(...args: unknown[]): Promise<AeWriteResult> {
+        const options: AeWriteDocumentOptions =
+            args.length === 1 && isAeWriteDocumentOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ document: args[0] } as AeWriteDocumentOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), document: args[0] } as AeWriteDocumentOptions)
+            : (() => {
+                  throw new TypeError(`writeAep: unsupported arguments`);
+              })();
+        return new AfterEffectsAPI(this.configuration).writeAep(options);
+    }
+
+    /**
+     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+     *
+     * @param document The document to serialise.
+     *
+     * @returns The written bytes and loss report
+     */
+    static async writeAepx(document: AeDocument): Promise<AeWriteResult>;
+    /**
+     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+     *
+     * @param document The document to serialise.
+     * @param options The remaining options (`allowLosses`, `path`).
+     *
+     * @returns The written bytes and loss report
+     */
+    static async writeAepx(document: AeDocument, options?: Omit<AeWriteDocumentOptions, 'document'>): Promise<AeWriteResult>;
+    /**
+     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+     *
+     * @param options `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+     *
+     * @returns The written bytes and loss report
+     */
+    static async writeAepx(options: AeWriteDocumentOptions): Promise<AeWriteResult>;
+    /**
+     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+     *
+     * @param options `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.
+     *
+     * @returns The written bytes and loss report
+     */
+    static async writeAepx(...args: unknown[]): Promise<AeWriteResult> {
+        const options: AeWriteDocumentOptions =
+            args.length === 1 && isAeWriteDocumentOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ document: args[0] } as AeWriteDocumentOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), document: args[0] } as AeWriteDocumentOptions)
+            : (() => {
+                  throw new TypeError(`writeAepx: unsupported arguments`);
+              })();
+        return new AfterEffectsAPI(this.configuration).writeAepx(options);
     }
 }

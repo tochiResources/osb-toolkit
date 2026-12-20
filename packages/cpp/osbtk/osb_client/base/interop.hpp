@@ -38,6 +38,15 @@ public:
     /// Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
     static Json parse_aepx(std::optional<AeParseOptions> options, AeParseAepxOptions positional_options);
 
+    /// Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+    static Json parse_document(const AeDocumentParseOptions& options);
+
+    /// Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<int>>, T>, int> = 0> static Json parse_document(T&& value);
+
+    /// Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+    static Json parse_document(std::optional<std::vector<int>> bytes, AeDocumentParseOptions positional_options);
+
     /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
     static Json parse_live(const AeParseLiveOptions& options);
 
@@ -46,6 +55,24 @@ public:
 
     /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
     static Json parse_live(AeLiveSnapshot snapshot, AeParseLiveOptions positional_options);
+
+    /// Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+    static Json write_aep(const AeWriteDocumentOptions& options);
+
+    /// Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+    template <typename T, std::enable_if_t<std::is_constructible_v<AeDocument, T>, int> = 0> static Json write_aep(T&& value);
+
+    /// Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+    static Json write_aep(AeDocument document, AeWriteDocumentOptions positional_options);
+
+    /// Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+    static Json write_aepx(const AeWriteDocumentOptions& options);
+
+    /// Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+    template <typename T, std::enable_if_t<std::is_constructible_v<AeDocument, T>, int> = 0> static Json write_aepx(T&& value);
+
+    /// Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+    static Json write_aepx(AeDocument document, AeWriteDocumentOptions positional_options);
 
 protected:
     /// The shared stateless native bridge configuration.
