@@ -33,6 +33,10 @@ fn is_zero_i64(value: &i64) -> bool {
     *value == 0
 }
 
+fn one() -> f64 {
+    1.0
+}
+
 impl VideoMetadata {
     pub fn from_beatmap(beatmap: &Beatmap) -> Self {
         VideoMetadata {
@@ -121,6 +125,12 @@ pub struct WebVideoSettings {
     /// delay the audio (for storyboard/lead-in pre-roll).
     #[serde(default)]
     pub audio_start: f64,
+    /// Playback speed applied to the soundtrack by rate mods (DT/HT/NC/DC).
+    #[serde(default = "one")]
+    pub audio_rate: f64,
+    /// Whether the speed change also shifts pitch (Nightcore/Daycore).
+    #[serde(default)]
+    pub audio_pitch_shift: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub metadata: Option<VideoMetadata>,
     #[serde(skip_serializing_if = "Option::is_none")]

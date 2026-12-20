@@ -86,7 +86,7 @@ pub use math::{Box2, Color4, Matrix4, Quaternion, Vector2, Vector3, Vector4};
 pub use math_ops::*;
 pub use media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameImageFormat, FrameResult,
-    MediaInfo, MediaInfoRequest, MediaSetToolsRequest, MediaTools, ResolvedMediaTools,
+    MediaInfo, MediaInfoRequest, MediaSetToolsRequest, MediaTools, ReplayMode, ResolvedMediaTools,
     StoryboardVideoRequest,
 };
 pub use media_options::{GameplayElementToggles, GameplayOptions};

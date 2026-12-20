@@ -1,10 +1,14 @@
-//! osu! legacy replay (`.osr`) parsing (LZMA-compressed frame stream).
+//! osu! replay parsing (`.osr`) and autoplay generation.
+
+mod auto;
 
 use std::io::{Cursor, Read};
 
 use osb_runtime::math::Vec2;
 
 use crate::types::replay::{Replay, ReplayButtons, ReplayFrame};
+
+pub use auto::generate_auto_replay;
 
 /// Parses an `.osr` replay from bytes (with no legacy beatmap timing offset).
 pub fn parse_replay(bytes: &[u8]) -> Result<Replay, String> {

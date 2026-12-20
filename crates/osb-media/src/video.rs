@@ -11,11 +11,13 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 use osb_api::media::{MediaInfo, MediaInfoRequest, StoryboardVideoRequest};
-use osb_gameplay::hitobjects::{append_gameplay, append_replay_sprites};
+use osb_gameplay::hitobjects::{append_gameplay, append_mod_overlays, append_replay_sprites};
 use osb_gameplay::hitsounds::collect_hitsounds;
+use osb_gameplay::mods::{apply_mods_to_beatmap, scale_beatmap_times, scale_replay_times};
 use osb_gameplay::replay::parse_replay_with_offset;
 use osb_gameplay::skin::Skin;
 use osb_gameplay::types::hitsounds::HitsoundOptions;
+use osb_gameplay::types::mods::ActiveMods;
 use osb_gameplay::types::options::{ElementToggles, GameplayOptions as CoreGameplayOptions};
 use osb_gameplay::types::replay::Replay;
 use osb_runtime::assets::{Texture, TextureStore};
@@ -25,6 +27,7 @@ use osb_runtime::render::{render, RenderOptions};
 use osb_runtime::storyboarding::{import_osb, OsbLayer, Storyboard};
 
 use crate::hitsounds::render_track as render_hitsound_track;
+use crate::mods::{generated_replay, resolve_mods};
 use crate::thumbnail::prepare as prepare_thumbnail;
 use crate::types::VideoMetadata;
 
@@ -42,6 +45,8 @@ pub struct StoryboardFrames {
     pub(crate) count: u64,
     /// Beatmap/audio timeline time in seconds that maps to video time zero.
     pub(crate) audio_start: f64,
+    pub(crate) audio_rate: f64,
+    pub(crate) audio_pitch_shift: bool,
     pub(crate) audio_path: Option<String>,
     pub(crate) metadata: Option<VideoMetadata>,
     pub(crate) thumbnail_path: Option<String>,
@@ -84,22 +89,34 @@ impl StoryboardFrames {
             request.resolution_x.unwrap_or(640.0),
             request.resolution_y.unwrap_or(480.0),
         );
+        let mods = resolve_mods(request)?;
+        let audio_rate = mods.rate();
+        let time_factor = 1.0 / audio_rate;
         let mut storyboard = Storyboard::new();
         import_osb(&mut storyboard, &request.text);
         // Pre-roll is defined by the authored storyboard, not by gameplay
         // sprites (e.g. an approach circle whose fade starts before the song).
-        let authored_range = storyboard_range(&storyboard);
+        let authored_range = storyboard_range(&storyboard)
+            .map(|(start, end)| (start * time_factor, end * time_factor));
         let mut textures = TextureStore::new();
-        let beatmap = request.beatmap.as_ref().map(|model| model.to_runtime());
+        let mut beatmap = request.beatmap.as_ref().map(|model| model.to_runtime());
+        if let Some(map) = beatmap.as_mut() {
+            apply_mods_to_beatmap(map, &mods);
+        }
         let gameplay_enabled = request.hitobjects.unwrap_or(beatmap.is_some());
+        let visual_gameplay = gameplay_enabled && !mods.cinema();
         let hitsounds_enabled = request.hitsounds.unwrap_or(beatmap.is_some());
         let use_skin_hitsounds = request.skin_hitsounds.unwrap_or(false);
-        let gameplay_options = gameplay_options(request, resolution);
-        let replay = load_replay(request, beatmap.as_ref())?;
+        let gameplay_options = gameplay_options(request, resolution, mods.clone());
+        let mut replay = load_replay(request, beatmap.as_ref())?;
+        if replay.is_none() {
+            replay = generated_replay(request, beatmap.as_ref(), &mods);
+        }
         let has_replay = replay.as_ref().is_some_and(|r| !r.frames.is_empty());
+        let visual_replay = has_replay && !mods.cinema();
         let need_skin = (beatmap.is_some()
-            && (gameplay_enabled || has_replay || hitsounds_enabled))
-            || (beatmap.is_none() && has_replay);
+            && (visual_gameplay || visual_replay || hitsounds_enabled))
+            || (beatmap.is_none() && visual_replay);
         let mut skin = if need_skin {
             Some(Skin::load_or_default(request.skin_path.as_deref())?)
         } else {
@@ -107,7 +124,7 @@ impl StoryboardFrames {
         };
         if let Some(beatmap_ref) = beatmap.as_ref() {
             if let Some(skin) = skin.as_mut() {
-                if gameplay_enabled {
+                if visual_gameplay {
                     append_gameplay(
                         &mut storyboard,
                         &mut textures,
@@ -116,27 +133,49 @@ impl StoryboardFrames {
                         &gameplay_options,
                     );
                 }
-                if let Some(replay) = &replay {
-                    append_replay_sprites(
-                        &mut storyboard,
-                        &mut textures,
-                        skin,
-                        &gameplay_options,
-                        replay,
-                    );
+                if visual_replay {
+                    if let Some(replay) = &replay {
+                        append_replay_sprites(
+                            &mut storyboard,
+                            &mut textures,
+                            skin,
+                            &gameplay_options,
+                            replay,
+                        );
+                    }
                 }
             }
         } else if let (Some(replay), Some(skin)) = (&replay, skin.as_mut()) {
-            append_replay_sprites(
+            if visual_replay {
+                append_replay_sprites(
+                    &mut storyboard,
+                    &mut textures,
+                    skin,
+                    &gameplay_options,
+                    replay,
+                );
+            }
+        }
+        if !mods.cinema() && (mods.flashlight() || mods.blinds()) {
+            append_mod_overlays(
                 &mut storyboard,
                 &mut textures,
-                skin,
                 &gameplay_options,
-                replay,
+                replay.as_ref(),
             );
         }
         let texture_dir = resource_dir(request);
         load_textures(&storyboard, &texture_dir, &mut textures);
+
+        if (time_factor - 1.0).abs() > 1e-12 {
+            storyboard.scale_time(time_factor);
+            if let Some(map) = beatmap.as_mut() {
+                scale_beatmap_times(map, time_factor);
+            }
+            if let Some(replay) = replay.as_mut() {
+                scale_replay_times(replay, time_factor);
+            }
+        }
 
         let content_range = storyboard_range(&storyboard);
         let first_hit_lead_in = beatmap.as_ref().and_then(|map| {
@@ -176,7 +215,7 @@ impl StoryboardFrames {
                 .unwrap_or(start_ms + 1000.0 / fps)
         }
         .max(start_ms + 1000.0 / fps);
-        let audio_start = start_ms / 1000.0 - shift_seconds;
+        let audio_start = (start_ms / 1000.0 - shift_seconds) * audio_rate;
         let count = (((end_ms - start_ms) / 1000.0 * fps).ceil() as u64).max(1);
         let metadata = if prepare_media && request.embed_metadata.unwrap_or(beatmap.is_some()) {
             beatmap.as_ref().map(VideoMetadata::from_beatmap)
@@ -191,7 +230,7 @@ impl StoryboardFrames {
                     &HitsoundOptions {
                         mapset_path: request.mapset_path.clone(),
                         use_skin_hitsounds,
-                        audio_offset: gameplay_options.audio_offset,
+                        audio_offset: gameplay_options.audio_offset * time_factor,
                     },
                 )?;
                 let ffmpeg = request
@@ -231,6 +270,8 @@ impl StoryboardFrames {
             start: start_ms / 1000.0,
             count,
             audio_start,
+            audio_rate,
+            audio_pitch_shift: mods.pitch_shift(),
             audio_path,
             metadata,
             thumbnail_path: None,
@@ -354,7 +395,11 @@ fn load_replay(
     Ok(Some(parse_replay_with_offset(&bytes, offset)?))
 }
 
-fn gameplay_options(request: &StoryboardVideoRequest, resolution: Vec2) -> CoreGameplayOptions {
+fn gameplay_options(
+    request: &StoryboardVideoRequest,
+    resolution: Vec2,
+    mods: ActiveMods,
+) -> CoreGameplayOptions {
     let wire = request.gameplay.clone().unwrap_or_default();
     let elements = wire.elements;
     let toggle = |nested: bool, flat: bool| nested && flat;
@@ -387,6 +432,7 @@ fn gameplay_options(request: &StoryboardVideoRequest, resolution: Vec2) -> CoreG
         elements: toggles,
         storyboard_dim: dim,
         resolution,
+        mods,
     }
 }
 

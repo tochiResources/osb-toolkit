@@ -122,9 +122,11 @@ export async function encodeVideo(
   let audioBufferSource: Mediabunny.AudioBufferSource | undefined;
   let mixedBuffer: AudioBuffer | undefined;
   const hasHitsounds = Boolean(hitsounds && hitsounds.length > 0);
+  const audioRate = settings.audioRate ?? 1;
+  const useWebAudio = hasHitsounds || Math.abs(audioRate - 1) > 1e-9;
   const frameDuration = 1 / frames.fps;
   const end = frames.frameCount * frameDuration;
-  if (hasHitsounds) {
+  if (useWebAudio && (audio || hasHitsounds)) {
     mixedBuffer = await mixSoundtrack(settings, end, audio, hitsounds);
     if (mixedBuffer) {
       audioBufferSource = new mb.AudioBufferSource({
@@ -226,8 +228,9 @@ async function mixSoundtrack(
   hitsounds: Uint8Array | undefined
 ): Promise<AudioBuffer | undefined> {
   const Offline = globalThis.OfflineAudioContext;
-  if (typeof Offline !== 'function') {
-    throw new Error('Mixing hitsounds in the browser needs the Web Audio API (OfflineAudioContext).');
+  const hasRate = Math.abs((settings.audioRate ?? 1) - 1) > 1e-9;
+  if (typeof Offline !== 'function' && (hitsounds?.length || hasRate)) {
+    throw new Error('Mixing or rate-adjusting audio in the browser needs the Web Audio API (OfflineAudioContext).');
   }
   const sampleRate = 44_100;
   const context = new Offline(2, Math.max(1, Math.ceil(duration * sampleRate)), sampleRate);
@@ -238,15 +241,18 @@ async function mixSoundtrack(
   let mixed = false;
   if (audio) {
     const buffer = await decode(audio);
+    const rate = Math.max(1e-6, settings.audioRate ?? 1);
     const audioStart = settings.audioStart ?? settings.start;
-    const delay = Math.max(0, -audioStart);
+    const delay = Math.max(0, -audioStart / rate);
     const offset = Math.max(0, audioStart);
     const remaining = Math.max(0, duration - delay);
     if (remaining > 0 && offset < buffer.duration) {
       const source = context.createBufferSource();
       source.buffer = buffer;
+      source.playbackRate.value = rate;
       source.connect(context.destination);
-      source.start(delay, offset, Math.min(remaining, buffer.duration - offset));
+      const bufferDuration = Math.min(buffer.duration - offset, remaining * rate);
+      source.start(delay, offset, bufferDuration);
       mixed = true;
     }
   }

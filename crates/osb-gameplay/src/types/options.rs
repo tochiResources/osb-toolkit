@@ -57,6 +57,8 @@ pub struct GameplayOptions {
     pub storyboard_dim: f64,
     /// The playfield canvas resolution used for the dim overlay.
     pub resolution: Vec2,
+    /// The active gameplay mods.
+    pub mods: crate::types::mods::ActiveMods,
 }
 
 impl Default for GameplayOptions {
@@ -68,6 +70,7 @@ impl Default for GameplayOptions {
             elements: ElementToggles::default(),
             storyboard_dim: 0.0,
             resolution: Vec2::new(640.0, 480.0),
+            mods: crate::types::mods::ActiveMods::empty(),
         }
     }
 }

@@ -222,3 +222,115 @@ fn builtin_stats_default() {
     let stats = GameplayStats::default();
     assert_eq!(stats.sprites_created, 0);
 }
+
+#[test]
+fn parses_mods_and_enforces_osu_incompatibilities() {
+    let mods = crate::types::mods::ActiveMods::parse(&[
+        "hd".to_string(),
+        "Double Time".to_string(),
+        "HR".to_string(),
+    ])
+    .unwrap();
+    assert!(mods.hidden());
+    assert!(mods.hard_rock());
+    assert_eq!(mods.rate(), 1.5);
+    for (a, b) in [
+        ("RX", "AP"),
+        ("DT", "HT"),
+        ("HR", "MR"),
+        ("HR", "EZ"),
+        ("HD", "AD"),
+        ("CN", "AT"),
+        ("AL", "SG"),
+        ("NF", "SD"),
+    ] {
+        let error =
+            crate::types::mods::ActiveMods::parse(&[a.to_string(), b.to_string()]).unwrap_err();
+        assert!(error.contains("incompatible"), "{a}+{b}: {error}");
+    }
+    assert!(crate::types::mods::ActiveMods::parse(&["NM".to_string()])
+        .unwrap()
+        .is_empty());
+    assert!(crate::types::mods::ActiveMods::parse(&["NM".to_string(), "HD".to_string()]).is_err());
+    assert!(crate::types::mods::ActiveMods::parse(&["nope".to_string()]).is_err());
+    assert_eq!(
+        crate::types::mods::Mod::parse("Cinema"),
+        Some(crate::types::mods::Mod::Cinema)
+    );
+}
+
+#[test]
+fn every_mod_parses_and_compatibility_is_symmetric() {
+    use crate::types::mods::{ActiveMods, Mod};
+    for &mod_ in Mod::ALL {
+        assert_eq!(
+            Mod::parse(mod_.acronym()),
+            Some(mod_),
+            "acronym {}",
+            mod_.acronym()
+        );
+        assert_eq!(Mod::parse(mod_.name()), Some(mod_), "name {}", mod_.name());
+        assert!(!Mod::compatible(mod_, mod_));
+        for &other in Mod::ALL {
+            assert_eq!(
+                Mod::compatible(mod_, other),
+                Mod::compatible(other, mod_),
+                "{} vs {}",
+                mod_.acronym(),
+                other.acronym()
+            );
+        }
+    }
+    // Traceable requires approach circles, so it is compatible with Approach Different.
+    assert!(ActiveMods::parse(&["TC".to_string(), "AD".to_string()]).is_ok());
+    // Mirror, Hidden, Automatic and Rate mods may be combined where osu! allows it.
+    assert!(ActiveMods::parse(&[
+        "HD".to_string(),
+        "HR".to_string(),
+        "DT".to_string(),
+        "FL".to_string(),
+        "NF".to_string(),
+        "SO".to_string(),
+    ])
+    .is_ok());
+}
+
+#[test]
+fn generates_autoplay_and_autopilot_replays() {
+    let source = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\n\n[Difficulty]\nApproachRate: 8\nCircleSize: 4\nOverallDifficulty: 7\n\n[TimingPoints]\n0,500,4,1,0,80,1,0\n\n[HitObjects]\n128,96,1000,1,0,0:0:0:0:\n256,192,2000,2,0,L|356:192,1,200,0:0:0:0:\n256,192,4000,12,0,5000,0:0:0:0:\n";
+    let map = parse_osu(source).unwrap();
+    let mods = crate::types::mods::ActiveMods::empty();
+    let replay = crate::replay::generate_auto_replay(&map, &mods, false);
+    assert!(!replay.frames.is_empty());
+    assert!(replay
+        .frames
+        .windows(2)
+        .all(|pair| pair[0].time <= pair[1].time));
+    assert!(replay.frames.iter().any(|frame| frame.buttons.any_click()));
+    assert!(replay.position_at(1000.0).is_some_and(
+        |position| (position.x - 128.0).abs() < 2.0 && (position.y - 96.0).abs() < 2.0
+    ));
+    // Spinner frames orbit the spinner centre.
+    let spinner = replay
+        .frames
+        .iter()
+        .filter(|frame| frame.time > 4000.0 && frame.time < 5000.0)
+        .count();
+    assert!(spinner > 10, "spinner frames: {spinner}");
+    let delayed = crate::replay::generate_auto_replay(&map, &mods, true);
+    assert!(!delayed.frames.is_empty());
+    assert_ne!(replay.frames.len(), delayed.frames.len());
+}
+
+#[test]
+fn hard_rock_flips_positions_and_modified_rates_scale_times() {
+    let source = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\n\n[TimingPoints]\n0,500,4,1,0,80,1,0\n\n[HitObjects]\n128,96,1000,1,0,0:0:0:0:\n";
+    let mut map = parse_osu(source).unwrap();
+    let dt = crate::types::mods::ActiveMods::parse(&["HR".to_string(), "DT".to_string()]).unwrap();
+    crate::mods::apply_mods_to_beatmap(&mut map, &dt);
+    assert!((map.hit_objects[0].position.y - (384.0 - 96.0)).abs() < 1e-9);
+    assert!((map.overall_difficulty - 5.0 * 1.4).abs() < 1e-9);
+    crate::mods::scale_beatmap_times(&mut map, 1.0 / 1.5);
+    assert!((map.hit_objects[0].start_time - 1000.0 / 1.5).abs() < 1e-9);
+    assert!((map.timing_points[0].beat_duration - 500.0 / 1.5).abs() < 1e-9);
+}

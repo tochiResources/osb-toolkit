@@ -26,6 +26,11 @@ pub fn add_replay(
     frames.sort_by(|a, b| a.time.total_cmp(&b.time));
     let first = frames[0];
     let last = *frames.last().unwrap();
+    let no_scope_hide = if options.mods.no_scope() {
+        no_scope_hide_time(&frames)
+    } else {
+        None
+    };
     let layer = options.layer;
     let centre = skin.config().cursor_centre();
     let origin = if centre {
@@ -46,7 +51,12 @@ pub fn add_replay(
             sprite.initial_scale = Vec2::new(scale, scale);
             sprite.initial_opacity = 0.0;
             sprite.fade(start - 0.01, start, 0.0, 1.0, OsbEasing::None);
-            sprite.fade(end, end + 240.0, 1.0, 0.0, OsbEasing::None);
+            if let Some(hide) = no_scope_hide {
+                let hide = hide.clamp(start, end);
+                sprite.fade(hide, hide + 240.0, 1.0, 0.0, OsbEasing::None);
+            } else {
+                sprite.fade(end, end + 240.0, 1.0, 0.0, OsbEasing::None);
+            }
             if skin.config().cursor_rotate() && end > start {
                 let turns = TAU * (end - start) / 10_000.0;
                 sprite.rotate(start, end, 0.0, turns, OsbEasing::None);
@@ -64,7 +74,7 @@ pub fn add_replay(
         }
     }
 
-    if options.elements.cursor_trail {
+    if options.elements.cursor_trail && !options.mods.no_scope() {
         if let Some(source) = skin.texture("cursortrail", textures) {
             let step = (frames.len() / 400).max(1);
             let scale = source.scale_adjust * 0.85;
@@ -89,4 +99,21 @@ pub fn add_replay(
         }
     }
     created
+}
+
+/// osu!'s No Scope hides the cursor after a default 10-combo lead-in.
+fn no_scope_hide_time(frames: &[crate::types::replay::ReplayFrame]) -> Option<f64> {
+    let mut combo = 0usize;
+    let mut previous = false;
+    for frame in frames {
+        let pressed = frame.buttons.any_click();
+        if pressed && !previous {
+            combo += 1;
+            if combo >= 10 {
+                return Some(frame.time);
+            }
+        }
+        previous = pressed;
+    }
+    None
 }

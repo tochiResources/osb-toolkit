@@ -37,13 +37,16 @@ pub(super) fn add_slider(ctx: &mut Build, object: &HitObject) {
 
     // Slider body (drawn below the head and ball).
     if enabled(&ctx.options.elements, "slider_body") && sampled.len() >= 2 {
+        let hidden = ctx.options.mods.hidden();
         add_body(
-            ctx, sampled, &to_screen, color, radius, start, end, approach, fade_in,
+            ctx, sampled, &to_screen, color, radius, start, end, approach, fade_in, hidden,
         );
     }
 
+    let traceable = ctx.options.mods.traceable();
+
     // Slider follow circle and ball follow the path through every repeat.
-    if enabled(&ctx.options.elements, "slider_follow_circle") {
+    if enabled(&ctx.options.elements, "slider_follow_circle") && !traceable {
         if let Some(source) = ctx.animation("sliderfollowcircle", "-", true, true, None) {
             let path_points: Vec<Vec2> = sampled.iter().map(|point| to_screen(*point)).collect();
             let scale = unit * source.scale_adjust * 1.5;
@@ -64,7 +67,7 @@ pub(super) fn add_slider(ctx: &mut Build, object: &HitObject) {
             animate_along_path(sprite, &path_points, start, duration, repeats);
         }
     }
-    if enabled(&ctx.options.elements, "slider_ball") {
+    if enabled(&ctx.options.elements, "slider_ball") && !traceable {
         if let Some(source) = ctx.animation("sliderb", "", true, false, None) {
             let path_points: Vec<Vec2> = sampled.iter().map(|point| to_screen(*point)).collect();
             let scale = unit * source.scale_adjust;
@@ -80,7 +83,7 @@ pub(super) fn add_slider(ctx: &mut Build, object: &HitObject) {
         }
     }
 
-    if enabled(&ctx.options.elements, "slider_ticks") {
+    if enabled(&ctx.options.elements, "slider_ticks") && !traceable {
         add_ticks(
             ctx,
             object,
@@ -93,7 +96,7 @@ pub(super) fn add_slider(ctx: &mut Build, object: &HitObject) {
         );
     }
 
-    if enabled(&ctx.options.elements, "slider_reverse_arrow") && repeats > 1 {
+    if enabled(&ctx.options.elements, "slider_reverse_arrow") && repeats > 1 && !traceable {
         add_reverse_arrows(
             ctx,
             object,
@@ -148,6 +151,7 @@ fn add_body(
     end: f64,
     approach: f64,
     fade_in: f64,
+    hidden: bool,
 ) {
     let visible_start = start - approach;
     let thickness = radius * 1.85;
@@ -187,7 +191,18 @@ fn add_body(
                 1.0,
                 OsbEasing::None,
             );
-            sprite.fade(end, end + HIT_FADE, 1.0, 0.0, OsbEasing::None);
+            if hidden {
+                let fade_start = visible_start + fade_in;
+                sprite.fade(
+                    fade_start,
+                    fade_start + (approach * 0.3).max(1.0),
+                    1.0,
+                    0.0,
+                    OsbEasing::None,
+                );
+            } else {
+                sprite.fade(end, end + HIT_FADE, 1.0, 0.0, OsbEasing::None);
+            }
         }
     }
 }

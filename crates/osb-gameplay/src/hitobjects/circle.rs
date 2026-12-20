@@ -3,7 +3,7 @@ use osb_runtime::mapset::HitObject;
 use osb_runtime::math::{Color4, Vec2};
 use osb_runtime::storyboarding::{OsbOrigin, OsbSprite};
 
-use super::{configure_visible, enabled, Build};
+use super::{configure_circle_sprite, configure_visible, enabled, Build};
 
 const HIT_FADE: f64 = 240.0;
 
@@ -35,44 +35,74 @@ pub(super) fn add_hitcircle_parts(
         _ => "hitcircle".to_string(),
     };
     let mut created = false;
+    let traceable = ctx.options.mods.traceable();
+    let hidden = ctx.options.mods.hidden();
+    let spin_in = ctx.options.mods.spin_in();
+    let start_scale = ctx.object_start_scale();
+    let approach_different = ctx.options.mods.approach_different();
 
-    if enabled(&ctx.options.elements, "hitcircle") {
+    if enabled(&ctx.options.elements, "hitcircle") && !traceable {
         if let Some(source) = ctx.source(&prefix) {
             let scale = unit * source.scale_adjust;
             let sprite = ctx.spawn(&source, position, OsbOrigin::Centre);
             sprite.initial_color = color;
-            configure_visible(sprite, scale, visible_start, fade_in, start, HIT_FADE);
-            sprite.scale(start, start + HIT_FADE, scale, scale * 1.4, OsbEasing::Out);
+            configure_circle_sprite(
+                sprite,
+                scale,
+                start,
+                visible_start,
+                fade_in,
+                approach,
+                hidden,
+                spin_in,
+                start_scale,
+            );
             created = true;
         }
     }
 
-    if enabled(&ctx.options.elements, "hitcircle_overlay") {
+    if enabled(&ctx.options.elements, "hitcircle_overlay") && !traceable {
         let overlay = format!("{prefix}overlay");
         if let Some(source) = ctx.source(&overlay) {
             let scale = unit * source.scale_adjust;
             let sprite = ctx.spawn(&source, position, OsbOrigin::Centre);
-            configure_visible(sprite, scale, visible_start, fade_in, start, HIT_FADE);
-            sprite.scale(start, start + HIT_FADE, scale, scale * 1.4, OsbEasing::Out);
+            configure_circle_sprite(
+                sprite,
+                scale,
+                start,
+                visible_start,
+                fade_in,
+                approach,
+                hidden,
+                spin_in,
+                start_scale,
+            );
             created = true;
         }
     }
 
-    if with_approach && enabled(&ctx.options.elements, "approach_circle") {
+    if with_approach && ctx.approach_visible() && enabled(&ctx.options.elements, "approach_circle")
+    {
         if let Some(source) = ctx.source("approachcircle") {
             let scale = unit * source.scale_adjust;
             let sprite = ctx.spawn(&source, position, OsbOrigin::Centre);
             sprite.initial_color = color;
             let fade_duration = (fade_in * 2.0).min(approach);
+            let start_scale = 4.0;
             configure_visible(sprite, scale, visible_start, fade_duration, start, 50.0);
-            sprite.initial_scale = Vec2::new(scale * 4.0, scale * 4.0);
-            sprite.scale(visible_start, start, scale * 4.0, scale, OsbEasing::Out);
+            sprite.initial_scale = Vec2::new(scale * start_scale, scale * start_scale);
+            let easing = if approach_different {
+                OsbEasing::InBack
+            } else {
+                OsbEasing::Out
+            };
+            sprite.scale(visible_start, start, scale * start_scale, scale, easing);
             created = true;
         }
     }
 
     if let Some(number) = combo_number {
-        if enabled(&ctx.options.elements, "combo_numbers") {
+        if enabled(&ctx.options.elements, "combo_numbers") && !traceable {
             created |= add_combo_numbers(ctx, position, start, number, unit, visible_start);
         }
     }

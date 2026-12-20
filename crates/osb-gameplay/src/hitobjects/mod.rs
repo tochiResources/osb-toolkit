@@ -3,6 +3,7 @@
 
 mod circle;
 mod cursor;
+mod overlays;
 mod slider;
 mod spinner;
 
@@ -18,6 +19,7 @@ use crate::types::options::{ElementToggles, GameplayOptions, GameplayStats};
 use crate::types::replay::Replay;
 
 pub use cursor::add_replay as append_replay;
+pub use overlays::append_mod_overlays;
 
 /// The osu! approach (preempt) time in milliseconds.
 pub fn approach_time(approach_rate: f64) -> f64 {
@@ -126,6 +128,21 @@ pub(super) struct Build<'a> {
 impl Build<'_> {
     pub fn layer(&self) -> OsbLayer {
         self.options.layer
+    }
+
+    pub fn approach_visible(&self) -> bool {
+        let mods = &self.options.mods;
+        !(mods.hidden() || mods.grow() || mods.deflate() || mods.spin_in())
+    }
+
+    pub fn object_start_scale(&self) -> Option<f64> {
+        if self.options.mods.grow() {
+            Some(0.5)
+        } else if self.options.mods.deflate() {
+            Some(2.0)
+        } else {
+            None
+        }
     }
 
     pub fn start(&self, object: &HitObject) -> f64 {
@@ -252,6 +269,63 @@ pub(super) fn configure_visible(
             0.0,
             OsbEasing::None,
         );
+    }
+}
+
+/// Configures a hit-circle sprite with the active visibility/scale/rotation
+/// mods (Hidden, Grow/Deflate, Spin In).
+#[allow(clippy::too_many_arguments)]
+pub(super) fn configure_circle_sprite(
+    sprite: &mut OsbSprite,
+    scale: f64,
+    start: f64,
+    visible_start: f64,
+    fade_in: f64,
+    approach: f64,
+    hidden: bool,
+    spin_in: bool,
+    start_scale: Option<f64>,
+) {
+    if spin_in {
+        sprite.initial_opacity = 1.0;
+        sprite.initial_scale = Vec2::new(scale * 2.0, 0.0);
+        sprite.scale(
+            visible_start,
+            start,
+            scale * 2.0,
+            scale,
+            OsbEasing::InOutSine,
+        );
+        sprite.initial_rotation = 360.0;
+        sprite.rotate(visible_start, start, 360.0, 0.0, OsbEasing::InOutSine);
+        sprite.fade(start, start + 240.0, 1.0, 0.0, OsbEasing::None);
+    } else if hidden {
+        sprite.initial_scale = Vec2::new(scale, scale);
+        sprite.fade(
+            visible_start,
+            visible_start + fade_in.max(1.0),
+            0.0,
+            1.0,
+            OsbEasing::None,
+        );
+        let fade_start = visible_start + fade_in;
+        let duration = (approach * 0.3).max(1.0);
+        sprite.fade(fade_start, fade_start + duration, 1.0, 0.0, OsbEasing::None);
+    } else if let Some(start_scale) = start_scale {
+        let from = scale * start_scale;
+        sprite.initial_scale = Vec2::new(from, from);
+        sprite.fade(
+            visible_start,
+            visible_start + fade_in.max(1.0),
+            0.0,
+            1.0,
+            OsbEasing::None,
+        );
+        sprite.scale(visible_start, start, from, scale, OsbEasing::OutSine);
+        sprite.fade(start, start + 240.0, 1.0, 0.0, OsbEasing::None);
+    } else {
+        configure_visible(sprite, scale, visible_start, fade_in, start, 240.0);
+        sprite.scale(start, start + 240.0, scale, scale * 1.4, OsbEasing::Out);
     }
 }
 

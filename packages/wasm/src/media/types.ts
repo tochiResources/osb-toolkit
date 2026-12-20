@@ -88,6 +88,10 @@ export interface WebVideoSettings {
   start: number;
   /** Audio-file time in seconds mapping to video time zero (negative = delay). */
   audioStart?: number;
+  /** Playback speed applied to the soundtrack by rate mods (DT/HT/NC/DC). */
+  audioRate?: number;
+  /** Whether the speed change also shifts pitch (Nightcore/Daycore). */
+  audioPitchShift?: boolean;
   metadata?: WebVideoMetadata;
   thumbnailPath?: string;
   thumbnailMimeType?: string;

@@ -1506,6 +1506,7 @@ use crate::{conventions, curve, enums, mapset, math, model, request, response, s
         crate::media::EncodeVideoRequest,
         crate::media::ExtractAudioRequest,
         crate::media::StoryboardVideoRequest,
+        crate::media::ReplayMode,
         crate::media_options::GameplayOptions,
         crate::media_options::GameplayElementToggles,
         crate::media::MediaInfoRequest,

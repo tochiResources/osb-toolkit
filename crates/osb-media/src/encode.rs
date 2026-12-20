@@ -37,10 +37,12 @@ impl StoryboardFrames {
         .map(str::to_string)
         .to_vec();
         let has_hitsound = self.hitsound_path.is_some();
+        let rate = self.audio_rate.max(1e-6);
+        let has_rate = (rate - 1.0).abs() > 1e-9;
         let mut input_index = 1usize;
         let mut audio_index = None;
         if let Some(audio) = &self.audio_path {
-            if !has_hitsound {
+            if !has_hitsound && !has_rate {
                 if self.audio_start > 0.0 {
                     args.push("-ss".to_string());
                     args.push(format!("{}", self.audio_start));
@@ -77,24 +79,33 @@ impl StoryboardFrames {
         let has_audio = audio_index.is_some() || hitsound_index.is_some();
         match (audio_index, hitsound_index) {
             (Some(audio), Some(hitsound)) => {
-                let main = if self.audio_start > 0.0 {
-                    format!(
-                        "[{audio}:a:0]atrim=start={},asetpts=PTS-STARTPTS,apad=whole_dur={video_duration}[main]",
-                        self.audio_start
-                    )
-                } else if self.audio_start < 0.0 {
-                    format!(
-                        "[{audio}:a:0]adelay={}:all=1,apad=whole_dur={video_duration}[main]",
-                        (-self.audio_start * 1000.0).round() as i64
-                    )
-                } else {
-                    format!("[{audio}:a:0]apad=whole_dur={video_duration}[main]")
-                };
+                let main = audio_main_filter(
+                    audio,
+                    self.audio_start / rate,
+                    video_duration,
+                    rate,
+                    self.audio_pitch_shift,
+                    "main",
+                );
                 let graph = format!(
                     "{main};[{hitsound}:a:0]volume=1[hit];[main][hit]amix=inputs=2:duration=longest:dropout_transition=0:normalize=0,atrim=duration={video_duration}[aout]"
                 );
                 args.push("-filter_complex".to_string());
                 args.push(graph);
+                args.push("-map".to_string());
+                args.push("[aout]".to_string());
+            }
+            (Some(audio), None) if has_rate => {
+                let main = audio_main_filter(
+                    audio,
+                    self.audio_start / rate,
+                    video_duration,
+                    rate,
+                    self.audio_pitch_shift,
+                    "aout",
+                );
+                args.push("-filter_complex".to_string());
+                args.push(main);
                 args.push("-map".to_string());
                 args.push("[aout]".to_string());
             }
@@ -231,12 +242,49 @@ impl StoryboardFrames {
             audio_path: self.audio_path.clone(),
             start: self.start,
             audio_start: self.audio_start,
+            audio_rate: self.audio_rate,
+            audio_pitch_shift: self.audio_pitch_shift,
             metadata: self.metadata.clone(),
             thumbnail_path: self.thumbnail_path.clone(),
             thumbnail_mime_type: self.thumbnail_mime_type.clone(),
             hitsound_path: self.hitsound_path.clone(),
         })
     }
+}
+
+/// The main-audio filter chain for the output timeline: apply the rate mod,
+/// trim/delay to the video start, and pad to the full video duration.
+fn audio_main_filter(
+    audio: usize,
+    audio_start_output: f64,
+    duration: f64,
+    rate: f64,
+    pitch_shift: bool,
+    label: &str,
+) -> String {
+    let mut chain = String::new();
+    if (rate - 1.0).abs() > 1e-9 {
+        if pitch_shift {
+            let sample_rate = (44_100.0 * rate).round() as i64;
+            chain.push_str(&format!(
+                "aresample=44100,asetrate={sample_rate},aresample=44100,"
+            ));
+        } else {
+            chain.push_str(&format!("atempo={rate},"));
+        }
+    }
+    if audio_start_output > 0.0 {
+        chain.push_str(&format!(
+            "atrim=start={audio_start_output},asetpts=PTS-STARTPTS,"
+        ));
+    } else if audio_start_output < 0.0 {
+        chain.push_str(&format!(
+            "adelay={}:all=1,",
+            (-audio_start_output * 1000.0).round() as i64
+        ));
+    }
+    chain.push_str(&format!("apad=whole_dur={duration}"));
+    format!("[{audio}:a:0]{chain}[{label}]")
 }
 
 /// The output's lower-case extension (`mp4`, `webm`, ...).

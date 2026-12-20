@@ -6,6 +6,7 @@
 
 pub mod hitobjects;
 pub mod hitsounds;
+pub mod mods;
 pub mod render;
 pub mod replay;
 pub mod skin;

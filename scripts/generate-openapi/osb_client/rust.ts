@@ -329,10 +329,12 @@ function rustStoryboardVideoRequest(): string {
     '            hitsounds: options.hitsounds.map(Some),\n' +
     '            jpeg_quality: options.jpeg_quality.map(Some),\n' +
     '            mapset_path: options.mapset_path.map(Some),\n' +
+    '            mods: options.mods.map(Some),\n' +
     '            output: options.output,\n' +
     '            output_dir: options.output_dir.map(Some),\n' +
     '            pixel_format: options.pixel_format.map(Some),\n' +
     '            preset: options.preset.map(Some),\n' +
+    '            replay_mode: options.replay_mode.map(Some),\n' +
     '            replay_path: options.replay_path.map(Some),\n' +
     '            resolution_x: options.resolution_x.map(Some),\n' +
     '            resolution_y: options.resolution_y.map(Some),\n' +

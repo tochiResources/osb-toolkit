@@ -11,6 +11,7 @@
 mod encode;
 mod frames;
 mod hitsounds;
+mod mods;
 mod thumbnail;
 pub mod tools;
 pub mod types;

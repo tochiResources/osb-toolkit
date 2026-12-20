@@ -552,6 +552,8 @@ const typedOrder: Record<string, string[]> = {
     'mapsetPath',
     'skinPath',
     'replayPath',
+    'replayMode',
+    'mods',
     'storyboardDim',
     'gameplay',
     'thumbnailPath',

@@ -349,6 +349,140 @@ fn embeds_metadata_and_the_background_thumbnail_with_hitsounds() {
     assert_eq!(info.audio_codec.as_deref(), Some("aac"));
 }
 
+fn beatmap_request(output: &str) -> StoryboardVideoRequest {
+    let runtime = osb_runtime::mapset::parse_osu(
+        "osu file format v14\n\n[General]\nAudioFilename: song.wav\n\n[TimingPoints]\n0,500,4,1,0,70,1,0\n\n[HitObjects]\n128,96,500,1,0,0:0:0:0:\n256,192,1000,2,0,L|356:192,1,200,0:0:0:0:\n",
+    )
+    .unwrap();
+    StoryboardVideoRequest {
+        text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,400,1,1\n"
+            .to_string(),
+        output: output.to_string(),
+        beatmap: Some(osb_api::Beatmap::from(&runtime)),
+        width: 32,
+        height: 32,
+        fps: Some(10.0),
+        ..Default::default()
+    }
+}
+
+fn sprite_paths(frames: &StoryboardFrames) -> Vec<String> {
+    frames
+        .storyboard
+        .layers()
+        .flat_map(|layer| layer.sprites())
+        .map(|sprite| sprite.texture_path.clone())
+        .collect()
+}
+
+#[test]
+fn cinema_is_the_default_mod_and_auto_replay_mode_shows_the_cursor() {
+    let directory = osb_core::io::temp_path("osbtk-media-mods");
+    osb_core::io::create_dir_all(&directory).unwrap();
+    image::RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]))
+        .save(directory.join("dot.png"))
+        .unwrap();
+    let mut request = beatmap_request("out.mp4");
+    request.resource_dir = directory.to_string_lossy().into_owned();
+    // Default: Cinema hides gameplay/auto cursor.
+    let frames = StoryboardFrames::new(&request).unwrap();
+    let paths = sprite_paths(&frames);
+    assert_eq!(paths.len(), 1, "{paths:?}");
+    // Empty mods shows gameplay hit objects, but no cursor without a replay.
+    request.mods = Some(Vec::new());
+    let frames = StoryboardFrames::new(&request).unwrap();
+    let paths = sprite_paths(&frames);
+    assert!(paths.len() > 1, "{paths:?}");
+    assert!(
+        paths.iter().any(|path| path.contains("hitcircle")),
+        "{paths:?}"
+    );
+    assert!(
+        !paths.iter().any(|path| path.contains("cursor")),
+        "{paths:?}"
+    );
+    // Explicit auto replay mode generates and draws the cursor.
+    request.mods = None;
+    request.replay_mode = Some(osb_api::media::ReplayMode::Auto);
+    let frames = StoryboardFrames::new(&request).unwrap();
+    let paths = sprite_paths(&frames);
+    assert!(
+        paths.iter().any(|path| path.contains("cursor")),
+        "{paths:?}"
+    );
+    // Cinema disables the auto cursor even with an explicit replay mode.
+    request.mods = Some(vec!["CN".to_string()]);
+    let frames = StoryboardFrames::new(&request).unwrap();
+    let paths = sprite_paths(&frames);
+    assert_eq!(paths.len(), 1, "{paths:?}");
+    // Flashlight draws its spotlight overlay over the generated replay.
+    request.mods = Some(vec!["FL".to_string()]);
+    let frames = StoryboardFrames::new(&request).unwrap();
+    let paths = sprite_paths(&frames);
+    assert!(
+        paths.iter().any(|path| path.contains("flashlight")),
+        "{paths:?}"
+    );
+    // Hidden/Spin In/Grow/Deflate and Traceable alter the gameplay sprites.
+    for mods in [vec!["HD"], vec!["SI"], vec!["GR"], vec!["DF"]] {
+        request.mods = Some(mods.iter().map(|name| name.to_string()).collect());
+        request.replay_mode = Some(osb_api::media::ReplayMode::None);
+        let frames = StoryboardFrames::new(&request).unwrap();
+        let paths = sprite_paths(&frames);
+        assert!(
+            paths.iter().any(|path| path.contains("hitcircle")),
+            "{mods:?}: {paths:?}"
+        );
+        // Approach circles are hidden by these mods.
+        assert!(
+            !paths.iter().any(|path| path.contains("approachcircle")),
+            "{mods:?}: {paths:?}"
+        );
+    }
+    request.mods = Some(vec!["TC".to_string()]);
+    let frames = StoryboardFrames::new(&request).unwrap();
+    let paths = sprite_paths(&frames);
+    assert!(
+        paths.iter().any(|path| path.contains("approachcircle")),
+        "{paths:?}"
+    );
+    assert!(
+        !paths.iter().any(|path| path.contains("hitcircle")),
+        "{paths:?}"
+    );
+    // Incompatible mods are rejected.
+    request.mods = Some(vec!["RX".to_string(), "AP".to_string()]);
+    let error = StoryboardFrames::new(&request).err().unwrap();
+    assert!(error.contains("incompatible"), "{error}");
+    let _ = osb_core::io::remove_dir_all(&directory);
+}
+
+#[test]
+fn rate_mods_scale_the_export_timeline_and_audio() {
+    let mut request = storyboard("out.mp4");
+    request.mods = Some(vec!["DT".to_string()]);
+    request.audio_path = Some("song.mp3".to_string());
+    let frames = StoryboardFrames::new(&request).unwrap();
+    assert_eq!(frames.frame_count(), 4);
+    let args = frames.ffmpeg_args(&request).join(" ");
+    assert!(args.contains("atempo=1.5"), "{args}");
+    assert!(!args.contains("-ss "), "{args}");
+    let settings = frames.web_settings(&request).unwrap();
+    assert_eq!(settings.audio_rate, 1.5);
+
+    request.mods = Some(vec!["HT".to_string()]);
+    let frames = StoryboardFrames::new(&request).unwrap();
+    assert_eq!(frames.frame_count(), 7);
+    let args = frames.ffmpeg_args(&request).join(" ");
+    assert!(args.contains("atempo=0.75"), "{args}");
+
+    request.mods = Some(vec!["NC".to_string()]);
+    let frames = StoryboardFrames::new(&request).unwrap();
+    let args = frames.ffmpeg_args(&request).join(" ");
+    assert!(args.contains("asetrate=66150"), "{args}");
+    assert!(frames.web_settings(&request).unwrap().audio_pitch_shift);
+}
+
 #[test]
 fn keeps_the_video_duration_when_the_soundtrack_is_shorter() {
     if !available() {
