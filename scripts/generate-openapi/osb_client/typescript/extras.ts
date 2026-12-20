@@ -38,7 +38,7 @@ ${d}    async ${name}(time: number, value: number): Promise<void>;
 ${d}    async ${name}(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
         if (isCommandEasing(a)) {
             await this.command({ kind: '${kind}', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
-        } else if (e !== undefined) {
+        } else if (d !== undefined) {
             await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
             await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
@@ -54,7 +54,7 @@ ${d}    async ${name}(time: number, value: ${point}): Promise<void>;
 ${d}    async ${name}(a: CommandEasing | number, b: number | ${point}, c?: number | ${point}, d?: ${point}, e?: ${point}): Promise<void> {
         if (isCommandEasing(a)) {
             await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'vector2', value: d as ${point} }, end: { kind: 'vector2', value: e as ${point} } });
-        } else if (e !== undefined) {
+        } else if (d !== undefined) {
             await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as ${point} }, end: { kind: 'vector2', value: d as ${point} } });
         } else {
             await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as ${point} }, end: { kind: 'vector2', value: b as ${point} } });
@@ -70,7 +70,7 @@ ${d}    async ${name}(time: number, value: ${color}): Promise<void>;
 ${d}    async ${name}(a: CommandEasing | number, b: number | ${color}, c?: number | ${color}, d?: ${color}, e?: ${color}): Promise<void> {
         if (isCommandEasing(a)) {
             await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'color', value: d as ${color} }, end: { kind: 'color', value: e as ${color} } });
-        } else if (e !== undefined) {
+        } else if (d !== undefined) {
             await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'color', value: c as ${color} }, end: { kind: 'color', value: d as ${color} } });
         } else {
             await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'color', value: b as ${color} }, end: { kind: 'color', value: b as ${color} } });
@@ -109,7 +109,7 @@ ${d}    async ${name}(a: CommandEasing | number, b: number, c?: number, d?: numb
         const point = ${pointExpr};
         if (isCommandEasing(a)) {
             await this.command({ kind: '${kind}', easing: normalizeCommandEasing(a), startTime: b, endTime: c ?? b, start: { kind: 'vector2', value: point(d as number) }, end: { kind: 'vector2', value: point(e as number) } });
-        } else if (e !== undefined) {
+        } else if (d !== undefined) {
             await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'vector2', value: point(c as number) }, end: { kind: 'vector2', value: point(d as number) } });
         } else {
             await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: point(b as number) }, end: { kind: 'vector2', value: point(b as number) } });

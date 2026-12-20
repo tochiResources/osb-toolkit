@@ -79,14 +79,31 @@ describe('command forms', () => {
       const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
       await sprite.fade(100, 0.5);
       await sprite.moveX(0, 1000, 0, 100);
+      await sprite.fade(200, 400, 0.25, 0.75);
       await sprite.scale(OsbEasing.OutQuad, 0, 500, 1, 2);
       await sprite.additive(200);
       return (await sprite.commands()).commands;
     });
-    const byKind = new Map(commands.map(command => [command.kind, command]));
-    expect(byKind.get('fade')).toMatchObject({ startTime: 100, endTime: 100 });
-    expect(byKind.get('moveX')?.easing ?? 'None').toBe('None');
-    expect(byKind.get('scale')?.easing).toBe('OutQuad');
+    const fades = commands.filter(command => command.kind === 'fade');
+    const moveX = commands.find(command => command.kind === 'moveX');
+    const scale = commands.find(command => command.kind === 'scale');
+    expect(fades.find(command => command.startTime === 100)).toMatchObject({
+      endTime: 100,
+      start: { value: 0.5 },
+      end: { value: 0.5 },
+    });
+    expect(fades.find(command => command.startTime === 200)).toMatchObject({
+      endTime: 400,
+      start: { value: 0.25 },
+      end: { value: 0.75 },
+    });
+    expect(moveX).toMatchObject({
+      startTime: 0,
+      endTime: 1000,
+      start: { value: 0 },
+      end: { value: 100 },
+    });
+    expect(scale).toMatchObject({ easing: 'OutQuad' });
     expect(commands.some(command => command.kind === 'parameter')).toBe(true);
   });
 });
