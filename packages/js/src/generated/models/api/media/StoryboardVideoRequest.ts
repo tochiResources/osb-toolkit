@@ -13,6 +13,20 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { GameplayOptions } from '../../media/GameplayOptions';
+import {
+    GameplayOptionsFromJSON,
+    GameplayOptionsFromJSONTyped,
+    GameplayOptionsToJSON,
+    GameplayOptionsToJSONTyped,
+} from '../../media/GameplayOptions';
+import type { Beatmap } from '../../beatmap/Beatmap';
+import {
+    BeatmapFromJSON,
+    BeatmapFromJSONTyped,
+    BeatmapToJSON,
+    BeatmapToJSONTyped,
+} from '../../beatmap/Beatmap';
 import type { VideoPreset } from '../../media/VideoPreset';
 import {
     VideoPresetFromJSON,
@@ -27,6 +41,13 @@ import {
     PixelFormatToJSON,
     PixelFormatToJSONTyped,
 } from '../../media/PixelFormat';
+import type { FrameImageFormat } from '../../media/FrameImageFormat';
+import {
+    FrameImageFormatFromJSON,
+    FrameImageFormatFromJSONTyped,
+    FrameImageFormatToJSON,
+    FrameImageFormatToJSONTyped,
+} from '../../media/FrameImageFormat';
 import type { VideoCodec } from '../../media/VideoCodec';
 import {
     VideoCodecFromJSON,
@@ -61,6 +82,11 @@ export interface StoryboardVideoRequest {
      */
     audioPath?: string | null;
     /**
+     * An optional beatmap model: its audio timeline, metadata, background,
+     * hit objects and replay timing are used for the export.
+     */
+    beatmap?: Beatmap | null;
+    /**
      * The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
      * The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
      * `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
@@ -72,6 +98,16 @@ export interface StoryboardVideoRequest {
      * browser it is the encoder's quantizer.
      */
     crf?: number | null;
+    /**
+     * Embed the beatmap metadata as video metadata (default when a beatmap is
+     * given).
+     */
+    embedMetadata?: boolean | null;
+    /**
+     * Embed a thumbnail in the video (default when a beatmap or thumbnail is
+     * available).
+     */
+    embedThumbnail?: boolean | null;
     /**
      * The end time in seconds (default: the last command's end time, even past the soundtrack).
      */
@@ -86,17 +122,50 @@ export interface StoryboardVideoRequest {
      */
     ffprobePath?: string | null;
     /**
+     * The image format for `Media.exportStoryboardFrames` (default PNG).
+     */
+    format?: FrameImageFormat | null;
+    /**
      * The frame rate (default `60`).
      */
     fps?: number | null;
+    /**
+     * Gameplay rendering options and per-element visibility toggles.
+     */
+    gameplay?: GameplayOptions | null;
     /**
      * The output height in pixels.
      */
     height: number;
     /**
-     * The output video path.
+     * Draw the beatmap's osu! hit objects (default when a beatmap is given).
+     */
+    hitobjects?: boolean | null;
+    /**
+     * Enable gameplay hitsounds mixed into the soundtrack (default: enabled
+     * when a beatmap is supplied). Samples come from `mapsetPath` when given,
+     * otherwise from the skin.
+     */
+    hitsounds?: boolean | null;
+    /**
+     * The JPEG quality for exported frames (`1`-`100`, default `90`).
+     */
+    jpegQuality?: number | null;
+    /**
+     * The mapset folder (or `.osz` archive / `.osu` file) used to load
+     * beatmap hitsound samples and default audio/background assets.
+     */
+    mapsetPath?: string | null;
+    /**
+     * The output path: the video/GIF file, or the output directory for
+     * exported frames.
      */
     output: string;
+    /**
+     * The output directory for `Media.exportStoryboardFrames` (overrides
+     * `output` when set).
+     */
+    outputDir?: string | null;
     /**
      * The output pixel format (default `yuv420p`).
      */
@@ -105,6 +174,10 @@ export interface StoryboardVideoRequest {
      * The encoder speed/size trade-off (ffmpeg `-preset`; native only).
      */
     preset?: VideoPreset | null;
+    /**
+     * An `.osr` replay file whose cursor is rendered over the gameplay.
+     */
+    replayPath?: string | null;
     /**
      * The storyboard playfield width (default `640`).
      */
@@ -118,13 +191,39 @@ export interface StoryboardVideoRequest {
      */
     resourceDir: string;
     /**
-     * The start time in seconds (default: the first command's start time, clamped to `0`).
+     * Use the skin's hitsound samples instead of samples from `mapsetPath`
+     * (default `false`).
+     */
+    skinHitsounds?: boolean | null;
+    /**
+     * A skin folder path or `.osk` archive used to draw hit objects and
+     * resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+     */
+    skinPath?: string | null;
+    /**
+     * The start time in seconds (default: the beatmap audio timeline's start,
+     * usually `0`; an explicit negative pre-roll starts at the storyboard's
+     * first command).
      */
     start?: number | null;
+    /**
+     * How much to darken the storyboard under the gameplay (`0` = none, `1` =
+     * fully black); values above `1` are treated as percentages.
+     */
+    storyboardDim?: number | null;
     /**
      * The `.osb` storyboard text.
      */
     text: string;
+    /**
+     * An explicit thumbnail image path (default: the beatmap background, or a
+     * frame at `PreviewTime + 5s` when available).
+     */
+    thumbnailPath?: string | null;
+    /**
+     * The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
+     */
+    thumbnailTime?: number | null;
     /**
      * The video bitrate in kbit/s (unset: quality-based, from `crf`).
      */
@@ -168,21 +267,37 @@ export function StoryboardVideoRequestFromJSONTyped(json: any, ignoreDiscriminat
         'audioBitrate': json['audioBitrate'] === undefined ? undefined : json['audioBitrate'] === null ? null : json['audioBitrate'],
         'audioCodec': json['audioCodec'] === undefined ? undefined : json['audioCodec'] === null ? null : AudioCodecFromJSON(json['audioCodec']),
         'audioPath': json['audioPath'] === undefined ? undefined : json['audioPath'] === null ? null : json['audioPath'],
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
         'codec': json['codec'] === undefined ? undefined : json['codec'] === null ? null : VideoCodecFromJSON(json['codec']),
         'crf': json['crf'] === undefined ? undefined : json['crf'] === null ? null : json['crf'],
+        'embedMetadata': json['embedMetadata'] === undefined ? undefined : json['embedMetadata'] === null ? null : json['embedMetadata'],
+        'embedThumbnail': json['embedThumbnail'] === undefined ? undefined : json['embedThumbnail'] === null ? null : json['embedThumbnail'],
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
         'ffmpegPath': json['ffmpegPath'] === undefined ? undefined : json['ffmpegPath'] === null ? null : json['ffmpegPath'],
         'ffprobePath': json['ffprobePath'] === undefined ? undefined : json['ffprobePath'] === null ? null : json['ffprobePath'],
+        'format': json['format'] === undefined ? undefined : json['format'] === null ? null : FrameImageFormatFromJSON(json['format']),
         'fps': json['fps'] === undefined ? undefined : json['fps'] === null ? null : json['fps'],
+        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromJSON(json['gameplay']),
         'height': json['height'],
+        'hitobjects': json['hitobjects'] === undefined ? undefined : json['hitobjects'] === null ? null : json['hitobjects'],
+        'hitsounds': json['hitsounds'] === undefined ? undefined : json['hitsounds'] === null ? null : json['hitsounds'],
+        'jpegQuality': json['jpegQuality'] === undefined ? undefined : json['jpegQuality'] === null ? null : json['jpegQuality'],
+        'mapsetPath': json['mapsetPath'] === undefined ? undefined : json['mapsetPath'] === null ? null : json['mapsetPath'],
         'output': json['output'],
+        'outputDir': json['outputDir'] === undefined ? undefined : json['outputDir'] === null ? null : json['outputDir'],
         'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : PixelFormatFromJSON(json['pixelFormat']),
         'preset': json['preset'] === undefined ? undefined : json['preset'] === null ? null : VideoPresetFromJSON(json['preset']),
+        'replayPath': json['replayPath'] === undefined ? undefined : json['replayPath'] === null ? null : json['replayPath'],
         'resolutionX': json['resolutionX'] === undefined ? undefined : json['resolutionX'] === null ? null : json['resolutionX'],
         'resolutionY': json['resolutionY'] === undefined ? undefined : json['resolutionY'] === null ? null : json['resolutionY'],
         'resourceDir': json['resourceDir'],
+        'skinHitsounds': json['skinHitsounds'] === undefined ? undefined : json['skinHitsounds'] === null ? null : json['skinHitsounds'],
+        'skinPath': json['skinPath'] === undefined ? undefined : json['skinPath'] === null ? null : json['skinPath'],
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
+        'storyboardDim': json['storyboardDim'] === undefined ? undefined : json['storyboardDim'] === null ? null : json['storyboardDim'],
         'text': json['text'],
+        'thumbnailPath': json['thumbnailPath'] === undefined ? undefined : json['thumbnailPath'] === null ? null : json['thumbnailPath'],
+        'thumbnailTime': json['thumbnailTime'] === undefined ? undefined : json['thumbnailTime'] === null ? null : json['thumbnailTime'],
         'videoBitrate': json['videoBitrate'] === undefined ? undefined : json['videoBitrate'] === null ? null : json['videoBitrate'],
         'width': json['width'],
     };
@@ -208,21 +323,37 @@ export function StoryboardVideoRequestToJSONTyped(value?: StoryboardVideoRequest
         'audioBitrate': value['audioBitrate'],
         'audioCodec': AudioCodecToJSON(value['audioCodec']),
         'audioPath': value['audioPath'],
+        'beatmap': BeatmapToJSON(value['beatmap']),
         'codec': VideoCodecToJSON(value['codec']),
         'crf': value['crf'],
+        'embedMetadata': value['embedMetadata'],
+        'embedThumbnail': value['embedThumbnail'],
         'end': value['end'],
         'ffmpegPath': value['ffmpegPath'],
         'ffprobePath': value['ffprobePath'],
+        'format': FrameImageFormatToJSON(value['format']),
         'fps': value['fps'],
+        'gameplay': GameplayOptionsToJSON(value['gameplay']),
         'height': value['height'],
+        'hitobjects': value['hitobjects'],
+        'hitsounds': value['hitsounds'],
+        'jpegQuality': value['jpegQuality'],
+        'mapsetPath': value['mapsetPath'],
         'output': value['output'],
+        'outputDir': value['outputDir'],
         'pixelFormat': PixelFormatToJSON(value['pixelFormat']),
         'preset': VideoPresetToJSON(value['preset']),
+        'replayPath': value['replayPath'],
         'resolutionX': value['resolutionX'],
         'resolutionY': value['resolutionY'],
         'resourceDir': value['resourceDir'],
+        'skinHitsounds': value['skinHitsounds'],
+        'skinPath': value['skinPath'],
         'start': value['start'],
+        'storyboardDim': value['storyboardDim'],
         'text': value['text'],
+        'thumbnailPath': value['thumbnailPath'],
+        'thumbnailTime': value['thumbnailTime'],
         'videoBitrate': value['videoBitrate'],
         'width': value['width'],
     };

@@ -511,12 +511,21 @@ pub struct BeatmapCreateOptions {
     /// The map artist.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub artist: Option<String>,
+    /// The map artist in its original script.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub artist_unicode: Option<String>,
     /// The audio filename.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub audio_filename: Option<String>,
+    /// `[General]` `AudioLeadIn` in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_lead_in: Option<f64>,
     /// The mapset background filename.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub background_path: Option<String>,
+    /// The beatmap set id.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beatmap_set_id: Option<i32>,
     /// Editor bookmark timestamps.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bookmarks: Option<Vec<f64>>,
@@ -550,21 +559,33 @@ pub struct BeatmapCreateOptions {
     /// Overall difficulty.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub overall_difficulty: Option<f64>,
+    /// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview_time: Option<f64>,
     /// Slider velocity multiplier.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub slider_multiplier: Option<f64>,
     /// Slider tick rate.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub slider_tick_rate: Option<f64>,
+    /// The map's source.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
     /// Stack leniency.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub stack_leniency: Option<f64>,
+    /// The map's tags.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tags: Option<String>,
     /// Timing points.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub timing_points: Option<Vec<models::ControlPoint>>,
     /// The map title.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
+    /// The map title in its original script.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title_unicode: Option<String>,
     /// The difficulty name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub version: Option<String>,
@@ -14861,7 +14882,7 @@ pub struct StoryboardVideoOptions {
     pub text: String,
     /// The directory textures are resolved against.
     pub resource_dir: String,
-    /// The output video path.
+    /// The output path: the video/GIF file, or the output directory for exported frames.
     pub output: String,
     /// The output width in pixels.
     pub width: i32,
@@ -14876,12 +14897,21 @@ pub struct StoryboardVideoOptions {
     /// An optional audio track to mux.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub audio_path: Option<String>,
+    /// An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beatmap: Option<models::Beatmap>,
     /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub codec: Option<models::VideoCodec>,
     /// The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crf: Option<i32>,
+    /// Embed the beatmap metadata as video metadata (default when a beatmap is given).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub embed_metadata: Option<bool>,
+    /// Embed a thumbnail in the video (default when a beatmap or thumbnail is available).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub embed_thumbnail: Option<bool>,
     /// The end time in seconds (default: the last command's end time, even past the soundtrack).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end: Option<f64>,
@@ -14891,24 +14921,63 @@ pub struct StoryboardVideoOptions {
     /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ffprobe_path: Option<String>,
+    /// The image format for `Media.exportStoryboardFrames` (default PNG).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub format: Option<models::FrameImageFormat>,
     /// The frame rate (default `60`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fps: Option<f64>,
+    /// Gameplay rendering options and per-element visibility toggles.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gameplay: Option<models::GameplayOptions>,
+    /// Draw the beatmap's osu! hit objects (default when a beatmap is given).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hitobjects: Option<bool>,
+    /// Enable gameplay hitsounds mixed into the soundtrack (default: enabled when a beatmap is supplied). Samples come from `mapsetPath` when given, otherwise from the skin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hitsounds: Option<bool>,
+    /// The JPEG quality for exported frames (`1`-`100`, default `90`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub jpeg_quality: Option<i32>,
+    /// The mapset folder (or `.osz` archive / `.osu` file) used to load beatmap hitsound samples and default audio/background assets.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mapset_path: Option<String>,
+    /// The output directory for `Media.exportStoryboardFrames` (overrides `output` when set).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output_dir: Option<String>,
     /// The output pixel format (default `yuv420p`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pixel_format: Option<models::PixelFormat>,
     /// The encoder speed/size trade-off (ffmpeg `-preset`; native only).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub preset: Option<models::VideoPreset>,
+    /// An `.osr` replay file whose cursor is rendered over the gameplay.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub replay_path: Option<String>,
     /// The storyboard playfield width (default `640`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution_x: Option<f64>,
     /// The storyboard playfield height (default `480`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution_y: Option<f64>,
-    /// The start time in seconds (default: the first command's start time, clamped to `0`).
+    /// Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_hitsounds: Option<bool>,
+    /// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+    /// The start time in seconds (default: the beatmap audio timeline's start, usually `0`; an explicit negative pre-roll starts at the storyboard's first command).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
+    /// How much to darken the storyboard under the gameplay (`0` = none, `1` = fully black); values above `1` are treated as percentages.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub storyboard_dim: Option<f64>,
+    /// An explicit thumbnail image path (default: the beatmap background, or a frame at `PreviewTime + 5s` when available).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thumbnail_path: Option<String>,
+    /// The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thumbnail_time: Option<f64>,
     /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub video_bitrate: Option<i32>,
@@ -36849,7 +36918,97 @@ impl Media {
         })
     }
 
-    /// Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+    pub fn export_storyboard_frames(
+        options: impl Into<StoryboardVideoOptions>,
+    ) -> Result<models::FrameResult, Error> {
+        let options: StoryboardVideoOptions = options.into();
+        crate::Client::export_storyboard_frames(models::StoryboardVideoRequest {
+            audio_bitrate: options.audio_bitrate.map(Some),
+            audio_codec: options.audio_codec.map(Some),
+            audio_path: options.audio_path.map(Some),
+            beatmap: options.beatmap.map(|value| Some(Box::new(value))),
+            codec: options.codec.map(Some),
+            crf: options.crf.map(Some),
+            embed_metadata: options.embed_metadata.map(Some),
+            embed_thumbnail: options.embed_thumbnail.map(Some),
+            end: options.end.map(Some),
+            ffmpeg_path: options.ffmpeg_path.map(Some),
+            ffprobe_path: options.ffprobe_path.map(Some),
+            format: options.format.map(Some),
+            fps: options.fps.map(Some),
+            gameplay: options.gameplay.map(|value| Some(Box::new(value))),
+            height: options.height,
+            hitobjects: options.hitobjects.map(Some),
+            hitsounds: options.hitsounds.map(Some),
+            jpeg_quality: options.jpeg_quality.map(Some),
+            mapset_path: options.mapset_path.map(Some),
+            output: options.output,
+            output_dir: options.output_dir.map(Some),
+            pixel_format: options.pixel_format.map(Some),
+            preset: options.preset.map(Some),
+            replay_path: options.replay_path.map(Some),
+            resolution_x: options.resolution_x.map(Some),
+            resolution_y: options.resolution_y.map(Some),
+            resource_dir: options.resource_dir,
+            skin_hitsounds: options.skin_hitsounds.map(Some),
+            skin_path: options.skin_path.map(Some),
+            start: options.start.map(Some),
+            storyboard_dim: options.storyboard_dim.map(Some),
+            text: options.text,
+            thumbnail_path: options.thumbnail_path.map(Some),
+            thumbnail_time: options.thumbnail_time.map(Some),
+            video_bitrate: options.video_bitrate.map(Some),
+            width: options.width,
+        })
+    }
+
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+    pub fn export_storyboard_gif(
+        options: impl Into<StoryboardVideoOptions>,
+    ) -> Result<models::MediaInfo, Error> {
+        let options: StoryboardVideoOptions = options.into();
+        crate::Client::export_storyboard_gif(models::StoryboardVideoRequest {
+            audio_bitrate: options.audio_bitrate.map(Some),
+            audio_codec: options.audio_codec.map(Some),
+            audio_path: options.audio_path.map(Some),
+            beatmap: options.beatmap.map(|value| Some(Box::new(value))),
+            codec: options.codec.map(Some),
+            crf: options.crf.map(Some),
+            embed_metadata: options.embed_metadata.map(Some),
+            embed_thumbnail: options.embed_thumbnail.map(Some),
+            end: options.end.map(Some),
+            ffmpeg_path: options.ffmpeg_path.map(Some),
+            ffprobe_path: options.ffprobe_path.map(Some),
+            format: options.format.map(Some),
+            fps: options.fps.map(Some),
+            gameplay: options.gameplay.map(|value| Some(Box::new(value))),
+            height: options.height,
+            hitobjects: options.hitobjects.map(Some),
+            hitsounds: options.hitsounds.map(Some),
+            jpeg_quality: options.jpeg_quality.map(Some),
+            mapset_path: options.mapset_path.map(Some),
+            output: options.output,
+            output_dir: options.output_dir.map(Some),
+            pixel_format: options.pixel_format.map(Some),
+            preset: options.preset.map(Some),
+            replay_path: options.replay_path.map(Some),
+            resolution_x: options.resolution_x.map(Some),
+            resolution_y: options.resolution_y.map(Some),
+            resource_dir: options.resource_dir,
+            skin_hitsounds: options.skin_hitsounds.map(Some),
+            skin_path: options.skin_path.map(Some),
+            start: options.start.map(Some),
+            storyboard_dim: options.storyboard_dim.map(Some),
+            text: options.text,
+            thumbnail_path: options.thumbnail_path.map(Some),
+            thumbnail_time: options.thumbnail_time.map(Some),
+            video_bitrate: options.video_bitrate.map(Some),
+            width: options.width,
+        })
+    }
+
+    /// Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
     pub fn export_storyboard_video(
         options: impl Into<StoryboardVideoOptions>,
     ) -> Result<models::MediaInfo, Error> {
@@ -36858,21 +37017,37 @@ impl Media {
             audio_bitrate: options.audio_bitrate.map(Some),
             audio_codec: options.audio_codec.map(Some),
             audio_path: options.audio_path.map(Some),
+            beatmap: options.beatmap.map(|value| Some(Box::new(value))),
             codec: options.codec.map(Some),
             crf: options.crf.map(Some),
+            embed_metadata: options.embed_metadata.map(Some),
+            embed_thumbnail: options.embed_thumbnail.map(Some),
             end: options.end.map(Some),
             ffmpeg_path: options.ffmpeg_path.map(Some),
             ffprobe_path: options.ffprobe_path.map(Some),
+            format: options.format.map(Some),
             fps: options.fps.map(Some),
+            gameplay: options.gameplay.map(|value| Some(Box::new(value))),
             height: options.height,
+            hitobjects: options.hitobjects.map(Some),
+            hitsounds: options.hitsounds.map(Some),
+            jpeg_quality: options.jpeg_quality.map(Some),
+            mapset_path: options.mapset_path.map(Some),
             output: options.output,
+            output_dir: options.output_dir.map(Some),
             pixel_format: options.pixel_format.map(Some),
             preset: options.preset.map(Some),
+            replay_path: options.replay_path.map(Some),
             resolution_x: options.resolution_x.map(Some),
             resolution_y: options.resolution_y.map(Some),
             resource_dir: options.resource_dir,
+            skin_hitsounds: options.skin_hitsounds.map(Some),
+            skin_path: options.skin_path.map(Some),
             start: options.start.map(Some),
+            storyboard_dim: options.storyboard_dim.map(Some),
             text: options.text,
+            thumbnail_path: options.thumbnail_path.map(Some),
+            thumbnail_time: options.thumbnail_time.map(Some),
             video_bitrate: options.video_bitrate.map(Some),
             width: options.width,
         })

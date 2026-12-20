@@ -50,6 +50,13 @@ namespace tochiRes.osbTK.Model
         public VideoCodec? Codec { get; set; }
 
         /// <summary>
+        /// The image format for &#x60;Media.exportStoryboardFrames&#x60; (default PNG).
+        /// </summary>
+        /// <value>The image format for &#x60;Media.exportStoryboardFrames&#x60; (default PNG).</value>
+        [DataMember(Name = "format", EmitDefaultValue = true)]
+        public FrameImageFormat? Format { get; set; }
+
+        /// <summary>
         /// The output pixel format (default &#x60;yuv420p&#x60;).
         /// </summary>
         /// <value>The output pixel format (default &#x60;yuv420p&#x60;).</value>
@@ -73,24 +80,40 @@ namespace tochiRes.osbTK.Model
         /// <param name="audioBitrate">The audio bitrate in kbit/s (unset: the encoder&#39;s default)..</param>
         /// <param name="audioCodec">The audio codec. Default: &#x60;aac&#x60;, or &#x60;opus&#x60; for &#x60;.webm&#x60; and &#x60;.mkv&#x60;..</param>
         /// <param name="audioPath">An optional audio track to mux..</param>
+        /// <param name="beatmap">An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export..</param>
         /// <param name="codec">The video codec. Default: &#x60;libx264&#x60; (H.264), or &#x60;libvpx-vp9&#x60; for &#x60;.webm&#x60;. The container follows the output&#39;s extension (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60;, &#x60;.mkv&#x60;, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes)..</param>
         /// <param name="crf">The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better). In the browser it is the encoder&#39;s quantizer..</param>
+        /// <param name="embedMetadata">Embed the beatmap metadata as video metadata (default when a beatmap is given)..</param>
+        /// <param name="embedThumbnail">Embed a thumbnail in the video (default when a beatmap or thumbnail is available)..</param>
         /// <param name="end">The end time in seconds (default: the last command&#39;s end time, even past the soundtrack)..</param>
         /// <param name="ffmpegPath">The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;)..</param>
         /// <param name="ffprobePath">The &#x60;ffprobe&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then next to &#x60;ffmpeg&#x60;, then &#x60;PATH&#x60;)..</param>
+        /// <param name="format">The image format for &#x60;Media.exportStoryboardFrames&#x60; (default PNG)..</param>
         /// <param name="fps">The frame rate (default &#x60;60&#x60;)..</param>
+        /// <param name="gameplay">Gameplay rendering options and per-element visibility toggles..</param>
         /// <param name="height">The output height in pixels. (required).</param>
-        /// <param name="output">The output video path. (required).</param>
+        /// <param name="hitobjects">Draw the beatmap&#39;s osu! hit objects (default when a beatmap is given)..</param>
+        /// <param name="hitsounds">Enable gameplay hitsounds mixed into the soundtrack (default: enabled when a beatmap is supplied). Samples come from &#x60;mapsetPath&#x60; when given, otherwise from the skin..</param>
+        /// <param name="jpegQuality">The JPEG quality for exported frames (&#x60;1&#x60;-&#x60;100&#x60;, default &#x60;90&#x60;)..</param>
+        /// <param name="mapsetPath">The mapset folder (or &#x60;.osz&#x60; archive / &#x60;.osu&#x60; file) used to load beatmap hitsound samples and default audio/background assets..</param>
+        /// <param name="output">The output path: the video/GIF file, or the output directory for exported frames. (required).</param>
+        /// <param name="outputDir">The output directory for &#x60;Media.exportStoryboardFrames&#x60; (overrides &#x60;output&#x60; when set)..</param>
         /// <param name="pixelFormat">The output pixel format (default &#x60;yuv420p&#x60;)..</param>
         /// <param name="preset">The encoder speed/size trade-off (ffmpeg &#x60;-preset&#x60;; native only)..</param>
+        /// <param name="replayPath">An &#x60;.osr&#x60; replay file whose cursor is rendered over the gameplay..</param>
         /// <param name="resolutionX">The storyboard playfield width (default &#x60;640&#x60;)..</param>
         /// <param name="resolutionY">The storyboard playfield height (default &#x60;480&#x60;)..</param>
         /// <param name="resourceDir">The directory textures are resolved against. (required).</param>
-        /// <param name="start">The start time in seconds (default: the first command&#39;s start time, clamped to &#x60;0&#x60;)..</param>
+        /// <param name="skinHitsounds">Use the skin&#39;s hitsound samples instead of samples from &#x60;mapsetPath&#x60; (default &#x60;false&#x60;)..</param>
+        /// <param name="skinPath">A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin)..</param>
+        /// <param name="start">The start time in seconds (default: the beatmap audio timeline&#39;s start, usually &#x60;0&#x60;; an explicit negative pre-roll starts at the storyboard&#39;s first command)..</param>
+        /// <param name="storyboardDim">How much to darken the storyboard under the gameplay (&#x60;0&#x60; &#x3D; none, &#x60;1&#x60; &#x3D; fully black); values above &#x60;1&#x60; are treated as percentages..</param>
         /// <param name="text">The &#x60;.osb&#x60; storyboard text. (required).</param>
+        /// <param name="thumbnailPath">An explicit thumbnail image path (default: the beatmap background, or a frame at &#x60;PreviewTime + 5s&#x60; when available)..</param>
+        /// <param name="thumbnailTime">The thumbnail frame time in seconds (overrides &#x60;PreviewTime + 5s&#x60;)..</param>
         /// <param name="videoBitrate">The video bitrate in kbit/s (unset: quality-based, from &#x60;crf&#x60;)..</param>
         /// <param name="width">The output width in pixels. (required).</param>
-        public StoryboardVideoRequest(int? audioBitrate = default, AudioCodec? audioCodec = default, string audioPath = default, VideoCodec? codec = default, int? crf = default, double? end = default, string ffmpegPath = default, string ffprobePath = default, double? fps = default, int height = default, string output = default, PixelFormat? pixelFormat = default, VideoPreset? preset = default, double? resolutionX = default, double? resolutionY = default, string resourceDir = default, double? start = default, string text = default, int? videoBitrate = default, int width = default)
+        public StoryboardVideoRequest(int? audioBitrate = default, AudioCodec? audioCodec = default, string audioPath = default, Beatmap beatmap = default, VideoCodec? codec = default, int? crf = default, bool? embedMetadata = default, bool? embedThumbnail = default, double? end = default, string ffmpegPath = default, string ffprobePath = default, FrameImageFormat? format = default, double? fps = default, GameplayOptions gameplay = default, int height = default, bool? hitobjects = default, bool? hitsounds = default, int? jpegQuality = default, string mapsetPath = default, string output = default, string outputDir = default, PixelFormat? pixelFormat = default, VideoPreset? preset = default, string replayPath = default, double? resolutionX = default, double? resolutionY = default, string resourceDir = default, bool? skinHitsounds = default, string skinPath = default, double? start = default, double? storyboardDim = default, string text = default, string thumbnailPath = default, double? thumbnailTime = default, int? videoBitrate = default, int width = default)
         {
             this.Height = height;
             // to ensure "output" is required (not null)
@@ -115,17 +138,33 @@ namespace tochiRes.osbTK.Model
             this.AudioBitrate = audioBitrate;
             this.AudioCodec = audioCodec;
             this.AudioPath = audioPath;
+            this.Beatmap = beatmap;
             this.Codec = codec;
             this.Crf = crf;
+            this.EmbedMetadata = embedMetadata;
+            this.EmbedThumbnail = embedThumbnail;
             this.End = end;
             this.FfmpegPath = ffmpegPath;
             this.FfprobePath = ffprobePath;
+            this.Format = format;
             this.Fps = fps;
+            this.Gameplay = gameplay;
+            this.Hitobjects = hitobjects;
+            this.Hitsounds = hitsounds;
+            this.JpegQuality = jpegQuality;
+            this.MapsetPath = mapsetPath;
+            this.OutputDir = outputDir;
             this.PixelFormat = pixelFormat;
             this.Preset = preset;
+            this.ReplayPath = replayPath;
             this.ResolutionX = resolutionX;
             this.ResolutionY = resolutionY;
+            this.SkinHitsounds = skinHitsounds;
+            this.SkinPath = skinPath;
             this.Start = start;
+            this.StoryboardDim = storyboardDim;
+            this.ThumbnailPath = thumbnailPath;
+            this.ThumbnailTime = thumbnailTime;
             this.VideoBitrate = videoBitrate;
         }
 
@@ -161,11 +200,32 @@ namespace tochiRes.osbTK.Model
         public string AudioPath { get; set; }
 
         /// <summary>
+        /// An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
+        /// </summary>
+        /// <value>An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.</value>
+        [DataMember(Name = "beatmap", EmitDefaultValue = true)]
+        public Beatmap Beatmap { get; set; }
+
+        /// <summary>
         /// The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better). In the browser it is the encoder&#39;s quantizer.
         /// </summary>
         /// <value>The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better). In the browser it is the encoder&#39;s quantizer.</value>
         [DataMember(Name = "crf", EmitDefaultValue = true)]
         public int? Crf { get; set; }
+
+        /// <summary>
+        /// Embed the beatmap metadata as video metadata (default when a beatmap is given).
+        /// </summary>
+        /// <value>Embed the beatmap metadata as video metadata (default when a beatmap is given).</value>
+        [DataMember(Name = "embedMetadata", EmitDefaultValue = true)]
+        public bool? EmbedMetadata { get; set; }
+
+        /// <summary>
+        /// Embed a thumbnail in the video (default when a beatmap or thumbnail is available).
+        /// </summary>
+        /// <value>Embed a thumbnail in the video (default when a beatmap or thumbnail is available).</value>
+        [DataMember(Name = "embedThumbnail", EmitDefaultValue = true)]
+        public bool? EmbedThumbnail { get; set; }
 
         /// <summary>
         /// The end time in seconds (default: the last command&#39;s end time, even past the soundtrack).
@@ -196,6 +256,13 @@ namespace tochiRes.osbTK.Model
         public double? Fps { get; set; }
 
         /// <summary>
+        /// Gameplay rendering options and per-element visibility toggles.
+        /// </summary>
+        /// <value>Gameplay rendering options and per-element visibility toggles.</value>
+        [DataMember(Name = "gameplay", EmitDefaultValue = true)]
+        public GameplayOptions Gameplay { get; set; }
+
+        /// <summary>
         /// The output height in pixels.
         /// </summary>
         /// <value>The output height in pixels.</value>
@@ -203,11 +270,53 @@ namespace tochiRes.osbTK.Model
         public int Height { get; set; }
 
         /// <summary>
-        /// The output video path.
+        /// Draw the beatmap&#39;s osu! hit objects (default when a beatmap is given).
         /// </summary>
-        /// <value>The output video path.</value>
+        /// <value>Draw the beatmap&#39;s osu! hit objects (default when a beatmap is given).</value>
+        [DataMember(Name = "hitobjects", EmitDefaultValue = true)]
+        public bool? Hitobjects { get; set; }
+
+        /// <summary>
+        /// Enable gameplay hitsounds mixed into the soundtrack (default: enabled when a beatmap is supplied). Samples come from &#x60;mapsetPath&#x60; when given, otherwise from the skin.
+        /// </summary>
+        /// <value>Enable gameplay hitsounds mixed into the soundtrack (default: enabled when a beatmap is supplied). Samples come from &#x60;mapsetPath&#x60; when given, otherwise from the skin.</value>
+        [DataMember(Name = "hitsounds", EmitDefaultValue = true)]
+        public bool? Hitsounds { get; set; }
+
+        /// <summary>
+        /// The JPEG quality for exported frames (&#x60;1&#x60;-&#x60;100&#x60;, default &#x60;90&#x60;).
+        /// </summary>
+        /// <value>The JPEG quality for exported frames (&#x60;1&#x60;-&#x60;100&#x60;, default &#x60;90&#x60;).</value>
+        [DataMember(Name = "jpegQuality", EmitDefaultValue = true)]
+        public int? JpegQuality { get; set; }
+
+        /// <summary>
+        /// The mapset folder (or &#x60;.osz&#x60; archive / &#x60;.osu&#x60; file) used to load beatmap hitsound samples and default audio/background assets.
+        /// </summary>
+        /// <value>The mapset folder (or &#x60;.osz&#x60; archive / &#x60;.osu&#x60; file) used to load beatmap hitsound samples and default audio/background assets.</value>
+        [DataMember(Name = "mapsetPath", EmitDefaultValue = true)]
+        public string MapsetPath { get; set; }
+
+        /// <summary>
+        /// The output path: the video/GIF file, or the output directory for exported frames.
+        /// </summary>
+        /// <value>The output path: the video/GIF file, or the output directory for exported frames.</value>
         [DataMember(Name = "output", IsRequired = true, EmitDefaultValue = true)]
         public string Output { get; set; }
+
+        /// <summary>
+        /// The output directory for &#x60;Media.exportStoryboardFrames&#x60; (overrides &#x60;output&#x60; when set).
+        /// </summary>
+        /// <value>The output directory for &#x60;Media.exportStoryboardFrames&#x60; (overrides &#x60;output&#x60; when set).</value>
+        [DataMember(Name = "outputDir", EmitDefaultValue = true)]
+        public string OutputDir { get; set; }
+
+        /// <summary>
+        /// An &#x60;.osr&#x60; replay file whose cursor is rendered over the gameplay.
+        /// </summary>
+        /// <value>An &#x60;.osr&#x60; replay file whose cursor is rendered over the gameplay.</value>
+        [DataMember(Name = "replayPath", EmitDefaultValue = true)]
+        public string ReplayPath { get; set; }
 
         /// <summary>
         /// The storyboard playfield width (default &#x60;640&#x60;).
@@ -231,11 +340,32 @@ namespace tochiRes.osbTK.Model
         public string ResourceDir { get; set; }
 
         /// <summary>
-        /// The start time in seconds (default: the first command&#39;s start time, clamped to &#x60;0&#x60;).
+        /// Use the skin&#39;s hitsound samples instead of samples from &#x60;mapsetPath&#x60; (default &#x60;false&#x60;).
         /// </summary>
-        /// <value>The start time in seconds (default: the first command&#39;s start time, clamped to &#x60;0&#x60;).</value>
+        /// <value>Use the skin&#39;s hitsound samples instead of samples from &#x60;mapsetPath&#x60; (default &#x60;false&#x60;).</value>
+        [DataMember(Name = "skinHitsounds", EmitDefaultValue = true)]
+        public bool? SkinHitsounds { get; set; }
+
+        /// <summary>
+        /// A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+        /// </summary>
+        /// <value>A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).</value>
+        [DataMember(Name = "skinPath", EmitDefaultValue = true)]
+        public string SkinPath { get; set; }
+
+        /// <summary>
+        /// The start time in seconds (default: the beatmap audio timeline&#39;s start, usually &#x60;0&#x60;; an explicit negative pre-roll starts at the storyboard&#39;s first command).
+        /// </summary>
+        /// <value>The start time in seconds (default: the beatmap audio timeline&#39;s start, usually &#x60;0&#x60;; an explicit negative pre-roll starts at the storyboard&#39;s first command).</value>
         [DataMember(Name = "start", EmitDefaultValue = true)]
         public double? Start { get; set; }
+
+        /// <summary>
+        /// How much to darken the storyboard under the gameplay (&#x60;0&#x60; &#x3D; none, &#x60;1&#x60; &#x3D; fully black); values above &#x60;1&#x60; are treated as percentages.
+        /// </summary>
+        /// <value>How much to darken the storyboard under the gameplay (&#x60;0&#x60; &#x3D; none, &#x60;1&#x60; &#x3D; fully black); values above &#x60;1&#x60; are treated as percentages.</value>
+        [DataMember(Name = "storyboardDim", EmitDefaultValue = true)]
+        public double? StoryboardDim { get; set; }
 
         /// <summary>
         /// The &#x60;.osb&#x60; storyboard text.
@@ -243,6 +373,20 @@ namespace tochiRes.osbTK.Model
         /// <value>The &#x60;.osb&#x60; storyboard text.</value>
         [DataMember(Name = "text", IsRequired = true, EmitDefaultValue = true)]
         public string Text { get; set; }
+
+        /// <summary>
+        /// An explicit thumbnail image path (default: the beatmap background, or a frame at &#x60;PreviewTime + 5s&#x60; when available).
+        /// </summary>
+        /// <value>An explicit thumbnail image path (default: the beatmap background, or a frame at &#x60;PreviewTime + 5s&#x60; when available).</value>
+        [DataMember(Name = "thumbnailPath", EmitDefaultValue = true)]
+        public string ThumbnailPath { get; set; }
+
+        /// <summary>
+        /// The thumbnail frame time in seconds (overrides &#x60;PreviewTime + 5s&#x60;).
+        /// </summary>
+        /// <value>The thumbnail frame time in seconds (overrides &#x60;PreviewTime + 5s&#x60;).</value>
+        [DataMember(Name = "thumbnailTime", EmitDefaultValue = true)]
+        public double? ThumbnailTime { get; set; }
 
         /// <summary>
         /// The video bitrate in kbit/s (unset: quality-based, from &#x60;crf&#x60;).
@@ -269,21 +413,37 @@ namespace tochiRes.osbTK.Model
             sb.Append("  AudioBitrate: ").Append(AudioBitrate).Append("\n");
             sb.Append("  AudioCodec: ").Append(AudioCodec).Append("\n");
             sb.Append("  AudioPath: ").Append(AudioPath).Append("\n");
+            sb.Append("  Beatmap: ").Append(Beatmap).Append("\n");
             sb.Append("  Codec: ").Append(Codec).Append("\n");
             sb.Append("  Crf: ").Append(Crf).Append("\n");
+            sb.Append("  EmbedMetadata: ").Append(EmbedMetadata).Append("\n");
+            sb.Append("  EmbedThumbnail: ").Append(EmbedThumbnail).Append("\n");
             sb.Append("  End: ").Append(End).Append("\n");
             sb.Append("  FfmpegPath: ").Append(FfmpegPath).Append("\n");
             sb.Append("  FfprobePath: ").Append(FfprobePath).Append("\n");
+            sb.Append("  Format: ").Append(Format).Append("\n");
             sb.Append("  Fps: ").Append(Fps).Append("\n");
+            sb.Append("  Gameplay: ").Append(Gameplay).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
+            sb.Append("  Hitobjects: ").Append(Hitobjects).Append("\n");
+            sb.Append("  Hitsounds: ").Append(Hitsounds).Append("\n");
+            sb.Append("  JpegQuality: ").Append(JpegQuality).Append("\n");
+            sb.Append("  MapsetPath: ").Append(MapsetPath).Append("\n");
             sb.Append("  Output: ").Append(Output).Append("\n");
+            sb.Append("  OutputDir: ").Append(OutputDir).Append("\n");
             sb.Append("  PixelFormat: ").Append(PixelFormat).Append("\n");
             sb.Append("  Preset: ").Append(Preset).Append("\n");
+            sb.Append("  ReplayPath: ").Append(ReplayPath).Append("\n");
             sb.Append("  ResolutionX: ").Append(ResolutionX).Append("\n");
             sb.Append("  ResolutionY: ").Append(ResolutionY).Append("\n");
             sb.Append("  ResourceDir: ").Append(ResourceDir).Append("\n");
+            sb.Append("  SkinHitsounds: ").Append(SkinHitsounds).Append("\n");
+            sb.Append("  SkinPath: ").Append(SkinPath).Append("\n");
             sb.Append("  Start: ").Append(Start).Append("\n");
+            sb.Append("  StoryboardDim: ").Append(StoryboardDim).Append("\n");
             sb.Append("  Text: ").Append(Text).Append("\n");
+            sb.Append("  ThumbnailPath: ").Append(ThumbnailPath).Append("\n");
+            sb.Append("  ThumbnailTime: ").Append(ThumbnailTime).Append("\n");
             sb.Append("  VideoBitrate: ").Append(VideoBitrate).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("}\n");
@@ -322,6 +482,12 @@ namespace tochiRes.osbTK.Model
             if (this.Height < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Height, must be a value greater than or equal to 0.", new [] { "Height" });
+            }
+
+            // JpegQuality (int?) minimum
+            if (this.JpegQuality < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for JpegQuality, must be a value greater than or equal to 0.", new [] { "JpegQuality" });
             }
 
             // VideoBitrate (int?) minimum

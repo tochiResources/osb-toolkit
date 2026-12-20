@@ -76,6 +76,20 @@ export interface ApiMediaAPIEncodeVideoOperationRequest {
     encodeVideoRequest: EncodeVideoRequest;
 }
 
+export interface ApiMediaAPIExportStoryboardFramesRequest {
+    /**
+     * 
+     */
+    storyboardVideoRequest: StoryboardVideoRequest;
+}
+
+export interface ApiMediaAPIExportStoryboardGIFRequest {
+    /**
+     * 
+     */
+    storyboardVideoRequest: StoryboardVideoRequest;
+}
+
 export interface ApiMediaAPIExportStoryboardVideoRequest {
     /**
      * 
@@ -166,6 +180,104 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for exportStoryboardFrames without sending the request
+     */
+    protected async _exportStoryboardFramesRequestOpts(requestParameters: ApiMediaAPIExportStoryboardFramesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['storyboardVideoRequest'] == null) {
+            throw new runtime.RequiredError(
+                'storyboardVideoRequest',
+                'Required parameter "storyboardVideoRequest" was null or undefined when calling exportStoryboardFrames().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Media.exportStoryboardFrames`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: StoryboardVideoRequestToJSON(requestParameters['storyboardVideoRequest']),
+        };
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     */
+    protected async _exportStoryboardFramesRaw(requestParameters: ApiMediaAPIExportStoryboardFramesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FrameResult>> {
+        const requestOptions = await this._exportStoryboardFramesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => FrameResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     */
+    async exportStoryboardFrames(storyboardVideoRequest: StoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FrameResult> {
+        const response = await this._exportStoryboardFramesRaw({ storyboardVideoRequest: storyboardVideoRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for exportStoryboardGIF without sending the request
+     */
+    protected async _exportStoryboardGIFRequestOpts(requestParameters: ApiMediaAPIExportStoryboardGIFRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['storyboardVideoRequest'] == null) {
+            throw new runtime.RequiredError(
+                'storyboardVideoRequest',
+                'Required parameter "storyboardVideoRequest" was null or undefined when calling exportStoryboardGIF().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Media.exportStoryboardGIF`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: StoryboardVideoRequestToJSON(requestParameters['storyboardVideoRequest']),
+        };
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     */
+    protected async _exportStoryboardGIFRaw(requestParameters: ApiMediaAPIExportStoryboardGIFRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
+        const requestOptions = await this._exportStoryboardGIFRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MediaInfoFromJSON(jsonValue));
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     */
+    async exportStoryboardGIF(storyboardVideoRequest: StoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
+        const response = await this._exportStoryboardGIFRaw({ storyboardVideoRequest: storyboardVideoRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for exportStoryboardVideo without sending the request
      */
     protected async _exportStoryboardVideoRequestOpts(requestParameters: ApiMediaAPIExportStoryboardVideoRequest): Promise<runtime.RequestOpts> {
@@ -195,8 +307,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
-     * Render storyboard text into a video file and return its media metadata. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model\'s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model\'s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      */
     protected async _exportStoryboardVideoRaw(requestParameters: ApiMediaAPIExportStoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
         const requestOptions = await this._exportStoryboardVideoRequestOpts(requestParameters);
@@ -206,8 +318,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
-     * Render storyboard text into a video file and return its media metadata. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model\'s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model\'s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      */
     async exportStoryboardVideo(storyboardVideoRequest: StoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
         const response = await this._exportStoryboardVideoRaw({ storyboardVideoRequest: storyboardVideoRequest }, initOverrides);

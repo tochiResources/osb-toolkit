@@ -1,5 +1,11 @@
 mod audio_codec;
 pub use self::audio_codec::AudioCodec;
+mod frame_image_format;
+pub use self::frame_image_format::FrameImageFormat;
+mod gameplay_element_toggles;
+pub use self::gameplay_element_toggles::GameplayElementToggles;
+mod gameplay_options;
+pub use self::gameplay_options::GameplayOptions;
 mod media_info;
 pub use self::media_info::MediaInfo;
 mod media_tools;

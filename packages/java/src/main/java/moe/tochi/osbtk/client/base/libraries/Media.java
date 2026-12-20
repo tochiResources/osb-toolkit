@@ -6,10 +6,13 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.MediaAPI;
 import moe.tochi.osbtk.model.AudioCodec;
+import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.EncodeVideoRequest;
 import moe.tochi.osbtk.model.ExtractAudioRequest;
 import moe.tochi.osbtk.model.ExtractFramesRequest;
+import moe.tochi.osbtk.model.FrameImageFormat;
 import moe.tochi.osbtk.model.FrameResult;
+import moe.tochi.osbtk.model.GameplayOptions;
 import moe.tochi.osbtk.model.MediaInfo;
 import moe.tochi.osbtk.model.MediaInfoRequest;
 import moe.tochi.osbtk.model.MediaSetToolsRequest;
@@ -119,11 +122,167 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
-     * @param output The output video path.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
+     * @param width The output width in pixels.
+     * @param height The output height in pixels.
+     *
+     * @return The exported frame count, directory and filename pattern
+     */
+    public static moe.tochi.osbtk.model.FrameResult exportStoryboardFrames(String text, String resourceDir, String output, Integer width, Integer height) throws ApiException {
+        return exportStoryboardFrames(StoryboardVideoOptions.builder().text(text).resourceDir(resourceDir).output(output).width(width).height(height).build());
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     *
+     * @param text The `.osb` storyboard text.
+     * @param resourceDir The directory textures are resolved against.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
+     * @param width The output width in pixels.
+     * @param height The output height in pixels.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The exported frame count, directory and filename pattern
+     */
+    public static moe.tochi.osbtk.model.FrameResult exportStoryboardFrames(String text, String resourceDir, String output, Integer width, Integer height, StoryboardVideoOptions.Builder options) throws ApiException {
+        return exportStoryboardFrames(options.text(text).resourceDir(resourceDir).output(output).width(width).height(height).build());
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     *
+     * @param options A storyboard-to-video export request.
+     *
+     * @return The exported frame count, directory and filename pattern
+     */
+    public static moe.tochi.osbtk.model.FrameResult exportStoryboardFrames(StoryboardVideoOptions options) throws ApiException {
+        return new MediaAPI(configuration()).exportStoryboardFrames(new StoryboardVideoRequest()
+            .audioBitrate(options.audioBitrate)
+            .audioCodec(options.audioCodec)
+            .audioPath(options.audioPath)
+            .beatmap(options.beatmap)
+            .codec(options.codec)
+            .crf(options.crf)
+            .embedMetadata(options.embedMetadata)
+            .embedThumbnail(options.embedThumbnail)
+            .end(options.end)
+            .ffmpegPath(options.ffmpegPath)
+            .ffprobePath(options.ffprobePath)
+            .format(options.format)
+            .fps(options.fps)
+            .gameplay(options.gameplay)
+            .height(options.height)
+            .hitobjects(options.hitobjects)
+            .hitsounds(options.hitsounds)
+            .jpegQuality(options.jpegQuality)
+            .mapsetPath(options.mapsetPath)
+            .output(options.output)
+            .outputDir(options.outputDir)
+            .pixelFormat(options.pixelFormat)
+            .preset(options.preset)
+            .replayPath(options.replayPath)
+            .resolutionX(options.resolutionX)
+            .resolutionY(options.resolutionY)
+            .resourceDir(options.resourceDir)
+            .skinHitsounds(options.skinHitsounds)
+            .skinPath(options.skinPath)
+            .start(options.start)
+            .storyboardDim(options.storyboardDim)
+            .text(options.text)
+            .thumbnailPath(options.thumbnailPath)
+            .thumbnailTime(options.thumbnailTime)
+            .videoBitrate(options.videoBitrate)
+            .width(options.width));
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     *
+     * @param text The `.osb` storyboard text.
+     * @param resourceDir The directory textures are resolved against.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
+     * @param width The output width in pixels.
+     * @param height The output height in pixels.
+     *
+     * @return The exported GIF's metadata
+     */
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboardGIF(String text, String resourceDir, String output, Integer width, Integer height) throws ApiException {
+        return exportStoryboardGIF(StoryboardVideoOptions.builder().text(text).resourceDir(resourceDir).output(output).width(width).height(height).build());
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     *
+     * @param text The `.osb` storyboard text.
+     * @param resourceDir The directory textures are resolved against.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
+     * @param width The output width in pixels.
+     * @param height The output height in pixels.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The exported GIF's metadata
+     */
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboardGIF(String text, String resourceDir, String output, Integer width, Integer height, StoryboardVideoOptions.Builder options) throws ApiException {
+        return exportStoryboardGIF(options.text(text).resourceDir(resourceDir).output(output).width(width).height(height).build());
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     *
+     * @param options A storyboard-to-video export request.
+     *
+     * @return The exported GIF's metadata
+     */
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboardGIF(StoryboardVideoOptions options) throws ApiException {
+        return new MediaAPI(configuration()).exportStoryboardGIF(new StoryboardVideoRequest()
+            .audioBitrate(options.audioBitrate)
+            .audioCodec(options.audioCodec)
+            .audioPath(options.audioPath)
+            .beatmap(options.beatmap)
+            .codec(options.codec)
+            .crf(options.crf)
+            .embedMetadata(options.embedMetadata)
+            .embedThumbnail(options.embedThumbnail)
+            .end(options.end)
+            .ffmpegPath(options.ffmpegPath)
+            .ffprobePath(options.ffprobePath)
+            .format(options.format)
+            .fps(options.fps)
+            .gameplay(options.gameplay)
+            .height(options.height)
+            .hitobjects(options.hitobjects)
+            .hitsounds(options.hitsounds)
+            .jpegQuality(options.jpegQuality)
+            .mapsetPath(options.mapsetPath)
+            .output(options.output)
+            .outputDir(options.outputDir)
+            .pixelFormat(options.pixelFormat)
+            .preset(options.preset)
+            .replayPath(options.replayPath)
+            .resolutionX(options.resolutionX)
+            .resolutionY(options.resolutionY)
+            .resourceDir(options.resourceDir)
+            .skinHitsounds(options.skinHitsounds)
+            .skinPath(options.skinPath)
+            .start(options.start)
+            .storyboardDim(options.storyboardDim)
+            .text(options.text)
+            .thumbnailPath(options.thumbnailPath)
+            .thumbnailTime(options.thumbnailTime)
+            .videoBitrate(options.videoBitrate)
+            .width(options.width));
+    }
+
+    /**
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     *
+     * @param text The `.osb` storyboard text.
+     * @param resourceDir The directory textures are resolved against.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
      *
@@ -134,11 +293,11 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
-     * @param output The output video path.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
      * @param options A builder holding the remaining options; the positional values above take precedence.
@@ -150,7 +309,7 @@ public abstract class Media {
     }
 
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      *
      * @param options A storyboard-to-video export request.
      *
@@ -161,21 +320,37 @@ public abstract class Media {
             .audioBitrate(options.audioBitrate)
             .audioCodec(options.audioCodec)
             .audioPath(options.audioPath)
+            .beatmap(options.beatmap)
             .codec(options.codec)
             .crf(options.crf)
+            .embedMetadata(options.embedMetadata)
+            .embedThumbnail(options.embedThumbnail)
             .end(options.end)
             .ffmpegPath(options.ffmpegPath)
             .ffprobePath(options.ffprobePath)
+            .format(options.format)
             .fps(options.fps)
+            .gameplay(options.gameplay)
             .height(options.height)
+            .hitobjects(options.hitobjects)
+            .hitsounds(options.hitsounds)
+            .jpegQuality(options.jpegQuality)
+            .mapsetPath(options.mapsetPath)
             .output(options.output)
+            .outputDir(options.outputDir)
             .pixelFormat(options.pixelFormat)
             .preset(options.preset)
+            .replayPath(options.replayPath)
             .resolutionX(options.resolutionX)
             .resolutionY(options.resolutionY)
             .resourceDir(options.resourceDir)
+            .skinHitsounds(options.skinHitsounds)
+            .skinPath(options.skinPath)
             .start(options.start)
+            .storyboardDim(options.storyboardDim)
             .text(options.text)
+            .thumbnailPath(options.thumbnailPath)
+            .thumbnailTime(options.thumbnailTime)
             .videoBitrate(options.videoBitrate)
             .width(options.width));
     }

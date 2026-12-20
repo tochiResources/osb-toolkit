@@ -210,6 +210,260 @@ public class MediaAPI {
         return localVarCall;
     }
     /**
+     * Build call for exportStoryboardFrames
+     * @param storyboardVideoRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The exported frame count, directory and filename pattern </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call exportStoryboardFramesCall(@javax.annotation.Nonnull StoryboardVideoRequest storyboardVideoRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = storyboardVideoRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Media.exportStoryboardFrames";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call exportStoryboardFramesValidateBeforeCall(@javax.annotation.Nonnull StoryboardVideoRequest storyboardVideoRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'storyboardVideoRequest' is set
+        if (storyboardVideoRequest == null) {
+            throw new ApiException("Missing the required parameter 'storyboardVideoRequest' when calling exportStoryboardFrames(Async)");
+        }
+
+        return exportStoryboardFramesCall(storyboardVideoRequest, _callback);
+
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+     * @param storyboardVideoRequest  (required)
+     * @return FrameResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The exported frame count, directory and filename pattern </td><td>  -  </td></tr>
+     </table>
+     */
+    public FrameResult exportStoryboardFrames(@javax.annotation.Nonnull StoryboardVideoRequest storyboardVideoRequest) throws ApiException {
+        ApiResponse<FrameResult> localVarResp = _exportStoryboardFramesWithHttpInfo(storyboardVideoRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+     * @param storyboardVideoRequest  (required)
+     * @return ApiResponse&lt;FrameResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The exported frame count, directory and filename pattern </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<FrameResult> _exportStoryboardFramesWithHttpInfo(@javax.annotation.Nonnull StoryboardVideoRequest storyboardVideoRequest) throws ApiException {
+        okhttp3.Call localVarCall = exportStoryboardFramesValidateBeforeCall(storyboardVideoRequest, null);
+        Type localVarReturnType = new TypeToken<FrameResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. (asynchronously)
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+     * @param storyboardVideoRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The exported frame count, directory and filename pattern </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call exportStoryboardFramesAsync(@javax.annotation.Nonnull StoryboardVideoRequest storyboardVideoRequest, final ApiCallback<FrameResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = exportStoryboardFramesValidateBeforeCall(storyboardVideoRequest, _callback);
+        Type localVarReturnType = new TypeToken<FrameResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for exportStoryboardGIF
+     * @param storyboardVideoRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The exported GIF&#39;s metadata </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call exportStoryboardGIFCall(@javax.annotation.Nonnull StoryboardVideoRequest storyboardVideoRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = storyboardVideoRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Media.exportStoryboardGIF";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call exportStoryboardGIFValidateBeforeCall(@javax.annotation.Nonnull StoryboardVideoRequest storyboardVideoRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'storyboardVideoRequest' is set
+        if (storyboardVideoRequest == null) {
+            throw new ApiException("Missing the required parameter 'storyboardVideoRequest' when calling exportStoryboardGIF(Async)");
+        }
+
+        return exportStoryboardGIFCall(storyboardVideoRequest, _callback);
+
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+     * @param storyboardVideoRequest  (required)
+     * @return MediaInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The exported GIF&#39;s metadata </td><td>  -  </td></tr>
+     </table>
+     */
+    public MediaInfo exportStoryboardGIF(@javax.annotation.Nonnull StoryboardVideoRequest storyboardVideoRequest) throws ApiException {
+        ApiResponse<MediaInfo> localVarResp = _exportStoryboardGIFWithHttpInfo(storyboardVideoRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+     * @param storyboardVideoRequest  (required)
+     * @return ApiResponse&lt;MediaInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The exported GIF&#39;s metadata </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<MediaInfo> _exportStoryboardGIFWithHttpInfo(@javax.annotation.Nonnull StoryboardVideoRequest storyboardVideoRequest) throws ApiException {
+        okhttp3.Call localVarCall = exportStoryboardGIFValidateBeforeCall(storyboardVideoRequest, null);
+        Type localVarReturnType = new TypeToken<MediaInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. (asynchronously)
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+     * @param storyboardVideoRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The exported GIF&#39;s metadata </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call exportStoryboardGIFAsync(@javax.annotation.Nonnull StoryboardVideoRequest storyboardVideoRequest, final ApiCallback<MediaInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = exportStoryboardGIFValidateBeforeCall(storyboardVideoRequest, _callback);
+        Type localVarReturnType = new TypeToken<MediaInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for exportStoryboardVideo
      * @param storyboardVideoRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -279,8 +533,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
-     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
      * @param storyboardVideoRequest  (required)
      * @return MediaInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -297,8 +551,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
-     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
      * @param storyboardVideoRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -316,8 +570,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). (asynchronously)
-     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). (asynchronously)
+     * Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
      * @param storyboardVideoRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

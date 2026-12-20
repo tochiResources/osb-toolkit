@@ -155,6 +155,18 @@ func CubicBezierEasingValue(x1, y1, x2, y2 float64, intensity ...float64) *Easin
   }
 }
 
+/** Removes invalid Go object-literal default assignments emitted for model defaults. */
+export function fixGoObjectDefaults(dir: string): void {
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.go') || file.endsWith('_test.go')) continue;
+    const path = join(dir, file);
+    const text = readFileSync(path, 'utf8');
+    if (!text.includes(' = {')) continue;
+    const fixed = text.replace(/^\tvar \w+ [\w.*]+ = \{.*\}$\n/gm, '');
+    if (fixed !== text) writeFileSync(path, fixed, 'utf8');
+  }
+}
+
 function pascal(name: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }

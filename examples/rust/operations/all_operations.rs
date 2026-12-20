@@ -607,6 +607,8 @@ const OPERATIONS: &[OperationCoverage] = &[
     OperationCoverage { operation: "Matrix4.translation", tag: "Matrix4", client: "client", method: "translation", call: "client.translation(options)" },
     OperationCoverage { operation: "Matrix4.transpose", tag: "Matrix4", client: "client", method: "transpose", call: "client.transpose(options)" },
     OperationCoverage { operation: "Media.encodeVideo", tag: "Media", client: "client", method: "encode_video", call: "client.encode_video(options)" },
+    OperationCoverage { operation: "Media.exportStoryboardFrames", tag: "Media", client: "client", method: "export_storyboard_frames", call: "client.export_storyboard_frames(options)" },
+    OperationCoverage { operation: "Media.exportStoryboardGIF", tag: "Media", client: "client", method: "export_storyboard_gif", call: "client.export_storyboard_gif(options)" },
     OperationCoverage { operation: "Media.exportStoryboardVideo", tag: "Media", client: "client", method: "export_storyboard_video", call: "client.export_storyboard_video(options)" },
     OperationCoverage { operation: "Media.extractAudio", tag: "Media", client: "client", method: "extract_audio", call: "client.extract_audio(options)" },
     OperationCoverage { operation: "Media.extractFrames", tag: "Media", client: "client", method: "extract_frames", call: "client.extract_frames(options)" },

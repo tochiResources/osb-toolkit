@@ -606,6 +606,8 @@ public final class AllOperations {
                     new OperationCoverage("Matrix4.translation", "Matrix4", "client", "translation", "client.translation(options)"),
                     new OperationCoverage("Matrix4.transpose", "Matrix4", "client", "transpose", "client.transpose(options)"),
                     new OperationCoverage("Media.encodeVideo", "Media", "client", "encodeVideo", "client.encodeVideo(options)"),
+                    new OperationCoverage("Media.exportStoryboardFrames", "Media", "client", "exportStoryboardFrames", "client.exportStoryboardFrames(options)"),
+                    new OperationCoverage("Media.exportStoryboardGIF", "Media", "client", "exportStoryboardGIF", "client.exportStoryboardGIF(options)"),
                     new OperationCoverage("Media.exportStoryboardVideo", "Media", "client", "exportStoryboardVideo", "client.exportStoryboardVideo(options)"),
                     new OperationCoverage("Media.extractAudio", "Media", "client", "extractAudio", "client.extractAudio(options)"),
                     new OperationCoverage("Media.extractFrames", "Media", "client", "extractFrames", "client.extractFrames(options)"),

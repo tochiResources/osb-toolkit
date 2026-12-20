@@ -68,15 +68,30 @@ public class Beatmap {
   @javax.annotation.Nonnull
   private String artist;
 
+  public static final String SERIALIZED_NAME_ARTIST_UNICODE = "artistUnicode";
+  @SerializedName(SERIALIZED_NAME_ARTIST_UNICODE)
+  @javax.annotation.Nullable
+  private String artistUnicode;
+
   public static final String SERIALIZED_NAME_AUDIO_FILENAME = "audioFilename";
   @SerializedName(SERIALIZED_NAME_AUDIO_FILENAME)
   @javax.annotation.Nonnull
   private String audioFilename;
 
+  public static final String SERIALIZED_NAME_AUDIO_LEAD_IN = "audioLeadIn";
+  @SerializedName(SERIALIZED_NAME_AUDIO_LEAD_IN)
+  @javax.annotation.Nullable
+  private Double audioLeadIn;
+
   public static final String SERIALIZED_NAME_BACKGROUND_PATH = "backgroundPath";
   @SerializedName(SERIALIZED_NAME_BACKGROUND_PATH)
   @javax.annotation.Nullable
   private String backgroundPath;
+
+  public static final String SERIALIZED_NAME_BEATMAP_SET_ID = "beatmapSetId";
+  @SerializedName(SERIALIZED_NAME_BEATMAP_SET_ID)
+  @javax.annotation.Nullable
+  private Long beatmapSetId;
 
   public static final String SERIALIZED_NAME_BOOKMARKS = "bookmarks";
   @SerializedName(SERIALIZED_NAME_BOOKMARKS)
@@ -133,6 +148,11 @@ public class Beatmap {
   @javax.annotation.Nonnull
   private Double overallDifficulty;
 
+  public static final String SERIALIZED_NAME_PREVIEW_TIME = "previewTime";
+  @SerializedName(SERIALIZED_NAME_PREVIEW_TIME)
+  @javax.annotation.Nullable
+  private Double previewTime;
+
   public static final String SERIALIZED_NAME_SLIDER_MULTIPLIER = "sliderMultiplier";
   @SerializedName(SERIALIZED_NAME_SLIDER_MULTIPLIER)
   @javax.annotation.Nonnull
@@ -143,10 +163,20 @@ public class Beatmap {
   @javax.annotation.Nonnull
   private Double sliderTickRate;
 
+  public static final String SERIALIZED_NAME_SOURCE = "source";
+  @SerializedName(SERIALIZED_NAME_SOURCE)
+  @javax.annotation.Nullable
+  private String source;
+
   public static final String SERIALIZED_NAME_STACK_LENIENCY = "stackLeniency";
   @SerializedName(SERIALIZED_NAME_STACK_LENIENCY)
   @javax.annotation.Nonnull
   private Double stackLeniency;
+
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private String tags;
 
   public static final String SERIALIZED_NAME_TIMING_POINTS = "timingPoints";
   @SerializedName(SERIALIZED_NAME_TIMING_POINTS)
@@ -157,6 +187,11 @@ public class Beatmap {
   @SerializedName(SERIALIZED_NAME_TITLE)
   @javax.annotation.Nonnull
   private String title;
+
+  public static final String SERIALIZED_NAME_TITLE_UNICODE = "titleUnicode";
+  @SerializedName(SERIALIZED_NAME_TITLE_UNICODE)
+  @javax.annotation.Nullable
+  private String titleUnicode;
 
   public static final String SERIALIZED_NAME_VERSION = "version";
   @SerializedName(SERIALIZED_NAME_VERSION)
@@ -251,6 +286,25 @@ public class Beatmap {
   }
 
 
+  public Beatmap artistUnicode(@javax.annotation.Nullable String artistUnicode) {
+    this.artistUnicode = artistUnicode;
+    return this;
+  }
+
+  /**
+   * The map artist in its original script.
+   * @return artistUnicode
+   */
+  @javax.annotation.Nullable
+  public String getArtistUnicode() {
+    return artistUnicode;
+  }
+
+  public void setArtistUnicode(@javax.annotation.Nullable String artistUnicode) {
+    this.artistUnicode = artistUnicode;
+  }
+
+
   public Beatmap audioFilename(@javax.annotation.Nonnull String audioFilename) {
     this.audioFilename = audioFilename;
     return this;
@@ -270,6 +324,25 @@ public class Beatmap {
   }
 
 
+  public Beatmap audioLeadIn(@javax.annotation.Nullable Double audioLeadIn) {
+    this.audioLeadIn = audioLeadIn;
+    return this;
+  }
+
+  /**
+   * &#x60;[General]&#x60; &#x60;AudioLeadIn&#x60; in milliseconds.
+   * @return audioLeadIn
+   */
+  @javax.annotation.Nullable
+  public Double getAudioLeadIn() {
+    return audioLeadIn;
+  }
+
+  public void setAudioLeadIn(@javax.annotation.Nullable Double audioLeadIn) {
+    this.audioLeadIn = audioLeadIn;
+  }
+
+
   public Beatmap backgroundPath(@javax.annotation.Nullable String backgroundPath) {
     this.backgroundPath = backgroundPath;
     return this;
@@ -286,6 +359,25 @@ public class Beatmap {
 
   public void setBackgroundPath(@javax.annotation.Nullable String backgroundPath) {
     this.backgroundPath = backgroundPath;
+  }
+
+
+  public Beatmap beatmapSetId(@javax.annotation.Nullable Long beatmapSetId) {
+    this.beatmapSetId = beatmapSetId;
+    return this;
+  }
+
+  /**
+   * The beatmap set id from &#x60;[Metadata]&#x60;.
+   * @return beatmapSetId
+   */
+  @javax.annotation.Nullable
+  public Long getBeatmapSetId() {
+    return beatmapSetId;
+  }
+
+  public void setBeatmapSetId(@javax.annotation.Nullable Long beatmapSetId) {
+    this.beatmapSetId = beatmapSetId;
   }
 
 
@@ -532,6 +624,25 @@ public class Beatmap {
   }
 
 
+  public Beatmap previewTime(@javax.annotation.Nullable Double previewTime) {
+    this.previewTime = previewTime;
+    return this;
+  }
+
+  /**
+   * &#x60;[General]&#x60; &#x60;PreviewTime&#x60; in milliseconds (&#x60;-1&#x60; when unset).
+   * @return previewTime
+   */
+  @javax.annotation.Nullable
+  public Double getPreviewTime() {
+    return previewTime;
+  }
+
+  public void setPreviewTime(@javax.annotation.Nullable Double previewTime) {
+    this.previewTime = previewTime;
+  }
+
+
   public Beatmap sliderMultiplier(@javax.annotation.Nonnull Double sliderMultiplier) {
     this.sliderMultiplier = sliderMultiplier;
     return this;
@@ -570,6 +681,25 @@ public class Beatmap {
   }
 
 
+  public Beatmap source(@javax.annotation.Nullable String source) {
+    this.source = source;
+    return this;
+  }
+
+  /**
+   * The map&#39;s source.
+   * @return source
+   */
+  @javax.annotation.Nullable
+  public String getSource() {
+    return source;
+  }
+
+  public void setSource(@javax.annotation.Nullable String source) {
+    this.source = source;
+  }
+
+
   public Beatmap stackLeniency(@javax.annotation.Nonnull Double stackLeniency) {
     this.stackLeniency = stackLeniency;
     return this;
@@ -586,6 +716,25 @@ public class Beatmap {
 
   public void setStackLeniency(@javax.annotation.Nonnull Double stackLeniency) {
     this.stackLeniency = stackLeniency;
+  }
+
+
+  public Beatmap tags(@javax.annotation.Nullable String tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  /**
+   * The map&#39;s tags.
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public String getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable String tags) {
+    this.tags = tags;
   }
 
 
@@ -635,6 +784,25 @@ public class Beatmap {
   }
 
 
+  public Beatmap titleUnicode(@javax.annotation.Nullable String titleUnicode) {
+    this.titleUnicode = titleUnicode;
+    return this;
+  }
+
+  /**
+   * The map title in its original script.
+   * @return titleUnicode
+   */
+  @javax.annotation.Nullable
+  public String getTitleUnicode() {
+    return titleUnicode;
+  }
+
+  public void setTitleUnicode(@javax.annotation.Nullable String titleUnicode) {
+    this.titleUnicode = titleUnicode;
+  }
+
+
   public Beatmap version(@javax.annotation.Nonnull String version) {
     this.version = version;
     return this;
@@ -666,8 +834,11 @@ public class Beatmap {
     Beatmap beatmap = (Beatmap) o;
     return Objects.equals(this.approachRate, beatmap.approachRate) &&
         Objects.equals(this.artist, beatmap.artist) &&
+        Objects.equals(this.artistUnicode, beatmap.artistUnicode) &&
         Objects.equals(this.audioFilename, beatmap.audioFilename) &&
+        Objects.equals(this.audioLeadIn, beatmap.audioLeadIn) &&
         Objects.equals(this.backgroundPath, beatmap.backgroundPath) &&
+        Objects.equals(this.beatmapSetId, beatmap.beatmapSetId) &&
         Objects.equals(this.bookmarks, beatmap.bookmarks) &&
         Objects.equals(this.breaks, beatmap.breaks) &&
         Objects.equals(this.circleSize, beatmap.circleSize) &&
@@ -679,11 +850,15 @@ public class Beatmap {
         Objects.equals(this.id, beatmap.id) &&
         Objects.equals(this.mode, beatmap.mode) &&
         Objects.equals(this.overallDifficulty, beatmap.overallDifficulty) &&
+        Objects.equals(this.previewTime, beatmap.previewTime) &&
         Objects.equals(this.sliderMultiplier, beatmap.sliderMultiplier) &&
         Objects.equals(this.sliderTickRate, beatmap.sliderTickRate) &&
+        Objects.equals(this.source, beatmap.source) &&
         Objects.equals(this.stackLeniency, beatmap.stackLeniency) &&
+        Objects.equals(this.tags, beatmap.tags) &&
         Objects.equals(this.timingPoints, beatmap.timingPoints) &&
         Objects.equals(this.title, beatmap.title) &&
+        Objects.equals(this.titleUnicode, beatmap.titleUnicode) &&
         Objects.equals(this.version, beatmap.version);
   }
 
@@ -693,7 +868,7 @@ public class Beatmap {
 
   @Override
   public int hashCode() {
-    return Objects.hash(approachRate, artist, audioFilename, backgroundPath, bookmarks, breaks, circleSize, comboColors, creator, formatVersion, hitObjects, hpDrainRate, id, mode, overallDifficulty, sliderMultiplier, sliderTickRate, stackLeniency, timingPoints, title, version);
+    return Objects.hash(approachRate, artist, artistUnicode, audioFilename, audioLeadIn, backgroundPath, beatmapSetId, bookmarks, breaks, circleSize, comboColors, creator, formatVersion, hitObjects, hpDrainRate, id, mode, overallDifficulty, previewTime, sliderMultiplier, sliderTickRate, source, stackLeniency, tags, timingPoints, title, titleUnicode, version);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -709,8 +884,11 @@ public class Beatmap {
     sb.append("class Beatmap {\n");
     sb.append("    approachRate: ").append(toIndentedString(approachRate)).append("\n");
     sb.append("    artist: ").append(toIndentedString(artist)).append("\n");
+    sb.append("    artistUnicode: ").append(toIndentedString(artistUnicode)).append("\n");
     sb.append("    audioFilename: ").append(toIndentedString(audioFilename)).append("\n");
+    sb.append("    audioLeadIn: ").append(toIndentedString(audioLeadIn)).append("\n");
     sb.append("    backgroundPath: ").append(toIndentedString(backgroundPath)).append("\n");
+    sb.append("    beatmapSetId: ").append(toIndentedString(beatmapSetId)).append("\n");
     sb.append("    bookmarks: ").append(toIndentedString(bookmarks)).append("\n");
     sb.append("    breaks: ").append(toIndentedString(breaks)).append("\n");
     sb.append("    circleSize: ").append(toIndentedString(circleSize)).append("\n");
@@ -722,11 +900,15 @@ public class Beatmap {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    overallDifficulty: ").append(toIndentedString(overallDifficulty)).append("\n");
+    sb.append("    previewTime: ").append(toIndentedString(previewTime)).append("\n");
     sb.append("    sliderMultiplier: ").append(toIndentedString(sliderMultiplier)).append("\n");
     sb.append("    sliderTickRate: ").append(toIndentedString(sliderTickRate)).append("\n");
+    sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    stackLeniency: ").append(toIndentedString(stackLeniency)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    timingPoints: ").append(toIndentedString(timingPoints)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    titleUnicode: ").append(toIndentedString(titleUnicode)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -746,7 +928,7 @@ public class Beatmap {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("approachRate", "artist", "audioFilename", "backgroundPath", "bookmarks", "breaks", "circleSize", "comboColors", "creator", "formatVersion", "hitObjects", "hpDrainRate", "id", "mode", "overallDifficulty", "sliderMultiplier", "sliderTickRate", "stackLeniency", "timingPoints", "title", "version"));
+    openapiFields = new HashSet<String>(Arrays.asList("approachRate", "artist", "artistUnicode", "audioFilename", "audioLeadIn", "backgroundPath", "beatmapSetId", "bookmarks", "breaks", "circleSize", "comboColors", "creator", "formatVersion", "hitObjects", "hpDrainRate", "id", "mode", "overallDifficulty", "previewTime", "sliderMultiplier", "sliderTickRate", "source", "stackLeniency", "tags", "timingPoints", "title", "titleUnicode", "version"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("approachRate", "artist", "audioFilename", "bookmarks", "breaks", "circleSize", "comboColors", "creator", "formatVersion", "hitObjects", "hpDrainRate", "id", "mode", "overallDifficulty", "sliderMultiplier", "sliderTickRate", "stackLeniency", "timingPoints", "title", "version"));
@@ -782,6 +964,9 @@ public class Beatmap {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (!jsonObj.get("artist").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `artist` to be a primitive type in the JSON string but got `%s`", jsonObj.get("artist").toString()));
+      }
+      if ((jsonObj.get("artistUnicode") != null && !jsonObj.get("artistUnicode").isJsonNull()) && !jsonObj.get("artistUnicode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `artistUnicode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("artistUnicode").toString()));
       }
       if (!jsonObj.get("audioFilename").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `audioFilename` to be a primitive type in the JSON string but got `%s`", jsonObj.get("audioFilename").toString()));
@@ -828,6 +1013,12 @@ public class Beatmap {
           HitObject.validateJsonElement(jsonArrayhitObjects.get(i));
         }
       }
+      if ((jsonObj.get("source") != null && !jsonObj.get("source").isJsonNull()) && !jsonObj.get("source").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `source` to be a primitive type in the JSON string but got `%s`", jsonObj.get("source").toString()));
+      }
+      if ((jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull()) && !jsonObj.get("tags").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tags").toString()));
+      }
       if (jsonObj.get("timingPoints") != null) {
         if (!jsonObj.get("timingPoints").isJsonArray()) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `timingPoints` to be an array in the JSON string but got `%s`", jsonObj.get("timingPoints").toString()));
@@ -840,6 +1031,9 @@ public class Beatmap {
       }
       if (!jsonObj.get("title").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("title").toString()));
+      }
+      if ((jsonObj.get("titleUnicode") != null && !jsonObj.get("titleUnicode").isJsonNull()) && !jsonObj.get("titleUnicode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `titleUnicode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("titleUnicode").toString()));
       }
       if (!jsonObj.get("version").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `version` to be a primitive type in the JSON string but got `%s`", jsonObj.get("version").toString()));

@@ -76,10 +76,16 @@ struct BeatmapCreateOptions {
     std::optional<double> approach_rate;
     /// The map artist.
     std::optional<std::string> artist;
+    /// The map artist in its original script.
+    std::optional<std::string> artist_unicode;
     /// The audio filename.
     std::optional<std::string> audio_filename;
+    /// `[General]` `AudioLeadIn` in milliseconds.
+    std::optional<double> audio_lead_in;
     /// The mapset background filename.
     std::optional<std::string> background_path;
+    /// The beatmap set id.
+    std::optional<int> beatmap_set_id;
     /// Editor bookmark timestamps.
     std::optional<std::vector<double>> bookmarks;
     /// Break intervals.
@@ -102,16 +108,24 @@ struct BeatmapCreateOptions {
     std::optional<int> mode;
     /// Overall difficulty.
     std::optional<double> overall_difficulty;
+    /// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+    std::optional<double> preview_time;
     /// Slider velocity multiplier.
     std::optional<double> slider_multiplier;
     /// Slider tick rate.
     std::optional<double> slider_tick_rate;
+    /// The map's source.
+    std::optional<std::string> source;
     /// Stack leniency.
     std::optional<double> stack_leniency;
+    /// The map's tags.
+    std::optional<std::string> tags;
     /// Timing points.
     std::optional<std::vector<ControlPointModel>> timing_points;
     /// The map title.
     std::optional<std::string> title;
+    /// The map title in its original script.
+    std::optional<std::string> title_unicode;
     /// The difficulty name.
     std::optional<std::string> version;
 };

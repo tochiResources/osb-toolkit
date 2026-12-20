@@ -133,6 +133,8 @@ inline std::string json(const AeBrewScriptOptions& value);
 inline std::string json(const StorybrewScriptOptions& value);
 inline std::string json(const SqliteMigration& value);
 inline std::string json(const SqliteFileColumns& value);
+inline std::string json(const GameplayElementToggles& value);
+inline std::string json(const GameplayOptions& value);
 inline std::string json(const GlyphAtlas& value);
 inline std::string json(const TextOptions& value);
 inline std::string json(const TimelineClipItem& value);

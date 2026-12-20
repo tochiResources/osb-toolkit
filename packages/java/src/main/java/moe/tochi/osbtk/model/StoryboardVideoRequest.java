@@ -22,6 +22,9 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.AudioCodec;
+import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.FrameImageFormat;
+import moe.tochi.osbtk.model.GameplayOptions;
 import moe.tochi.osbtk.model.PixelFormat;
 import moe.tochi.osbtk.model.VideoCodec;
 import moe.tochi.osbtk.model.VideoPreset;
@@ -71,6 +74,11 @@ public class StoryboardVideoRequest {
   @javax.annotation.Nullable
   private String audioPath;
 
+  public static final String SERIALIZED_NAME_BEATMAP = "beatmap";
+  @SerializedName(SERIALIZED_NAME_BEATMAP)
+  @javax.annotation.Nullable
+  private Beatmap beatmap;
+
   public static final String SERIALIZED_NAME_CODEC = "codec";
   @SerializedName(SERIALIZED_NAME_CODEC)
   @javax.annotation.Nullable
@@ -80,6 +88,16 @@ public class StoryboardVideoRequest {
   @SerializedName(SERIALIZED_NAME_CRF)
   @javax.annotation.Nullable
   private Integer crf;
+
+  public static final String SERIALIZED_NAME_EMBED_METADATA = "embedMetadata";
+  @SerializedName(SERIALIZED_NAME_EMBED_METADATA)
+  @javax.annotation.Nullable
+  private Boolean embedMetadata;
+
+  public static final String SERIALIZED_NAME_EMBED_THUMBNAIL = "embedThumbnail";
+  @SerializedName(SERIALIZED_NAME_EMBED_THUMBNAIL)
+  @javax.annotation.Nullable
+  private Boolean embedThumbnail;
 
   public static final String SERIALIZED_NAME_END = "end";
   @SerializedName(SERIALIZED_NAME_END)
@@ -96,20 +114,55 @@ public class StoryboardVideoRequest {
   @javax.annotation.Nullable
   private String ffprobePath;
 
+  public static final String SERIALIZED_NAME_FORMAT = "format";
+  @SerializedName(SERIALIZED_NAME_FORMAT)
+  @javax.annotation.Nullable
+  private FrameImageFormat format;
+
   public static final String SERIALIZED_NAME_FPS = "fps";
   @SerializedName(SERIALIZED_NAME_FPS)
   @javax.annotation.Nullable
   private Double fps;
+
+  public static final String SERIALIZED_NAME_GAMEPLAY = "gameplay";
+  @SerializedName(SERIALIZED_NAME_GAMEPLAY)
+  @javax.annotation.Nullable
+  private GameplayOptions gameplay;
 
   public static final String SERIALIZED_NAME_HEIGHT = "height";
   @SerializedName(SERIALIZED_NAME_HEIGHT)
   @javax.annotation.Nonnull
   private Integer height;
 
+  public static final String SERIALIZED_NAME_HITOBJECTS = "hitobjects";
+  @SerializedName(SERIALIZED_NAME_HITOBJECTS)
+  @javax.annotation.Nullable
+  private Boolean hitobjects;
+
+  public static final String SERIALIZED_NAME_HITSOUNDS = "hitsounds";
+  @SerializedName(SERIALIZED_NAME_HITSOUNDS)
+  @javax.annotation.Nullable
+  private Boolean hitsounds;
+
+  public static final String SERIALIZED_NAME_JPEG_QUALITY = "jpegQuality";
+  @SerializedName(SERIALIZED_NAME_JPEG_QUALITY)
+  @javax.annotation.Nullable
+  private Integer jpegQuality;
+
+  public static final String SERIALIZED_NAME_MAPSET_PATH = "mapsetPath";
+  @SerializedName(SERIALIZED_NAME_MAPSET_PATH)
+  @javax.annotation.Nullable
+  private String mapsetPath;
+
   public static final String SERIALIZED_NAME_OUTPUT = "output";
   @SerializedName(SERIALIZED_NAME_OUTPUT)
   @javax.annotation.Nonnull
   private String output;
+
+  public static final String SERIALIZED_NAME_OUTPUT_DIR = "outputDir";
+  @SerializedName(SERIALIZED_NAME_OUTPUT_DIR)
+  @javax.annotation.Nullable
+  private String outputDir;
 
   public static final String SERIALIZED_NAME_PIXEL_FORMAT = "pixelFormat";
   @SerializedName(SERIALIZED_NAME_PIXEL_FORMAT)
@@ -120,6 +173,11 @@ public class StoryboardVideoRequest {
   @SerializedName(SERIALIZED_NAME_PRESET)
   @javax.annotation.Nullable
   private VideoPreset preset;
+
+  public static final String SERIALIZED_NAME_REPLAY_PATH = "replayPath";
+  @SerializedName(SERIALIZED_NAME_REPLAY_PATH)
+  @javax.annotation.Nullable
+  private String replayPath;
 
   public static final String SERIALIZED_NAME_RESOLUTION_X = "resolutionX";
   @SerializedName(SERIALIZED_NAME_RESOLUTION_X)
@@ -136,15 +194,40 @@ public class StoryboardVideoRequest {
   @javax.annotation.Nonnull
   private String resourceDir;
 
+  public static final String SERIALIZED_NAME_SKIN_HITSOUNDS = "skinHitsounds";
+  @SerializedName(SERIALIZED_NAME_SKIN_HITSOUNDS)
+  @javax.annotation.Nullable
+  private Boolean skinHitsounds;
+
+  public static final String SERIALIZED_NAME_SKIN_PATH = "skinPath";
+  @SerializedName(SERIALIZED_NAME_SKIN_PATH)
+  @javax.annotation.Nullable
+  private String skinPath;
+
   public static final String SERIALIZED_NAME_START = "start";
   @SerializedName(SERIALIZED_NAME_START)
   @javax.annotation.Nullable
   private Double start;
 
+  public static final String SERIALIZED_NAME_STORYBOARD_DIM = "storyboardDim";
+  @SerializedName(SERIALIZED_NAME_STORYBOARD_DIM)
+  @javax.annotation.Nullable
+  private Double storyboardDim;
+
   public static final String SERIALIZED_NAME_TEXT = "text";
   @SerializedName(SERIALIZED_NAME_TEXT)
   @javax.annotation.Nonnull
   private String text;
+
+  public static final String SERIALIZED_NAME_THUMBNAIL_PATH = "thumbnailPath";
+  @SerializedName(SERIALIZED_NAME_THUMBNAIL_PATH)
+  @javax.annotation.Nullable
+  private String thumbnailPath;
+
+  public static final String SERIALIZED_NAME_THUMBNAIL_TIME = "thumbnailTime";
+  @SerializedName(SERIALIZED_NAME_THUMBNAIL_TIME)
+  @javax.annotation.Nullable
+  private Double thumbnailTime;
 
   public static final String SERIALIZED_NAME_VIDEO_BITRATE = "videoBitrate";
   @SerializedName(SERIALIZED_NAME_VIDEO_BITRATE)
@@ -234,6 +317,25 @@ public class StoryboardVideoRequest {
   }
 
 
+  public StoryboardVideoRequest beatmap(@javax.annotation.Nullable Beatmap beatmap) {
+    this.beatmap = beatmap;
+    return this;
+  }
+
+  /**
+   * An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
+   * @return beatmap
+   */
+  @javax.annotation.Nullable
+  public Beatmap getBeatmap() {
+    return beatmap;
+  }
+
+  public void setBeatmap(@javax.annotation.Nullable Beatmap beatmap) {
+    this.beatmap = beatmap;
+  }
+
+
   public StoryboardVideoRequest codec(@javax.annotation.Nullable VideoCodec codec) {
     this.codec = codec;
     return this;
@@ -270,6 +372,44 @@ public class StoryboardVideoRequest {
 
   public void setCrf(@javax.annotation.Nullable Integer crf) {
     this.crf = crf;
+  }
+
+
+  public StoryboardVideoRequest embedMetadata(@javax.annotation.Nullable Boolean embedMetadata) {
+    this.embedMetadata = embedMetadata;
+    return this;
+  }
+
+  /**
+   * Embed the beatmap metadata as video metadata (default when a beatmap is given).
+   * @return embedMetadata
+   */
+  @javax.annotation.Nullable
+  public Boolean getEmbedMetadata() {
+    return embedMetadata;
+  }
+
+  public void setEmbedMetadata(@javax.annotation.Nullable Boolean embedMetadata) {
+    this.embedMetadata = embedMetadata;
+  }
+
+
+  public StoryboardVideoRequest embedThumbnail(@javax.annotation.Nullable Boolean embedThumbnail) {
+    this.embedThumbnail = embedThumbnail;
+    return this;
+  }
+
+  /**
+   * Embed a thumbnail in the video (default when a beatmap or thumbnail is available).
+   * @return embedThumbnail
+   */
+  @javax.annotation.Nullable
+  public Boolean getEmbedThumbnail() {
+    return embedThumbnail;
+  }
+
+  public void setEmbedThumbnail(@javax.annotation.Nullable Boolean embedThumbnail) {
+    this.embedThumbnail = embedThumbnail;
   }
 
 
@@ -330,6 +470,25 @@ public class StoryboardVideoRequest {
   }
 
 
+  public StoryboardVideoRequest format(@javax.annotation.Nullable FrameImageFormat format) {
+    this.format = format;
+    return this;
+  }
+
+  /**
+   * The image format for &#x60;Media.exportStoryboardFrames&#x60; (default PNG).
+   * @return format
+   */
+  @javax.annotation.Nullable
+  public FrameImageFormat getFormat() {
+    return format;
+  }
+
+  public void setFormat(@javax.annotation.Nullable FrameImageFormat format) {
+    this.format = format;
+  }
+
+
   public StoryboardVideoRequest fps(@javax.annotation.Nullable Double fps) {
     this.fps = fps;
     return this;
@@ -346,6 +505,25 @@ public class StoryboardVideoRequest {
 
   public void setFps(@javax.annotation.Nullable Double fps) {
     this.fps = fps;
+  }
+
+
+  public StoryboardVideoRequest gameplay(@javax.annotation.Nullable GameplayOptions gameplay) {
+    this.gameplay = gameplay;
+    return this;
+  }
+
+  /**
+   * Gameplay rendering options and per-element visibility toggles.
+   * @return gameplay
+   */
+  @javax.annotation.Nullable
+  public GameplayOptions getGameplay() {
+    return gameplay;
+  }
+
+  public void setGameplay(@javax.annotation.Nullable GameplayOptions gameplay) {
+    this.gameplay = gameplay;
   }
 
 
@@ -369,13 +547,90 @@ public class StoryboardVideoRequest {
   }
 
 
+  public StoryboardVideoRequest hitobjects(@javax.annotation.Nullable Boolean hitobjects) {
+    this.hitobjects = hitobjects;
+    return this;
+  }
+
+  /**
+   * Draw the beatmap&#39;s osu! hit objects (default when a beatmap is given).
+   * @return hitobjects
+   */
+  @javax.annotation.Nullable
+  public Boolean getHitobjects() {
+    return hitobjects;
+  }
+
+  public void setHitobjects(@javax.annotation.Nullable Boolean hitobjects) {
+    this.hitobjects = hitobjects;
+  }
+
+
+  public StoryboardVideoRequest hitsounds(@javax.annotation.Nullable Boolean hitsounds) {
+    this.hitsounds = hitsounds;
+    return this;
+  }
+
+  /**
+   * Enable gameplay hitsounds mixed into the soundtrack (default: enabled when a beatmap is supplied). Samples come from &#x60;mapsetPath&#x60; when given, otherwise from the skin.
+   * @return hitsounds
+   */
+  @javax.annotation.Nullable
+  public Boolean getHitsounds() {
+    return hitsounds;
+  }
+
+  public void setHitsounds(@javax.annotation.Nullable Boolean hitsounds) {
+    this.hitsounds = hitsounds;
+  }
+
+
+  public StoryboardVideoRequest jpegQuality(@javax.annotation.Nullable Integer jpegQuality) {
+    this.jpegQuality = jpegQuality;
+    return this;
+  }
+
+  /**
+   * The JPEG quality for exported frames (&#x60;1&#x60;-&#x60;100&#x60;, default &#x60;90&#x60;).
+   * minimum: 0
+   * @return jpegQuality
+   */
+  @javax.annotation.Nullable
+  public Integer getJpegQuality() {
+    return jpegQuality;
+  }
+
+  public void setJpegQuality(@javax.annotation.Nullable Integer jpegQuality) {
+    this.jpegQuality = jpegQuality;
+  }
+
+
+  public StoryboardVideoRequest mapsetPath(@javax.annotation.Nullable String mapsetPath) {
+    this.mapsetPath = mapsetPath;
+    return this;
+  }
+
+  /**
+   * The mapset folder (or &#x60;.osz&#x60; archive / &#x60;.osu&#x60; file) used to load beatmap hitsound samples and default audio/background assets.
+   * @return mapsetPath
+   */
+  @javax.annotation.Nullable
+  public String getMapsetPath() {
+    return mapsetPath;
+  }
+
+  public void setMapsetPath(@javax.annotation.Nullable String mapsetPath) {
+    this.mapsetPath = mapsetPath;
+  }
+
+
   public StoryboardVideoRequest output(@javax.annotation.Nonnull String output) {
     this.output = output;
     return this;
   }
 
   /**
-   * The output video path.
+   * The output path: the video/GIF file, or the output directory for exported frames.
    * @return output
    */
   @javax.annotation.Nonnull
@@ -385,6 +640,25 @@ public class StoryboardVideoRequest {
 
   public void setOutput(@javax.annotation.Nonnull String output) {
     this.output = output;
+  }
+
+
+  public StoryboardVideoRequest outputDir(@javax.annotation.Nullable String outputDir) {
+    this.outputDir = outputDir;
+    return this;
+  }
+
+  /**
+   * The output directory for &#x60;Media.exportStoryboardFrames&#x60; (overrides &#x60;output&#x60; when set).
+   * @return outputDir
+   */
+  @javax.annotation.Nullable
+  public String getOutputDir() {
+    return outputDir;
+  }
+
+  public void setOutputDir(@javax.annotation.Nullable String outputDir) {
+    this.outputDir = outputDir;
   }
 
 
@@ -423,6 +697,25 @@ public class StoryboardVideoRequest {
 
   public void setPreset(@javax.annotation.Nullable VideoPreset preset) {
     this.preset = preset;
+  }
+
+
+  public StoryboardVideoRequest replayPath(@javax.annotation.Nullable String replayPath) {
+    this.replayPath = replayPath;
+    return this;
+  }
+
+  /**
+   * An &#x60;.osr&#x60; replay file whose cursor is rendered over the gameplay.
+   * @return replayPath
+   */
+  @javax.annotation.Nullable
+  public String getReplayPath() {
+    return replayPath;
+  }
+
+  public void setReplayPath(@javax.annotation.Nullable String replayPath) {
+    this.replayPath = replayPath;
   }
 
 
@@ -483,13 +776,51 @@ public class StoryboardVideoRequest {
   }
 
 
+  public StoryboardVideoRequest skinHitsounds(@javax.annotation.Nullable Boolean skinHitsounds) {
+    this.skinHitsounds = skinHitsounds;
+    return this;
+  }
+
+  /**
+   * Use the skin&#39;s hitsound samples instead of samples from &#x60;mapsetPath&#x60; (default &#x60;false&#x60;).
+   * @return skinHitsounds
+   */
+  @javax.annotation.Nullable
+  public Boolean getSkinHitsounds() {
+    return skinHitsounds;
+  }
+
+  public void setSkinHitsounds(@javax.annotation.Nullable Boolean skinHitsounds) {
+    this.skinHitsounds = skinHitsounds;
+  }
+
+
+  public StoryboardVideoRequest skinPath(@javax.annotation.Nullable String skinPath) {
+    this.skinPath = skinPath;
+    return this;
+  }
+
+  /**
+   * A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+   * @return skinPath
+   */
+  @javax.annotation.Nullable
+  public String getSkinPath() {
+    return skinPath;
+  }
+
+  public void setSkinPath(@javax.annotation.Nullable String skinPath) {
+    this.skinPath = skinPath;
+  }
+
+
   public StoryboardVideoRequest start(@javax.annotation.Nullable Double start) {
     this.start = start;
     return this;
   }
 
   /**
-   * The start time in seconds (default: the first command&#39;s start time, clamped to &#x60;0&#x60;).
+   * The start time in seconds (default: the beatmap audio timeline&#39;s start, usually &#x60;0&#x60;; an explicit negative pre-roll starts at the storyboard&#39;s first command).
    * @return start
    */
   @javax.annotation.Nullable
@@ -499,6 +830,25 @@ public class StoryboardVideoRequest {
 
   public void setStart(@javax.annotation.Nullable Double start) {
     this.start = start;
+  }
+
+
+  public StoryboardVideoRequest storyboardDim(@javax.annotation.Nullable Double storyboardDim) {
+    this.storyboardDim = storyboardDim;
+    return this;
+  }
+
+  /**
+   * How much to darken the storyboard under the gameplay (&#x60;0&#x60; &#x3D; none, &#x60;1&#x60; &#x3D; fully black); values above &#x60;1&#x60; are treated as percentages.
+   * @return storyboardDim
+   */
+  @javax.annotation.Nullable
+  public Double getStoryboardDim() {
+    return storyboardDim;
+  }
+
+  public void setStoryboardDim(@javax.annotation.Nullable Double storyboardDim) {
+    this.storyboardDim = storyboardDim;
   }
 
 
@@ -518,6 +868,44 @@ public class StoryboardVideoRequest {
 
   public void setText(@javax.annotation.Nonnull String text) {
     this.text = text;
+  }
+
+
+  public StoryboardVideoRequest thumbnailPath(@javax.annotation.Nullable String thumbnailPath) {
+    this.thumbnailPath = thumbnailPath;
+    return this;
+  }
+
+  /**
+   * An explicit thumbnail image path (default: the beatmap background, or a frame at &#x60;PreviewTime + 5s&#x60; when available).
+   * @return thumbnailPath
+   */
+  @javax.annotation.Nullable
+  public String getThumbnailPath() {
+    return thumbnailPath;
+  }
+
+  public void setThumbnailPath(@javax.annotation.Nullable String thumbnailPath) {
+    this.thumbnailPath = thumbnailPath;
+  }
+
+
+  public StoryboardVideoRequest thumbnailTime(@javax.annotation.Nullable Double thumbnailTime) {
+    this.thumbnailTime = thumbnailTime;
+    return this;
+  }
+
+  /**
+   * The thumbnail frame time in seconds (overrides &#x60;PreviewTime + 5s&#x60;).
+   * @return thumbnailTime
+   */
+  @javax.annotation.Nullable
+  public Double getThumbnailTime() {
+    return thumbnailTime;
+  }
+
+  public void setThumbnailTime(@javax.annotation.Nullable Double thumbnailTime) {
+    this.thumbnailTime = thumbnailTime;
   }
 
 
@@ -574,21 +962,37 @@ public class StoryboardVideoRequest {
     return Objects.equals(this.audioBitrate, storyboardVideoRequest.audioBitrate) &&
         Objects.equals(this.audioCodec, storyboardVideoRequest.audioCodec) &&
         Objects.equals(this.audioPath, storyboardVideoRequest.audioPath) &&
+        Objects.equals(this.beatmap, storyboardVideoRequest.beatmap) &&
         Objects.equals(this.codec, storyboardVideoRequest.codec) &&
         Objects.equals(this.crf, storyboardVideoRequest.crf) &&
+        Objects.equals(this.embedMetadata, storyboardVideoRequest.embedMetadata) &&
+        Objects.equals(this.embedThumbnail, storyboardVideoRequest.embedThumbnail) &&
         Objects.equals(this.end, storyboardVideoRequest.end) &&
         Objects.equals(this.ffmpegPath, storyboardVideoRequest.ffmpegPath) &&
         Objects.equals(this.ffprobePath, storyboardVideoRequest.ffprobePath) &&
+        Objects.equals(this.format, storyboardVideoRequest.format) &&
         Objects.equals(this.fps, storyboardVideoRequest.fps) &&
+        Objects.equals(this.gameplay, storyboardVideoRequest.gameplay) &&
         Objects.equals(this.height, storyboardVideoRequest.height) &&
+        Objects.equals(this.hitobjects, storyboardVideoRequest.hitobjects) &&
+        Objects.equals(this.hitsounds, storyboardVideoRequest.hitsounds) &&
+        Objects.equals(this.jpegQuality, storyboardVideoRequest.jpegQuality) &&
+        Objects.equals(this.mapsetPath, storyboardVideoRequest.mapsetPath) &&
         Objects.equals(this.output, storyboardVideoRequest.output) &&
+        Objects.equals(this.outputDir, storyboardVideoRequest.outputDir) &&
         Objects.equals(this.pixelFormat, storyboardVideoRequest.pixelFormat) &&
         Objects.equals(this.preset, storyboardVideoRequest.preset) &&
+        Objects.equals(this.replayPath, storyboardVideoRequest.replayPath) &&
         Objects.equals(this.resolutionX, storyboardVideoRequest.resolutionX) &&
         Objects.equals(this.resolutionY, storyboardVideoRequest.resolutionY) &&
         Objects.equals(this.resourceDir, storyboardVideoRequest.resourceDir) &&
+        Objects.equals(this.skinHitsounds, storyboardVideoRequest.skinHitsounds) &&
+        Objects.equals(this.skinPath, storyboardVideoRequest.skinPath) &&
         Objects.equals(this.start, storyboardVideoRequest.start) &&
+        Objects.equals(this.storyboardDim, storyboardVideoRequest.storyboardDim) &&
         Objects.equals(this.text, storyboardVideoRequest.text) &&
+        Objects.equals(this.thumbnailPath, storyboardVideoRequest.thumbnailPath) &&
+        Objects.equals(this.thumbnailTime, storyboardVideoRequest.thumbnailTime) &&
         Objects.equals(this.videoBitrate, storyboardVideoRequest.videoBitrate) &&
         Objects.equals(this.width, storyboardVideoRequest.width);
   }
@@ -599,7 +1003,7 @@ public class StoryboardVideoRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audioBitrate, audioCodec, audioPath, codec, crf, end, ffmpegPath, ffprobePath, fps, height, output, pixelFormat, preset, resolutionX, resolutionY, resourceDir, start, text, videoBitrate, width);
+    return Objects.hash(audioBitrate, audioCodec, audioPath, beatmap, codec, crf, embedMetadata, embedThumbnail, end, ffmpegPath, ffprobePath, format, fps, gameplay, height, hitobjects, hitsounds, jpegQuality, mapsetPath, output, outputDir, pixelFormat, preset, replayPath, resolutionX, resolutionY, resourceDir, skinHitsounds, skinPath, start, storyboardDim, text, thumbnailPath, thumbnailTime, videoBitrate, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -616,21 +1020,37 @@ public class StoryboardVideoRequest {
     sb.append("    audioBitrate: ").append(toIndentedString(audioBitrate)).append("\n");
     sb.append("    audioCodec: ").append(toIndentedString(audioCodec)).append("\n");
     sb.append("    audioPath: ").append(toIndentedString(audioPath)).append("\n");
+    sb.append("    beatmap: ").append(toIndentedString(beatmap)).append("\n");
     sb.append("    codec: ").append(toIndentedString(codec)).append("\n");
     sb.append("    crf: ").append(toIndentedString(crf)).append("\n");
+    sb.append("    embedMetadata: ").append(toIndentedString(embedMetadata)).append("\n");
+    sb.append("    embedThumbnail: ").append(toIndentedString(embedThumbnail)).append("\n");
     sb.append("    end: ").append(toIndentedString(end)).append("\n");
     sb.append("    ffmpegPath: ").append(toIndentedString(ffmpegPath)).append("\n");
     sb.append("    ffprobePath: ").append(toIndentedString(ffprobePath)).append("\n");
+    sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    fps: ").append(toIndentedString(fps)).append("\n");
+    sb.append("    gameplay: ").append(toIndentedString(gameplay)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
+    sb.append("    hitobjects: ").append(toIndentedString(hitobjects)).append("\n");
+    sb.append("    hitsounds: ").append(toIndentedString(hitsounds)).append("\n");
+    sb.append("    jpegQuality: ").append(toIndentedString(jpegQuality)).append("\n");
+    sb.append("    mapsetPath: ").append(toIndentedString(mapsetPath)).append("\n");
     sb.append("    output: ").append(toIndentedString(output)).append("\n");
+    sb.append("    outputDir: ").append(toIndentedString(outputDir)).append("\n");
     sb.append("    pixelFormat: ").append(toIndentedString(pixelFormat)).append("\n");
     sb.append("    preset: ").append(toIndentedString(preset)).append("\n");
+    sb.append("    replayPath: ").append(toIndentedString(replayPath)).append("\n");
     sb.append("    resolutionX: ").append(toIndentedString(resolutionX)).append("\n");
     sb.append("    resolutionY: ").append(toIndentedString(resolutionY)).append("\n");
     sb.append("    resourceDir: ").append(toIndentedString(resourceDir)).append("\n");
+    sb.append("    skinHitsounds: ").append(toIndentedString(skinHitsounds)).append("\n");
+    sb.append("    skinPath: ").append(toIndentedString(skinPath)).append("\n");
     sb.append("    start: ").append(toIndentedString(start)).append("\n");
+    sb.append("    storyboardDim: ").append(toIndentedString(storyboardDim)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
+    sb.append("    thumbnailPath: ").append(toIndentedString(thumbnailPath)).append("\n");
+    sb.append("    thumbnailTime: ").append(toIndentedString(thumbnailTime)).append("\n");
     sb.append("    videoBitrate: ").append(toIndentedString(videoBitrate)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("}");
@@ -651,7 +1071,7 @@ public class StoryboardVideoRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audioBitrate", "audioCodec", "audioPath", "codec", "crf", "end", "ffmpegPath", "ffprobePath", "fps", "height", "output", "pixelFormat", "preset", "resolutionX", "resolutionY", "resourceDir", "start", "text", "videoBitrate", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("audioBitrate", "audioCodec", "audioPath", "beatmap", "codec", "crf", "embedMetadata", "embedThumbnail", "end", "ffmpegPath", "ffprobePath", "format", "fps", "gameplay", "height", "hitobjects", "hitsounds", "jpegQuality", "mapsetPath", "output", "outputDir", "pixelFormat", "preset", "replayPath", "resolutionX", "resolutionY", "resourceDir", "skinHitsounds", "skinPath", "start", "storyboardDim", "text", "thumbnailPath", "thumbnailTime", "videoBitrate", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("height", "output", "resourceDir", "text", "width"));
@@ -692,6 +1112,10 @@ public class StoryboardVideoRequest {
       if ((jsonObj.get("audioPath") != null && !jsonObj.get("audioPath").isJsonNull()) && !jsonObj.get("audioPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `audioPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("audioPath").toString()));
       }
+      // validate the optional field `beatmap`
+      if (jsonObj.get("beatmap") != null && !jsonObj.get("beatmap").isJsonNull()) {
+        Beatmap.validateJsonElement(jsonObj.get("beatmap"));
+      }
       // validate the optional field `codec`
       if (jsonObj.get("codec") != null && !jsonObj.get("codec").isJsonNull()) {
         VideoCodec.validateJsonElement(jsonObj.get("codec"));
@@ -702,8 +1126,22 @@ public class StoryboardVideoRequest {
       if ((jsonObj.get("ffprobePath") != null && !jsonObj.get("ffprobePath").isJsonNull()) && !jsonObj.get("ffprobePath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ffprobePath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ffprobePath").toString()));
       }
+      // validate the optional field `format`
+      if (jsonObj.get("format") != null && !jsonObj.get("format").isJsonNull()) {
+        FrameImageFormat.validateJsonElement(jsonObj.get("format"));
+      }
+      // validate the optional field `gameplay`
+      if (jsonObj.get("gameplay") != null && !jsonObj.get("gameplay").isJsonNull()) {
+        GameplayOptions.validateJsonElement(jsonObj.get("gameplay"));
+      }
+      if ((jsonObj.get("mapsetPath") != null && !jsonObj.get("mapsetPath").isJsonNull()) && !jsonObj.get("mapsetPath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mapsetPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mapsetPath").toString()));
+      }
       if (!jsonObj.get("output").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `output` to be a primitive type in the JSON string but got `%s`", jsonObj.get("output").toString()));
+      }
+      if ((jsonObj.get("outputDir") != null && !jsonObj.get("outputDir").isJsonNull()) && !jsonObj.get("outputDir").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `outputDir` to be a primitive type in the JSON string but got `%s`", jsonObj.get("outputDir").toString()));
       }
       // validate the optional field `pixelFormat`
       if (jsonObj.get("pixelFormat") != null && !jsonObj.get("pixelFormat").isJsonNull()) {
@@ -713,11 +1151,20 @@ public class StoryboardVideoRequest {
       if (jsonObj.get("preset") != null && !jsonObj.get("preset").isJsonNull()) {
         VideoPreset.validateJsonElement(jsonObj.get("preset"));
       }
+      if ((jsonObj.get("replayPath") != null && !jsonObj.get("replayPath").isJsonNull()) && !jsonObj.get("replayPath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `replayPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("replayPath").toString()));
+      }
       if (!jsonObj.get("resourceDir").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `resourceDir` to be a primitive type in the JSON string but got `%s`", jsonObj.get("resourceDir").toString()));
       }
+      if ((jsonObj.get("skinPath") != null && !jsonObj.get("skinPath").isJsonNull()) && !jsonObj.get("skinPath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `skinPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("skinPath").toString()));
+      }
       if (!jsonObj.get("text").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("text").toString()));
+      }
+      if ((jsonObj.get("thumbnailPath") != null && !jsonObj.get("thumbnailPath").isJsonNull()) && !jsonObj.get("thumbnailPath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `thumbnailPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("thumbnailPath").toString()));
       }
   }
 

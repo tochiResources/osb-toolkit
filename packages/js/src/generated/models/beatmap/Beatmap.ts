@@ -57,13 +57,25 @@ export interface Beatmap {
      */
     artist: string;
     /**
+     * The map artist in its original script.
+     */
+    artistUnicode?: string;
+    /**
      * The audio filename referenced by the map.
      */
     audioFilename: string;
     /**
+     * `[General]` `AudioLeadIn` in milliseconds.
+     */
+    audioLeadIn?: number;
+    /**
      * The map's background filename from `[Events]`, if any.
      */
     backgroundPath?: string | null;
+    /**
+     * The beatmap set id from `[Metadata]`.
+     */
+    beatmapSetId?: number;
     /**
      * Editor bookmark timestamps in milliseconds.
      */
@@ -109,6 +121,10 @@ export interface Beatmap {
      */
     overallDifficulty: number;
     /**
+     * `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+     */
+    previewTime?: number;
+    /**
      * Slider velocity multiplier.
      */
     sliderMultiplier: number;
@@ -117,9 +133,17 @@ export interface Beatmap {
      */
     sliderTickRate: number;
     /**
+     * The map's source.
+     */
+    source?: string;
+    /**
      * Stack leniency.
      */
     stackLeniency: number;
+    /**
+     * The map's tags.
+     */
+    tags?: string;
     /**
      * The map's control points.
      */
@@ -128,6 +152,10 @@ export interface Beatmap {
      * The map title.
      */
     title: string;
+    /**
+     * The map title in its original script.
+     */
+    titleUnicode?: string;
     /**
      * The difficulty name.
      */
@@ -179,8 +207,11 @@ export function BeatmapFromJSONTyped(json: any, ignoreDiscriminator: boolean): B
         
         'approachRate': json['approachRate'],
         'artist': json['artist'],
+        'artistUnicode': json['artistUnicode'] == null ? undefined : json['artistUnicode'],
         'audioFilename': json['audioFilename'],
+        'audioLeadIn': json['audioLeadIn'] == null ? undefined : json['audioLeadIn'],
         'backgroundPath': json['backgroundPath'] === undefined ? undefined : json['backgroundPath'] === null ? null : json['backgroundPath'],
+        'beatmapSetId': json['beatmapSetId'] == null ? undefined : json['beatmapSetId'],
         'bookmarks': json['bookmarks'],
         'breaks': ((json['breaks'] as Array<any>).map(BeatmapBreakFromJSON)),
         'circleSize': json['circleSize'],
@@ -192,11 +223,15 @@ export function BeatmapFromJSONTyped(json: any, ignoreDiscriminator: boolean): B
         'id': json['id'],
         'mode': json['mode'],
         'overallDifficulty': json['overallDifficulty'],
+        'previewTime': json['previewTime'] == null ? undefined : json['previewTime'],
         'sliderMultiplier': json['sliderMultiplier'],
         'sliderTickRate': json['sliderTickRate'],
+        'source': json['source'] == null ? undefined : json['source'],
         'stackLeniency': json['stackLeniency'],
+        'tags': json['tags'] == null ? undefined : json['tags'],
         'timingPoints': ((json['timingPoints'] as Array<any>).map(ControlPointFromJSON)),
         'title': json['title'],
+        'titleUnicode': json['titleUnicode'] == null ? undefined : json['titleUnicode'],
         'version': json['version'],
     };
 }
@@ -220,8 +255,11 @@ export function BeatmapToJSONTyped(value?: Beatmap | null, ignoreDiscriminator: 
         
         'approachRate': value['approachRate'],
         'artist': value['artist'],
+        'artistUnicode': value['artistUnicode'],
         'audioFilename': value['audioFilename'],
+        'audioLeadIn': value['audioLeadIn'],
         'backgroundPath': value['backgroundPath'],
+        'beatmapSetId': value['beatmapSetId'],
         'bookmarks': value['bookmarks'],
         'breaks': ((value['breaks'] as Array<any>).map(BeatmapBreakToJSON)),
         'circleSize': value['circleSize'],
@@ -233,11 +271,15 @@ export function BeatmapToJSONTyped(value?: Beatmap | null, ignoreDiscriminator: 
         'id': value['id'],
         'mode': value['mode'],
         'overallDifficulty': value['overallDifficulty'],
+        'previewTime': value['previewTime'],
         'sliderMultiplier': value['sliderMultiplier'],
         'sliderTickRate': value['sliderTickRate'],
+        'source': value['source'],
         'stackLeniency': value['stackLeniency'],
+        'tags': value['tags'],
         'timingPoints': ((value['timingPoints'] as Array<any>).map(ControlPointToJSON)),
         'title': value['title'],
+        'titleUnicode': value['titleUnicode'],
         'version': value['version'],
     };
 }

@@ -41,7 +41,215 @@ func (c mediaBase) EncodeVideo(ctx context.Context, options osbClient.EncodeVide
 	return c.api().EncodeVideo(ctx).EncodeVideoRequest(*body).Execute()
 }
 
-// ExportStoryboardVideo: Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+// ExportStoryboardFrames: Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+//
+// ctx: The request context.
+// options: A storyboard-to-video export request.
+//
+// returns: The exported frame count, directory and filename pattern
+func (c mediaBase) ExportStoryboardFrames(ctx context.Context, options osbClient.StoryboardVideoOptions) (*osb.FrameResult, *http.Response, error) {
+	body := osb.NewStoryboardVideoRequest(options.Height, options.Output, options.ResourceDir, options.Text, options.Width)
+	if options.AudioBitrate != nil {
+		body.SetAudioBitrate(*options.AudioBitrate)
+	}
+	if options.AudioCodec != nil {
+		body.SetAudioCodec(*options.AudioCodec)
+	}
+	if options.AudioPath != nil {
+		body.SetAudioPath(*options.AudioPath)
+	}
+	if options.Beatmap != nil {
+		body.SetBeatmap(*options.Beatmap)
+	}
+	if options.Codec != nil {
+		body.SetCodec(*options.Codec)
+	}
+	if options.Crf != nil {
+		body.SetCrf(*options.Crf)
+	}
+	if options.EmbedMetadata != nil {
+		body.SetEmbedMetadata(*options.EmbedMetadata)
+	}
+	if options.EmbedThumbnail != nil {
+		body.SetEmbedThumbnail(*options.EmbedThumbnail)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.FfmpegPath != nil {
+		body.SetFfmpegPath(*options.FfmpegPath)
+	}
+	if options.FfprobePath != nil {
+		body.SetFfprobePath(*options.FfprobePath)
+	}
+	if options.Format != nil {
+		body.SetFormat(*options.Format)
+	}
+	if options.Fps != nil {
+		body.SetFps(*options.Fps)
+	}
+	if options.Gameplay != nil {
+		body.SetGameplay(*options.Gameplay)
+	}
+	if options.Hitobjects != nil {
+		body.SetHitobjects(*options.Hitobjects)
+	}
+	if options.Hitsounds != nil {
+		body.SetHitsounds(*options.Hitsounds)
+	}
+	if options.JpegQuality != nil {
+		body.SetJpegQuality(*options.JpegQuality)
+	}
+	if options.MapsetPath != nil {
+		body.SetMapsetPath(*options.MapsetPath)
+	}
+	if options.OutputDir != nil {
+		body.SetOutputDir(*options.OutputDir)
+	}
+	if options.PixelFormat != nil {
+		body.SetPixelFormat(*options.PixelFormat)
+	}
+	if options.Preset != nil {
+		body.SetPreset(*options.Preset)
+	}
+	if options.ReplayPath != nil {
+		body.SetReplayPath(*options.ReplayPath)
+	}
+	if options.ResolutionX != nil {
+		body.SetResolutionX(*options.ResolutionX)
+	}
+	if options.ResolutionY != nil {
+		body.SetResolutionY(*options.ResolutionY)
+	}
+	if options.SkinHitsounds != nil {
+		body.SetSkinHitsounds(*options.SkinHitsounds)
+	}
+	if options.SkinPath != nil {
+		body.SetSkinPath(*options.SkinPath)
+	}
+	if options.Start != nil {
+		body.SetStart(*options.Start)
+	}
+	if options.StoryboardDim != nil {
+		body.SetStoryboardDim(*options.StoryboardDim)
+	}
+	if options.ThumbnailPath != nil {
+		body.SetThumbnailPath(*options.ThumbnailPath)
+	}
+	if options.ThumbnailTime != nil {
+		body.SetThumbnailTime(*options.ThumbnailTime)
+	}
+	if options.VideoBitrate != nil {
+		body.SetVideoBitrate(*options.VideoBitrate)
+	}
+	return c.api().ExportStoryboardFrames(ctx).StoryboardVideoRequest(*body).Execute()
+}
+
+// ExportStoryboardGIF: Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+//
+// ctx: The request context.
+// options: A storyboard-to-video export request.
+//
+// returns: The exported GIF's metadata
+func (c mediaBase) ExportStoryboardGIF(ctx context.Context, options osbClient.StoryboardVideoOptions) (*osb.MediaInfo, *http.Response, error) {
+	body := osb.NewStoryboardVideoRequest(options.Height, options.Output, options.ResourceDir, options.Text, options.Width)
+	if options.AudioBitrate != nil {
+		body.SetAudioBitrate(*options.AudioBitrate)
+	}
+	if options.AudioCodec != nil {
+		body.SetAudioCodec(*options.AudioCodec)
+	}
+	if options.AudioPath != nil {
+		body.SetAudioPath(*options.AudioPath)
+	}
+	if options.Beatmap != nil {
+		body.SetBeatmap(*options.Beatmap)
+	}
+	if options.Codec != nil {
+		body.SetCodec(*options.Codec)
+	}
+	if options.Crf != nil {
+		body.SetCrf(*options.Crf)
+	}
+	if options.EmbedMetadata != nil {
+		body.SetEmbedMetadata(*options.EmbedMetadata)
+	}
+	if options.EmbedThumbnail != nil {
+		body.SetEmbedThumbnail(*options.EmbedThumbnail)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.FfmpegPath != nil {
+		body.SetFfmpegPath(*options.FfmpegPath)
+	}
+	if options.FfprobePath != nil {
+		body.SetFfprobePath(*options.FfprobePath)
+	}
+	if options.Format != nil {
+		body.SetFormat(*options.Format)
+	}
+	if options.Fps != nil {
+		body.SetFps(*options.Fps)
+	}
+	if options.Gameplay != nil {
+		body.SetGameplay(*options.Gameplay)
+	}
+	if options.Hitobjects != nil {
+		body.SetHitobjects(*options.Hitobjects)
+	}
+	if options.Hitsounds != nil {
+		body.SetHitsounds(*options.Hitsounds)
+	}
+	if options.JpegQuality != nil {
+		body.SetJpegQuality(*options.JpegQuality)
+	}
+	if options.MapsetPath != nil {
+		body.SetMapsetPath(*options.MapsetPath)
+	}
+	if options.OutputDir != nil {
+		body.SetOutputDir(*options.OutputDir)
+	}
+	if options.PixelFormat != nil {
+		body.SetPixelFormat(*options.PixelFormat)
+	}
+	if options.Preset != nil {
+		body.SetPreset(*options.Preset)
+	}
+	if options.ReplayPath != nil {
+		body.SetReplayPath(*options.ReplayPath)
+	}
+	if options.ResolutionX != nil {
+		body.SetResolutionX(*options.ResolutionX)
+	}
+	if options.ResolutionY != nil {
+		body.SetResolutionY(*options.ResolutionY)
+	}
+	if options.SkinHitsounds != nil {
+		body.SetSkinHitsounds(*options.SkinHitsounds)
+	}
+	if options.SkinPath != nil {
+		body.SetSkinPath(*options.SkinPath)
+	}
+	if options.Start != nil {
+		body.SetStart(*options.Start)
+	}
+	if options.StoryboardDim != nil {
+		body.SetStoryboardDim(*options.StoryboardDim)
+	}
+	if options.ThumbnailPath != nil {
+		body.SetThumbnailPath(*options.ThumbnailPath)
+	}
+	if options.ThumbnailTime != nil {
+		body.SetThumbnailTime(*options.ThumbnailTime)
+	}
+	if options.VideoBitrate != nil {
+		body.SetVideoBitrate(*options.VideoBitrate)
+	}
+	return c.api().ExportStoryboardGIF(ctx).StoryboardVideoRequest(*body).Execute()
+}
+
+// ExportStoryboardVideo: Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
 //
 // ctx: The request context.
 // options: A storyboard-to-video export request.
@@ -58,11 +266,20 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	if options.AudioPath != nil {
 		body.SetAudioPath(*options.AudioPath)
 	}
+	if options.Beatmap != nil {
+		body.SetBeatmap(*options.Beatmap)
+	}
 	if options.Codec != nil {
 		body.SetCodec(*options.Codec)
 	}
 	if options.Crf != nil {
 		body.SetCrf(*options.Crf)
+	}
+	if options.EmbedMetadata != nil {
+		body.SetEmbedMetadata(*options.EmbedMetadata)
+	}
+	if options.EmbedThumbnail != nil {
+		body.SetEmbedThumbnail(*options.EmbedThumbnail)
 	}
 	if options.End != nil {
 		body.SetEnd(*options.End)
@@ -73,8 +290,29 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	if options.FfprobePath != nil {
 		body.SetFfprobePath(*options.FfprobePath)
 	}
+	if options.Format != nil {
+		body.SetFormat(*options.Format)
+	}
 	if options.Fps != nil {
 		body.SetFps(*options.Fps)
+	}
+	if options.Gameplay != nil {
+		body.SetGameplay(*options.Gameplay)
+	}
+	if options.Hitobjects != nil {
+		body.SetHitobjects(*options.Hitobjects)
+	}
+	if options.Hitsounds != nil {
+		body.SetHitsounds(*options.Hitsounds)
+	}
+	if options.JpegQuality != nil {
+		body.SetJpegQuality(*options.JpegQuality)
+	}
+	if options.MapsetPath != nil {
+		body.SetMapsetPath(*options.MapsetPath)
+	}
+	if options.OutputDir != nil {
+		body.SetOutputDir(*options.OutputDir)
 	}
 	if options.PixelFormat != nil {
 		body.SetPixelFormat(*options.PixelFormat)
@@ -82,14 +320,32 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	if options.Preset != nil {
 		body.SetPreset(*options.Preset)
 	}
+	if options.ReplayPath != nil {
+		body.SetReplayPath(*options.ReplayPath)
+	}
 	if options.ResolutionX != nil {
 		body.SetResolutionX(*options.ResolutionX)
 	}
 	if options.ResolutionY != nil {
 		body.SetResolutionY(*options.ResolutionY)
 	}
+	if options.SkinHitsounds != nil {
+		body.SetSkinHitsounds(*options.SkinHitsounds)
+	}
+	if options.SkinPath != nil {
+		body.SetSkinPath(*options.SkinPath)
+	}
 	if options.Start != nil {
 		body.SetStart(*options.Start)
+	}
+	if options.StoryboardDim != nil {
+		body.SetStoryboardDim(*options.StoryboardDim)
+	}
+	if options.ThumbnailPath != nil {
+		body.SetThumbnailPath(*options.ThumbnailPath)
+	}
+	if options.ThumbnailTime != nil {
+		body.SetThumbnailTime(*options.ThumbnailTime)
 	}
 	if options.VideoBitrate != nil {
 		body.SetVideoBitrate(*options.VideoBitrate)

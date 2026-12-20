@@ -54,7 +54,9 @@ from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.storyboard.fade_sampling import FadeSampling
 from osbtk.models.core.filesystem_context import FilesystemContext
 from osbtk.models.keyframe.flatten_mode import FlattenMode
+from osbtk.models.media.frame_image_format import FrameImageFormat
 from osbtk.models.diagnostics.frame_stats_options import FrameStatsOptions
+from osbtk.models.media.gameplay_options import GameplayOptions
 from osbtk.models.storyboard.generate_filter import GenerateFilter
 from osbtk.models.storyboard.generate_options import GenerateOptions
 from osbtk.models.text.glyph_atlas import GlyphAtlas
@@ -322,10 +324,16 @@ class BeatmapCreateOptions:
     approachRate: Optional[float] = None
     # The map artist.
     artist: Optional[str] = None
+    # The map artist in its original script.
+    artistUnicode: Optional[str] = None
     # The audio filename.
     audioFilename: Optional[str] = None
+    # `[General]` `AudioLeadIn` in milliseconds.
+    audioLeadIn: Optional[float] = None
     # The mapset background filename.
     backgroundPath: Optional[str] = None
+    # The beatmap set id.
+    beatmapSetId: Optional[int] = None
     # Editor bookmark timestamps.
     bookmarks: Optional[List[float]] = None
     # Break intervals.
@@ -348,16 +356,24 @@ class BeatmapCreateOptions:
     mode: Optional[int] = None
     # Overall difficulty.
     overallDifficulty: Optional[float] = None
+    # `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+    previewTime: Optional[float] = None
     # Slider velocity multiplier.
     sliderMultiplier: Optional[float] = None
     # Slider tick rate.
     sliderTickRate: Optional[float] = None
+    # The map's source.
+    source: Optional[str] = None
     # Stack leniency.
     stackLeniency: Optional[float] = None
+    # The map's tags.
+    tags: Optional[str] = None
     # Timing points.
     timingPoints: Optional[List[ControlPoint]] = None
     # The map title.
     title: Optional[str] = None
+    # The map title in its original script.
+    titleUnicode: Optional[str] = None
     # The difficulty name.
     version: Optional[str] = None
 
@@ -5273,7 +5289,8 @@ class StoryboardVideoOptions:
     text: str
     # The directory textures are resolved against.
     resourceDir: str
-    # The output video path.
+    # The output path: the video/GIF file, or the output directory for
+    # exported frames.
     output: str
     # The output width in pixels.
     width: int
@@ -5285,6 +5302,9 @@ class StoryboardVideoOptions:
     audioCodec: Optional[AudioCodec] = None
     # An optional audio track to mux.
     audioPath: Optional[str] = None
+    # An optional beatmap model: its audio timeline, metadata, background,
+    # hit objects and replay timing are used for the export.
+    beatmap: Optional[Beatmap] = None
     # The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
     # The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
     # `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
@@ -5293,6 +5313,12 @@ class StoryboardVideoOptions:
     # The constant-rate-factor quality (`0`-`51`; lower is better). In the
     # browser it is the encoder's quantizer.
     crf: Optional[int] = None
+    # Embed the beatmap metadata as video metadata (default when a beatmap is
+    # given).
+    embedMetadata: Optional[bool] = None
+    # Embed a thumbnail in the video (default when a beatmap or thumbnail is
+    # available).
+    embedThumbnail: Optional[bool] = None
     # The end time in seconds (default: the last command's end time, even past the soundtrack).
     end: Optional[float] = None
     # The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
@@ -5300,18 +5326,54 @@ class StoryboardVideoOptions:
     # The `ffprobe` executable for this call (default: `Media.setTools`, then next to
     # `ffmpeg`, then `PATH`).
     ffprobePath: Optional[str] = None
+    # The image format for `Media.exportStoryboardFrames` (default PNG).
+    format: Optional[FrameImageFormat] = None
     # The frame rate (default `60`).
     fps: Optional[float] = None
+    # Gameplay rendering options and per-element visibility toggles.
+    gameplay: Optional[GameplayOptions] = None
+    # Draw the beatmap's osu! hit objects (default when a beatmap is given).
+    hitobjects: Optional[bool] = None
+    # Enable gameplay hitsounds mixed into the soundtrack (default: enabled
+    # when a beatmap is supplied). Samples come from `mapsetPath` when given,
+    # otherwise from the skin.
+    hitsounds: Optional[bool] = None
+    # The JPEG quality for exported frames (`1`-`100`, default `90`).
+    jpegQuality: Optional[int] = None
+    # The mapset folder (or `.osz` archive / `.osu` file) used to load
+    # beatmap hitsound samples and default audio/background assets.
+    mapsetPath: Optional[str] = None
+    # The output directory for `Media.exportStoryboardFrames` (overrides
+    # `output` when set).
+    outputDir: Optional[str] = None
     # The output pixel format (default `yuv420p`).
     pixelFormat: Optional[PixelFormat] = None
     # The encoder speed/size trade-off (ffmpeg `-preset`; native only).
     preset: Optional[VideoPreset] = None
+    # An `.osr` replay file whose cursor is rendered over the gameplay.
+    replayPath: Optional[str] = None
     # The storyboard playfield width (default `640`).
     resolutionX: Optional[float] = None
     # The storyboard playfield height (default `480`).
     resolutionY: Optional[float] = None
-    # The start time in seconds (default: the first command's start time, clamped to `0`).
+    # Use the skin's hitsound samples instead of samples from `mapsetPath`
+    # (default `false`).
+    skinHitsounds: Optional[bool] = None
+    # A skin folder path or `.osk` archive used to draw hit objects and
+    # resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+    skinPath: Optional[str] = None
+    # The start time in seconds (default: the beatmap audio timeline's start,
+    # usually `0`; an explicit negative pre-roll starts at the storyboard's
+    # first command).
     start: Optional[float] = None
+    # How much to darken the storyboard under the gameplay (`0` = none, `1` =
+    # fully black); values above `1` are treated as percentages.
+    storyboardDim: Optional[float] = None
+    # An explicit thumbnail image path (default: the beatmap background, or a
+    # frame at `PreviewTime + 5s` when available).
+    thumbnailPath: Optional[str] = None
+    # The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
+    thumbnailTime: Optional[float] = None
     # The video bitrate in kbit/s (unset: quality-based, from `crf`).
     videoBitrate: Optional[int] = None
 

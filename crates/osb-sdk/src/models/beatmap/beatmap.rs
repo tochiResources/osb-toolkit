@@ -20,9 +20,15 @@ pub struct Beatmap {
     /// The map artist.
     #[serde(rename = "artist")]
     pub artist: String,
+    /// The map artist in its original script.
+    #[serde(rename = "artistUnicode", skip_serializing_if = "Option::is_none")]
+    pub artist_unicode: Option<String>,
     /// The audio filename referenced by the map.
     #[serde(rename = "audioFilename")]
     pub audio_filename: String,
+    /// `[General]` `AudioLeadIn` in milliseconds.
+    #[serde(rename = "audioLeadIn", skip_serializing_if = "Option::is_none")]
+    pub audio_lead_in: Option<f64>,
     /// The map's background filename from `[Events]`, if any.
     #[serde(
         rename = "backgroundPath",
@@ -31,6 +37,9 @@ pub struct Beatmap {
         skip_serializing_if = "Option::is_none"
     )]
     pub background_path: Option<Option<String>>,
+    /// The beatmap set id from `[Metadata]`.
+    #[serde(rename = "beatmapSetId", skip_serializing_if = "Option::is_none")]
+    pub beatmap_set_id: Option<i64>,
     /// Editor bookmark timestamps in milliseconds.
     #[serde(rename = "bookmarks")]
     pub bookmarks: Vec<f64>,
@@ -64,21 +73,33 @@ pub struct Beatmap {
     /// Overall difficulty.
     #[serde(rename = "overallDifficulty")]
     pub overall_difficulty: f64,
+    /// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+    #[serde(rename = "previewTime", skip_serializing_if = "Option::is_none")]
+    pub preview_time: Option<f64>,
     /// Slider velocity multiplier.
     #[serde(rename = "sliderMultiplier")]
     pub slider_multiplier: f64,
     /// Slider tick rate.
     #[serde(rename = "sliderTickRate")]
     pub slider_tick_rate: f64,
+    /// The map's source.
+    #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
     /// Stack leniency.
     #[serde(rename = "stackLeniency")]
     pub stack_leniency: f64,
+    /// The map's tags.
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<String>,
     /// The map's control points.
     #[serde(rename = "timingPoints")]
     pub timing_points: Vec<models::ControlPoint>,
     /// The map title.
     #[serde(rename = "title")]
     pub title: String,
+    /// The map title in its original script.
+    #[serde(rename = "titleUnicode", skip_serializing_if = "Option::is_none")]
+    pub title_unicode: Option<String>,
     /// The difficulty name.
     #[serde(rename = "version")]
     pub version: String,
@@ -111,8 +132,11 @@ impl Beatmap {
         Beatmap {
             approach_rate,
             artist,
+            artist_unicode: None,
             audio_filename,
+            audio_lead_in: None,
             background_path: None,
+            beatmap_set_id: None,
             bookmarks,
             breaks,
             circle_size,
@@ -124,11 +148,15 @@ impl Beatmap {
             id,
             mode,
             overall_difficulty,
+            preview_time: None,
             slider_multiplier,
             slider_tick_rate,
+            source: None,
             stack_leniency,
+            tags: None,
             timing_points,
             title,
+            title_unicode: None,
             version,
         }
     }

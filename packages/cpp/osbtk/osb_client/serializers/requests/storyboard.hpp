@@ -67,8 +67,11 @@ inline std::string request_json(const BeatmapCreateOptions& value) {
     };
     if (value.approach_rate) add("approachRate", sdk::detail::number(*value.approach_rate));
     if (value.artist) add("artist", sdk::detail::quote(*value.artist));
+    if (value.artist_unicode) add("artistUnicode", sdk::detail::quote(*value.artist_unicode));
     if (value.audio_filename) add("audioFilename", sdk::detail::quote(*value.audio_filename));
+    if (value.audio_lead_in) add("audioLeadIn", sdk::detail::number(*value.audio_lead_in));
     if (value.background_path) add("backgroundPath", sdk::detail::quote(*value.background_path));
+    if (value.beatmap_set_id) add("beatmapSetId", std::to_string(*value.beatmap_set_id));
     if (value.bookmarks) add("bookmarks", json(*value.bookmarks));
     if (value.breaks) add("breaks", json(*value.breaks));
     if (value.circle_size) add("circleSize", sdk::detail::number(*value.circle_size));
@@ -80,11 +83,15 @@ inline std::string request_json(const BeatmapCreateOptions& value) {
     if (value.id) add("id", std::to_string(*value.id));
     if (value.mode) add("mode", std::to_string(*value.mode));
     if (value.overall_difficulty) add("overallDifficulty", sdk::detail::number(*value.overall_difficulty));
+    if (value.preview_time) add("previewTime", sdk::detail::number(*value.preview_time));
     if (value.slider_multiplier) add("sliderMultiplier", sdk::detail::number(*value.slider_multiplier));
     if (value.slider_tick_rate) add("sliderTickRate", sdk::detail::number(*value.slider_tick_rate));
+    if (value.source) add("source", sdk::detail::quote(*value.source));
     if (value.stack_leniency) add("stackLeniency", sdk::detail::number(*value.stack_leniency));
+    if (value.tags) add("tags", sdk::detail::quote(*value.tags));
     if (value.timing_points) add("timingPoints", json(*value.timing_points));
     if (value.title) add("title", sdk::detail::quote(*value.title));
+    if (value.title_unicode) add("titleUnicode", sdk::detail::quote(*value.title_unicode));
     if (value.version) add("version", sdk::detail::quote(*value.version));
     body += "}";
     return body;

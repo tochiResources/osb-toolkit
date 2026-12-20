@@ -86,16 +86,28 @@ struct StoryboardVideoOptions {
     std::string text = "";
     /// The directory textures are resolved against.
     std::string resource_dir = "";
-    /// The output video path.
+    /// The output path: the video/GIF file, or the output directory for exported frames.
     std::string output = "";
+    /// The output directory for `Media.exportStoryboardFrames` (overrides `output` when set).
+    std::optional<std::string> output_dir;
+    /// The image format for `Media.exportStoryboardFrames` (default PNG).
+    std::optional<std::string> format;
+    /// The JPEG quality for exported frames (`1`-`100`, default `90`).
+    std::optional<int> jpeg_quality;
     /// The audio bitrate in kbit/s (unset: the encoder's default).
     std::optional<int> audio_bitrate;
     /// The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.
     std::optional<sdk::AudioCodec> audio_codec;
     /// An optional audio track to mux.
     std::optional<std::string> audio_path;
+    /// An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
+    std::optional<BeatmapModel> beatmap;
     /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
     std::optional<sdk::VideoCodec> codec;
+    /// Embed the beatmap metadata as video metadata (default when a beatmap is given).
+    std::optional<bool> embed_metadata;
+    /// Embed a thumbnail in the video (default when a beatmap or thumbnail is available).
+    std::optional<bool> embed_thumbnail;
     /// The output width in pixels.
     int width = 0;
     /// The output height in pixels.
@@ -106,7 +118,7 @@ struct StoryboardVideoOptions {
     std::optional<double> resolution_y;
     /// The frame rate (default `60`).
     std::optional<double> fps;
-    /// The start time in seconds (default: the first command's start time, clamped to `0`).
+    /// The start time in seconds (default: the beatmap audio timeline's start, usually `0`; an explicit negative pre-roll starts at the storyboard's first command).
     std::optional<double> start;
     /// The end time in seconds (default: the last command's end time, even past the soundtrack).
     std::optional<double> end;
@@ -122,6 +134,26 @@ struct StoryboardVideoOptions {
     std::optional<int> crf;
     /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
     std::optional<int> video_bitrate;
+    /// Draw the beatmap's osu! hit objects (default when a beatmap is given).
+    std::optional<bool> hitobjects;
+    /// Enable gameplay hitsounds mixed into the soundtrack (default: enabled when a beatmap is supplied). Samples come from `mapsetPath` when given, otherwise from the skin.
+    std::optional<bool> hitsounds;
+    /// Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).
+    std::optional<bool> skin_hitsounds;
+    /// The mapset folder (or `.osz` archive / `.osu` file) used to load beatmap hitsound samples and default audio/background assets.
+    std::optional<std::string> mapset_path;
+    /// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+    std::optional<std::string> skin_path;
+    /// An `.osr` replay file whose cursor is rendered over the gameplay.
+    std::optional<std::string> replay_path;
+    /// How much to darken the storyboard under the gameplay (`0` = none, `1` = fully black); values above `1` are treated as percentages.
+    std::optional<double> storyboard_dim;
+    /// Gameplay rendering options and per-element visibility toggles.
+    std::optional<GameplayOptions> gameplay;
+    /// An explicit thumbnail image path (default: the beatmap background, or a frame at `PreviewTime + 5s` when available).
+    std::optional<std::string> thumbnail_path;
+    /// The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
+    std::optional<double> thumbnail_time;
 };
 
 } // namespace osbtk::osb_client

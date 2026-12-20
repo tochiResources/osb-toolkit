@@ -71,6 +71,46 @@ describe('media video export (Node ffmpeg)', () => {
     }
   });
 
+  it.skipIf(!hasFfmpeg())('exports storyboard GIF and PNG/JPEG frames', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'osbtk-media-frames-')).replaceAll('\\', '/');
+    try {
+      await renderDot(root);
+      const pngDir = join(root, 'png');
+      const png = await client.media.exportStoryboardFrames(OSB, root, pngDir, 32, 24, {
+        fps: 5,
+        end: 0.4,
+        format: 'png',
+      });
+      expect(png.count).toBe(2);
+      expect(png.pattern).toBe('frame_%04d.png');
+      expect(existsSync(join(pngDir, 'frame_0000.png'))).toBe(true);
+      expect(existsSync(join(pngDir, 'frame_0001.png'))).toBe(true);
+
+      const jpgDir = join(root, 'jpg');
+      const jpg = await client.media.exportStoryboardFrames(OSB, root, pngDir, 32, 24, {
+        outputDir: jpgDir,
+        fps: 5,
+        end: 0.4,
+        format: 'jpeg',
+        jpegQuality: 80,
+      });
+      expect(jpg.pattern).toBe('frame_%04d.jpg');
+      expect(existsSync(join(jpgDir, 'frame_0000.jpg'))).toBe(true);
+
+      const gif = join(root, 'out.gif');
+      const info = await client.media.exportStoryboardGIF(OSB, root, gif, 32, 24, {
+        fps: 5,
+        end: 0.4,
+      });
+      expect(info.format).toBe('gif');
+      expect(info.width).toBe(32);
+      expect(info.height).toBe(24);
+      expect(existsSync(gif)).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it('explains a missing ffmpeg path from the request', async () => {
     const error = await failureMessage(
       client.media.exportStoryboardVideo(OSB, tmpdir(), join(tmpdir(), 'missing.mp4'), 64, 48, {

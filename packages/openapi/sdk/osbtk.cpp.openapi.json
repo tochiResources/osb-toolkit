@@ -2261,10 +2261,21 @@
             "description": "The map artist.",
             "type": "string"
           },
+          "artistUnicode": {
+            "description": "The map artist in its original script.",
+            "type": "string",
+            "x-osbtk-sdk-name": "artist_unicode"
+          },
           "audioFilename": {
             "description": "The audio filename referenced by the map.",
             "type": "string",
             "x-osbtk-sdk-name": "audio_filename"
+          },
+          "audioLeadIn": {
+            "description": "`[General]` `AudioLeadIn` in milliseconds.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "audio_lead_in"
           },
           "backgroundPath": {
             "description": "The map's background filename from `[Events]`, if any.",
@@ -2273,6 +2284,12 @@
               "null"
             ],
             "x-osbtk-sdk-name": "background_path"
+          },
+          "beatmapSetId": {
+            "description": "The beatmap set id from `[Metadata]`.",
+            "format": "int64",
+            "type": "integer",
+            "x-osbtk-sdk-name": "beatmap_set_id"
           },
           "bookmarks": {
             "description": "Editor bookmark timestamps in milliseconds.",
@@ -2345,6 +2362,12 @@
             "type": "number",
             "x-osbtk-sdk-name": "overall_difficulty"
           },
+          "previewTime": {
+            "description": "`[General]` `PreviewTime` in milliseconds (`-1` when unset).",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "preview_time"
+          },
           "sliderMultiplier": {
             "description": "Slider velocity multiplier.",
             "format": "double",
@@ -2357,11 +2380,19 @@
             "type": "number",
             "x-osbtk-sdk-name": "slider_tick_rate"
           },
+          "source": {
+            "description": "The map's source.",
+            "type": "string"
+          },
           "stackLeniency": {
             "description": "Stack leniency.",
             "format": "double",
             "type": "number",
             "x-osbtk-sdk-name": "stack_leniency"
+          },
+          "tags": {
+            "description": "The map's tags.",
+            "type": "string"
           },
           "timingPoints": {
             "description": "The map's control points.",
@@ -2374,6 +2405,11 @@
           "title": {
             "description": "The map title.",
             "type": "string"
+          },
+          "titleUnicode": {
+            "description": "The map title in its original script.",
+            "type": "string",
+            "x-osbtk-sdk-name": "title_unicode"
           },
           "version": {
             "description": "The difficulty name.",
@@ -2493,10 +2529,21 @@
             "description": "The map artist.",
             "type": "string"
           },
+          "artistUnicode": {
+            "description": "The map artist in its original script.",
+            "type": "string",
+            "x-osbtk-sdk-name": "artist_unicode"
+          },
           "audioFilename": {
             "description": "The audio filename.",
             "type": "string",
             "x-osbtk-sdk-name": "audio_filename"
+          },
+          "audioLeadIn": {
+            "description": "`[General]` `AudioLeadIn` in milliseconds.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "audio_lead_in"
           },
           "backgroundPath": {
             "description": "The mapset background filename.",
@@ -2505,6 +2552,12 @@
               "null"
             ],
             "x-osbtk-sdk-name": "background_path"
+          },
+          "beatmapSetId": {
+            "description": "The beatmap set id.",
+            "format": "int64",
+            "type": "integer",
+            "x-osbtk-sdk-name": "beatmap_set_id"
           },
           "bookmarks": {
             "description": "Editor bookmark timestamps.",
@@ -2577,6 +2630,12 @@
             "type": "number",
             "x-osbtk-sdk-name": "overall_difficulty"
           },
+          "previewTime": {
+            "description": "`[General]` `PreviewTime` in milliseconds (`-1` when unset).",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "preview_time"
+          },
           "sliderMultiplier": {
             "description": "Slider velocity multiplier.",
             "format": "double",
@@ -2589,11 +2648,19 @@
             "type": "number",
             "x-osbtk-sdk-name": "slider_tick_rate"
           },
+          "source": {
+            "description": "The map's source.",
+            "type": "string"
+          },
           "stackLeniency": {
             "description": "Stack leniency.",
             "format": "double",
             "type": "number",
             "x-osbtk-sdk-name": "stack_leniency"
+          },
+          "tags": {
+            "description": "The map's tags.",
+            "type": "string"
           },
           "timingPoints": {
             "description": "Timing points.",
@@ -2606,6 +2673,11 @@
           "title": {
             "description": "The map title.",
             "type": "string"
+          },
+          "titleUnicode": {
+            "description": "The map title in its original script.",
+            "type": "string",
+            "x-osbtk-sdk-name": "title_unicode"
           },
           "version": {
             "description": "The difficulty name.",
@@ -8380,6 +8452,14 @@
         ],
         "type": "string"
       },
+      "FrameImageFormat": {
+        "description": "The image format for exported storyboard frames.",
+        "enum": [
+          "png",
+          "jpeg"
+        ],
+        "type": "string"
+      },
       "FrameIndexResult": {
         "description": "An animation frame query result.",
         "properties": {
@@ -8614,6 +8694,238 @@
           "report",
           "diagnostics"
         ],
+        "type": "object"
+      },
+      "GameplayElementToggles": {
+        "description": "Visibility toggles for the individual osu! gameplay elements.",
+        "properties": {
+          "approachCircle": {
+            "default": true,
+            "description": "Draw approach circles.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "approach_circle"
+          },
+          "comboNumbers": {
+            "default": true,
+            "description": "Draw combo numbers.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "combo_numbers"
+          },
+          "cursor": {
+            "default": true,
+            "description": "Draw the replay cursor.",
+            "type": "boolean"
+          },
+          "cursorTrail": {
+            "default": true,
+            "description": "Draw the replay cursor trail.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "cursor_trail"
+          },
+          "hitcircle": {
+            "default": true,
+            "description": "Draw hit circles.",
+            "type": "boolean"
+          },
+          "hitcircleOverlay": {
+            "default": true,
+            "description": "Draw the hit-circle overlay.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "hitcircle_overlay"
+          },
+          "sliderBall": {
+            "default": true,
+            "description": "Draw slider balls.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "slider_ball"
+          },
+          "sliderBody": {
+            "default": true,
+            "description": "Draw slider bodies.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "slider_body"
+          },
+          "sliderFollowCircle": {
+            "default": true,
+            "description": "Draw slider follow circles.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "slider_follow_circle"
+          },
+          "sliderReverseArrow": {
+            "default": true,
+            "description": "Draw slider reverse arrows.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "slider_reverse_arrow"
+          },
+          "sliderTicks": {
+            "default": true,
+            "description": "Draw slider ticks.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "slider_ticks"
+          },
+          "spinnerBackground": {
+            "default": true,
+            "description": "Draw the legacy spinner background.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "spinner_background"
+          },
+          "spinnerCircle": {
+            "default": true,
+            "description": "Draw spinner circles and discs.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "spinner_circle"
+          },
+          "spinnerMetre": {
+            "default": true,
+            "description": "Draw the spinner metre.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "spinner_metre"
+          }
+        },
+        "type": "object"
+      },
+      "GameplayOptions": {
+        "description": "Options for rendering the beatmap's osu! hit objects and replay over a video.",
+        "properties": {
+          "approachCircle": {
+            "default": true,
+            "description": "Whether to draw approach circles.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "approach_circle"
+          },
+          "audioOffset": {
+            "default": 0,
+            "description": "Additional audio/timing offset in milliseconds applied to all hit objects.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "audio_offset"
+          },
+          "comboNumbers": {
+            "default": true,
+            "description": "Whether to draw combo numbers.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "combo_numbers"
+          },
+          "cursor": {
+            "default": true,
+            "description": "Whether to draw the replay cursor.",
+            "type": "boolean"
+          },
+          "cursorTrail": {
+            "default": true,
+            "description": "Whether to draw the replay cursor trail.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "cursor_trail"
+          },
+          "elements": {
+            "$ref": "#/components/schemas/GameplayElementToggles",
+            "default": {
+              "approachCircle": true,
+              "comboNumbers": true,
+              "cursor": true,
+              "cursorTrail": true,
+              "hitcircle": true,
+              "hitcircleOverlay": true,
+              "sliderBall": true,
+              "sliderBody": true,
+              "sliderFollowCircle": true,
+              "sliderReverseArrow": true,
+              "sliderTicks": true,
+              "spinnerBackground": true,
+              "spinnerCircle": true,
+              "spinnerMetre": true
+            },
+            "description": "Per-element visibility toggles."
+          },
+          "hitcircle": {
+            "default": true,
+            "description": "Whether to draw hit circles.",
+            "type": "boolean"
+          },
+          "hitcircleOverlay": {
+            "default": true,
+            "description": "Whether to draw the hit-circle overlay.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "hitcircle_overlay"
+          },
+          "layer": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbLayer",
+                "description": "The storyboard layer the gameplay is drawn on (default `Foreground`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The storyboard layer the gameplay is drawn on (default `Foreground`)."
+          },
+          "scale": {
+            "default": 1,
+            "description": "Global hit-object scale multiplier (default `1`).",
+            "format": "double",
+            "type": "number"
+          },
+          "sliderBall": {
+            "default": true,
+            "description": "Whether to draw slider balls.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "slider_ball"
+          },
+          "sliderBody": {
+            "default": true,
+            "description": "Whether to draw slider bodies.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "slider_body"
+          },
+          "sliderFollowCircle": {
+            "default": true,
+            "description": "Whether to draw slider follow circles.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "slider_follow_circle"
+          },
+          "sliderReverseArrow": {
+            "default": true,
+            "description": "Whether to draw slider reverse arrows.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "slider_reverse_arrow"
+          },
+          "sliderTicks": {
+            "default": true,
+            "description": "Whether to draw slider ticks.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "slider_ticks"
+          },
+          "spinnerBackground": {
+            "default": true,
+            "description": "Whether to draw the spinner background.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "spinner_background"
+          },
+          "spinnerCircle": {
+            "default": true,
+            "description": "Whether to draw spinner circles and discs.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "spinner_circle"
+          },
+          "spinnerMetre": {
+            "default": true,
+            "description": "Whether to draw the spinner metre.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "spinner_metre"
+          },
+          "storyboardDim": {
+            "default": null,
+            "description": "Darken the storyboard by this amount (`0` = none, `1` = fully black).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "storyboard_dim"
+          }
+        },
         "type": "object"
       },
       "GenerateFilter": {
@@ -27911,6 +28223,18 @@
             ],
             "x-osbtk-sdk-name": "audio_path"
           },
+          "beatmap": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Beatmap",
+                "description": "An optional beatmap model: its audio timeline, metadata, background,\nhit objects and replay timing are used for the export."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "An optional beatmap model: its audio timeline, metadata, background,\nhit objects and replay timing are used for the export."
+          },
           "codec": {
             "oneOf": [
               {
@@ -27931,6 +28255,22 @@
               "integer",
               "null"
             ]
+          },
+          "embedMetadata": {
+            "description": "Embed the beatmap metadata as video metadata (default when a beatmap is\ngiven).",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "embed_metadata"
+          },
+          "embedThumbnail": {
+            "description": "Embed a thumbnail in the video (default when a beatmap or thumbnail is\navailable).",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "embed_thumbnail"
           },
           "end": {
             "description": "The end time in seconds (default: the last command's end time, even past the soundtrack).",
@@ -27956,6 +28296,18 @@
             ],
             "x-osbtk-sdk-name": "ffprobe_path"
           },
+          "format": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FrameImageFormat",
+                "description": "The image format for `Media.exportStoryboardFrames` (default PNG)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The image format for `Media.exportStoryboardFrames` (default PNG)."
+          },
           "fps": {
             "description": "The frame rate (default `60`).",
             "format": "double",
@@ -27964,15 +28316,67 @@
               "null"
             ]
           },
+          "gameplay": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GameplayOptions",
+                "description": "Gameplay rendering options and per-element visibility toggles."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Gameplay rendering options and per-element visibility toggles."
+          },
           "height": {
             "description": "The output height in pixels.",
             "format": "int32",
             "minimum": 0,
             "type": "integer"
           },
+          "hitobjects": {
+            "description": "Draw the beatmap's osu! hit objects (default when a beatmap is given).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hitsounds": {
+            "description": "Enable gameplay hitsounds mixed into the soundtrack (default: enabled\nwhen a beatmap is supplied). Samples come from `mapsetPath` when given,\notherwise from the skin.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "jpegQuality": {
+            "description": "The JPEG quality for exported frames (`1`-`100`, default `90`).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "jpeg_quality"
+          },
+          "mapsetPath": {
+            "description": "The mapset folder (or `.osz` archive / `.osu` file) used to load\nbeatmap hitsound samples and default audio/background assets.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "mapset_path"
+          },
           "output": {
-            "description": "The output video path.",
+            "description": "The output path: the video/GIF file, or the output directory for\nexported frames.",
             "type": "string"
+          },
+          "outputDir": {
+            "description": "The output directory for `Media.exportStoryboardFrames` (overrides\n`output` when set).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "output_dir"
           },
           "pixelFormat": {
             "oneOf": [
@@ -27999,6 +28403,14 @@
             ],
             "description": "The encoder speed/size trade-off (ffmpeg `-preset`; native only)."
           },
+          "replayPath": {
+            "description": "An `.osr` replay file whose cursor is rendered over the gameplay.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "replay_path"
+          },
           "resolutionX": {
             "description": "The storyboard playfield width (default `640`).",
             "format": "double",
@@ -28022,17 +28434,59 @@
             "type": "string",
             "x-osbtk-sdk-name": "resource_dir"
           },
+          "skinHitsounds": {
+            "description": "Use the skin's hitsound samples instead of samples from `mapsetPath`\n(default `false`).",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "skin_hitsounds"
+          },
+          "skinPath": {
+            "description": "A skin folder path or `.osk` archive used to draw hit objects and\nresolve skin hitsounds (default: the bundled Crystler -reloaded- skin).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "skin_path"
+          },
           "start": {
-            "description": "The start time in seconds (default: the first command's start time, clamped to `0`).",
+            "description": "The start time in seconds (default: the beatmap audio timeline's start,\nusually `0`; an explicit negative pre-roll starts at the storyboard's\nfirst command).",
             "format": "double",
             "type": [
               "number",
               "null"
             ]
           },
+          "storyboardDim": {
+            "description": "How much to darken the storyboard under the gameplay (`0` = none, `1` =\nfully black); values above `1` are treated as percentages.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "storyboard_dim"
+          },
           "text": {
             "description": "The `.osb` storyboard text.",
             "type": "string"
+          },
+          "thumbnailPath": {
+            "description": "An explicit thumbnail image path (default: the beatmap background, or a\nframe at `PreviewTime + 5s` when available).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "thumbnail_path"
+          },
+          "thumbnailTime": {
+            "description": "The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "thumbnail_time"
           },
           "videoBitrate": {
             "description": "The video bitrate in kbit/s (unset: quality-based, from `crf`).",
@@ -52832,9 +53286,301 @@
         }
       }
     },
+    "/bridge/Media.exportStoryboardFrames": {
+      "post": {
+        "description": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.",
+        "operationId": "Media.exportStoryboardFrames",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoryboardVideoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FrameResult"
+                }
+              }
+            },
+            "description": "The exported frame count, directory and filename pattern"
+          }
+        },
+        "tags": [
+          "Media"
+        ],
+        "summary": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.",
+        "x-osbtk-sdk-method": {
+          "class": "Media",
+          "method": "export_storyboard_frames",
+          "static": true,
+          "runtime": false,
+          "options": "StoryboardVideoOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "text",
+                  "fields": [
+                    "text"
+                  ]
+                },
+                {
+                  "name": "resource_dir",
+                  "fields": [
+                    "resourceDir"
+                  ]
+                },
+                {
+                  "name": "output",
+                  "fields": [
+                    "output"
+                  ]
+                },
+                {
+                  "name": "width",
+                  "fields": [
+                    "width"
+                  ]
+                },
+                {
+                  "name": "height",
+                  "fields": [
+                    "height"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "text",
+                  "fields": [
+                    "text"
+                  ]
+                },
+                {
+                  "name": "resource_dir",
+                  "fields": [
+                    "resourceDir"
+                  ]
+                },
+                {
+                  "name": "output",
+                  "fields": [
+                    "output"
+                  ]
+                },
+                {
+                  "name": "width",
+                  "fields": [
+                    "width"
+                  ]
+                },
+                {
+                  "name": "height",
+                  "fields": [
+                    "height"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Options (positional values take precedence)",
+                "fields": [
+                  "audioBitrate",
+                  "audioCodec",
+                  "audioPath",
+                  "beatmap",
+                  "codec",
+                  "crf",
+                  "embedMetadata",
+                  "embedThumbnail",
+                  "end",
+                  "ffmpegPath",
+                  "ffprobePath",
+                  "format",
+                  "fps",
+                  "gameplay",
+                  "hitobjects",
+                  "hitsounds",
+                  "jpegQuality",
+                  "mapsetPath",
+                  "outputDir",
+                  "pixelFormat",
+                  "preset",
+                  "replayPath",
+                  "resolutionX",
+                  "resolutionY",
+                  "skinHitsounds",
+                  "skinPath",
+                  "start",
+                  "storyboardDim",
+                  "thumbnailPath",
+                  "thumbnailTime",
+                  "videoBitrate"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Media.exportStoryboardGIF": {
+      "post": {
+        "description": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.",
+        "operationId": "Media.exportStoryboardGIF",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoryboardVideoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaInfo"
+                }
+              }
+            },
+            "description": "The exported GIF's metadata"
+          }
+        },
+        "tags": [
+          "Media"
+        ],
+        "summary": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.",
+        "x-osbtk-sdk-method": {
+          "class": "Media",
+          "method": "export_storyboard_gif",
+          "static": true,
+          "runtime": false,
+          "options": "StoryboardVideoOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "text",
+                  "fields": [
+                    "text"
+                  ]
+                },
+                {
+                  "name": "resource_dir",
+                  "fields": [
+                    "resourceDir"
+                  ]
+                },
+                {
+                  "name": "output",
+                  "fields": [
+                    "output"
+                  ]
+                },
+                {
+                  "name": "width",
+                  "fields": [
+                    "width"
+                  ]
+                },
+                {
+                  "name": "height",
+                  "fields": [
+                    "height"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "text",
+                  "fields": [
+                    "text"
+                  ]
+                },
+                {
+                  "name": "resource_dir",
+                  "fields": [
+                    "resourceDir"
+                  ]
+                },
+                {
+                  "name": "output",
+                  "fields": [
+                    "output"
+                  ]
+                },
+                {
+                  "name": "width",
+                  "fields": [
+                    "width"
+                  ]
+                },
+                {
+                  "name": "height",
+                  "fields": [
+                    "height"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Options (positional values take precedence)",
+                "fields": [
+                  "audioBitrate",
+                  "audioCodec",
+                  "audioPath",
+                  "beatmap",
+                  "codec",
+                  "crf",
+                  "embedMetadata",
+                  "embedThumbnail",
+                  "end",
+                  "ffmpegPath",
+                  "ffprobePath",
+                  "format",
+                  "fps",
+                  "gameplay",
+                  "hitobjects",
+                  "hitsounds",
+                  "jpegQuality",
+                  "mapsetPath",
+                  "outputDir",
+                  "pixelFormat",
+                  "preset",
+                  "replayPath",
+                  "resolutionX",
+                  "resolutionY",
+                  "skinHitsounds",
+                  "skinPath",
+                  "start",
+                  "storyboardDim",
+                  "thumbnailPath",
+                  "thumbnailTime",
+                  "videoBitrate"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
     "/bridge/Media.exportStoryboardVideo": {
       "post": {
-        "description": "Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).",
+        "description": "Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).",
         "operationId": "Media.exportStoryboardVideo",
         "requestBody": {
           "content": {
@@ -52861,7 +53607,7 @@
         "tags": [
           "Media"
         ],
-        "summary": "Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).",
+        "summary": "Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).",
         "x-osbtk-sdk-method": {
           "class": "Media",
           "method": "export_storyboard_video",
@@ -52943,17 +53689,33 @@
                   "audioBitrate",
                   "audioCodec",
                   "audioPath",
+                  "beatmap",
                   "codec",
                   "crf",
+                  "embedMetadata",
+                  "embedThumbnail",
                   "end",
                   "ffmpegPath",
                   "ffprobePath",
+                  "format",
                   "fps",
+                  "gameplay",
+                  "hitobjects",
+                  "hitsounds",
+                  "jpegQuality",
+                  "mapsetPath",
+                  "outputDir",
                   "pixelFormat",
                   "preset",
+                  "replayPath",
                   "resolutionX",
                   "resolutionY",
+                  "skinHitsounds",
+                  "skinPath",
                   "start",
+                  "storyboardDim",
+                  "thumbnailPath",
+                  "thumbnailTime",
                   "videoBitrate"
                 ]
               }
@@ -66756,8 +67518,11 @@
                 "type": "Options (positional values take precedence)",
                 "fields": [
                   "artist",
+                  "artistUnicode",
                   "audioFilename",
+                  "audioLeadIn",
                   "backgroundPath",
+                  "beatmapSetId",
                   "bookmarks",
                   "breaks",
                   "circleSize",
@@ -66769,11 +67534,15 @@
                   "id",
                   "mode",
                   "overallDifficulty",
+                  "previewTime",
                   "sliderMultiplier",
                   "sliderTickRate",
+                  "source",
                   "stackLeniency",
+                  "tags",
                   "timingPoints",
                   "title",
+                  "titleUnicode",
                   "version"
                 ]
               }

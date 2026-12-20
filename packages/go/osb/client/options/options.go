@@ -233,10 +233,16 @@ type BeatmapCreateOptions struct {
 	ApproachRate *float64
 	// The map artist.
 	Artist *string
+	// The map artist in its original script.
+	ArtistUnicode *string
 	// The audio filename.
 	AudioFilename *string
+	// `[General]` `AudioLeadIn` in milliseconds.
+	AudioLeadIn *float64
 	// The mapset background filename.
 	BackgroundPath *string
+	// The beatmap set id.
+	BeatmapSetId *int64
 	// Editor bookmark timestamps.
 	Bookmarks []float64
 	// Break intervals.
@@ -259,16 +265,24 @@ type BeatmapCreateOptions struct {
 	Mode *int32
 	// Overall difficulty.
 	OverallDifficulty *float64
+	// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+	PreviewTime *float64
 	// Slider velocity multiplier.
 	SliderMultiplier *float64
 	// Slider tick rate.
 	SliderTickRate *float64
+	// The map's source.
+	Source *string
 	// Stack leniency.
 	StackLeniency *float64
+	// The map's tags.
+	Tags *string
 	// Timing points.
 	TimingPoints []osb.ControlPoint
 	// The map title.
 	Title *string
+	// The map title in its original script.
+	TitleUnicode *string
 	// The difficulty name.
 	Version *string
 }
@@ -6891,6 +6905,9 @@ type StoryboardVideoOptions struct {
 	AudioCodec *osb.AudioCodec
 	// An optional audio track to mux.
 	AudioPath *string
+	// An optional beatmap model: its audio timeline, metadata, background,
+	// hit objects and replay timing are used for the export.
+	Beatmap *osb.Beatmap
 	// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
 	// The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
 	// `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
@@ -6899,6 +6916,12 @@ type StoryboardVideoOptions struct {
 	// The constant-rate-factor quality (`0`-`51`; lower is better). In the
 	// browser it is the encoder's quantizer.
 	Crf *int32
+	// Embed the beatmap metadata as video metadata (default when a beatmap is
+	// given).
+	EmbedMetadata *bool
+	// Embed a thumbnail in the video (default when a beatmap or thumbnail is
+	// available).
+	EmbedThumbnail *bool
 	// The end time in seconds (default: the last command's end time, even past the soundtrack).
 	End *float64
 	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
@@ -6906,26 +6929,63 @@ type StoryboardVideoOptions struct {
 	// The `ffprobe` executable for this call (default: `Media.setTools`, then next to
 	// `ffmpeg`, then `PATH`).
 	FfprobePath *string
+	// The image format for `Media.exportStoryboardFrames` (default PNG).
+	Format *osb.FrameImageFormat
 	// The frame rate (default `60`).
 	Fps *float64
+	// Gameplay rendering options and per-element visibility toggles.
+	Gameplay *osb.GameplayOptions
 	// The output height in pixels.
 	Height int32
-	// The output video path.
+	// Draw the beatmap's osu! hit objects (default when a beatmap is given).
+	Hitobjects *bool
+	// Enable gameplay hitsounds mixed into the soundtrack (default: enabled
+	// when a beatmap is supplied). Samples come from `mapsetPath` when given,
+	// otherwise from the skin.
+	Hitsounds *bool
+	// The JPEG quality for exported frames (`1`-`100`, default `90`).
+	JpegQuality *int32
+	// The mapset folder (or `.osz` archive / `.osu` file) used to load
+	// beatmap hitsound samples and default audio/background assets.
+	MapsetPath *string
+	// The output path: the video/GIF file, or the output directory for
+	// exported frames.
 	Output string
+	// The output directory for `Media.exportStoryboardFrames` (overrides
+	// `output` when set).
+	OutputDir *string
 	// The output pixel format (default `yuv420p`).
 	PixelFormat *osb.PixelFormat
 	// The encoder speed/size trade-off (ffmpeg `-preset`; native only).
 	Preset *osb.VideoPreset
+	// An `.osr` replay file whose cursor is rendered over the gameplay.
+	ReplayPath *string
 	// The storyboard playfield width (default `640`).
 	ResolutionX *float64
 	// The storyboard playfield height (default `480`).
 	ResolutionY *float64
 	// The directory textures are resolved against.
 	ResourceDir string
-	// The start time in seconds (default: the first command's start time, clamped to `0`).
+	// Use the skin's hitsound samples instead of samples from `mapsetPath`
+	// (default `false`).
+	SkinHitsounds *bool
+	// A skin folder path or `.osk` archive used to draw hit objects and
+	// resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+	SkinPath *string
+	// The start time in seconds (default: the beatmap audio timeline's start,
+	// usually `0`; an explicit negative pre-roll starts at the storyboard's
+	// first command).
 	Start *float64
+	// How much to darken the storyboard under the gameplay (`0` = none, `1` =
+	// fully black); values above `1` are treated as percentages.
+	StoryboardDim *float64
 	// The `.osb` storyboard text.
 	Text string
+	// An explicit thumbnail image path (default: the beatmap background, or a
+	// frame at `PreviewTime + 5s` when available).
+	ThumbnailPath *string
+	// The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
+	ThumbnailTime *float64
 	// The video bitrate in kbit/s (unset: quality-based, from `crf`).
 	VideoBitrate *int32
 	// The output width in pixels.

@@ -7,6 +7,7 @@ import { runGenerator, targets } from '../shared';
 import {
   addGoMathConvenience,
   fixGoCubicBezierConstructor,
+  fixGoObjectDefaults,
   makeGoReadOnlyFieldsReadOnly,
   normalizeGoNames,
   emitGoClient,
@@ -52,6 +53,7 @@ export function generateGo(): void {
     normalizeGoNames(targets.go);
     makeGoReadOnlyFieldsReadOnly(targets.go);
     fixGoCubicBezierConstructor(targets.go);
+    fixGoObjectDefaults(targets.go);
     addGoMathConvenience(targets.go);
     emitGoClient();
     // Format the whole package tree, including the root models/APIs, the

@@ -37,8 +37,11 @@ class Beatmap(BaseModel):
     """ # noqa: E501
     approach_rate: Union[StrictFloat, StrictInt] = Field(description="Approach rate.", alias="approachRate")
     artist: StrictStr = Field(description="The map artist.")
+    artist_unicode: Optional[StrictStr] = Field(default=None, description="The map artist in its original script.", alias="artistUnicode")
     audio_filename: StrictStr = Field(description="The audio filename referenced by the map.", alias="audioFilename")
+    audio_lead_in: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="`[General]` `AudioLeadIn` in milliseconds.", alias="audioLeadIn")
     background_path: Optional[StrictStr] = Field(default=None, description="The map's background filename from `[Events]`, if any.", alias="backgroundPath")
+    beatmap_set_id: Optional[StrictInt] = Field(default=None, description="The beatmap set id from `[Metadata]`.", alias="beatmapSetId")
     bookmarks: List[Union[StrictFloat, StrictInt]] = Field(description="Editor bookmark timestamps in milliseconds.")
     breaks: List[BeatmapBreak] = Field(description="Break intervals from `[Events]`.")
     circle_size: Union[StrictFloat, StrictInt] = Field(description="Circle size.", alias="circleSize")
@@ -50,13 +53,17 @@ class Beatmap(BaseModel):
     id: StrictInt = Field(description="The beatmap id from `[Metadata]`.")
     mode: Annotated[int, Field(strict=True, ge=0)] = Field(description="The ruleset mode (`0` = osu!standard, `1` = taiko, `2` = catch, `3` = mania).")
     overall_difficulty: Union[StrictFloat, StrictInt] = Field(description="Overall difficulty.", alias="overallDifficulty")
+    preview_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="`[General]` `PreviewTime` in milliseconds (`-1` when unset).", alias="previewTime")
     slider_multiplier: Union[StrictFloat, StrictInt] = Field(description="Slider velocity multiplier.", alias="sliderMultiplier")
     slider_tick_rate: Union[StrictFloat, StrictInt] = Field(description="Slider tick rate.", alias="sliderTickRate")
+    source: Optional[StrictStr] = Field(default=None, description="The map's source.")
     stack_leniency: Union[StrictFloat, StrictInt] = Field(description="Stack leniency.", alias="stackLeniency")
+    tags: Optional[StrictStr] = Field(default=None, description="The map's tags.")
     timing_points: List[ControlPoint] = Field(description="The map's control points.", alias="timingPoints")
     title: StrictStr = Field(description="The map title.")
+    title_unicode: Optional[StrictStr] = Field(default=None, description="The map title in its original script.", alias="titleUnicode")
     version: StrictStr = Field(description="The difficulty name.")
-    __properties: ClassVar[List[str]] = ["approachRate", "artist", "audioFilename", "backgroundPath", "bookmarks", "breaks", "circleSize", "comboColors", "creator", "formatVersion", "hitObjects", "hpDrainRate", "id", "mode", "overallDifficulty", "sliderMultiplier", "sliderTickRate", "stackLeniency", "timingPoints", "title", "version"]
+    __properties: ClassVar[List[str]] = ["approachRate", "artist", "artistUnicode", "audioFilename", "audioLeadIn", "backgroundPath", "beatmapSetId", "bookmarks", "breaks", "circleSize", "comboColors", "creator", "formatVersion", "hitObjects", "hpDrainRate", "id", "mode", "overallDifficulty", "previewTime", "sliderMultiplier", "sliderTickRate", "source", "stackLeniency", "tags", "timingPoints", "title", "titleUnicode", "version"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -207,8 +214,11 @@ class Beatmap(BaseModel):
         _obj = cls.model_validate({
             "approachRate": obj.get("approachRate"),
             "artist": obj.get("artist"),
+            "artistUnicode": obj.get("artistUnicode"),
             "audioFilename": obj.get("audioFilename"),
+            "audioLeadIn": obj.get("audioLeadIn"),
             "backgroundPath": obj.get("backgroundPath"),
+            "beatmapSetId": obj.get("beatmapSetId"),
             "bookmarks": obj.get("bookmarks"),
             "breaks": [BeatmapBreak.from_dict(_item) for _item in obj["breaks"]] if obj.get("breaks") is not None else None,
             "circleSize": obj.get("circleSize"),
@@ -220,11 +230,15 @@ class Beatmap(BaseModel):
             "id": obj.get("id"),
             "mode": obj.get("mode"),
             "overallDifficulty": obj.get("overallDifficulty"),
+            "previewTime": obj.get("previewTime"),
             "sliderMultiplier": obj.get("sliderMultiplier"),
             "sliderTickRate": obj.get("sliderTickRate"),
+            "source": obj.get("source"),
             "stackLeniency": obj.get("stackLeniency"),
+            "tags": obj.get("tags"),
             "timingPoints": [ControlPoint.from_dict(_item) for _item in obj["timingPoints"]] if obj.get("timingPoints") is not None else None,
             "title": obj.get("title"),
+            "titleUnicode": obj.get("titleUnicode"),
             "version": obj.get("version")
         })
         return _obj

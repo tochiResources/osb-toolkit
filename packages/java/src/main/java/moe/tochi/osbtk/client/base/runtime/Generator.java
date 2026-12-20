@@ -1407,8 +1407,11 @@ public abstract class Generator implements AutoCloseable {
         return (moe.tochi.osbtk.client.runtime.Beatmap) createValueClient("Beatmap", api.createBeatmap(new BeatmapCreateRequest()
             .approachRate(options.approachRate)
             .artist(options.artist)
+            .artistUnicode(options.artistUnicode)
             .audioFilename(options.audioFilename)
+            .audioLeadIn(options.audioLeadIn)
             .backgroundPath(options.backgroundPath)
+            .beatmapSetId(options.beatmapSetId)
             .bookmarks(options.bookmarks)
             .breaks(options.breaks)
             .circleSize(options.circleSize)
@@ -1420,11 +1423,15 @@ public abstract class Generator implements AutoCloseable {
             .id(options.id)
             .mode(options.mode)
             .overallDifficulty(options.overallDifficulty)
+            .previewTime(options.previewTime)
             .sliderMultiplier(options.sliderMultiplier)
             .sliderTickRate(options.sliderTickRate)
+            .source(options.source)
             .stackLeniency(options.stackLeniency)
+            .tags(options.tags)
             .timingPoints(options.timingPoints)
             .title(options.title)
+            .titleUnicode(options.titleUnicode)
             .version(options.version)));
     }
 

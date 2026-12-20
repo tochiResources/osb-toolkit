@@ -46,6 +46,52 @@ inline Json MediaBase::encode_video(std::string input_pattern, std::string outpu
     return MediaBase::encode_video(positional_options);
 }
 
+inline Json MediaBase::export_storyboard_frames(const StoryboardVideoOptions& options) {
+    return impl().export_storyboard_frames(request_json(options));
+}
+
+inline Json MediaBase::export_storyboard_frames(std::string text, std::string resource_dir, std::string output, int width, int height) {
+    StoryboardVideoOptions positional_options;
+    positional_options.text = text;
+    positional_options.resource_dir = resource_dir;
+    positional_options.output = output;
+    positional_options.width = width;
+    positional_options.height = height;
+    return MediaBase::export_storyboard_frames(positional_options);
+}
+
+inline Json MediaBase::export_storyboard_frames(std::string text, std::string resource_dir, std::string output, int width, int height, StoryboardVideoOptions positional_options) {
+    positional_options.text = text;
+    positional_options.resource_dir = resource_dir;
+    positional_options.output = output;
+    positional_options.width = width;
+    positional_options.height = height;
+    return MediaBase::export_storyboard_frames(positional_options);
+}
+
+inline Json MediaBase::export_storyboard_gif(const StoryboardVideoOptions& options) {
+    return impl().export_storyboard_gif(request_json(options));
+}
+
+inline Json MediaBase::export_storyboard_gif(std::string text, std::string resource_dir, std::string output, int width, int height) {
+    StoryboardVideoOptions positional_options;
+    positional_options.text = text;
+    positional_options.resource_dir = resource_dir;
+    positional_options.output = output;
+    positional_options.width = width;
+    positional_options.height = height;
+    return MediaBase::export_storyboard_gif(positional_options);
+}
+
+inline Json MediaBase::export_storyboard_gif(std::string text, std::string resource_dir, std::string output, int width, int height, StoryboardVideoOptions positional_options) {
+    positional_options.text = text;
+    positional_options.resource_dir = resource_dir;
+    positional_options.output = output;
+    positional_options.width = width;
+    positional_options.height = height;
+    return MediaBase::export_storyboard_gif(positional_options);
+}
+
 inline Json MediaBase::export_storyboard_video(const StoryboardVideoOptions& options) {
     return impl().export_storyboard(request_json(options));
 }

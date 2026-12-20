@@ -27,36 +27,68 @@ type StoryboardVideoRequest struct {
 	AudioCodec NullableAudioCodec `json:"audioCodec,omitempty"`
 	// An optional audio track to mux.
 	AudioPath NullableString `json:"audioPath,omitempty"`
+	// An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
+	Beatmap NullableBeatmap `json:"beatmap,omitempty"`
 	// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
 	Codec NullableVideoCodec `json:"codec,omitempty"`
 	// The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.
 	Crf NullableInt32 `json:"crf,omitempty"`
+	// Embed the beatmap metadata as video metadata (default when a beatmap is given).
+	EmbedMetadata NullableBool `json:"embedMetadata,omitempty"`
+	// Embed a thumbnail in the video (default when a beatmap or thumbnail is available).
+	EmbedThumbnail NullableBool `json:"embedThumbnail,omitempty"`
 	// The end time in seconds (default: the last command's end time, even past the soundtrack).
 	End NullableFloat64 `json:"end,omitempty"`
 	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
 	FfmpegPath NullableString `json:"ffmpegPath,omitempty"`
 	// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
 	FfprobePath NullableString `json:"ffprobePath,omitempty"`
+	// The image format for `Media.exportStoryboardFrames` (default PNG).
+	Format NullableFrameImageFormat `json:"format,omitempty"`
 	// The frame rate (default `60`).
 	Fps NullableFloat64 `json:"fps,omitempty"`
+	// Gameplay rendering options and per-element visibility toggles.
+	Gameplay NullableGameplayOptions `json:"gameplay,omitempty"`
 	// The output height in pixels.
 	Height int32 `json:"height"`
-	// The output video path.
+	// Draw the beatmap's osu! hit objects (default when a beatmap is given).
+	Hitobjects NullableBool `json:"hitobjects,omitempty"`
+	// Enable gameplay hitsounds mixed into the soundtrack (default: enabled when a beatmap is supplied). Samples come from `mapsetPath` when given, otherwise from the skin.
+	Hitsounds NullableBool `json:"hitsounds,omitempty"`
+	// The JPEG quality for exported frames (`1`-`100`, default `90`).
+	JpegQuality NullableInt32 `json:"jpegQuality,omitempty"`
+	// The mapset folder (or `.osz` archive / `.osu` file) used to load beatmap hitsound samples and default audio/background assets.
+	MapsetPath NullableString `json:"mapsetPath,omitempty"`
+	// The output path: the video/GIF file, or the output directory for exported frames.
 	Output string `json:"output"`
+	// The output directory for `Media.exportStoryboardFrames` (overrides `output` when set).
+	OutputDir NullableString `json:"outputDir,omitempty"`
 	// The output pixel format (default `yuv420p`).
 	PixelFormat NullablePixelFormat `json:"pixelFormat,omitempty"`
 	// The encoder speed/size trade-off (ffmpeg `-preset`; native only).
 	Preset NullableVideoPreset `json:"preset,omitempty"`
+	// An `.osr` replay file whose cursor is rendered over the gameplay.
+	ReplayPath NullableString `json:"replayPath,omitempty"`
 	// The storyboard playfield width (default `640`).
 	ResolutionX NullableFloat64 `json:"resolutionX,omitempty"`
 	// The storyboard playfield height (default `480`).
 	ResolutionY NullableFloat64 `json:"resolutionY,omitempty"`
 	// The directory textures are resolved against.
 	ResourceDir string `json:"resourceDir"`
-	// The start time in seconds (default: the first command's start time, clamped to `0`).
+	// Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).
+	SkinHitsounds NullableBool `json:"skinHitsounds,omitempty"`
+	// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+	SkinPath NullableString `json:"skinPath,omitempty"`
+	// The start time in seconds (default: the beatmap audio timeline's start, usually `0`; an explicit negative pre-roll starts at the storyboard's first command).
 	Start NullableFloat64 `json:"start,omitempty"`
+	// How much to darken the storyboard under the gameplay (`0` = none, `1` = fully black); values above `1` are treated as percentages.
+	StoryboardDim NullableFloat64 `json:"storyboardDim,omitempty"`
 	// The `.osb` storyboard text.
 	Text string `json:"text"`
+	// An explicit thumbnail image path (default: the beatmap background, or a frame at `PreviewTime + 5s` when available).
+	ThumbnailPath NullableString `json:"thumbnailPath,omitempty"`
+	// The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
+	ThumbnailTime NullableFloat64 `json:"thumbnailTime,omitempty"`
 	// The video bitrate in kbit/s (unset: quality-based, from `crf`).
 	VideoBitrate NullableInt32 `json:"videoBitrate,omitempty"`
 	// The output width in pixels.
@@ -216,6 +248,49 @@ func (o *StoryboardVideoRequest) UnsetAudioPath() {
 	o.AudioPath.Unset()
 }
 
+// GetBeatmap returns the Beatmap field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetBeatmap() Beatmap {
+	if o == nil || IsNil(o.Beatmap.Get()) {
+		var ret Beatmap
+		return ret
+	}
+	return *o.Beatmap.Get()
+}
+
+// GetBeatmapOk returns a tuple with the Beatmap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetBeatmapOk() (*Beatmap, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Beatmap.Get(), o.Beatmap.IsSet()
+}
+
+// HasBeatmap returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasBeatmap() bool {
+	if o != nil && o.Beatmap.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBeatmap gets a reference to the given NullableBeatmap and assigns it to the Beatmap field.
+func (o *StoryboardVideoRequest) SetBeatmap(v Beatmap) {
+	o.Beatmap.Set(&v)
+}
+
+// SetBeatmapNil sets the value for Beatmap to be an explicit nil
+func (o *StoryboardVideoRequest) SetBeatmapNil() {
+	o.Beatmap.Set(nil)
+}
+
+// UnsetBeatmap ensures that no value is present for Beatmap, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetBeatmap() {
+	o.Beatmap.Unset()
+}
+
 // GetCodec returns the Codec field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *StoryboardVideoRequest) GetCodec() VideoCodec {
 	if o == nil || IsNil(o.Codec.Get()) {
@@ -300,6 +375,92 @@ func (o *StoryboardVideoRequest) SetCrfNil() {
 // UnsetCrf ensures that no value is present for Crf, not even an explicit nil
 func (o *StoryboardVideoRequest) UnsetCrf() {
 	o.Crf.Unset()
+}
+
+// GetEmbedMetadata returns the EmbedMetadata field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetEmbedMetadata() bool {
+	if o == nil || IsNil(o.EmbedMetadata.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.EmbedMetadata.Get()
+}
+
+// GetEmbedMetadataOk returns a tuple with the EmbedMetadata field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetEmbedMetadataOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EmbedMetadata.Get(), o.EmbedMetadata.IsSet()
+}
+
+// HasEmbedMetadata returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasEmbedMetadata() bool {
+	if o != nil && o.EmbedMetadata.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEmbedMetadata gets a reference to the given NullableBool and assigns it to the EmbedMetadata field.
+func (o *StoryboardVideoRequest) SetEmbedMetadata(v bool) {
+	o.EmbedMetadata.Set(&v)
+}
+
+// SetEmbedMetadataNil sets the value for EmbedMetadata to be an explicit nil
+func (o *StoryboardVideoRequest) SetEmbedMetadataNil() {
+	o.EmbedMetadata.Set(nil)
+}
+
+// UnsetEmbedMetadata ensures that no value is present for EmbedMetadata, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetEmbedMetadata() {
+	o.EmbedMetadata.Unset()
+}
+
+// GetEmbedThumbnail returns the EmbedThumbnail field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetEmbedThumbnail() bool {
+	if o == nil || IsNil(o.EmbedThumbnail.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.EmbedThumbnail.Get()
+}
+
+// GetEmbedThumbnailOk returns a tuple with the EmbedThumbnail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetEmbedThumbnailOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EmbedThumbnail.Get(), o.EmbedThumbnail.IsSet()
+}
+
+// HasEmbedThumbnail returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasEmbedThumbnail() bool {
+	if o != nil && o.EmbedThumbnail.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEmbedThumbnail gets a reference to the given NullableBool and assigns it to the EmbedThumbnail field.
+func (o *StoryboardVideoRequest) SetEmbedThumbnail(v bool) {
+	o.EmbedThumbnail.Set(&v)
+}
+
+// SetEmbedThumbnailNil sets the value for EmbedThumbnail to be an explicit nil
+func (o *StoryboardVideoRequest) SetEmbedThumbnailNil() {
+	o.EmbedThumbnail.Set(nil)
+}
+
+// UnsetEmbedThumbnail ensures that no value is present for EmbedThumbnail, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetEmbedThumbnail() {
+	o.EmbedThumbnail.Unset()
 }
 
 // GetEnd returns the End field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -431,6 +592,49 @@ func (o *StoryboardVideoRequest) UnsetFfprobePath() {
 	o.FfprobePath.Unset()
 }
 
+// GetFormat returns the Format field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetFormat() FrameImageFormat {
+	if o == nil || IsNil(o.Format.Get()) {
+		var ret FrameImageFormat
+		return ret
+	}
+	return *o.Format.Get()
+}
+
+// GetFormatOk returns a tuple with the Format field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetFormatOk() (*FrameImageFormat, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Format.Get(), o.Format.IsSet()
+}
+
+// HasFormat returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasFormat() bool {
+	if o != nil && o.Format.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFormat gets a reference to the given NullableFrameImageFormat and assigns it to the Format field.
+func (o *StoryboardVideoRequest) SetFormat(v FrameImageFormat) {
+	o.Format.Set(&v)
+}
+
+// SetFormatNil sets the value for Format to be an explicit nil
+func (o *StoryboardVideoRequest) SetFormatNil() {
+	o.Format.Set(nil)
+}
+
+// UnsetFormat ensures that no value is present for Format, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetFormat() {
+	o.Format.Unset()
+}
+
 // GetFps returns the Fps field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *StoryboardVideoRequest) GetFps() float64 {
 	if o == nil || IsNil(o.Fps.Get()) {
@@ -474,6 +678,49 @@ func (o *StoryboardVideoRequest) UnsetFps() {
 	o.Fps.Unset()
 }
 
+// GetGameplay returns the Gameplay field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetGameplay() GameplayOptions {
+	if o == nil || IsNil(o.Gameplay.Get()) {
+		var ret GameplayOptions
+		return ret
+	}
+	return *o.Gameplay.Get()
+}
+
+// GetGameplayOk returns a tuple with the Gameplay field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetGameplayOk() (*GameplayOptions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Gameplay.Get(), o.Gameplay.IsSet()
+}
+
+// HasGameplay returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasGameplay() bool {
+	if o != nil && o.Gameplay.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGameplay gets a reference to the given NullableGameplayOptions and assigns it to the Gameplay field.
+func (o *StoryboardVideoRequest) SetGameplay(v GameplayOptions) {
+	o.Gameplay.Set(&v)
+}
+
+// SetGameplayNil sets the value for Gameplay to be an explicit nil
+func (o *StoryboardVideoRequest) SetGameplayNil() {
+	o.Gameplay.Set(nil)
+}
+
+// UnsetGameplay ensures that no value is present for Gameplay, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetGameplay() {
+	o.Gameplay.Unset()
+}
+
 // GetHeight returns the Height field value
 func (o *StoryboardVideoRequest) GetHeight() int32 {
 	if o == nil {
@@ -498,6 +745,178 @@ func (o *StoryboardVideoRequest) SetHeight(v int32) {
 	o.Height = v
 }
 
+// GetHitobjects returns the Hitobjects field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetHitobjects() bool {
+	if o == nil || IsNil(o.Hitobjects.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Hitobjects.Get()
+}
+
+// GetHitobjectsOk returns a tuple with the Hitobjects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetHitobjectsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Hitobjects.Get(), o.Hitobjects.IsSet()
+}
+
+// HasHitobjects returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasHitobjects() bool {
+	if o != nil && o.Hitobjects.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHitobjects gets a reference to the given NullableBool and assigns it to the Hitobjects field.
+func (o *StoryboardVideoRequest) SetHitobjects(v bool) {
+	o.Hitobjects.Set(&v)
+}
+
+// SetHitobjectsNil sets the value for Hitobjects to be an explicit nil
+func (o *StoryboardVideoRequest) SetHitobjectsNil() {
+	o.Hitobjects.Set(nil)
+}
+
+// UnsetHitobjects ensures that no value is present for Hitobjects, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetHitobjects() {
+	o.Hitobjects.Unset()
+}
+
+// GetHitsounds returns the Hitsounds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetHitsounds() bool {
+	if o == nil || IsNil(o.Hitsounds.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Hitsounds.Get()
+}
+
+// GetHitsoundsOk returns a tuple with the Hitsounds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetHitsoundsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Hitsounds.Get(), o.Hitsounds.IsSet()
+}
+
+// HasHitsounds returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasHitsounds() bool {
+	if o != nil && o.Hitsounds.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHitsounds gets a reference to the given NullableBool and assigns it to the Hitsounds field.
+func (o *StoryboardVideoRequest) SetHitsounds(v bool) {
+	o.Hitsounds.Set(&v)
+}
+
+// SetHitsoundsNil sets the value for Hitsounds to be an explicit nil
+func (o *StoryboardVideoRequest) SetHitsoundsNil() {
+	o.Hitsounds.Set(nil)
+}
+
+// UnsetHitsounds ensures that no value is present for Hitsounds, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetHitsounds() {
+	o.Hitsounds.Unset()
+}
+
+// GetJpegQuality returns the JpegQuality field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetJpegQuality() int32 {
+	if o == nil || IsNil(o.JpegQuality.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.JpegQuality.Get()
+}
+
+// GetJpegQualityOk returns a tuple with the JpegQuality field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetJpegQualityOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.JpegQuality.Get(), o.JpegQuality.IsSet()
+}
+
+// HasJpegQuality returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasJpegQuality() bool {
+	if o != nil && o.JpegQuality.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetJpegQuality gets a reference to the given NullableInt32 and assigns it to the JpegQuality field.
+func (o *StoryboardVideoRequest) SetJpegQuality(v int32) {
+	o.JpegQuality.Set(&v)
+}
+
+// SetJpegQualityNil sets the value for JpegQuality to be an explicit nil
+func (o *StoryboardVideoRequest) SetJpegQualityNil() {
+	o.JpegQuality.Set(nil)
+}
+
+// UnsetJpegQuality ensures that no value is present for JpegQuality, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetJpegQuality() {
+	o.JpegQuality.Unset()
+}
+
+// GetMapsetPath returns the MapsetPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetMapsetPath() string {
+	if o == nil || IsNil(o.MapsetPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.MapsetPath.Get()
+}
+
+// GetMapsetPathOk returns a tuple with the MapsetPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetMapsetPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MapsetPath.Get(), o.MapsetPath.IsSet()
+}
+
+// HasMapsetPath returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasMapsetPath() bool {
+	if o != nil && o.MapsetPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMapsetPath gets a reference to the given NullableString and assigns it to the MapsetPath field.
+func (o *StoryboardVideoRequest) SetMapsetPath(v string) {
+	o.MapsetPath.Set(&v)
+}
+
+// SetMapsetPathNil sets the value for MapsetPath to be an explicit nil
+func (o *StoryboardVideoRequest) SetMapsetPathNil() {
+	o.MapsetPath.Set(nil)
+}
+
+// UnsetMapsetPath ensures that no value is present for MapsetPath, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetMapsetPath() {
+	o.MapsetPath.Unset()
+}
+
 // GetOutput returns the Output field value
 func (o *StoryboardVideoRequest) GetOutput() string {
 	if o == nil {
@@ -520,6 +939,49 @@ func (o *StoryboardVideoRequest) GetOutputOk() (*string, bool) {
 // SetOutput sets field value
 func (o *StoryboardVideoRequest) SetOutput(v string) {
 	o.Output = v
+}
+
+// GetOutputDir returns the OutputDir field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetOutputDir() string {
+	if o == nil || IsNil(o.OutputDir.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.OutputDir.Get()
+}
+
+// GetOutputDirOk returns a tuple with the OutputDir field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetOutputDirOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OutputDir.Get(), o.OutputDir.IsSet()
+}
+
+// HasOutputDir returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasOutputDir() bool {
+	if o != nil && o.OutputDir.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOutputDir gets a reference to the given NullableString and assigns it to the OutputDir field.
+func (o *StoryboardVideoRequest) SetOutputDir(v string) {
+	o.OutputDir.Set(&v)
+}
+
+// SetOutputDirNil sets the value for OutputDir to be an explicit nil
+func (o *StoryboardVideoRequest) SetOutputDirNil() {
+	o.OutputDir.Set(nil)
+}
+
+// UnsetOutputDir ensures that no value is present for OutputDir, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetOutputDir() {
+	o.OutputDir.Unset()
 }
 
 // GetPixelFormat returns the PixelFormat field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -606,6 +1068,49 @@ func (o *StoryboardVideoRequest) SetPresetNil() {
 // UnsetPreset ensures that no value is present for Preset, not even an explicit nil
 func (o *StoryboardVideoRequest) UnsetPreset() {
 	o.Preset.Unset()
+}
+
+// GetReplayPath returns the ReplayPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetReplayPath() string {
+	if o == nil || IsNil(o.ReplayPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ReplayPath.Get()
+}
+
+// GetReplayPathOk returns a tuple with the ReplayPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetReplayPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ReplayPath.Get(), o.ReplayPath.IsSet()
+}
+
+// HasReplayPath returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasReplayPath() bool {
+	if o != nil && o.ReplayPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReplayPath gets a reference to the given NullableString and assigns it to the ReplayPath field.
+func (o *StoryboardVideoRequest) SetReplayPath(v string) {
+	o.ReplayPath.Set(&v)
+}
+
+// SetReplayPathNil sets the value for ReplayPath to be an explicit nil
+func (o *StoryboardVideoRequest) SetReplayPathNil() {
+	o.ReplayPath.Set(nil)
+}
+
+// UnsetReplayPath ensures that no value is present for ReplayPath, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetReplayPath() {
+	o.ReplayPath.Unset()
 }
 
 // GetResolutionX returns the ResolutionX field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -718,6 +1223,92 @@ func (o *StoryboardVideoRequest) SetResourceDir(v string) {
 	o.ResourceDir = v
 }
 
+// GetSkinHitsounds returns the SkinHitsounds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetSkinHitsounds() bool {
+	if o == nil || IsNil(o.SkinHitsounds.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.SkinHitsounds.Get()
+}
+
+// GetSkinHitsoundsOk returns a tuple with the SkinHitsounds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetSkinHitsoundsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SkinHitsounds.Get(), o.SkinHitsounds.IsSet()
+}
+
+// HasSkinHitsounds returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasSkinHitsounds() bool {
+	if o != nil && o.SkinHitsounds.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSkinHitsounds gets a reference to the given NullableBool and assigns it to the SkinHitsounds field.
+func (o *StoryboardVideoRequest) SetSkinHitsounds(v bool) {
+	o.SkinHitsounds.Set(&v)
+}
+
+// SetSkinHitsoundsNil sets the value for SkinHitsounds to be an explicit nil
+func (o *StoryboardVideoRequest) SetSkinHitsoundsNil() {
+	o.SkinHitsounds.Set(nil)
+}
+
+// UnsetSkinHitsounds ensures that no value is present for SkinHitsounds, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetSkinHitsounds() {
+	o.SkinHitsounds.Unset()
+}
+
+// GetSkinPath returns the SkinPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetSkinPath() string {
+	if o == nil || IsNil(o.SkinPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SkinPath.Get()
+}
+
+// GetSkinPathOk returns a tuple with the SkinPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetSkinPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SkinPath.Get(), o.SkinPath.IsSet()
+}
+
+// HasSkinPath returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasSkinPath() bool {
+	if o != nil && o.SkinPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSkinPath gets a reference to the given NullableString and assigns it to the SkinPath field.
+func (o *StoryboardVideoRequest) SetSkinPath(v string) {
+	o.SkinPath.Set(&v)
+}
+
+// SetSkinPathNil sets the value for SkinPath to be an explicit nil
+func (o *StoryboardVideoRequest) SetSkinPathNil() {
+	o.SkinPath.Set(nil)
+}
+
+// UnsetSkinPath ensures that no value is present for SkinPath, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetSkinPath() {
+	o.SkinPath.Unset()
+}
+
 // GetStart returns the Start field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *StoryboardVideoRequest) GetStart() float64 {
 	if o == nil || IsNil(o.Start.Get()) {
@@ -761,6 +1352,49 @@ func (o *StoryboardVideoRequest) UnsetStart() {
 	o.Start.Unset()
 }
 
+// GetStoryboardDim returns the StoryboardDim field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetStoryboardDim() float64 {
+	if o == nil || IsNil(o.StoryboardDim.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.StoryboardDim.Get()
+}
+
+// GetStoryboardDimOk returns a tuple with the StoryboardDim field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetStoryboardDimOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StoryboardDim.Get(), o.StoryboardDim.IsSet()
+}
+
+// HasStoryboardDim returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasStoryboardDim() bool {
+	if o != nil && o.StoryboardDim.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStoryboardDim gets a reference to the given NullableFloat64 and assigns it to the StoryboardDim field.
+func (o *StoryboardVideoRequest) SetStoryboardDim(v float64) {
+	o.StoryboardDim.Set(&v)
+}
+
+// SetStoryboardDimNil sets the value for StoryboardDim to be an explicit nil
+func (o *StoryboardVideoRequest) SetStoryboardDimNil() {
+	o.StoryboardDim.Set(nil)
+}
+
+// UnsetStoryboardDim ensures that no value is present for StoryboardDim, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetStoryboardDim() {
+	o.StoryboardDim.Unset()
+}
+
 // GetText returns the Text field value
 func (o *StoryboardVideoRequest) GetText() string {
 	if o == nil {
@@ -783,6 +1417,92 @@ func (o *StoryboardVideoRequest) GetTextOk() (*string, bool) {
 // SetText sets field value
 func (o *StoryboardVideoRequest) SetText(v string) {
 	o.Text = v
+}
+
+// GetThumbnailPath returns the ThumbnailPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetThumbnailPath() string {
+	if o == nil || IsNil(o.ThumbnailPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ThumbnailPath.Get()
+}
+
+// GetThumbnailPathOk returns a tuple with the ThumbnailPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetThumbnailPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ThumbnailPath.Get(), o.ThumbnailPath.IsSet()
+}
+
+// HasThumbnailPath returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasThumbnailPath() bool {
+	if o != nil && o.ThumbnailPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetThumbnailPath gets a reference to the given NullableString and assigns it to the ThumbnailPath field.
+func (o *StoryboardVideoRequest) SetThumbnailPath(v string) {
+	o.ThumbnailPath.Set(&v)
+}
+
+// SetThumbnailPathNil sets the value for ThumbnailPath to be an explicit nil
+func (o *StoryboardVideoRequest) SetThumbnailPathNil() {
+	o.ThumbnailPath.Set(nil)
+}
+
+// UnsetThumbnailPath ensures that no value is present for ThumbnailPath, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetThumbnailPath() {
+	o.ThumbnailPath.Unset()
+}
+
+// GetThumbnailTime returns the ThumbnailTime field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetThumbnailTime() float64 {
+	if o == nil || IsNil(o.ThumbnailTime.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.ThumbnailTime.Get()
+}
+
+// GetThumbnailTimeOk returns a tuple with the ThumbnailTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetThumbnailTimeOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ThumbnailTime.Get(), o.ThumbnailTime.IsSet()
+}
+
+// HasThumbnailTime returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasThumbnailTime() bool {
+	if o != nil && o.ThumbnailTime.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetThumbnailTime gets a reference to the given NullableFloat64 and assigns it to the ThumbnailTime field.
+func (o *StoryboardVideoRequest) SetThumbnailTime(v float64) {
+	o.ThumbnailTime.Set(&v)
+}
+
+// SetThumbnailTimeNil sets the value for ThumbnailTime to be an explicit nil
+func (o *StoryboardVideoRequest) SetThumbnailTimeNil() {
+	o.ThumbnailTime.Set(nil)
+}
+
+// UnsetThumbnailTime ensures that no value is present for ThumbnailTime, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetThumbnailTime() {
+	o.ThumbnailTime.Unset()
 }
 
 // GetVideoBitrate returns the VideoBitrate field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -871,11 +1591,20 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 	if o.AudioPath.IsSet() {
 		toSerialize["audioPath"] = o.AudioPath.Get()
 	}
+	if o.Beatmap.IsSet() {
+		toSerialize["beatmap"] = o.Beatmap.Get()
+	}
 	if o.Codec.IsSet() {
 		toSerialize["codec"] = o.Codec.Get()
 	}
 	if o.Crf.IsSet() {
 		toSerialize["crf"] = o.Crf.Get()
+	}
+	if o.EmbedMetadata.IsSet() {
+		toSerialize["embedMetadata"] = o.EmbedMetadata.Get()
+	}
+	if o.EmbedThumbnail.IsSet() {
+		toSerialize["embedThumbnail"] = o.EmbedThumbnail.Get()
 	}
 	if o.End.IsSet() {
 		toSerialize["end"] = o.End.Get()
@@ -886,16 +1615,40 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 	if o.FfprobePath.IsSet() {
 		toSerialize["ffprobePath"] = o.FfprobePath.Get()
 	}
+	if o.Format.IsSet() {
+		toSerialize["format"] = o.Format.Get()
+	}
 	if o.Fps.IsSet() {
 		toSerialize["fps"] = o.Fps.Get()
 	}
+	if o.Gameplay.IsSet() {
+		toSerialize["gameplay"] = o.Gameplay.Get()
+	}
 	toSerialize["height"] = o.Height
+	if o.Hitobjects.IsSet() {
+		toSerialize["hitobjects"] = o.Hitobjects.Get()
+	}
+	if o.Hitsounds.IsSet() {
+		toSerialize["hitsounds"] = o.Hitsounds.Get()
+	}
+	if o.JpegQuality.IsSet() {
+		toSerialize["jpegQuality"] = o.JpegQuality.Get()
+	}
+	if o.MapsetPath.IsSet() {
+		toSerialize["mapsetPath"] = o.MapsetPath.Get()
+	}
 	toSerialize["output"] = o.Output
+	if o.OutputDir.IsSet() {
+		toSerialize["outputDir"] = o.OutputDir.Get()
+	}
 	if o.PixelFormat.IsSet() {
 		toSerialize["pixelFormat"] = o.PixelFormat.Get()
 	}
 	if o.Preset.IsSet() {
 		toSerialize["preset"] = o.Preset.Get()
+	}
+	if o.ReplayPath.IsSet() {
+		toSerialize["replayPath"] = o.ReplayPath.Get()
 	}
 	if o.ResolutionX.IsSet() {
 		toSerialize["resolutionX"] = o.ResolutionX.Get()
@@ -904,10 +1657,25 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["resolutionY"] = o.ResolutionY.Get()
 	}
 	toSerialize["resourceDir"] = o.ResourceDir
+	if o.SkinHitsounds.IsSet() {
+		toSerialize["skinHitsounds"] = o.SkinHitsounds.Get()
+	}
+	if o.SkinPath.IsSet() {
+		toSerialize["skinPath"] = o.SkinPath.Get()
+	}
 	if o.Start.IsSet() {
 		toSerialize["start"] = o.Start.Get()
 	}
+	if o.StoryboardDim.IsSet() {
+		toSerialize["storyboardDim"] = o.StoryboardDim.Get()
+	}
 	toSerialize["text"] = o.Text
+	if o.ThumbnailPath.IsSet() {
+		toSerialize["thumbnailPath"] = o.ThumbnailPath.Get()
+	}
+	if o.ThumbnailTime.IsSet() {
+		toSerialize["thumbnailTime"] = o.ThumbnailTime.Get()
+	}
 	if o.VideoBitrate.IsSet() {
 		toSerialize["videoBitrate"] = o.VideoBitrate.Get()
 	}

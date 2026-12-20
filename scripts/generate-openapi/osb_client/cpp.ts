@@ -523,10 +523,16 @@ const typedOrder: Record<string, string[]> = {
     'text',
     'resourceDir',
     'output',
+    'outputDir',
+    'format',
+    'jpegQuality',
     'audioBitrate',
     'audioCodec',
     'audioPath',
+    'beatmap',
     'codec',
+    'embedMetadata',
+    'embedThumbnail',
     'width',
     'height',
     'resolutionX',
@@ -540,6 +546,16 @@ const typedOrder: Record<string, string[]> = {
     'preset',
     'crf',
     'videoBitrate',
+    'hitobjects',
+    'hitsounds',
+    'skinHitsounds',
+    'mapsetPath',
+    'skinPath',
+    'replayPath',
+    'storyboardDim',
+    'gameplay',
+    'thumbnailPath',
+    'thumbnailTime',
   ],
   ExportOsuRequest: ['beatmap'],
   OszImportRequest: ['path', 'outputDir'],
@@ -1674,6 +1690,10 @@ function cppBody(tag: string, op: Operation): string {
       return 'detail::call(*library_, "Media.extractAudio", request_json(options));';
     case 'Media.exportStoryboardVideo':
       return 'return impl_.export_storyboard(request_json(options));';
+    case 'Media.exportStoryboardGIF':
+      return 'return impl_.export_storyboard_gif(request_json(options));';
+    case 'Media.exportStoryboardFrames':
+      return 'return impl_.export_storyboard_frames(request_json(options));';
     case 'Optimize.optimizeOsb':
       return [
         'std::string optimize = "{\\"deduplicate\\":" + std::string(options.deduplicate ? "true" : "false");',

@@ -308,6 +308,47 @@ function rustValueDirectMethod(
   )}, Error> {\n${request}\n${result}\n    }`;
 }
 
+function rustStoryboardVideoRequest(): string {
+  return 'models::StoryboardVideoRequest {\n' +
+    '            audio_bitrate: options.audio_bitrate.map(Some),\n' +
+    '            audio_codec: options.audio_codec.map(Some),\n' +
+    '            audio_path: options.audio_path.map(Some),\n' +
+    '            beatmap: options.beatmap.map(|value| Some(Box::new(value))),\n' +
+    '            codec: options.codec.map(Some),\n' +
+    '            crf: options.crf.map(Some),\n' +
+    '            embed_metadata: options.embed_metadata.map(Some),\n' +
+    '            embed_thumbnail: options.embed_thumbnail.map(Some),\n' +
+    '            end: options.end.map(Some),\n' +
+    '            ffmpeg_path: options.ffmpeg_path.map(Some),\n' +
+    '            ffprobe_path: options.ffprobe_path.map(Some),\n' +
+    '            format: options.format.map(Some),\n' +
+    '            fps: options.fps.map(Some),\n' +
+    '            gameplay: options.gameplay.map(|value| Some(Box::new(value))),\n' +
+    '            height: options.height,\n' +
+    '            hitobjects: options.hitobjects.map(Some),\n' +
+    '            hitsounds: options.hitsounds.map(Some),\n' +
+    '            jpeg_quality: options.jpeg_quality.map(Some),\n' +
+    '            mapset_path: options.mapset_path.map(Some),\n' +
+    '            output: options.output,\n' +
+    '            output_dir: options.output_dir.map(Some),\n' +
+    '            pixel_format: options.pixel_format.map(Some),\n' +
+    '            preset: options.preset.map(Some),\n' +
+    '            replay_path: options.replay_path.map(Some),\n' +
+    '            resolution_x: options.resolution_x.map(Some),\n' +
+    '            resolution_y: options.resolution_y.map(Some),\n' +
+    '            resource_dir: options.resource_dir,\n' +
+    '            skin_hitsounds: options.skin_hitsounds.map(Some),\n' +
+    '            skin_path: options.skin_path.map(Some),\n' +
+    '            start: options.start.map(Some),\n' +
+    '            storyboard_dim: options.storyboard_dim.map(Some),\n' +
+    '            text: options.text,\n' +
+    '            thumbnail_path: options.thumbnail_path.map(Some),\n' +
+    '            thumbnail_time: options.thumbnail_time.map(Some),\n' +
+    '            video_bitrate: options.video_bitrate.map(Some),\n' +
+    '            width: options.width,\n' +
+    '        }';
+}
+
 function rustBody(tag: string, op: Operation): string {
   const key = `${tag}.${op.name}`;
   switch (key) {
@@ -425,7 +466,11 @@ function rustBody(tag: string, op: Operation): string {
     case 'Media.encodeVideo':
       return 'crate::Client::encode_video(models::EncodeVideoRequest {\n            codec: options.codec.map(Some),\n            crf: options.crf.map(Some),\n            ffmpeg_path: options.ffmpeg_path.map(Some),\n            ffprobe_path: options.ffprobe_path.map(Some),\n            fps: options.fps,\n            input_pattern: options.input_pattern,\n            output: options.output,\n            pixel_format: options.pixel_format.map(Some),\n        })';
     case 'Media.exportStoryboardVideo':
-      return 'crate::Client::export_storyboard_video(models::StoryboardVideoRequest {\n            audio_bitrate: options.audio_bitrate.map(Some),\n            audio_codec: options.audio_codec.map(Some),\n            audio_path: options.audio_path.map(Some),\n            codec: options.codec.map(Some),\n            crf: options.crf.map(Some),\n            end: options.end.map(Some),\n            ffmpeg_path: options.ffmpeg_path.map(Some),\n            ffprobe_path: options.ffprobe_path.map(Some),\n            fps: options.fps.map(Some),\n            height: options.height,\n            output: options.output,\n            pixel_format: options.pixel_format.map(Some),\n            preset: options.preset.map(Some),\n            resolution_x: options.resolution_x.map(Some),\n            resolution_y: options.resolution_y.map(Some),\n            resource_dir: options.resource_dir,\n            start: options.start.map(Some),\n            text: options.text,\n            video_bitrate: options.video_bitrate.map(Some),\n            width: options.width,\n        })';
+      return `crate::Client::export_storyboard_video(${rustStoryboardVideoRequest()})`;
+    case 'Media.exportStoryboardGIF':
+      return `crate::Client::export_storyboard_gif(${rustStoryboardVideoRequest()})`;
+    case 'Media.exportStoryboardFrames':
+      return `crate::Client::export_storyboard_frames(${rustStoryboardVideoRequest()})`;
     case 'Media.extractAudio':
       return 'crate::Client::extract_audio_request(models::ExtractAudioRequest {\n            ffmpeg_path: options.ffmpeg_path.map(Some),\n            input: options.input,\n            output: options.output,\n        })';
     case 'Scene2d.createNode':

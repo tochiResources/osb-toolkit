@@ -84,6 +84,12 @@ How flatten operations reduce a command or keyframe channel to a constant.
 
 One of `"mean"`, `"first"`, `"last"`, `"value"`.
 
+## FrameImageFormat {#FrameImageFormat}
+
+The image format for exported storyboard frames.
+
+One of `"png"`, `"jpeg"`.
+
 ## FrameIndexResult {#FrameIndexResult}
 
 An animation frame query result.

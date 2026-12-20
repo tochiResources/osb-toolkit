@@ -50,10 +50,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="encodeVideoRequest"></param>
         /// <returns>ApiResponse of MediaInfo</returns>
         /// <summary>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
         /// </summary>
         /// <remarks>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>FrameResult</returns>
+        FrameResult ExportStoryboardFrames(StoryboardVideoRequest storyboardVideoRequest);
+
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+        /// </summary>
+        /// <remarks>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>ApiResponse of FrameResult</returns>
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>MediaInfo</returns>
+        MediaInfo ExportStoryboardGIF(StoryboardVideoRequest storyboardVideoRequest);
+
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>ApiResponse of MediaInfo</returns>
+        /// <summary>
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// </summary>
+        /// <remarks>
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -61,10 +101,10 @@ namespace tochiRes.osbTK.Api
         MediaInfo ExportStoryboardVideo(StoryboardVideoRequest storyboardVideoRequest);
 
         /// <summary>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <remarks>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -235,10 +275,54 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (MediaInfo)</returns>
         /// <summary>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
         /// </summary>
         /// <remarks>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of FrameResult</returns>
+        System.Threading.Tasks.Task<FrameResult> ExportStoryboardFramesAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+        /// </summary>
+        /// <remarks>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (FrameResult)</returns>
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaInfo</returns>
+        System.Threading.Tasks.Task<MediaInfo> ExportStoryboardGIFAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaInfo)</returns>
+        /// <summary>
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// </summary>
+        /// <remarks>
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -247,10 +331,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<MediaInfo> ExportStoryboardVideoAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <remarks>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -735,7 +819,241 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>FrameResult</returns>
+        public FrameResult ExportStoryboardFrames(StoryboardVideoRequest storyboardVideoRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<FrameResult> localVarResponse = _ExportStoryboardFramesWithHttpInfo(storyboardVideoRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>ApiResponse of FrameResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<FrameResult> _ExportStoryboardFramesWithHttpInfo(StoryboardVideoRequest storyboardVideoRequest)
+        {
+            // verify the required parameter 'storyboardVideoRequest' is set
+            if (storyboardVideoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'storyboardVideoRequest' when calling MediaAPI->ExportStoryboardFrames");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = storyboardVideoRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<FrameResult>("/bridge/Media.exportStoryboardFrames", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportStoryboardFrames", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of FrameResult</returns>
+        public async System.Threading.Tasks.Task<FrameResult> ExportStoryboardFramesAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<FrameResult> localVarResponse = await _ExportStoryboardFramesWithHttpInfoAsync(storyboardVideoRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern. Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (&#x60;frame_0000.png&#x60; / &#x60;frame_0000.jpg&#x60;) and return the frame count and pattern.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (FrameResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<FrameResult>> _ExportStoryboardFramesWithHttpInfoAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'storyboardVideoRequest' is set
+            if (storyboardVideoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'storyboardVideoRequest' when calling MediaAPI->ExportStoryboardFrames");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = storyboardVideoRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<FrameResult>("/bridge/Media.exportStoryboardFrames", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportStoryboardFrames", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>MediaInfo</returns>
+        public MediaInfo ExportStoryboardGIF(StoryboardVideoRequest storyboardVideoRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaInfo> localVarResponse = _ExportStoryboardGIFWithHttpInfo(storyboardVideoRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>ApiResponse of MediaInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<MediaInfo> _ExportStoryboardGIFWithHttpInfo(StoryboardVideoRequest storyboardVideoRequest)
+        {
+            // verify the required parameter 'storyboardVideoRequest' is set
+            if (storyboardVideoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'storyboardVideoRequest' when calling MediaAPI->ExportStoryboardGIF");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = storyboardVideoRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MediaInfo>("/bridge/Media.exportStoryboardGIF", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportStoryboardGIF", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaInfo</returns>
+        public async System.Threading.Tasks.Task<MediaInfo> ExportStoryboardGIFAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaInfo> localVarResponse = await _ExportStoryboardGIFWithHttpInfoAsync(storyboardVideoRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;. Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in &#x60;.gif&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<MediaInfo>> _ExportStoryboardGIFWithHttpInfoAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'storyboardVideoRequest' is set
+            if (storyboardVideoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'storyboardVideoRequest' when calling MediaAPI->ExportStoryboardGIF");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = storyboardVideoRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MediaInfo>("/bridge/Media.exportStoryboardGIF", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportStoryboardGIF", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -747,7 +1065,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -791,7 +1109,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -804,7 +1122,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+        /// Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text (and an optional beatmap model&#39;s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>

@@ -1335,7 +1335,7 @@ export abstract class Generator implements Disposable {
      * Create a beatmap value from typed fields and return the runtime Beatmap client.
      *
      * @param approachRate Approach rate.
-     * @param options The remaining options (`artist`, `audioFilename`, `backgroundPath`, `bookmarks`, `breaks`, `circleSize`, `comboColors`, `creator`, `formatVersion`, `hitObjects`, `hpDrainRate`, `id`, `mode`, `overallDifficulty`, `sliderMultiplier`, `sliderTickRate`, `stackLeniency`, `timingPoints`, `title`, `version`).
+     * @param options The remaining options (`artist`, `artistUnicode`, `audioFilename`, `audioLeadIn`, `backgroundPath`, `beatmapSetId`, `bookmarks`, `breaks`, `circleSize`, `comboColors`, `creator`, `formatVersion`, `hitObjects`, `hpDrainRate`, `id`, `mode`, `overallDifficulty`, `previewTime`, `sliderMultiplier`, `sliderTickRate`, `source`, `stackLeniency`, `tags`, `timingPoints`, `title`, `titleUnicode`, `version`).
      *
      * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
      */

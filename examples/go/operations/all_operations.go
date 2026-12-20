@@ -612,6 +612,8 @@ var operations = []operationCoverage{
 	{operation: "Matrix4.translation", tag: "Matrix4", client: "client", method: "Translation", call: "client.Translation(ctx, options)"},
 	{operation: "Matrix4.transpose", tag: "Matrix4", client: "client", method: "Transpose", call: "client.Transpose(ctx, options)"},
 	{operation: "Media.encodeVideo", tag: "Media", client: "client", method: "EncodeVideo", call: "client.EncodeVideo(ctx, options)"},
+	{operation: "Media.exportStoryboardFrames", tag: "Media", client: "client", method: "ExportStoryboardFrames", call: "client.ExportStoryboardFrames(ctx, options)"},
+	{operation: "Media.exportStoryboardGIF", tag: "Media", client: "client", method: "ExportStoryboardGIF", call: "client.ExportStoryboardGIF(ctx, options)"},
 	{operation: "Media.exportStoryboardVideo", tag: "Media", client: "client", method: "ExportStoryboardVideo", call: "client.ExportStoryboardVideo(ctx, options)"},
 	{operation: "Media.extractAudio", tag: "Media", client: "client", method: "ExtractAudio", call: "client.ExtractAudio(ctx, options)"},
 	{operation: "Media.extractFrames", tag: "Media", client: "client", method: "ExtractFrames", call: "client.ExtractFrames(ctx, options)"},

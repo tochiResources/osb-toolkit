@@ -44,8 +44,11 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="approachRate">Approach rate. (required).</param>
         /// <param name="artist">The map artist. (required).</param>
+        /// <param name="artistUnicode">The map artist in its original script..</param>
         /// <param name="audioFilename">The audio filename referenced by the map. (required).</param>
+        /// <param name="audioLeadIn">&#x60;[General]&#x60; &#x60;AudioLeadIn&#x60; in milliseconds..</param>
         /// <param name="backgroundPath">The map&#39;s background filename from &#x60;[Events]&#x60;, if any..</param>
+        /// <param name="beatmapSetId">The beatmap set id from &#x60;[Metadata]&#x60;..</param>
         /// <param name="bookmarks">Editor bookmark timestamps in milliseconds. (required).</param>
         /// <param name="breaks">Break intervals from &#x60;[Events]&#x60;. (required).</param>
         /// <param name="circleSize">Circle size. (required).</param>
@@ -57,13 +60,17 @@ namespace tochiRes.osbTK.Model
         /// <param name="id">The beatmap id from &#x60;[Metadata]&#x60;. (required).</param>
         /// <param name="mode">The ruleset mode (&#x60;0&#x60; &#x3D; osu!standard, &#x60;1&#x60; &#x3D; taiko, &#x60;2&#x60; &#x3D; catch, &#x60;3&#x60; &#x3D; mania). (required).</param>
         /// <param name="overallDifficulty">Overall difficulty. (required).</param>
+        /// <param name="previewTime">&#x60;[General]&#x60; &#x60;PreviewTime&#x60; in milliseconds (&#x60;-1&#x60; when unset)..</param>
         /// <param name="sliderMultiplier">Slider velocity multiplier. (required).</param>
         /// <param name="sliderTickRate">Slider tick rate. (required).</param>
+        /// <param name="source">The map&#39;s source..</param>
         /// <param name="stackLeniency">Stack leniency. (required).</param>
+        /// <param name="tags">The map&#39;s tags..</param>
         /// <param name="timingPoints">The map&#39;s control points. (required).</param>
         /// <param name="title">The map title. (required).</param>
+        /// <param name="titleUnicode">The map title in its original script..</param>
         /// <param name="varVersion">The difficulty name. (required).</param>
-        public Beatmap(double approachRate = default, string artist = default, string audioFilename = default, string backgroundPath = default, List<double> bookmarks = default, List<BeatmapBreak> breaks = default, double circleSize = default, List<Color4> comboColors = default, string creator = default, int formatVersion = default, List<HitObject> hitObjects = default, double hpDrainRate = default, long id = default, int mode = default, double overallDifficulty = default, double sliderMultiplier = default, double sliderTickRate = default, double stackLeniency = default, List<ControlPoint> timingPoints = default, string title = default, string varVersion = default)
+        public Beatmap(double approachRate = default, string artist = default, string artistUnicode = default, string audioFilename = default, double audioLeadIn = default, string backgroundPath = default, long beatmapSetId = default, List<double> bookmarks = default, List<BeatmapBreak> breaks = default, double circleSize = default, List<Color4> comboColors = default, string creator = default, int formatVersion = default, List<HitObject> hitObjects = default, double hpDrainRate = default, long id = default, int mode = default, double overallDifficulty = default, double previewTime = default, double sliderMultiplier = default, double sliderTickRate = default, string source = default, double stackLeniency = default, string tags = default, List<ControlPoint> timingPoints = default, string title = default, string titleUnicode = default, string varVersion = default)
         {
             this.ApproachRate = approachRate;
             // to ensure "artist" is required (not null)
@@ -135,7 +142,14 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("varVersion is a required property for Beatmap and cannot be null");
             }
             this.VarVersion = varVersion;
+            this.ArtistUnicode = artistUnicode;
+            this.AudioLeadIn = audioLeadIn;
             this.BackgroundPath = backgroundPath;
+            this.BeatmapSetId = beatmapSetId;
+            this.PreviewTime = previewTime;
+            this.Source = source;
+            this.Tags = tags;
+            this.TitleUnicode = titleUnicode;
         }
 
         /// <summary>
@@ -153,6 +167,13 @@ namespace tochiRes.osbTK.Model
         public string Artist { get; set; }
 
         /// <summary>
+        /// The map artist in its original script.
+        /// </summary>
+        /// <value>The map artist in its original script.</value>
+        [DataMember(Name = "artistUnicode", EmitDefaultValue = false)]
+        public string ArtistUnicode { get; set; }
+
+        /// <summary>
         /// The audio filename referenced by the map.
         /// </summary>
         /// <value>The audio filename referenced by the map.</value>
@@ -160,11 +181,25 @@ namespace tochiRes.osbTK.Model
         public string AudioFilename { get; set; }
 
         /// <summary>
+        /// &#x60;[General]&#x60; &#x60;AudioLeadIn&#x60; in milliseconds.
+        /// </summary>
+        /// <value>&#x60;[General]&#x60; &#x60;AudioLeadIn&#x60; in milliseconds.</value>
+        [DataMember(Name = "audioLeadIn", EmitDefaultValue = false)]
+        public double AudioLeadIn { get; set; }
+
+        /// <summary>
         /// The map&#39;s background filename from &#x60;[Events]&#x60;, if any.
         /// </summary>
         /// <value>The map&#39;s background filename from &#x60;[Events]&#x60;, if any.</value>
         [DataMember(Name = "backgroundPath", EmitDefaultValue = true)]
         public string BackgroundPath { get; set; }
+
+        /// <summary>
+        /// The beatmap set id from &#x60;[Metadata]&#x60;.
+        /// </summary>
+        /// <value>The beatmap set id from &#x60;[Metadata]&#x60;.</value>
+        [DataMember(Name = "beatmapSetId", EmitDefaultValue = false)]
+        public long BeatmapSetId { get; set; }
 
         /// <summary>
         /// Editor bookmark timestamps in milliseconds.
@@ -244,6 +279,13 @@ namespace tochiRes.osbTK.Model
         public double OverallDifficulty { get; set; }
 
         /// <summary>
+        /// &#x60;[General]&#x60; &#x60;PreviewTime&#x60; in milliseconds (&#x60;-1&#x60; when unset).
+        /// </summary>
+        /// <value>&#x60;[General]&#x60; &#x60;PreviewTime&#x60; in milliseconds (&#x60;-1&#x60; when unset).</value>
+        [DataMember(Name = "previewTime", EmitDefaultValue = false)]
+        public double PreviewTime { get; set; }
+
+        /// <summary>
         /// Slider velocity multiplier.
         /// </summary>
         /// <value>Slider velocity multiplier.</value>
@@ -258,11 +300,25 @@ namespace tochiRes.osbTK.Model
         public double SliderTickRate { get; set; }
 
         /// <summary>
+        /// The map&#39;s source.
+        /// </summary>
+        /// <value>The map&#39;s source.</value>
+        [DataMember(Name = "source", EmitDefaultValue = false)]
+        public string Source { get; set; }
+
+        /// <summary>
         /// Stack leniency.
         /// </summary>
         /// <value>Stack leniency.</value>
         [DataMember(Name = "stackLeniency", IsRequired = true, EmitDefaultValue = true)]
         public double StackLeniency { get; set; }
+
+        /// <summary>
+        /// The map&#39;s tags.
+        /// </summary>
+        /// <value>The map&#39;s tags.</value>
+        [DataMember(Name = "tags", EmitDefaultValue = false)]
+        public string Tags { get; set; }
 
         /// <summary>
         /// The map&#39;s control points.
@@ -277,6 +333,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The map title.</value>
         [DataMember(Name = "title", IsRequired = true, EmitDefaultValue = true)]
         public string Title { get; set; }
+
+        /// <summary>
+        /// The map title in its original script.
+        /// </summary>
+        /// <value>The map title in its original script.</value>
+        [DataMember(Name = "titleUnicode", EmitDefaultValue = false)]
+        public string TitleUnicode { get; set; }
 
         /// <summary>
         /// The difficulty name.
@@ -295,8 +358,11 @@ namespace tochiRes.osbTK.Model
             sb.Append("class Beatmap {\n");
             sb.Append("  ApproachRate: ").Append(ApproachRate).Append("\n");
             sb.Append("  Artist: ").Append(Artist).Append("\n");
+            sb.Append("  ArtistUnicode: ").Append(ArtistUnicode).Append("\n");
             sb.Append("  AudioFilename: ").Append(AudioFilename).Append("\n");
+            sb.Append("  AudioLeadIn: ").Append(AudioLeadIn).Append("\n");
             sb.Append("  BackgroundPath: ").Append(BackgroundPath).Append("\n");
+            sb.Append("  BeatmapSetId: ").Append(BeatmapSetId).Append("\n");
             sb.Append("  Bookmarks: ").Append(Bookmarks).Append("\n");
             sb.Append("  Breaks: ").Append(Breaks).Append("\n");
             sb.Append("  CircleSize: ").Append(CircleSize).Append("\n");
@@ -308,11 +374,15 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Mode: ").Append(Mode).Append("\n");
             sb.Append("  OverallDifficulty: ").Append(OverallDifficulty).Append("\n");
+            sb.Append("  PreviewTime: ").Append(PreviewTime).Append("\n");
             sb.Append("  SliderMultiplier: ").Append(SliderMultiplier).Append("\n");
             sb.Append("  SliderTickRate: ").Append(SliderTickRate).Append("\n");
+            sb.Append("  Source: ").Append(Source).Append("\n");
             sb.Append("  StackLeniency: ").Append(StackLeniency).Append("\n");
+            sb.Append("  Tags: ").Append(Tags).Append("\n");
             sb.Append("  TimingPoints: ").Append(TimingPoints).Append("\n");
             sb.Append("  Title: ").Append(Title).Append("\n");
+            sb.Append("  TitleUnicode: ").Append(TitleUnicode).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

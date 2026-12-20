@@ -614,6 +614,8 @@ public static class AllOperations
         new OperationCoverage("Matrix4.translation", "Matrix4", "client", "Translation", "client.Translation(options)"),
         new OperationCoverage("Matrix4.transpose", "Matrix4", "client", "Transpose", "client.Transpose(options)"),
         new OperationCoverage("Media.encodeVideo", "Media", "client", "EncodeVideo", "client.EncodeVideo(options)"),
+        new OperationCoverage("Media.exportStoryboardFrames", "Media", "client", "ExportStoryboardFrames", "client.ExportStoryboardFrames(options)"),
+        new OperationCoverage("Media.exportStoryboardGIF", "Media", "client", "ExportStoryboardGIF", "client.ExportStoryboardGIF(options)"),
         new OperationCoverage("Media.exportStoryboardVideo", "Media", "client", "ExportStoryboardVideo", "client.ExportStoryboardVideo(options)"),
         new OperationCoverage("Media.extractAudio", "Media", "client", "ExtractAudio", "client.ExtractAudio(options)"),
         new OperationCoverage("Media.extractFrames", "Media", "client", "ExtractFrames", "client.ExtractFrames(options)"),

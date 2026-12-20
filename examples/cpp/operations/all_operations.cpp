@@ -610,6 +610,8 @@ static const std::vector<OperationCoverage> kOperations = {
     OperationCoverage{"Matrix4.translation", "Matrix4", "client", "translation", "client.translation(options)"},
     OperationCoverage{"Matrix4.transpose", "Matrix4", "client", "transpose", "client.transpose(options)"},
     OperationCoverage{"Media.encodeVideo", "Media", "client", "encode_video", "client.encode_video(options)"},
+    OperationCoverage{"Media.exportStoryboardFrames", "Media", "client", "export_storyboard_frames", "client.export_storyboard_frames(options)"},
+    OperationCoverage{"Media.exportStoryboardGIF", "Media", "client", "export_storyboard_gif", "client.export_storyboard_gif(options)"},
     OperationCoverage{"Media.exportStoryboardVideo", "Media", "client", "export_storyboard_video", "client.export_storyboard_video(options)"},
     OperationCoverage{"Media.extractAudio", "Media", "client", "extract_audio", "client.extract_audio(options)"},
     OperationCoverage{"Media.extractFrames", "Media", "client", "extract_frames", "client.extract_frames(options)"},

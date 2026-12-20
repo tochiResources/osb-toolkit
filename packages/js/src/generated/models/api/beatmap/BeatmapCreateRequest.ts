@@ -57,13 +57,25 @@ export interface BeatmapCreateRequest {
      */
     artist?: string;
     /**
+     * The map artist in its original script.
+     */
+    artistUnicode?: string;
+    /**
      * The audio filename.
      */
     audioFilename?: string;
     /**
+     * `[General]` `AudioLeadIn` in milliseconds.
+     */
+    audioLeadIn?: number;
+    /**
      * The mapset background filename.
      */
     backgroundPath?: string | null;
+    /**
+     * The beatmap set id.
+     */
+    beatmapSetId?: number;
     /**
      * Editor bookmark timestamps.
      */
@@ -109,6 +121,10 @@ export interface BeatmapCreateRequest {
      */
     overallDifficulty?: number;
     /**
+     * `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+     */
+    previewTime?: number;
+    /**
      * Slider velocity multiplier.
      */
     sliderMultiplier?: number;
@@ -117,9 +133,17 @@ export interface BeatmapCreateRequest {
      */
     sliderTickRate?: number;
     /**
+     * The map's source.
+     */
+    source?: string;
+    /**
      * Stack leniency.
      */
     stackLeniency?: number;
+    /**
+     * The map's tags.
+     */
+    tags?: string;
     /**
      * Timing points.
      */
@@ -128,6 +152,10 @@ export interface BeatmapCreateRequest {
      * The map title.
      */
     title?: string;
+    /**
+     * The map title in its original script.
+     */
+    titleUnicode?: string;
     /**
      * The difficulty name.
      */
@@ -159,8 +187,11 @@ export function BeatmapCreateRequestFromJSONTyped(json: any, ignoreDiscriminator
         
         'approachRate': json['approachRate'] == null ? undefined : json['approachRate'],
         'artist': json['artist'] == null ? undefined : json['artist'],
+        'artistUnicode': json['artistUnicode'] == null ? undefined : json['artistUnicode'],
         'audioFilename': json['audioFilename'] == null ? undefined : json['audioFilename'],
+        'audioLeadIn': json['audioLeadIn'] == null ? undefined : json['audioLeadIn'],
         'backgroundPath': json['backgroundPath'] === undefined ? undefined : json['backgroundPath'] === null ? null : json['backgroundPath'],
+        'beatmapSetId': json['beatmapSetId'] == null ? undefined : json['beatmapSetId'],
         'bookmarks': json['bookmarks'] == null ? undefined : json['bookmarks'],
         'breaks': json['breaks'] == null ? undefined : ((json['breaks'] as Array<any>).map(BeatmapBreakFromJSON)),
         'circleSize': json['circleSize'] == null ? undefined : json['circleSize'],
@@ -172,11 +203,15 @@ export function BeatmapCreateRequestFromJSONTyped(json: any, ignoreDiscriminator
         'id': json['id'] == null ? undefined : json['id'],
         'mode': json['mode'] == null ? undefined : json['mode'],
         'overallDifficulty': json['overallDifficulty'] == null ? undefined : json['overallDifficulty'],
+        'previewTime': json['previewTime'] == null ? undefined : json['previewTime'],
         'sliderMultiplier': json['sliderMultiplier'] == null ? undefined : json['sliderMultiplier'],
         'sliderTickRate': json['sliderTickRate'] == null ? undefined : json['sliderTickRate'],
+        'source': json['source'] == null ? undefined : json['source'],
         'stackLeniency': json['stackLeniency'] == null ? undefined : json['stackLeniency'],
+        'tags': json['tags'] == null ? undefined : json['tags'],
         'timingPoints': json['timingPoints'] == null ? undefined : ((json['timingPoints'] as Array<any>).map(ControlPointFromJSON)),
         'title': json['title'] == null ? undefined : json['title'],
+        'titleUnicode': json['titleUnicode'] == null ? undefined : json['titleUnicode'],
         'version': json['version'] == null ? undefined : json['version'],
     };
 }
@@ -200,8 +235,11 @@ export function BeatmapCreateRequestToJSONTyped(value?: BeatmapCreateRequest | n
         
         'approachRate': value['approachRate'],
         'artist': value['artist'],
+        'artistUnicode': value['artistUnicode'],
         'audioFilename': value['audioFilename'],
+        'audioLeadIn': value['audioLeadIn'],
         'backgroundPath': value['backgroundPath'],
+        'beatmapSetId': value['beatmapSetId'],
         'bookmarks': value['bookmarks'],
         'breaks': value['breaks'] == null ? undefined : ((value['breaks'] as Array<any>).map(BeatmapBreakToJSON)),
         'circleSize': value['circleSize'],
@@ -213,11 +251,15 @@ export function BeatmapCreateRequestToJSONTyped(value?: BeatmapCreateRequest | n
         'id': value['id'],
         'mode': value['mode'],
         'overallDifficulty': value['overallDifficulty'],
+        'previewTime': value['previewTime'],
         'sliderMultiplier': value['sliderMultiplier'],
         'sliderTickRate': value['sliderTickRate'],
+        'source': value['source'],
         'stackLeniency': value['stackLeniency'],
+        'tags': value['tags'],
         'timingPoints': value['timingPoints'] == null ? undefined : ((value['timingPoints'] as Array<any>).map(ControlPointToJSON)),
         'title': value['title'],
+        'titleUnicode': value['titleUnicode'],
         'version': value['version'],
     };
 }

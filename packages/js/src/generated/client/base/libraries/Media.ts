@@ -102,11 +102,119 @@ export abstract class Media {
     }
 
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
-     * @param output The output video path.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
+     * @param width The output width in pixels.
+     * @param height The output height in pixels.
+     *
+     * @returns The exported frame count, directory and filename pattern
+     */
+    static async exportStoryboardFrames(text: string, resourceDir: string, output: string, width: number, height: number): Promise<FrameResult>;
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     *
+     * @param text The `.osb` storyboard text.
+     * @param resourceDir The directory textures are resolved against.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
+     * @param width The output width in pixels.
+     * @param height The output height in pixels.
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `outputDir`, `pixelFormat`, `preset`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
+     *
+     * @returns The exported frame count, directory and filename pattern
+     */
+    static async exportStoryboardFrames(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): Promise<FrameResult>;
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     *
+     * @param options A storyboard-to-video export request.
+     *
+     * @returns The exported frame count, directory and filename pattern
+     */
+    static async exportStoryboardFrames(options: StoryboardVideoOptions): Promise<FrameResult>;
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     *
+     * @param options A storyboard-to-video export request.
+     *
+     * @returns The exported frame count, directory and filename pattern
+     */
+    static async exportStoryboardFrames(...args: unknown[]): Promise<FrameResult> {
+        const options: StoryboardVideoOptions =
+            args.length === 1 && isStoryboardVideoOptions(args[0])
+            ? args[0]
+            : args.length === 5
+            ? ({ text: args[0], resourceDir: args[1], output: args[2], width: args[3], height: args[4] } as StoryboardVideoOptions)
+            : args.length === 6
+            ? ({ ...(args[5] as object | undefined), text: args[0], resourceDir: args[1], output: args[2], width: args[3], height: args[4] } as StoryboardVideoOptions)
+            : (() => {
+                  throw new TypeError(`exportStoryboardFrames: unsupported arguments`);
+              })();
+        return new MediaAPI(this.configuration).exportStoryboardFrames(options);
+    }
+
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     *
+     * @param text The `.osb` storyboard text.
+     * @param resourceDir The directory textures are resolved against.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
+     * @param width The output width in pixels.
+     * @param height The output height in pixels.
+     *
+     * @returns The exported GIF's metadata
+     */
+    static async exportStoryboardGIF(text: string, resourceDir: string, output: string, width: number, height: number): Promise<MediaInfo>;
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     *
+     * @param text The `.osb` storyboard text.
+     * @param resourceDir The directory textures are resolved against.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
+     * @param width The output width in pixels.
+     * @param height The output height in pixels.
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `outputDir`, `pixelFormat`, `preset`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
+     *
+     * @returns The exported GIF's metadata
+     */
+    static async exportStoryboardGIF(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): Promise<MediaInfo>;
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     *
+     * @param options A storyboard-to-video export request.
+     *
+     * @returns The exported GIF's metadata
+     */
+    static async exportStoryboardGIF(options: StoryboardVideoOptions): Promise<MediaInfo>;
+    /**
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     *
+     * @param options A storyboard-to-video export request.
+     *
+     * @returns The exported GIF's metadata
+     */
+    static async exportStoryboardGIF(...args: unknown[]): Promise<MediaInfo> {
+        const options: StoryboardVideoOptions =
+            args.length === 1 && isStoryboardVideoOptions(args[0])
+            ? args[0]
+            : args.length === 5
+            ? ({ text: args[0], resourceDir: args[1], output: args[2], width: args[3], height: args[4] } as StoryboardVideoOptions)
+            : args.length === 6
+            ? ({ ...(args[5] as object | undefined), text: args[0], resourceDir: args[1], output: args[2], width: args[3], height: args[4] } as StoryboardVideoOptions)
+            : (() => {
+                  throw new TypeError(`exportStoryboardGIF: unsupported arguments`);
+              })();
+        return new MediaAPI(this.configuration).exportStoryboardGIF(options);
+    }
+
+    /**
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     *
+     * @param text The `.osb` storyboard text.
+     * @param resourceDir The directory textures are resolved against.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
      *
@@ -114,20 +222,20 @@ export abstract class Media {
      */
     static async exportStoryboardVideo(text: string, resourceDir: string, output: string, width: number, height: number): Promise<MediaInfo>;
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
-     * @param output The output video path.
+     * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
-     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `codec`, `crf`, `end`, `ffmpegPath`, `ffprobePath`, `fps`, `pixelFormat`, `preset`, `resolutionX`, `resolutionY`, `start`, `videoBitrate`).
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `outputDir`, `pixelFormat`, `preset`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
      *
      * @returns The exported video's metadata
      */
     static async exportStoryboardVideo(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): Promise<MediaInfo>;
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      *
      * @param options A storyboard-to-video export request.
      *
@@ -135,7 +243,7 @@ export abstract class Media {
      */
     static async exportStoryboardVideo(options: StoryboardVideoOptions): Promise<MediaInfo>;
     /**
-     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      *
      * @param options A storyboard-to-video export request.
      *

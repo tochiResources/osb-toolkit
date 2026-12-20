@@ -1064,14 +1064,29 @@ public sealed class BeatmapCreateOptions
     public string Artist { get; set; }
 
     /// <summary>
+    /// The map artist in its original script.
+    /// </summary>
+    public string ArtistUnicode { get; set; }
+
+    /// <summary>
     /// The audio filename.
     /// </summary>
     public string AudioFilename { get; set; }
 
     /// <summary>
+    /// `[General]` `AudioLeadIn` in milliseconds.
+    /// </summary>
+    public double AudioLeadIn { get; set; }
+
+    /// <summary>
     /// The mapset background filename.
     /// </summary>
     public string BackgroundPath { get; set; }
+
+    /// <summary>
+    /// The beatmap set id.
+    /// </summary>
+    public int BeatmapSetId { get; set; }
 
     /// <summary>
     /// Editor bookmark timestamps.
@@ -1129,6 +1144,11 @@ public sealed class BeatmapCreateOptions
     public double OverallDifficulty { get; set; }
 
     /// <summary>
+    /// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+    /// </summary>
+    public double PreviewTime { get; set; }
+
+    /// <summary>
     /// Slider velocity multiplier.
     /// </summary>
     public double SliderMultiplier { get; set; }
@@ -1139,9 +1159,19 @@ public sealed class BeatmapCreateOptions
     public double SliderTickRate { get; set; }
 
     /// <summary>
+    /// The map's source.
+    /// </summary>
+    public string Source { get; set; }
+
+    /// <summary>
     /// Stack leniency.
     /// </summary>
     public double StackLeniency { get; set; }
+
+    /// <summary>
+    /// The map's tags.
+    /// </summary>
+    public string Tags { get; set; }
 
     /// <summary>
     /// Timing points.
@@ -1152,6 +1182,11 @@ public sealed class BeatmapCreateOptions
     /// The map title.
     /// </summary>
     public string Title { get; set; }
+
+    /// <summary>
+    /// The map title in its original script.
+    /// </summary>
+    public string TitleUnicode { get; set; }
 
     /// <summary>
     /// The difficulty name.
@@ -1183,45 +1218,90 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapCreateOptions with positional values.
+    /// </summary>
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename)
+    {
+        this.ApproachRate = ApproachRate;
+        this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
     }
 
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapCreateOptions with positional values.
+    /// </summary>
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath)
+    {
+        this.ApproachRate = ApproachRate;
+        this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
+        this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
     }
 
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapCreateOptions with positional values.
+    /// </summary>
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks)
+    {
+        this.ApproachRate = ApproachRate;
+        this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
+        this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
+        this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
     }
 
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
     }
@@ -1229,12 +1309,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1243,12 +1326,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1258,12 +1344,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1274,12 +1363,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1291,12 +1383,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1309,12 +1404,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1328,12 +1426,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1348,12 +1449,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1369,12 +1473,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1391,12 +1498,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double PreviewTime)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1408,18 +1518,48 @@ public sealed class BeatmapCreateOptions
         this.Id = Id;
         this.Mode = Mode;
         this.OverallDifficulty = OverallDifficulty;
+        this.PreviewTime = PreviewTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapCreateOptions with positional values.
+    /// </summary>
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double PreviewTime, double SliderMultiplier)
+    {
+        this.ApproachRate = ApproachRate;
+        this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
+        this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
+        this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
+        this.Bookmarks = Bookmarks;
+        this.Breaks = Breaks;
+        this.CircleSize = CircleSize;
+        this.ComboColors = ComboColors;
+        this.Creator = Creator;
+        this.FormatVersion = FormatVersion;
+        this.HitObjects = HitObjects;
+        this.HpDrainRate = HpDrainRate;
+        this.Id = Id;
+        this.Mode = Mode;
+        this.OverallDifficulty = OverallDifficulty;
+        this.PreviewTime = PreviewTime;
         this.SliderMultiplier = SliderMultiplier;
     }
 
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier, double SliderTickRate)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double PreviewTime, double SliderMultiplier, double SliderTickRate)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1431,6 +1571,7 @@ public sealed class BeatmapCreateOptions
         this.Id = Id;
         this.Mode = Mode;
         this.OverallDifficulty = OverallDifficulty;
+        this.PreviewTime = PreviewTime;
         this.SliderMultiplier = SliderMultiplier;
         this.SliderTickRate = SliderTickRate;
     }
@@ -1438,12 +1579,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier, double SliderTickRate, double StackLeniency)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double PreviewTime, double SliderMultiplier, double SliderTickRate, string Source)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1455,20 +1599,54 @@ public sealed class BeatmapCreateOptions
         this.Id = Id;
         this.Mode = Mode;
         this.OverallDifficulty = OverallDifficulty;
+        this.PreviewTime = PreviewTime;
         this.SliderMultiplier = SliderMultiplier;
         this.SliderTickRate = SliderTickRate;
+        this.Source = Source;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapCreateOptions with positional values.
+    /// </summary>
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double PreviewTime, double SliderMultiplier, double SliderTickRate, string Source, double StackLeniency)
+    {
+        this.ApproachRate = ApproachRate;
+        this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
+        this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
+        this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
+        this.Bookmarks = Bookmarks;
+        this.Breaks = Breaks;
+        this.CircleSize = CircleSize;
+        this.ComboColors = ComboColors;
+        this.Creator = Creator;
+        this.FormatVersion = FormatVersion;
+        this.HitObjects = HitObjects;
+        this.HpDrainRate = HpDrainRate;
+        this.Id = Id;
+        this.Mode = Mode;
+        this.OverallDifficulty = OverallDifficulty;
+        this.PreviewTime = PreviewTime;
+        this.SliderMultiplier = SliderMultiplier;
+        this.SliderTickRate = SliderTickRate;
+        this.Source = Source;
         this.StackLeniency = StackLeniency;
     }
 
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier, double SliderTickRate, double StackLeniency, List<ControlPoint> TimingPoints)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double PreviewTime, double SliderMultiplier, double SliderTickRate, string Source, double StackLeniency, string Tags)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1480,21 +1658,58 @@ public sealed class BeatmapCreateOptions
         this.Id = Id;
         this.Mode = Mode;
         this.OverallDifficulty = OverallDifficulty;
+        this.PreviewTime = PreviewTime;
         this.SliderMultiplier = SliderMultiplier;
         this.SliderTickRate = SliderTickRate;
+        this.Source = Source;
         this.StackLeniency = StackLeniency;
+        this.Tags = Tags;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapCreateOptions with positional values.
+    /// </summary>
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double PreviewTime, double SliderMultiplier, double SliderTickRate, string Source, double StackLeniency, string Tags, List<ControlPoint> TimingPoints)
+    {
+        this.ApproachRate = ApproachRate;
+        this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
+        this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
+        this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
+        this.Bookmarks = Bookmarks;
+        this.Breaks = Breaks;
+        this.CircleSize = CircleSize;
+        this.ComboColors = ComboColors;
+        this.Creator = Creator;
+        this.FormatVersion = FormatVersion;
+        this.HitObjects = HitObjects;
+        this.HpDrainRate = HpDrainRate;
+        this.Id = Id;
+        this.Mode = Mode;
+        this.OverallDifficulty = OverallDifficulty;
+        this.PreviewTime = PreviewTime;
+        this.SliderMultiplier = SliderMultiplier;
+        this.SliderTickRate = SliderTickRate;
+        this.Source = Source;
+        this.StackLeniency = StackLeniency;
+        this.Tags = Tags;
         this.TimingPoints = TimingPoints;
     }
 
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier, double SliderTickRate, double StackLeniency, List<ControlPoint> TimingPoints, string Title)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double PreviewTime, double SliderMultiplier, double SliderTickRate, string Source, double StackLeniency, string Tags, List<ControlPoint> TimingPoints, string Title)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1506,9 +1721,12 @@ public sealed class BeatmapCreateOptions
         this.Id = Id;
         this.Mode = Mode;
         this.OverallDifficulty = OverallDifficulty;
+        this.PreviewTime = PreviewTime;
         this.SliderMultiplier = SliderMultiplier;
         this.SliderTickRate = SliderTickRate;
+        this.Source = Source;
         this.StackLeniency = StackLeniency;
+        this.Tags = Tags;
         this.TimingPoints = TimingPoints;
         this.Title = Title;
     }
@@ -1516,12 +1734,15 @@ public sealed class BeatmapCreateOptions
     /// <summary>
     /// Initializes a new instance of BeatmapCreateOptions with positional values.
     /// </summary>
-    public BeatmapCreateOptions(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier, double SliderTickRate, double StackLeniency, List<ControlPoint> TimingPoints, string Title, string Version)
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double PreviewTime, double SliderMultiplier, double SliderTickRate, string Source, double StackLeniency, string Tags, List<ControlPoint> TimingPoints, string Title, string TitleUnicode)
     {
         this.ApproachRate = ApproachRate;
         this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
         this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
         this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
         this.Bookmarks = Bookmarks;
         this.Breaks = Breaks;
         this.CircleSize = CircleSize;
@@ -1533,11 +1754,49 @@ public sealed class BeatmapCreateOptions
         this.Id = Id;
         this.Mode = Mode;
         this.OverallDifficulty = OverallDifficulty;
+        this.PreviewTime = PreviewTime;
         this.SliderMultiplier = SliderMultiplier;
         this.SliderTickRate = SliderTickRate;
+        this.Source = Source;
         this.StackLeniency = StackLeniency;
+        this.Tags = Tags;
         this.TimingPoints = TimingPoints;
         this.Title = Title;
+        this.TitleUnicode = TitleUnicode;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapCreateOptions with positional values.
+    /// </summary>
+    public BeatmapCreateOptions(double ApproachRate, string Artist, string ArtistUnicode, string AudioFilename, double AudioLeadIn, string BackgroundPath, int BeatmapSetId, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double PreviewTime, double SliderMultiplier, double SliderTickRate, string Source, double StackLeniency, string Tags, List<ControlPoint> TimingPoints, string Title, string TitleUnicode, string Version)
+    {
+        this.ApproachRate = ApproachRate;
+        this.Artist = Artist;
+        this.ArtistUnicode = ArtistUnicode;
+        this.AudioFilename = AudioFilename;
+        this.AudioLeadIn = AudioLeadIn;
+        this.BackgroundPath = BackgroundPath;
+        this.BeatmapSetId = BeatmapSetId;
+        this.Bookmarks = Bookmarks;
+        this.Breaks = Breaks;
+        this.CircleSize = CircleSize;
+        this.ComboColors = ComboColors;
+        this.Creator = Creator;
+        this.FormatVersion = FormatVersion;
+        this.HitObjects = HitObjects;
+        this.HpDrainRate = HpDrainRate;
+        this.Id = Id;
+        this.Mode = Mode;
+        this.OverallDifficulty = OverallDifficulty;
+        this.PreviewTime = PreviewTime;
+        this.SliderMultiplier = SliderMultiplier;
+        this.SliderTickRate = SliderTickRate;
+        this.Source = Source;
+        this.StackLeniency = StackLeniency;
+        this.Tags = Tags;
+        this.TimingPoints = TimingPoints;
+        this.Title = Title;
+        this.TitleUnicode = TitleUnicode;
         this.Version = Version;
     }
 }
@@ -27877,6 +28136,12 @@ public sealed class StoryboardVideoOptions
     public string AudioPath { get; set; }
 
     /// <summary>
+    /// An optional beatmap model: its audio timeline, metadata, background,
+    /// hit objects and replay timing are used for the export.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
     /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
     /// The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
     /// `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
@@ -27889,6 +28154,18 @@ public sealed class StoryboardVideoOptions
     /// browser it is the encoder's quantizer.
     /// </summary>
     public int? Crf { get; set; }
+
+    /// <summary>
+    /// Embed the beatmap metadata as video metadata (default when a beatmap is
+    /// given).
+    /// </summary>
+    public bool? EmbedMetadata { get; set; }
+
+    /// <summary>
+    /// Embed a thumbnail in the video (default when a beatmap or thumbnail is
+    /// available).
+    /// </summary>
+    public bool? EmbedThumbnail { get; set; }
 
     /// <summary>
     /// The end time in seconds (default: the last command's end time, even past the soundtrack).
@@ -27907,9 +28184,19 @@ public sealed class StoryboardVideoOptions
     public string FfprobePath { get; set; }
 
     /// <summary>
+    /// The image format for `Media.exportStoryboardFrames` (default PNG).
+    /// </summary>
+    public FrameImageFormat? Format { get; set; }
+
+    /// <summary>
     /// The frame rate (default `60`).
     /// </summary>
     public double? Fps { get; set; }
+
+    /// <summary>
+    /// Gameplay rendering options and per-element visibility toggles.
+    /// </summary>
+    public GameplayOptions Gameplay { get; set; }
 
     /// <summary>
     /// The output height in pixels.
@@ -27917,9 +28204,39 @@ public sealed class StoryboardVideoOptions
     public int Height { get; set; }
 
     /// <summary>
-    /// The output video path.
+    /// Draw the beatmap's osu! hit objects (default when a beatmap is given).
+    /// </summary>
+    public bool? Hitobjects { get; set; }
+
+    /// <summary>
+    /// Enable gameplay hitsounds mixed into the soundtrack (default: enabled
+    /// when a beatmap is supplied). Samples come from `mapsetPath` when given,
+    /// otherwise from the skin.
+    /// </summary>
+    public bool? Hitsounds { get; set; }
+
+    /// <summary>
+    /// The JPEG quality for exported frames (`1`-`100`, default `90`).
+    /// </summary>
+    public int? JpegQuality { get; set; }
+
+    /// <summary>
+    /// The mapset folder (or `.osz` archive / `.osu` file) used to load
+    /// beatmap hitsound samples and default audio/background assets.
+    /// </summary>
+    public string MapsetPath { get; set; }
+
+    /// <summary>
+    /// The output path: the video/GIF file, or the output directory for
+    /// exported frames.
     /// </summary>
     public string Output { get; set; }
+
+    /// <summary>
+    /// The output directory for `Media.exportStoryboardFrames` (overrides
+    /// `output` when set).
+    /// </summary>
+    public string OutputDir { get; set; }
 
     /// <summary>
     /// The output pixel format (default `yuv420p`).
@@ -27930,6 +28247,11 @@ public sealed class StoryboardVideoOptions
     /// The encoder speed/size trade-off (ffmpeg `-preset`; native only).
     /// </summary>
     public VideoPreset? Preset { get; set; }
+
+    /// <summary>
+    /// An `.osr` replay file whose cursor is rendered over the gameplay.
+    /// </summary>
+    public string ReplayPath { get; set; }
 
     /// <summary>
     /// The storyboard playfield width (default `640`).
@@ -27947,14 +28269,45 @@ public sealed class StoryboardVideoOptions
     public string ResourceDir { get; set; }
 
     /// <summary>
-    /// The start time in seconds (default: the first command's start time, clamped to `0`).
+    /// Use the skin's hitsound samples instead of samples from `mapsetPath`
+    /// (default `false`).
+    /// </summary>
+    public bool? SkinHitsounds { get; set; }
+
+    /// <summary>
+    /// A skin folder path or `.osk` archive used to draw hit objects and
+    /// resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+    /// </summary>
+    public string SkinPath { get; set; }
+
+    /// <summary>
+    /// The start time in seconds (default: the beatmap audio timeline's start,
+    /// usually `0`; an explicit negative pre-roll starts at the storyboard's
+    /// first command).
     /// </summary>
     public double? Start { get; set; }
+
+    /// <summary>
+    /// How much to darken the storyboard under the gameplay (`0` = none, `1` =
+    /// fully black); values above `1` are treated as percentages.
+    /// </summary>
+    public double? StoryboardDim { get; set; }
 
     /// <summary>
     /// The `.osb` storyboard text.
     /// </summary>
     public string Text { get; set; }
+
+    /// <summary>
+    /// An explicit thumbnail image path (default: the beatmap background, or a
+    /// frame at `PreviewTime + 5s` when available).
+    /// </summary>
+    public string ThumbnailPath { get; set; }
+
+    /// <summary>
+    /// The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
+    /// </summary>
+    public double? ThumbnailTime { get; set; }
 
     /// <summary>
     /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
@@ -28028,7 +28381,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28038,13 +28391,30 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28054,6 +28424,7 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
         this.Crf = Crf;
     }
@@ -28061,7 +28432,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28071,15 +28442,57 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
         this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
         this.End = End;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28089,8 +28502,11 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
         this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
         this.End = End;
         this.FfmpegPath = FfmpegPath;
     }
@@ -28098,7 +28514,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28108,8 +28524,11 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
         this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
         this.End = End;
         this.FfmpegPath = FfmpegPath;
         this.FfprobePath = FfprobePath;
@@ -28118,7 +28537,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28128,18 +28547,46 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
         this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
         this.End = End;
         this.FfmpegPath = FfmpegPath;
         this.FfprobePath = FfprobePath;
+        this.Format = Format;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
         this.Fps = Fps;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28149,19 +28596,200 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
         this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
         this.End = End;
         this.FfmpegPath = FfmpegPath;
         this.FfprobePath = FfprobePath;
+        this.Format = Format;
         this.Fps = Fps;
+        this.Gameplay = Gameplay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
         this.PixelFormat = PixelFormat;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat, VideoPreset? Preset)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28171,12 +28799,22 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
         this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
         this.End = End;
         this.FfmpegPath = FfmpegPath;
         this.FfprobePath = FfprobePath;
+        this.Format = Format;
         this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
         this.PixelFormat = PixelFormat;
         this.Preset = Preset;
     }
@@ -28184,7 +28822,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat, VideoPreset? Preset, double? ResolutionX)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, string ReplayPath)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28194,21 +28832,66 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
         this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
         this.End = End;
         this.FfmpegPath = FfmpegPath;
         this.FfprobePath = FfprobePath;
+        this.Format = Format;
         this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
         this.PixelFormat = PixelFormat;
         this.Preset = Preset;
+        this.ReplayPath = ReplayPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, string ReplayPath, double? ResolutionX)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
+        this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
+        this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat, VideoPreset? Preset, double? ResolutionX, double? ResolutionY)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, string ReplayPath, double? ResolutionX, double? ResolutionY)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28218,14 +28901,25 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
         this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
         this.End = End;
         this.FfmpegPath = FfmpegPath;
         this.FfprobePath = FfprobePath;
+        this.Format = Format;
         this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
         this.PixelFormat = PixelFormat;
         this.Preset = Preset;
+        this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
     }
@@ -28233,7 +28927,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat, VideoPreset? Preset, double? ResolutionX, double? ResolutionY, double? Start)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28243,23 +28937,111 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
         this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
         this.End = End;
         this.FfmpegPath = FfmpegPath;
         this.FfprobePath = FfprobePath;
+        this.Format = Format;
         this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
         this.PixelFormat = PixelFormat;
         this.Preset = Preset;
+        this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
+        this.SkinHitsounds = SkinHitsounds;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
+        this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
+        this.ReplayPath = ReplayPath;
+        this.ResolutionX = ResolutionX;
+        this.ResolutionY = ResolutionY;
+        this.SkinHitsounds = SkinHitsounds;
+        this.SkinPath = SkinPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath, double? Start)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
+        this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
+        this.ReplayPath = ReplayPath;
+        this.ResolutionX = ResolutionX;
+        this.ResolutionY = ResolutionY;
+        this.SkinHitsounds = SkinHitsounds;
+        this.SkinPath = SkinPath;
         this.Start = Start;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat, VideoPreset? Preset, double? ResolutionX, double? ResolutionY, double? Start, int? VideoBitrate)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -28269,17 +29051,156 @@ public sealed class StoryboardVideoOptions
         this.AudioBitrate = AudioBitrate;
         this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
         this.Codec = Codec;
         this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
         this.End = End;
         this.FfmpegPath = FfmpegPath;
         this.FfprobePath = FfprobePath;
+        this.Format = Format;
         this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
         this.PixelFormat = PixelFormat;
         this.Preset = Preset;
+        this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
+        this.SkinHitsounds = SkinHitsounds;
+        this.SkinPath = SkinPath;
         this.Start = Start;
+        this.StoryboardDim = StoryboardDim;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, string ThumbnailPath)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
+        this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
+        this.ReplayPath = ReplayPath;
+        this.ResolutionX = ResolutionX;
+        this.ResolutionY = ResolutionY;
+        this.SkinHitsounds = SkinHitsounds;
+        this.SkinPath = SkinPath;
+        this.Start = Start;
+        this.StoryboardDim = StoryboardDim;
+        this.ThumbnailPath = ThumbnailPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, string ThumbnailPath, double? ThumbnailTime)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
+        this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
+        this.ReplayPath = ReplayPath;
+        this.ResolutionX = ResolutionX;
+        this.ResolutionY = ResolutionY;
+        this.SkinHitsounds = SkinHitsounds;
+        this.SkinPath = SkinPath;
+        this.Start = Start;
+        this.StoryboardDim = StoryboardDim;
+        this.ThumbnailPath = ThumbnailPath;
+        this.ThumbnailTime = ThumbnailTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, Beatmap Beatmap, VideoCodec? Codec, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, string ThumbnailPath, double? ThumbnailTime, int? VideoBitrate)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.OutputDir = OutputDir;
+        this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
+        this.ReplayPath = ReplayPath;
+        this.ResolutionX = ResolutionX;
+        this.ResolutionY = ResolutionY;
+        this.SkinHitsounds = SkinHitsounds;
+        this.SkinPath = SkinPath;
+        this.Start = Start;
+        this.StoryboardDim = StoryboardDim;
+        this.ThumbnailPath = ThumbnailPath;
+        this.ThumbnailTime = ThumbnailTime;
         this.VideoBitrate = VideoBitrate;
     }
 }

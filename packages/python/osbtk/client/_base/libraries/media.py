@@ -4,10 +4,13 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.media.media_api import MediaAPI
 from osbtk.models.media.audio_codec import AudioCodec
+from osbtk.models.beatmap.beatmap import Beatmap
 from osbtk.models.api.media.encode_video_request import EncodeVideoRequest
 from osbtk.models.api.media.extract_audio_request import ExtractAudioRequest
 from osbtk.models.api.media.extract_frames_request import ExtractFramesRequest
+from osbtk.models.media.frame_image_format import FrameImageFormat
 from osbtk.models.api.media.frame_result import FrameResult
+from osbtk.models.media.gameplay_options import GameplayOptions
 from osbtk.models.media.media_info import MediaInfo
 from osbtk.models.api.media.media_info_request import MediaInfoRequest
 from osbtk.models.api.media.media_set_tools_request import MediaSetToolsRequest
@@ -126,13 +129,127 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def export_storyboard_video(cls, text: str, resourceDir: str, output: str, width: int, height: int) -> MediaInfo:
-        """Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+    def export_storyboard_frames(cls, text: str, resourceDir: str, output: str, width: int, height: int) -> FrameResult:
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
 
         Args:
             text: The `.osb` storyboard text.
             resourceDir: The directory textures are resolved against.
-            output: The output video path.
+            output: The output path: the video/GIF file, or the output directory for exported frames.
+            width: The output width in pixels.
+            height: The output height in pixels.
+
+        Returns:
+            The exported frame count, directory and filename pattern
+        """
+        ...
+
+    @overload
+    @classmethod
+    def export_storyboard_frames(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioBitrate: Optional[int] = None, audioCodec: Optional[AudioCodec] = None, audioPath: Optional[str] = None, beatmap: Optional[Beatmap] = None, codec: Optional[VideoCodec] = None, crf: Optional[int] = None, embedMetadata: Optional[bool] = None, embedThumbnail: Optional[bool] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, format: Optional[FrameImageFormat] = None, fps: Optional[float] = None, gameplay: Optional[GameplayOptions] = None, hitobjects: Optional[bool] = None, hitsounds: Optional[bool] = None, jpegQuality: Optional[int] = None, mapsetPath: Optional[str] = None, outputDir: Optional[str] = None, pixelFormat: Optional[PixelFormat] = None, preset: Optional[VideoPreset] = None, replayPath: Optional[str] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, skinHitsounds: Optional[bool] = None, skinPath: Optional[str] = None, start: Optional[float] = None, storyboardDim: Optional[float] = None, thumbnailPath: Optional[str] = None, thumbnailTime: Optional[float] = None, videoBitrate: Optional[int] = None) -> FrameResult:
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+
+        Args:
+            text: The `.osb` storyboard text.
+            resourceDir: The directory textures are resolved against.
+            output: The output path: the video/GIF file, or the output directory for exported frames.
+            width: The output width in pixels.
+            height: The output height in pixels.
+
+        Returns:
+            The exported frame count, directory and filename pattern
+        """
+        ...
+
+    @overload
+    @classmethod
+    def export_storyboard_frames(cls, options: StoryboardVideoOptions) -> FrameResult:
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+
+        Args:
+            options: A storyboard-to-video export request.
+
+        Returns:
+            The exported frame count, directory and filename pattern
+        """
+        ...
+
+    @classmethod
+    def export_storyboard_frames(cls, *args: object, **kwargs: object) -> FrameResult:
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+
+        Returns:
+            The exported frame count, directory and filename pattern
+        """
+        options = args[0] if args and isinstance(args[0], StoryboardVideoOptions) else StoryboardVideoOptions(*args, **kwargs)
+        return MediaAPI(cls._configuration()).export_storyboard_frames(StoryboardVideoRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def export_storyboard_gif(cls, text: str, resourceDir: str, output: str, width: int, height: int) -> MediaInfo:
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+
+        Args:
+            text: The `.osb` storyboard text.
+            resourceDir: The directory textures are resolved against.
+            output: The output path: the video/GIF file, or the output directory for exported frames.
+            width: The output width in pixels.
+            height: The output height in pixels.
+
+        Returns:
+            The exported GIF's metadata
+        """
+        ...
+
+    @overload
+    @classmethod
+    def export_storyboard_gif(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioBitrate: Optional[int] = None, audioCodec: Optional[AudioCodec] = None, audioPath: Optional[str] = None, beatmap: Optional[Beatmap] = None, codec: Optional[VideoCodec] = None, crf: Optional[int] = None, embedMetadata: Optional[bool] = None, embedThumbnail: Optional[bool] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, format: Optional[FrameImageFormat] = None, fps: Optional[float] = None, gameplay: Optional[GameplayOptions] = None, hitobjects: Optional[bool] = None, hitsounds: Optional[bool] = None, jpegQuality: Optional[int] = None, mapsetPath: Optional[str] = None, outputDir: Optional[str] = None, pixelFormat: Optional[PixelFormat] = None, preset: Optional[VideoPreset] = None, replayPath: Optional[str] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, skinHitsounds: Optional[bool] = None, skinPath: Optional[str] = None, start: Optional[float] = None, storyboardDim: Optional[float] = None, thumbnailPath: Optional[str] = None, thumbnailTime: Optional[float] = None, videoBitrate: Optional[int] = None) -> MediaInfo:
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+
+        Args:
+            text: The `.osb` storyboard text.
+            resourceDir: The directory textures are resolved against.
+            output: The output path: the video/GIF file, or the output directory for exported frames.
+            width: The output width in pixels.
+            height: The output height in pixels.
+
+        Returns:
+            The exported GIF's metadata
+        """
+        ...
+
+    @overload
+    @classmethod
+    def export_storyboard_gif(cls, options: StoryboardVideoOptions) -> MediaInfo:
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+
+        Args:
+            options: A storyboard-to-video export request.
+
+        Returns:
+            The exported GIF's metadata
+        """
+        ...
+
+    @classmethod
+    def export_storyboard_gif(cls, *args: object, **kwargs: object) -> MediaInfo:
+        """Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+
+        Returns:
+            The exported GIF's metadata
+        """
+        options = args[0] if args and isinstance(args[0], StoryboardVideoOptions) else StoryboardVideoOptions(*args, **kwargs)
+        return MediaAPI(cls._configuration()).export_storyboard_gif(StoryboardVideoRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def export_storyboard_video(cls, text: str, resourceDir: str, output: str, width: int, height: int) -> MediaInfo:
+        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+
+        Args:
+            text: The `.osb` storyboard text.
+            resourceDir: The directory textures are resolved against.
+            output: The output path: the video/GIF file, or the output directory for exported frames.
             width: The output width in pixels.
             height: The output height in pixels.
 
@@ -143,13 +260,13 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def export_storyboard_video(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioBitrate: Optional[int] = None, audioCodec: Optional[AudioCodec] = None, audioPath: Optional[str] = None, codec: Optional[VideoCodec] = None, crf: Optional[int] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, fps: Optional[float] = None, pixelFormat: Optional[PixelFormat] = None, preset: Optional[VideoPreset] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, start: Optional[float] = None, videoBitrate: Optional[int] = None) -> MediaInfo:
-        """Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+    def export_storyboard_video(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioBitrate: Optional[int] = None, audioCodec: Optional[AudioCodec] = None, audioPath: Optional[str] = None, beatmap: Optional[Beatmap] = None, codec: Optional[VideoCodec] = None, crf: Optional[int] = None, embedMetadata: Optional[bool] = None, embedThumbnail: Optional[bool] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, format: Optional[FrameImageFormat] = None, fps: Optional[float] = None, gameplay: Optional[GameplayOptions] = None, hitobjects: Optional[bool] = None, hitsounds: Optional[bool] = None, jpegQuality: Optional[int] = None, mapsetPath: Optional[str] = None, outputDir: Optional[str] = None, pixelFormat: Optional[PixelFormat] = None, preset: Optional[VideoPreset] = None, replayPath: Optional[str] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, skinHitsounds: Optional[bool] = None, skinPath: Optional[str] = None, start: Optional[float] = None, storyboardDim: Optional[float] = None, thumbnailPath: Optional[str] = None, thumbnailTime: Optional[float] = None, videoBitrate: Optional[int] = None) -> MediaInfo:
+        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
 
         Args:
             text: The `.osb` storyboard text.
             resourceDir: The directory textures are resolved against.
-            output: The output video path.
+            output: The output path: the video/GIF file, or the output directory for exported frames.
             width: The output width in pixels.
             height: The output height in pixels.
 
@@ -161,7 +278,7 @@ class Media(ABC):
     @overload
     @classmethod
     def export_storyboard_video(cls, options: StoryboardVideoOptions) -> MediaInfo:
-        """Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
 
         Args:
             options: A storyboard-to-video export request.
@@ -173,7 +290,7 @@ class Media(ABC):
 
     @classmethod
     def export_storyboard_video(cls, *args: object, **kwargs: object) -> MediaInfo:
-        """Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+        """Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
 
         Returns:
             The exported video's metadata

@@ -103,10 +103,16 @@ inline std::string request_json(const StoryboardVideoOptions& value) {
     add("text", sdk::detail::quote(value.text));
     add("resourceDir", sdk::detail::quote(value.resource_dir));
     add("output", sdk::detail::quote(value.output));
+    if (value.output_dir) add("outputDir", sdk::detail::quote(*value.output_dir));
+    if (value.format) add("format", sdk::detail::quote(*value.format));
+    if (value.jpeg_quality) add("jpegQuality", std::to_string(*value.jpeg_quality));
     if (value.audio_bitrate) add("audioBitrate", std::to_string(*value.audio_bitrate));
     if (value.audio_codec) add("audioCodec", sdk::detail::quote(sdk::to_string(*value.audio_codec)));
     if (value.audio_path) add("audioPath", sdk::detail::quote(*value.audio_path));
+    if (value.beatmap) add("beatmap", json(*value.beatmap));
     if (value.codec) add("codec", sdk::detail::quote(sdk::to_string(*value.codec)));
+    if (value.embed_metadata) add("embedMetadata", (*value.embed_metadata ? "true" : "false"));
+    if (value.embed_thumbnail) add("embedThumbnail", (*value.embed_thumbnail ? "true" : "false"));
     add("width", std::to_string(value.width));
     add("height", std::to_string(value.height));
     if (value.resolution_x) add("resolutionX", sdk::detail::number(*value.resolution_x));
@@ -120,6 +126,16 @@ inline std::string request_json(const StoryboardVideoOptions& value) {
     if (value.preset) add("preset", sdk::detail::quote(sdk::to_string(*value.preset)));
     if (value.crf) add("crf", std::to_string(*value.crf));
     if (value.video_bitrate) add("videoBitrate", std::to_string(*value.video_bitrate));
+    if (value.hitobjects) add("hitobjects", (*value.hitobjects ? "true" : "false"));
+    if (value.hitsounds) add("hitsounds", (*value.hitsounds ? "true" : "false"));
+    if (value.skin_hitsounds) add("skinHitsounds", (*value.skin_hitsounds ? "true" : "false"));
+    if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
+    if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
+    if (value.replay_path) add("replayPath", sdk::detail::quote(*value.replay_path));
+    if (value.storyboard_dim) add("storyboardDim", sdk::detail::number(*value.storyboard_dim));
+    if (value.gameplay) add("gameplay", json(*value.gameplay));
+    if (value.thumbnail_path) add("thumbnailPath", sdk::detail::quote(*value.thumbnail_path));
+    if (value.thumbnail_time) add("thumbnailTime", sdk::detail::number(*value.thumbnail_time));
     body += "}";
     return body;
 }

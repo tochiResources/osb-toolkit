@@ -38,6 +38,14 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub audio_path: Option<Option<String>>,
+    /// An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
+    #[serde(
+        rename = "beatmap",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub beatmap: Option<Option<Box<models::Beatmap>>>,
     /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
     #[serde(
         rename = "codec",
@@ -54,6 +62,22 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub crf: Option<Option<i32>>,
+    /// Embed the beatmap metadata as video metadata (default when a beatmap is given).
+    #[serde(
+        rename = "embedMetadata",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub embed_metadata: Option<Option<bool>>,
+    /// Embed a thumbnail in the video (default when a beatmap or thumbnail is available).
+    #[serde(
+        rename = "embedThumbnail",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub embed_thumbnail: Option<Option<bool>>,
     /// The end time in seconds (default: the last command's end time, even past the soundtrack).
     #[serde(
         rename = "end",
@@ -78,6 +102,14 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub ffprobe_path: Option<Option<String>>,
+    /// The image format for `Media.exportStoryboardFrames` (default PNG).
+    #[serde(
+        rename = "format",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub format: Option<Option<models::FrameImageFormat>>,
     /// The frame rate (default `60`).
     #[serde(
         rename = "fps",
@@ -86,12 +118,60 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub fps: Option<Option<f64>>,
+    /// Gameplay rendering options and per-element visibility toggles.
+    #[serde(
+        rename = "gameplay",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gameplay: Option<Option<Box<models::GameplayOptions>>>,
     /// The output height in pixels.
     #[serde(rename = "height")]
     pub height: i32,
-    /// The output video path.
+    /// Draw the beatmap's osu! hit objects (default when a beatmap is given).
+    #[serde(
+        rename = "hitobjects",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hitobjects: Option<Option<bool>>,
+    /// Enable gameplay hitsounds mixed into the soundtrack (default: enabled when a beatmap is supplied). Samples come from `mapsetPath` when given, otherwise from the skin.
+    #[serde(
+        rename = "hitsounds",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hitsounds: Option<Option<bool>>,
+    /// The JPEG quality for exported frames (`1`-`100`, default `90`).
+    #[serde(
+        rename = "jpegQuality",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub jpeg_quality: Option<Option<i32>>,
+    /// The mapset folder (or `.osz` archive / `.osu` file) used to load beatmap hitsound samples and default audio/background assets.
+    #[serde(
+        rename = "mapsetPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mapset_path: Option<Option<String>>,
+    /// The output path: the video/GIF file, or the output directory for exported frames.
     #[serde(rename = "output")]
     pub output: String,
+    /// The output directory for `Media.exportStoryboardFrames` (overrides `output` when set).
+    #[serde(
+        rename = "outputDir",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub output_dir: Option<Option<String>>,
     /// The output pixel format (default `yuv420p`).
     #[serde(
         rename = "pixelFormat",
@@ -108,6 +188,14 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub preset: Option<Option<models::VideoPreset>>,
+    /// An `.osr` replay file whose cursor is rendered over the gameplay.
+    #[serde(
+        rename = "replayPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub replay_path: Option<Option<String>>,
     /// The storyboard playfield width (default `640`).
     #[serde(
         rename = "resolutionX",
@@ -127,7 +215,23 @@ pub struct StoryboardVideoRequest {
     /// The directory textures are resolved against.
     #[serde(rename = "resourceDir")]
     pub resource_dir: String,
-    /// The start time in seconds (default: the first command's start time, clamped to `0`).
+    /// Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).
+    #[serde(
+        rename = "skinHitsounds",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub skin_hitsounds: Option<Option<bool>>,
+    /// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+    #[serde(
+        rename = "skinPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub skin_path: Option<Option<String>>,
+    /// The start time in seconds (default: the beatmap audio timeline's start, usually `0`; an explicit negative pre-roll starts at the storyboard's first command).
     #[serde(
         rename = "start",
         default,
@@ -135,9 +239,33 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub start: Option<Option<f64>>,
+    /// How much to darken the storyboard under the gameplay (`0` = none, `1` = fully black); values above `1` are treated as percentages.
+    #[serde(
+        rename = "storyboardDim",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storyboard_dim: Option<Option<f64>>,
     /// The `.osb` storyboard text.
     #[serde(rename = "text")]
     pub text: String,
+    /// An explicit thumbnail image path (default: the beatmap background, or a frame at `PreviewTime + 5s` when available).
+    #[serde(
+        rename = "thumbnailPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub thumbnail_path: Option<Option<String>>,
+    /// The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
+    #[serde(
+        rename = "thumbnailTime",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub thumbnail_time: Option<Option<f64>>,
     /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
     #[serde(
         rename = "videoBitrate",
@@ -164,21 +292,37 @@ impl StoryboardVideoRequest {
             audio_bitrate: None,
             audio_codec: None,
             audio_path: None,
+            beatmap: None,
             codec: None,
             crf: None,
+            embed_metadata: None,
+            embed_thumbnail: None,
             end: None,
             ffmpeg_path: None,
             ffprobe_path: None,
+            format: None,
             fps: None,
+            gameplay: None,
             height,
+            hitobjects: None,
+            hitsounds: None,
+            jpeg_quality: None,
+            mapset_path: None,
             output,
+            output_dir: None,
             pixel_format: None,
             preset: None,
+            replay_path: None,
             resolution_x: None,
             resolution_y: None,
             resource_dir,
+            skin_hitsounds: None,
+            skin_path: None,
             start: None,
+            storyboard_dim: None,
             text,
+            thumbnail_path: None,
+            thumbnail_time: None,
             video_bitrate: None,
             width,
         }

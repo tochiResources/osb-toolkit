@@ -23,10 +23,16 @@ type BeatmapCreateRequest struct {
 	ApproachRate *float64 `json:"approachRate,omitempty"`
 	// The map artist.
 	Artist *string `json:"artist,omitempty"`
+	// The map artist in its original script.
+	ArtistUnicode *string `json:"artistUnicode,omitempty"`
 	// The audio filename.
 	AudioFilename *string `json:"audioFilename,omitempty"`
+	// `[General]` `AudioLeadIn` in milliseconds.
+	AudioLeadIn *float64 `json:"audioLeadIn,omitempty"`
 	// The mapset background filename.
 	BackgroundPath NullableString `json:"backgroundPath,omitempty"`
+	// The beatmap set id.
+	BeatmapSetId *int64 `json:"beatmapSetId,omitempty"`
 	// Editor bookmark timestamps.
 	Bookmarks []float64 `json:"bookmarks,omitempty"`
 	// Break intervals.
@@ -49,16 +55,24 @@ type BeatmapCreateRequest struct {
 	Mode *int32 `json:"mode,omitempty"`
 	// Overall difficulty.
 	OverallDifficulty *float64 `json:"overallDifficulty,omitempty"`
+	// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+	PreviewTime *float64 `json:"previewTime,omitempty"`
 	// Slider velocity multiplier.
 	SliderMultiplier *float64 `json:"sliderMultiplier,omitempty"`
 	// Slider tick rate.
 	SliderTickRate *float64 `json:"sliderTickRate,omitempty"`
+	// The map's source.
+	Source *string `json:"source,omitempty"`
 	// Stack leniency.
 	StackLeniency *float64 `json:"stackLeniency,omitempty"`
+	// The map's tags.
+	Tags *string `json:"tags,omitempty"`
 	// Timing points.
 	TimingPoints []ControlPoint `json:"timingPoints,omitempty"`
 	// The map title.
 	Title *string `json:"title,omitempty"`
+	// The map title in its original script.
+	TitleUnicode *string `json:"titleUnicode,omitempty"`
 	// The difficulty name.
 	Version *string `json:"version,omitempty"`
 }
@@ -144,6 +158,38 @@ func (o *BeatmapCreateRequest) SetArtist(v string) {
 	o.Artist = &v
 }
 
+// GetArtistUnicode returns the ArtistUnicode field value if set, zero value otherwise.
+func (o *BeatmapCreateRequest) GetArtistUnicode() string {
+	if o == nil || IsNil(o.ArtistUnicode) {
+		var ret string
+		return ret
+	}
+	return *o.ArtistUnicode
+}
+
+// GetArtistUnicodeOk returns a tuple with the ArtistUnicode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BeatmapCreateRequest) GetArtistUnicodeOk() (*string, bool) {
+	if o == nil || IsNil(o.ArtistUnicode) {
+		return nil, false
+	}
+	return o.ArtistUnicode, true
+}
+
+// HasArtistUnicode returns a boolean if a field has been set.
+func (o *BeatmapCreateRequest) HasArtistUnicode() bool {
+	if o != nil && !IsNil(o.ArtistUnicode) {
+		return true
+	}
+
+	return false
+}
+
+// SetArtistUnicode gets a reference to the given string and assigns it to the ArtistUnicode field.
+func (o *BeatmapCreateRequest) SetArtistUnicode(v string) {
+	o.ArtistUnicode = &v
+}
+
 // GetAudioFilename returns the AudioFilename field value if set, zero value otherwise.
 func (o *BeatmapCreateRequest) GetAudioFilename() string {
 	if o == nil || IsNil(o.AudioFilename) {
@@ -174,6 +220,38 @@ func (o *BeatmapCreateRequest) HasAudioFilename() bool {
 // SetAudioFilename gets a reference to the given string and assigns it to the AudioFilename field.
 func (o *BeatmapCreateRequest) SetAudioFilename(v string) {
 	o.AudioFilename = &v
+}
+
+// GetAudioLeadIn returns the AudioLeadIn field value if set, zero value otherwise.
+func (o *BeatmapCreateRequest) GetAudioLeadIn() float64 {
+	if o == nil || IsNil(o.AudioLeadIn) {
+		var ret float64
+		return ret
+	}
+	return *o.AudioLeadIn
+}
+
+// GetAudioLeadInOk returns a tuple with the AudioLeadIn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BeatmapCreateRequest) GetAudioLeadInOk() (*float64, bool) {
+	if o == nil || IsNil(o.AudioLeadIn) {
+		return nil, false
+	}
+	return o.AudioLeadIn, true
+}
+
+// HasAudioLeadIn returns a boolean if a field has been set.
+func (o *BeatmapCreateRequest) HasAudioLeadIn() bool {
+	if o != nil && !IsNil(o.AudioLeadIn) {
+		return true
+	}
+
+	return false
+}
+
+// SetAudioLeadIn gets a reference to the given float64 and assigns it to the AudioLeadIn field.
+func (o *BeatmapCreateRequest) SetAudioLeadIn(v float64) {
+	o.AudioLeadIn = &v
 }
 
 // GetBackgroundPath returns the BackgroundPath field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -217,6 +295,38 @@ func (o *BeatmapCreateRequest) SetBackgroundPathNil() {
 // UnsetBackgroundPath ensures that no value is present for BackgroundPath, not even an explicit nil
 func (o *BeatmapCreateRequest) UnsetBackgroundPath() {
 	o.BackgroundPath.Unset()
+}
+
+// GetBeatmapSetId returns the BeatmapSetId field value if set, zero value otherwise.
+func (o *BeatmapCreateRequest) GetBeatmapSetId() int64 {
+	if o == nil || IsNil(o.BeatmapSetId) {
+		var ret int64
+		return ret
+	}
+	return *o.BeatmapSetId
+}
+
+// GetBeatmapSetIdOk returns a tuple with the BeatmapSetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BeatmapCreateRequest) GetBeatmapSetIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.BeatmapSetId) {
+		return nil, false
+	}
+	return o.BeatmapSetId, true
+}
+
+// HasBeatmapSetId returns a boolean if a field has been set.
+func (o *BeatmapCreateRequest) HasBeatmapSetId() bool {
+	if o != nil && !IsNil(o.BeatmapSetId) {
+		return true
+	}
+
+	return false
+}
+
+// SetBeatmapSetId gets a reference to the given int64 and assigns it to the BeatmapSetId field.
+func (o *BeatmapCreateRequest) SetBeatmapSetId(v int64) {
+	o.BeatmapSetId = &v
 }
 
 // GetBookmarks returns the Bookmarks field value if set, zero value otherwise.
@@ -571,6 +681,38 @@ func (o *BeatmapCreateRequest) SetOverallDifficulty(v float64) {
 	o.OverallDifficulty = &v
 }
 
+// GetPreviewTime returns the PreviewTime field value if set, zero value otherwise.
+func (o *BeatmapCreateRequest) GetPreviewTime() float64 {
+	if o == nil || IsNil(o.PreviewTime) {
+		var ret float64
+		return ret
+	}
+	return *o.PreviewTime
+}
+
+// GetPreviewTimeOk returns a tuple with the PreviewTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BeatmapCreateRequest) GetPreviewTimeOk() (*float64, bool) {
+	if o == nil || IsNil(o.PreviewTime) {
+		return nil, false
+	}
+	return o.PreviewTime, true
+}
+
+// HasPreviewTime returns a boolean if a field has been set.
+func (o *BeatmapCreateRequest) HasPreviewTime() bool {
+	if o != nil && !IsNil(o.PreviewTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviewTime gets a reference to the given float64 and assigns it to the PreviewTime field.
+func (o *BeatmapCreateRequest) SetPreviewTime(v float64) {
+	o.PreviewTime = &v
+}
+
 // GetSliderMultiplier returns the SliderMultiplier field value if set, zero value otherwise.
 func (o *BeatmapCreateRequest) GetSliderMultiplier() float64 {
 	if o == nil || IsNil(o.SliderMultiplier) {
@@ -635,6 +777,38 @@ func (o *BeatmapCreateRequest) SetSliderTickRate(v float64) {
 	o.SliderTickRate = &v
 }
 
+// GetSource returns the Source field value if set, zero value otherwise.
+func (o *BeatmapCreateRequest) GetSource() string {
+	if o == nil || IsNil(o.Source) {
+		var ret string
+		return ret
+	}
+	return *o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BeatmapCreateRequest) GetSourceOk() (*string, bool) {
+	if o == nil || IsNil(o.Source) {
+		return nil, false
+	}
+	return o.Source, true
+}
+
+// HasSource returns a boolean if a field has been set.
+func (o *BeatmapCreateRequest) HasSource() bool {
+	if o != nil && !IsNil(o.Source) {
+		return true
+	}
+
+	return false
+}
+
+// SetSource gets a reference to the given string and assigns it to the Source field.
+func (o *BeatmapCreateRequest) SetSource(v string) {
+	o.Source = &v
+}
+
 // GetStackLeniency returns the StackLeniency field value if set, zero value otherwise.
 func (o *BeatmapCreateRequest) GetStackLeniency() float64 {
 	if o == nil || IsNil(o.StackLeniency) {
@@ -665,6 +839,38 @@ func (o *BeatmapCreateRequest) HasStackLeniency() bool {
 // SetStackLeniency gets a reference to the given float64 and assigns it to the StackLeniency field.
 func (o *BeatmapCreateRequest) SetStackLeniency(v float64) {
 	o.StackLeniency = &v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *BeatmapCreateRequest) GetTags() string {
+	if o == nil || IsNil(o.Tags) {
+		var ret string
+		return ret
+	}
+	return *o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BeatmapCreateRequest) GetTagsOk() (*string, bool) {
+	if o == nil || IsNil(o.Tags) {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *BeatmapCreateRequest) HasTags() bool {
+	if o != nil && !IsNil(o.Tags) {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given string and assigns it to the Tags field.
+func (o *BeatmapCreateRequest) SetTags(v string) {
+	o.Tags = &v
 }
 
 // GetTimingPoints returns the TimingPoints field value if set, zero value otherwise.
@@ -731,6 +937,38 @@ func (o *BeatmapCreateRequest) SetTitle(v string) {
 	o.Title = &v
 }
 
+// GetTitleUnicode returns the TitleUnicode field value if set, zero value otherwise.
+func (o *BeatmapCreateRequest) GetTitleUnicode() string {
+	if o == nil || IsNil(o.TitleUnicode) {
+		var ret string
+		return ret
+	}
+	return *o.TitleUnicode
+}
+
+// GetTitleUnicodeOk returns a tuple with the TitleUnicode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BeatmapCreateRequest) GetTitleUnicodeOk() (*string, bool) {
+	if o == nil || IsNil(o.TitleUnicode) {
+		return nil, false
+	}
+	return o.TitleUnicode, true
+}
+
+// HasTitleUnicode returns a boolean if a field has been set.
+func (o *BeatmapCreateRequest) HasTitleUnicode() bool {
+	if o != nil && !IsNil(o.TitleUnicode) {
+		return true
+	}
+
+	return false
+}
+
+// SetTitleUnicode gets a reference to the given string and assigns it to the TitleUnicode field.
+func (o *BeatmapCreateRequest) SetTitleUnicode(v string) {
+	o.TitleUnicode = &v
+}
+
 // GetVersion returns the Version field value if set, zero value otherwise.
 func (o *BeatmapCreateRequest) GetVersion() string {
 	if o == nil || IsNil(o.Version) {
@@ -779,11 +1017,20 @@ func (o BeatmapCreateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Artist) {
 		toSerialize["artist"] = o.Artist
 	}
+	if !IsNil(o.ArtistUnicode) {
+		toSerialize["artistUnicode"] = o.ArtistUnicode
+	}
 	if !IsNil(o.AudioFilename) {
 		toSerialize["audioFilename"] = o.AudioFilename
 	}
+	if !IsNil(o.AudioLeadIn) {
+		toSerialize["audioLeadIn"] = o.AudioLeadIn
+	}
 	if o.BackgroundPath.IsSet() {
 		toSerialize["backgroundPath"] = o.BackgroundPath.Get()
+	}
+	if !IsNil(o.BeatmapSetId) {
+		toSerialize["beatmapSetId"] = o.BeatmapSetId
 	}
 	if !IsNil(o.Bookmarks) {
 		toSerialize["bookmarks"] = o.Bookmarks
@@ -818,20 +1065,32 @@ func (o BeatmapCreateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OverallDifficulty) {
 		toSerialize["overallDifficulty"] = o.OverallDifficulty
 	}
+	if !IsNil(o.PreviewTime) {
+		toSerialize["previewTime"] = o.PreviewTime
+	}
 	if !IsNil(o.SliderMultiplier) {
 		toSerialize["sliderMultiplier"] = o.SliderMultiplier
 	}
 	if !IsNil(o.SliderTickRate) {
 		toSerialize["sliderTickRate"] = o.SliderTickRate
 	}
+	if !IsNil(o.Source) {
+		toSerialize["source"] = o.Source
+	}
 	if !IsNil(o.StackLeniency) {
 		toSerialize["stackLeniency"] = o.StackLeniency
+	}
+	if !IsNil(o.Tags) {
+		toSerialize["tags"] = o.Tags
 	}
 	if !IsNil(o.TimingPoints) {
 		toSerialize["timingPoints"] = o.TimingPoints
 	}
 	if !IsNil(o.Title) {
 		toSerialize["title"] = o.Title
+	}
+	if !IsNil(o.TitleUnicode) {
+		toSerialize["titleUnicode"] = o.TitleUnicode
 	}
 	if !IsNil(o.Version) {
 		toSerialize["version"] = o.Version

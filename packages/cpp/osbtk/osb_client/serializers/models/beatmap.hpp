@@ -108,8 +108,11 @@ inline std::string json(const BeatmapModel& value) {
     };
     add("approachRate", sdk::detail::number(value.approach_rate));
     add("artist", sdk::detail::quote(value.artist));
+    if (value.artist_unicode) add("artistUnicode", sdk::detail::quote(*value.artist_unicode));
     add("audioFilename", sdk::detail::quote(value.audio_filename));
+    if (value.audio_lead_in) add("audioLeadIn", sdk::detail::number(*value.audio_lead_in));
     if (value.background_path) add("backgroundPath", sdk::detail::quote(*value.background_path));
+    if (value.beatmap_set_id) add("beatmapSetId", std::to_string(*value.beatmap_set_id));
     add("bookmarks", json(value.bookmarks));
     add("breaks", json(value.breaks));
     add("circleSize", sdk::detail::number(value.circle_size));
@@ -121,11 +124,15 @@ inline std::string json(const BeatmapModel& value) {
     add("id", std::to_string(value.id));
     add("mode", std::to_string(value.mode));
     add("overallDifficulty", sdk::detail::number(value.overall_difficulty));
+    if (value.preview_time) add("previewTime", sdk::detail::number(*value.preview_time));
     add("sliderMultiplier", sdk::detail::number(value.slider_multiplier));
     add("sliderTickRate", sdk::detail::number(value.slider_tick_rate));
+    if (value.source) add("source", sdk::detail::quote(*value.source));
     add("stackLeniency", sdk::detail::number(value.stack_leniency));
+    if (value.tags) add("tags", sdk::detail::quote(*value.tags));
     add("timingPoints", json(value.timing_points));
     add("title", sdk::detail::quote(value.title));
+    if (value.title_unicode) add("titleUnicode", sdk::detail::quote(*value.title_unicode));
     add("version", sdk::detail::quote(value.version));
     body += "}";
     return body;

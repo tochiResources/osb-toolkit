@@ -45,7 +45,9 @@ import type { ExportSettings } from '../models/io/ExportSettings';
 import type { FadeSampling } from '../models/storyboard/FadeSampling';
 import type { FilesystemContext } from '../models/core/FilesystemContext';
 import type { FlattenMode } from '../models/keyframe/FlattenMode';
+import type { FrameImageFormat } from '../models/media/FrameImageFormat';
 import type { FrameStatsOptions } from '../models/diagnostics/FrameStatsOptions';
+import type { GameplayOptions } from '../models/media/GameplayOptions';
 import type { GenerateFilter } from '../models/storyboard/GenerateFilter';
 import type { GenerateOptions } from '../models/storyboard/GenerateOptions';
 import type { GlyphAtlas } from '../models/text/GlyphAtlas';
@@ -531,13 +533,25 @@ export interface BeatmapCreateOptions {
      */
     artist?: string;
     /**
+     * The map artist in its original script.
+     */
+    artistUnicode?: string;
+    /**
      * The audio filename.
      */
     audioFilename?: string;
     /**
+     * `[General]` `AudioLeadIn` in milliseconds.
+     */
+    audioLeadIn?: number;
+    /**
      * The mapset background filename.
      */
     backgroundPath?: string | null;
+    /**
+     * The beatmap set id.
+     */
+    beatmapSetId?: number;
     /**
      * Editor bookmark timestamps.
      */
@@ -583,6 +597,10 @@ export interface BeatmapCreateOptions {
      */
     overallDifficulty?: number;
     /**
+     * `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+     */
+    previewTime?: number;
+    /**
      * Slider velocity multiplier.
      */
     sliderMultiplier?: number;
@@ -591,9 +609,17 @@ export interface BeatmapCreateOptions {
      */
     sliderTickRate?: number;
     /**
+     * The map's source.
+     */
+    source?: string;
+    /**
      * Stack leniency.
      */
     stackLeniency?: number;
+    /**
+     * The map's tags.
+     */
+    tags?: string;
     /**
      * Timing points.
      */
@@ -603,6 +629,10 @@ export interface BeatmapCreateOptions {
      */
     title?: string;
     /**
+     * The map title in its original script.
+     */
+    titleUnicode?: string;
+    /**
      * The difficulty name.
      */
     version?: string;
@@ -610,7 +640,7 @@ export interface BeatmapCreateOptions {
 
 /** Type guard for {@link BeatmapCreateOptions}. */
 export function isBeatmapCreateOptions(value: unknown): value is BeatmapCreateOptions {
-    return typeof value === 'object' && value !== null && ('approachRate' in value || 'artist' in value || 'audioFilename' in value || 'backgroundPath' in value || 'bookmarks' in value || 'breaks' in value || 'circleSize' in value || 'comboColors' in value || 'creator' in value || 'formatVersion' in value || 'hitObjects' in value || 'hpDrainRate' in value || 'id' in value || 'mode' in value || 'overallDifficulty' in value || 'sliderMultiplier' in value || 'sliderTickRate' in value || 'stackLeniency' in value || 'timingPoints' in value || 'title' in value || 'version' in value);
+    return typeof value === 'object' && value !== null && ('approachRate' in value || 'artist' in value || 'artistUnicode' in value || 'audioFilename' in value || 'audioLeadIn' in value || 'backgroundPath' in value || 'beatmapSetId' in value || 'bookmarks' in value || 'breaks' in value || 'circleSize' in value || 'comboColors' in value || 'creator' in value || 'formatVersion' in value || 'hitObjects' in value || 'hpDrainRate' in value || 'id' in value || 'mode' in value || 'overallDifficulty' in value || 'previewTime' in value || 'sliderMultiplier' in value || 'sliderTickRate' in value || 'source' in value || 'stackLeniency' in value || 'tags' in value || 'timingPoints' in value || 'title' in value || 'titleUnicode' in value || 'version' in value);
 }
 
 /**
@@ -11644,6 +11674,11 @@ export interface StoryboardVideoOptions {
      */
     audioPath?: string | null;
     /**
+     * An optional beatmap model: its audio timeline, metadata, background,
+     * hit objects and replay timing are used for the export.
+     */
+    beatmap?: Beatmap | null;
+    /**
      * The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
      * The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
      * `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
@@ -11655,6 +11690,16 @@ export interface StoryboardVideoOptions {
      * browser it is the encoder's quantizer.
      */
     crf?: number | null;
+    /**
+     * Embed the beatmap metadata as video metadata (default when a beatmap is
+     * given).
+     */
+    embedMetadata?: boolean | null;
+    /**
+     * Embed a thumbnail in the video (default when a beatmap or thumbnail is
+     * available).
+     */
+    embedThumbnail?: boolean | null;
     /**
      * The end time in seconds (default: the last command's end time, even past the soundtrack).
      */
@@ -11669,17 +11714,50 @@ export interface StoryboardVideoOptions {
      */
     ffprobePath?: string | null;
     /**
+     * The image format for `Media.exportStoryboardFrames` (default PNG).
+     */
+    format?: FrameImageFormat | null;
+    /**
      * The frame rate (default `60`).
      */
     fps?: number | null;
+    /**
+     * Gameplay rendering options and per-element visibility toggles.
+     */
+    gameplay?: GameplayOptions | null;
     /**
      * The output height in pixels.
      */
     height: number;
     /**
-     * The output video path.
+     * Draw the beatmap's osu! hit objects (default when a beatmap is given).
+     */
+    hitobjects?: boolean | null;
+    /**
+     * Enable gameplay hitsounds mixed into the soundtrack (default: enabled
+     * when a beatmap is supplied). Samples come from `mapsetPath` when given,
+     * otherwise from the skin.
+     */
+    hitsounds?: boolean | null;
+    /**
+     * The JPEG quality for exported frames (`1`-`100`, default `90`).
+     */
+    jpegQuality?: number | null;
+    /**
+     * The mapset folder (or `.osz` archive / `.osu` file) used to load
+     * beatmap hitsound samples and default audio/background assets.
+     */
+    mapsetPath?: string | null;
+    /**
+     * The output path: the video/GIF file, or the output directory for
+     * exported frames.
      */
     output: string;
+    /**
+     * The output directory for `Media.exportStoryboardFrames` (overrides
+     * `output` when set).
+     */
+    outputDir?: string | null;
     /**
      * The output pixel format (default `yuv420p`).
      */
@@ -11688,6 +11766,10 @@ export interface StoryboardVideoOptions {
      * The encoder speed/size trade-off (ffmpeg `-preset`; native only).
      */
     preset?: VideoPreset | null;
+    /**
+     * An `.osr` replay file whose cursor is rendered over the gameplay.
+     */
+    replayPath?: string | null;
     /**
      * The storyboard playfield width (default `640`).
      */
@@ -11701,13 +11783,39 @@ export interface StoryboardVideoOptions {
      */
     resourceDir: string;
     /**
-     * The start time in seconds (default: the first command's start time, clamped to `0`).
+     * Use the skin's hitsound samples instead of samples from `mapsetPath`
+     * (default `false`).
+     */
+    skinHitsounds?: boolean | null;
+    /**
+     * A skin folder path or `.osk` archive used to draw hit objects and
+     * resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+     */
+    skinPath?: string | null;
+    /**
+     * The start time in seconds (default: the beatmap audio timeline's start,
+     * usually `0`; an explicit negative pre-roll starts at the storyboard's
+     * first command).
      */
     start?: number | null;
+    /**
+     * How much to darken the storyboard under the gameplay (`0` = none, `1` =
+     * fully black); values above `1` are treated as percentages.
+     */
+    storyboardDim?: number | null;
     /**
      * The `.osb` storyboard text.
      */
     text: string;
+    /**
+     * An explicit thumbnail image path (default: the beatmap background, or a
+     * frame at `PreviewTime + 5s` when available).
+     */
+    thumbnailPath?: string | null;
+    /**
+     * The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
+     */
+    thumbnailTime?: number | null;
     /**
      * The video bitrate in kbit/s (unset: quality-based, from `crf`).
      */

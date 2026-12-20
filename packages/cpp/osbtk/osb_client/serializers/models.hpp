@@ -16,6 +16,7 @@
 #include "models/io.hpp"
 #include "models/keyframe.hpp"
 #include "models/loops.hpp"
+#include "models/media.hpp"
 #include "models/optimize.hpp"
 #include "models/orientation.hpp"
 #include "models/parsing.hpp"

@@ -81,11 +81,89 @@ public abstract class Media
     public static Model.MediaInfo EncodeVideo(EncodeVideoOptions options) => Api.EncodeVideo(new Model.EncodeVideoRequest(codec: options.Codec, crf: options.Crf, ffmpegPath: options.FfmpegPath, ffprobePath: options.FfprobePath, fps: options.Fps, inputPattern: options.InputPattern, output: options.Output, pixelFormat: options.PixelFormat));
 
     /// <summary>
-    /// Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
     /// </summary>
     /// <param name="text">The `.osb` storyboard text.</param>
     /// <param name="resourceDir">The directory textures are resolved against.</param>
-    /// <param name="output">The output video path.</param>
+    /// <param name="output">The output path: the video/GIF file, or the output directory for exported frames.</param>
+    /// <param name="width">The output width in pixels.</param>
+    /// <param name="height">The output height in pixels.</param>
+    /// <returns>The exported frame count, directory and filename pattern</returns>
+    public static Model.FrameResult ExportStoryboardFrames(string text, string resourceDir, string output, int width, int height) =>
+        ExportStoryboardFrames(new StoryboardVideoOptions { Text = text, ResourceDir = resourceDir, Output = output, Width = width, Height = height });
+
+    /// <summary>
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+    /// </summary>
+    /// <param name="text">The `.osb` storyboard text.</param>
+    /// <param name="resourceDir">The directory textures are resolved against.</param>
+    /// <param name="output">The output path: the video/GIF file, or the output directory for exported frames.</param>
+    /// <param name="width">The output width in pixels.</param>
+    /// <param name="height">The output height in pixels.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The exported frame count, directory and filename pattern</returns>
+    public static Model.FrameResult ExportStoryboardFrames(string text, string resourceDir, string output, int width, int height, StoryboardVideoOptions options)
+    {
+        options.Text = text;
+        options.ResourceDir = resourceDir;
+        options.Output = output;
+        options.Width = width;
+        options.Height = height;
+        return ExportStoryboardFrames(options);
+    }
+
+    /// <summary>
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+    /// </summary>
+    /// <param name="options">A storyboard-to-video export request.</param>
+    /// <returns>The exported frame count, directory and filename pattern</returns>
+    public static Model.FrameResult ExportStoryboardFrames(StoryboardVideoOptions options) => Api.ExportStoryboardFrames(new Model.StoryboardVideoRequest(audioBitrate: options.AudioBitrate, audioCodec: options.AudioCodec, audioPath: options.AudioPath, beatmap: options.Beatmap, codec: options.Codec, crf: options.Crf, embedMetadata: options.EmbedMetadata, embedThumbnail: options.EmbedThumbnail, end: options.End, ffmpegPath: options.FfmpegPath, ffprobePath: options.FfprobePath, format: options.Format, fps: options.Fps, gameplay: options.Gameplay, height: options.Height, hitobjects: options.Hitobjects, hitsounds: options.Hitsounds, jpegQuality: options.JpegQuality, mapsetPath: options.MapsetPath, output: options.Output, outputDir: options.OutputDir, pixelFormat: options.PixelFormat, preset: options.Preset, replayPath: options.ReplayPath, resolutionX: options.ResolutionX, resolutionY: options.ResolutionY, resourceDir: options.ResourceDir, skinHitsounds: options.SkinHitsounds, skinPath: options.SkinPath, start: options.Start, storyboardDim: options.StoryboardDim, text: options.Text, thumbnailPath: options.ThumbnailPath, thumbnailTime: options.ThumbnailTime, videoBitrate: options.VideoBitrate, width: options.Width));
+
+    /// <summary>
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+    /// </summary>
+    /// <param name="text">The `.osb` storyboard text.</param>
+    /// <param name="resourceDir">The directory textures are resolved against.</param>
+    /// <param name="output">The output path: the video/GIF file, or the output directory for exported frames.</param>
+    /// <param name="width">The output width in pixels.</param>
+    /// <param name="height">The output height in pixels.</param>
+    /// <returns>The exported GIF's metadata</returns>
+    public static Model.MediaInfo ExportStoryboardGIF(string text, string resourceDir, string output, int width, int height) =>
+        ExportStoryboardGIF(new StoryboardVideoOptions { Text = text, ResourceDir = resourceDir, Output = output, Width = width, Height = height });
+
+    /// <summary>
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+    /// </summary>
+    /// <param name="text">The `.osb` storyboard text.</param>
+    /// <param name="resourceDir">The directory textures are resolved against.</param>
+    /// <param name="output">The output path: the video/GIF file, or the output directory for exported frames.</param>
+    /// <param name="width">The output width in pixels.</param>
+    /// <param name="height">The output height in pixels.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The exported GIF's metadata</returns>
+    public static Model.MediaInfo ExportStoryboardGIF(string text, string resourceDir, string output, int width, int height, StoryboardVideoOptions options)
+    {
+        options.Text = text;
+        options.ResourceDir = resourceDir;
+        options.Output = output;
+        options.Width = width;
+        options.Height = height;
+        return ExportStoryboardGIF(options);
+    }
+
+    /// <summary>
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+    /// </summary>
+    /// <param name="options">A storyboard-to-video export request.</param>
+    /// <returns>The exported GIF's metadata</returns>
+    public static Model.MediaInfo ExportStoryboardGIF(StoryboardVideoOptions options) => Api.ExportStoryboardGIF(new Model.StoryboardVideoRequest(audioBitrate: options.AudioBitrate, audioCodec: options.AudioCodec, audioPath: options.AudioPath, beatmap: options.Beatmap, codec: options.Codec, crf: options.Crf, embedMetadata: options.EmbedMetadata, embedThumbnail: options.EmbedThumbnail, end: options.End, ffmpegPath: options.FfmpegPath, ffprobePath: options.FfprobePath, format: options.Format, fps: options.Fps, gameplay: options.Gameplay, height: options.Height, hitobjects: options.Hitobjects, hitsounds: options.Hitsounds, jpegQuality: options.JpegQuality, mapsetPath: options.MapsetPath, output: options.Output, outputDir: options.OutputDir, pixelFormat: options.PixelFormat, preset: options.Preset, replayPath: options.ReplayPath, resolutionX: options.ResolutionX, resolutionY: options.ResolutionY, resourceDir: options.ResourceDir, skinHitsounds: options.SkinHitsounds, skinPath: options.SkinPath, start: options.Start, storyboardDim: options.StoryboardDim, text: options.Text, thumbnailPath: options.ThumbnailPath, thumbnailTime: options.ThumbnailTime, videoBitrate: options.VideoBitrate, width: options.Width));
+
+    /// <summary>
+    /// Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+    /// </summary>
+    /// <param name="text">The `.osb` storyboard text.</param>
+    /// <param name="resourceDir">The directory textures are resolved against.</param>
+    /// <param name="output">The output path: the video/GIF file, or the output directory for exported frames.</param>
     /// <param name="width">The output width in pixels.</param>
     /// <param name="height">The output height in pixels.</param>
     /// <returns>The exported video's metadata</returns>
@@ -93,11 +171,11 @@ public abstract class Media
         ExportStoryboardVideo(new StoryboardVideoOptions { Text = text, ResourceDir = resourceDir, Output = output, Width = width, Height = height });
 
     /// <summary>
-    /// Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+    /// Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
     /// </summary>
     /// <param name="text">The `.osb` storyboard text.</param>
     /// <param name="resourceDir">The directory textures are resolved against.</param>
-    /// <param name="output">The output video path.</param>
+    /// <param name="output">The output path: the video/GIF file, or the output directory for exported frames.</param>
     /// <param name="width">The output width in pixels.</param>
     /// <param name="height">The output height in pixels.</param>
     /// <param name="options">The remaining options; the positional values above take precedence.</param>
@@ -113,11 +191,11 @@ public abstract class Media
     }
 
     /// <summary>
-    /// Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+    /// Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
     /// </summary>
     /// <param name="options">A storyboard-to-video export request.</param>
     /// <returns>The exported video's metadata</returns>
-    public static Model.MediaInfo ExportStoryboardVideo(StoryboardVideoOptions options) => Api.ExportStoryboardVideo(new Model.StoryboardVideoRequest(audioBitrate: options.AudioBitrate, audioCodec: options.AudioCodec, audioPath: options.AudioPath, codec: options.Codec, crf: options.Crf, end: options.End, ffmpegPath: options.FfmpegPath, ffprobePath: options.FfprobePath, fps: options.Fps, height: options.Height, output: options.Output, pixelFormat: options.PixelFormat, preset: options.Preset, resolutionX: options.ResolutionX, resolutionY: options.ResolutionY, resourceDir: options.ResourceDir, start: options.Start, text: options.Text, videoBitrate: options.VideoBitrate, width: options.Width));
+    public static Model.MediaInfo ExportStoryboardVideo(StoryboardVideoOptions options) => Api.ExportStoryboardVideo(new Model.StoryboardVideoRequest(audioBitrate: options.AudioBitrate, audioCodec: options.AudioCodec, audioPath: options.AudioPath, beatmap: options.Beatmap, codec: options.Codec, crf: options.Crf, embedMetadata: options.EmbedMetadata, embedThumbnail: options.EmbedThumbnail, end: options.End, ffmpegPath: options.FfmpegPath, ffprobePath: options.FfprobePath, format: options.Format, fps: options.Fps, gameplay: options.Gameplay, height: options.Height, hitobjects: options.Hitobjects, hitsounds: options.Hitsounds, jpegQuality: options.JpegQuality, mapsetPath: options.MapsetPath, output: options.Output, outputDir: options.OutputDir, pixelFormat: options.PixelFormat, preset: options.Preset, replayPath: options.ReplayPath, resolutionX: options.ResolutionX, resolutionY: options.ResolutionY, resourceDir: options.ResourceDir, skinHitsounds: options.SkinHitsounds, skinPath: options.SkinPath, start: options.Start, storyboardDim: options.StoryboardDim, text: options.Text, thumbnailPath: options.ThumbnailPath, thumbnailTime: options.ThumbnailTime, videoBitrate: options.VideoBitrate, width: options.Width));
 
     /// <summary>
     /// Extract the audio track from a media file to the requested output path.

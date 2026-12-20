@@ -699,11 +699,20 @@ func (c *generatorBase) CreateBeatmap(ctx context.Context, options osbClient.Bea
 	if options.Artist != nil {
 		body.SetArtist(*options.Artist)
 	}
+	if options.ArtistUnicode != nil {
+		body.SetArtistUnicode(*options.ArtistUnicode)
+	}
 	if options.AudioFilename != nil {
 		body.SetAudioFilename(*options.AudioFilename)
 	}
+	if options.AudioLeadIn != nil {
+		body.SetAudioLeadIn(*options.AudioLeadIn)
+	}
 	if options.BackgroundPath != nil {
 		body.SetBackgroundPath(*options.BackgroundPath)
+	}
+	if options.BeatmapSetId != nil {
+		body.SetBeatmapSetId(*options.BeatmapSetId)
 	}
 	if options.Bookmarks != nil {
 		body.SetBookmarks(options.Bookmarks)
@@ -738,20 +747,32 @@ func (c *generatorBase) CreateBeatmap(ctx context.Context, options osbClient.Bea
 	if options.OverallDifficulty != nil {
 		body.SetOverallDifficulty(*options.OverallDifficulty)
 	}
+	if options.PreviewTime != nil {
+		body.SetPreviewTime(*options.PreviewTime)
+	}
 	if options.SliderMultiplier != nil {
 		body.SetSliderMultiplier(*options.SliderMultiplier)
 	}
 	if options.SliderTickRate != nil {
 		body.SetSliderTickRate(*options.SliderTickRate)
 	}
+	if options.Source != nil {
+		body.SetSource(*options.Source)
+	}
 	if options.StackLeniency != nil {
 		body.SetStackLeniency(*options.StackLeniency)
+	}
+	if options.Tags != nil {
+		body.SetTags(*options.Tags)
 	}
 	if options.TimingPoints != nil {
 		body.SetTimingPoints(options.TimingPoints)
 	}
 	if options.Title != nil {
 		body.SetTitle(*options.Title)
+	}
+	if options.TitleUnicode != nil {
+		body.SetTitleUnicode(*options.TitleUnicode)
 	}
 	if options.Version != nil {
 		body.SetVersion(*options.Version)

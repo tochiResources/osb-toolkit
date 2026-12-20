@@ -4205,6 +4205,20 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
+    operation: 'Media.exportStoryboardFrames',
+    tag: 'Media',
+    client: 'client',
+    method: 'exportStoryboardFrames',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Media.exportStoryboardGIF',
+    tag: 'Media',
+    client: 'client',
+    method: 'exportStoryboardGIF',
+    call: 'await client.method(options)',
+  },
+  {
     operation: 'Media.exportStoryboardVideo',
     tag: 'Media',
     client: 'client',

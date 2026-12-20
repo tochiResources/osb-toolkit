@@ -615,10 +615,16 @@ struct BeatmapModel {
     double approach_rate = 0.0;
     /// The map artist.
     std::string artist = "";
+    /// The map artist in its original script.
+    std::optional<std::string> artist_unicode;
     /// The audio filename referenced by the map.
     std::string audio_filename = "";
+    /// `[General]` `AudioLeadIn` in milliseconds.
+    std::optional<double> audio_lead_in;
     /// The map's background filename from `[Events]`, if any.
     std::optional<std::string> background_path;
+    /// The beatmap set id from `[Metadata]`.
+    std::optional<int> beatmap_set_id;
     /// Editor bookmark timestamps in milliseconds.
     std::vector<double> bookmarks = {};
     /// Break intervals from `[Events]`.
@@ -641,16 +647,24 @@ struct BeatmapModel {
     int mode = 0;
     /// Overall difficulty.
     double overall_difficulty = 0.0;
+    /// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+    std::optional<double> preview_time;
     /// Slider velocity multiplier.
     double slider_multiplier = 0.0;
     /// Slider tick rate.
     double slider_tick_rate = 0.0;
+    /// The map's source.
+    std::optional<std::string> source;
     /// Stack leniency.
     double stack_leniency = 0.0;
+    /// The map's tags.
+    std::optional<std::string> tags;
     /// The map's control points.
     std::vector<ControlPointModel> timing_points = {};
     /// The map title.
     std::string title = "";
+    /// The map title in its original script.
+    std::optional<std::string> title_unicode;
     /// The difficulty name.
     std::string version = "";
 
@@ -2384,6 +2398,80 @@ struct SqliteFileColumns {
     std::optional<std::string> modified;
     /// The normalized absolute path, the primary key (default `path`).
     std::optional<std::string> path;
+};
+
+/// Visibility toggles for the individual osu! gameplay elements.
+struct GameplayElementToggles {
+    /// Draw approach circles.
+    std::optional<bool> approach_circle;
+    /// Draw combo numbers.
+    std::optional<bool> combo_numbers;
+    /// Draw the replay cursor.
+    std::optional<bool> cursor;
+    /// Draw the replay cursor trail.
+    std::optional<bool> cursor_trail;
+    /// Draw hit circles.
+    std::optional<bool> hitcircle;
+    /// Draw the hit-circle overlay.
+    std::optional<bool> hitcircle_overlay;
+    /// Draw slider balls.
+    std::optional<bool> slider_ball;
+    /// Draw slider bodies.
+    std::optional<bool> slider_body;
+    /// Draw slider follow circles.
+    std::optional<bool> slider_follow_circle;
+    /// Draw slider reverse arrows.
+    std::optional<bool> slider_reverse_arrow;
+    /// Draw slider ticks.
+    std::optional<bool> slider_ticks;
+    /// Draw the legacy spinner background.
+    std::optional<bool> spinner_background;
+    /// Draw spinner circles and discs.
+    std::optional<bool> spinner_circle;
+    /// Draw the spinner metre.
+    std::optional<bool> spinner_metre;
+};
+
+/// Options for rendering the beatmap's osu! hit objects and replay over a video.
+struct GameplayOptions {
+    /// Whether to draw approach circles.
+    std::optional<bool> approach_circle;
+    /// Additional audio/timing offset in milliseconds applied to all hit objects.
+    std::optional<double> audio_offset;
+    /// Whether to draw combo numbers.
+    std::optional<bool> combo_numbers;
+    /// Whether to draw the replay cursor.
+    std::optional<bool> cursor;
+    /// Whether to draw the replay cursor trail.
+    std::optional<bool> cursor_trail;
+    /// Per-element visibility toggles.
+    std::optional<GameplayElementToggles> elements;
+    /// Whether to draw hit circles.
+    std::optional<bool> hitcircle;
+    /// Whether to draw the hit-circle overlay.
+    std::optional<bool> hitcircle_overlay;
+    /// The storyboard layer the gameplay is drawn on (default `Foreground`).
+    std::optional<sdk::OsbLayer> layer;
+    /// Global hit-object scale multiplier (default `1`).
+    std::optional<double> scale;
+    /// Whether to draw slider balls.
+    std::optional<bool> slider_ball;
+    /// Whether to draw slider bodies.
+    std::optional<bool> slider_body;
+    /// Whether to draw slider follow circles.
+    std::optional<bool> slider_follow_circle;
+    /// Whether to draw slider reverse arrows.
+    std::optional<bool> slider_reverse_arrow;
+    /// Whether to draw slider ticks.
+    std::optional<bool> slider_ticks;
+    /// Whether to draw the spinner background.
+    std::optional<bool> spinner_background;
+    /// Whether to draw spinner circles and discs.
+    std::optional<bool> spinner_circle;
+    /// Whether to draw the spinner metre.
+    std::optional<bool> spinner_metre;
+    /// Darken the storyboard by this amount (`0` = none, `1` = fully black).
+    std::optional<double> storyboard_dim;
 };
 
 /// A bitmap glyph atlas keyed by character.
