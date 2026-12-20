@@ -92,6 +92,8 @@ pub(super) fn flatten(
                 .iter()
                 .map(|layer| static_layer(layer, field, sources, project_root))
                 .collect(),
+            ae_item_id: Some(i64::from(item.id)),
+            ..AeItem::default()
         });
     }
     let parent = if is_root { None } else { Some(item.id) };
@@ -167,6 +169,44 @@ pub(super) fn static_layer(
         text: details.text,
         solid: details.solid,
         channels,
+        ae_layer_id: Some(i64::from(layer.id)),
+        source_ae_item_id: (layer.source_id != 0).then_some(i64::from(layer.source_id)),
+        stretch: Some(layer.stretch),
+        quality: Some(
+            match layer.quality {
+                osb_ae::LayerQuality::Best => "best",
+                osb_ae::LayerQuality::Draft => "draft",
+                osb_ae::LayerQuality::Wireframe => "wireframe",
+                osb_ae::LayerQuality::Unknown => "best",
+            }
+            .to_string(),
+        ),
+        motion_blur: layer.motion_blur_enabled,
+        adjustment: layer.adjustment_layer_enabled,
+        guide: layer.guide_enabled,
+        collapse_transformations: layer.collapse_transform_enabled,
+        shy: layer.shy_enabled,
+        locked: layer.lock_enabled,
+        solo: layer.solo_enabled,
+        effects_enabled: layer.effects_enabled,
+        label: Some(layer.label),
+        time_remap: None,
+        expressions: Vec::new(),
+        masks: Vec::new(),
+        matte: (layer.track_matte_type != 0).then(|| AeTrackMatte {
+            mode: match layer.track_matte_type {
+                2 => "alphaInverted",
+                3 => "luma",
+                4 => "lumaInverted",
+                _ => "alpha",
+            }
+            .to_string(),
+            inverted: matches!(layer.track_matte_type, 2 | 4),
+            ..AeTrackMatte::default()
+        }),
+        camera: None,
+        light: None,
+        ..AeLayer::default()
     }
 }
 

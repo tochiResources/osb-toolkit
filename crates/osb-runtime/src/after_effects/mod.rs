@@ -228,6 +228,70 @@ pub struct AeLayer {
     /// The animatable property axes.
     #[serde(default)]
     pub channels: Vec<AeChannel>,
+    /// The After Effects layer id (`Layer.id`), when known.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ae_layer_id: Option<i64>,
+    /// The After Effects source item id, when known.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_ae_item_id: Option<i64>,
+    /// The layer stretch in percent (100 = normal, negative = reversed).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stretch: Option<f64>,
+    /// The render quality (`best`, `draft`, `wireframe`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quality: Option<String>,
+    /// The sampling mode (`bilinear`, `bicubic`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<String>,
+    /// The frame-blending mode (`frameMix`, `pixelMotion`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub frame_blending: Option<String>,
+    /// Whether motion blur is enabled.
+    #[serde(default)]
+    pub motion_blur: bool,
+    /// Whether this is an adjustment layer.
+    #[serde(default)]
+    pub adjustment: bool,
+    /// Whether this is a guide layer.
+    #[serde(default)]
+    pub guide: bool,
+    /// Whether transformations are collapsed.
+    #[serde(default)]
+    pub collapse_transformations: bool,
+    /// Whether the layer is shy.
+    #[serde(default)]
+    pub shy: bool,
+    /// Whether the layer is locked.
+    #[serde(default)]
+    pub locked: bool,
+    /// Whether the layer is soloed.
+    #[serde(default)]
+    pub solo: bool,
+    /// Whether effects are enabled.
+    #[serde(default = "default_true")]
+    pub effects_enabled: bool,
+    /// The layer label color index.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub label: Option<u8>,
+    /// The time remap property, when present.
+    #[schema(value_type = Option<Object>)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub time_remap: Option<serde_json::Value>,
+    /// Property expressions on this layer.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub expressions: Vec<AeExpression>,
+    /// Layer masks.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub masks: Vec<AeMask>,
+    /// The track matte, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub matte: Option<AeTrackMatte>,
+    /// Camera properties, for camera layers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub camera: Option<AeCamera>,
+    /// Light properties, for light layers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub light: Option<AeLight>,
 }
 
 fn default_true() -> bool {
@@ -281,6 +345,39 @@ pub struct AeItem {
     /// The composition's layers, top to bottom.
     #[serde(default)]
     pub layers: Vec<AeLayer>,
+    /// The After Effects item id (`Item.id`), when known.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ae_item_id: Option<i64>,
+    /// The composition time scale (units per second).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub time_scale: Option<u32>,
+    /// The composition frame duration in time-base units.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub frame_duration: Option<u32>,
+    /// The composition pixel aspect x component.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pixel_aspect_x: Option<f64>,
+    /// The composition pixel aspect y component.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pixel_aspect_y: Option<f64>,
+    /// The work-area start in milliseconds.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub work_area_start: Option<f64>,
+    /// The work-area end in milliseconds.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub work_area_end: Option<f64>,
+    /// The composition shutter angle in degrees.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shutter_angle: Option<f64>,
+    /// Whether composition motion blur is enabled.
+    #[serde(default)]
+    pub motion_blur: bool,
+    /// The composition background color (`#rrggbb`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub background_color: Option<String>,
+    /// The composition renderer name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub renderer: Option<String>,
 }
 
 /// The default intensity of After Effects custom (bezier) easings. `1` keeps
@@ -317,6 +414,9 @@ pub struct AeProject {
     pub bit_depth: u8,
     /// Every item, depth-first; folders, compositions and footage.
     pub items: Vec<AeItem>,
+    /// Diagnostics from optional static enrichment or row normalization.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub diagnostics: Vec<AeDiagnostic>,
 }
 
 fn default_bit_depth() -> u8 {
@@ -342,9 +442,20 @@ mod shapes;
 use extract::*;
 use shapes::*;
 mod live;
-use live::Field;
+use live_static::Field;
+mod live_channels;
+use live_channels::live_channels;
 mod live_rows;
+mod live_static;
 pub use live_rows::*;
+mod live_rows_extra;
+pub use live_rows_extra::*;
+mod live_models;
+pub use live_models::*;
 mod channels;
+mod live_enrich;
+mod live_enrich_layer;
+mod live_enrich_map;
+mod live_enrich_merge;
 use channels::*;
 pub mod keyframes;

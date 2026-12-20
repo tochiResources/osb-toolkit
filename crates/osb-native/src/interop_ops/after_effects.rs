@@ -65,10 +65,16 @@ pub(super) fn parse_aepx(value: &Value) -> String {
 
 pub(super) fn parse_live(value: &Value) -> String {
     let request: osb_api::after_effects::AeParseLiveRequest = request!(value);
-    to_json(&osb_api::after_effects::AeProject::from_live(
-        &request.snapshot,
-        &request.options.unwrap_or_default(),
-    ))
+    let options = request.options.unwrap_or_default();
+    let project = match &request.enrichment {
+        Some(enrichment) => osb_api::after_effects::AeProject::from_live_enriched(
+            &request.snapshot,
+            &options,
+            enrichment,
+        ),
+        None => osb_api::after_effects::AeProject::from_live(&request.snapshot, &options),
+    };
+    to_json(&project)
 }
 
 pub(super) fn bake_ae(

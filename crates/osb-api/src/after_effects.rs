@@ -6,10 +6,13 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 pub use osb_runtime::after_effects::{
-    AeChannel, AeCompositionRow, AeEffect, AeEffectRow, AeItem, AeItemKind, AeKeyframe,
-    AeKeyframeRow, AeLayer, AeLayerRow, AeLayerType, AeLiveSnapshot, AeMarker, AeMarkerRow,
-    AeParseOptions, AeProject, AeShape, AeShapeRow, AeSolid, AeSolidRow, AeText, AeTextRow,
-    AE_EASING_INTENSITY,
+    AeCamera, AeCameraRow, AeChannel, AeCompositionRow, AeCurvePoint, AeCurves, AeDiagnostic,
+    AeEffect, AeEffectRow, AeExpression, AeExpressionRow, AeHueSaturation, AeHueSaturationRange,
+    AeItem, AeItemKind, AeKernRun, AeKeyframe, AeKeyframeRow, AeLayer, AeLayerRow, AeLayerType,
+    AeLevels, AeLight, AeLightRow, AeLiveEnrichment, AeLiveSnapshot, AeMarker, AeMarkerRow, AeMask,
+    AeMaskPathKey, AeMaskRow, AeMatteRow, AeMeshVertex, AeMeshWarp, AeParseOptions, AeProject,
+    AeShape, AeShapeRow, AeSolid, AeSolidRow, AeStaticFormat, AeText, AeTextBox,
+    AeTextParagraphRun, AeTextRow, AeTextStyleRun, AeTrackMatte, AE_EASING_INTENSITY,
 };
 
 /// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
@@ -36,6 +39,10 @@ pub struct AeParseLiveRequest {
     /// How keyframes are parsed (custom easing intensity, ...).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub options: Option<AeParseOptions>,
+    /// An optional static `.aep`/`.aepx` project used to fill missing structural
+    /// metadata and act as a differential oracle; live values and timing win.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub enrichment: Option<AeLiveEnrichment>,
 }
 
 /// `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.

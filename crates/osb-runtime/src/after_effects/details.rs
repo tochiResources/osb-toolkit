@@ -5,6 +5,15 @@ use utoipa::ToSchema;
 
 use crate::storyboarding::{OsbLayer, OsbOrigin};
 
+use super::live_models::{
+    AeCurves, AeExpression, AeHueSaturation, AeKernRun, AeLevels, AeMeshWarp, AeTextBox,
+    AeTextParagraphRun, AeTextStyleRun,
+};
+
+fn default_enabled() -> bool {
+    true
+}
+
 /// A layer or composition marker.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]
@@ -35,6 +44,48 @@ pub struct AeEffect {
     #[serde(skip_serializing_if = "Option::is_none")]
     #[schema(value_type = Option<Object>)]
     pub params: Option<serde_json::Value>,
+    /// The effect row id from a live extraction.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<u32>,
+    /// The effect display name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    /// The effect category.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category: Option<String>,
+    /// Whether the effect is enabled.
+    #[serde(default = "default_enabled")]
+    pub enabled: bool,
+    /// Where the parameter definitions come from (`instance`, `project`, `otherInstance`, `missing`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub definition_source: Option<String>,
+    /// The parameter default values.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
+    pub defaults: Option<serde_json::Value>,
+    /// The parameter definitions (name, kind, options, range, default).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
+    pub param_definitions: Option<serde_json::Value>,
+    /// The effect's arbitrary data as JSON.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
+    pub arbitrary: Option<serde_json::Value>,
+    /// Decoded Curves arbitrary data, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub curves: Option<AeCurves>,
+    /// Decoded Levels arbitrary data, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub levels: Option<AeLevels>,
+    /// Decoded Hue/Saturation arbitrary data, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hue_saturation: Option<AeHueSaturation>,
+    /// Decoded Mesh Warp arbitrary data, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mesh_warp: Option<AeMeshWarp>,
+    /// Expressions on this effect's parameters.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub expressions: Vec<AeExpression>,
 }
 
 /// A shape geometry item with its paint details.
@@ -74,6 +125,85 @@ pub struct AeShape {
     /// The stroke color (`#rrggbb`), when read from the vector paint.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub stroke_color: Option<String>,
+    /// The shape group path (`name/name`), when nested.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group_path: Option<String>,
+    /// The fill opacity in percent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fill_opacity: Option<f64>,
+    /// The stroke opacity in percent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stroke_opacity: Option<f64>,
+    /// The gradient type (`linear`, `radial`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gradient_type: Option<String>,
+    /// The gradient start point.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gradient_start_x: Option<f64>,
+    /// The gradient start point.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gradient_start_y: Option<f64>,
+    /// The gradient end point.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gradient_end_x: Option<f64>,
+    /// The gradient end point.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gradient_end_y: Option<f64>,
+    /// Trim Paths start in percent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub trim_start: Option<f64>,
+    /// Trim Paths end in percent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub trim_end: Option<f64>,
+    /// Trim Paths offset in degrees.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub trim_offset: Option<f64>,
+    /// Repeater copies.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repeater_copies: Option<f64>,
+    /// Repeater offset x.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repeater_offset_x: Option<f64>,
+    /// Repeater offset y.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repeater_offset_y: Option<f64>,
+    /// Repeater rotation in degrees.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repeater_rotation: Option<f64>,
+    /// Repeater scale in percent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repeater_scale: Option<f64>,
+    /// Round Corners radius.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub round_radius: Option<f64>,
+    /// Merge Paths mode code.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub merge_mode: Option<i64>,
+    /// Offset Paths amount.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub offset_amount: Option<f64>,
+    /// Pucker & Bloat amount.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pucker_amount: Option<f64>,
+    /// Twist angle in degrees.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub twist_angle: Option<f64>,
+    /// Wiggle Paths size.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wiggle_amount: Option<f64>,
+    /// Wiggle Paths frequency.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wiggle_frequency: Option<f64>,
+    /// Zig Zag size.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub zigzag_size: Option<f64>,
+    /// Zig Zag ridges per segment.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub zigzag_ridges: Option<f64>,
+    /// Any additional shape operators as JSON.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
+    pub operators: Option<serde_json::Value>,
 }
 
 /// A text layer's document details.
@@ -100,6 +230,48 @@ pub struct AeText {
     pub has_stroke: bool,
     pub stroke_color: Option<String>,
     pub stroke_thickness: Option<f64>,
+    /// The paragraph (box) text frame.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub box_frame: Option<AeTextBox>,
+    /// The document's font list.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub fonts: Vec<String>,
+    /// The selected font index.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub font_index: Option<u32>,
+    /// Style runs.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub style_runs: Vec<AeTextStyleRun>,
+    /// Paragraph runs.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub paragraph_runs: Vec<AeTextParagraphRun>,
+    /// Manual kerning runs.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub kerning: Vec<AeKernRun>,
+    /// The paragraph justification.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub justification: Option<String>,
+    /// Whether faux bold is on.
+    #[serde(default)]
+    pub faux_bold: bool,
+    /// Whether faux italic is on.
+    #[serde(default)]
+    pub faux_italic: bool,
+    /// Whether fill is applied.
+    #[serde(default)]
+    pub apply_fill: bool,
+    /// Whether stroke is applied.
+    #[serde(default)]
+    pub apply_stroke: bool,
+    /// Whether stroke draws over fill.
+    #[serde(default)]
+    pub stroke_over_fill: bool,
+    /// The line orientation (`horizontal`/`vertical`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub line_orientation: Option<String>,
+    /// The text composer name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text_composer: Option<String>,
 }
 
 /// A solid layer's source details.

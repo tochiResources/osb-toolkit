@@ -1,6 +1,7 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
+use super::live_rows_extra::{AeCameraRow, AeExpressionRow, AeLightRow, AeMaskRow, AeMatteRow};
 use super::{AeLayerType, AeMarker, OsbEasing, OsbLayer, OsbOrigin};
 
 /// A `compositions` row of a live After Effects extraction.
@@ -35,6 +36,26 @@ pub struct AeCompositionRow {
     pub within_composition: bool,
     /// The parent layer row id, when nested.
     pub parent_layer_id: Option<u32>,
+    /// The composition time scale (units per second).
+    pub time_scale: Option<u32>,
+    /// The frame duration in time-base units.
+    pub frame_duration: Option<u32>,
+    /// The pixel aspect x component.
+    pub pixel_aspect_x: Option<f64>,
+    /// The pixel aspect y component.
+    pub pixel_aspect_y: Option<f64>,
+    /// The work-area start in milliseconds.
+    pub work_area_start_ms: Option<f64>,
+    /// The work-area end in milliseconds.
+    pub work_area_end_ms: Option<f64>,
+    /// The shutter angle in degrees.
+    pub shutter_angle: Option<f64>,
+    /// Whether composition motion blur is enabled.
+    pub motion_blur: bool,
+    /// The background color (`#rrggbb`).
+    pub background_color: Option<String>,
+    /// The renderer name.
+    pub renderer: Option<String>,
 }
 
 /// A `layers` row of a live After Effects extraction.
@@ -105,6 +126,38 @@ pub struct AeLayerRow {
     pub has_key_at_end: bool,
     /// AeToOsb's `group;<name>;` marker comment.
     pub layer_group: Option<String>,
+    /// The After Effects layer id (`Layer.id`).
+    pub ae_layer_id: Option<i64>,
+    /// The After Effects source item id (`Layer.source.id`).
+    pub source_item_id: Option<i64>,
+    /// The layer stretch in percent.
+    pub stretch: Option<f64>,
+    /// The layer quality (`best`, `draft`, `wireframe`).
+    pub quality: Option<String>,
+    /// The layer sampling (`bilinear`, `bicubic`).
+    pub sampling: Option<String>,
+    /// The frame-blending mode (`frameMix`, `pixelMotion`).
+    pub frame_blending: Option<String>,
+    /// Whether motion blur is enabled.
+    pub motion_blur: bool,
+    /// Whether this is an adjustment layer.
+    pub adjustment_layer: bool,
+    /// Whether this is a guide layer.
+    pub guide_layer: bool,
+    /// Whether transformations are collapsed.
+    pub collapse_transformations: bool,
+    /// Whether the layer is shy.
+    pub shy: bool,
+    /// Whether the layer is locked.
+    pub locked: bool,
+    /// Whether the layer is soloed.
+    pub solo: bool,
+    /// Whether effects are enabled.
+    pub effects_enabled: bool,
+    /// The layer label color index.
+    pub label: Option<u8>,
+    /// The time remap property as JSON.
+    pub time_remap_json: Option<String>,
 }
 
 impl Default for AeLayerRow {
@@ -142,6 +195,22 @@ impl Default for AeLayerRow {
             has_key_at_start: false,
             has_key_at_end: false,
             layer_group: None,
+            ae_layer_id: None,
+            source_item_id: None,
+            stretch: None,
+            quality: None,
+            sampling: None,
+            frame_blending: None,
+            motion_blur: false,
+            adjustment_layer: false,
+            guide_layer: false,
+            collapse_transformations: false,
+            shy: false,
+            locked: false,
+            solo: false,
+            effects_enabled: true,
+            label: None,
+            time_remap_json: None,
         }
     }
 }
@@ -183,7 +252,7 @@ pub struct AeKeyframeRow {
 }
 
 /// An `effects` row of a live After Effects extraction.
-#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "snake_case", default)]
 pub struct AeEffectRow {
     pub id: u32,
@@ -192,6 +261,40 @@ pub struct AeEffectRow {
     pub match_name: String,
     pub effect_type: String,
     pub params_json: String,
+    /// The effect display name.
+    pub display_name: Option<String>,
+    /// The effect category.
+    pub category: Option<String>,
+    /// Whether the effect is enabled.
+    pub enabled: bool,
+    /// Where the parameter definitions come from.
+    pub definition_source: Option<String>,
+    /// The parameter default values as JSON.
+    pub defaults_json: Option<String>,
+    /// The parameter definitions as JSON.
+    pub param_definitions_json: Option<String>,
+    /// The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp).
+    pub arbitrary_json: Option<String>,
+}
+
+impl Default for AeEffectRow {
+    fn default() -> Self {
+        Self {
+            id: 0,
+            layer_id: 0,
+            effect_index: 0,
+            match_name: String::new(),
+            effect_type: String::new(),
+            params_json: String::new(),
+            display_name: None,
+            category: None,
+            enabled: true,
+            definition_source: None,
+            defaults_json: None,
+            param_definitions_json: None,
+            arbitrary_json: None,
+        }
+    }
 }
 
 /// A `markers` row of a live After Effects extraction.
@@ -249,6 +352,32 @@ pub struct AeShapeRow {
     pub dash_offset: Option<f64>,
     pub has_fill: bool,
     pub fill_composite: Option<String>,
+    pub group_path: Option<String>,
+    pub fill_opacity: Option<f64>,
+    pub stroke_opacity: Option<f64>,
+    pub gradient_type: Option<String>,
+    pub gradient_start_x: Option<f64>,
+    pub gradient_start_y: Option<f64>,
+    pub gradient_end_x: Option<f64>,
+    pub gradient_end_y: Option<f64>,
+    pub trim_start: Option<f64>,
+    pub trim_end: Option<f64>,
+    pub trim_offset: Option<f64>,
+    pub repeater_copies: Option<f64>,
+    pub repeater_offset_x: Option<f64>,
+    pub repeater_offset_y: Option<f64>,
+    pub repeater_rotation: Option<f64>,
+    pub repeater_scale: Option<f64>,
+    pub round_radius: Option<f64>,
+    pub merge_mode: Option<i64>,
+    pub offset_amount: Option<f64>,
+    pub pucker_amount: Option<f64>,
+    pub twist_angle: Option<f64>,
+    pub wiggle_amount: Option<f64>,
+    pub wiggle_frequency: Option<f64>,
+    pub zigzag_size: Option<f64>,
+    pub zigzag_ridges: Option<f64>,
+    pub operators_json: Option<String>,
 }
 
 /// A `text` row of a live After Effects extraction.
@@ -276,6 +405,20 @@ pub struct AeTextRow {
     pub has_stroke: bool,
     pub stroke_color: Option<String>,
     pub stroke_thickness: Option<f64>,
+    pub box_json: Option<String>,
+    pub fonts_json: Option<String>,
+    pub font_index: Option<u32>,
+    pub style_runs_json: Option<String>,
+    pub paragraph_runs_json: Option<String>,
+    pub kerning_json: Option<String>,
+    pub justification: Option<String>,
+    pub faux_bold: bool,
+    pub faux_italic: bool,
+    pub apply_fill: bool,
+    pub apply_stroke: bool,
+    pub stroke_over_fill: bool,
+    pub line_orientation: Option<String>,
+    pub text_composer: Option<String>,
 }
 
 /// The rows of a live After Effects extraction (a project database).
@@ -306,6 +449,36 @@ pub struct AeLiveSnapshot {
     /// The `text` rows.
     #[serde(default)]
     pub text: Vec<AeTextRow>,
+    /// The `expressions` rows.
+    #[serde(default)]
+    pub expressions: Vec<AeExpressionRow>,
+    /// The `masks` rows.
+    #[serde(default)]
+    pub masks: Vec<AeMaskRow>,
+    /// The `mattes` rows.
+    #[serde(default)]
+    pub mattes: Vec<AeMatteRow>,
+    /// The `cameras` rows.
+    #[serde(default)]
+    pub cameras: Vec<AeCameraRow>,
+    /// The `lights` rows.
+    #[serde(default)]
+    pub lights: Vec<AeLightRow>,
+    /// The extraction schema version.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub schema_version: Option<u32>,
+    /// The static project file the extraction came from, when known.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_file: Option<String>,
+    /// The static project's modification time in milliseconds, for the stale guard.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_mtime_ms: Option<f64>,
+    /// The static project's checksum, for the stale guard.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_checksum: Option<String>,
+    /// The static project's version/save stamp, for the stale guard.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_version: Option<String>,
 }
 
 /// Convert a live marker row to the shared marker model.

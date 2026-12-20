@@ -299,6 +299,8 @@ fn extract_effects(
             match_name: effect.match_name.clone(),
             effect_type: effect_type.to_string(),
             params: effect_param_json(effect, to_ms),
+            enabled: true,
+            ..AeEffect::default()
         });
     }
     out

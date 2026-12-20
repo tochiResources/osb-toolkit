@@ -1,0 +1,526 @@
+//! Layer/effect/text/shape metadata extraction from the typed static view.
+
+use osb_ae::typed;
+
+use super::live_enrich_map::{
+    argb_hex, collect_expressions, find_prop_value, masks_of, matte_mode_name, rgba_hex, shapes_of,
+};
+use super::live_enrich_merge::LayerMeta;
+#[allow(unused_imports)]
+use super::*;
+
+fn line_orientation_name(code: i64) -> String {
+    match code {
+        1 => "horizontal".to_string(),
+        2 => "vertical".to_string(),
+        other => other.to_string(),
+    }
+}
+
+fn justification_name(value: typed::Justification) -> String {
+    match value {
+        typed::Justification::Left => "left",
+        typed::Justification::Right => "right",
+        typed::Justification::Center => "center",
+        typed::Justification::FullLeft => "fullLeft",
+        typed::Justification::FullRight => "fullRight",
+        typed::Justification::FullCenter => "fullCenter",
+        typed::Justification::FullAll => "fullAll",
+        typed::Justification::Other(_) => "other",
+    }
+    .to_string()
+}
+
+fn caps_name(value: typed::Caps) -> String {
+    match value {
+        typed::Caps::Normal => "normal",
+        typed::Caps::Small => "small",
+        typed::Caps::All => "all",
+        typed::Caps::Other(_) => "other",
+    }
+    .to_string()
+}
+
+fn baseline_name(value: typed::FontBaseline) -> String {
+    match value {
+        typed::FontBaseline::Normal => "normal",
+        typed::FontBaseline::Superscript => "superscript",
+        typed::FontBaseline::Subscript => "subscript",
+        typed::FontBaseline::Other(_) => "other",
+    }
+    .to_string()
+}
+
+fn autokern_name(value: typed::AutoKern) -> String {
+    match value {
+        typed::AutoKern::None => "none",
+        typed::AutoKern::Metrics => "metrics",
+        typed::AutoKern::Optical => "optical",
+        typed::AutoKern::Other(_) => "other",
+    }
+    .to_string()
+}
+
+fn text_of(layer: &typed::Layer<'_, '_>) -> Option<AeText> {
+    let doc = layer.text_document()?;
+    let box_frame = doc.text_box.map(|frame| AeTextBox {
+        x: frame.x,
+        y: frame.y,
+        width: frame.width,
+        height: frame.height,
+    });
+    let style_runs = doc
+        .style_runs
+        .iter()
+        .map(|run| AeTextStyleRun {
+            length: u32::try_from(run.length).unwrap_or(u32::MAX),
+            font_size: Some(run.font_size),
+            fill_color: Some(argb_hex(run.fill_argb)),
+            stroke_color: run.stroke_argb.map(argb_hex),
+            tracking: Some(run.tracking),
+            faux_bold: run.faux_bold,
+            faux_italic: run.faux_italic,
+            caps: Some(caps_name(run.caps)),
+            auto_leading: run.auto_leading,
+            leading: run.leading,
+            font_index: Some(u32::try_from(run.font_index).unwrap_or(u32::MAX)),
+            baseline: Some(baseline_name(run.baseline)),
+            horizontal_scale: Some(run.horizontal_scale),
+            vertical_scale: Some(run.vertical_scale),
+            baseline_shift: Some(run.baseline_shift),
+            auto_kern: Some(autokern_name(run.auto_kern)),
+            ligatures: run.ligatures,
+            baseline_direction: Some(run.baseline_direction as i32),
+            tsume: Some(run.tsume),
+            no_break: run.no_break,
+            apply_fill: run.apply_fill,
+            apply_stroke: run.apply_stroke,
+            stroke_over_fill: run.stroke_over_fill,
+            line_join: Some(run.line_join as i32),
+            stroke_width: Some(run.stroke_width),
+            digit_set: Some(run.digit_set as i32),
+        })
+        .collect();
+    let paragraph_runs = doc
+        .paragraphs
+        .iter()
+        .map(|run| AeTextParagraphRun {
+            length: u32::try_from(run.length).unwrap_or(u32::MAX),
+            justification: Some(justification_name(run.justification)),
+            first_line_indent: run.first_line_indent,
+            start_indent: run.start_indent,
+            end_indent: run.end_indent,
+            space_before: run.space_before,
+            space_after: run.space_after,
+            leading_type: Some(run.leading_type as i32),
+            auto_hyphenate: run.auto_hyphenate,
+            hanging_roman: run.hanging_roman,
+            every_line_composer: run.every_line_composer,
+            direction: Some(run.direction as i32),
+        })
+        .collect();
+    let kerning = doc
+        .kerning
+        .iter()
+        .map(|run| AeKernRun {
+            length: u32::try_from(run.length).unwrap_or(u32::MAX),
+            amount: run.amount,
+        })
+        .collect();
+    let line_orientation = doc.line_orientation.map(line_orientation_name);
+    let horizontal = line_orientation.as_deref() != Some("vertical");
+    let justification = doc
+        .paragraphs
+        .first()
+        .map(|run| justification_name(run.justification));
+    Some(AeText {
+        input: doc.text,
+        font_name: doc.font.clone(),
+        font_size: Some(doc.font_size),
+        horizontal,
+        has_color_fill: true,
+        color: Some(argb_hex(doc.fill_argb)),
+        box_frame,
+        fonts: doc.fonts,
+        font_index: Some(u32::try_from(doc.font_index).unwrap_or(u32::MAX)),
+        style_runs,
+        paragraph_runs,
+        kerning,
+        justification,
+        line_orientation,
+        ..AeText::default()
+    })
+}
+
+fn param_kind_name(kind: typed::ParamKind) -> &'static str {
+    match kind {
+        typed::ParamKind::Layer => "layer",
+        typed::ParamKind::IntSlider => "intSlider",
+        typed::ParamKind::FixedSlider => "fixedSlider",
+        typed::ParamKind::Angle => "angle",
+        typed::ParamKind::Checkbox => "checkbox",
+        typed::ParamKind::Color => "color",
+        typed::ParamKind::Point => "point",
+        typed::ParamKind::Popup => "popup",
+        typed::ParamKind::NoData => "noData",
+        typed::ParamKind::FloatSlider => "floatSlider",
+        typed::ParamKind::ArbitraryData => "arbitraryData",
+        typed::ParamKind::Path => "path",
+        typed::ParamKind::GroupStart => "groupStart",
+        typed::ParamKind::GroupEnd => "groupEnd",
+        typed::ParamKind::Button => "button",
+        typed::ParamKind::Other(_) => "other",
+    }
+}
+
+fn param_value_json(value: typed::ParamValue) -> serde_json::Value {
+    match value {
+        typed::ParamValue::Number(number) => serde_json::json!(number),
+        typed::ParamValue::Bool(flag) => serde_json::json!(flag),
+        typed::ParamValue::Point(point) => serde_json::json!(point),
+        typed::ParamValue::Layer(id) => serde_json::json!(id),
+        typed::ParamValue::Argb(argb) => serde_json::json!(argb),
+        typed::ParamValue::Index(index) => serde_json::json!(index),
+    }
+}
+
+type DecodedArbitrary = (
+    Option<serde_json::Value>,
+    Option<AeCurves>,
+    Option<AeLevels>,
+    Option<AeHueSaturation>,
+    Option<AeMeshWarp>,
+);
+
+fn decode_effect_arbitrary(data: &[u8]) -> DecodedArbitrary {
+    if let Some(data) = typed::CurvesData::parse(data) {
+        let curves = AeCurves {
+            curves: data
+                .curves
+                .iter()
+                .map(|curve| curve.iter().map(|&(x, y)| AeCurvePoint { x, y }).collect())
+                .collect(),
+        };
+        let arbitrary = serde_json::to_value(&curves)
+            .ok()
+            .map(|data| serde_json::json!({ "kind": "curves", "data": data }));
+        return (arbitrary, Some(curves), None, None, None);
+    }
+    if let Some(data) = typed::LevelsData::parse(data) {
+        let levels = AeLevels {
+            header: data.header.to_vec(),
+            channels: data
+                .channels
+                .iter()
+                .map(|channel| channel.iter().map(|value| f64::from(*value)).collect())
+                .collect(),
+        };
+        let arbitrary = serde_json::to_value(&levels)
+            .ok()
+            .map(|data| serde_json::json!({ "kind": "levels", "data": data }));
+        return (arbitrary, None, Some(levels), None, None);
+    }
+    if let Some(data) = typed::HueSaturationData::parse(data) {
+        let hue_saturation = AeHueSaturation {
+            master: data.master.to_vec(),
+            ranges: data
+                .ranges
+                .iter()
+                .map(|(points, hsl)| AeHueSaturationRange {
+                    points: points.to_vec(),
+                    hsl: hsl.to_vec(),
+                })
+                .collect(),
+        };
+        let arbitrary = serde_json::to_value(&hue_saturation)
+            .ok()
+            .map(|data| serde_json::json!({ "kind": "hueSaturation", "data": data }));
+        return (arbitrary, None, None, Some(hue_saturation), None);
+    }
+    if let Some(data) = typed::MeshData::parse(data) {
+        let mesh_warp = AeMeshWarp {
+            columns: data.columns,
+            rows: data.rows,
+            tail: data.tail.to_vec(),
+            vertices: data
+                .vertices
+                .iter()
+                .map(|record| AeMeshVertex {
+                    position: record[0].iter().map(|v| f64::from(*v)).collect(),
+                    top: record[1].iter().map(|v| f64::from(*v)).collect(),
+                    right: record[2].iter().map(|v| f64::from(*v)).collect(),
+                    bottom: record[3].iter().map(|v| f64::from(*v)).collect(),
+                    left: record[4].iter().map(|v| f64::from(*v)).collect(),
+                })
+                .collect(),
+        };
+        let arbitrary = serde_json::to_value(&mesh_warp)
+            .ok()
+            .map(|data| serde_json::json!({ "kind": "meshWarp", "data": data }));
+        return (arbitrary, None, None, None, Some(mesh_warp));
+    }
+    (None, None, None, None, None)
+}
+
+fn effect_type_of(match_name: &str) -> String {
+    match match_name {
+        "ADBE Fill" => "fill".to_string(),
+        "ADBE AudSpect" => "audioSpectrum".to_string(),
+        "ADBE AudWave" => "audioWaveform".to_string(),
+        other => other.to_ascii_lowercase(),
+    }
+}
+
+fn effects_of(view: &typed::Project<'_, '_>, layer: &typed::Layer<'_, '_>) -> Vec<AeEffect> {
+    layer
+        .effects()
+        .into_iter()
+        .enumerate()
+        .map(|(index, effect)| {
+            let params = view.effect_params(&effect);
+            let mut defaults = serde_json::Map::new();
+            let mut definitions = Vec::new();
+            let mut arbitrary = None;
+            let mut curves = None;
+            let mut levels = None;
+            let mut hue_saturation = None;
+            let mut mesh_warp = None;
+            let mut expressions = Vec::new();
+            for param in &params {
+                let default = param.pard_default();
+                let value = param.value();
+                definitions.push(serde_json::json!({
+                    "index": param.index,
+                    "matchName": param.match_name,
+                    "name": param.name,
+                    "kind": param_kind_name(param.kind),
+                    "default": default.map(param_value_json),
+                    "value": value.map(param_value_json),
+                    "animated": param.is_animated(),
+                    "items": param.items,
+                    "min": param.valid_min(),
+                    "max": param.valid_max(),
+                    "popupIndex": param.popup_selected_index(),
+                }));
+                if let Some(default) = default {
+                    defaults.insert(param.match_name.clone(), param_value_json(default));
+                }
+                if let Some(property) = param.stored() {
+                    if let Some(source) = property.expression() {
+                        if !source.is_empty() {
+                            expressions.push(AeExpression {
+                                property: param.match_name.clone(),
+                                axis: String::new(),
+                                match_name: Some(param.match_name.clone()),
+                                effect_index: Some((index + 1) as u32),
+                                source,
+                                enabled: property.expression_enabled().unwrap_or(true),
+                                disabled: property
+                                    .expression_flags()
+                                    .is_some_and(|flags| flags.disabled()),
+                                error: None,
+                            });
+                        }
+                    }
+                }
+                if arbitrary.is_none() {
+                    if let Some(data) = effect.arbitrary_data(&param.match_name) {
+                        let decoded = decode_effect_arbitrary(data);
+                        arbitrary = decoded.0;
+                        curves = decoded.1;
+                        levels = decoded.2;
+                        hue_saturation = decoded.3;
+                        mesh_warp = decoded.4;
+                    }
+                }
+            }
+            let effect_type = effect_type_of(effect.match_name());
+            AeEffect {
+                effect_index: (index + 1) as u32,
+                match_name: effect.match_name().to_string(),
+                effect_type,
+                id: None,
+                display_name: effect.display_name(),
+                category: None,
+                enabled: effect.enabled().unwrap_or(true),
+                definition_source: Some(
+                    match view.definition_source(&effect) {
+                        typed::DefinitionSource::Instance => "instance",
+                        typed::DefinitionSource::Project => "project",
+                        typed::DefinitionSource::OtherInstance => "otherInstance",
+                        typed::DefinitionSource::Missing => "missing",
+                    }
+                    .to_string(),
+                ),
+                defaults: (!defaults.is_empty()).then_some(serde_json::Value::Object(defaults)),
+                param_definitions: Some(serde_json::Value::Array(definitions)),
+                arbitrary,
+                curves,
+                levels,
+                hue_saturation,
+                mesh_warp,
+                expressions,
+                params: None,
+            }
+        })
+        .collect()
+}
+
+pub(super) fn layer_meta_of(
+    view: &typed::Project<'_, '_>,
+    layer: &typed::Layer<'_, '_>,
+    width: u32,
+    height: u32,
+    index: u32,
+) -> LayerMeta {
+    let mut meta = LayerMeta {
+        ae_layer_id: layer.id().map(i64::from),
+        index: Some(index),
+        ..LayerMeta::default()
+    };
+    if let Some(header) = layer.header() {
+        meta.source_id = header.source_id;
+        meta.stretch = header
+            .stretch_ratio()
+            .and_then(|ratio| ratio.to_f64())
+            .map(|ratio| ratio * 100.0);
+        meta.quality = Some(
+            match header.quality {
+                typed::Quality::Best => "best",
+                typed::Quality::Draft => "draft",
+                typed::Quality::Other(_) => "other",
+            }
+            .to_string(),
+        );
+        meta.blending_mode = Some(header.blend_mode.name().to_string());
+        meta.label = Some(header.label);
+        meta.motion_blur = header.is_motion_blur();
+        meta.adjustment = header.is_adjustment();
+        meta.guide = header.is_guide();
+        meta.collapse = header.collapses_transformations();
+        meta.shy = header.is_shy();
+        meta.locked = header.is_locked();
+        meta.solo = header.is_solo();
+        meta.effects_enabled = header.is_effects_enabled();
+        meta.audio_enabled = header.is_audio_enabled();
+        meta.three_d = header.is_three_d();
+        if let Some(root) = layer.properties() {
+            let mut expressions = Vec::new();
+            collect_expressions(&root, &mut expressions);
+            meta.expressions = expressions;
+        }
+        meta.matte = layer.track_matte().map(|matte| {
+            let (mode, inverted) = matte_mode_name(matte.mode);
+            AeTrackMatte {
+                mode,
+                inverted,
+                ae_layer_id: matte.layer.map(i64::from),
+                ..AeTrackMatte::default()
+            }
+        });
+        // Camera/light structural metadata.
+        if header.layer_type == typed::LayerType::Camera || layer.camera_position().is_some() {
+            let mut camera = AeCamera {
+                zoom: Some(typed::DEFAULT_CAMERA_ZOOM),
+                ..AeCamera::default()
+            };
+            if let Some(position) = layer.camera_position() {
+                camera.position = Some(serde_json::json!(position.stored));
+            }
+            if let Some(root) = layer.properties() {
+                if let Some(zoom) =
+                    find_prop_value(&root, "ADBE Camera Zoom").and_then(|v| v.first().copied())
+                {
+                    camera.zoom = Some(zoom);
+                }
+                camera.point_of_interest = find_prop_value(&root, "ADBE Point of Interest")
+                    .or_else(|| find_prop_value(&root, "ADBE Anchor Point"))
+                    .map(|values| serde_json::json!(values));
+                camera.focus_distance = find_prop_value(&root, "ADBE Camera Focus Distance")
+                    .and_then(|v| v.first().copied());
+                camera.aperture =
+                    find_prop_value(&root, "ADBE Camera Aperture").and_then(|v| v.first().copied());
+                camera.blur_level = find_prop_value(&root, "ADBE Camera Blur Level")
+                    .and_then(|v| v.first().copied());
+                camera.depth_of_field = find_prop_value(&root, "ADBE Camera Depth of Field")
+                    .and_then(|v| v.first().copied())
+                    .is_some_and(|v| v != 0.0);
+                camera.auto_focus = find_prop_value(&root, "ADBE Camera Auto Focus")
+                    .and_then(|v| v.first().copied())
+                    .is_some_and(|v| v != 0.0);
+            }
+            if let Some(orientation) = layer.orientation() {
+                camera.orientation = Some(serde_json::json!(orientation.degrees));
+            }
+            meta.camera = Some(camera);
+        }
+        if let Some(light_type) = header.light_type() {
+            let root = layer.properties();
+            let number = |name: &str| {
+                root.as_ref()
+                    .and_then(|root| find_prop_value(root, name))
+                    .and_then(|values| values.first().copied())
+            };
+            let light_type = match light_type {
+                typed::LightType::Parallel => "parallel",
+                typed::LightType::Spot => "spot",
+                typed::LightType::Point => "point",
+                typed::LightType::Ambient => "ambient",
+                typed::LightType::Other(_) => "other",
+            }
+            .to_string();
+            let color = root
+                .as_ref()
+                .and_then(|root| find_prop_value(root, "ADBE Light Color"))
+                .and_then(|values| rgba_hex(&values));
+            let bool_prop = |name: &str| {
+                root.as_ref()
+                    .and_then(|root| find_prop_value(root, name))
+                    .and_then(|values| values.first().copied())
+                    .is_some_and(|value| value != 0.0)
+            };
+            meta.light = Some(AeLight {
+                light_type,
+                intensity: number("ADBE Light Intensity"),
+                color,
+                radius: number("ADBE Light Radius"),
+                falloff: number("ADBE Light Falloff"),
+                casts_shadows: bool_prop("ADBE Light Casts Shadows"),
+                shadow_darkness: number("ADBE Light Shadow Darkness"),
+                shadow_diffusion: number("ADBE Light Shadow Diffusion"),
+                properties: None,
+            });
+        }
+    }
+    if meta.expressions.is_empty() {
+        if let Some(root) = layer.properties() {
+            collect_expressions(&root, &mut meta.expressions);
+        }
+    }
+    if let Some(root) = layer.properties() {
+        let mut remap = serde_json::Map::new();
+        if let Some(remap_prop) = layer.time_remap() {
+            remap.insert("enabled".into(), serde_json::json!(remap_prop.enabled));
+            remap.insert(
+                "keys".into(),
+                serde_json::json!(remap_prop
+                    .keys
+                    .iter()
+                    .map(|key| serde_json::json!({
+                        "time": key.time_seconds.unwrap_or(0.0) * 1000.0,
+                        "value": key.value_seconds * 1000.0,
+                    }))
+                    .collect::<Vec<_>>()),
+            );
+        }
+        if !remap.is_empty() {
+            meta.time_remap = Some(serde_json::Value::Object(remap));
+        }
+        meta.masks = masks_of(layer, width, height);
+        meta.shapes = shapes_of(&layer.shape_groups());
+        meta.text = text_of(layer);
+        meta.effects = effects_of(view, layer);
+        let _ = root;
+    }
+    meta
+}
