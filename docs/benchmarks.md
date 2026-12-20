@@ -17,6 +17,15 @@ calls on the same input:
 - **`Parsing.parseOsb`, `Diagnostics.diagnoseOsb`, `Optimize.optimizeOsb`:** one
   call each on a scenario's storyboard. The engine's work is the same in every
   SDK; the rest is moving the storyboard text in and decoding a large result out.
+- **`Media.exportStoryboardVideo`:** the scenario's own storyboard (the
+  `OSBTK_BENCH_OSB` file or the generated one), full length, at 320×180 and
+  24 fps (H.264 `ultrafast`, CRF 40), rendered and encoded by the system
+  `ffmpeg` (or WebCodecs/Mediabunny in the browser). Reported per frame and per
+  second of video. Full-length video exports are slow, so this benchmark runs
+  locally with `yarn bench` and is not part of CI; `OSBTK_BENCH_VIDEO_WIDTH`,
+  `OSBTK_BENCH_VIDEO_HEIGHT`, `OSBTK_BENCH_VIDEO_FPS` and
+  `OSBTK_BENCH_VIDEO_SECONDS` (a clipped first N seconds, unset for full length)
+  override the video settings for quick local checks.
 
 The scenarios:
 
@@ -68,8 +77,10 @@ yarn bench --write                           # also updates the results above
 
 Every benchmark also runs on its own with the same settings, as environment
 variables: `OSBTK_BENCH_OSB` (a `.osb` file), `OSBTK_BENCH_SPRITES`,
-`OSBTK_BENCH_COMMANDS`, `OSBTK_BENCH_RUNS`, `OSBTK_BENCH_WARMUPS` and
-`OSBTK_BENCH_VERSION_CALLS`.
+`OSBTK_BENCH_COMMANDS`, `OSBTK_BENCH_RUNS`, `OSBTK_BENCH_WARMUPS`,
+`OSBTK_BENCH_VERSION_CALLS`, `OSBTK_BENCH_VIDEO_WIDTH`,
+`OSBTK_BENCH_VIDEO_HEIGHT`, `OSBTK_BENCH_VIDEO_FPS` and
+`OSBTK_BENCH_VIDEO_SECONDS`.
 
 `yarn bench` builds the release native library first. An SDK whose toolchain is
 missing is skipped. The TypeScript benchmark needs the WASM package

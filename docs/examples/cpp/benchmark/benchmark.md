@@ -59,6 +59,13 @@ int setting(const char* name, int fallback) {
     return value != nullptr && *value != '\0' ? std::atoi(value) : fallback;
 }
 
+double positive_setting(const char* name, double fallback) {
+    const char* value = std::getenv(name);
+    if (value == nullptr || *value == '\0') return fallback;
+    const double parsed = std::atof(value);
+    return parsed > 0 ? parsed : fallback;
+}
+
 const int runs = std::max(1, setting("OSBTK_BENCH_RUNS", 7));
 const int warmups = setting("OSBTK_BENCH_WARMUPS", 1);
 const int version_calls = setting("OSBTK_BENCH_VERSION_CALLS", 10000);
@@ -146,10 +153,47 @@ int main() {
         });
         std::filesystem::remove(write_options.path);
 
+        const std::string video_output =
+            (std::filesystem::temp_directory_path() / "osbtk-bench-video-cpp.mp4").string();
+        std::string resource_dir = std::filesystem::current_path().string();
+        if (const char* source = std::getenv("OSBTK_BENCH_OSB"); source != nullptr && *source != '\0') {
+            const std::filesystem::path source_path = std::filesystem::absolute(source);
+            if (source_path.has_parent_path()) resource_dir = source_path.parent_path().string();
+        }
+        const int video_width = static_cast<int>(std::max(1.0, std::round(positive_setting("OSBTK_BENCH_VIDEO_WIDTH", 320.0))));
+        const int video_height = static_cast<int>(std::max(1.0, std::round(positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180.0))));
+        const double video_fps = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0);
+        const double video_seconds = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0);
+        osbtk::osb_client::StoryboardVideoOptions video_options;
+        video_options.text = osb;
+        video_options.resource_dir = resource_dir;
+        video_options.output = video_output;
+        video_options.width = video_width;
+        video_options.height = video_height;
+        video_options.fps = video_fps;
+        if (video_seconds > 0) video_options.end = video_seconds;
+        video_options.crf = 40;
+        video_options.preset = osbtk::sdk::VideoPreset::Ultrafast;
+        double video_duration = 0.0;
+        const double video_ms = median([&] {
+            const osbtk::sdk::Json info =
+                osbtk::osb_client::Media::export_storyboard_video(video_options);
+            video_duration = info.at("duration").number();
+        });
+        std::filesystem::remove(video_output);
+        const int video_frames = std::max(1, static_cast<int>(std::llround(video_duration * video_fps)));
+        char video_buffer[200];
+        std::snprintf(
+            video_buffer, sizeof(video_buffer),
+            ",\"videoExportMs\":%.1f,\"videoFrames\":%d,\"videoSeconds\":%.3f", video_ms,
+            video_frames, video_duration);
+        const std::string video_json = video_buffer;
+
         std::printf(
             "BENCH {\"sdk\":\"cpp\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,"
-            "\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f}\n",
-            version_ms * 1000 / version_calls, parse_ms, diagnose_ms, optimize_ms, export_ms);
+            "\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s}\n",
+            version_ms * 1000 / version_calls, parse_ms, diagnose_ms, optimize_ms, export_ms,
+            video_json.c_str());
         return 0;
     } catch (const std::exception& error) {
         std::fprintf(stderr, "%s\n", error.what());
@@ -174,6 +218,13 @@ namespace {
 int setting(const char* name, int fallback) {
     const char* value = std::getenv(name);
     return value != nullptr && *value != '\0' ? std::atoi(value) : fallback;
+}
+
+double positive_setting(const char* name, double fallback) {
+    const char* value = std::getenv(name);
+    if (value == nullptr || *value == '\0') return fallback;
+    const double parsed = std::atof(value);
+    return parsed > 0 ? parsed : fallback;
 }
 
 const int runs = std::max(1, setting("OSBTK_BENCH_RUNS", 7));
@@ -269,10 +320,47 @@ The export starts from the parsed model, the way a script that builds or edits a
     });
     std::filesystem::remove(write_options.path);
 
+    const std::string video_output =
+        (std::filesystem::temp_directory_path() / "osbtk-bench-video-cpp.mp4").string();
+    std::string resource_dir = std::filesystem::current_path().string();
+    if (const char* source = std::getenv("OSBTK_BENCH_OSB"); source != nullptr && *source != '\0') {
+        const std::filesystem::path source_path = std::filesystem::absolute(source);
+        if (source_path.has_parent_path()) resource_dir = source_path.parent_path().string();
+    }
+    const int video_width = static_cast<int>(std::max(1.0, std::round(positive_setting("OSBTK_BENCH_VIDEO_WIDTH", 320.0))));
+    const int video_height = static_cast<int>(std::max(1.0, std::round(positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180.0))));
+    const double video_fps = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0);
+    const double video_seconds = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0);
+    osbtk::osb_client::StoryboardVideoOptions video_options;
+    video_options.text = osb;
+    video_options.resource_dir = resource_dir;
+    video_options.output = video_output;
+    video_options.width = video_width;
+    video_options.height = video_height;
+    video_options.fps = video_fps;
+    if (video_seconds > 0) video_options.end = video_seconds;
+    video_options.crf = 40;
+    video_options.preset = osbtk::sdk::VideoPreset::Ultrafast;
+    double video_duration = 0.0;
+    const double video_ms = median([&] {
+        const osbtk::sdk::Json info =
+            osbtk::osb_client::Media::export_storyboard_video(video_options);
+        video_duration = info.at("duration").number();
+    });
+    std::filesystem::remove(video_output);
+    const int video_frames = std::max(1, static_cast<int>(std::llround(video_duration * video_fps)));
+    char video_buffer[200];
+    std::snprintf(
+        video_buffer, sizeof(video_buffer),
+        ",\"videoExportMs\":%.1f,\"videoFrames\":%d,\"videoSeconds\":%.3f", video_ms,
+        video_frames, video_duration);
+    const std::string video_json = video_buffer;
+
     std::printf(
         "BENCH {\"sdk\":\"cpp\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,"
-        "\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f}\n",
-        version_ms * 1000 / version_calls, parse_ms, diagnose_ms, optimize_ms, export_ms);
+        "\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s}\n",
+        version_ms * 1000 / version_calls, parse_ms, diagnose_ms, optimize_ms, export_ms,
+        video_json.c_str());
     return 0;
 } catch (const std::exception& error) {
     std::fprintf(stderr, "%s\n", error.what());

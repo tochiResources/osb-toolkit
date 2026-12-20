@@ -62,9 +62,25 @@ public static class Benchmark
     private static readonly int Runs = Setting("OSBTK_BENCH_RUNS", 7);
     private static readonly int Warmups = Setting("OSBTK_BENCH_WARMUPS", 1);
     private static readonly int VersionCalls = Setting("OSBTK_BENCH_VERSION_CALLS", 10000);
+    private static readonly int VideoWidth =
+        Math.Max(1, (int)Math.Round(PositiveSetting("OSBTK_BENCH_VIDEO_WIDTH", 320)));
+    private static readonly int VideoHeight =
+        Math.Max(1, (int)Math.Round(PositiveSetting("OSBTK_BENCH_VIDEO_HEIGHT", 180)));
+    private static readonly double VideoFps = PositiveSetting("OSBTK_BENCH_VIDEO_FPS", 24);
+    private static readonly double VideoSeconds = PositiveSetting("OSBTK_BENCH_VIDEO_SECONDS", 0);
 
     private static int Setting(string name, int fallback) =>
         int.TryParse(Environment.GetEnvironmentVariable(name), NumberStyles.Integer, CultureInfo.InvariantCulture, out int value)
+            ? value
+            : fallback;
+
+    private static double PositiveSetting(string name, double fallback) =>
+        double.TryParse(
+            Environment.GetEnvironmentVariable(name),
+            NumberStyles.Float,
+            CultureInfo.InvariantCulture,
+            out double value
+        ) && value > 0
             ? value
             : fallback;
 
@@ -104,6 +120,37 @@ public static class Benchmark
     }
 
     /// <summary>The median of <see cref="Runs"/> timed runs after the warm-ups, in milliseconds.</summary>
+    /// <summary>Exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set).</summary>
+    private static (double Milliseconds, double Duration) VideoExport(string osb, string resourceDir)
+    {
+        string output = Path.Combine(Path.GetTempPath(), $"osbtk-bench-video-{Environment.ProcessId}.mp4");
+        var options = new StoryboardVideoOptions
+        {
+            Text = osb,
+            ResourceDir = resourceDir,
+            Output = output,
+            Width = VideoWidth,
+            Height = VideoHeight,
+            Fps = VideoFps,
+            End = VideoSeconds > 0 ? VideoSeconds : null,
+            Crf = 40,
+            Preset = VideoPreset.Ultrafast,
+        };
+        double duration = 0;
+        try
+        {
+            double milliseconds = Median(() =>
+            {
+                duration = tochiRes.osbTK.Client.Libraries.Media.ExportStoryboardVideo(options).Duration;
+            });
+            return (milliseconds, duration);
+        }
+        finally
+        {
+            File.Delete(output);
+        }
+    }
+
     private static double Median(Action action)
     {
         for (int i = 0; i < Warmups; i++)
@@ -156,10 +203,20 @@ public static class Benchmark
             tochiRes.osbTK.Client.Libraries.IO.WriteString(exportPath, text);
         });
         File.Delete(exportPath);
+        string? source = Environment.GetEnvironmentVariable("OSBTK_BENCH_OSB");
+        string resourceDir =
+            !string.IsNullOrEmpty(source)
+                ? Path.GetDirectoryName(Path.GetFullPath(source))!
+                : Directory.GetCurrentDirectory();
+        var video = VideoExport(osb, resourceDir);
+        int videoFrames = Math.Max(1, (int)Math.Round(video.Duration * VideoFps));
+        string videoJson = FormattableString.Invariant(
+            $",\"videoExportMs\":{video.Milliseconds:F1},\"videoFrames\":{videoFrames},\"videoSeconds\":{video.Duration:F3}"
+        );
 
         Console.WriteLine(
             FormattableString.Invariant(
-                $"BENCH {{\"sdk\":\"csharp\",\"versionUs\":{versionMs * 1000 / VersionCalls:F2},\"parseOsbMs\":{parseMs:F1},\"diagnoseOsbMs\":{diagnoseMs:F1},\"optimizeOsbMs\":{optimizeMs:F1},\"exportOsbMs\":{exportMs:F1}}}"
+                $"BENCH {{\"sdk\":\"csharp\",\"versionUs\":{versionMs * 1000 / VersionCalls:F2},\"parseOsbMs\":{parseMs:F1},\"diagnoseOsbMs\":{diagnoseMs:F1},\"optimizeOsbMs\":{optimizeMs:F1},\"exportOsbMs\":{exportMs:F1}{videoJson}}}"
             )
         );
     }
@@ -186,9 +243,25 @@ public static class Benchmark
     private static readonly int Runs = Setting("OSBTK_BENCH_RUNS", 7);
     private static readonly int Warmups = Setting("OSBTK_BENCH_WARMUPS", 1);
     private static readonly int VersionCalls = Setting("OSBTK_BENCH_VERSION_CALLS", 10000);
+    private static readonly int VideoWidth =
+        Math.Max(1, (int)Math.Round(PositiveSetting("OSBTK_BENCH_VIDEO_WIDTH", 320)));
+    private static readonly int VideoHeight =
+        Math.Max(1, (int)Math.Round(PositiveSetting("OSBTK_BENCH_VIDEO_HEIGHT", 180)));
+    private static readonly double VideoFps = PositiveSetting("OSBTK_BENCH_VIDEO_FPS", 24);
+    private static readonly double VideoSeconds = PositiveSetting("OSBTK_BENCH_VIDEO_SECONDS", 0);
 
     private static int Setting(string name, int fallback) =>
         int.TryParse(Environment.GetEnvironmentVariable(name), NumberStyles.Integer, CultureInfo.InvariantCulture, out int value)
+            ? value
+            : fallback;
+
+    private static double PositiveSetting(string name, double fallback) =>
+        double.TryParse(
+            Environment.GetEnvironmentVariable(name),
+            NumberStyles.Float,
+            CultureInfo.InvariantCulture,
+            out double value
+        ) && value > 0
             ? value
             : fallback;
 
@@ -228,6 +301,37 @@ public static class Benchmark
     }
 
     /// <summary>The median of <see cref="Runs"/> timed runs after the warm-ups, in milliseconds.</summary>
+    /// <summary>Exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set).</summary>
+    private static (double Milliseconds, double Duration) VideoExport(string osb, string resourceDir)
+    {
+        string output = Path.Combine(Path.GetTempPath(), $"osbtk-bench-video-{Environment.ProcessId}.mp4");
+        var options = new StoryboardVideoOptions
+        {
+            Text = osb,
+            ResourceDir = resourceDir,
+            Output = output,
+            Width = VideoWidth,
+            Height = VideoHeight,
+            Fps = VideoFps,
+            End = VideoSeconds > 0 ? VideoSeconds : null,
+            Crf = 40,
+            Preset = VideoPreset.Ultrafast,
+        };
+        double duration = 0;
+        try
+        {
+            double milliseconds = Median(() =>
+            {
+                duration = tochiRes.osbTK.Client.Libraries.Media.ExportStoryboardVideo(options).Duration;
+            });
+            return (milliseconds, duration);
+        }
+        finally
+        {
+            File.Delete(output);
+        }
+    }
+
     private static double Median(Action action)
     {
         for (int i = 0; i < Warmups; i++)
@@ -282,10 +386,20 @@ double exportMs = Median(() =>
     tochiRes.osbTK.Client.Libraries.IO.WriteString(exportPath, text);
 });
 File.Delete(exportPath);
+string? source = Environment.GetEnvironmentVariable("OSBTK_BENCH_OSB");
+string resourceDir =
+    !string.IsNullOrEmpty(source)
+        ? Path.GetDirectoryName(Path.GetFullPath(source))!
+        : Directory.GetCurrentDirectory();
+var video = VideoExport(osb, resourceDir);
+int videoFrames = Math.Max(1, (int)Math.Round(video.Duration * VideoFps));
+string videoJson = FormattableString.Invariant(
+    $",\"videoExportMs\":{video.Milliseconds:F1},\"videoFrames\":{videoFrames},\"videoSeconds\":{video.Duration:F3}"
+);
 
 Console.WriteLine(
     FormattableString.Invariant(
-        $"BENCH {{\"sdk\":\"csharp\",\"versionUs\":{versionMs * 1000 / VersionCalls:F2},\"parseOsbMs\":{parseMs:F1},\"diagnoseOsbMs\":{diagnoseMs:F1},\"optimizeOsbMs\":{optimizeMs:F1},\"exportOsbMs\":{exportMs:F1}}}"
+        $"BENCH {{\"sdk\":\"csharp\",\"versionUs\":{versionMs * 1000 / VersionCalls:F2},\"parseOsbMs\":{parseMs:F1},\"diagnoseOsbMs\":{diagnoseMs:F1},\"optimizeOsbMs\":{optimizeMs:F1},\"exportOsbMs\":{exportMs:F1}{videoJson}}}"
     )
 );
 ```

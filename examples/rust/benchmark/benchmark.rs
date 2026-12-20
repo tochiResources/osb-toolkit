@@ -18,14 +18,25 @@
 use std::fmt::Write as _;
 use std::time::Instant;
 
-use osb_sdk::models::OptimizeOptions;
+use osb_sdk::models::{OptimizeOptions, VideoPreset};
 use osb_sdk::osb_client::{
-    Client, Diagnostics, Engine, ExportStoryboardOptions, IoWriteTextOptions, Optimize,
-    OptimizeRequestOptions, Parsing, TextRequestOptions, IO,
+    Client, Diagnostics, Engine, ExportStoryboardOptions, IoWriteTextOptions, Media, Optimize,
+    OptimizeRequestOptions, Parsing, StoryboardVideoOptions, TextRequestOptions, IO,
 };
 
 fn setting(name: &str, fallback: usize) -> usize {
-    std::env::var(name).ok().and_then(|value| value.parse().ok()).unwrap_or(fallback)
+    std::env::var(name)
+        .ok()
+        .and_then(|value| value.parse().ok())
+        .unwrap_or(fallback)
+}
+
+fn positive_setting(name: &str, fallback: f64) -> f64 {
+    std::env::var(name)
+        .ok()
+        .and_then(|value| value.parse::<f64>().ok())
+        .filter(|value| *value > 0.0)
+        .unwrap_or(fallback)
 }
 
 /// The benchmark storyboard: the OSBTK_BENCH_OSB file, or the generated one
@@ -39,14 +50,27 @@ fn storyboard() -> String {
     let commands = setting("OSBTK_BENCH_COMMANDS", 24);
     let mut osb = String::from("[Events]\n");
     for i in 0..setting("OSBTK_BENCH_SPRITES", 4000) {
-        writeln!(osb, "Sprite,Foreground,Centre,\"sb/p{}.png\",320,240", i % 50).unwrap();
+        writeln!(
+            osb,
+            "Sprite,Foreground,Centre,\"sb/p{}.png\",320,240",
+            i % 50
+        )
+        .unwrap();
         for k in 0..commands {
             let c = k / 2;
             let s = i * 10 + c * 500;
             if k % 2 == 0 {
                 writeln!(osb, " F,0,{s},{},0,1", s + 500).unwrap();
             } else {
-                writeln!(osb, " M,1,{s},{},{c},{},{},{}", s + 500, c * 2, c + 10, c * 3).unwrap();
+                writeln!(
+                    osb,
+                    " M,1,{s},{},{c},{},{},{}",
+                    s + 500,
+                    c * 2,
+                    c + 10,
+                    c * 3
+                )
+                .unwrap();
             }
         }
     }
@@ -116,8 +140,49 @@ fn main() {
     });
     let _ = std::fs::remove_file(&export_path);
 
+    let source = std::env::var("OSBTK_BENCH_OSB").ok();
+    let resource_dir = source
+        .as_deref()
+        .filter(|path| !path.is_empty())
+        .and_then(|path| std::path::Path::new(path).parent())
+        .map(|dir| dir.to_string_lossy().into_owned())
+        .unwrap_or_else(|| ".".to_string());
+    let video_width = positive_setting("OSBTK_BENCH_VIDEO_WIDTH", 320.0).round().max(1.0) as i32;
+    let video_height = positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180.0).round().max(1.0) as i32;
+    let video_fps = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0);
+    let video_seconds = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0);
+    let video_output =
+        std::env::temp_dir().join(format!("osbtk-bench-video-{}.mp4", std::process::id()));
+    let options = StoryboardVideoOptions {
+        text: osb.clone(),
+        resource_dir,
+        output: video_output.to_string_lossy().into(),
+        width: video_width,
+        height: video_height,
+        fps: Some(video_fps),
+        end: if video_seconds > 0.0 {
+            Some(video_seconds)
+        } else {
+            None
+        },
+        crf: Some(40),
+        preset: Some(VideoPreset::Ultrafast),
+        ..Default::default()
+    };
+    let mut duration = 0.0;
+    let video_ms = median(|| {
+        let info = Media::export_storyboard_video(options.clone())?;
+        duration = info.duration;
+        Ok(())
+    });
+    let _ = std::fs::remove_file(&video_output);
+    let video_frames = ((duration * video_fps).round() as u64).max(1);
+    let video = format!(
+        ",\"videoExportMs\":{video_ms:.1},\"videoFrames\":{video_frames},\"videoSeconds\":{duration:.3}"
+    );
+
     println!(
-        "BENCH {{\"sdk\":\"rust\",\"versionUs\":{:.2},\"parseOsbMs\":{parse_ms:.1},\"diagnoseOsbMs\":{diagnose_ms:.1},\"optimizeOsbMs\":{optimize_ms:.1},\"exportOsbMs\":{export_ms:.1}}}",
+        "BENCH {{\"sdk\":\"rust\",\"versionUs\":{:.2},\"parseOsbMs\":{parse_ms:.1},\"diagnoseOsbMs\":{diagnose_ms:.1},\"optimizeOsbMs\":{optimize_ms:.1},\"exportOsbMs\":{export_ms:.1}{video}}}",
         version_ms * 1000.0 / version_calls as f64
     );
 }

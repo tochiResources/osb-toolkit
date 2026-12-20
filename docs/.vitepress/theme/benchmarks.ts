@@ -8,6 +8,10 @@ export interface BenchmarkTimes {
   diagnoseOsbMs: number;
   optimizeOsbMs: number;
   exportOsbMs?: number;
+  /** `Media.exportStoryboardVideo` per frame of the scenario storyboard. */
+  videoMsPerFrame?: number;
+  /** `Media.exportStoryboardVideo` per second of video. */
+  videoMsPerSecond?: number;
 }
 
 export interface BenchmarkScenario {
@@ -38,6 +42,8 @@ export const OPERATIONS = [
   { key: 'diagnoseOsbMs', label: 'Diagnostics.diagnoseOsb', color: '#f59e0b' },
   { key: 'optimizeOsbMs', label: 'Optimize.optimizeOsb', color: '#10b981' },
   { key: 'exportOsbMs', label: 'IO.exportStoryboard + write', color: '#ec4899' },
+  { key: 'videoMsPerFrame', label: 'Media.exportStoryboardVideo / frame', color: '#0ea5e9' },
+  { key: 'videoMsPerSecond', label: 'Media.exportStoryboardVideo / second', color: '#f97316' },
 ] as const satisfies readonly { key: keyof BenchmarkTimes; label: string; color: string }[];
 
 /** A duration in the largest unit that keeps it at or above 1: ms, s, min or h. */

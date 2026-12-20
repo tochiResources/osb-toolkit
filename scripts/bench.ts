@@ -4,7 +4,9 @@
 // the smallest call (`Engine.version`), and `Parsing.parseOsb`,
 // `Diagnostics.diagnoseOsb`, `Optimize.optimizeOsb` and the export (the parsed
 // model back to `.osb` text with `IO.exportStoryboard`, written to a file) on
-// each scenario's storyboard. Each benchmark reads its settings from `OSBTK_BENCH_*` variables
+// each scenario's storyboard, plus its full-length video export
+// (`Media.exportStoryboardVideo`), reported per frame and per second of video.
+// Each benchmark reads its settings from `OSBTK_BENCH_*` variables
 // and prints one `BENCH {json}` line.
 //
 // Scenarios are generated storyboards (`small`, `medium`, `large`, or `custom`
@@ -52,6 +54,14 @@ interface Result {
   optimizeOsbMs: number;
   /** `IO.exportStoryboard` of the parsed model plus writing the text to a file. */
   exportOsbMs?: number;
+  /** The video export benchmark (the full scenario storyboard). */
+  videoExportMs?: number;
+  videoFrames?: number;
+  videoSeconds?: number;
+  /** `videoExportMs` divided by the frame count. */
+  videoMsPerFrame?: number;
+  /** `videoExportMs` divided by the video duration in seconds. */
+  videoMsPerSecond?: number;
 }
 
 interface Bench {
@@ -342,6 +352,14 @@ for (const [index, scenario] of scenarios.entries()) {
       continue;
     }
     const result = JSON.parse(line.slice('BENCH '.length)) as Result;
+    if (
+      result.videoExportMs !== undefined &&
+      result.videoFrames &&
+      result.videoSeconds
+    ) {
+      result.videoMsPerFrame = +(result.videoExportMs / result.videoFrames).toFixed(2);
+      result.videoMsPerSecond = +(result.videoExportMs / result.videoSeconds).toFixed(2);
+    }
     console.log(`    ${bench.title}: ${JSON.stringify(result)}`);
     byScenario.set(bench.sdk, result);
   }
@@ -371,9 +389,10 @@ function ms(value: number | undefined, base?: number): string {
 /** A line only the docs page gets: a chart component VitePress renders. */
 const CHART = '@@chart ';
 
-const sections: string[] = [];
 const firstScenario = scenarios[0];
-const first = firstScenario && results.get(firstScenario.id);
+const firstResults = firstScenario && results.get(firstScenario.id);
+const sections: string[] = [];
+const first = firstResults;
 if (first?.size) {
   sections.push(
     '### Per-call transport',
@@ -399,14 +418,14 @@ for (const scenario of scenarios) {
     '',
     `${number(scenario.commands)} commands, ${megabytes(scenario.bytes)}.`,
     '',
-    '| SDK | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export |',
-    '| --- | --- | --- | --- | --- |',
+    '| SDK | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export | Video / frame | Video / second |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
     ...selected
       .filter(bench => byScenario.has(bench.sdk))
       .map(bench => {
         const r = byScenario.get(bench.sdk)!;
         const b = bench.sdk === 'rust' ? undefined : base;
-        return `| ${bench.title} | ${ms(r.parseOsbMs, b?.parseOsbMs)} | ${ms(r.diagnoseOsbMs, b?.diagnoseOsbMs)} | ${ms(r.optimizeOsbMs, b?.optimizeOsbMs)} | ${ms(r.exportOsbMs, b?.exportOsbMs)} |`;
+        return `| ${bench.title} | ${ms(r.parseOsbMs, b?.parseOsbMs)} | ${ms(r.diagnoseOsbMs, b?.diagnoseOsbMs)} | ${ms(r.optimizeOsbMs, b?.optimizeOsbMs)} | ${ms(r.exportOsbMs, b?.exportOsbMs)} | ${ms(r.videoMsPerFrame, b?.videoMsPerFrame)} | ${ms(r.videoMsPerSecond, b?.videoMsPerSecond)} |`;
       }),
     '',
     `${CHART}<BenchmarkChart scenario="${scenario.id}" />`,

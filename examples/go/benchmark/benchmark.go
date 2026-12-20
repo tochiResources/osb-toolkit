@@ -21,6 +21,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"sort"
@@ -28,6 +29,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
@@ -41,6 +43,13 @@ var (
 
 func setting(name string, fallback int) int {
 	if value, err := strconv.Atoi(os.Getenv(name)); err == nil {
+		return value
+	}
+	return fallback
+}
+
+func positiveSetting(name string, fallback float64) float64 {
+	if value, err := strconv.ParseFloat(os.Getenv(name), 64); err == nil && value > 0 {
 		return value
 	}
 	return fallback
@@ -92,6 +101,39 @@ func median(action func() error) float64 {
 	}
 	sort.Float64s(times)
 	return times[runs/2]
+}
+
+// videoExport exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set).
+func videoExport(ctx context.Context, client *clientkit.Client, osbText string, resourceDir string) (float64, float64, float64) {
+	output := filepath.Join(os.TempDir(), fmt.Sprintf("osbtk-bench-video-%d.mp4", os.Getpid()))
+	width := int32(math.Max(1, math.Round(positiveSetting("OSBTK_BENCH_VIDEO_WIDTH", 320))))
+	height := int32(math.Max(1, math.Round(positiveSetting("OSBTK_BENCH_VIDEO_HEIGHT", 180))))
+	fps := positiveSetting("OSBTK_BENCH_VIDEO_FPS", 24)
+	seconds := positiveSetting("OSBTK_BENCH_VIDEO_SECONDS", 0)
+	exportOptions := options.StoryboardVideoOptions{
+		Text:        osbText,
+		ResourceDir: resourceDir,
+		Output:      output,
+		Width:       width,
+		Height:      height,
+		Fps:         shared.Ptr(fps),
+		Crf:         shared.Ptr[int32](40),
+		Preset:      shared.Ptr(osb.VIDEOPRESET_ULTRAFAST),
+	}
+	if seconds > 0 {
+		exportOptions.End = shared.Ptr(seconds)
+	}
+	duration := 0.0
+	ms := median(func() error {
+		info, _, err := client.Media.ExportStoryboardVideo(ctx, exportOptions)
+		if err != nil {
+			return err
+		}
+		duration = info.Duration
+		return nil
+	})
+	os.Remove(output)
+	return ms, duration, fps
 }
 
 func main() {
@@ -147,9 +189,19 @@ func main() {
 		return err
 	})
 	os.Remove(exportPath)
+	resourceDir := "."
+	if source := os.Getenv("OSBTK_BENCH_OSB"); source != "" {
+		resourceDir = filepath.Dir(source)
+	}
+	videoMs, videoDuration, videoFps := videoExport(ctx, client, text, resourceDir)
+	videoFrames := int(math.Max(1, math.Round(videoDuration*videoFps)))
+	videoJSON := fmt.Sprintf(
+		",\"videoExportMs\":%.1f,\"videoFrames\":%d,\"videoSeconds\":%.3f",
+		videoMs, videoFrames, videoDuration,
+	)
 
 	fmt.Printf(
-		"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f}\n",
-		versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs, exportMs,
+		"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s}\n",
+		versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs, exportMs, videoJSON,
 	)
 }

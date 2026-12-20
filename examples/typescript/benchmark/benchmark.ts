@@ -16,7 +16,7 @@
 
 import { readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 
 import { client } from '@tochii/osb-sdk-js';
@@ -29,6 +29,46 @@ function setting(name: string, fallback: number): number {
 const RUNS = Math.max(1, setting('OSBTK_BENCH_RUNS', 7));
 const WARMUPS = setting('OSBTK_BENCH_WARMUPS', 1);
 const VERSION_CALLS = setting('OSBTK_BENCH_VERSION_CALLS', 10000);
+
+function positiveSetting(name: string, fallback: number): number {
+  const value = Number.parseFloat(process.env[name] ?? '');
+  return Number.isFinite(value) && value > 0 ? value : fallback;
+}
+
+const VIDEO_WIDTH = Math.max(1, Math.round(positiveSetting('OSBTK_BENCH_VIDEO_WIDTH', 320)));
+const VIDEO_HEIGHT = Math.max(1, Math.round(positiveSetting('OSBTK_BENCH_VIDEO_HEIGHT', 180)));
+const VIDEO_FPS = positiveSetting('OSBTK_BENCH_VIDEO_FPS', 24);
+const VIDEO_SECONDS = positiveSetting('OSBTK_BENCH_VIDEO_SECONDS', 0);
+
+/** Exports the storyboard (full length unless `OSBTK_BENCH_VIDEO_SECONDS` is set). */
+async function videoExport(
+  osb: string,
+  resourceDir: string
+): Promise<{ ms: number; duration: number }> {
+  const output = join(tmpdir(), `osbtk-bench-video-${process.pid}.mp4`);
+  let duration = 0;
+  try {
+    const milliseconds = await median(async () => {
+      const info = await client.media.exportStoryboardVideo(
+        osb,
+        resourceDir,
+        output,
+        VIDEO_WIDTH,
+        VIDEO_HEIGHT,
+        {
+          fps: VIDEO_FPS,
+          ...(VIDEO_SECONDS > 0 ? { start: 0, end: VIDEO_SECONDS } : {}),
+          crf: 40,
+          preset: 'ultrafast',
+        }
+      );
+      duration = info.duration;
+    });
+    return { ms: milliseconds, duration };
+  } finally {
+    rmSync(output, { force: true });
+  }
+}
 
 /** The OSBTK_BENCH_OSB file, or the generated storyboard every SDK's benchmark builds the same way. */
 function storyboard(): string {
@@ -94,6 +134,9 @@ async function main(): Promise<void> {
   });
   rmSync(exportPath, { force: true });
 
+  const sourcePath = process.env.OSBTK_BENCH_OSB;
+  const resourceDir = sourcePath ? dirname(sourcePath) : '.';
+  const video = await videoExport(osb, resourceDir);
   const result = {
     sdk: 'typescript',
     versionUs: +((versionMs * 1000) / VERSION_CALLS).toFixed(2),
@@ -101,6 +144,9 @@ async function main(): Promise<void> {
     diagnoseOsbMs: +diagnoseMs.toFixed(1),
     optimizeOsbMs: +optimizeMs.toFixed(1),
     exportOsbMs: +exportMs.toFixed(1),
+    videoExportMs: +video.ms.toFixed(1),
+    videoFrames: Math.max(1, Math.round(video.duration * VIDEO_FPS)),
+    videoSeconds: +video.duration.toFixed(3),
   };
   console.log(`BENCH ${JSON.stringify(result)}`);
 }

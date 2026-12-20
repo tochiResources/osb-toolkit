@@ -31,8 +31,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
 
 from osbtk import client
-from osbtk.client.options import TextRequestOptions
-from osbtk.models import OptimizeOptions
+from osbtk.client.options import StoryboardVideoOptions, TextRequestOptions
+from osbtk.models import OptimizeOptions, VideoPreset
 
 
 def setting(name: str, fallback: int) -> int:
@@ -43,6 +43,47 @@ def setting(name: str, fallback: int) -> int:
 RUNS = setting("OSBTK_BENCH_RUNS", 7)
 WARMUPS = setting("OSBTK_BENCH_WARMUPS", 1)
 VERSION_CALLS = setting("OSBTK_BENCH_VERSION_CALLS", 10000)
+
+
+def positive_setting(name: str, fallback: float) -> float:
+    try:
+        value = float(os.environ.get(name, ""))
+        return value if value > 0 else fallback
+    except ValueError:
+        return fallback
+
+
+VIDEO_WIDTH = max(1, round(positive_setting("OSBTK_BENCH_VIDEO_WIDTH", 320)))
+VIDEO_HEIGHT = max(1, round(positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180)))
+VIDEO_FPS = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0)
+VIDEO_SECONDS = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0)
+
+
+def video_export(osb: str, resource_dir: str) -> tuple[float, float]:
+    """Exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set)."""
+    output = os.path.join(tempfile.gettempdir(), f"osbtk-bench-video-{os.getpid()}.mp4")
+    options = StoryboardVideoOptions(
+        text=osb,
+        resourceDir=resource_dir,
+        output=output,
+        width=VIDEO_WIDTH,
+        height=VIDEO_HEIGHT,
+        fps=VIDEO_FPS,
+        end=VIDEO_SECONDS if VIDEO_SECONDS > 0 else None,
+        crf=40,
+        preset=VideoPreset.ULTRAFAST,
+    )
+    duration = [0.0]
+
+    def export() -> None:
+        info = client.media.export_storyboard_video(options)
+        duration[0] = info.duration
+
+    try:
+        return median(export), duration[0]
+    finally:
+        if os.path.exists(output):
+            os.remove(output)
 
 
 def storyboard() -> str:
@@ -109,6 +150,9 @@ def main() -> None:
     if os.path.exists(export_path):
         os.remove(export_path)
 
+    source = os.environ.get("OSBTK_BENCH_OSB")
+    resource_dir = os.path.dirname(os.path.abspath(source)) if source else os.getcwd()
+    video_ms, video_duration = video_export(osb, resource_dir)
     result = {
         "sdk": "python",
         "versionUs": round(version_ms * 1000 / VERSION_CALLS, 2),
@@ -116,6 +160,9 @@ def main() -> None:
         "diagnoseOsbMs": round(diagnose_ms, 1),
         "optimizeOsbMs": round(optimize_ms, 1),
         "exportOsbMs": round(export_ms, 1),
+        "videoExportMs": round(video_ms, 1),
+        "videoFrames": max(1, round(video_duration * VIDEO_FPS)),
+        "videoSeconds": round(video_duration, 3),
     }
     print("BENCH " + json.dumps(result, separators=(",", ":")))
 

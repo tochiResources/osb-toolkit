@@ -27,7 +27,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 
+import moe.tochi.osbtk.client.StoryboardVideoOptions;
 import moe.tochi.osbtk.model.OptimizeOptions;
+import moe.tochi.osbtk.model.VideoPreset;
 
 /**
  * Benchmark: per-call transport cost and four storyboard-sized native operations.
@@ -48,12 +50,31 @@ public final class Benchmark {
     private static final int RUNS = setting("OSBTK_BENCH_RUNS", 7);
     private static final int WARMUPS = setting("OSBTK_BENCH_WARMUPS", 1);
     private static final int VERSION_CALLS = setting("OSBTK_BENCH_VERSION_CALLS", 10000);
+    private static final int VIDEO_WIDTH =
+            Math.max(1, (int) Math.round(positiveSetting("OSBTK_BENCH_VIDEO_WIDTH", 320)));
+    private static final int VIDEO_HEIGHT =
+            Math.max(1, (int) Math.round(positiveSetting("OSBTK_BENCH_VIDEO_HEIGHT", 180)));
+    private static final double VIDEO_FPS = positiveSetting("OSBTK_BENCH_VIDEO_FPS", 24);
+    private static final double VIDEO_SECONDS = positiveSetting("OSBTK_BENCH_VIDEO_SECONDS", 0);
 
     private Benchmark() {}
 
     private static int setting(String name, int fallback) {
         String value = System.getenv(name);
         return value == null || value.isEmpty() ? fallback : Integer.parseInt(value);
+    }
+
+    private static double positiveSetting(String name, double fallback) {
+        String value = System.getenv(name);
+        if (value == null || value.isEmpty()) {
+            return fallback;
+        }
+        try {
+            double parsed = Double.parseDouble(value);
+            return parsed > 0 ? parsed : fallback;
+        } catch (NumberFormatException error) {
+            return fallback;
+        }
     }
 
     /**
@@ -103,6 +124,42 @@ public final class Benchmark {
         }
         Arrays.sort(runs);
         return runs[RUNS / 2];
+    }
+
+    /** Exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set). */
+    private static double[] videoExport(String osb, String resourceDir) throws Exception {
+        Path output =
+                Path.of(
+                        System.getProperty("java.io.tmpdir"),
+                        "osbtk-bench-video-" + ProcessHandle.current().pid() + ".mp4");
+        StoryboardVideoOptions.Builder builder =
+                StoryboardVideoOptions.builder()
+                        .text(osb)
+                        .resourceDir(resourceDir)
+                        .output(output.toString())
+                        .width(VIDEO_WIDTH)
+                        .height(VIDEO_HEIGHT)
+                        .fps(VIDEO_FPS)
+                        .crf(40)
+                        .preset(VideoPreset.ULTRAFAST);
+        if (VIDEO_SECONDS > 0) {
+            builder.end(VIDEO_SECONDS);
+        }
+        StoryboardVideoOptions options = builder.build();
+        double[] duration = {0.0};
+        try {
+            double milliseconds =
+                    median(
+                            () -> {
+                                duration[0] =
+                                        moe.tochi.osbtk.client.libraries.Media.exportStoryboardVideo(
+                                                        options)
+                                                .getDuration();
+                            });
+            return new double[] {milliseconds, duration[0]};
+        } finally {
+            Files.deleteIfExists(output);
+        }
     }
 
     public static void main(String[] args) throws Exception {
@@ -146,16 +203,31 @@ public final class Benchmark {
                                         exportPath.toString(),
                                         moe.tochi.osbtk.client.libraries.IO.exportStoryboard(model)));
         Files.deleteIfExists(exportPath);
+        String source = System.getenv("OSBTK_BENCH_OSB");
+        String resourceDir =
+                source != null && !source.isEmpty()
+                        ? Path.of(source).toAbsolutePath().getParent().toString()
+                        : Path.of("").toAbsolutePath().toString();
+        double[] video = videoExport(osb, resourceDir);
+        int videoFrames = Math.max(1, (int) Math.round(video[1] * VIDEO_FPS));
+        String videoJson =
+                String.format(
+                        java.util.Locale.ROOT,
+                        ",\"videoExportMs\":%.1f,\"videoFrames\":%d,\"videoSeconds\":%.3f",
+                        video[0],
+                        videoFrames,
+                        video[1]);
 
         System.out.println(
                 String.format(
                         java.util.Locale.ROOT,
-                        "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f}",
+                        "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s}",
                         versionMs * 1000 / VERSION_CALLS,
                         parseMs,
                         diagnoseMs,
                         optimizeMs,
-                        exportMs));
+                        exportMs,
+                        videoJson));
     }
 }
 ```
@@ -170,7 +242,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 
+import moe.tochi.osbtk.client.StoryboardVideoOptions;
 import moe.tochi.osbtk.model.OptimizeOptions;
+import moe.tochi.osbtk.model.VideoPreset;
 
 /**
  * Benchmark: per-call transport cost and four storyboard-sized native operations.
@@ -191,12 +265,31 @@ public final class Benchmark {
     private static final int RUNS = setting("OSBTK_BENCH_RUNS", 7);
     private static final int WARMUPS = setting("OSBTK_BENCH_WARMUPS", 1);
     private static final int VERSION_CALLS = setting("OSBTK_BENCH_VERSION_CALLS", 10000);
+    private static final int VIDEO_WIDTH =
+            Math.max(1, (int) Math.round(positiveSetting("OSBTK_BENCH_VIDEO_WIDTH", 320)));
+    private static final int VIDEO_HEIGHT =
+            Math.max(1, (int) Math.round(positiveSetting("OSBTK_BENCH_VIDEO_HEIGHT", 180)));
+    private static final double VIDEO_FPS = positiveSetting("OSBTK_BENCH_VIDEO_FPS", 24);
+    private static final double VIDEO_SECONDS = positiveSetting("OSBTK_BENCH_VIDEO_SECONDS", 0);
 
     private Benchmark() {}
 
     private static int setting(String name, int fallback) {
         String value = System.getenv(name);
         return value == null || value.isEmpty() ? fallback : Integer.parseInt(value);
+    }
+
+    private static double positiveSetting(String name, double fallback) {
+        String value = System.getenv(name);
+        if (value == null || value.isEmpty()) {
+            return fallback;
+        }
+        try {
+            double parsed = Double.parseDouble(value);
+            return parsed > 0 ? parsed : fallback;
+        } catch (NumberFormatException error) {
+            return fallback;
+        }
     }
 
     /**
@@ -246,6 +339,42 @@ public final class Benchmark {
         }
         Arrays.sort(runs);
         return runs[RUNS / 2];
+    }
+
+    /** Exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set). */
+    private static double[] videoExport(String osb, String resourceDir) throws Exception {
+        Path output =
+                Path.of(
+                        System.getProperty("java.io.tmpdir"),
+                        "osbtk-bench-video-" + ProcessHandle.current().pid() + ".mp4");
+        StoryboardVideoOptions.Builder builder =
+                StoryboardVideoOptions.builder()
+                        .text(osb)
+                        .resourceDir(resourceDir)
+                        .output(output.toString())
+                        .width(VIDEO_WIDTH)
+                        .height(VIDEO_HEIGHT)
+                        .fps(VIDEO_FPS)
+                        .crf(40)
+                        .preset(VideoPreset.ULTRAFAST);
+        if (VIDEO_SECONDS > 0) {
+            builder.end(VIDEO_SECONDS);
+        }
+        StoryboardVideoOptions options = builder.build();
+        double[] duration = {0.0};
+        try {
+            double milliseconds =
+                    median(
+                            () -> {
+                                duration[0] =
+                                        moe.tochi.osbtk.client.libraries.Media.exportStoryboardVideo(
+                                                        options)
+                                                .getDuration();
+                            });
+            return new double[] {milliseconds, duration[0]};
+        } finally {
+            Files.deleteIfExists(output);
+        }
     }
 
     public static void main(String[] args) throws Exception {
@@ -291,14 +420,29 @@ double exportMs =
                                 exportPath.toString(),
                                 moe.tochi.osbtk.client.libraries.IO.exportStoryboard(model)));
 Files.deleteIfExists(exportPath);
+String source = System.getenv("OSBTK_BENCH_OSB");
+String resourceDir =
+        source != null && !source.isEmpty()
+                ? Path.of(source).toAbsolutePath().getParent().toString()
+                : Path.of("").toAbsolutePath().toString();
+double[] video = videoExport(osb, resourceDir);
+int videoFrames = Math.max(1, (int) Math.round(video[1] * VIDEO_FPS));
+String videoJson =
+        String.format(
+                java.util.Locale.ROOT,
+                ",\"videoExportMs\":%.1f,\"videoFrames\":%d,\"videoSeconds\":%.3f",
+                video[0],
+                videoFrames,
+                video[1]);
 
 System.out.println(
         String.format(
                 java.util.Locale.ROOT,
-                "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f}",
+                "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s}",
                 versionMs * 1000 / VERSION_CALLS,
                 parseMs,
                 diagnoseMs,
                 optimizeMs,
-                exportMs));
+                exportMs,
+                videoJson));
 ```
