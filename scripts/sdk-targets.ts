@@ -442,7 +442,7 @@ function wasmCEnv(build: WasmBuild): Record<string, string> {
     env.CC_wasm32_unknown_unknown = join(llvm, 'clang.exe');
     env.AR_wasm32_unknown_unknown = join(llvm, 'llvm-ar.exe');
   }
-  if (build === 'mvp') env.CFLAGS_wasm32_unknown_unknown = '-mcpu=mvp';
+  if (build === 'mvp') env.CFLAGS_wasm32_unknown_unknown = '-mcpu=mvp -Oz';
   return env;
 }
 
@@ -473,7 +473,15 @@ export function cargoBuildWasm(build: WasmBuild, profile: Profile): string {
       '--target-dir',
       targetDir,
     ],
-    { env: { RUSTFLAGS: '-C target-cpu=mvp', ...wasmCEnv(build) } }
+    {
+      env: {
+        // Chromium/NW.js (CEPs) rejects synchronous WebAssembly.Module compiles
+        // of buffers over 8 MiB on the main thread; optimize and strip the MVP
+        // build to stay under that limit.
+        RUSTFLAGS: '-C target-cpu=mvp -C opt-level=z -C panic=abort -C strip=symbols',
+        ...wasmCEnv(build),
+      },
+    }
   );
   return join(targetDir, target, profile, 'osb_wasm.wasm');
 }
