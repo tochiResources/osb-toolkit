@@ -8,6 +8,7 @@ import moe.tochi.osbtk.api.AfterEffectsAPI;
 import moe.tochi.osbtk.model.AeDocument;
 import moe.tochi.osbtk.model.AeDocumentFormat;
 import moe.tochi.osbtk.model.AeDocumentParseRequest;
+import moe.tochi.osbtk.model.AeLiveEnrichment;
 import moe.tochi.osbtk.model.AeLiveSnapshot;
 import moe.tochi.osbtk.model.AeParseAepRequest;
 import moe.tochi.osbtk.model.AeParseAepxRequest;
@@ -207,6 +208,7 @@ public abstract class AfterEffects {
      */
     public static moe.tochi.osbtk.model.AeProject parseLive(AeParseLiveOptions options) throws ApiException {
         return new AfterEffectsAPI(configuration()).parseLive(new AeParseLiveRequest()
+            .enrichment(options.enrichment)
             .options(options.options)
             .snapshot(options.snapshot));
     }

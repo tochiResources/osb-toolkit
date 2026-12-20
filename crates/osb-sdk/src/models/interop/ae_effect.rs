@@ -14,15 +14,109 @@ use serde::{Deserialize, Serialize};
 /// AeEffect : A supported After Effects effect on a layer.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeEffect {
+    /// The effect's arbitrary data as JSON.
+    #[serde(
+        rename = "arbitrary",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub arbitrary: Option<Option<serde_json::Value>>,
+    /// The effect category.
+    #[serde(
+        rename = "category",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub category: Option<Option<String>>,
+    /// Decoded Curves arbitrary data, when present.
+    #[serde(
+        rename = "curves",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub curves: Option<Option<Box<models::AeCurves>>>,
+    /// The parameter default values.
+    #[serde(
+        rename = "defaults",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub defaults: Option<Option<serde_json::Value>>,
+    /// Where the parameter definitions come from (`instance`, `project`, `otherInstance`, `missing`).
+    #[serde(
+        rename = "definitionSource",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub definition_source: Option<Option<String>>,
+    /// The effect display name.
+    #[serde(
+        rename = "displayName",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_name: Option<Option<String>>,
     /// The 1-based effect index in the effect stack.
     #[serde(rename = "effectIndex", skip_serializing_if = "Option::is_none")]
     pub effect_index: Option<i32>,
     /// The effect family (`fill`, `audioSpectrum`, `audioWaveform`, ...).
     #[serde(rename = "effectType", skip_serializing_if = "Option::is_none")]
     pub effect_type: Option<String>,
+    /// Whether the effect is enabled.
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    /// Expressions on this effect's parameters.
+    #[serde(rename = "expressions", skip_serializing_if = "Option::is_none")]
+    pub expressions: Option<Vec<models::AeExpression>>,
+    /// Decoded Hue/Saturation arbitrary data, when present.
+    #[serde(
+        rename = "hueSaturation",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hue_saturation: Option<Option<Box<models::AeHueSaturation>>>,
+    /// The effect row id from a live extraction.
+    #[serde(
+        rename = "id",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub id: Option<Option<i32>>,
+    /// Decoded Levels arbitrary data, when present.
+    #[serde(
+        rename = "levels",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub levels: Option<Option<Box<models::AeLevels>>>,
     /// The After Effects match name (e.g. `ADBE Fill`).
     #[serde(rename = "matchName", skip_serializing_if = "Option::is_none")]
     pub match_name: Option<String>,
+    /// Decoded Mesh Warp arbitrary data, when present.
+    #[serde(
+        rename = "meshWarp",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mesh_warp: Option<Option<Box<models::AeMeshWarp>>>,
+    /// The parameter definitions (name, kind, options, range, default).
+    #[serde(
+        rename = "paramDefinitions",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub param_definitions: Option<Option<serde_json::Value>>,
     /// The effect parameters, including color keyframes for `fill`.
     #[serde(
         rename = "params",
@@ -37,9 +131,22 @@ impl AeEffect {
     /// A supported After Effects effect on a layer.
     pub fn new() -> AeEffect {
         AeEffect {
+            arbitrary: None,
+            category: None,
+            curves: None,
+            defaults: None,
+            definition_source: None,
+            display_name: None,
             effect_index: None,
             effect_type: None,
+            enabled: None,
+            expressions: None,
+            hue_saturation: None,
+            id: None,
+            levels: None,
             match_name: None,
+            mesh_warp: None,
+            param_definitions: None,
             params: None,
         }
     }

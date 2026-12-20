@@ -227,10 +227,11 @@ auto result = AfterEffects::parse_live(snapshot, options);
 
 **Parameters** (the fields of `AeParseLiveOptions`)
 
-| Name                                                                   | Type                                                               | Required | Description                                                |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | ---------------------------------------------------------- |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go)   | [AeParseOptions](/reference/sdk/models/a#AeParseOptions) \| `null` |          | How keyframes are parsed (custom easing intensity, ...).   |
-| `snapshot` (TypeScript, Java, Python, Rust, C++) · `Snapshot` (C#, Go) | [AeLiveSnapshot](/reference/sdk/models/a#AeLiveSnapshot)           | yes      | The rows (from `Project.snapshotAe` or a live extraction). |
+| Name                                                                       | Type                                                                   | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `enrichment` (TypeScript, Java, Python, Rust, C++) · `Enrichment` (C#, Go) | [AeLiveEnrichment](/reference/sdk/models/a#AeLiveEnrichment) \| `null` |          | An optional static `.aep`/`.aepx` project used to fill missing structural metadata and act as a differential oracle; live values and timing win. |
+| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go)       | [AeParseOptions](/reference/sdk/models/a#AeParseOptions) \| `null`     |          | How keyframes are parsed (custom easing intensity, ...).                                                                                         |
+| `snapshot` (TypeScript, Java, Python, Rust, C++) · `Snapshot` (C#, Go)     | [AeLiveSnapshot](/reference/sdk/models/a#AeLiveSnapshot)               | yes      | The rows (from `Project.snapshotAe` or a live extraction).                                                                                       |
 
 **Returns** [AeProject](/reference/sdk/models/a#AeProject): The project
 

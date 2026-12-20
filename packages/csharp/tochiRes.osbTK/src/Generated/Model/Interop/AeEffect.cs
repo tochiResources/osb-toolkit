@@ -37,19 +37,87 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeEffect" /> class.
         /// </summary>
+        /// <param name="arbitrary">The effect&#39;s arbitrary data as JSON..</param>
+        /// <param name="category">The effect category..</param>
+        /// <param name="curves">Decoded Curves arbitrary data, when present..</param>
+        /// <param name="defaults">The parameter default values..</param>
+        /// <param name="definitionSource">Where the parameter definitions come from (&#x60;instance&#x60;, &#x60;project&#x60;, &#x60;otherInstance&#x60;, &#x60;missing&#x60;)..</param>
+        /// <param name="displayName">The effect display name..</param>
         /// <param name="effectIndex">The 1-based effect index in the effect stack. (default to 0).</param>
         /// <param name="effectType">The effect family (&#x60;fill&#x60;, &#x60;audioSpectrum&#x60;, &#x60;audioWaveform&#x60;, ...). (default to &quot;&quot;).</param>
+        /// <param name="enabled">Whether the effect is enabled. (default to false).</param>
+        /// <param name="expressions">Expressions on this effect&#39;s parameters..</param>
+        /// <param name="hueSaturation">Decoded Hue/Saturation arbitrary data, when present..</param>
+        /// <param name="id">The effect row id from a live extraction..</param>
+        /// <param name="levels">Decoded Levels arbitrary data, when present..</param>
         /// <param name="matchName">The After Effects match name (e.g. &#x60;ADBE Fill&#x60;). (default to &quot;&quot;).</param>
+        /// <param name="meshWarp">Decoded Mesh Warp arbitrary data, when present..</param>
+        /// <param name="paramDefinitions">The parameter definitions (name, kind, options, range, default)..</param>
         /// <param name="varParams">The effect parameters, including color keyframes for &#x60;fill&#x60;..</param>
-        public AeEffect(int effectIndex = 0, string effectType = @"", string matchName = @"", Object varParams = default)
+        public AeEffect(Object arbitrary = default, string category = default, AeCurves curves = default, Object defaults = default, string definitionSource = default, string displayName = default, int effectIndex = 0, string effectType = @"", bool enabled = false, List<AeExpression> expressions = default, AeHueSaturation hueSaturation = default, int? id = default, AeLevels levels = default, string matchName = @"", AeMeshWarp meshWarp = default, Object paramDefinitions = default, Object varParams = default)
         {
+            this.Arbitrary = arbitrary;
+            this.Category = category;
+            this.Curves = curves;
+            this.Defaults = defaults;
+            this.DefinitionSource = definitionSource;
+            this.DisplayName = displayName;
             this.EffectIndex = effectIndex;
             // use default value if no "effectType" provided
             this.EffectType = effectType ?? @"";
+            this.Enabled = enabled;
+            this.Expressions = expressions;
+            this.HueSaturation = hueSaturation;
+            this.Id = id;
+            this.Levels = levels;
             // use default value if no "matchName" provided
             this.MatchName = matchName ?? @"";
+            this.MeshWarp = meshWarp;
+            this.ParamDefinitions = paramDefinitions;
             this.Params = varParams;
         }
+
+        /// <summary>
+        /// The effect&#39;s arbitrary data as JSON.
+        /// </summary>
+        /// <value>The effect&#39;s arbitrary data as JSON.</value>
+        [DataMember(Name = "arbitrary", EmitDefaultValue = true)]
+        public Object Arbitrary { get; set; }
+
+        /// <summary>
+        /// The effect category.
+        /// </summary>
+        /// <value>The effect category.</value>
+        [DataMember(Name = "category", EmitDefaultValue = true)]
+        public string Category { get; set; }
+
+        /// <summary>
+        /// Decoded Curves arbitrary data, when present.
+        /// </summary>
+        /// <value>Decoded Curves arbitrary data, when present.</value>
+        [DataMember(Name = "curves", EmitDefaultValue = true)]
+        public AeCurves Curves { get; set; }
+
+        /// <summary>
+        /// The parameter default values.
+        /// </summary>
+        /// <value>The parameter default values.</value>
+        [DataMember(Name = "defaults", EmitDefaultValue = true)]
+        public Object Defaults { get; set; }
+
+        /// <summary>
+        /// Where the parameter definitions come from (&#x60;instance&#x60;, &#x60;project&#x60;, &#x60;otherInstance&#x60;, &#x60;missing&#x60;).
+        /// </summary>
+        /// <value>Where the parameter definitions come from (&#x60;instance&#x60;, &#x60;project&#x60;, &#x60;otherInstance&#x60;, &#x60;missing&#x60;).</value>
+        [DataMember(Name = "definitionSource", EmitDefaultValue = true)]
+        public string DefinitionSource { get; set; }
+
+        /// <summary>
+        /// The effect display name.
+        /// </summary>
+        /// <value>The effect display name.</value>
+        [DataMember(Name = "displayName", EmitDefaultValue = true)]
+        public string DisplayName { get; set; }
 
         /// <summary>
         /// The 1-based effect index in the effect stack.
@@ -66,11 +134,60 @@ namespace tochiRes.osbTK.Model
         public string EffectType { get; set; }
 
         /// <summary>
+        /// Whether the effect is enabled.
+        /// </summary>
+        /// <value>Whether the effect is enabled.</value>
+        [DataMember(Name = "enabled", EmitDefaultValue = true)]
+        public bool Enabled { get; set; }
+
+        /// <summary>
+        /// Expressions on this effect&#39;s parameters.
+        /// </summary>
+        /// <value>Expressions on this effect&#39;s parameters.</value>
+        [DataMember(Name = "expressions", EmitDefaultValue = false)]
+        public List<AeExpression> Expressions { get; set; }
+
+        /// <summary>
+        /// Decoded Hue/Saturation arbitrary data, when present.
+        /// </summary>
+        /// <value>Decoded Hue/Saturation arbitrary data, when present.</value>
+        [DataMember(Name = "hueSaturation", EmitDefaultValue = true)]
+        public AeHueSaturation HueSaturation { get; set; }
+
+        /// <summary>
+        /// The effect row id from a live extraction.
+        /// </summary>
+        /// <value>The effect row id from a live extraction.</value>
+        [DataMember(Name = "id", EmitDefaultValue = true)]
+        public int? Id { get; set; }
+
+        /// <summary>
+        /// Decoded Levels arbitrary data, when present.
+        /// </summary>
+        /// <value>Decoded Levels arbitrary data, when present.</value>
+        [DataMember(Name = "levels", EmitDefaultValue = true)]
+        public AeLevels Levels { get; set; }
+
+        /// <summary>
         /// The After Effects match name (e.g. &#x60;ADBE Fill&#x60;).
         /// </summary>
         /// <value>The After Effects match name (e.g. &#x60;ADBE Fill&#x60;).</value>
         [DataMember(Name = "matchName", EmitDefaultValue = false)]
         public string MatchName { get; set; }
+
+        /// <summary>
+        /// Decoded Mesh Warp arbitrary data, when present.
+        /// </summary>
+        /// <value>Decoded Mesh Warp arbitrary data, when present.</value>
+        [DataMember(Name = "meshWarp", EmitDefaultValue = true)]
+        public AeMeshWarp MeshWarp { get; set; }
+
+        /// <summary>
+        /// The parameter definitions (name, kind, options, range, default).
+        /// </summary>
+        /// <value>The parameter definitions (name, kind, options, range, default).</value>
+        [DataMember(Name = "paramDefinitions", EmitDefaultValue = true)]
+        public Object ParamDefinitions { get; set; }
 
         /// <summary>
         /// The effect parameters, including color keyframes for &#x60;fill&#x60;.
@@ -87,9 +204,22 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeEffect {\n");
+            sb.Append("  Arbitrary: ").Append(Arbitrary).Append("\n");
+            sb.Append("  Category: ").Append(Category).Append("\n");
+            sb.Append("  Curves: ").Append(Curves).Append("\n");
+            sb.Append("  Defaults: ").Append(Defaults).Append("\n");
+            sb.Append("  DefinitionSource: ").Append(DefinitionSource).Append("\n");
+            sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  EffectIndex: ").Append(EffectIndex).Append("\n");
             sb.Append("  EffectType: ").Append(EffectType).Append("\n");
+            sb.Append("  Enabled: ").Append(Enabled).Append("\n");
+            sb.Append("  Expressions: ").Append(Expressions).Append("\n");
+            sb.Append("  HueSaturation: ").Append(HueSaturation).Append("\n");
+            sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  Levels: ").Append(Levels).Append("\n");
             sb.Append("  MatchName: ").Append(MatchName).Append("\n");
+            sb.Append("  MeshWarp: ").Append(MeshWarp).Append("\n");
+            sb.Append("  ParamDefinitions: ").Append(ParamDefinitions).Append("\n");
             sb.Append("  Params: ").Append(Params).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -115,6 +245,12 @@ namespace tochiRes.osbTK.Model
             if (this.EffectIndex < (int)0)
             {
                 yield return new ValidationResult("Invalid value for EffectIndex, must be a value greater than or equal to 0.", new [] { "EffectIndex" });
+            }
+
+            // Id (int?) minimum
+            if (this.Id < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for Id, must be a value greater than or equal to 0.", new [] { "Id" });
             }
 
             yield break;

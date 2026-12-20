@@ -37,25 +37,52 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeLiveSnapshot" /> class.
         /// </summary>
+        /// <param name="cameras">The &#x60;cameras&#x60; rows..</param>
         /// <param name="compositions">The &#x60;compositions&#x60; rows..</param>
         /// <param name="effects">The &#x60;effects&#x60; rows..</param>
+        /// <param name="expressions">The &#x60;expressions&#x60; rows..</param>
         /// <param name="keyframes">The &#x60;keyframes&#x60; rows..</param>
         /// <param name="layers">The &#x60;layers&#x60; rows, in extraction order..</param>
+        /// <param name="lights">The &#x60;lights&#x60; rows..</param>
         /// <param name="markers">The &#x60;markers&#x60; rows..</param>
+        /// <param name="masks">The &#x60;masks&#x60; rows..</param>
+        /// <param name="mattes">The &#x60;mattes&#x60; rows..</param>
+        /// <param name="schemaVersion">The extraction schema version..</param>
         /// <param name="shape">The &#x60;shape&#x60; rows..</param>
         /// <param name="solid">The &#x60;solid&#x60; rows..</param>
+        /// <param name="sourceChecksum">The static project&#39;s checksum, for the stale guard..</param>
+        /// <param name="sourceFile">The static project file the extraction came from, when known..</param>
+        /// <param name="sourceMtimeMs">The static project&#39;s modification time in milliseconds, for the stale guard..</param>
+        /// <param name="sourceVersion">The static project&#39;s version/save stamp, for the stale guard..</param>
         /// <param name="text">The &#x60;text&#x60; rows..</param>
-        public AeLiveSnapshot(List<AeCompositionRow> compositions = default, List<AeEffectRow> effects = default, List<AeKeyframeRow> keyframes = default, List<AeLayerRow> layers = default, List<AeMarkerRow> markers = default, List<AeShapeRow> shape = default, List<AeSolidRow> solid = default, List<AeTextRow> text = default)
+        public AeLiveSnapshot(List<AeCameraRow> cameras = default, List<AeCompositionRow> compositions = default, List<AeEffectRow> effects = default, List<AeExpressionRow> expressions = default, List<AeKeyframeRow> keyframes = default, List<AeLayerRow> layers = default, List<AeLightRow> lights = default, List<AeMarkerRow> markers = default, List<AeMaskRow> masks = default, List<AeMatteRow> mattes = default, int? schemaVersion = default, List<AeShapeRow> shape = default, List<AeSolidRow> solid = default, string sourceChecksum = default, string sourceFile = default, double? sourceMtimeMs = default, string sourceVersion = default, List<AeTextRow> text = default)
         {
+            this.Cameras = cameras;
             this.Compositions = compositions;
             this.Effects = effects;
+            this.Expressions = expressions;
             this.Keyframes = keyframes;
             this.Layers = layers;
+            this.Lights = lights;
             this.Markers = markers;
+            this.Masks = masks;
+            this.Mattes = mattes;
+            this.SchemaVersion = schemaVersion;
             this.Shape = shape;
             this.Solid = solid;
+            this.SourceChecksum = sourceChecksum;
+            this.SourceFile = sourceFile;
+            this.SourceMtimeMs = sourceMtimeMs;
+            this.SourceVersion = sourceVersion;
             this.Text = text;
         }
+
+        /// <summary>
+        /// The &#x60;cameras&#x60; rows.
+        /// </summary>
+        /// <value>The &#x60;cameras&#x60; rows.</value>
+        [DataMember(Name = "cameras", EmitDefaultValue = false)]
+        public List<AeCameraRow> Cameras { get; set; }
 
         /// <summary>
         /// The &#x60;compositions&#x60; rows.
@@ -72,6 +99,13 @@ namespace tochiRes.osbTK.Model
         public List<AeEffectRow> Effects { get; set; }
 
         /// <summary>
+        /// The &#x60;expressions&#x60; rows.
+        /// </summary>
+        /// <value>The &#x60;expressions&#x60; rows.</value>
+        [DataMember(Name = "expressions", EmitDefaultValue = false)]
+        public List<AeExpressionRow> Expressions { get; set; }
+
+        /// <summary>
         /// The &#x60;keyframes&#x60; rows.
         /// </summary>
         /// <value>The &#x60;keyframes&#x60; rows.</value>
@@ -86,11 +120,39 @@ namespace tochiRes.osbTK.Model
         public List<AeLayerRow> Layers { get; set; }
 
         /// <summary>
+        /// The &#x60;lights&#x60; rows.
+        /// </summary>
+        /// <value>The &#x60;lights&#x60; rows.</value>
+        [DataMember(Name = "lights", EmitDefaultValue = false)]
+        public List<AeLightRow> Lights { get; set; }
+
+        /// <summary>
         /// The &#x60;markers&#x60; rows.
         /// </summary>
         /// <value>The &#x60;markers&#x60; rows.</value>
         [DataMember(Name = "markers", EmitDefaultValue = false)]
         public List<AeMarkerRow> Markers { get; set; }
+
+        /// <summary>
+        /// The &#x60;masks&#x60; rows.
+        /// </summary>
+        /// <value>The &#x60;masks&#x60; rows.</value>
+        [DataMember(Name = "masks", EmitDefaultValue = false)]
+        public List<AeMaskRow> Masks { get; set; }
+
+        /// <summary>
+        /// The &#x60;mattes&#x60; rows.
+        /// </summary>
+        /// <value>The &#x60;mattes&#x60; rows.</value>
+        [DataMember(Name = "mattes", EmitDefaultValue = false)]
+        public List<AeMatteRow> Mattes { get; set; }
+
+        /// <summary>
+        /// The extraction schema version.
+        /// </summary>
+        /// <value>The extraction schema version.</value>
+        [DataMember(Name = "schemaVersion", EmitDefaultValue = true)]
+        public int? SchemaVersion { get; set; }
 
         /// <summary>
         /// The &#x60;shape&#x60; rows.
@@ -107,6 +169,34 @@ namespace tochiRes.osbTK.Model
         public List<AeSolidRow> Solid { get; set; }
 
         /// <summary>
+        /// The static project&#39;s checksum, for the stale guard.
+        /// </summary>
+        /// <value>The static project&#39;s checksum, for the stale guard.</value>
+        [DataMember(Name = "sourceChecksum", EmitDefaultValue = true)]
+        public string SourceChecksum { get; set; }
+
+        /// <summary>
+        /// The static project file the extraction came from, when known.
+        /// </summary>
+        /// <value>The static project file the extraction came from, when known.</value>
+        [DataMember(Name = "sourceFile", EmitDefaultValue = true)]
+        public string SourceFile { get; set; }
+
+        /// <summary>
+        /// The static project&#39;s modification time in milliseconds, for the stale guard.
+        /// </summary>
+        /// <value>The static project&#39;s modification time in milliseconds, for the stale guard.</value>
+        [DataMember(Name = "sourceMtimeMs", EmitDefaultValue = true)]
+        public double? SourceMtimeMs { get; set; }
+
+        /// <summary>
+        /// The static project&#39;s version/save stamp, for the stale guard.
+        /// </summary>
+        /// <value>The static project&#39;s version/save stamp, for the stale guard.</value>
+        [DataMember(Name = "sourceVersion", EmitDefaultValue = true)]
+        public string SourceVersion { get; set; }
+
+        /// <summary>
         /// The &#x60;text&#x60; rows.
         /// </summary>
         /// <value>The &#x60;text&#x60; rows.</value>
@@ -121,13 +211,23 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeLiveSnapshot {\n");
+            sb.Append("  Cameras: ").Append(Cameras).Append("\n");
             sb.Append("  Compositions: ").Append(Compositions).Append("\n");
             sb.Append("  Effects: ").Append(Effects).Append("\n");
+            sb.Append("  Expressions: ").Append(Expressions).Append("\n");
             sb.Append("  Keyframes: ").Append(Keyframes).Append("\n");
             sb.Append("  Layers: ").Append(Layers).Append("\n");
+            sb.Append("  Lights: ").Append(Lights).Append("\n");
             sb.Append("  Markers: ").Append(Markers).Append("\n");
+            sb.Append("  Masks: ").Append(Masks).Append("\n");
+            sb.Append("  Mattes: ").Append(Mattes).Append("\n");
+            sb.Append("  SchemaVersion: ").Append(SchemaVersion).Append("\n");
             sb.Append("  Shape: ").Append(Shape).Append("\n");
             sb.Append("  Solid: ").Append(Solid).Append("\n");
+            sb.Append("  SourceChecksum: ").Append(SourceChecksum).Append("\n");
+            sb.Append("  SourceFile: ").Append(SourceFile).Append("\n");
+            sb.Append("  SourceMtimeMs: ").Append(SourceMtimeMs).Append("\n");
+            sb.Append("  SourceVersion: ").Append(SourceVersion).Append("\n");
             sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -149,6 +249,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // SchemaVersion (int?) minimum
+            if (this.SchemaVersion < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for SchemaVersion, must be a value greater than or equal to 0.", new [] { "SchemaVersion" });
+            }
+
             yield break;
         }
     }

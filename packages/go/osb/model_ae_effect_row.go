@@ -19,16 +19,30 @@ var _ MappedNullable = &AeEffectRow{}
 
 // AeEffectRow An `effects` row of a live After Effects extraction.
 type AeEffectRow struct {
+	// The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp).
+	ArbitraryJson NullableString `json:"arbitrary_json,omitempty"`
+	// The effect category.
+	Category NullableString `json:"category,omitempty"`
+	// The parameter default values as JSON.
+	DefaultsJson NullableString `json:"defaults_json,omitempty"`
+	// Where the parameter definitions come from.
+	DefinitionSource NullableString `json:"definition_source,omitempty"`
+	// The effect display name.
+	DisplayName NullableString `json:"display_name,omitempty"`
 	// The effect_index field of AeEffectRow.
 	EffectIndex *int32 `json:"effect_index,omitempty"`
 	// The effect_type field of AeEffectRow.
 	EffectType *string `json:"effect_type,omitempty"`
+	// Whether the effect is enabled.
+	Enabled *bool `json:"enabled,omitempty"`
 	// The id field of AeEffectRow.
 	Id *int32 `json:"id,omitempty"`
 	// The layer_id field of AeEffectRow.
 	LayerId *int32 `json:"layer_id,omitempty"`
 	// The match_name field of AeEffectRow.
 	MatchName *string `json:"match_name,omitempty"`
+	// The parameter definitions as JSON.
+	ParamDefinitionsJson NullableString `json:"param_definitions_json,omitempty"`
 	// The params_json field of AeEffectRow.
 	ParamsJson *string `json:"params_json,omitempty"`
 }
@@ -43,6 +57,8 @@ func NewAeEffectRow() *AeEffectRow {
 	this.EffectIndex = &effectIndex
 	var effectType string = ""
 	this.EffectType = &effectType
+	var enabled bool = true
+	this.Enabled = &enabled
 	var id int32 = 0
 	this.Id = &id
 	var layerId int32 = 0
@@ -63,6 +79,8 @@ func NewAeEffectRowWithDefaults() *AeEffectRow {
 	this.EffectIndex = &effectIndex
 	var effectType string = ""
 	this.EffectType = &effectType
+	var enabled bool = true
+	this.Enabled = &enabled
 	var id int32 = 0
 	this.Id = &id
 	var layerId int32 = 0
@@ -72,6 +90,221 @@ func NewAeEffectRowWithDefaults() *AeEffectRow {
 	var paramsJson string = ""
 	this.ParamsJson = &paramsJson
 	return &this
+}
+
+// GetArbitraryJson returns the ArbitraryJson field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeEffectRow) GetArbitraryJson() string {
+	if o == nil || IsNil(o.ArbitraryJson.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ArbitraryJson.Get()
+}
+
+// GetArbitraryJsonOk returns a tuple with the ArbitraryJson field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeEffectRow) GetArbitraryJsonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ArbitraryJson.Get(), o.ArbitraryJson.IsSet()
+}
+
+// HasArbitraryJson returns a boolean if a field has been set.
+func (o *AeEffectRow) HasArbitraryJson() bool {
+	if o != nil && o.ArbitraryJson.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetArbitraryJson gets a reference to the given NullableString and assigns it to the ArbitraryJson field.
+func (o *AeEffectRow) SetArbitraryJson(v string) {
+	o.ArbitraryJson.Set(&v)
+}
+
+// SetArbitraryJsonNil sets the value for ArbitraryJson to be an explicit nil
+func (o *AeEffectRow) SetArbitraryJsonNil() {
+	o.ArbitraryJson.Set(nil)
+}
+
+// UnsetArbitraryJson ensures that no value is present for ArbitraryJson, not even an explicit nil
+func (o *AeEffectRow) UnsetArbitraryJson() {
+	o.ArbitraryJson.Unset()
+}
+
+// GetCategory returns the Category field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeEffectRow) GetCategory() string {
+	if o == nil || IsNil(o.Category.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Category.Get()
+}
+
+// GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeEffectRow) GetCategoryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Category.Get(), o.Category.IsSet()
+}
+
+// HasCategory returns a boolean if a field has been set.
+func (o *AeEffectRow) HasCategory() bool {
+	if o != nil && o.Category.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCategory gets a reference to the given NullableString and assigns it to the Category field.
+func (o *AeEffectRow) SetCategory(v string) {
+	o.Category.Set(&v)
+}
+
+// SetCategoryNil sets the value for Category to be an explicit nil
+func (o *AeEffectRow) SetCategoryNil() {
+	o.Category.Set(nil)
+}
+
+// UnsetCategory ensures that no value is present for Category, not even an explicit nil
+func (o *AeEffectRow) UnsetCategory() {
+	o.Category.Unset()
+}
+
+// GetDefaultsJson returns the DefaultsJson field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeEffectRow) GetDefaultsJson() string {
+	if o == nil || IsNil(o.DefaultsJson.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DefaultsJson.Get()
+}
+
+// GetDefaultsJsonOk returns a tuple with the DefaultsJson field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeEffectRow) GetDefaultsJsonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DefaultsJson.Get(), o.DefaultsJson.IsSet()
+}
+
+// HasDefaultsJson returns a boolean if a field has been set.
+func (o *AeEffectRow) HasDefaultsJson() bool {
+	if o != nil && o.DefaultsJson.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultsJson gets a reference to the given NullableString and assigns it to the DefaultsJson field.
+func (o *AeEffectRow) SetDefaultsJson(v string) {
+	o.DefaultsJson.Set(&v)
+}
+
+// SetDefaultsJsonNil sets the value for DefaultsJson to be an explicit nil
+func (o *AeEffectRow) SetDefaultsJsonNil() {
+	o.DefaultsJson.Set(nil)
+}
+
+// UnsetDefaultsJson ensures that no value is present for DefaultsJson, not even an explicit nil
+func (o *AeEffectRow) UnsetDefaultsJson() {
+	o.DefaultsJson.Unset()
+}
+
+// GetDefinitionSource returns the DefinitionSource field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeEffectRow) GetDefinitionSource() string {
+	if o == nil || IsNil(o.DefinitionSource.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DefinitionSource.Get()
+}
+
+// GetDefinitionSourceOk returns a tuple with the DefinitionSource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeEffectRow) GetDefinitionSourceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DefinitionSource.Get(), o.DefinitionSource.IsSet()
+}
+
+// HasDefinitionSource returns a boolean if a field has been set.
+func (o *AeEffectRow) HasDefinitionSource() bool {
+	if o != nil && o.DefinitionSource.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefinitionSource gets a reference to the given NullableString and assigns it to the DefinitionSource field.
+func (o *AeEffectRow) SetDefinitionSource(v string) {
+	o.DefinitionSource.Set(&v)
+}
+
+// SetDefinitionSourceNil sets the value for DefinitionSource to be an explicit nil
+func (o *AeEffectRow) SetDefinitionSourceNil() {
+	o.DefinitionSource.Set(nil)
+}
+
+// UnsetDefinitionSource ensures that no value is present for DefinitionSource, not even an explicit nil
+func (o *AeEffectRow) UnsetDefinitionSource() {
+	o.DefinitionSource.Unset()
+}
+
+// GetDisplayName returns the DisplayName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeEffectRow) GetDisplayName() string {
+	if o == nil || IsNil(o.DisplayName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DisplayName.Get()
+}
+
+// GetDisplayNameOk returns a tuple with the DisplayName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeEffectRow) GetDisplayNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DisplayName.Get(), o.DisplayName.IsSet()
+}
+
+// HasDisplayName returns a boolean if a field has been set.
+func (o *AeEffectRow) HasDisplayName() bool {
+	if o != nil && o.DisplayName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDisplayName gets a reference to the given NullableString and assigns it to the DisplayName field.
+func (o *AeEffectRow) SetDisplayName(v string) {
+	o.DisplayName.Set(&v)
+}
+
+// SetDisplayNameNil sets the value for DisplayName to be an explicit nil
+func (o *AeEffectRow) SetDisplayNameNil() {
+	o.DisplayName.Set(nil)
+}
+
+// UnsetDisplayName ensures that no value is present for DisplayName, not even an explicit nil
+func (o *AeEffectRow) UnsetDisplayName() {
+	o.DisplayName.Unset()
 }
 
 // GetEffectIndex returns the EffectIndex field value if set, zero value otherwise.
@@ -136,6 +369,38 @@ func (o *AeEffectRow) HasEffectType() bool {
 // SetEffectType gets a reference to the given string and assigns it to the EffectType field.
 func (o *AeEffectRow) SetEffectType(v string) {
 	o.EffectType = &v
+}
+
+// GetEnabled returns the Enabled field value if set, zero value otherwise.
+func (o *AeEffectRow) GetEnabled() bool {
+	if o == nil || IsNil(o.Enabled) {
+		var ret bool
+		return ret
+	}
+	return *o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeEffectRow) GetEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.Enabled) {
+		return nil, false
+	}
+	return o.Enabled, true
+}
+
+// HasEnabled returns a boolean if a field has been set.
+func (o *AeEffectRow) HasEnabled() bool {
+	if o != nil && !IsNil(o.Enabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnabled gets a reference to the given bool and assigns it to the Enabled field.
+func (o *AeEffectRow) SetEnabled(v bool) {
+	o.Enabled = &v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -234,6 +499,49 @@ func (o *AeEffectRow) SetMatchName(v string) {
 	o.MatchName = &v
 }
 
+// GetParamDefinitionsJson returns the ParamDefinitionsJson field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeEffectRow) GetParamDefinitionsJson() string {
+	if o == nil || IsNil(o.ParamDefinitionsJson.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ParamDefinitionsJson.Get()
+}
+
+// GetParamDefinitionsJsonOk returns a tuple with the ParamDefinitionsJson field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeEffectRow) GetParamDefinitionsJsonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ParamDefinitionsJson.Get(), o.ParamDefinitionsJson.IsSet()
+}
+
+// HasParamDefinitionsJson returns a boolean if a field has been set.
+func (o *AeEffectRow) HasParamDefinitionsJson() bool {
+	if o != nil && o.ParamDefinitionsJson.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetParamDefinitionsJson gets a reference to the given NullableString and assigns it to the ParamDefinitionsJson field.
+func (o *AeEffectRow) SetParamDefinitionsJson(v string) {
+	o.ParamDefinitionsJson.Set(&v)
+}
+
+// SetParamDefinitionsJsonNil sets the value for ParamDefinitionsJson to be an explicit nil
+func (o *AeEffectRow) SetParamDefinitionsJsonNil() {
+	o.ParamDefinitionsJson.Set(nil)
+}
+
+// UnsetParamDefinitionsJson ensures that no value is present for ParamDefinitionsJson, not even an explicit nil
+func (o *AeEffectRow) UnsetParamDefinitionsJson() {
+	o.ParamDefinitionsJson.Unset()
+}
+
 // GetParamsJson returns the ParamsJson field value if set, zero value otherwise.
 func (o *AeEffectRow) GetParamsJson() string {
 	if o == nil || IsNil(o.ParamsJson) {
@@ -276,11 +584,29 @@ func (o AeEffectRow) MarshalJSON() ([]byte, error) {
 
 func (o AeEffectRow) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.ArbitraryJson.IsSet() {
+		toSerialize["arbitrary_json"] = o.ArbitraryJson.Get()
+	}
+	if o.Category.IsSet() {
+		toSerialize["category"] = o.Category.Get()
+	}
+	if o.DefaultsJson.IsSet() {
+		toSerialize["defaults_json"] = o.DefaultsJson.Get()
+	}
+	if o.DefinitionSource.IsSet() {
+		toSerialize["definition_source"] = o.DefinitionSource.Get()
+	}
+	if o.DisplayName.IsSet() {
+		toSerialize["display_name"] = o.DisplayName.Get()
+	}
 	if !IsNil(o.EffectIndex) {
 		toSerialize["effect_index"] = o.EffectIndex
 	}
 	if !IsNil(o.EffectType) {
 		toSerialize["effect_type"] = o.EffectType
+	}
+	if !IsNil(o.Enabled) {
+		toSerialize["enabled"] = o.Enabled
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
@@ -290,6 +616,9 @@ func (o AeEffectRow) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.MatchName) {
 		toSerialize["match_name"] = o.MatchName
+	}
+	if o.ParamDefinitionsJson.IsSet() {
+		toSerialize["param_definitions_json"] = o.ParamDefinitionsJson.Get()
 	}
 	if !IsNil(o.ParamsJson) {
 		toSerialize["params_json"] = o.ParamsJson

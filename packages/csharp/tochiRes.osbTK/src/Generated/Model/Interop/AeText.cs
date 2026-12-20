@@ -38,46 +38,74 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="AeText" /> class.
         /// </summary>
         /// <param name="allCaps">The allCaps field of AeText. (default to false).</param>
+        /// <param name="applyFill">Whether fill is applied. (default to false).</param>
+        /// <param name="applyStroke">Whether stroke is applied. (default to false).</param>
         /// <param name="baselineLocs">The baselineLocs field of AeText..</param>
         /// <param name="baselineShift">The baselineShift field of AeText..</param>
+        /// <param name="boxFrame">The paragraph (box) text frame..</param>
         /// <param name="color">The color field of AeText..</param>
+        /// <param name="fauxBold">Whether faux bold is on. (default to false).</param>
+        /// <param name="fauxItalic">Whether faux italic is on. (default to false).</param>
         /// <param name="fontFamily">The fontFamily field of AeText..</param>
+        /// <param name="fontIndex">The selected font index..</param>
         /// <param name="fontLocation">The fontLocation field of AeText..</param>
         /// <param name="fontName">The fontName field of AeText..</param>
         /// <param name="fontSize">The fontSize field of AeText..</param>
         /// <param name="fontStyle">The fontStyle field of AeText..</param>
+        /// <param name="fonts">The document&#39;s font list..</param>
         /// <param name="hasColorFill">The hasColorFill field of AeText. (default to false).</param>
         /// <param name="hasStroke">The hasStroke field of AeText. (default to false).</param>
         /// <param name="horizontal">The horizontal field of AeText. (default to false).</param>
         /// <param name="input">The input field of AeText. (default to &quot;&quot;).</param>
+        /// <param name="justification">The paragraph justification..</param>
+        /// <param name="kerning">Manual kerning runs..</param>
         /// <param name="lineHeight">The lineHeight field of AeText..</param>
+        /// <param name="lineOrientation">The line orientation (&#x60;horizontal&#x60;/&#x60;vertical&#x60;)..</param>
+        /// <param name="paragraphRuns">Paragraph runs..</param>
         /// <param name="scaleX">The scaleX field of AeText..</param>
         /// <param name="scaleY">The scaleY field of AeText..</param>
         /// <param name="strokeColor">The strokeColor field of AeText..</param>
+        /// <param name="strokeOverFill">Whether stroke draws over fill. (default to false).</param>
         /// <param name="strokeThickness">The strokeThickness field of AeText..</param>
+        /// <param name="styleRuns">Style runs..</param>
+        /// <param name="textComposer">The text composer name..</param>
         /// <param name="tracking">The tracking field of AeText..</param>
         /// <param name="tsume">The tsume field of AeText..</param>
-        public AeText(bool allCaps = false, string baselineLocs = default, double? baselineShift = default, string color = default, string fontFamily = default, string fontLocation = default, string fontName = default, double? fontSize = default, string fontStyle = default, bool hasColorFill = false, bool hasStroke = false, bool horizontal = false, string input = @"", double? lineHeight = default, double? scaleX = default, double? scaleY = default, string strokeColor = default, double? strokeThickness = default, double? tracking = default, double? tsume = default)
+        public AeText(bool allCaps = false, bool applyFill = false, bool applyStroke = false, string baselineLocs = default, double? baselineShift = default, AeTextBox boxFrame = default, string color = default, bool fauxBold = false, bool fauxItalic = false, string fontFamily = default, int? fontIndex = default, string fontLocation = default, string fontName = default, double? fontSize = default, string fontStyle = default, List<string> fonts = default, bool hasColorFill = false, bool hasStroke = false, bool horizontal = false, string input = @"", string justification = default, List<AeKernRun> kerning = default, double? lineHeight = default, string lineOrientation = default, List<AeTextParagraphRun> paragraphRuns = default, double? scaleX = default, double? scaleY = default, string strokeColor = default, bool strokeOverFill = false, double? strokeThickness = default, List<AeTextStyleRun> styleRuns = default, string textComposer = default, double? tracking = default, double? tsume = default)
         {
             this.AllCaps = allCaps;
+            this.ApplyFill = applyFill;
+            this.ApplyStroke = applyStroke;
             this.BaselineLocs = baselineLocs;
             this.BaselineShift = baselineShift;
+            this.BoxFrame = boxFrame;
             this.Color = color;
+            this.FauxBold = fauxBold;
+            this.FauxItalic = fauxItalic;
             this.FontFamily = fontFamily;
+            this.FontIndex = fontIndex;
             this.FontLocation = fontLocation;
             this.FontName = fontName;
             this.FontSize = fontSize;
             this.FontStyle = fontStyle;
+            this.Fonts = fonts;
             this.HasColorFill = hasColorFill;
             this.HasStroke = hasStroke;
             this.Horizontal = horizontal;
             // use default value if no "input" provided
             this.Input = input ?? @"";
+            this.Justification = justification;
+            this.Kerning = kerning;
             this.LineHeight = lineHeight;
+            this.LineOrientation = lineOrientation;
+            this.ParagraphRuns = paragraphRuns;
             this.ScaleX = scaleX;
             this.ScaleY = scaleY;
             this.StrokeColor = strokeColor;
+            this.StrokeOverFill = strokeOverFill;
             this.StrokeThickness = strokeThickness;
+            this.StyleRuns = styleRuns;
+            this.TextComposer = textComposer;
             this.Tracking = tracking;
             this.Tsume = tsume;
         }
@@ -88,6 +116,20 @@ namespace tochiRes.osbTK.Model
         /// <value>The allCaps field of AeText.</value>
         [DataMember(Name = "allCaps", EmitDefaultValue = true)]
         public bool AllCaps { get; set; }
+
+        /// <summary>
+        /// Whether fill is applied.
+        /// </summary>
+        /// <value>Whether fill is applied.</value>
+        [DataMember(Name = "applyFill", EmitDefaultValue = true)]
+        public bool ApplyFill { get; set; }
+
+        /// <summary>
+        /// Whether stroke is applied.
+        /// </summary>
+        /// <value>Whether stroke is applied.</value>
+        [DataMember(Name = "applyStroke", EmitDefaultValue = true)]
+        public bool ApplyStroke { get; set; }
 
         /// <summary>
         /// The baselineLocs field of AeText.
@@ -104,6 +146,13 @@ namespace tochiRes.osbTK.Model
         public double? BaselineShift { get; set; }
 
         /// <summary>
+        /// The paragraph (box) text frame.
+        /// </summary>
+        /// <value>The paragraph (box) text frame.</value>
+        [DataMember(Name = "boxFrame", EmitDefaultValue = true)]
+        public AeTextBox BoxFrame { get; set; }
+
+        /// <summary>
         /// The color field of AeText.
         /// </summary>
         /// <value>The color field of AeText.</value>
@@ -111,11 +160,32 @@ namespace tochiRes.osbTK.Model
         public string Color { get; set; }
 
         /// <summary>
+        /// Whether faux bold is on.
+        /// </summary>
+        /// <value>Whether faux bold is on.</value>
+        [DataMember(Name = "fauxBold", EmitDefaultValue = true)]
+        public bool FauxBold { get; set; }
+
+        /// <summary>
+        /// Whether faux italic is on.
+        /// </summary>
+        /// <value>Whether faux italic is on.</value>
+        [DataMember(Name = "fauxItalic", EmitDefaultValue = true)]
+        public bool FauxItalic { get; set; }
+
+        /// <summary>
         /// The fontFamily field of AeText.
         /// </summary>
         /// <value>The fontFamily field of AeText.</value>
         [DataMember(Name = "fontFamily", EmitDefaultValue = true)]
         public string FontFamily { get; set; }
+
+        /// <summary>
+        /// The selected font index.
+        /// </summary>
+        /// <value>The selected font index.</value>
+        [DataMember(Name = "fontIndex", EmitDefaultValue = true)]
+        public int? FontIndex { get; set; }
 
         /// <summary>
         /// The fontLocation field of AeText.
@@ -146,6 +216,13 @@ namespace tochiRes.osbTK.Model
         public string FontStyle { get; set; }
 
         /// <summary>
+        /// The document&#39;s font list.
+        /// </summary>
+        /// <value>The document&#39;s font list.</value>
+        [DataMember(Name = "fonts", EmitDefaultValue = false)]
+        public List<string> Fonts { get; set; }
+
+        /// <summary>
         /// The hasColorFill field of AeText.
         /// </summary>
         /// <value>The hasColorFill field of AeText.</value>
@@ -174,11 +251,39 @@ namespace tochiRes.osbTK.Model
         public string Input { get; set; }
 
         /// <summary>
+        /// The paragraph justification.
+        /// </summary>
+        /// <value>The paragraph justification.</value>
+        [DataMember(Name = "justification", EmitDefaultValue = true)]
+        public string Justification { get; set; }
+
+        /// <summary>
+        /// Manual kerning runs.
+        /// </summary>
+        /// <value>Manual kerning runs.</value>
+        [DataMember(Name = "kerning", EmitDefaultValue = false)]
+        public List<AeKernRun> Kerning { get; set; }
+
+        /// <summary>
         /// The lineHeight field of AeText.
         /// </summary>
         /// <value>The lineHeight field of AeText.</value>
         [DataMember(Name = "lineHeight", EmitDefaultValue = true)]
         public double? LineHeight { get; set; }
+
+        /// <summary>
+        /// The line orientation (&#x60;horizontal&#x60;/&#x60;vertical&#x60;).
+        /// </summary>
+        /// <value>The line orientation (&#x60;horizontal&#x60;/&#x60;vertical&#x60;).</value>
+        [DataMember(Name = "lineOrientation", EmitDefaultValue = true)]
+        public string LineOrientation { get; set; }
+
+        /// <summary>
+        /// Paragraph runs.
+        /// </summary>
+        /// <value>Paragraph runs.</value>
+        [DataMember(Name = "paragraphRuns", EmitDefaultValue = false)]
+        public List<AeTextParagraphRun> ParagraphRuns { get; set; }
 
         /// <summary>
         /// The scaleX field of AeText.
@@ -202,11 +307,32 @@ namespace tochiRes.osbTK.Model
         public string StrokeColor { get; set; }
 
         /// <summary>
+        /// Whether stroke draws over fill.
+        /// </summary>
+        /// <value>Whether stroke draws over fill.</value>
+        [DataMember(Name = "strokeOverFill", EmitDefaultValue = true)]
+        public bool StrokeOverFill { get; set; }
+
+        /// <summary>
         /// The strokeThickness field of AeText.
         /// </summary>
         /// <value>The strokeThickness field of AeText.</value>
         [DataMember(Name = "strokeThickness", EmitDefaultValue = true)]
         public double? StrokeThickness { get; set; }
+
+        /// <summary>
+        /// Style runs.
+        /// </summary>
+        /// <value>Style runs.</value>
+        [DataMember(Name = "styleRuns", EmitDefaultValue = false)]
+        public List<AeTextStyleRun> StyleRuns { get; set; }
+
+        /// <summary>
+        /// The text composer name.
+        /// </summary>
+        /// <value>The text composer name.</value>
+        [DataMember(Name = "textComposer", EmitDefaultValue = true)]
+        public string TextComposer { get; set; }
 
         /// <summary>
         /// The tracking field of AeText.
@@ -231,23 +357,37 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeText {\n");
             sb.Append("  AllCaps: ").Append(AllCaps).Append("\n");
+            sb.Append("  ApplyFill: ").Append(ApplyFill).Append("\n");
+            sb.Append("  ApplyStroke: ").Append(ApplyStroke).Append("\n");
             sb.Append("  BaselineLocs: ").Append(BaselineLocs).Append("\n");
             sb.Append("  BaselineShift: ").Append(BaselineShift).Append("\n");
+            sb.Append("  BoxFrame: ").Append(BoxFrame).Append("\n");
             sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  FauxBold: ").Append(FauxBold).Append("\n");
+            sb.Append("  FauxItalic: ").Append(FauxItalic).Append("\n");
             sb.Append("  FontFamily: ").Append(FontFamily).Append("\n");
+            sb.Append("  FontIndex: ").Append(FontIndex).Append("\n");
             sb.Append("  FontLocation: ").Append(FontLocation).Append("\n");
             sb.Append("  FontName: ").Append(FontName).Append("\n");
             sb.Append("  FontSize: ").Append(FontSize).Append("\n");
             sb.Append("  FontStyle: ").Append(FontStyle).Append("\n");
+            sb.Append("  Fonts: ").Append(Fonts).Append("\n");
             sb.Append("  HasColorFill: ").Append(HasColorFill).Append("\n");
             sb.Append("  HasStroke: ").Append(HasStroke).Append("\n");
             sb.Append("  Horizontal: ").Append(Horizontal).Append("\n");
             sb.Append("  Input: ").Append(Input).Append("\n");
+            sb.Append("  Justification: ").Append(Justification).Append("\n");
+            sb.Append("  Kerning: ").Append(Kerning).Append("\n");
             sb.Append("  LineHeight: ").Append(LineHeight).Append("\n");
+            sb.Append("  LineOrientation: ").Append(LineOrientation).Append("\n");
+            sb.Append("  ParagraphRuns: ").Append(ParagraphRuns).Append("\n");
             sb.Append("  ScaleX: ").Append(ScaleX).Append("\n");
             sb.Append("  ScaleY: ").Append(ScaleY).Append("\n");
             sb.Append("  StrokeColor: ").Append(StrokeColor).Append("\n");
+            sb.Append("  StrokeOverFill: ").Append(StrokeOverFill).Append("\n");
             sb.Append("  StrokeThickness: ").Append(StrokeThickness).Append("\n");
+            sb.Append("  StyleRuns: ").Append(StyleRuns).Append("\n");
+            sb.Append("  TextComposer: ").Append(TextComposer).Append("\n");
             sb.Append("  Tracking: ").Append(Tracking).Append("\n");
             sb.Append("  Tsume: ").Append(Tsume).Append("\n");
             sb.Append("}\n");
@@ -270,6 +410,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // FontIndex (int?) minimum
+            if (this.FontIndex < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for FontIndex, must be a value greater than or equal to 0.", new [] { "FontIndex" });
+            }
+
             yield break;
         }
     }

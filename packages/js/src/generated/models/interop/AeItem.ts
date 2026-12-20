@@ -42,9 +42,21 @@ import {
  */
 export interface AeItem {
     /**
+     * The After Effects item id (`Item.id`), when known.
+     */
+    aeItemId?: number | null;
+    /**
+     * The composition background color (`#rrggbb`).
+     */
+    backgroundColor?: string | null;
+    /**
      * The duration in milliseconds (compositions and footage).
      */
     duration?: number;
+    /**
+     * The composition frame duration in time-base units.
+     */
+    frameDuration?: number | null;
     /**
      * The frame rate (compositions and footage).
      */
@@ -70,6 +82,10 @@ export interface AeItem {
      */
     markers?: Array<AeMarker>;
     /**
+     * Whether composition motion blur is enabled.
+     */
+    motionBlur?: boolean;
+    /**
      * The item name.
      */
     name: string;
@@ -82,6 +98,22 @@ export interface AeItem {
      */
     path?: string | null;
     /**
+     * The composition pixel aspect x component.
+     */
+    pixelAspectX?: number | null;
+    /**
+     * The composition pixel aspect y component.
+     */
+    pixelAspectY?: number | null;
+    /**
+     * The composition renderer name.
+     */
+    renderer?: string | null;
+    /**
+     * The composition shutter angle in degrees.
+     */
+    shutterAngle?: number | null;
+    /**
      * Whether the footage is a solid.
      */
     solid?: boolean;
@@ -90,6 +122,10 @@ export interface AeItem {
      */
     solidColor?: string | null;
     /**
+     * The composition time scale (units per second).
+     */
+    timeScale?: number | null;
+    /**
      * The width in pixels (compositions and footage).
      */
     width?: number;
@@ -97,6 +133,14 @@ export interface AeItem {
      * Whether a live extraction marked this composition as nested.
      */
     withinComposition?: boolean;
+    /**
+     * The work-area end in milliseconds.
+     */
+    workAreaEnd?: number | null;
+    /**
+     * The work-area start in milliseconds.
+     */
+    workAreaStart?: number | null;
 }
 
 
@@ -127,20 +171,31 @@ export function AeItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ae
     }
     return {
         
+        'aeItemId': json['aeItemId'] === undefined ? undefined : json['aeItemId'] === null ? null : json['aeItemId'],
+        'backgroundColor': json['backgroundColor'] === undefined ? undefined : json['backgroundColor'] === null ? null : json['backgroundColor'],
         'duration': json['duration'] == null ? undefined : json['duration'],
+        'frameDuration': json['frameDuration'] === undefined ? undefined : json['frameDuration'] === null ? null : json['frameDuration'],
         'frameRate': json['frameRate'] == null ? undefined : json['frameRate'],
         'height': json['height'] == null ? undefined : json['height'],
         'id': json['id'],
         'kind': AeItemKindFromJSON(json['kind']),
         'layers': json['layers'] == null ? undefined : ((json['layers'] as Array<any>).map(AeLayerFromJSON)),
         'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(AeMarkerFromJSON)),
+        'motionBlur': json['motionBlur'] == null ? undefined : json['motionBlur'],
         'name': json['name'],
         'parentId': json['parentId'] === undefined ? undefined : json['parentId'] === null ? null : json['parentId'],
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
+        'pixelAspectX': json['pixelAspectX'] === undefined ? undefined : json['pixelAspectX'] === null ? null : json['pixelAspectX'],
+        'pixelAspectY': json['pixelAspectY'] === undefined ? undefined : json['pixelAspectY'] === null ? null : json['pixelAspectY'],
+        'renderer': json['renderer'] === undefined ? undefined : json['renderer'] === null ? null : json['renderer'],
+        'shutterAngle': json['shutterAngle'] === undefined ? undefined : json['shutterAngle'] === null ? null : json['shutterAngle'],
         'solid': json['solid'] == null ? undefined : json['solid'],
         'solidColor': json['solidColor'] === undefined ? undefined : json['solidColor'] === null ? null : json['solidColor'],
+        'timeScale': json['timeScale'] === undefined ? undefined : json['timeScale'] === null ? null : json['timeScale'],
         'width': json['width'] == null ? undefined : json['width'],
         'withinComposition': json['withinComposition'] == null ? undefined : json['withinComposition'],
+        'workAreaEnd': json['workAreaEnd'] === undefined ? undefined : json['workAreaEnd'] === null ? null : json['workAreaEnd'],
+        'workAreaStart': json['workAreaStart'] === undefined ? undefined : json['workAreaStart'] === null ? null : json['workAreaStart'],
     };
 }
 
@@ -161,20 +216,31 @@ export function AeItemToJSONTyped(value?: AeItem | null, ignoreDiscriminator: bo
 
     return {
         
+        'aeItemId': value['aeItemId'],
+        'backgroundColor': value['backgroundColor'],
         'duration': value['duration'],
+        'frameDuration': value['frameDuration'],
         'frameRate': value['frameRate'],
         'height': value['height'],
         'id': value['id'],
         'kind': AeItemKindToJSON(value['kind']),
         'layers': value['layers'] == null ? undefined : ((value['layers'] as Array<any>).map(AeLayerToJSON)),
         'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(AeMarkerToJSON)),
+        'motionBlur': value['motionBlur'],
         'name': value['name'],
         'parentId': value['parentId'],
         'path': value['path'],
+        'pixelAspectX': value['pixelAspectX'],
+        'pixelAspectY': value['pixelAspectY'],
+        'renderer': value['renderer'],
+        'shutterAngle': value['shutterAngle'],
         'solid': value['solid'],
         'solidColor': value['solidColor'],
+        'timeScale': value['timeScale'],
         'width': value['width'],
         'withinComposition': value['withinComposition'],
+        'workAreaEnd': value['workAreaEnd'],
+        'workAreaStart': value['workAreaStart'],
     };
 }
 

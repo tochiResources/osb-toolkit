@@ -46,6 +46,14 @@ export interface AeLayerRow {
      */
     additive?: boolean;
     /**
+     * Whether this is an adjustment layer.
+     */
+    adjustmentLayer?: boolean;
+    /**
+     * The After Effects layer id (`Layer.id`).
+     */
+    aeLayerId?: number | null;
+    /**
      * Whether the layer's audio is enabled.
      */
     audioEnabled?: boolean;
@@ -61,6 +69,10 @@ export interface AeLayerRow {
      * Whether the frames are auto-generated.
      */
     autoGen?: boolean;
+    /**
+     * Whether transformations are collapsed.
+     */
+    collapseTransformations?: boolean;
     /**
      * The layer comment.
      */
@@ -78,13 +90,25 @@ export interface AeLayerRow {
      */
     durationMs?: number;
     /**
+     * Whether effects are enabled.
+     */
+    effectsEnabled?: boolean;
+    /**
      * The out point in milliseconds.
      */
     endMs?: number;
     /**
+     * The frame-blending mode (`frameMix`, `pixelMotion`).
+     */
+    frameBlending?: string | null;
+    /**
      * The source frame rate.
      */
     frameRate?: number | null;
+    /**
+     * Whether this is a guide layer.
+     */
+    guideLayer?: boolean;
     /**
      * Whether a transform property has a key at the end.
      */
@@ -97,6 +121,10 @@ export interface AeLayerRow {
      * The row id (referenced by `AeKeyframeRow.layer_id`).
      */
     id?: number;
+    /**
+     * The layer label color index.
+     */
+    label?: number | null;
     /**
      * The source bitmap height.
      */
@@ -126,6 +154,14 @@ export interface AeLayerRow {
      */
     layerType?: AeLayerType;
     /**
+     * Whether the layer is locked.
+     */
+    locked?: boolean;
+    /**
+     * Whether motion blur is enabled.
+     */
+    motionBlur?: boolean;
+    /**
      * The source name.
      */
     name?: string;
@@ -150,9 +186,33 @@ export interface AeLayerRow {
      */
     path?: string | null;
     /**
+     * The layer quality (`best`, `draft`, `wireframe`).
+     */
+    quality?: string | null;
+    /**
+     * The layer sampling (`bilinear`, `bicubic`).
+     */
+    sampling?: string | null;
+    /**
+     * Whether the layer is shy.
+     */
+    shy?: boolean;
+    /**
+     * Whether the layer is soloed.
+     */
+    solo?: boolean;
+    /**
+     * The After Effects source item id (`Layer.source.id`).
+     */
+    sourceItemId?: number | null;
+    /**
      * The in point in milliseconds.
      */
     startMs?: number;
+    /**
+     * The layer stretch in percent.
+     */
+    stretch?: number | null;
     /**
      * Whether the layer is 3D.
      */
@@ -161,6 +221,10 @@ export interface AeLayerRow {
      * Whether text is 3D per character.
      */
     threeDPerChar?: boolean;
+    /**
+     * The time remap property as JSON.
+     */
+    timeRemapJson?: string | null;
     /**
      * Whether the layer is visible.
      */
@@ -197,19 +261,26 @@ export function AeLayerRowFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     return {
         
         'additive': json['additive'] == null ? undefined : json['additive'],
+        'adjustmentLayer': json['adjustment_layer'] == null ? undefined : json['adjustment_layer'],
+        'aeLayerId': json['ae_layer_id'] === undefined ? undefined : json['ae_layer_id'] === null ? null : json['ae_layer_id'],
         'audioEnabled': json['audio_enabled'] == null ? undefined : json['audio_enabled'],
         'audioLevelLeft': json['audio_level_left'] === undefined ? undefined : json['audio_level_left'] === null ? null : json['audio_level_left'],
         'audioLevelRight': json['audio_level_right'] === undefined ? undefined : json['audio_level_right'] === null ? null : json['audio_level_right'],
         'autoGen': json['auto_gen'] == null ? undefined : json['auto_gen'],
+        'collapseTransformations': json['collapse_transformations'] == null ? undefined : json['collapse_transformations'],
         'comment': json['comment'] === undefined ? undefined : json['comment'] === null ? null : json['comment'],
         'compId': json['comp_id'] == null ? undefined : json['comp_id'],
         'dimensionsSeparated': json['dimensions_separated'] == null ? undefined : json['dimensions_separated'],
         'durationMs': json['duration_ms'] == null ? undefined : json['duration_ms'],
+        'effectsEnabled': json['effects_enabled'] == null ? undefined : json['effects_enabled'],
         'endMs': json['end_ms'] == null ? undefined : json['end_ms'],
+        'frameBlending': json['frame_blending'] === undefined ? undefined : json['frame_blending'] === null ? null : json['frame_blending'],
         'frameRate': json['frame_rate'] === undefined ? undefined : json['frame_rate'] === null ? null : json['frame_rate'],
+        'guideLayer': json['guide_layer'] == null ? undefined : json['guide_layer'],
         'hasKeyAtEnd': json['has_key_at_end'] == null ? undefined : json['has_key_at_end'],
         'hasKeyAtStart': json['has_key_at_start'] == null ? undefined : json['has_key_at_start'],
         'id': json['id'] == null ? undefined : json['id'],
+        'label': json['label'] === undefined ? undefined : json['label'] === null ? null : json['label'],
         'layerBitmapHeight': json['layer_bitmap_height'] === undefined ? undefined : json['layer_bitmap_height'] === null ? null : json['layer_bitmap_height'],
         'layerBitmapWidth': json['layer_bitmap_width'] === undefined ? undefined : json['layer_bitmap_width'] === null ? null : json['layer_bitmap_width'],
         'layerGroup': json['layer_group'] === undefined ? undefined : json['layer_group'] === null ? null : json['layer_group'],
@@ -217,15 +288,24 @@ export function AeLayerRowFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'layerKind': json['layer_kind'] === undefined ? undefined : json['layer_kind'] === null ? null : OsbLayerFromJSON(json['layer_kind']),
         'layerName': json['layer_name'] == null ? undefined : json['layer_name'],
         'layerType': json['layer_type'] == null ? undefined : AeLayerTypeFromJSON(json['layer_type']),
+        'locked': json['locked'] == null ? undefined : json['locked'],
+        'motionBlur': json['motion_blur'] == null ? undefined : json['motion_blur'],
         'name': json['name'] == null ? undefined : json['name'],
         'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
         'parentIndex': json['parent_index'] === undefined ? undefined : json['parent_index'] === null ? null : json['parent_index'],
         'parentLayerId': json['parent_layer_id'] === undefined ? undefined : json['parent_layer_id'] === null ? null : json['parent_layer_id'],
         'parentName': json['parent_name'] === undefined ? undefined : json['parent_name'] === null ? null : json['parent_name'],
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
+        'quality': json['quality'] === undefined ? undefined : json['quality'] === null ? null : json['quality'],
+        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : json['sampling'],
+        'shy': json['shy'] == null ? undefined : json['shy'],
+        'solo': json['solo'] == null ? undefined : json['solo'],
+        'sourceItemId': json['source_item_id'] === undefined ? undefined : json['source_item_id'] === null ? null : json['source_item_id'],
         'startMs': json['start_ms'] == null ? undefined : json['start_ms'],
+        'stretch': json['stretch'] === undefined ? undefined : json['stretch'] === null ? null : json['stretch'],
         'threeD': json['three_d'] == null ? undefined : json['three_d'],
         'threeDPerChar': json['three_d_per_char'] == null ? undefined : json['three_d_per_char'],
+        'timeRemapJson': json['time_remap_json'] === undefined ? undefined : json['time_remap_json'] === null ? null : json['time_remap_json'],
         'visible': json['visible'] == null ? undefined : json['visible'],
         'wasThreeD': json['was_three_d'] == null ? undefined : json['was_three_d'],
     };
@@ -249,19 +329,26 @@ export function AeLayerRowToJSONTyped(value?: AeLayerRow | null, ignoreDiscrimin
     return {
         
         'additive': value['additive'],
+        'adjustment_layer': value['adjustmentLayer'],
+        'ae_layer_id': value['aeLayerId'],
         'audio_enabled': value['audioEnabled'],
         'audio_level_left': value['audioLevelLeft'],
         'audio_level_right': value['audioLevelRight'],
         'auto_gen': value['autoGen'],
+        'collapse_transformations': value['collapseTransformations'],
         'comment': value['comment'],
         'comp_id': value['compId'],
         'dimensions_separated': value['dimensionsSeparated'],
         'duration_ms': value['durationMs'],
+        'effects_enabled': value['effectsEnabled'],
         'end_ms': value['endMs'],
+        'frame_blending': value['frameBlending'],
         'frame_rate': value['frameRate'],
+        'guide_layer': value['guideLayer'],
         'has_key_at_end': value['hasKeyAtEnd'],
         'has_key_at_start': value['hasKeyAtStart'],
         'id': value['id'],
+        'label': value['label'],
         'layer_bitmap_height': value['layerBitmapHeight'],
         'layer_bitmap_width': value['layerBitmapWidth'],
         'layer_group': value['layerGroup'],
@@ -269,15 +356,24 @@ export function AeLayerRowToJSONTyped(value?: AeLayerRow | null, ignoreDiscrimin
         'layer_kind': OsbLayerToJSON(value['layerKind']),
         'layer_name': value['layerName'],
         'layer_type': AeLayerTypeToJSON(value['layerType']),
+        'locked': value['locked'],
+        'motion_blur': value['motionBlur'],
         'name': value['name'],
         'origin': OsbOriginToJSON(value['origin']),
         'parent_index': value['parentIndex'],
         'parent_layer_id': value['parentLayerId'],
         'parent_name': value['parentName'],
         'path': value['path'],
+        'quality': value['quality'],
+        'sampling': value['sampling'],
+        'shy': value['shy'],
+        'solo': value['solo'],
+        'source_item_id': value['sourceItemId'],
         'start_ms': value['startMs'],
+        'stretch': value['stretch'],
         'three_d': value['threeD'],
         'three_d_per_char': value['threeDPerChar'],
+        'time_remap_json': value['timeRemapJson'],
         'visible': value['visible'],
         'was_three_d': value['wasThreeD'],
     };

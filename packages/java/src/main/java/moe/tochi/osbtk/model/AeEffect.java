@@ -20,7 +20,14 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.AeCurves;
+import moe.tochi.osbtk.model.AeExpression;
+import moe.tochi.osbtk.model.AeHueSaturation;
+import moe.tochi.osbtk.model.AeLevels;
+import moe.tochi.osbtk.model.AeMeshWarp;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -52,6 +59,36 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeEffect {
+  public static final String SERIALIZED_NAME_ARBITRARY = "arbitrary";
+  @SerializedName(SERIALIZED_NAME_ARBITRARY)
+  @javax.annotation.Nullable
+  private Object arbitrary;
+
+  public static final String SERIALIZED_NAME_CATEGORY = "category";
+  @SerializedName(SERIALIZED_NAME_CATEGORY)
+  @javax.annotation.Nullable
+  private String category;
+
+  public static final String SERIALIZED_NAME_CURVES = "curves";
+  @SerializedName(SERIALIZED_NAME_CURVES)
+  @javax.annotation.Nullable
+  private AeCurves curves;
+
+  public static final String SERIALIZED_NAME_DEFAULTS = "defaults";
+  @SerializedName(SERIALIZED_NAME_DEFAULTS)
+  @javax.annotation.Nullable
+  private Object defaults;
+
+  public static final String SERIALIZED_NAME_DEFINITION_SOURCE = "definitionSource";
+  @SerializedName(SERIALIZED_NAME_DEFINITION_SOURCE)
+  @javax.annotation.Nullable
+  private String definitionSource;
+
+  public static final String SERIALIZED_NAME_DISPLAY_NAME = "displayName";
+  @SerializedName(SERIALIZED_NAME_DISPLAY_NAME)
+  @javax.annotation.Nullable
+  private String displayName;
+
   public static final String SERIALIZED_NAME_EFFECT_INDEX = "effectIndex";
   @SerializedName(SERIALIZED_NAME_EFFECT_INDEX)
   @javax.annotation.Nullable
@@ -62,10 +99,45 @@ public class AeEffect {
   @javax.annotation.Nullable
   private String effectType = "";
 
+  public static final String SERIALIZED_NAME_ENABLED = "enabled";
+  @SerializedName(SERIALIZED_NAME_ENABLED)
+  @javax.annotation.Nullable
+  private Boolean enabled = false;
+
+  public static final String SERIALIZED_NAME_EXPRESSIONS = "expressions";
+  @SerializedName(SERIALIZED_NAME_EXPRESSIONS)
+  @javax.annotation.Nullable
+  private List<AeExpression> expressions = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_HUE_SATURATION = "hueSaturation";
+  @SerializedName(SERIALIZED_NAME_HUE_SATURATION)
+  @javax.annotation.Nullable
+  private AeHueSaturation hueSaturation;
+
+  public static final String SERIALIZED_NAME_ID = "id";
+  @SerializedName(SERIALIZED_NAME_ID)
+  @javax.annotation.Nullable
+  private Integer id;
+
+  public static final String SERIALIZED_NAME_LEVELS = "levels";
+  @SerializedName(SERIALIZED_NAME_LEVELS)
+  @javax.annotation.Nullable
+  private AeLevels levels;
+
   public static final String SERIALIZED_NAME_MATCH_NAME = "matchName";
   @SerializedName(SERIALIZED_NAME_MATCH_NAME)
   @javax.annotation.Nullable
   private String matchName = "";
+
+  public static final String SERIALIZED_NAME_MESH_WARP = "meshWarp";
+  @SerializedName(SERIALIZED_NAME_MESH_WARP)
+  @javax.annotation.Nullable
+  private AeMeshWarp meshWarp;
+
+  public static final String SERIALIZED_NAME_PARAM_DEFINITIONS = "paramDefinitions";
+  @SerializedName(SERIALIZED_NAME_PARAM_DEFINITIONS)
+  @javax.annotation.Nullable
+  private Object paramDefinitions;
 
   public static final String SERIALIZED_NAME_PARAMS = "params";
   @SerializedName(SERIALIZED_NAME_PARAMS)
@@ -74,6 +146,120 @@ public class AeEffect {
 
   public AeEffect() {
   }
+
+  public AeEffect arbitrary(@javax.annotation.Nullable Object arbitrary) {
+    this.arbitrary = arbitrary;
+    return this;
+  }
+
+  /**
+   * The effect&#39;s arbitrary data as JSON.
+   * @return arbitrary
+   */
+  @javax.annotation.Nullable
+  public Object getArbitrary() {
+    return arbitrary;
+  }
+
+  public void setArbitrary(@javax.annotation.Nullable Object arbitrary) {
+    this.arbitrary = arbitrary;
+  }
+
+
+  public AeEffect category(@javax.annotation.Nullable String category) {
+    this.category = category;
+    return this;
+  }
+
+  /**
+   * The effect category.
+   * @return category
+   */
+  @javax.annotation.Nullable
+  public String getCategory() {
+    return category;
+  }
+
+  public void setCategory(@javax.annotation.Nullable String category) {
+    this.category = category;
+  }
+
+
+  public AeEffect curves(@javax.annotation.Nullable AeCurves curves) {
+    this.curves = curves;
+    return this;
+  }
+
+  /**
+   * Decoded Curves arbitrary data, when present.
+   * @return curves
+   */
+  @javax.annotation.Nullable
+  public AeCurves getCurves() {
+    return curves;
+  }
+
+  public void setCurves(@javax.annotation.Nullable AeCurves curves) {
+    this.curves = curves;
+  }
+
+
+  public AeEffect defaults(@javax.annotation.Nullable Object defaults) {
+    this.defaults = defaults;
+    return this;
+  }
+
+  /**
+   * The parameter default values.
+   * @return defaults
+   */
+  @javax.annotation.Nullable
+  public Object getDefaults() {
+    return defaults;
+  }
+
+  public void setDefaults(@javax.annotation.Nullable Object defaults) {
+    this.defaults = defaults;
+  }
+
+
+  public AeEffect definitionSource(@javax.annotation.Nullable String definitionSource) {
+    this.definitionSource = definitionSource;
+    return this;
+  }
+
+  /**
+   * Where the parameter definitions come from (&#x60;instance&#x60;, &#x60;project&#x60;, &#x60;otherInstance&#x60;, &#x60;missing&#x60;).
+   * @return definitionSource
+   */
+  @javax.annotation.Nullable
+  public String getDefinitionSource() {
+    return definitionSource;
+  }
+
+  public void setDefinitionSource(@javax.annotation.Nullable String definitionSource) {
+    this.definitionSource = definitionSource;
+  }
+
+
+  public AeEffect displayName(@javax.annotation.Nullable String displayName) {
+    this.displayName = displayName;
+    return this;
+  }
+
+  /**
+   * The effect display name.
+   * @return displayName
+   */
+  @javax.annotation.Nullable
+  public String getDisplayName() {
+    return displayName;
+  }
+
+  public void setDisplayName(@javax.annotation.Nullable String displayName) {
+    this.displayName = displayName;
+  }
+
 
   public AeEffect effectIndex(@javax.annotation.Nullable Integer effectIndex) {
     this.effectIndex = effectIndex;
@@ -114,6 +300,110 @@ public class AeEffect {
   }
 
 
+  public AeEffect enabled(@javax.annotation.Nullable Boolean enabled) {
+    this.enabled = enabled;
+    return this;
+  }
+
+  /**
+   * Whether the effect is enabled.
+   * @return enabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getEnabled() {
+    return enabled;
+  }
+
+  public void setEnabled(@javax.annotation.Nullable Boolean enabled) {
+    this.enabled = enabled;
+  }
+
+
+  public AeEffect expressions(@javax.annotation.Nullable List<AeExpression> expressions) {
+    this.expressions = expressions;
+    return this;
+  }
+
+  public AeEffect addExpressionsItem(AeExpression expressionsItem) {
+    if (this.expressions == null) {
+      this.expressions = new ArrayList<>();
+    }
+    this.expressions.add(expressionsItem);
+    return this;
+  }
+
+  /**
+   * Expressions on this effect&#39;s parameters.
+   * @return expressions
+   */
+  @javax.annotation.Nullable
+  public List<AeExpression> getExpressions() {
+    return expressions;
+  }
+
+  public void setExpressions(@javax.annotation.Nullable List<AeExpression> expressions) {
+    this.expressions = expressions;
+  }
+
+
+  public AeEffect hueSaturation(@javax.annotation.Nullable AeHueSaturation hueSaturation) {
+    this.hueSaturation = hueSaturation;
+    return this;
+  }
+
+  /**
+   * Decoded Hue/Saturation arbitrary data, when present.
+   * @return hueSaturation
+   */
+  @javax.annotation.Nullable
+  public AeHueSaturation getHueSaturation() {
+    return hueSaturation;
+  }
+
+  public void setHueSaturation(@javax.annotation.Nullable AeHueSaturation hueSaturation) {
+    this.hueSaturation = hueSaturation;
+  }
+
+
+  public AeEffect id(@javax.annotation.Nullable Integer id) {
+    this.id = id;
+    return this;
+  }
+
+  /**
+   * The effect row id from a live extraction.
+   * minimum: 0
+   * @return id
+   */
+  @javax.annotation.Nullable
+  public Integer getId() {
+    return id;
+  }
+
+  public void setId(@javax.annotation.Nullable Integer id) {
+    this.id = id;
+  }
+
+
+  public AeEffect levels(@javax.annotation.Nullable AeLevels levels) {
+    this.levels = levels;
+    return this;
+  }
+
+  /**
+   * Decoded Levels arbitrary data, when present.
+   * @return levels
+   */
+  @javax.annotation.Nullable
+  public AeLevels getLevels() {
+    return levels;
+  }
+
+  public void setLevels(@javax.annotation.Nullable AeLevels levels) {
+    this.levels = levels;
+  }
+
+
   public AeEffect matchName(@javax.annotation.Nullable String matchName) {
     this.matchName = matchName;
     return this;
@@ -130,6 +420,44 @@ public class AeEffect {
 
   public void setMatchName(@javax.annotation.Nullable String matchName) {
     this.matchName = matchName;
+  }
+
+
+  public AeEffect meshWarp(@javax.annotation.Nullable AeMeshWarp meshWarp) {
+    this.meshWarp = meshWarp;
+    return this;
+  }
+
+  /**
+   * Decoded Mesh Warp arbitrary data, when present.
+   * @return meshWarp
+   */
+  @javax.annotation.Nullable
+  public AeMeshWarp getMeshWarp() {
+    return meshWarp;
+  }
+
+  public void setMeshWarp(@javax.annotation.Nullable AeMeshWarp meshWarp) {
+    this.meshWarp = meshWarp;
+  }
+
+
+  public AeEffect paramDefinitions(@javax.annotation.Nullable Object paramDefinitions) {
+    this.paramDefinitions = paramDefinitions;
+    return this;
+  }
+
+  /**
+   * The parameter definitions (name, kind, options, range, default).
+   * @return paramDefinitions
+   */
+  @javax.annotation.Nullable
+  public Object getParamDefinitions() {
+    return paramDefinitions;
+  }
+
+  public void setParamDefinitions(@javax.annotation.Nullable Object paramDefinitions) {
+    this.paramDefinitions = paramDefinitions;
   }
 
 
@@ -162,9 +490,22 @@ public class AeEffect {
       return false;
     }
     AeEffect aeEffect = (AeEffect) o;
-    return Objects.equals(this.effectIndex, aeEffect.effectIndex) &&
+    return Objects.equals(this.arbitrary, aeEffect.arbitrary) &&
+        Objects.equals(this.category, aeEffect.category) &&
+        Objects.equals(this.curves, aeEffect.curves) &&
+        Objects.equals(this.defaults, aeEffect.defaults) &&
+        Objects.equals(this.definitionSource, aeEffect.definitionSource) &&
+        Objects.equals(this.displayName, aeEffect.displayName) &&
+        Objects.equals(this.effectIndex, aeEffect.effectIndex) &&
         Objects.equals(this.effectType, aeEffect.effectType) &&
+        Objects.equals(this.enabled, aeEffect.enabled) &&
+        Objects.equals(this.expressions, aeEffect.expressions) &&
+        Objects.equals(this.hueSaturation, aeEffect.hueSaturation) &&
+        Objects.equals(this.id, aeEffect.id) &&
+        Objects.equals(this.levels, aeEffect.levels) &&
         Objects.equals(this.matchName, aeEffect.matchName) &&
+        Objects.equals(this.meshWarp, aeEffect.meshWarp) &&
+        Objects.equals(this.paramDefinitions, aeEffect.paramDefinitions) &&
         Objects.equals(this.params, aeEffect.params);
   }
 
@@ -174,7 +515,7 @@ public class AeEffect {
 
   @Override
   public int hashCode() {
-    return Objects.hash(effectIndex, effectType, matchName, params);
+    return Objects.hash(arbitrary, category, curves, defaults, definitionSource, displayName, effectIndex, effectType, enabled, expressions, hueSaturation, id, levels, matchName, meshWarp, paramDefinitions, params);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -188,9 +529,22 @@ public class AeEffect {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeEffect {\n");
+    sb.append("    arbitrary: ").append(toIndentedString(arbitrary)).append("\n");
+    sb.append("    category: ").append(toIndentedString(category)).append("\n");
+    sb.append("    curves: ").append(toIndentedString(curves)).append("\n");
+    sb.append("    defaults: ").append(toIndentedString(defaults)).append("\n");
+    sb.append("    definitionSource: ").append(toIndentedString(definitionSource)).append("\n");
+    sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    effectIndex: ").append(toIndentedString(effectIndex)).append("\n");
     sb.append("    effectType: ").append(toIndentedString(effectType)).append("\n");
+    sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    expressions: ").append(toIndentedString(expressions)).append("\n");
+    sb.append("    hueSaturation: ").append(toIndentedString(hueSaturation)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    levels: ").append(toIndentedString(levels)).append("\n");
     sb.append("    matchName: ").append(toIndentedString(matchName)).append("\n");
+    sb.append("    meshWarp: ").append(toIndentedString(meshWarp)).append("\n");
+    sb.append("    paramDefinitions: ").append(toIndentedString(paramDefinitions)).append("\n");
     sb.append("    params: ").append(toIndentedString(params)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -210,7 +564,7 @@ public class AeEffect {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("effectIndex", "effectType", "matchName", "params"));
+    openapiFields = new HashSet<String>(Arrays.asList("arbitrary", "category", "curves", "defaults", "definitionSource", "displayName", "effectIndex", "effectType", "enabled", "expressions", "hueSaturation", "id", "levels", "matchName", "meshWarp", "paramDefinitions", "params"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -237,11 +591,50 @@ public class AeEffect {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("category") != null && !jsonObj.get("category").isJsonNull()) && !jsonObj.get("category").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `category` to be a primitive type in the JSON string but got `%s`", jsonObj.get("category").toString()));
+      }
+      // validate the optional field `curves`
+      if (jsonObj.get("curves") != null && !jsonObj.get("curves").isJsonNull()) {
+        AeCurves.validateJsonElement(jsonObj.get("curves"));
+      }
+      if ((jsonObj.get("definitionSource") != null && !jsonObj.get("definitionSource").isJsonNull()) && !jsonObj.get("definitionSource").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `definitionSource` to be a primitive type in the JSON string but got `%s`", jsonObj.get("definitionSource").toString()));
+      }
+      if ((jsonObj.get("displayName") != null && !jsonObj.get("displayName").isJsonNull()) && !jsonObj.get("displayName").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `displayName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("displayName").toString()));
+      }
       if ((jsonObj.get("effectType") != null && !jsonObj.get("effectType").isJsonNull()) && !jsonObj.get("effectType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `effectType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("effectType").toString()));
       }
+      if (jsonObj.get("expressions") != null && !jsonObj.get("expressions").isJsonNull()) {
+        JsonArray jsonArrayexpressions = jsonObj.getAsJsonArray("expressions");
+        if (jsonArrayexpressions != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("expressions").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `expressions` to be an array in the JSON string but got `%s`", jsonObj.get("expressions").toString()));
+          }
+
+          // validate the optional field `expressions` (array)
+          for (int i = 0; i < jsonArrayexpressions.size(); i++) {
+            AeExpression.validateJsonElement(jsonArrayexpressions.get(i));
+          };
+        }
+      }
+      // validate the optional field `hueSaturation`
+      if (jsonObj.get("hueSaturation") != null && !jsonObj.get("hueSaturation").isJsonNull()) {
+        AeHueSaturation.validateJsonElement(jsonObj.get("hueSaturation"));
+      }
+      // validate the optional field `levels`
+      if (jsonObj.get("levels") != null && !jsonObj.get("levels").isJsonNull()) {
+        AeLevels.validateJsonElement(jsonObj.get("levels"));
+      }
       if ((jsonObj.get("matchName") != null && !jsonObj.get("matchName").isJsonNull()) && !jsonObj.get("matchName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `matchName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("matchName").toString()));
+      }
+      // validate the optional field `meshWarp`
+      if (jsonObj.get("meshWarp") != null && !jsonObj.get("meshWarp").isJsonNull()) {
+        AeMeshWarp.validateJsonElement(jsonObj.get("meshWarp"));
       }
   }
 

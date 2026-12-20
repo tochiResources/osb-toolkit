@@ -23,6 +23,8 @@ var _ MappedNullable = &AeProject{}
 type AeProject struct {
 	// Bits per channel (8, 16 or 32).
 	BitDepth *int32 `json:"bitDepth,omitempty"`
+	// Diagnostics from optional static enrichment or row normalization.
+	Diagnostics []AeDiagnostic `json:"diagnostics,omitempty"`
 	// The expression engine (`javascript-1.0`/`extendscript`), when known.
 	ExpressionEngine *string `json:"expressionEngine,omitempty"`
 	// Every item, depth-first; folders, compositions and footage.
@@ -79,6 +81,38 @@ func (o *AeProject) HasBitDepth() bool {
 // SetBitDepth gets a reference to the given int32 and assigns it to the BitDepth field.
 func (o *AeProject) SetBitDepth(v int32) {
 	o.BitDepth = &v
+}
+
+// GetDiagnostics returns the Diagnostics field value if set, zero value otherwise.
+func (o *AeProject) GetDiagnostics() []AeDiagnostic {
+	if o == nil || IsNil(o.Diagnostics) {
+		var ret []AeDiagnostic
+		return ret
+	}
+	return o.Diagnostics
+}
+
+// GetDiagnosticsOk returns a tuple with the Diagnostics field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeProject) GetDiagnosticsOk() ([]AeDiagnostic, bool) {
+	if o == nil || IsNil(o.Diagnostics) {
+		return nil, false
+	}
+	return o.Diagnostics, true
+}
+
+// HasDiagnostics returns a boolean if a field has been set.
+func (o *AeProject) HasDiagnostics() bool {
+	if o != nil && !IsNil(o.Diagnostics) {
+		return true
+	}
+
+	return false
+}
+
+// SetDiagnostics gets a reference to the given []AeDiagnostic and assigns it to the Diagnostics field.
+func (o *AeProject) SetDiagnostics(v []AeDiagnostic) {
+	o.Diagnostics = v
 }
 
 // GetExpressionEngine returns the ExpressionEngine field value if set, zero value otherwise.
@@ -149,6 +183,9 @@ func (o AeProject) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.BitDepth) {
 		toSerialize["bitDepth"] = o.BitDepth
+	}
+	if !IsNil(o.Diagnostics) {
+		toSerialize["diagnostics"] = o.Diagnostics
 	}
 	if !IsNil(o.ExpressionEngine) {
 		toSerialize["expressionEngine"] = o.ExpressionEngine

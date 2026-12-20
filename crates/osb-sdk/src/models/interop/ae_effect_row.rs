@@ -14,12 +14,55 @@ use serde::{Deserialize, Serialize};
 /// AeEffectRow : An `effects` row of a live After Effects extraction.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeEffectRow {
+    /// The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp).
+    #[serde(
+        rename = "arbitrary_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub arbitrary_json: Option<Option<String>>,
+    /// The effect category.
+    #[serde(
+        rename = "category",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub category: Option<Option<String>>,
+    /// The parameter default values as JSON.
+    #[serde(
+        rename = "defaults_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub defaults_json: Option<Option<String>>,
+    /// Where the parameter definitions come from.
+    #[serde(
+        rename = "definition_source",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub definition_source: Option<Option<String>>,
+    /// The effect display name.
+    #[serde(
+        rename = "display_name",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_name: Option<Option<String>>,
     /// The effect_index field of AeEffectRow.
     #[serde(rename = "effect_index", skip_serializing_if = "Option::is_none")]
     pub effect_index: Option<i32>,
     /// The effect_type field of AeEffectRow.
     #[serde(rename = "effect_type", skip_serializing_if = "Option::is_none")]
     pub effect_type: Option<String>,
+    /// Whether the effect is enabled.
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
     /// The id field of AeEffectRow.
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<i32>,
@@ -29,6 +72,14 @@ pub struct AeEffectRow {
     /// The match_name field of AeEffectRow.
     #[serde(rename = "match_name", skip_serializing_if = "Option::is_none")]
     pub match_name: Option<String>,
+    /// The parameter definitions as JSON.
+    #[serde(
+        rename = "param_definitions_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub param_definitions_json: Option<Option<String>>,
     /// The params_json field of AeEffectRow.
     #[serde(rename = "params_json", skip_serializing_if = "Option::is_none")]
     pub params_json: Option<String>,
@@ -38,11 +89,18 @@ impl AeEffectRow {
     /// An `effects` row of a live After Effects extraction.
     pub fn new() -> AeEffectRow {
         AeEffectRow {
+            arbitrary_json: None,
+            category: None,
+            defaults_json: None,
+            definition_source: None,
+            display_name: None,
             effect_index: None,
             effect_type: None,
+            enabled: None,
             id: None,
             layer_id: None,
             match_name: None,
+            param_definitions_json: None,
             params_json: None,
         }
     }

@@ -20,6 +20,10 @@ import { mapValues } from '../../runtime';
  */
 export interface AeCompositionRow {
     /**
+     * The background color (`#rrggbb`).
+     */
+    backgroundColor?: string | null;
+    /**
      * The After Effects item id.
      */
     compId?: number;
@@ -31,6 +35,10 @@ export interface AeCompositionRow {
      * The work-area end in milliseconds.
      */
     endMs?: number;
+    /**
+     * The frame duration in time-base units.
+     */
+    frameDuration?: number | null;
     /**
      * The frame duration in milliseconds.
      */
@@ -52,6 +60,10 @@ export interface AeCompositionRow {
      */
     id?: number;
     /**
+     * Whether composition motion blur is enabled.
+     */
+    motionBlur?: boolean;
+    /**
      * The composition name.
      */
     name?: string;
@@ -60,13 +72,33 @@ export interface AeCompositionRow {
      */
     parentLayerId?: number | null;
     /**
+     * The pixel aspect x component.
+     */
+    pixelAspectX?: number | null;
+    /**
+     * The pixel aspect y component.
+     */
+    pixelAspectY?: number | null;
+    /**
      * The project name.
      */
     project?: string;
     /**
+     * The renderer name.
+     */
+    renderer?: string | null;
+    /**
+     * The shutter angle in degrees.
+     */
+    shutterAngle?: number | null;
+    /**
      * The work-area start in milliseconds.
      */
     startMs?: number;
+    /**
+     * The composition time scale (units per second).
+     */
+    timeScale?: number | null;
     /**
      * The width in pixels.
      */
@@ -75,6 +107,14 @@ export interface AeCompositionRow {
      * Whether the composition is nested inside another composition.
      */
     withinComposition?: boolean;
+    /**
+     * The work-area end in milliseconds.
+     */
+    workAreaEndMs?: number | null;
+    /**
+     * The work-area start in milliseconds.
+     */
+    workAreaStartMs?: number | null;
 }
 
 /**
@@ -100,20 +140,30 @@ export function AeCompositionRowFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
+        'backgroundColor': json['background_color'] === undefined ? undefined : json['background_color'] === null ? null : json['background_color'],
         'compId': json['comp_id'] == null ? undefined : json['comp_id'],
         'durationMs': json['duration_ms'] == null ? undefined : json['duration_ms'],
         'endMs': json['end_ms'] == null ? undefined : json['end_ms'],
+        'frameDuration': json['frame_duration'] === undefined ? undefined : json['frame_duration'] === null ? null : json['frame_duration'],
         'frameDurationMs': json['frame_duration_ms'] == null ? undefined : json['frame_duration_ms'],
         'frameRate': json['frame_rate'] == null ? undefined : json['frame_rate'],
         'hasCamera': json['has_camera'] == null ? undefined : json['has_camera'],
         'height': json['height'] == null ? undefined : json['height'],
         'id': json['id'] == null ? undefined : json['id'],
+        'motionBlur': json['motion_blur'] == null ? undefined : json['motion_blur'],
         'name': json['name'] == null ? undefined : json['name'],
         'parentLayerId': json['parent_layer_id'] === undefined ? undefined : json['parent_layer_id'] === null ? null : json['parent_layer_id'],
+        'pixelAspectX': json['pixel_aspect_x'] === undefined ? undefined : json['pixel_aspect_x'] === null ? null : json['pixel_aspect_x'],
+        'pixelAspectY': json['pixel_aspect_y'] === undefined ? undefined : json['pixel_aspect_y'] === null ? null : json['pixel_aspect_y'],
         'project': json['project'] == null ? undefined : json['project'],
+        'renderer': json['renderer'] === undefined ? undefined : json['renderer'] === null ? null : json['renderer'],
+        'shutterAngle': json['shutter_angle'] === undefined ? undefined : json['shutter_angle'] === null ? null : json['shutter_angle'],
         'startMs': json['start_ms'] == null ? undefined : json['start_ms'],
+        'timeScale': json['time_scale'] === undefined ? undefined : json['time_scale'] === null ? null : json['time_scale'],
         'width': json['width'] == null ? undefined : json['width'],
         'withinComposition': json['within_composition'] == null ? undefined : json['within_composition'],
+        'workAreaEndMs': json['work_area_end_ms'] === undefined ? undefined : json['work_area_end_ms'] === null ? null : json['work_area_end_ms'],
+        'workAreaStartMs': json['work_area_start_ms'] === undefined ? undefined : json['work_area_start_ms'] === null ? null : json['work_area_start_ms'],
     };
 }
 
@@ -134,20 +184,30 @@ export function AeCompositionRowToJSONTyped(value?: AeCompositionRow | null, ign
 
     return {
         
+        'background_color': value['backgroundColor'],
         'comp_id': value['compId'],
         'duration_ms': value['durationMs'],
         'end_ms': value['endMs'],
+        'frame_duration': value['frameDuration'],
         'frame_duration_ms': value['frameDurationMs'],
         'frame_rate': value['frameRate'],
         'has_camera': value['hasCamera'],
         'height': value['height'],
         'id': value['id'],
+        'motion_blur': value['motionBlur'],
         'name': value['name'],
         'parent_layer_id': value['parentLayerId'],
+        'pixel_aspect_x': value['pixelAspectX'],
+        'pixel_aspect_y': value['pixelAspectY'],
         'project': value['project'],
+        'renderer': value['renderer'],
+        'shutter_angle': value['shutterAngle'],
         'start_ms': value['startMs'],
+        'time_scale': value['timeScale'],
         'width': value['width'],
         'within_composition': value['withinComposition'],
+        'work_area_end_ms': value['workAreaEndMs'],
+        'work_area_start_ms': value['workAreaStartMs'],
     };
 }
 

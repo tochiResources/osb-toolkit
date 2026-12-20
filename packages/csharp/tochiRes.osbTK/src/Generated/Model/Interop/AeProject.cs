@@ -43,9 +43,10 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="AeProject" /> class.
         /// </summary>
         /// <param name="bitDepth">Bits per channel (8, 16 or 32)..</param>
+        /// <param name="diagnostics">Diagnostics from optional static enrichment or row normalization..</param>
         /// <param name="expressionEngine">The expression engine (&#x60;javascript-1.0&#x60;/&#x60;extendscript&#x60;), when known..</param>
         /// <param name="items">Every item, depth-first; folders, compositions and footage. (required).</param>
-        public AeProject(int bitDepth = default, string expressionEngine = default, List<AeItem> items = default)
+        public AeProject(int bitDepth = default, List<AeDiagnostic> diagnostics = default, string expressionEngine = default, List<AeItem> items = default)
         {
             // to ensure "items" is required (not null)
             if (items == null)
@@ -54,6 +55,7 @@ namespace tochiRes.osbTK.Model
             }
             this.Items = items;
             this.BitDepth = bitDepth;
+            this.Diagnostics = diagnostics;
             this.ExpressionEngine = expressionEngine;
         }
 
@@ -72,6 +74,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Bits per channel (8, 16 or 32).</value>
         [DataMember(Name = "bitDepth", EmitDefaultValue = false)]
         public int BitDepth { get; set; }
+
+        /// <summary>
+        /// Diagnostics from optional static enrichment or row normalization.
+        /// </summary>
+        /// <value>Diagnostics from optional static enrichment or row normalization.</value>
+        [DataMember(Name = "diagnostics", EmitDefaultValue = false)]
+        public List<AeDiagnostic> Diagnostics { get; set; }
 
         /// <summary>
         /// The expression engine (&#x60;javascript-1.0&#x60;/&#x60;extendscript&#x60;), when known.
@@ -96,6 +105,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeProject {\n");
             sb.Append("  BitDepth: ").Append(BitDepth).Append("\n");
+            sb.Append("  Diagnostics: ").Append(Diagnostics).Append("\n");
             sb.Append("  ExpressionEngine: ").Append(ExpressionEngine).Append("\n");
             sb.Append("  Items: ").Append(Items).Append("\n");
             sb.Append("}\n");

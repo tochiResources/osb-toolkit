@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -28,13 +28,20 @@ class AeEffectRow(BaseModel):
     """
     An `effects` row of a live After Effects extraction.
     """ # noqa: E501
+    arbitrary_json: Optional[StrictStr] = Field(default=None, description="The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp).")
+    category: Optional[StrictStr] = Field(default=None, description="The effect category.")
+    defaults_json: Optional[StrictStr] = Field(default=None, description="The parameter default values as JSON.")
+    definition_source: Optional[StrictStr] = Field(default=None, description="Where the parameter definitions come from.")
+    display_name: Optional[StrictStr] = Field(default=None, description="The effect display name.")
     effect_index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The effect_index field of AeEffectRow.")
     effect_type: Optional[StrictStr] = Field(default='', description="The effect_type field of AeEffectRow.")
+    enabled: Optional[StrictBool] = Field(default=True, description="Whether the effect is enabled.")
     id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The id field of AeEffectRow.")
     layer_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The layer_id field of AeEffectRow.")
     match_name: Optional[StrictStr] = Field(default='', description="The match_name field of AeEffectRow.")
+    param_definitions_json: Optional[StrictStr] = Field(default=None, description="The parameter definitions as JSON.")
     params_json: Optional[StrictStr] = Field(default='', description="The params_json field of AeEffectRow.")
-    __properties: ClassVar[List[str]] = ["effect_index", "effect_type", "id", "layer_id", "match_name", "params_json"]
+    __properties: ClassVar[List[str]] = ["arbitrary_json", "category", "defaults_json", "definition_source", "display_name", "effect_index", "effect_type", "enabled", "id", "layer_id", "match_name", "param_definitions_json", "params_json"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +82,36 @@ class AeEffectRow(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if arbitrary_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.arbitrary_json is None and "arbitrary_json" in self.model_fields_set:
+            _dict['arbitrary_json'] = None
+
+        # set to None if category (nullable) is None
+        # and model_fields_set contains the field
+        if self.category is None and "category" in self.model_fields_set:
+            _dict['category'] = None
+
+        # set to None if defaults_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.defaults_json is None and "defaults_json" in self.model_fields_set:
+            _dict['defaults_json'] = None
+
+        # set to None if definition_source (nullable) is None
+        # and model_fields_set contains the field
+        if self.definition_source is None and "definition_source" in self.model_fields_set:
+            _dict['definition_source'] = None
+
+        # set to None if display_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.display_name is None and "display_name" in self.model_fields_set:
+            _dict['display_name'] = None
+
+        # set to None if param_definitions_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.param_definitions_json is None and "param_definitions_json" in self.model_fields_set:
+            _dict['param_definitions_json'] = None
+
         return _dict
 
     @classmethod
@@ -87,11 +124,18 @@ class AeEffectRow(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "arbitrary_json": obj.get("arbitrary_json"),
+            "category": obj.get("category"),
+            "defaults_json": obj.get("defaults_json"),
+            "definition_source": obj.get("definition_source"),
+            "display_name": obj.get("display_name"),
             "effect_index": obj.get("effect_index") if obj.get("effect_index") is not None else 0,
             "effect_type": obj.get("effect_type") if obj.get("effect_type") is not None else '',
+            "enabled": obj.get("enabled") if obj.get("enabled") is not None else True,
             "id": obj.get("id") if obj.get("id") is not None else 0,
             "layer_id": obj.get("layer_id") if obj.get("layer_id") is not None else 0,
             "match_name": obj.get("match_name") if obj.get("match_name") is not None else '',
+            "param_definitions_json": obj.get("param_definitions_json"),
             "params_json": obj.get("params_json") if obj.get("params_json") is not None else ''
         })
         return _obj

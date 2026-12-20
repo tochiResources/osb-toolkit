@@ -6,6 +6,7 @@ import type { AdapterDescriptor } from '../models/interop/AdapterDescriptor';
 import type { AeBrewScriptOptions } from '../models/interop/AeBrewScriptOptions';
 import type { AeDocument } from '../models/interop/AeDocument';
 import type { AeDocumentFormat } from '../models/interop/AeDocumentFormat';
+import type { AeLiveEnrichment } from '../models/interop/AeLiveEnrichment';
 import type { AeLiveSnapshot } from '../models/interop/AeLiveSnapshot';
 import type { AeParseOptions } from '../models/interop/AeParseOptions';
 import type { AeProject } from '../models/interop/AeProject';
@@ -235,6 +236,11 @@ export function isAeParseAepxOptions(value: unknown): value is AeParseAepxOption
  * `AfterEffects.parseLive`: the live-extraction rows of a project database.
  */
 export interface AeParseLiveOptions {
+    /**
+     * An optional static `.aep`/`.aepx` project used to fill missing structural
+     * metadata and act as a differential oracle; live values and timing win.
+     */
+    enrichment?: AeLiveEnrichment | null;
     /**
      * How keyframes are parsed (custom easing intensity, ...).
      */

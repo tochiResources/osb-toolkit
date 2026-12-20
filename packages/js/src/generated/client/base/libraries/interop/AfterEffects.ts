@@ -196,7 +196,7 @@ export abstract class AfterEffects {
      * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      *
      * @param snapshot The rows (from `Project.snapshotAe` or a live extraction).
-     * @param options The remaining options (`options`).
+     * @param options The remaining options (`enrichment`, `options`).
      *
      * @returns The project
      */

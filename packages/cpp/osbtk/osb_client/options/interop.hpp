@@ -54,6 +54,8 @@ struct AeParseAepxOptions {
 
 /// `AfterEffects.parseLive`: the live-extraction rows of a project database.
 struct AeParseLiveOptions {
+    /// An optional static `.aep`/`.aepx` project used to fill missing structural metadata and act as a differential oracle; live values and timing win.
+    std::optional<AeLiveEnrichment> enrichment;
     /// How keyframes are parsed (custom easing intensity, ...).
     std::optional<AeParseOptions> options;
     /// The rows (from `Project.snapshotAe` or a live extraction).

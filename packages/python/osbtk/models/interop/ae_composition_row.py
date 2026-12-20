@@ -28,21 +28,31 @@ class AeCompositionRow(BaseModel):
     """
     A `compositions` row of a live After Effects extraction.
     """ # noqa: E501
+    background_color: Optional[StrictStr] = Field(default=None, description="The background color (`#rrggbb`).")
     comp_id: Optional[StrictInt] = Field(default=0, description="The After Effects item id.")
     duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The duration in milliseconds.")
     end_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The work-area end in milliseconds.")
+    frame_duration: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The frame duration in time-base units.")
     frame_duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The frame duration in milliseconds.")
     frame_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The frame rate.")
     has_camera: Optional[StrictBool] = Field(default=False, description="Whether the composition has a camera.")
     height: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The height in pixels.")
     id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The row id (referenced by `AeLayerRow.comp_id`).")
+    motion_blur: Optional[StrictBool] = Field(default=False, description="Whether composition motion blur is enabled.")
     name: Optional[StrictStr] = Field(default='', description="The composition name.")
     parent_layer_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The parent layer row id, when nested.")
+    pixel_aspect_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The pixel aspect x component.")
+    pixel_aspect_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The pixel aspect y component.")
     project: Optional[StrictStr] = Field(default='', description="The project name.")
+    renderer: Optional[StrictStr] = Field(default=None, description="The renderer name.")
+    shutter_angle: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The shutter angle in degrees.")
     start_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The work-area start in milliseconds.")
+    time_scale: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The composition time scale (units per second).")
     width: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The width in pixels.")
     within_composition: Optional[StrictBool] = Field(default=False, description="Whether the composition is nested inside another composition.")
-    __properties: ClassVar[List[str]] = ["comp_id", "duration_ms", "end_ms", "frame_duration_ms", "frame_rate", "has_camera", "height", "id", "name", "parent_layer_id", "project", "start_ms", "width", "within_composition"]
+    work_area_end_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The work-area end in milliseconds.")
+    work_area_start_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The work-area start in milliseconds.")
+    __properties: ClassVar[List[str]] = ["background_color", "comp_id", "duration_ms", "end_ms", "frame_duration", "frame_duration_ms", "frame_rate", "has_camera", "height", "id", "motion_blur", "name", "parent_layer_id", "pixel_aspect_x", "pixel_aspect_y", "project", "renderer", "shutter_angle", "start_ms", "time_scale", "width", "within_composition", "work_area_end_ms", "work_area_start_ms"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,10 +93,55 @@ class AeCompositionRow(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if background_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.background_color is None and "background_color" in self.model_fields_set:
+            _dict['background_color'] = None
+
+        # set to None if frame_duration (nullable) is None
+        # and model_fields_set contains the field
+        if self.frame_duration is None and "frame_duration" in self.model_fields_set:
+            _dict['frame_duration'] = None
+
         # set to None if parent_layer_id (nullable) is None
         # and model_fields_set contains the field
         if self.parent_layer_id is None and "parent_layer_id" in self.model_fields_set:
             _dict['parent_layer_id'] = None
+
+        # set to None if pixel_aspect_x (nullable) is None
+        # and model_fields_set contains the field
+        if self.pixel_aspect_x is None and "pixel_aspect_x" in self.model_fields_set:
+            _dict['pixel_aspect_x'] = None
+
+        # set to None if pixel_aspect_y (nullable) is None
+        # and model_fields_set contains the field
+        if self.pixel_aspect_y is None and "pixel_aspect_y" in self.model_fields_set:
+            _dict['pixel_aspect_y'] = None
+
+        # set to None if renderer (nullable) is None
+        # and model_fields_set contains the field
+        if self.renderer is None and "renderer" in self.model_fields_set:
+            _dict['renderer'] = None
+
+        # set to None if shutter_angle (nullable) is None
+        # and model_fields_set contains the field
+        if self.shutter_angle is None and "shutter_angle" in self.model_fields_set:
+            _dict['shutter_angle'] = None
+
+        # set to None if time_scale (nullable) is None
+        # and model_fields_set contains the field
+        if self.time_scale is None and "time_scale" in self.model_fields_set:
+            _dict['time_scale'] = None
+
+        # set to None if work_area_end_ms (nullable) is None
+        # and model_fields_set contains the field
+        if self.work_area_end_ms is None and "work_area_end_ms" in self.model_fields_set:
+            _dict['work_area_end_ms'] = None
+
+        # set to None if work_area_start_ms (nullable) is None
+        # and model_fields_set contains the field
+        if self.work_area_start_ms is None and "work_area_start_ms" in self.model_fields_set:
+            _dict['work_area_start_ms'] = None
 
         return _dict
 
@@ -100,20 +155,30 @@ class AeCompositionRow(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "background_color": obj.get("background_color"),
             "comp_id": obj.get("comp_id") if obj.get("comp_id") is not None else 0,
             "duration_ms": obj.get("duration_ms") if obj.get("duration_ms") is not None else 0,
             "end_ms": obj.get("end_ms") if obj.get("end_ms") is not None else 0,
+            "frame_duration": obj.get("frame_duration"),
             "frame_duration_ms": obj.get("frame_duration_ms") if obj.get("frame_duration_ms") is not None else 0,
             "frame_rate": obj.get("frame_rate") if obj.get("frame_rate") is not None else 0,
             "has_camera": obj.get("has_camera") if obj.get("has_camera") is not None else False,
             "height": obj.get("height") if obj.get("height") is not None else 0,
             "id": obj.get("id") if obj.get("id") is not None else 0,
+            "motion_blur": obj.get("motion_blur") if obj.get("motion_blur") is not None else False,
             "name": obj.get("name") if obj.get("name") is not None else '',
             "parent_layer_id": obj.get("parent_layer_id"),
+            "pixel_aspect_x": obj.get("pixel_aspect_x"),
+            "pixel_aspect_y": obj.get("pixel_aspect_y"),
             "project": obj.get("project") if obj.get("project") is not None else '',
+            "renderer": obj.get("renderer"),
+            "shutter_angle": obj.get("shutter_angle"),
             "start_ms": obj.get("start_ms") if obj.get("start_ms") is not None else 0,
+            "time_scale": obj.get("time_scale"),
             "width": obj.get("width") if obj.get("width") is not None else 0,
-            "within_composition": obj.get("within_composition") if obj.get("within_composition") is not None else False
+            "within_composition": obj.get("within_composition") if obj.get("within_composition") is not None else False,
+            "work_area_end_ms": obj.get("work_area_end_ms"),
+            "work_area_start_ms": obj.get("work_area_start_ms")
         })
         return _obj
 

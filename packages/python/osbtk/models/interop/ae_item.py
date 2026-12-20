@@ -34,21 +34,32 @@ class AeItem(BaseModel):
     """
     A project item: a folder, composition or footage.
     """ # noqa: E501
+    ae_item_id: Optional[StrictInt] = Field(default=None, description="The After Effects item id (`Item.id`), when known.", alias="aeItemId")
+    background_color: Optional[StrictStr] = Field(default=None, description="The composition background color (`#rrggbb`).", alias="backgroundColor")
     duration: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The duration in milliseconds (compositions and footage).")
+    frame_duration: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The composition frame duration in time-base units.", alias="frameDuration")
     frame_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The frame rate (compositions and footage).", alias="frameRate")
     height: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The height in pixels (compositions and footage).")
     id: Annotated[int, Field(strict=True, ge=0)] = Field(description="The project-wide item id.")
     kind: AeItemKind = Field(description="The item kind.")
     layers: Optional[List[AeLayer]] = Field(default=None, description="The composition's layers, top to bottom.")
     markers: Optional[List[AeMarker]] = Field(default=None, description="Composition markers.")
+    motion_blur: Optional[StrictBool] = Field(default=None, description="Whether composition motion blur is enabled.", alias="motionBlur")
     name: StrictStr = Field(description="The item name.")
     parent_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The containing folder's id.", alias="parentId")
     path: Optional[StrictStr] = Field(default=None, description="The footage file path or source item path, when known.")
+    pixel_aspect_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The composition pixel aspect x component.", alias="pixelAspectX")
+    pixel_aspect_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The composition pixel aspect y component.", alias="pixelAspectY")
+    renderer: Optional[StrictStr] = Field(default=None, description="The composition renderer name.")
+    shutter_angle: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The composition shutter angle in degrees.", alias="shutterAngle")
     solid: Optional[StrictBool] = Field(default=None, description="Whether the footage is a solid.")
     solid_color: Optional[StrictStr] = Field(default=None, description="The solid fill color (`#rrggbb`), for solid footage.", alias="solidColor")
+    time_scale: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The composition time scale (units per second).", alias="timeScale")
     width: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The width in pixels (compositions and footage).")
     within_composition: Optional[StrictBool] = Field(default=None, description="Whether a live extraction marked this composition as nested.", alias="withinComposition")
-    __properties: ClassVar[List[str]] = ["duration", "frameRate", "height", "id", "kind", "layers", "markers", "name", "parentId", "path", "solid", "solidColor", "width", "withinComposition"]
+    work_area_end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The work-area end in milliseconds.", alias="workAreaEnd")
+    work_area_start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The work-area start in milliseconds.", alias="workAreaStart")
+    __properties: ClassVar[List[str]] = ["aeItemId", "backgroundColor", "duration", "frameDuration", "frameRate", "height", "id", "kind", "layers", "markers", "motionBlur", "name", "parentId", "path", "pixelAspectX", "pixelAspectY", "renderer", "shutterAngle", "solid", "solidColor", "timeScale", "width", "withinComposition", "workAreaEnd", "workAreaStart"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -117,6 +128,21 @@ class AeItem(BaseModel):
             for _item_markers in self.markers:
                 _items.append(_item_markers.to_dict() if _item_markers is not None else None)
             _dict['markers'] = _items
+        # set to None if ae_item_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.ae_item_id is None and "ae_item_id" in self.model_fields_set:
+            _dict['aeItemId'] = None
+
+        # set to None if background_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.background_color is None and "background_color" in self.model_fields_set:
+            _dict['backgroundColor'] = None
+
+        # set to None if frame_duration (nullable) is None
+        # and model_fields_set contains the field
+        if self.frame_duration is None and "frame_duration" in self.model_fields_set:
+            _dict['frameDuration'] = None
+
         # set to None if parent_id (nullable) is None
         # and model_fields_set contains the field
         if self.parent_id is None and "parent_id" in self.model_fields_set:
@@ -127,10 +153,45 @@ class AeItem(BaseModel):
         if self.path is None and "path" in self.model_fields_set:
             _dict['path'] = None
 
+        # set to None if pixel_aspect_x (nullable) is None
+        # and model_fields_set contains the field
+        if self.pixel_aspect_x is None and "pixel_aspect_x" in self.model_fields_set:
+            _dict['pixelAspectX'] = None
+
+        # set to None if pixel_aspect_y (nullable) is None
+        # and model_fields_set contains the field
+        if self.pixel_aspect_y is None and "pixel_aspect_y" in self.model_fields_set:
+            _dict['pixelAspectY'] = None
+
+        # set to None if renderer (nullable) is None
+        # and model_fields_set contains the field
+        if self.renderer is None and "renderer" in self.model_fields_set:
+            _dict['renderer'] = None
+
+        # set to None if shutter_angle (nullable) is None
+        # and model_fields_set contains the field
+        if self.shutter_angle is None and "shutter_angle" in self.model_fields_set:
+            _dict['shutterAngle'] = None
+
         # set to None if solid_color (nullable) is None
         # and model_fields_set contains the field
         if self.solid_color is None and "solid_color" in self.model_fields_set:
             _dict['solidColor'] = None
+
+        # set to None if time_scale (nullable) is None
+        # and model_fields_set contains the field
+        if self.time_scale is None and "time_scale" in self.model_fields_set:
+            _dict['timeScale'] = None
+
+        # set to None if work_area_end (nullable) is None
+        # and model_fields_set contains the field
+        if self.work_area_end is None and "work_area_end" in self.model_fields_set:
+            _dict['workAreaEnd'] = None
+
+        # set to None if work_area_start (nullable) is None
+        # and model_fields_set contains the field
+        if self.work_area_start is None and "work_area_start" in self.model_fields_set:
+            _dict['workAreaStart'] = None
 
         return _dict
 
@@ -144,20 +205,31 @@ class AeItem(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "aeItemId": obj.get("aeItemId"),
+            "backgroundColor": obj.get("backgroundColor"),
             "duration": obj.get("duration"),
+            "frameDuration": obj.get("frameDuration"),
             "frameRate": obj.get("frameRate"),
             "height": obj.get("height"),
             "id": obj.get("id"),
             "kind": obj.get("kind"),
             "layers": [AeLayer.from_dict(_item) for _item in obj["layers"]] if obj.get("layers") is not None else None,
             "markers": [AeMarker.from_dict(_item) for _item in obj["markers"]] if obj.get("markers") is not None else None,
+            "motionBlur": obj.get("motionBlur"),
             "name": obj.get("name"),
             "parentId": obj.get("parentId"),
             "path": obj.get("path"),
+            "pixelAspectX": obj.get("pixelAspectX"),
+            "pixelAspectY": obj.get("pixelAspectY"),
+            "renderer": obj.get("renderer"),
+            "shutterAngle": obj.get("shutterAngle"),
             "solid": obj.get("solid"),
             "solidColor": obj.get("solidColor"),
+            "timeScale": obj.get("timeScale"),
             "width": obj.get("width"),
-            "withinComposition": obj.get("withinComposition")
+            "withinComposition": obj.get("withinComposition"),
+            "workAreaEnd": obj.get("workAreaEnd"),
+            "workAreaStart": obj.get("workAreaStart")
         })
         return _obj
 

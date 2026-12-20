@@ -21,8 +21,14 @@ var _ MappedNullable = &AeItem{}
 
 // AeItem A project item: a folder, composition or footage.
 type AeItem struct {
+	// The After Effects item id (`Item.id`), when known.
+	AeItemId NullableInt64 `json:"aeItemId,omitempty"`
+	// The composition background color (`#rrggbb`).
+	BackgroundColor NullableString `json:"backgroundColor,omitempty"`
 	// The duration in milliseconds (compositions and footage).
 	Duration *float64 `json:"duration,omitempty"`
+	// The composition frame duration in time-base units.
+	FrameDuration NullableInt32 `json:"frameDuration,omitempty"`
 	// The frame rate (compositions and footage).
 	FrameRate *float64 `json:"frameRate,omitempty"`
 	// The height in pixels (compositions and footage).
@@ -35,20 +41,36 @@ type AeItem struct {
 	Layers []AeLayer `json:"layers,omitempty"`
 	// Composition markers.
 	Markers []AeMarker `json:"markers,omitempty"`
+	// Whether composition motion blur is enabled.
+	MotionBlur *bool `json:"motionBlur,omitempty"`
 	// The item name.
 	Name string `json:"name"`
 	// The containing folder's id.
 	ParentId NullableInt32 `json:"parentId,omitempty"`
 	// The footage file path or source item path, when known.
 	Path NullableString `json:"path,omitempty"`
+	// The composition pixel aspect x component.
+	PixelAspectX NullableFloat64 `json:"pixelAspectX,omitempty"`
+	// The composition pixel aspect y component.
+	PixelAspectY NullableFloat64 `json:"pixelAspectY,omitempty"`
+	// The composition renderer name.
+	Renderer NullableString `json:"renderer,omitempty"`
+	// The composition shutter angle in degrees.
+	ShutterAngle NullableFloat64 `json:"shutterAngle,omitempty"`
 	// Whether the footage is a solid.
 	Solid *bool `json:"solid,omitempty"`
 	// The solid fill color (`#rrggbb`), for solid footage.
 	SolidColor NullableString `json:"solidColor,omitempty"`
+	// The composition time scale (units per second).
+	TimeScale NullableInt32 `json:"timeScale,omitempty"`
 	// The width in pixels (compositions and footage).
 	Width *int32 `json:"width,omitempty"`
 	// Whether a live extraction marked this composition as nested.
 	WithinComposition *bool `json:"withinComposition,omitempty"`
+	// The work-area end in milliseconds.
+	WorkAreaEnd NullableFloat64 `json:"workAreaEnd,omitempty"`
+	// The work-area start in milliseconds.
+	WorkAreaStart NullableFloat64 `json:"workAreaStart,omitempty"`
 }
 
 type _AeItem AeItem
@@ -71,6 +93,92 @@ func NewAeItem(id int32, kind AeItemKind, name string) *AeItem {
 func NewAeItemWithDefaults() *AeItem {
 	this := AeItem{}
 	return &this
+}
+
+// GetAeItemId returns the AeItemId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetAeItemId() int64 {
+	if o == nil || IsNil(o.AeItemId.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.AeItemId.Get()
+}
+
+// GetAeItemIdOk returns a tuple with the AeItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetAeItemIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AeItemId.Get(), o.AeItemId.IsSet()
+}
+
+// HasAeItemId returns a boolean if a field has been set.
+func (o *AeItem) HasAeItemId() bool {
+	if o != nil && o.AeItemId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAeItemId gets a reference to the given NullableInt64 and assigns it to the AeItemId field.
+func (o *AeItem) SetAeItemId(v int64) {
+	o.AeItemId.Set(&v)
+}
+
+// SetAeItemIdNil sets the value for AeItemId to be an explicit nil
+func (o *AeItem) SetAeItemIdNil() {
+	o.AeItemId.Set(nil)
+}
+
+// UnsetAeItemId ensures that no value is present for AeItemId, not even an explicit nil
+func (o *AeItem) UnsetAeItemId() {
+	o.AeItemId.Unset()
+}
+
+// GetBackgroundColor returns the BackgroundColor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetBackgroundColor() string {
+	if o == nil || IsNil(o.BackgroundColor.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.BackgroundColor.Get()
+}
+
+// GetBackgroundColorOk returns a tuple with the BackgroundColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetBackgroundColorOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BackgroundColor.Get(), o.BackgroundColor.IsSet()
+}
+
+// HasBackgroundColor returns a boolean if a field has been set.
+func (o *AeItem) HasBackgroundColor() bool {
+	if o != nil && o.BackgroundColor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBackgroundColor gets a reference to the given NullableString and assigns it to the BackgroundColor field.
+func (o *AeItem) SetBackgroundColor(v string) {
+	o.BackgroundColor.Set(&v)
+}
+
+// SetBackgroundColorNil sets the value for BackgroundColor to be an explicit nil
+func (o *AeItem) SetBackgroundColorNil() {
+	o.BackgroundColor.Set(nil)
+}
+
+// UnsetBackgroundColor ensures that no value is present for BackgroundColor, not even an explicit nil
+func (o *AeItem) UnsetBackgroundColor() {
+	o.BackgroundColor.Unset()
 }
 
 // GetDuration returns the Duration field value if set, zero value otherwise.
@@ -103,6 +211,49 @@ func (o *AeItem) HasDuration() bool {
 // SetDuration gets a reference to the given float64 and assigns it to the Duration field.
 func (o *AeItem) SetDuration(v float64) {
 	o.Duration = &v
+}
+
+// GetFrameDuration returns the FrameDuration field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetFrameDuration() int32 {
+	if o == nil || IsNil(o.FrameDuration.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.FrameDuration.Get()
+}
+
+// GetFrameDurationOk returns a tuple with the FrameDuration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetFrameDurationOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FrameDuration.Get(), o.FrameDuration.IsSet()
+}
+
+// HasFrameDuration returns a boolean if a field has been set.
+func (o *AeItem) HasFrameDuration() bool {
+	if o != nil && o.FrameDuration.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFrameDuration gets a reference to the given NullableInt32 and assigns it to the FrameDuration field.
+func (o *AeItem) SetFrameDuration(v int32) {
+	o.FrameDuration.Set(&v)
+}
+
+// SetFrameDurationNil sets the value for FrameDuration to be an explicit nil
+func (o *AeItem) SetFrameDurationNil() {
+	o.FrameDuration.Set(nil)
+}
+
+// UnsetFrameDuration ensures that no value is present for FrameDuration, not even an explicit nil
+func (o *AeItem) UnsetFrameDuration() {
+	o.FrameDuration.Unset()
 }
 
 // GetFrameRate returns the FrameRate field value if set, zero value otherwise.
@@ -281,6 +432,38 @@ func (o *AeItem) SetMarkers(v []AeMarker) {
 	o.Markers = v
 }
 
+// GetMotionBlur returns the MotionBlur field value if set, zero value otherwise.
+func (o *AeItem) GetMotionBlur() bool {
+	if o == nil || IsNil(o.MotionBlur) {
+		var ret bool
+		return ret
+	}
+	return *o.MotionBlur
+}
+
+// GetMotionBlurOk returns a tuple with the MotionBlur field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeItem) GetMotionBlurOk() (*bool, bool) {
+	if o == nil || IsNil(o.MotionBlur) {
+		return nil, false
+	}
+	return o.MotionBlur, true
+}
+
+// HasMotionBlur returns a boolean if a field has been set.
+func (o *AeItem) HasMotionBlur() bool {
+	if o != nil && !IsNil(o.MotionBlur) {
+		return true
+	}
+
+	return false
+}
+
+// SetMotionBlur gets a reference to the given bool and assigns it to the MotionBlur field.
+func (o *AeItem) SetMotionBlur(v bool) {
+	o.MotionBlur = &v
+}
+
 // GetName returns the Name field value
 func (o *AeItem) GetName() string {
 	if o == nil {
@@ -391,6 +574,178 @@ func (o *AeItem) UnsetPath() {
 	o.Path.Unset()
 }
 
+// GetPixelAspectX returns the PixelAspectX field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetPixelAspectX() float64 {
+	if o == nil || IsNil(o.PixelAspectX.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.PixelAspectX.Get()
+}
+
+// GetPixelAspectXOk returns a tuple with the PixelAspectX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetPixelAspectXOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PixelAspectX.Get(), o.PixelAspectX.IsSet()
+}
+
+// HasPixelAspectX returns a boolean if a field has been set.
+func (o *AeItem) HasPixelAspectX() bool {
+	if o != nil && o.PixelAspectX.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPixelAspectX gets a reference to the given NullableFloat64 and assigns it to the PixelAspectX field.
+func (o *AeItem) SetPixelAspectX(v float64) {
+	o.PixelAspectX.Set(&v)
+}
+
+// SetPixelAspectXNil sets the value for PixelAspectX to be an explicit nil
+func (o *AeItem) SetPixelAspectXNil() {
+	o.PixelAspectX.Set(nil)
+}
+
+// UnsetPixelAspectX ensures that no value is present for PixelAspectX, not even an explicit nil
+func (o *AeItem) UnsetPixelAspectX() {
+	o.PixelAspectX.Unset()
+}
+
+// GetPixelAspectY returns the PixelAspectY field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetPixelAspectY() float64 {
+	if o == nil || IsNil(o.PixelAspectY.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.PixelAspectY.Get()
+}
+
+// GetPixelAspectYOk returns a tuple with the PixelAspectY field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetPixelAspectYOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PixelAspectY.Get(), o.PixelAspectY.IsSet()
+}
+
+// HasPixelAspectY returns a boolean if a field has been set.
+func (o *AeItem) HasPixelAspectY() bool {
+	if o != nil && o.PixelAspectY.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPixelAspectY gets a reference to the given NullableFloat64 and assigns it to the PixelAspectY field.
+func (o *AeItem) SetPixelAspectY(v float64) {
+	o.PixelAspectY.Set(&v)
+}
+
+// SetPixelAspectYNil sets the value for PixelAspectY to be an explicit nil
+func (o *AeItem) SetPixelAspectYNil() {
+	o.PixelAspectY.Set(nil)
+}
+
+// UnsetPixelAspectY ensures that no value is present for PixelAspectY, not even an explicit nil
+func (o *AeItem) UnsetPixelAspectY() {
+	o.PixelAspectY.Unset()
+}
+
+// GetRenderer returns the Renderer field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetRenderer() string {
+	if o == nil || IsNil(o.Renderer.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Renderer.Get()
+}
+
+// GetRendererOk returns a tuple with the Renderer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetRendererOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Renderer.Get(), o.Renderer.IsSet()
+}
+
+// HasRenderer returns a boolean if a field has been set.
+func (o *AeItem) HasRenderer() bool {
+	if o != nil && o.Renderer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRenderer gets a reference to the given NullableString and assigns it to the Renderer field.
+func (o *AeItem) SetRenderer(v string) {
+	o.Renderer.Set(&v)
+}
+
+// SetRendererNil sets the value for Renderer to be an explicit nil
+func (o *AeItem) SetRendererNil() {
+	o.Renderer.Set(nil)
+}
+
+// UnsetRenderer ensures that no value is present for Renderer, not even an explicit nil
+func (o *AeItem) UnsetRenderer() {
+	o.Renderer.Unset()
+}
+
+// GetShutterAngle returns the ShutterAngle field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetShutterAngle() float64 {
+	if o == nil || IsNil(o.ShutterAngle.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.ShutterAngle.Get()
+}
+
+// GetShutterAngleOk returns a tuple with the ShutterAngle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetShutterAngleOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ShutterAngle.Get(), o.ShutterAngle.IsSet()
+}
+
+// HasShutterAngle returns a boolean if a field has been set.
+func (o *AeItem) HasShutterAngle() bool {
+	if o != nil && o.ShutterAngle.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetShutterAngle gets a reference to the given NullableFloat64 and assigns it to the ShutterAngle field.
+func (o *AeItem) SetShutterAngle(v float64) {
+	o.ShutterAngle.Set(&v)
+}
+
+// SetShutterAngleNil sets the value for ShutterAngle to be an explicit nil
+func (o *AeItem) SetShutterAngleNil() {
+	o.ShutterAngle.Set(nil)
+}
+
+// UnsetShutterAngle ensures that no value is present for ShutterAngle, not even an explicit nil
+func (o *AeItem) UnsetShutterAngle() {
+	o.ShutterAngle.Unset()
+}
+
 // GetSolid returns the Solid field value if set, zero value otherwise.
 func (o *AeItem) GetSolid() bool {
 	if o == nil || IsNil(o.Solid) {
@@ -466,6 +821,49 @@ func (o *AeItem) UnsetSolidColor() {
 	o.SolidColor.Unset()
 }
 
+// GetTimeScale returns the TimeScale field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetTimeScale() int32 {
+	if o == nil || IsNil(o.TimeScale.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.TimeScale.Get()
+}
+
+// GetTimeScaleOk returns a tuple with the TimeScale field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetTimeScaleOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TimeScale.Get(), o.TimeScale.IsSet()
+}
+
+// HasTimeScale returns a boolean if a field has been set.
+func (o *AeItem) HasTimeScale() bool {
+	if o != nil && o.TimeScale.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeScale gets a reference to the given NullableInt32 and assigns it to the TimeScale field.
+func (o *AeItem) SetTimeScale(v int32) {
+	o.TimeScale.Set(&v)
+}
+
+// SetTimeScaleNil sets the value for TimeScale to be an explicit nil
+func (o *AeItem) SetTimeScaleNil() {
+	o.TimeScale.Set(nil)
+}
+
+// UnsetTimeScale ensures that no value is present for TimeScale, not even an explicit nil
+func (o *AeItem) UnsetTimeScale() {
+	o.TimeScale.Unset()
+}
+
 // GetWidth returns the Width field value if set, zero value otherwise.
 func (o *AeItem) GetWidth() int32 {
 	if o == nil || IsNil(o.Width) {
@@ -530,6 +928,92 @@ func (o *AeItem) SetWithinComposition(v bool) {
 	o.WithinComposition = &v
 }
 
+// GetWorkAreaEnd returns the WorkAreaEnd field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetWorkAreaEnd() float64 {
+	if o == nil || IsNil(o.WorkAreaEnd.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.WorkAreaEnd.Get()
+}
+
+// GetWorkAreaEndOk returns a tuple with the WorkAreaEnd field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetWorkAreaEndOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WorkAreaEnd.Get(), o.WorkAreaEnd.IsSet()
+}
+
+// HasWorkAreaEnd returns a boolean if a field has been set.
+func (o *AeItem) HasWorkAreaEnd() bool {
+	if o != nil && o.WorkAreaEnd.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkAreaEnd gets a reference to the given NullableFloat64 and assigns it to the WorkAreaEnd field.
+func (o *AeItem) SetWorkAreaEnd(v float64) {
+	o.WorkAreaEnd.Set(&v)
+}
+
+// SetWorkAreaEndNil sets the value for WorkAreaEnd to be an explicit nil
+func (o *AeItem) SetWorkAreaEndNil() {
+	o.WorkAreaEnd.Set(nil)
+}
+
+// UnsetWorkAreaEnd ensures that no value is present for WorkAreaEnd, not even an explicit nil
+func (o *AeItem) UnsetWorkAreaEnd() {
+	o.WorkAreaEnd.Unset()
+}
+
+// GetWorkAreaStart returns the WorkAreaStart field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetWorkAreaStart() float64 {
+	if o == nil || IsNil(o.WorkAreaStart.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.WorkAreaStart.Get()
+}
+
+// GetWorkAreaStartOk returns a tuple with the WorkAreaStart field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetWorkAreaStartOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WorkAreaStart.Get(), o.WorkAreaStart.IsSet()
+}
+
+// HasWorkAreaStart returns a boolean if a field has been set.
+func (o *AeItem) HasWorkAreaStart() bool {
+	if o != nil && o.WorkAreaStart.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkAreaStart gets a reference to the given NullableFloat64 and assigns it to the WorkAreaStart field.
+func (o *AeItem) SetWorkAreaStart(v float64) {
+	o.WorkAreaStart.Set(&v)
+}
+
+// SetWorkAreaStartNil sets the value for WorkAreaStart to be an explicit nil
+func (o *AeItem) SetWorkAreaStartNil() {
+	o.WorkAreaStart.Set(nil)
+}
+
+// UnsetWorkAreaStart ensures that no value is present for WorkAreaStart, not even an explicit nil
+func (o *AeItem) UnsetWorkAreaStart() {
+	o.WorkAreaStart.Unset()
+}
+
 func (o AeItem) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -540,8 +1024,17 @@ func (o AeItem) MarshalJSON() ([]byte, error) {
 
 func (o AeItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.AeItemId.IsSet() {
+		toSerialize["aeItemId"] = o.AeItemId.Get()
+	}
+	if o.BackgroundColor.IsSet() {
+		toSerialize["backgroundColor"] = o.BackgroundColor.Get()
+	}
 	if !IsNil(o.Duration) {
 		toSerialize["duration"] = o.Duration
+	}
+	if o.FrameDuration.IsSet() {
+		toSerialize["frameDuration"] = o.FrameDuration.Get()
 	}
 	if !IsNil(o.FrameRate) {
 		toSerialize["frameRate"] = o.FrameRate
@@ -557,6 +1050,9 @@ func (o AeItem) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Markers) {
 		toSerialize["markers"] = o.Markers
 	}
+	if !IsNil(o.MotionBlur) {
+		toSerialize["motionBlur"] = o.MotionBlur
+	}
 	toSerialize["name"] = o.Name
 	if o.ParentId.IsSet() {
 		toSerialize["parentId"] = o.ParentId.Get()
@@ -564,17 +1060,38 @@ func (o AeItem) ToMap() (map[string]interface{}, error) {
 	if o.Path.IsSet() {
 		toSerialize["path"] = o.Path.Get()
 	}
+	if o.PixelAspectX.IsSet() {
+		toSerialize["pixelAspectX"] = o.PixelAspectX.Get()
+	}
+	if o.PixelAspectY.IsSet() {
+		toSerialize["pixelAspectY"] = o.PixelAspectY.Get()
+	}
+	if o.Renderer.IsSet() {
+		toSerialize["renderer"] = o.Renderer.Get()
+	}
+	if o.ShutterAngle.IsSet() {
+		toSerialize["shutterAngle"] = o.ShutterAngle.Get()
+	}
 	if !IsNil(o.Solid) {
 		toSerialize["solid"] = o.Solid
 	}
 	if o.SolidColor.IsSet() {
 		toSerialize["solidColor"] = o.SolidColor.Get()
 	}
+	if o.TimeScale.IsSet() {
+		toSerialize["timeScale"] = o.TimeScale.Get()
+	}
 	if !IsNil(o.Width) {
 		toSerialize["width"] = o.Width
 	}
 	if !IsNil(o.WithinComposition) {
 		toSerialize["withinComposition"] = o.WithinComposition
+	}
+	if o.WorkAreaEnd.IsSet() {
+		toSerialize["workAreaEnd"] = o.WorkAreaEnd.Get()
+	}
+	if o.WorkAreaStart.IsSet() {
+		toSerialize["workAreaStart"] = o.WorkAreaStart.Get()
 	}
 	return toSerialize, nil
 }

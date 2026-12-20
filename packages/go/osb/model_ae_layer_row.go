@@ -21,6 +21,10 @@ var _ MappedNullable = &AeLayerRow{}
 type AeLayerRow struct {
 	// Whether the layer blends additively.
 	Additive *bool `json:"additive,omitempty"`
+	// Whether this is an adjustment layer.
+	AdjustmentLayer *bool `json:"adjustment_layer,omitempty"`
+	// The After Effects layer id (`Layer.id`).
+	AeLayerId NullableInt64 `json:"ae_layer_id,omitempty"`
 	// Whether the layer's audio is enabled.
 	AudioEnabled *bool `json:"audio_enabled,omitempty"`
 	// The left audio level in decibels.
@@ -29,6 +33,8 @@ type AeLayerRow struct {
 	AudioLevelRight NullableFloat64 `json:"audio_level_right,omitempty"`
 	// Whether the frames are auto-generated.
 	AutoGen *bool `json:"auto_gen,omitempty"`
+	// Whether transformations are collapsed.
+	CollapseTransformations *bool `json:"collapse_transformations,omitempty"`
 	// The layer comment.
 	Comment NullableString `json:"comment,omitempty"`
 	// The composition row id.
@@ -37,16 +43,24 @@ type AeLayerRow struct {
 	DimensionsSeparated *bool `json:"dimensions_separated,omitempty"`
 	// The duration in milliseconds.
 	DurationMs *float64 `json:"duration_ms,omitempty"`
+	// Whether effects are enabled.
+	EffectsEnabled *bool `json:"effects_enabled,omitempty"`
 	// The out point in milliseconds.
 	EndMs *float64 `json:"end_ms,omitempty"`
+	// The frame-blending mode (`frameMix`, `pixelMotion`).
+	FrameBlending NullableString `json:"frame_blending,omitempty"`
 	// The source frame rate.
 	FrameRate NullableFloat64 `json:"frame_rate,omitempty"`
+	// Whether this is a guide layer.
+	GuideLayer *bool `json:"guide_layer,omitempty"`
 	// Whether a transform property has a key at the end.
 	HasKeyAtEnd *bool `json:"has_key_at_end,omitempty"`
 	// Whether a transform property has a key at the start.
 	HasKeyAtStart *bool `json:"has_key_at_start,omitempty"`
 	// The row id (referenced by `AeKeyframeRow.layer_id`).
 	Id *int32 `json:"id,omitempty"`
+	// The layer label color index.
+	Label NullableInt32 `json:"label,omitempty"`
 	// The source bitmap height.
 	LayerBitmapHeight NullableInt32 `json:"layer_bitmap_height,omitempty"`
 	// The source bitmap width.
@@ -61,6 +75,10 @@ type AeLayerRow struct {
 	LayerName *string `json:"layer_name,omitempty"`
 	// The layer type.
 	LayerType *AeLayerType `json:"layer_type,omitempty"`
+	// Whether the layer is locked.
+	Locked *bool `json:"locked,omitempty"`
+	// Whether motion blur is enabled.
+	MotionBlur *bool `json:"motion_blur,omitempty"`
 	// The source name.
 	Name *string `json:"name,omitempty"`
 	// The sprite origin.
@@ -73,12 +91,26 @@ type AeLayerRow struct {
 	ParentName NullableString `json:"parent_name,omitempty"`
 	// The stored asset path.
 	Path NullableString `json:"path,omitempty"`
+	// The layer quality (`best`, `draft`, `wireframe`).
+	Quality NullableString `json:"quality,omitempty"`
+	// The layer sampling (`bilinear`, `bicubic`).
+	Sampling NullableString `json:"sampling,omitempty"`
+	// Whether the layer is shy.
+	Shy *bool `json:"shy,omitempty"`
+	// Whether the layer is soloed.
+	Solo *bool `json:"solo,omitempty"`
+	// The After Effects source item id (`Layer.source.id`).
+	SourceItemId NullableInt64 `json:"source_item_id,omitempty"`
 	// The in point in milliseconds.
 	StartMs *float64 `json:"start_ms,omitempty"`
+	// The layer stretch in percent.
+	Stretch NullableFloat64 `json:"stretch,omitempty"`
 	// Whether the layer is 3D.
 	ThreeD *bool `json:"three_d,omitempty"`
 	// Whether text is 3D per character.
 	ThreeDPerChar *bool `json:"three_d_per_char,omitempty"`
+	// The time remap property as JSON.
+	TimeRemapJson NullableString `json:"time_remap_json,omitempty"`
 	// Whether the layer is visible.
 	Visible *bool `json:"visible,omitempty"`
 	// Whether the layer was 3D (before conversion).
@@ -93,18 +125,26 @@ func NewAeLayerRow() *AeLayerRow {
 	this := AeLayerRow{}
 	var additive bool = false
 	this.Additive = &additive
+	var adjustmentLayer bool = false
+	this.AdjustmentLayer = &adjustmentLayer
 	var audioEnabled bool = false
 	this.AudioEnabled = &audioEnabled
 	var autoGen bool = false
 	this.AutoGen = &autoGen
+	var collapseTransformations bool = false
+	this.CollapseTransformations = &collapseTransformations
 	var compId int32 = 0
 	this.CompId = &compId
 	var dimensionsSeparated bool = false
 	this.DimensionsSeparated = &dimensionsSeparated
 	var durationMs float64 = 0
 	this.DurationMs = &durationMs
+	var effectsEnabled bool = true
+	this.EffectsEnabled = &effectsEnabled
 	var endMs float64 = 0
 	this.EndMs = &endMs
+	var guideLayer bool = false
+	this.GuideLayer = &guideLayer
 	var hasKeyAtEnd bool = false
 	this.HasKeyAtEnd = &hasKeyAtEnd
 	var hasKeyAtStart bool = false
@@ -117,10 +157,18 @@ func NewAeLayerRow() *AeLayerRow {
 	this.LayerName = &layerName
 	var layerType AeLayerType = AELAYERTYPE_IMAGE
 	this.LayerType = &layerType
+	var locked bool = false
+	this.Locked = &locked
+	var motionBlur bool = false
+	this.MotionBlur = &motionBlur
 	var name string = ""
 	this.Name = &name
 	var origin OsbOrigin = OSBORIGIN_CENTRE
 	this.Origin = &origin
+	var shy bool = false
+	this.Shy = &shy
+	var solo bool = false
+	this.Solo = &solo
 	var startMs float64 = 0
 	this.StartMs = &startMs
 	var threeD bool = false
@@ -141,18 +189,26 @@ func NewAeLayerRowWithDefaults() *AeLayerRow {
 	this := AeLayerRow{}
 	var additive bool = false
 	this.Additive = &additive
+	var adjustmentLayer bool = false
+	this.AdjustmentLayer = &adjustmentLayer
 	var audioEnabled bool = false
 	this.AudioEnabled = &audioEnabled
 	var autoGen bool = false
 	this.AutoGen = &autoGen
+	var collapseTransformations bool = false
+	this.CollapseTransformations = &collapseTransformations
 	var compId int32 = 0
 	this.CompId = &compId
 	var dimensionsSeparated bool = false
 	this.DimensionsSeparated = &dimensionsSeparated
 	var durationMs float64 = 0
 	this.DurationMs = &durationMs
+	var effectsEnabled bool = true
+	this.EffectsEnabled = &effectsEnabled
 	var endMs float64 = 0
 	this.EndMs = &endMs
+	var guideLayer bool = false
+	this.GuideLayer = &guideLayer
 	var hasKeyAtEnd bool = false
 	this.HasKeyAtEnd = &hasKeyAtEnd
 	var hasKeyAtStart bool = false
@@ -165,10 +221,18 @@ func NewAeLayerRowWithDefaults() *AeLayerRow {
 	this.LayerName = &layerName
 	var layerType AeLayerType = AELAYERTYPE_IMAGE
 	this.LayerType = &layerType
+	var locked bool = false
+	this.Locked = &locked
+	var motionBlur bool = false
+	this.MotionBlur = &motionBlur
 	var name string = ""
 	this.Name = &name
 	var origin OsbOrigin = OSBORIGIN_CENTRE
 	this.Origin = &origin
+	var shy bool = false
+	this.Shy = &shy
+	var solo bool = false
+	this.Solo = &solo
 	var startMs float64 = 0
 	this.StartMs = &startMs
 	var threeD bool = false
@@ -212,6 +276,81 @@ func (o *AeLayerRow) HasAdditive() bool {
 // SetAdditive gets a reference to the given bool and assigns it to the Additive field.
 func (o *AeLayerRow) SetAdditive(v bool) {
 	o.Additive = &v
+}
+
+// GetAdjustmentLayer returns the AdjustmentLayer field value if set, zero value otherwise.
+func (o *AeLayerRow) GetAdjustmentLayer() bool {
+	if o == nil || IsNil(o.AdjustmentLayer) {
+		var ret bool
+		return ret
+	}
+	return *o.AdjustmentLayer
+}
+
+// GetAdjustmentLayerOk returns a tuple with the AdjustmentLayer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLayerRow) GetAdjustmentLayerOk() (*bool, bool) {
+	if o == nil || IsNil(o.AdjustmentLayer) {
+		return nil, false
+	}
+	return o.AdjustmentLayer, true
+}
+
+// HasAdjustmentLayer returns a boolean if a field has been set.
+func (o *AeLayerRow) HasAdjustmentLayer() bool {
+	if o != nil && !IsNil(o.AdjustmentLayer) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdjustmentLayer gets a reference to the given bool and assigns it to the AdjustmentLayer field.
+func (o *AeLayerRow) SetAdjustmentLayer(v bool) {
+	o.AdjustmentLayer = &v
+}
+
+// GetAeLayerId returns the AeLayerId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetAeLayerId() int64 {
+	if o == nil || IsNil(o.AeLayerId.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.AeLayerId.Get()
+}
+
+// GetAeLayerIdOk returns a tuple with the AeLayerId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetAeLayerIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AeLayerId.Get(), o.AeLayerId.IsSet()
+}
+
+// HasAeLayerId returns a boolean if a field has been set.
+func (o *AeLayerRow) HasAeLayerId() bool {
+	if o != nil && o.AeLayerId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAeLayerId gets a reference to the given NullableInt64 and assigns it to the AeLayerId field.
+func (o *AeLayerRow) SetAeLayerId(v int64) {
+	o.AeLayerId.Set(&v)
+}
+
+// SetAeLayerIdNil sets the value for AeLayerId to be an explicit nil
+func (o *AeLayerRow) SetAeLayerIdNil() {
+	o.AeLayerId.Set(nil)
+}
+
+// UnsetAeLayerId ensures that no value is present for AeLayerId, not even an explicit nil
+func (o *AeLayerRow) UnsetAeLayerId() {
+	o.AeLayerId.Unset()
 }
 
 // GetAudioEnabled returns the AudioEnabled field value if set, zero value otherwise.
@@ -364,6 +503,38 @@ func (o *AeLayerRow) SetAutoGen(v bool) {
 	o.AutoGen = &v
 }
 
+// GetCollapseTransformations returns the CollapseTransformations field value if set, zero value otherwise.
+func (o *AeLayerRow) GetCollapseTransformations() bool {
+	if o == nil || IsNil(o.CollapseTransformations) {
+		var ret bool
+		return ret
+	}
+	return *o.CollapseTransformations
+}
+
+// GetCollapseTransformationsOk returns a tuple with the CollapseTransformations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLayerRow) GetCollapseTransformationsOk() (*bool, bool) {
+	if o == nil || IsNil(o.CollapseTransformations) {
+		return nil, false
+	}
+	return o.CollapseTransformations, true
+}
+
+// HasCollapseTransformations returns a boolean if a field has been set.
+func (o *AeLayerRow) HasCollapseTransformations() bool {
+	if o != nil && !IsNil(o.CollapseTransformations) {
+		return true
+	}
+
+	return false
+}
+
+// SetCollapseTransformations gets a reference to the given bool and assigns it to the CollapseTransformations field.
+func (o *AeLayerRow) SetCollapseTransformations(v bool) {
+	o.CollapseTransformations = &v
+}
+
 // GetComment returns the Comment field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeLayerRow) GetComment() string {
 	if o == nil || IsNil(o.Comment.Get()) {
@@ -503,6 +674,38 @@ func (o *AeLayerRow) SetDurationMs(v float64) {
 	o.DurationMs = &v
 }
 
+// GetEffectsEnabled returns the EffectsEnabled field value if set, zero value otherwise.
+func (o *AeLayerRow) GetEffectsEnabled() bool {
+	if o == nil || IsNil(o.EffectsEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.EffectsEnabled
+}
+
+// GetEffectsEnabledOk returns a tuple with the EffectsEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLayerRow) GetEffectsEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.EffectsEnabled) {
+		return nil, false
+	}
+	return o.EffectsEnabled, true
+}
+
+// HasEffectsEnabled returns a boolean if a field has been set.
+func (o *AeLayerRow) HasEffectsEnabled() bool {
+	if o != nil && !IsNil(o.EffectsEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffectsEnabled gets a reference to the given bool and assigns it to the EffectsEnabled field.
+func (o *AeLayerRow) SetEffectsEnabled(v bool) {
+	o.EffectsEnabled = &v
+}
+
 // GetEndMs returns the EndMs field value if set, zero value otherwise.
 func (o *AeLayerRow) GetEndMs() float64 {
 	if o == nil || IsNil(o.EndMs) {
@@ -533,6 +736,49 @@ func (o *AeLayerRow) HasEndMs() bool {
 // SetEndMs gets a reference to the given float64 and assigns it to the EndMs field.
 func (o *AeLayerRow) SetEndMs(v float64) {
 	o.EndMs = &v
+}
+
+// GetFrameBlending returns the FrameBlending field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetFrameBlending() string {
+	if o == nil || IsNil(o.FrameBlending.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FrameBlending.Get()
+}
+
+// GetFrameBlendingOk returns a tuple with the FrameBlending field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetFrameBlendingOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FrameBlending.Get(), o.FrameBlending.IsSet()
+}
+
+// HasFrameBlending returns a boolean if a field has been set.
+func (o *AeLayerRow) HasFrameBlending() bool {
+	if o != nil && o.FrameBlending.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFrameBlending gets a reference to the given NullableString and assigns it to the FrameBlending field.
+func (o *AeLayerRow) SetFrameBlending(v string) {
+	o.FrameBlending.Set(&v)
+}
+
+// SetFrameBlendingNil sets the value for FrameBlending to be an explicit nil
+func (o *AeLayerRow) SetFrameBlendingNil() {
+	o.FrameBlending.Set(nil)
+}
+
+// UnsetFrameBlending ensures that no value is present for FrameBlending, not even an explicit nil
+func (o *AeLayerRow) UnsetFrameBlending() {
+	o.FrameBlending.Unset()
 }
 
 // GetFrameRate returns the FrameRate field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -576,6 +822,38 @@ func (o *AeLayerRow) SetFrameRateNil() {
 // UnsetFrameRate ensures that no value is present for FrameRate, not even an explicit nil
 func (o *AeLayerRow) UnsetFrameRate() {
 	o.FrameRate.Unset()
+}
+
+// GetGuideLayer returns the GuideLayer field value if set, zero value otherwise.
+func (o *AeLayerRow) GetGuideLayer() bool {
+	if o == nil || IsNil(o.GuideLayer) {
+		var ret bool
+		return ret
+	}
+	return *o.GuideLayer
+}
+
+// GetGuideLayerOk returns a tuple with the GuideLayer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLayerRow) GetGuideLayerOk() (*bool, bool) {
+	if o == nil || IsNil(o.GuideLayer) {
+		return nil, false
+	}
+	return o.GuideLayer, true
+}
+
+// HasGuideLayer returns a boolean if a field has been set.
+func (o *AeLayerRow) HasGuideLayer() bool {
+	if o != nil && !IsNil(o.GuideLayer) {
+		return true
+	}
+
+	return false
+}
+
+// SetGuideLayer gets a reference to the given bool and assigns it to the GuideLayer field.
+func (o *AeLayerRow) SetGuideLayer(v bool) {
+	o.GuideLayer = &v
 }
 
 // GetHasKeyAtEnd returns the HasKeyAtEnd field value if set, zero value otherwise.
@@ -672,6 +950,49 @@ func (o *AeLayerRow) HasId() bool {
 // SetId gets a reference to the given int32 and assigns it to the Id field.
 func (o *AeLayerRow) SetId(v int32) {
 	o.Id = &v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetLabel() int32 {
+	if o == nil || IsNil(o.Label.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetLabelOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *AeLayerRow) HasLabel() bool {
+	if o != nil && o.Label.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given NullableInt32 and assigns it to the Label field.
+func (o *AeLayerRow) SetLabel(v int32) {
+	o.Label.Set(&v)
+}
+
+// SetLabelNil sets the value for Label to be an explicit nil
+func (o *AeLayerRow) SetLabelNil() {
+	o.Label.Set(nil)
+}
+
+// UnsetLabel ensures that no value is present for Label, not even an explicit nil
+func (o *AeLayerRow) UnsetLabel() {
+	o.Label.Unset()
 }
 
 // GetLayerBitmapHeight returns the LayerBitmapHeight field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -942,6 +1263,70 @@ func (o *AeLayerRow) SetLayerType(v AeLayerType) {
 	o.LayerType = &v
 }
 
+// GetLocked returns the Locked field value if set, zero value otherwise.
+func (o *AeLayerRow) GetLocked() bool {
+	if o == nil || IsNil(o.Locked) {
+		var ret bool
+		return ret
+	}
+	return *o.Locked
+}
+
+// GetLockedOk returns a tuple with the Locked field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLayerRow) GetLockedOk() (*bool, bool) {
+	if o == nil || IsNil(o.Locked) {
+		return nil, false
+	}
+	return o.Locked, true
+}
+
+// HasLocked returns a boolean if a field has been set.
+func (o *AeLayerRow) HasLocked() bool {
+	if o != nil && !IsNil(o.Locked) {
+		return true
+	}
+
+	return false
+}
+
+// SetLocked gets a reference to the given bool and assigns it to the Locked field.
+func (o *AeLayerRow) SetLocked(v bool) {
+	o.Locked = &v
+}
+
+// GetMotionBlur returns the MotionBlur field value if set, zero value otherwise.
+func (o *AeLayerRow) GetMotionBlur() bool {
+	if o == nil || IsNil(o.MotionBlur) {
+		var ret bool
+		return ret
+	}
+	return *o.MotionBlur
+}
+
+// GetMotionBlurOk returns a tuple with the MotionBlur field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLayerRow) GetMotionBlurOk() (*bool, bool) {
+	if o == nil || IsNil(o.MotionBlur) {
+		return nil, false
+	}
+	return o.MotionBlur, true
+}
+
+// HasMotionBlur returns a boolean if a field has been set.
+func (o *AeLayerRow) HasMotionBlur() bool {
+	if o != nil && !IsNil(o.MotionBlur) {
+		return true
+	}
+
+	return false
+}
+
+// SetMotionBlur gets a reference to the given bool and assigns it to the MotionBlur field.
+func (o *AeLayerRow) SetMotionBlur(v bool) {
+	o.MotionBlur = &v
+}
+
 // GetName returns the Name field value if set, zero value otherwise.
 func (o *AeLayerRow) GetName() string {
 	if o == nil || IsNil(o.Name) {
@@ -1178,6 +1563,199 @@ func (o *AeLayerRow) UnsetPath() {
 	o.Path.Unset()
 }
 
+// GetQuality returns the Quality field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetQuality() string {
+	if o == nil || IsNil(o.Quality.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Quality.Get()
+}
+
+// GetQualityOk returns a tuple with the Quality field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetQualityOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Quality.Get(), o.Quality.IsSet()
+}
+
+// HasQuality returns a boolean if a field has been set.
+func (o *AeLayerRow) HasQuality() bool {
+	if o != nil && o.Quality.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetQuality gets a reference to the given NullableString and assigns it to the Quality field.
+func (o *AeLayerRow) SetQuality(v string) {
+	o.Quality.Set(&v)
+}
+
+// SetQualityNil sets the value for Quality to be an explicit nil
+func (o *AeLayerRow) SetQualityNil() {
+	o.Quality.Set(nil)
+}
+
+// UnsetQuality ensures that no value is present for Quality, not even an explicit nil
+func (o *AeLayerRow) UnsetQuality() {
+	o.Quality.Unset()
+}
+
+// GetSampling returns the Sampling field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetSampling() string {
+	if o == nil || IsNil(o.Sampling.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Sampling.Get()
+}
+
+// GetSamplingOk returns a tuple with the Sampling field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetSamplingOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Sampling.Get(), o.Sampling.IsSet()
+}
+
+// HasSampling returns a boolean if a field has been set.
+func (o *AeLayerRow) HasSampling() bool {
+	if o != nil && o.Sampling.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSampling gets a reference to the given NullableString and assigns it to the Sampling field.
+func (o *AeLayerRow) SetSampling(v string) {
+	o.Sampling.Set(&v)
+}
+
+// SetSamplingNil sets the value for Sampling to be an explicit nil
+func (o *AeLayerRow) SetSamplingNil() {
+	o.Sampling.Set(nil)
+}
+
+// UnsetSampling ensures that no value is present for Sampling, not even an explicit nil
+func (o *AeLayerRow) UnsetSampling() {
+	o.Sampling.Unset()
+}
+
+// GetShy returns the Shy field value if set, zero value otherwise.
+func (o *AeLayerRow) GetShy() bool {
+	if o == nil || IsNil(o.Shy) {
+		var ret bool
+		return ret
+	}
+	return *o.Shy
+}
+
+// GetShyOk returns a tuple with the Shy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLayerRow) GetShyOk() (*bool, bool) {
+	if o == nil || IsNil(o.Shy) {
+		return nil, false
+	}
+	return o.Shy, true
+}
+
+// HasShy returns a boolean if a field has been set.
+func (o *AeLayerRow) HasShy() bool {
+	if o != nil && !IsNil(o.Shy) {
+		return true
+	}
+
+	return false
+}
+
+// SetShy gets a reference to the given bool and assigns it to the Shy field.
+func (o *AeLayerRow) SetShy(v bool) {
+	o.Shy = &v
+}
+
+// GetSolo returns the Solo field value if set, zero value otherwise.
+func (o *AeLayerRow) GetSolo() bool {
+	if o == nil || IsNil(o.Solo) {
+		var ret bool
+		return ret
+	}
+	return *o.Solo
+}
+
+// GetSoloOk returns a tuple with the Solo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLayerRow) GetSoloOk() (*bool, bool) {
+	if o == nil || IsNil(o.Solo) {
+		return nil, false
+	}
+	return o.Solo, true
+}
+
+// HasSolo returns a boolean if a field has been set.
+func (o *AeLayerRow) HasSolo() bool {
+	if o != nil && !IsNil(o.Solo) {
+		return true
+	}
+
+	return false
+}
+
+// SetSolo gets a reference to the given bool and assigns it to the Solo field.
+func (o *AeLayerRow) SetSolo(v bool) {
+	o.Solo = &v
+}
+
+// GetSourceItemId returns the SourceItemId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetSourceItemId() int64 {
+	if o == nil || IsNil(o.SourceItemId.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.SourceItemId.Get()
+}
+
+// GetSourceItemIdOk returns a tuple with the SourceItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetSourceItemIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SourceItemId.Get(), o.SourceItemId.IsSet()
+}
+
+// HasSourceItemId returns a boolean if a field has been set.
+func (o *AeLayerRow) HasSourceItemId() bool {
+	if o != nil && o.SourceItemId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceItemId gets a reference to the given NullableInt64 and assigns it to the SourceItemId field.
+func (o *AeLayerRow) SetSourceItemId(v int64) {
+	o.SourceItemId.Set(&v)
+}
+
+// SetSourceItemIdNil sets the value for SourceItemId to be an explicit nil
+func (o *AeLayerRow) SetSourceItemIdNil() {
+	o.SourceItemId.Set(nil)
+}
+
+// UnsetSourceItemId ensures that no value is present for SourceItemId, not even an explicit nil
+func (o *AeLayerRow) UnsetSourceItemId() {
+	o.SourceItemId.Unset()
+}
+
 // GetStartMs returns the StartMs field value if set, zero value otherwise.
 func (o *AeLayerRow) GetStartMs() float64 {
 	if o == nil || IsNil(o.StartMs) {
@@ -1208,6 +1786,49 @@ func (o *AeLayerRow) HasStartMs() bool {
 // SetStartMs gets a reference to the given float64 and assigns it to the StartMs field.
 func (o *AeLayerRow) SetStartMs(v float64) {
 	o.StartMs = &v
+}
+
+// GetStretch returns the Stretch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetStretch() float64 {
+	if o == nil || IsNil(o.Stretch.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.Stretch.Get()
+}
+
+// GetStretchOk returns a tuple with the Stretch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetStretchOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Stretch.Get(), o.Stretch.IsSet()
+}
+
+// HasStretch returns a boolean if a field has been set.
+func (o *AeLayerRow) HasStretch() bool {
+	if o != nil && o.Stretch.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStretch gets a reference to the given NullableFloat64 and assigns it to the Stretch field.
+func (o *AeLayerRow) SetStretch(v float64) {
+	o.Stretch.Set(&v)
+}
+
+// SetStretchNil sets the value for Stretch to be an explicit nil
+func (o *AeLayerRow) SetStretchNil() {
+	o.Stretch.Set(nil)
+}
+
+// UnsetStretch ensures that no value is present for Stretch, not even an explicit nil
+func (o *AeLayerRow) UnsetStretch() {
+	o.Stretch.Unset()
 }
 
 // GetThreeD returns the ThreeD field value if set, zero value otherwise.
@@ -1272,6 +1893,49 @@ func (o *AeLayerRow) HasThreeDPerChar() bool {
 // SetThreeDPerChar gets a reference to the given bool and assigns it to the ThreeDPerChar field.
 func (o *AeLayerRow) SetThreeDPerChar(v bool) {
 	o.ThreeDPerChar = &v
+}
+
+// GetTimeRemapJson returns the TimeRemapJson field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayerRow) GetTimeRemapJson() string {
+	if o == nil || IsNil(o.TimeRemapJson.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.TimeRemapJson.Get()
+}
+
+// GetTimeRemapJsonOk returns a tuple with the TimeRemapJson field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayerRow) GetTimeRemapJsonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TimeRemapJson.Get(), o.TimeRemapJson.IsSet()
+}
+
+// HasTimeRemapJson returns a boolean if a field has been set.
+func (o *AeLayerRow) HasTimeRemapJson() bool {
+	if o != nil && o.TimeRemapJson.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeRemapJson gets a reference to the given NullableString and assigns it to the TimeRemapJson field.
+func (o *AeLayerRow) SetTimeRemapJson(v string) {
+	o.TimeRemapJson.Set(&v)
+}
+
+// SetTimeRemapJsonNil sets the value for TimeRemapJson to be an explicit nil
+func (o *AeLayerRow) SetTimeRemapJsonNil() {
+	o.TimeRemapJson.Set(nil)
+}
+
+// UnsetTimeRemapJson ensures that no value is present for TimeRemapJson, not even an explicit nil
+func (o *AeLayerRow) UnsetTimeRemapJson() {
+	o.TimeRemapJson.Unset()
 }
 
 // GetVisible returns the Visible field value if set, zero value otherwise.
@@ -1351,6 +2015,12 @@ func (o AeLayerRow) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Additive) {
 		toSerialize["additive"] = o.Additive
 	}
+	if !IsNil(o.AdjustmentLayer) {
+		toSerialize["adjustment_layer"] = o.AdjustmentLayer
+	}
+	if o.AeLayerId.IsSet() {
+		toSerialize["ae_layer_id"] = o.AeLayerId.Get()
+	}
 	if !IsNil(o.AudioEnabled) {
 		toSerialize["audio_enabled"] = o.AudioEnabled
 	}
@@ -1362,6 +2032,9 @@ func (o AeLayerRow) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AutoGen) {
 		toSerialize["auto_gen"] = o.AutoGen
+	}
+	if !IsNil(o.CollapseTransformations) {
+		toSerialize["collapse_transformations"] = o.CollapseTransformations
 	}
 	if o.Comment.IsSet() {
 		toSerialize["comment"] = o.Comment.Get()
@@ -1375,11 +2048,20 @@ func (o AeLayerRow) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DurationMs) {
 		toSerialize["duration_ms"] = o.DurationMs
 	}
+	if !IsNil(o.EffectsEnabled) {
+		toSerialize["effects_enabled"] = o.EffectsEnabled
+	}
 	if !IsNil(o.EndMs) {
 		toSerialize["end_ms"] = o.EndMs
 	}
+	if o.FrameBlending.IsSet() {
+		toSerialize["frame_blending"] = o.FrameBlending.Get()
+	}
 	if o.FrameRate.IsSet() {
 		toSerialize["frame_rate"] = o.FrameRate.Get()
+	}
+	if !IsNil(o.GuideLayer) {
+		toSerialize["guide_layer"] = o.GuideLayer
 	}
 	if !IsNil(o.HasKeyAtEnd) {
 		toSerialize["has_key_at_end"] = o.HasKeyAtEnd
@@ -1389,6 +2071,9 @@ func (o AeLayerRow) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if o.Label.IsSet() {
+		toSerialize["label"] = o.Label.Get()
 	}
 	if o.LayerBitmapHeight.IsSet() {
 		toSerialize["layer_bitmap_height"] = o.LayerBitmapHeight.Get()
@@ -1411,6 +2096,12 @@ func (o AeLayerRow) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LayerType) {
 		toSerialize["layer_type"] = o.LayerType
 	}
+	if !IsNil(o.Locked) {
+		toSerialize["locked"] = o.Locked
+	}
+	if !IsNil(o.MotionBlur) {
+		toSerialize["motion_blur"] = o.MotionBlur
+	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
@@ -1429,14 +2120,35 @@ func (o AeLayerRow) ToMap() (map[string]interface{}, error) {
 	if o.Path.IsSet() {
 		toSerialize["path"] = o.Path.Get()
 	}
+	if o.Quality.IsSet() {
+		toSerialize["quality"] = o.Quality.Get()
+	}
+	if o.Sampling.IsSet() {
+		toSerialize["sampling"] = o.Sampling.Get()
+	}
+	if !IsNil(o.Shy) {
+		toSerialize["shy"] = o.Shy
+	}
+	if !IsNil(o.Solo) {
+		toSerialize["solo"] = o.Solo
+	}
+	if o.SourceItemId.IsSet() {
+		toSerialize["source_item_id"] = o.SourceItemId.Get()
+	}
 	if !IsNil(o.StartMs) {
 		toSerialize["start_ms"] = o.StartMs
+	}
+	if o.Stretch.IsSet() {
+		toSerialize["stretch"] = o.Stretch.Get()
 	}
 	if !IsNil(o.ThreeD) {
 		toSerialize["three_d"] = o.ThreeD
 	}
 	if !IsNil(o.ThreeDPerChar) {
 		toSerialize["three_d_per_char"] = o.ThreeDPerChar
+	}
+	if o.TimeRemapJson.IsSet() {
+		toSerialize["time_remap_json"] = o.TimeRemapJson.Get()
 	}
 	if !IsNil(o.Visible) {
 		toSerialize["visible"] = o.Visible

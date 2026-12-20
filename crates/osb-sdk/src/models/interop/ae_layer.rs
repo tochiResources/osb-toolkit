@@ -17,6 +17,17 @@ pub struct AeLayer {
     /// Whether the layer blends additively.
     #[serde(rename = "additive", skip_serializing_if = "Option::is_none")]
     pub additive: Option<bool>,
+    /// Whether this is an adjustment layer.
+    #[serde(rename = "adjustment", skip_serializing_if = "Option::is_none")]
+    pub adjustment: Option<bool>,
+    /// The After Effects layer id (`Layer.id`), when known.
+    #[serde(
+        rename = "aeLayerId",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ae_layer_id: Option<Option<i64>>,
     /// Whether the layer's audio is enabled.
     #[serde(rename = "audioEnabled", skip_serializing_if = "Option::is_none")]
     pub audio_enabled: Option<bool>,
@@ -42,9 +53,23 @@ pub struct AeLayer {
     /// The normalized After Effects blending mode (`Normal`, `Add`, ...).
     #[serde(rename = "blendingMode", skip_serializing_if = "Option::is_none")]
     pub blending_mode: Option<String>,
+    /// Camera properties, for camera layers.
+    #[serde(
+        rename = "camera",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub camera: Option<Option<Box<models::AeCamera>>>,
     /// The animatable property axes.
     #[serde(rename = "channels", skip_serializing_if = "Option::is_none")]
     pub channels: Option<Vec<models::AeChannel>>,
+    /// Whether transformations are collapsed.
+    #[serde(
+        rename = "collapseTransformations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub collapse_transformations: Option<bool>,
     /// The layer comment, when set.
     #[serde(
         rename = "comment",
@@ -56,9 +81,23 @@ pub struct AeLayer {
     /// Supported effects on this layer.
     #[serde(rename = "effects", skip_serializing_if = "Option::is_none")]
     pub effects: Option<Vec<models::AeEffect>>,
+    /// Whether effects are enabled.
+    #[serde(rename = "effectsEnabled", skip_serializing_if = "Option::is_none")]
+    pub effects_enabled: Option<bool>,
     /// The composition out point in milliseconds.
     #[serde(rename = "endTime")]
     pub end_time: f64,
+    /// Property expressions on this layer.
+    #[serde(rename = "expressions", skip_serializing_if = "Option::is_none")]
+    pub expressions: Option<Vec<models::AeExpression>>,
+    /// The frame-blending mode (`frameMix`, `pixelMotion`).
+    #[serde(
+        rename = "frameBlending",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub frame_blending: Option<Option<String>>,
     /// The source frame rate, for sequences.
     #[serde(
         rename = "frameRate",
@@ -67,6 +106,9 @@ pub struct AeLayer {
         skip_serializing_if = "Option::is_none"
     )]
     pub frame_rate: Option<Option<f64>>,
+    /// Whether this is a guide layer.
+    #[serde(rename = "guide", skip_serializing_if = "Option::is_none")]
+    pub guide: Option<bool>,
     /// The layer id (unique within the project).
     #[serde(rename = "id")]
     pub id: i32,
@@ -76,6 +118,14 @@ pub struct AeLayer {
     /// The 1-based layer index in its composition.
     #[serde(rename = "index")]
     pub index: i32,
+    /// The layer label color index.
+    #[serde(
+        rename = "label",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub label: Option<Option<i32>>,
     /// AeToOsb's `group;<name>;` marker comment, when present.
     #[serde(
         rename = "layerGroup",
@@ -87,9 +137,34 @@ pub struct AeLayer {
     /// The layer type.
     #[serde(rename = "layerType")]
     pub layer_type: models::AeLayerType,
+    /// Light properties, for light layers.
+    #[serde(
+        rename = "light",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub light: Option<Option<Box<models::AeLight>>>,
+    /// Whether the layer is locked.
+    #[serde(rename = "locked", skip_serializing_if = "Option::is_none")]
+    pub locked: Option<bool>,
     /// The layer markers.
     #[serde(rename = "markers", skip_serializing_if = "Option::is_none")]
     pub markers: Option<Vec<models::AeMarker>>,
+    /// Layer masks.
+    #[serde(rename = "masks", skip_serializing_if = "Option::is_none")]
+    pub masks: Option<Vec<models::AeMask>>,
+    /// The track matte, when present.
+    #[serde(
+        rename = "matte",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub matte: Option<Option<Box<models::AeTrackMatte>>>,
+    /// Whether motion blur is enabled.
+    #[serde(rename = "motionBlur", skip_serializing_if = "Option::is_none")]
+    pub motion_blur: Option<bool>,
     /// The layer name.
     #[serde(rename = "name")]
     pub name: String,
@@ -120,9 +195,28 @@ pub struct AeLayer {
         skip_serializing_if = "Option::is_none"
     )]
     pub path: Option<Option<String>>,
+    /// The render quality (`best`, `draft`, `wireframe`).
+    #[serde(
+        rename = "quality",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub quality: Option<Option<String>>,
+    /// The sampling mode (`bilinear`, `bicubic`).
+    #[serde(
+        rename = "sampling",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sampling: Option<Option<String>>,
     /// Shape layer geometries.
     #[serde(rename = "shapes", skip_serializing_if = "Option::is_none")]
     pub shapes: Option<Vec<models::AeShape>>,
+    /// Whether the layer is shy.
+    #[serde(rename = "shy", skip_serializing_if = "Option::is_none")]
+    pub shy: Option<bool>,
     /// Solid layer details.
     #[serde(
         rename = "solid",
@@ -131,6 +225,17 @@ pub struct AeLayer {
         skip_serializing_if = "Option::is_none"
     )]
     pub solid: Option<Option<Box<models::AeSolid>>>,
+    /// Whether the layer is soloed.
+    #[serde(rename = "solo", skip_serializing_if = "Option::is_none")]
+    pub solo: Option<bool>,
+    /// The After Effects source item id, when known.
+    #[serde(
+        rename = "sourceAeItemId",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_ae_item_id: Option<Option<i64>>,
     /// The source item id, when the layer draws one.
     #[serde(
         rename = "sourceId",
@@ -142,6 +247,14 @@ pub struct AeLayer {
     /// The composition in point in milliseconds.
     #[serde(rename = "startTime")]
     pub start_time: f64,
+    /// The layer stretch in percent (100 = normal, negative = reversed).
+    #[serde(
+        rename = "stretch",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stretch: Option<Option<f64>>,
     /// Text layer details.
     #[serde(
         rename = "text",
@@ -153,6 +266,14 @@ pub struct AeLayer {
     /// Whether the layer is a 3D layer.
     #[serde(rename = "threeD", skip_serializing_if = "Option::is_none")]
     pub three_d: Option<bool>,
+    /// The time remap property, when present.
+    #[serde(
+        rename = "timeRemap",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_remap: Option<Option<serde_json::Value>>,
     /// Whether the layer is visible (video enabled).
     #[serde(rename = "visible", skip_serializing_if = "Option::is_none")]
     pub visible: Option<bool>,
@@ -170,33 +291,54 @@ impl AeLayer {
     ) -> AeLayer {
         AeLayer {
             additive: None,
+            adjustment: None,
+            ae_layer_id: None,
             audio_enabled: None,
             audio_level_left: None,
             audio_level_right: None,
             auto_gen: None,
             blending_mode: None,
+            camera: None,
             channels: None,
+            collapse_transformations: None,
             comment: None,
             effects: None,
+            effects_enabled: None,
             end_time,
+            expressions: None,
+            frame_blending: None,
             frame_rate: None,
+            guide: None,
             id,
             ignore: None,
             index,
+            label: None,
             layer_group: None,
             layer_type,
+            light: None,
+            locked: None,
             markers: None,
+            masks: None,
+            matte: None,
+            motion_blur: None,
             name,
             origin: None,
             osb_layer: None,
             parent_id: None,
             path: None,
+            quality: None,
+            sampling: None,
             shapes: None,
+            shy: None,
             solid: None,
+            solo: None,
+            source_ae_item_id: None,
             source_id: None,
             start_time,
+            stretch: None,
             text: None,
             three_d: None,
+            time_remap: None,
             visible: None,
         }
     }

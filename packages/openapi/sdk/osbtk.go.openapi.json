@@ -323,6 +323,198 @@
         },
         "type": "object"
       },
+      "AeCamera": {
+        "description": "A normalized camera layer's properties.",
+        "properties": {
+          "aperture": {
+            "default": null,
+            "description": "The aperture in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Aperture"
+          },
+          "autoFocus": {
+            "default": false,
+            "description": "Whether the camera auto-focuses.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "AutoFocus"
+          },
+          "blurLevel": {
+            "default": null,
+            "description": "The depth-of-field blur level in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "BlurLevel"
+          },
+          "depthOfField": {
+            "default": false,
+            "description": "Whether depth of field is enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "DepthOfField"
+          },
+          "focusDistance": {
+            "default": null,
+            "description": "The focus distance in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FocusDistance"
+          },
+          "orientation": {
+            "description": "The orientation `[x, y, z]` in degrees.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Orientation"
+          },
+          "pointOfInterest": {
+            "description": "The point of interest `[x, y, z]`.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "PointOfInterest"
+          },
+          "position": {
+            "description": "The position `[x, y, z]`.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Position"
+          },
+          "properties": {
+            "description": "Any remaining properties.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Properties"
+          },
+          "zoom": {
+            "default": null,
+            "description": "The zoom in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Zoom"
+          }
+        },
+        "type": "object"
+      },
+      "AeCameraRow": {
+        "description": "A `cameras` row of a live After Effects extraction.",
+        "properties": {
+          "aperture": {
+            "default": null,
+            "description": "The aperture in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Aperture"
+          },
+          "auto_focus": {
+            "default": false,
+            "description": "Whether the camera auto-focuses.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Auto_focus"
+          },
+          "blur_level": {
+            "default": null,
+            "description": "The depth-of-field blur level in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Blur_level"
+          },
+          "depth_of_field": {
+            "default": false,
+            "description": "Whether depth of field is enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Depth_of_field"
+          },
+          "focus_distance": {
+            "default": null,
+            "description": "The focus distance in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Focus_distance"
+          },
+          "layer_id": {
+            "default": 0,
+            "description": "The layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Layer_id"
+          },
+          "orientation": {
+            "default": null,
+            "description": "The orientation (`[x, y, z]` degrees) as JSON.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Orientation"
+          },
+          "point_of_interest": {
+            "default": null,
+            "description": "The point of interest (`[x, y, z]`) as JSON.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Point_of_interest"
+          },
+          "position": {
+            "default": null,
+            "description": "The position (`[x, y, z]`) as JSON.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Position"
+          },
+          "properties_json": {
+            "default": null,
+            "description": "Any remaining camera properties as JSON.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Properties_json"
+          },
+          "zoom": {
+            "default": null,
+            "description": "The camera zoom in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Zoom"
+          }
+        },
+        "type": "object"
+      },
       "AeChannel": {
         "description": "An animatable layer property axis (`position`/`x`, `opacity`, `fillColor`, ...).",
         "properties": {
@@ -354,6 +546,15 @@
       "AeCompositionRow": {
         "description": "A `compositions` row of a live After Effects extraction.",
         "properties": {
+          "background_color": {
+            "default": null,
+            "description": "The background color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Background_color"
+          },
           "comp_id": {
             "default": 0,
             "description": "The After Effects item id.",
@@ -374,6 +575,17 @@
             "format": "double",
             "type": "number",
             "x-osbtk-sdk-name": "End_ms"
+          },
+          "frame_duration": {
+            "default": null,
+            "description": "The frame duration in time-base units.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Frame_duration"
           },
           "frame_duration_ms": {
             "default": 0,
@@ -411,6 +623,12 @@
             "type": "integer",
             "x-osbtk-sdk-name": "Id"
           },
+          "motion_blur": {
+            "default": false,
+            "description": "Whether composition motion blur is enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Motion_blur"
+          },
           "name": {
             "default": "",
             "description": "The composition name.",
@@ -428,11 +646,50 @@
             ],
             "x-osbtk-sdk-name": "Parent_layer_id"
           },
+          "pixel_aspect_x": {
+            "default": null,
+            "description": "The pixel aspect x component.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Pixel_aspect_x"
+          },
+          "pixel_aspect_y": {
+            "default": null,
+            "description": "The pixel aspect y component.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Pixel_aspect_y"
+          },
           "project": {
             "default": "",
             "description": "The project name.",
             "type": "string",
             "x-osbtk-sdk-name": "Project"
+          },
+          "renderer": {
+            "default": null,
+            "description": "The renderer name.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Renderer"
+          },
+          "shutter_angle": {
+            "default": null,
+            "description": "The shutter angle in degrees.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Shutter_angle"
           },
           "start_ms": {
             "default": 0,
@@ -440,6 +697,17 @@
             "format": "double",
             "type": "number",
             "x-osbtk-sdk-name": "Start_ms"
+          },
+          "time_scale": {
+            "default": null,
+            "description": "The composition time scale (units per second).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Time_scale"
           },
           "width": {
             "default": 0,
@@ -454,6 +722,104 @@
             "description": "Whether the composition is nested inside another composition.",
             "type": "boolean",
             "x-osbtk-sdk-name": "Within_composition"
+          },
+          "work_area_end_ms": {
+            "default": null,
+            "description": "The work-area end in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Work_area_end_ms"
+          },
+          "work_area_start_ms": {
+            "default": null,
+            "description": "The work-area start in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Work_area_start_ms"
+          }
+        },
+        "type": "object"
+      },
+      "AeCurvePoint": {
+        "description": "One point of a curves LUT.",
+        "properties": {
+          "x": {
+            "default": 0,
+            "description": "The input value (0-255).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "X"
+          },
+          "y": {
+            "default": 0,
+            "description": "The output value (0-255).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Y"
+          }
+        },
+        "type": "object"
+      },
+      "AeCurves": {
+        "description": "A Curves effect's arbitrary data.",
+        "properties": {
+          "curves": {
+            "default": [],
+            "description": "The RGB, Red, Green, Blue and Alpha curves as `(input, output)` points.",
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/AeCurvePoint"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Curves"
+          }
+        },
+        "type": "object"
+      },
+      "AeDiagnostic": {
+        "description": "One diagnostic from optional static enrichment or row normalization.",
+        "properties": {
+          "aeLayerId": {
+            "default": null,
+            "description": "The After Effects layer id, when applicable.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "AeLayerId"
+          },
+          "compId": {
+            "default": null,
+            "description": "The After Effects composition item id, when applicable.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "CompId"
+          },
+          "kind": {
+            "default": "",
+            "description": "A stable short category (`stale-static-source`, `merged-layer-metadata`, ...).",
+            "type": "string",
+            "x-osbtk-sdk-name": "Kind"
+          },
+          "message": {
+            "default": "",
+            "description": "A human-readable detail.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Message"
           }
         },
         "type": "object"
@@ -593,6 +959,63 @@
       "AeEffect": {
         "description": "A supported After Effects effect on a layer.",
         "properties": {
+          "arbitrary": {
+            "description": "The effect's arbitrary data as JSON.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Arbitrary"
+          },
+          "category": {
+            "default": null,
+            "description": "The effect category.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Category"
+          },
+          "curves": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeCurves",
+                "description": "Decoded Curves arbitrary data, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Decoded Curves arbitrary data, when present.",
+            "x-osbtk-sdk-name": "Curves"
+          },
+          "defaults": {
+            "description": "The parameter default values.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Defaults"
+          },
+          "definitionSource": {
+            "default": null,
+            "description": "Where the parameter definitions come from (`instance`, `project`, `otherInstance`, `missing`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "DefinitionSource"
+          },
+          "displayName": {
+            "default": null,
+            "description": "The effect display name.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "DisplayName"
+          },
           "effectIndex": {
             "default": 0,
             "description": "The 1-based effect index in the effect stack.",
@@ -607,11 +1030,87 @@
             "type": "string",
             "x-osbtk-sdk-name": "EffectType"
           },
+          "enabled": {
+            "default": false,
+            "description": "Whether the effect is enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Enabled"
+          },
+          "expressions": {
+            "default": [],
+            "description": "Expressions on this effect's parameters.",
+            "items": {
+              "$ref": "#/components/schemas/AeExpression"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Expressions"
+          },
+          "hueSaturation": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeHueSaturation",
+                "description": "Decoded Hue/Saturation arbitrary data, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Decoded Hue/Saturation arbitrary data, when present.",
+            "x-osbtk-sdk-name": "HueSaturation"
+          },
+          "id": {
+            "default": null,
+            "description": "The effect row id from a live extraction.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Id"
+          },
+          "levels": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeLevels",
+                "description": "Decoded Levels arbitrary data, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Decoded Levels arbitrary data, when present.",
+            "x-osbtk-sdk-name": "Levels"
+          },
           "matchName": {
             "default": "",
             "description": "The After Effects match name (e.g. `ADBE Fill`).",
             "type": "string",
             "x-osbtk-sdk-name": "MatchName"
+          },
+          "meshWarp": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeMeshWarp",
+                "description": "Decoded Mesh Warp arbitrary data, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Decoded Mesh Warp arbitrary data, when present.",
+            "x-osbtk-sdk-name": "MeshWarp"
+          },
+          "paramDefinitions": {
+            "description": "The parameter definitions (name, kind, options, range, default).",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ParamDefinitions"
           },
           "params": {
             "description": "The effect parameters, including color keyframes for `fill`.",
@@ -627,6 +1126,51 @@
       "AeEffectRow": {
         "description": "An `effects` row of a live After Effects extraction.",
         "properties": {
+          "arbitrary_json": {
+            "default": null,
+            "description": "The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Arbitrary_json"
+          },
+          "category": {
+            "default": null,
+            "description": "The effect category.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Category"
+          },
+          "defaults_json": {
+            "default": null,
+            "description": "The parameter default values as JSON.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Defaults_json"
+          },
+          "definition_source": {
+            "default": null,
+            "description": "Where the parameter definitions come from.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Definition_source"
+          },
+          "display_name": {
+            "default": null,
+            "description": "The effect display name.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Display_name"
+          },
           "effect_index": {
             "default": 0,
             "format": "int32",
@@ -640,6 +1184,12 @@
             "type": "string",
             "description": "The effect_type field of AeEffectRow.",
             "x-osbtk-sdk-name": "Effect_type"
+          },
+          "enabled": {
+            "default": true,
+            "description": "Whether the effect is enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Enabled"
           },
           "id": {
             "default": 0,
@@ -663,6 +1213,15 @@
             "description": "The match_name field of AeEffectRow.",
             "x-osbtk-sdk-name": "Match_name"
           },
+          "param_definitions_json": {
+            "default": null,
+            "description": "The parameter definitions as JSON.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Param_definitions_json"
+          },
           "params_json": {
             "default": "",
             "type": "string",
@@ -672,14 +1231,238 @@
         },
         "type": "object"
       },
+      "AeExpression": {
+        "description": "A normalized property expression on a layer or effect.",
+        "properties": {
+          "axis": {
+            "default": "",
+            "description": "The property axis (`\"\"`, `x`, `y`, `z`).",
+            "type": "string",
+            "x-osbtk-sdk-name": "Axis"
+          },
+          "disabled": {
+            "default": false,
+            "description": "Whether the expression is explicitly disabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Disabled"
+          },
+          "effectIndex": {
+            "default": null,
+            "description": "The 1-based effect index, for effect property expressions.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "EffectIndex"
+          },
+          "enabled": {
+            "default": true,
+            "description": "Whether the expression is enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Enabled"
+          },
+          "error": {
+            "default": null,
+            "description": "The expression error reported by After Effects, when any.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Error"
+          },
+          "matchName": {
+            "default": null,
+            "description": "The After Effects match name, when known.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "MatchName"
+          },
+          "property": {
+            "default": "",
+            "description": "The property name or match name.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Property"
+          },
+          "source": {
+            "default": "",
+            "description": "The expression source.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Source"
+          }
+        },
+        "type": "object"
+      },
+      "AeExpressionRow": {
+        "description": "An `expressions` row of a live After Effects extraction.",
+        "properties": {
+          "axis": {
+            "default": "",
+            "description": "The property axis (`\"\"`, `x`, `y`, `z`).",
+            "type": "string",
+            "x-osbtk-sdk-name": "Axis"
+          },
+          "disabled": {
+            "default": false,
+            "description": "The explicit disabled flag (`tdb4` byte 119 / `expressionEnabled` false).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Disabled"
+          },
+          "effect_id": {
+            "default": null,
+            "description": "The effect row id, for effect property expressions.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Effect_id"
+          },
+          "enabled": {
+            "default": true,
+            "description": "Whether the expression is enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Enabled"
+          },
+          "error": {
+            "default": null,
+            "description": "The expression error reported by After Effects, when any.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Error"
+          },
+          "id": {
+            "default": 0,
+            "description": "The row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Id"
+          },
+          "layer_id": {
+            "default": 0,
+            "description": "The layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Layer_id"
+          },
+          "match_name": {
+            "default": null,
+            "description": "The After Effects match name of the property, when known.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Match_name"
+          },
+          "property": {
+            "default": "",
+            "description": "The property name or match name.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Property"
+          },
+          "source": {
+            "default": "",
+            "description": "The expression source (`property.expression`).",
+            "type": "string",
+            "x-osbtk-sdk-name": "Source"
+          }
+        },
+        "type": "object"
+      },
+      "AeHueSaturation": {
+        "description": "A Hue/Saturation effect's arbitrary data.",
+        "properties": {
+          "master": {
+            "default": [],
+            "description": "The master hue, saturation and lightness.",
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Master"
+          },
+          "ranges": {
+            "default": [],
+            "description": "The six color ranges.",
+            "items": {
+              "$ref": "#/components/schemas/AeHueSaturationRange"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Ranges"
+          }
+        },
+        "type": "object"
+      },
+      "AeHueSaturationRange": {
+        "description": "One Hue/Saturation color range.",
+        "properties": {
+          "hsl": {
+            "default": [],
+            "description": "The hue, saturation and lightness offsets.",
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Hsl"
+          },
+          "points": {
+            "default": [],
+            "description": "The four boundary values (two lower, two upper).",
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Points"
+          }
+        },
+        "type": "object"
+      },
       "AeItem": {
         "description": "A project item: a folder, composition or footage.",
         "properties": {
+          "aeItemId": {
+            "description": "The After Effects item id (`Item.id`), when known.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "AeItemId"
+          },
+          "backgroundColor": {
+            "description": "The composition background color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "BackgroundColor"
+          },
           "duration": {
             "description": "The duration in milliseconds (compositions and footage).",
             "format": "double",
             "type": "number",
             "x-osbtk-sdk-name": "Duration"
+          },
+          "frameDuration": {
+            "description": "The composition frame duration in time-base units.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FrameDuration"
           },
           "frameRate": {
             "description": "The frame rate (compositions and footage).",
@@ -722,6 +1505,11 @@
             "type": "array",
             "x-osbtk-sdk-name": "Markers"
           },
+          "motionBlur": {
+            "description": "Whether composition motion blur is enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "MotionBlur"
+          },
           "name": {
             "description": "The item name.",
             "type": "string",
@@ -745,6 +1533,41 @@
             ],
             "x-osbtk-sdk-name": "Path"
           },
+          "pixelAspectX": {
+            "description": "The composition pixel aspect x component.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "PixelAspectX"
+          },
+          "pixelAspectY": {
+            "description": "The composition pixel aspect y component.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "PixelAspectY"
+          },
+          "renderer": {
+            "description": "The composition renderer name.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Renderer"
+          },
+          "shutterAngle": {
+            "description": "The composition shutter angle in degrees.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ShutterAngle"
+          },
           "solid": {
             "description": "Whether the footage is a solid.",
             "type": "boolean",
@@ -758,6 +1581,16 @@
             ],
             "x-osbtk-sdk-name": "SolidColor"
           },
+          "timeScale": {
+            "description": "The composition time scale (units per second).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "TimeScale"
+          },
           "width": {
             "description": "The width in pixels (compositions and footage).",
             "format": "int32",
@@ -769,6 +1602,24 @@
             "description": "Whether a live extraction marked this composition as nested.",
             "type": "boolean",
             "x-osbtk-sdk-name": "WithinComposition"
+          },
+          "workAreaEnd": {
+            "description": "The work-area end in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "WorkAreaEnd"
+          },
+          "workAreaStart": {
+            "description": "The work-area start in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "WorkAreaStart"
           }
         },
         "required": [
@@ -786,6 +1637,30 @@
           "footage"
         ],
         "type": "string"
+      },
+      "AeKernRun": {
+        "description": "One manual kerning run of a text document.",
+        "properties": {
+          "amount": {
+            "default": null,
+            "description": "The kerning amount.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Amount"
+          },
+          "length": {
+            "default": 0,
+            "description": "The run length in characters.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Length"
+          }
+        },
+        "type": "object"
       },
       "AeKeyframe": {
         "description": "One keyframe of an [`AeChannel`], in storyboard units.",
@@ -978,6 +1853,20 @@
             "type": "boolean",
             "x-osbtk-sdk-name": "Additive"
           },
+          "adjustment": {
+            "description": "Whether this is an adjustment layer.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Adjustment"
+          },
+          "aeLayerId": {
+            "description": "The After Effects layer id (`Layer.id`), when known.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "AeLayerId"
+          },
           "audioEnabled": {
             "description": "Whether the layer's audio is enabled.",
             "type": "boolean",
@@ -1011,6 +1900,19 @@
             "type": "string",
             "x-osbtk-sdk-name": "BlendingMode"
           },
+          "camera": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeCamera",
+                "description": "Camera properties, for camera layers."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Camera properties, for camera layers.",
+            "x-osbtk-sdk-name": "Camera"
+          },
           "channels": {
             "description": "The animatable property axes.",
             "items": {
@@ -1018,6 +1920,11 @@
             },
             "type": "array",
             "x-osbtk-sdk-name": "Channels"
+          },
+          "collapseTransformations": {
+            "description": "Whether transformations are collapsed.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "CollapseTransformations"
           },
           "comment": {
             "description": "The layer comment, when set.",
@@ -1035,11 +1942,32 @@
             "type": "array",
             "x-osbtk-sdk-name": "Effects"
           },
+          "effectsEnabled": {
+            "description": "Whether effects are enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "EffectsEnabled"
+          },
           "endTime": {
             "description": "The composition out point in milliseconds.",
             "format": "double",
             "type": "number",
             "x-osbtk-sdk-name": "EndTime"
+          },
+          "expressions": {
+            "description": "Property expressions on this layer.",
+            "items": {
+              "$ref": "#/components/schemas/AeExpression"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Expressions"
+          },
+          "frameBlending": {
+            "description": "The frame-blending mode (`frameMix`, `pixelMotion`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FrameBlending"
           },
           "frameRate": {
             "description": "The source frame rate, for sequences.",
@@ -1049,6 +1977,11 @@
               "null"
             ],
             "x-osbtk-sdk-name": "FrameRate"
+          },
+          "guide": {
+            "description": "Whether this is a guide layer.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Guide"
           },
           "id": {
             "description": "The layer id (unique within the project).",
@@ -1069,6 +2002,16 @@
             "type": "integer",
             "x-osbtk-sdk-name": "Index"
           },
+          "label": {
+            "description": "The layer label color index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Label"
+          },
           "layerGroup": {
             "description": "AeToOsb's `group;<name>;` marker comment, when present.",
             "type": [
@@ -1082,6 +2025,24 @@
             "description": "The layer type.",
             "x-osbtk-sdk-name": "LayerType"
           },
+          "light": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeLight",
+                "description": "Light properties, for light layers."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Light properties, for light layers.",
+            "x-osbtk-sdk-name": "Light"
+          },
+          "locked": {
+            "description": "Whether the layer is locked.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Locked"
+          },
           "markers": {
             "description": "The layer markers.",
             "items": {
@@ -1089,6 +2050,32 @@
             },
             "type": "array",
             "x-osbtk-sdk-name": "Markers"
+          },
+          "masks": {
+            "description": "Layer masks.",
+            "items": {
+              "$ref": "#/components/schemas/AeMask"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Masks"
+          },
+          "matte": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeTrackMatte",
+                "description": "The track matte, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The track matte, when present.",
+            "x-osbtk-sdk-name": "Matte"
+          },
+          "motionBlur": {
+            "description": "Whether motion blur is enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "MotionBlur"
           },
           "name": {
             "description": "The layer name.",
@@ -1131,6 +2118,22 @@
             ],
             "x-osbtk-sdk-name": "Path"
           },
+          "quality": {
+            "description": "The render quality (`best`, `draft`, `wireframe`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Quality"
+          },
+          "sampling": {
+            "description": "The sampling mode (`bilinear`, `bicubic`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Sampling"
+          },
           "shapes": {
             "description": "Shape layer geometries.",
             "items": {
@@ -1138,6 +2141,11 @@
             },
             "type": "array",
             "x-osbtk-sdk-name": "Shapes"
+          },
+          "shy": {
+            "description": "Whether the layer is shy.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Shy"
           },
           "solid": {
             "oneOf": [
@@ -1151,6 +2159,20 @@
             ],
             "description": "Solid layer details.",
             "x-osbtk-sdk-name": "Solid"
+          },
+          "solo": {
+            "description": "Whether the layer is soloed.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Solo"
+          },
+          "sourceAeItemId": {
+            "description": "The After Effects source item id, when known.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "SourceAeItemId"
           },
           "sourceId": {
             "description": "The source item id, when the layer draws one.",
@@ -1167,6 +2189,15 @@
             "format": "double",
             "type": "number",
             "x-osbtk-sdk-name": "StartTime"
+          },
+          "stretch": {
+            "description": "The layer stretch in percent (100 = normal, negative = reversed).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Stretch"
           },
           "text": {
             "oneOf": [
@@ -1185,6 +2216,14 @@
             "description": "Whether the layer is a 3D layer.",
             "type": "boolean",
             "x-osbtk-sdk-name": "ThreeD"
+          },
+          "timeRemap": {
+            "description": "The time remap property, when present.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "TimeRemap"
           },
           "visible": {
             "description": "Whether the layer is visible (video enabled).",
@@ -1210,6 +2249,22 @@
             "description": "Whether the layer blends additively.",
             "type": "boolean",
             "x-osbtk-sdk-name": "Additive"
+          },
+          "adjustment_layer": {
+            "default": false,
+            "description": "Whether this is an adjustment layer.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Adjustment_layer"
+          },
+          "ae_layer_id": {
+            "default": null,
+            "description": "The After Effects layer id (`Layer.id`).",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Ae_layer_id"
           },
           "audio_enabled": {
             "default": false,
@@ -1243,6 +2298,12 @@
             "type": "boolean",
             "x-osbtk-sdk-name": "Auto_gen"
           },
+          "collapse_transformations": {
+            "default": false,
+            "description": "Whether transformations are collapsed.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Collapse_transformations"
+          },
           "comment": {
             "default": null,
             "description": "The layer comment.",
@@ -1273,12 +2334,27 @@
             "type": "number",
             "x-osbtk-sdk-name": "Duration_ms"
           },
+          "effects_enabled": {
+            "default": true,
+            "description": "Whether effects are enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Effects_enabled"
+          },
           "end_ms": {
             "default": 0,
             "description": "The out point in milliseconds.",
             "format": "double",
             "type": "number",
             "x-osbtk-sdk-name": "End_ms"
+          },
+          "frame_blending": {
+            "default": null,
+            "description": "The frame-blending mode (`frameMix`, `pixelMotion`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Frame_blending"
           },
           "frame_rate": {
             "default": null,
@@ -1289,6 +2365,12 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Frame_rate"
+          },
+          "guide_layer": {
+            "default": false,
+            "description": "Whether this is a guide layer.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Guide_layer"
           },
           "has_key_at_end": {
             "default": false,
@@ -1309,6 +2391,17 @@
             "minimum": 0,
             "type": "integer",
             "x-osbtk-sdk-name": "Id"
+          },
+          "label": {
+            "default": null,
+            "description": "The layer label color index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Label"
           },
           "layer_bitmap_height": {
             "default": null,
@@ -1374,6 +2467,18 @@
             "description": "The layer type.",
             "x-osbtk-sdk-name": "Layer_type"
           },
+          "locked": {
+            "default": false,
+            "description": "Whether the layer is locked.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Locked"
+          },
+          "motion_blur": {
+            "default": false,
+            "description": "Whether motion blur is enabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Motion_blur"
+          },
           "name": {
             "default": "",
             "description": "The source name.",
@@ -1425,12 +2530,62 @@
             ],
             "x-osbtk-sdk-name": "Path"
           },
+          "quality": {
+            "default": null,
+            "description": "The layer quality (`best`, `draft`, `wireframe`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Quality"
+          },
+          "sampling": {
+            "default": null,
+            "description": "The layer sampling (`bilinear`, `bicubic`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Sampling"
+          },
+          "shy": {
+            "default": false,
+            "description": "Whether the layer is shy.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Shy"
+          },
+          "solo": {
+            "default": false,
+            "description": "Whether the layer is soloed.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Solo"
+          },
+          "source_item_id": {
+            "default": null,
+            "description": "The After Effects source item id (`Layer.source.id`).",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Source_item_id"
+          },
           "start_ms": {
             "default": 0,
             "description": "The in point in milliseconds.",
             "format": "double",
             "type": "number",
             "x-osbtk-sdk-name": "Start_ms"
+          },
+          "stretch": {
+            "default": null,
+            "description": "The layer stretch in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Stretch"
           },
           "three_d": {
             "default": false,
@@ -1443,6 +2598,15 @@
             "description": "Whether text is 3D per character.",
             "type": "boolean",
             "x-osbtk-sdk-name": "Three_d_per_char"
+          },
+          "time_remap_json": {
+            "default": null,
+            "description": "The time remap property as JSON.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Time_remap_json"
           },
           "visible": {
             "default": true,
@@ -1485,9 +2649,288 @@
         ],
         "type": "string"
       },
+      "AeLevels": {
+        "description": "A Levels effect's arbitrary data.",
+        "properties": {
+          "channels": {
+            "default": [],
+            "description": "RGB, Red, Green, Blue and Alpha channels: input black, white, gamma, output black, white.",
+            "items": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Channels"
+          },
+          "header": {
+            "default": [],
+            "description": "The stored header words.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Header"
+          }
+        },
+        "type": "object"
+      },
+      "AeLight": {
+        "description": "A normalized light layer's properties.",
+        "properties": {
+          "castsShadows": {
+            "default": false,
+            "description": "Whether the light casts shadows.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "CastsShadows"
+          },
+          "color": {
+            "default": null,
+            "description": "The color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Color"
+          },
+          "falloff": {
+            "default": null,
+            "description": "The falloff distance in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Falloff"
+          },
+          "intensity": {
+            "default": null,
+            "description": "The intensity in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Intensity"
+          },
+          "lightType": {
+            "default": "",
+            "description": "The light type (`parallel`, `spot`, `point`, `ambient`).",
+            "type": "string",
+            "x-osbtk-sdk-name": "LightType"
+          },
+          "properties": {
+            "description": "Any remaining properties.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Properties"
+          },
+          "radius": {
+            "default": null,
+            "description": "The radius in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Radius"
+          },
+          "shadowDarkness": {
+            "default": null,
+            "description": "The shadow darkness in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ShadowDarkness"
+          },
+          "shadowDiffusion": {
+            "default": null,
+            "description": "The shadow diffusion in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ShadowDiffusion"
+          }
+        },
+        "type": "object"
+      },
+      "AeLightRow": {
+        "description": "A `lights` row of a live After Effects extraction.",
+        "properties": {
+          "casts_shadows": {
+            "default": false,
+            "description": "Whether the light casts shadows.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Casts_shadows"
+          },
+          "color": {
+            "default": null,
+            "description": "The light color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Color"
+          },
+          "falloff": {
+            "default": null,
+            "description": "The light falloff distance in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Falloff"
+          },
+          "intensity": {
+            "default": null,
+            "description": "The light intensity in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Intensity"
+          },
+          "layer_id": {
+            "default": 0,
+            "description": "The layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Layer_id"
+          },
+          "light_type": {
+            "default": "",
+            "description": "The light type (`parallel`, `spot`, `point`, `ambient`).",
+            "type": "string",
+            "x-osbtk-sdk-name": "Light_type"
+          },
+          "properties_json": {
+            "default": null,
+            "description": "Any remaining light properties as JSON.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Properties_json"
+          },
+          "radius": {
+            "default": null,
+            "description": "The light radius in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Radius"
+          },
+          "shadow_darkness": {
+            "default": null,
+            "description": "The shadow darkness in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Shadow_darkness"
+          },
+          "shadow_diffusion": {
+            "default": null,
+            "description": "The shadow diffusion in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Shadow_diffusion"
+          }
+        },
+        "type": "object"
+      },
+      "AeLiveEnrichment": {
+        "description": "An optional static `.aep`/`.aepx` project supplied to enrich live rows.",
+        "properties": {
+          "bytes": {
+            "description": "The static project bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Bytes"
+          },
+          "checksum": {
+            "description": "The static file's checksum, for the stale guard.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Checksum"
+          },
+          "format": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeStaticFormat",
+                "description": "The format; inferred from the path or content when absent."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The format; inferred from the path or content when absent.",
+            "x-osbtk-sdk-name": "Format"
+          },
+          "mtimeMs": {
+            "description": "The static file's modification time in milliseconds, for the stale guard.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "MtimeMs"
+          },
+          "path": {
+            "description": "The static project file path (used when `bytes` is empty).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Path"
+          },
+          "version": {
+            "description": "The static file's version/save stamp, for the stale guard.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Version"
+          }
+        },
+        "type": "object"
+      },
       "AeLiveSnapshot": {
         "description": "The rows of a live After Effects extraction (a project database).",
         "properties": {
+          "cameras": {
+            "description": "The `cameras` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeCameraRow"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Cameras"
+          },
           "compositions": {
             "description": "The `compositions` rows.",
             "items": {
@@ -1503,6 +2946,14 @@
             },
             "type": "array",
             "x-osbtk-sdk-name": "Effects"
+          },
+          "expressions": {
+            "description": "The `expressions` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeExpressionRow"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Expressions"
           },
           "keyframes": {
             "description": "The `keyframes` rows.",
@@ -1520,6 +2971,14 @@
             "type": "array",
             "x-osbtk-sdk-name": "Layers"
           },
+          "lights": {
+            "description": "The `lights` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeLightRow"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Lights"
+          },
           "markers": {
             "description": "The `markers` rows.",
             "items": {
@@ -1527,6 +2986,32 @@
             },
             "type": "array",
             "x-osbtk-sdk-name": "Markers"
+          },
+          "masks": {
+            "description": "The `masks` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeMaskRow"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Masks"
+          },
+          "mattes": {
+            "description": "The `mattes` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeMatteRow"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Mattes"
+          },
+          "schemaVersion": {
+            "description": "The extraction schema version.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "SchemaVersion"
           },
           "shape": {
             "description": "The `shape` rows.",
@@ -1543,6 +3028,39 @@
             },
             "type": "array",
             "x-osbtk-sdk-name": "Solid"
+          },
+          "sourceChecksum": {
+            "description": "The static project's checksum, for the stale guard.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "SourceChecksum"
+          },
+          "sourceFile": {
+            "description": "The static project file the extraction came from, when known.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "SourceFile"
+          },
+          "sourceMtimeMs": {
+            "description": "The static project's modification time in milliseconds, for the stale guard.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "SourceMtimeMs"
+          },
+          "sourceVersion": {
+            "description": "The static project's version/save stamp, for the stale guard.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "SourceVersion"
           },
           "text": {
             "description": "The `text` rows.",
@@ -1656,6 +3174,394 @@
         },
         "type": "object"
       },
+      "AeMask": {
+        "description": "A normalized layer mask.",
+        "properties": {
+          "expansion": {
+            "default": 0,
+            "description": "The mask expansion in pixels.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Expansion"
+          },
+          "featherX": {
+            "default": 0,
+            "description": "The horizontal feather in pixels.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "FeatherX"
+          },
+          "featherY": {
+            "default": 0,
+            "description": "The vertical feather in pixels.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "FeatherY"
+          },
+          "index": {
+            "default": 0,
+            "description": "The 1-based mask index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Index"
+          },
+          "inverted": {
+            "default": false,
+            "description": "Whether the mask is inverted.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Inverted"
+          },
+          "mode": {
+            "default": "add",
+            "description": "The mask mode (`add`, `subtract`, `intersect`, `lighten`, `darken`, `difference`, `none`).",
+            "type": "string",
+            "x-osbtk-sdk-name": "Mode"
+          },
+          "name": {
+            "default": null,
+            "description": "The mask name.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Name"
+          },
+          "opacity": {
+            "default": 100,
+            "description": "The mask opacity in percent.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Opacity"
+          },
+          "path": {
+            "description": "The mask path (static or first key).",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Path"
+          },
+          "pathKeys": {
+            "default": [],
+            "description": "The animated path keys.",
+            "items": {
+              "$ref": "#/components/schemas/AeMaskPathKey"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "PathKeys"
+          }
+        },
+        "type": "object"
+      },
+      "AeMaskPathKey": {
+        "description": "One key of an animated mask path.",
+        "properties": {
+          "easing": {
+            "$ref": "#/components/schemas/OsbEasing",
+            "default": "None",
+            "description": "The named easing of the segment starting at this key.",
+            "x-osbtk-sdk-name": "Easing"
+          },
+          "hold": {
+            "default": false,
+            "description": "Whether the segment holds.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Hold"
+          },
+          "time": {
+            "default": 0,
+            "description": "The composition time in milliseconds.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Time"
+          },
+          "value": {
+            "description": "The path at this key.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Value"
+          }
+        },
+        "type": "object"
+      },
+      "AeMaskRow": {
+        "description": "A `masks` row of a live After Effects extraction.",
+        "properties": {
+          "expansion": {
+            "default": 0,
+            "description": "The mask expansion in pixels.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Expansion"
+          },
+          "feather_x": {
+            "default": 0,
+            "description": "The horizontal feather in pixels.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Feather_x"
+          },
+          "feather_y": {
+            "default": 0,
+            "description": "The vertical feather in pixels.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Feather_y"
+          },
+          "id": {
+            "default": 0,
+            "description": "The row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Id"
+          },
+          "inverted": {
+            "default": false,
+            "description": "Whether the mask is inverted.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Inverted"
+          },
+          "layer_id": {
+            "default": 0,
+            "description": "The layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Layer_id"
+          },
+          "mask_index": {
+            "default": 0,
+            "description": "The 1-based mask index in the mask parade.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Mask_index"
+          },
+          "mode": {
+            "default": "add",
+            "description": "The mask mode (`add`, `subtract`, `intersect`, `lighten`, `darken`, `difference`, `none`).",
+            "type": "string",
+            "x-osbtk-sdk-name": "Mode"
+          },
+          "name": {
+            "default": null,
+            "description": "The mask name.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Name"
+          },
+          "opacity": {
+            "default": 100,
+            "description": "The mask opacity in percent.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Opacity"
+          },
+          "path_json": {
+            "default": null,
+            "description": "The mask path as JSON (`{ \"vertices\": [...], \"closed\": true }`, or an array of subpaths).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Path_json"
+          },
+          "path_keys_json": {
+            "default": null,
+            "description": "The animated mask path keys as JSON (`[{ \"time\": 0, \"value\": {...} }]` or ms).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Path_keys_json"
+          }
+        },
+        "type": "object"
+      },
+      "AeMatteRow": {
+        "description": "A `mattes` row of a live After Effects extraction.",
+        "properties": {
+          "id": {
+            "default": 0,
+            "description": "The row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Id"
+          },
+          "inverted": {
+            "default": false,
+            "description": "Whether the matte is inverted.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Inverted"
+          },
+          "layer_id": {
+            "default": 0,
+            "description": "The layer row id the matte applies to.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Layer_id"
+          },
+          "linked": {
+            "default": true,
+            "description": "Whether the matte is linked to the source layer (`setTrackMatte`).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Linked"
+          },
+          "matte_ae_layer_id": {
+            "default": null,
+            "description": "The After Effects layer id of the matte layer.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Matte_ae_layer_id"
+          },
+          "matte_layer_id": {
+            "default": null,
+            "description": "The matte layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Matte_layer_id"
+          },
+          "matte_layer_index": {
+            "default": null,
+            "description": "The matte layer index in the composition.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Matte_layer_index"
+          },
+          "matte_layer_name": {
+            "default": null,
+            "description": "The matte layer name.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Matte_layer_name"
+          },
+          "mode": {
+            "default": "alpha",
+            "description": "The matte mode (`alpha`, `alphaInverted`, `luma`, `lumaInverted`).",
+            "type": "string",
+            "x-osbtk-sdk-name": "Mode"
+          }
+        },
+        "type": "object"
+      },
+      "AeMeshVertex": {
+        "description": "One Mesh Warp vertex.",
+        "properties": {
+          "bottom": {
+            "default": [],
+            "description": "The bottom handle.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Bottom"
+          },
+          "left": {
+            "default": [],
+            "description": "The left handle.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Left"
+          },
+          "position": {
+            "default": [],
+            "description": "The vertex position.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Position"
+          },
+          "right": {
+            "default": [],
+            "description": "The right handle.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Right"
+          },
+          "top": {
+            "default": [],
+            "description": "The top handle.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Top"
+          }
+        },
+        "type": "object"
+      },
+      "AeMeshWarp": {
+        "description": "A Mesh Warp effect's arbitrary data.",
+        "properties": {
+          "columns": {
+            "default": 0,
+            "description": "The number of grid columns (vertices - 1).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Columns"
+          },
+          "rows": {
+            "default": 0,
+            "description": "The number of grid rows (vertices - 1).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Rows"
+          },
+          "tail": {
+            "default": [],
+            "description": "The stored tail bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Tail"
+          },
+          "vertices": {
+            "default": [],
+            "description": "Per-vertex position and four tangents.",
+            "items": {
+              "$ref": "#/components/schemas/AeMeshVertex"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Vertices"
+          }
+        },
+        "type": "object"
+      },
       "AeParseAepRequest": {
         "description": "`AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.",
         "properties": {
@@ -1731,6 +3637,19 @@
       "AeParseLiveRequest": {
         "description": "`AfterEffects.parseLive`: the live-extraction rows of a project database.",
         "properties": {
+          "enrichment": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeLiveEnrichment",
+                "description": "An optional static `.aep`/`.aepx` project used to fill missing structural\nmetadata and act as a differential oracle; live values and timing win."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "An optional static `.aep`/`.aepx` project used to fill missing structural\nmetadata and act as a differential oracle; live values and timing win.",
+            "x-osbtk-sdk-name": "Enrichment"
+          },
           "options": {
             "oneOf": [
               {
@@ -1795,6 +3714,14 @@
             "minimum": 0,
             "type": "integer",
             "x-osbtk-sdk-name": "BitDepth"
+          },
+          "diagnostics": {
+            "description": "Diagnostics from optional static enrichment or row normalization.",
+            "items": {
+              "$ref": "#/components/schemas/AeDiagnostic"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Diagnostics"
           },
           "expressionEngine": {
             "description": "The expression engine (`javascript-1.0`/`extendscript`), when known.",
@@ -1935,6 +3862,74 @@
             "description": "The fillComposite field of AeShape.",
             "x-osbtk-sdk-name": "FillComposite"
           },
+          "fillOpacity": {
+            "default": null,
+            "description": "The fill opacity in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FillOpacity"
+          },
+          "gradientEndX": {
+            "default": null,
+            "description": "The gradient end point.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "GradientEndX"
+          },
+          "gradientEndY": {
+            "default": null,
+            "description": "The gradient end point.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "GradientEndY"
+          },
+          "gradientStartX": {
+            "default": null,
+            "description": "The gradient start point.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "GradientStartX"
+          },
+          "gradientStartY": {
+            "default": null,
+            "description": "The gradient start point.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "GradientStartY"
+          },
+          "gradientType": {
+            "default": null,
+            "description": "The gradient type (`linear`, `radial`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "GradientType"
+          },
+          "groupPath": {
+            "default": null,
+            "description": "The shape group path (`name/name`), when nested.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "GroupPath"
+          },
           "hasDash": {
             "default": false,
             "type": "boolean",
@@ -2001,6 +3996,34 @@
             "description": "The lineMiterLimit field of AeShape.",
             "x-osbtk-sdk-name": "LineMiterLimit"
           },
+          "mergeMode": {
+            "default": null,
+            "description": "Merge Paths mode code.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "MergeMode"
+          },
+          "offsetAmount": {
+            "default": null,
+            "description": "Offset Paths amount.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "OffsetAmount"
+          },
+          "operators": {
+            "description": "Any additional shape operators as JSON.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Operators"
+          },
           "outerRadius": {
             "default": null,
             "format": "double",
@@ -2051,6 +4074,16 @@
             "description": "The posOffsetY field of AeShape.",
             "x-osbtk-sdk-name": "PosOffsetY"
           },
+          "puckerAmount": {
+            "default": null,
+            "description": "Pucker & Bloat amount.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "PuckerAmount"
+          },
           "rectRoundness": {
             "default": null,
             "format": "double",
@@ -2061,6 +4094,56 @@
             "description": "The rectRoundness field of AeShape.",
             "x-osbtk-sdk-name": "RectRoundness"
           },
+          "repeaterCopies": {
+            "default": null,
+            "description": "Repeater copies.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "RepeaterCopies"
+          },
+          "repeaterOffsetX": {
+            "default": null,
+            "description": "Repeater offset x.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "RepeaterOffsetX"
+          },
+          "repeaterOffsetY": {
+            "default": null,
+            "description": "Repeater offset y.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "RepeaterOffsetY"
+          },
+          "repeaterRotation": {
+            "default": null,
+            "description": "Repeater rotation in degrees.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "RepeaterRotation"
+          },
+          "repeaterScale": {
+            "default": null,
+            "description": "Repeater scale in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "RepeaterScale"
+          },
           "rotation": {
             "default": null,
             "format": "double",
@@ -2070,6 +4153,16 @@
             ],
             "description": "The rotation field of AeShape.",
             "x-osbtk-sdk-name": "Rotation"
+          },
+          "roundRadius": {
+            "default": null,
+            "description": "Round Corners radius.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "RoundRadius"
           },
           "shapeSizeX": {
             "default": null,
@@ -2126,6 +4219,16 @@
             ],
             "x-osbtk-sdk-name": "StrokeColor"
           },
+          "strokeOpacity": {
+            "default": null,
+            "description": "The stroke opacity in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "StrokeOpacity"
+          },
           "strokeWidth": {
             "default": null,
             "format": "double",
@@ -2136,6 +4239,46 @@
             "description": "The strokeWidth field of AeShape.",
             "x-osbtk-sdk-name": "StrokeWidth"
           },
+          "trimEnd": {
+            "default": null,
+            "description": "Trim Paths end in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "TrimEnd"
+          },
+          "trimOffset": {
+            "default": null,
+            "description": "Trim Paths offset in degrees.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "TrimOffset"
+          },
+          "trimStart": {
+            "default": null,
+            "description": "Trim Paths start in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "TrimStart"
+          },
+          "twistAngle": {
+            "default": null,
+            "description": "Twist angle in degrees.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "TwistAngle"
+          },
           "verticesJson": {
             "default": null,
             "type": [
@@ -2144,6 +4287,46 @@
             ],
             "description": "The verticesJson field of AeShape.",
             "x-osbtk-sdk-name": "VerticesJson"
+          },
+          "wiggleAmount": {
+            "default": null,
+            "description": "Wiggle Paths size.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "WiggleAmount"
+          },
+          "wiggleFrequency": {
+            "default": null,
+            "description": "Wiggle Paths frequency.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "WiggleFrequency"
+          },
+          "zigzagRidges": {
+            "default": null,
+            "description": "Zig Zag ridges per segment.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ZigzagRidges"
+          },
+          "zigzagSize": {
+            "default": null,
+            "description": "Zig Zag size.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ZigzagSize"
           }
         },
         "type": "object"
@@ -2189,6 +4372,74 @@
             ],
             "description": "The fill_composite field of AeShapeRow.",
             "x-osbtk-sdk-name": "Fill_composite"
+          },
+          "fill_opacity": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The fill_opacity field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Fill_opacity"
+          },
+          "gradient_end_x": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The gradient_end_x field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Gradient_end_x"
+          },
+          "gradient_end_y": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The gradient_end_y field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Gradient_end_y"
+          },
+          "gradient_start_x": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The gradient_start_x field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Gradient_start_x"
+          },
+          "gradient_start_y": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The gradient_start_y field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Gradient_start_y"
+          },
+          "gradient_type": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The gradient_type field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Gradient_type"
+          },
+          "group_path": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The group_path field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Group_path"
           },
           "has_dash": {
             "default": false,
@@ -2264,6 +4515,35 @@
             "description": "The line_miter_limit field of AeShapeRow.",
             "x-osbtk-sdk-name": "Line_miter_limit"
           },
+          "merge_mode": {
+            "default": null,
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The merge_mode field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Merge_mode"
+          },
+          "offset_amount": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The offset_amount field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Offset_amount"
+          },
+          "operators_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The operators_json field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Operators_json"
+          },
           "outer_radius": {
             "default": null,
             "format": "double",
@@ -2314,6 +4594,16 @@
             "description": "The pos_offset_y field of AeShapeRow.",
             "x-osbtk-sdk-name": "Pos_offset_y"
           },
+          "pucker_amount": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The pucker_amount field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Pucker_amount"
+          },
           "rect_roundness": {
             "default": null,
             "format": "double",
@@ -2324,6 +4614,56 @@
             "description": "The rect_roundness field of AeShapeRow.",
             "x-osbtk-sdk-name": "Rect_roundness"
           },
+          "repeater_copies": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The repeater_copies field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Repeater_copies"
+          },
+          "repeater_offset_x": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The repeater_offset_x field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Repeater_offset_x"
+          },
+          "repeater_offset_y": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The repeater_offset_y field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Repeater_offset_y"
+          },
+          "repeater_rotation": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The repeater_rotation field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Repeater_rotation"
+          },
+          "repeater_scale": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The repeater_scale field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Repeater_scale"
+          },
           "rotation": {
             "default": null,
             "format": "double",
@@ -2333,6 +4673,16 @@
             ],
             "description": "The rotation field of AeShapeRow.",
             "x-osbtk-sdk-name": "Rotation"
+          },
+          "round_radius": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The round_radius field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Round_radius"
           },
           "shape_size_x": {
             "default": null,
@@ -2380,6 +4730,16 @@
             "description": "The skew_axis field of AeShapeRow.",
             "x-osbtk-sdk-name": "Skew_axis"
           },
+          "stroke_opacity": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The stroke_opacity field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Stroke_opacity"
+          },
           "stroke_width": {
             "default": null,
             "format": "double",
@@ -2390,6 +4750,46 @@
             "description": "The stroke_width field of AeShapeRow.",
             "x-osbtk-sdk-name": "Stroke_width"
           },
+          "trim_end": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The trim_end field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Trim_end"
+          },
+          "trim_offset": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The trim_offset field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Trim_offset"
+          },
+          "trim_start": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The trim_start field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Trim_start"
+          },
+          "twist_angle": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The twist_angle field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Twist_angle"
+          },
           "vertices_json": {
             "default": null,
             "type": [
@@ -2398,6 +4798,46 @@
             ],
             "description": "The vertices_json field of AeShapeRow.",
             "x-osbtk-sdk-name": "Vertices_json"
+          },
+          "wiggle_amount": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The wiggle_amount field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Wiggle_amount"
+          },
+          "wiggle_frequency": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The wiggle_frequency field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Wiggle_frequency"
+          },
+          "zigzag_ridges": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The zigzag_ridges field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Zigzag_ridges"
+          },
+          "zigzag_size": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The zigzag_size field of AeShapeRow.",
+            "x-osbtk-sdk-name": "Zigzag_size"
           }
         },
         "type": "object"
@@ -2478,6 +4918,14 @@
         },
         "type": "object"
       },
+      "AeStaticFormat": {
+        "description": "The on-disk format of an optional static enrichment project.",
+        "enum": [
+          "aep",
+          "aepx"
+        ],
+        "type": "string"
+      },
       "AeStoryboardOptions": {
         "description": "Options for [`from_ae_project`].",
         "properties": {
@@ -2540,6 +4988,18 @@
             "description": "The allCaps field of AeText.",
             "x-osbtk-sdk-name": "AllCaps"
           },
+          "applyFill": {
+            "default": false,
+            "description": "Whether fill is applied.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "ApplyFill"
+          },
+          "applyStroke": {
+            "default": false,
+            "description": "Whether stroke is applied.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "ApplyStroke"
+          },
           "baselineLocs": {
             "default": null,
             "type": [
@@ -2559,6 +5019,20 @@
             "description": "The baselineShift field of AeText.",
             "x-osbtk-sdk-name": "BaselineShift"
           },
+          "boxFrame": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeTextBox",
+                "description": "The paragraph (box) text frame."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The paragraph (box) text frame.",
+            "x-osbtk-sdk-name": "BoxFrame"
+          },
           "color": {
             "default": null,
             "type": [
@@ -2568,6 +5042,18 @@
             "description": "The color field of AeText.",
             "x-osbtk-sdk-name": "Color"
           },
+          "fauxBold": {
+            "default": false,
+            "description": "Whether faux bold is on.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "FauxBold"
+          },
+          "fauxItalic": {
+            "default": false,
+            "description": "Whether faux italic is on.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "FauxItalic"
+          },
           "fontFamily": {
             "default": null,
             "type": [
@@ -2576,6 +5062,17 @@
             ],
             "description": "The fontFamily field of AeText.",
             "x-osbtk-sdk-name": "FontFamily"
+          },
+          "fontIndex": {
+            "default": null,
+            "description": "The selected font index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FontIndex"
           },
           "fontLocation": {
             "default": null,
@@ -2614,6 +5111,15 @@
             "description": "The fontStyle field of AeText.",
             "x-osbtk-sdk-name": "FontStyle"
           },
+          "fonts": {
+            "default": [],
+            "description": "The document's font list.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Fonts"
+          },
           "hasColorFill": {
             "default": false,
             "type": "boolean",
@@ -2638,6 +5144,24 @@
             "description": "The input field of AeText.",
             "x-osbtk-sdk-name": "Input"
           },
+          "justification": {
+            "default": null,
+            "description": "The paragraph justification.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Justification"
+          },
+          "kerning": {
+            "default": [],
+            "description": "Manual kerning runs.",
+            "items": {
+              "$ref": "#/components/schemas/AeKernRun"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Kerning"
+          },
           "lineHeight": {
             "default": null,
             "format": "double",
@@ -2647,6 +5171,24 @@
             ],
             "description": "The lineHeight field of AeText.",
             "x-osbtk-sdk-name": "LineHeight"
+          },
+          "lineOrientation": {
+            "default": null,
+            "description": "The line orientation (`horizontal`/`vertical`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "LineOrientation"
+          },
+          "paragraphRuns": {
+            "default": [],
+            "description": "Paragraph runs.",
+            "items": {
+              "$ref": "#/components/schemas/AeTextParagraphRun"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "ParagraphRuns"
           },
           "scaleX": {
             "default": null,
@@ -2677,6 +5219,12 @@
             "description": "The strokeColor field of AeText.",
             "x-osbtk-sdk-name": "StrokeColor"
           },
+          "strokeOverFill": {
+            "default": false,
+            "description": "Whether stroke draws over fill.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "StrokeOverFill"
+          },
           "strokeThickness": {
             "default": null,
             "format": "double",
@@ -2686,6 +5234,24 @@
             ],
             "description": "The strokeThickness field of AeText.",
             "x-osbtk-sdk-name": "StrokeThickness"
+          },
+          "styleRuns": {
+            "default": [],
+            "description": "Style runs.",
+            "items": {
+              "$ref": "#/components/schemas/AeTextStyleRun"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "StyleRuns"
+          },
+          "textComposer": {
+            "default": null,
+            "description": "The text composer name.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "TextComposer"
           },
           "tracking": {
             "default": null,
@@ -2710,6 +5276,136 @@
         },
         "type": "object"
       },
+      "AeTextBox": {
+        "description": "A paragraph (box) text frame.",
+        "properties": {
+          "height": {
+            "default": 0,
+            "description": "The frame height.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Height"
+          },
+          "width": {
+            "default": 0,
+            "description": "The frame width.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Width"
+          },
+          "x": {
+            "default": 0,
+            "description": "The frame's left edge.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "X"
+          },
+          "y": {
+            "default": 0,
+            "description": "The frame's top edge.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Y"
+          }
+        },
+        "type": "object"
+      },
+      "AeTextParagraphRun": {
+        "description": "One paragraph run of a text document.",
+        "properties": {
+          "autoHyphenate": {
+            "default": false,
+            "description": "Whether auto-hyphenation is on.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "AutoHyphenate"
+          },
+          "direction": {
+            "default": null,
+            "description": "The text direction code.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Direction"
+          },
+          "endIndent": {
+            "default": 0,
+            "description": "The end indent.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "EndIndent"
+          },
+          "everyLineComposer": {
+            "default": false,
+            "description": "Whether the every-line composer is on.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "EveryLineComposer"
+          },
+          "firstLineIndent": {
+            "default": 0,
+            "description": "The first line indent.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "FirstLineIndent"
+          },
+          "hangingRoman": {
+            "default": false,
+            "description": "Whether hanging roman punctuation is on.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "HangingRoman"
+          },
+          "justification": {
+            "default": null,
+            "description": "The justification (`left`, `right`, `center`, `fullLeft`, ...).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Justification"
+          },
+          "leadingType": {
+            "default": null,
+            "description": "The leading type code.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "LeadingType"
+          },
+          "length": {
+            "default": 0,
+            "description": "The run length in characters.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Length"
+          },
+          "spaceAfter": {
+            "default": 0,
+            "description": "Space after the paragraph.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "SpaceAfter"
+          },
+          "spaceBefore": {
+            "default": 0,
+            "description": "Space before the paragraph.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "SpaceBefore"
+          },
+          "startIndent": {
+            "default": 0,
+            "description": "The start indent.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "StartIndent"
+          }
+        },
+        "type": "object"
+      },
       "AeTextRow": {
         "description": "A `text` row of a live After Effects extraction.",
         "properties": {
@@ -2718,6 +5414,18 @@
             "type": "boolean",
             "description": "The all_caps field of AeTextRow.",
             "x-osbtk-sdk-name": "All_caps"
+          },
+          "apply_fill": {
+            "default": false,
+            "type": "boolean",
+            "description": "The apply_fill field of AeTextRow.",
+            "x-osbtk-sdk-name": "Apply_fill"
+          },
+          "apply_stroke": {
+            "default": false,
+            "type": "boolean",
+            "description": "The apply_stroke field of AeTextRow.",
+            "x-osbtk-sdk-name": "Apply_stroke"
           },
           "baseline_locs": {
             "default": null,
@@ -2738,6 +5446,15 @@
             "description": "The baseline_shift field of AeTextRow.",
             "x-osbtk-sdk-name": "Baseline_shift"
           },
+          "box_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The box_json field of AeTextRow.",
+            "x-osbtk-sdk-name": "Box_json"
+          },
           "color": {
             "default": null,
             "type": [
@@ -2747,6 +5464,18 @@
             "description": "The color field of AeTextRow.",
             "x-osbtk-sdk-name": "Color"
           },
+          "faux_bold": {
+            "default": false,
+            "type": "boolean",
+            "description": "The faux_bold field of AeTextRow.",
+            "x-osbtk-sdk-name": "Faux_bold"
+          },
+          "faux_italic": {
+            "default": false,
+            "type": "boolean",
+            "description": "The faux_italic field of AeTextRow.",
+            "x-osbtk-sdk-name": "Faux_italic"
+          },
           "font_family": {
             "default": null,
             "type": [
@@ -2755,6 +5484,17 @@
             ],
             "description": "The font_family field of AeTextRow.",
             "x-osbtk-sdk-name": "Font_family"
+          },
+          "font_index": {
+            "default": null,
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The font_index field of AeTextRow.",
+            "x-osbtk-sdk-name": "Font_index"
           },
           "font_location": {
             "default": null,
@@ -2793,6 +5533,15 @@
             "description": "The font_style field of AeTextRow.",
             "x-osbtk-sdk-name": "Font_style"
           },
+          "fonts_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The fonts_json field of AeTextRow.",
+            "x-osbtk-sdk-name": "Fonts_json"
+          },
           "has_color_fill": {
             "default": false,
             "type": "boolean",
@@ -2817,6 +5566,24 @@
             "description": "The input field of AeTextRow.",
             "x-osbtk-sdk-name": "Input"
           },
+          "justification": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The justification field of AeTextRow.",
+            "x-osbtk-sdk-name": "Justification"
+          },
+          "kerning_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The kerning_json field of AeTextRow.",
+            "x-osbtk-sdk-name": "Kerning_json"
+          },
           "layer_id": {
             "default": 0,
             "format": "int32",
@@ -2834,6 +5601,24 @@
             ],
             "description": "The line_height field of AeTextRow.",
             "x-osbtk-sdk-name": "Line_height"
+          },
+          "line_orientation": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The line_orientation field of AeTextRow.",
+            "x-osbtk-sdk-name": "Line_orientation"
+          },
+          "paragraph_runs_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The paragraph_runs_json field of AeTextRow.",
+            "x-osbtk-sdk-name": "Paragraph_runs_json"
           },
           "scale_x": {
             "default": null,
@@ -2864,6 +5649,12 @@
             "description": "The stroke_color field of AeTextRow.",
             "x-osbtk-sdk-name": "Stroke_color"
           },
+          "stroke_over_fill": {
+            "default": false,
+            "type": "boolean",
+            "description": "The stroke_over_fill field of AeTextRow.",
+            "x-osbtk-sdk-name": "Stroke_over_fill"
+          },
           "stroke_thickness": {
             "default": null,
             "format": "double",
@@ -2873,6 +5664,24 @@
             ],
             "description": "The stroke_thickness field of AeTextRow.",
             "x-osbtk-sdk-name": "Stroke_thickness"
+          },
+          "style_runs_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The style_runs_json field of AeTextRow.",
+            "x-osbtk-sdk-name": "Style_runs_json"
+          },
+          "text_composer": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The text_composer field of AeTextRow.",
+            "x-osbtk-sdk-name": "Text_composer"
           },
           "tracking": {
             "default": null,
@@ -2893,6 +5702,292 @@
             ],
             "description": "The tsume field of AeTextRow.",
             "x-osbtk-sdk-name": "Tsume"
+          }
+        },
+        "type": "object"
+      },
+      "AeTextStyleRun": {
+        "description": "One style run of a text document.",
+        "properties": {
+          "applyFill": {
+            "default": false,
+            "description": "Whether fill is applied.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "ApplyFill"
+          },
+          "applyStroke": {
+            "default": false,
+            "description": "Whether stroke is applied.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "ApplyStroke"
+          },
+          "autoKern": {
+            "default": null,
+            "description": "The auto kerning mode (`none`, `metrics`, `optical`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "AutoKern"
+          },
+          "autoLeading": {
+            "default": false,
+            "description": "Whether auto leading is on.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "AutoLeading"
+          },
+          "baseline": {
+            "default": null,
+            "description": "The baseline mode (`normal`, `superscript`, `subscript`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Baseline"
+          },
+          "baselineDirection": {
+            "default": null,
+            "description": "The baseline direction.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "BaselineDirection"
+          },
+          "baselineShift": {
+            "default": null,
+            "description": "The baseline shift.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "BaselineShift"
+          },
+          "caps": {
+            "default": null,
+            "description": "The capitalisation (`normal`, `small`, `all`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Caps"
+          },
+          "digitSet": {
+            "default": null,
+            "description": "The digit set.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "DigitSet"
+          },
+          "fauxBold": {
+            "default": false,
+            "description": "Whether faux bold is on.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "FauxBold"
+          },
+          "fauxItalic": {
+            "default": false,
+            "description": "Whether faux italic is on.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "FauxItalic"
+          },
+          "fillColor": {
+            "default": null,
+            "description": "The fill color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FillColor"
+          },
+          "fontIndex": {
+            "default": null,
+            "description": "The font index into the document's font list.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FontIndex"
+          },
+          "fontSize": {
+            "default": null,
+            "description": "The font size.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FontSize"
+          },
+          "horizontalScale": {
+            "default": null,
+            "description": "The horizontal scale multiplier.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "HorizontalScale"
+          },
+          "leading": {
+            "default": null,
+            "description": "The leading, when set.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Leading"
+          },
+          "length": {
+            "default": 0,
+            "description": "The run length in characters.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Length"
+          },
+          "ligatures": {
+            "default": false,
+            "description": "Whether ligatures are on.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Ligatures"
+          },
+          "lineJoin": {
+            "default": null,
+            "description": "The stroke line join.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "LineJoin"
+          },
+          "noBreak": {
+            "default": false,
+            "description": "Whether line breaks are suppressed.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "NoBreak"
+          },
+          "strokeColor": {
+            "default": null,
+            "description": "The stroke color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "StrokeColor"
+          },
+          "strokeOverFill": {
+            "default": false,
+            "description": "Whether stroke draws over fill.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "StrokeOverFill"
+          },
+          "strokeWidth": {
+            "default": null,
+            "description": "The stroke width.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "StrokeWidth"
+          },
+          "tracking": {
+            "default": null,
+            "description": "The tracking amount.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Tracking"
+          },
+          "tsume": {
+            "default": null,
+            "description": "The tsume setting.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Tsume"
+          },
+          "verticalScale": {
+            "default": null,
+            "description": "The vertical scale multiplier.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "VerticalScale"
+          }
+        },
+        "type": "object"
+      },
+      "AeTrackMatte": {
+        "description": "A normalized track matte on a layer.",
+        "properties": {
+          "aeLayerId": {
+            "default": null,
+            "description": "The After Effects layer id of the matte layer.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "AeLayerId"
+          },
+          "inverted": {
+            "default": false,
+            "description": "Whether the matte is inverted.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Inverted"
+          },
+          "layerId": {
+            "default": null,
+            "description": "The matte layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "LayerId"
+          },
+          "layerIndex": {
+            "default": null,
+            "description": "The matte layer index in the composition.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "LayerIndex"
+          },
+          "layerName": {
+            "default": null,
+            "description": "The matte layer name.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "LayerName"
+          },
+          "mode": {
+            "default": "alpha",
+            "description": "The matte mode (`alpha`, `alphaInverted`, `luma`, `lumaInverted`).",
+            "type": "string",
+            "x-osbtk-sdk-name": "Mode"
           }
         },
         "type": "object"

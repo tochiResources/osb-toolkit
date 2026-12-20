@@ -32,19 +32,26 @@ class AeLayerRow(BaseModel):
     A `layers` row of a live After Effects extraction.
     """ # noqa: E501
     additive: Optional[StrictBool] = Field(default=False, description="Whether the layer blends additively.")
+    adjustment_layer: Optional[StrictBool] = Field(default=False, description="Whether this is an adjustment layer.")
+    ae_layer_id: Optional[StrictInt] = Field(default=None, description="The After Effects layer id (`Layer.id`).")
     audio_enabled: Optional[StrictBool] = Field(default=False, description="Whether the layer's audio is enabled.")
     audio_level_left: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The left audio level in decibels.")
     audio_level_right: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The right audio level in decibels.")
     auto_gen: Optional[StrictBool] = Field(default=False, description="Whether the frames are auto-generated.")
+    collapse_transformations: Optional[StrictBool] = Field(default=False, description="Whether transformations are collapsed.")
     comment: Optional[StrictStr] = Field(default=None, description="The layer comment.")
     comp_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The composition row id.")
     dimensions_separated: Optional[StrictBool] = Field(default=False, description="Whether the position dimensions are separated.")
     duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The duration in milliseconds.")
+    effects_enabled: Optional[StrictBool] = Field(default=True, description="Whether effects are enabled.")
     end_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The out point in milliseconds.")
+    frame_blending: Optional[StrictStr] = Field(default=None, description="The frame-blending mode (`frameMix`, `pixelMotion`).")
     frame_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The source frame rate.")
+    guide_layer: Optional[StrictBool] = Field(default=False, description="Whether this is a guide layer.")
     has_key_at_end: Optional[StrictBool] = Field(default=False, description="Whether a transform property has a key at the end.")
     has_key_at_start: Optional[StrictBool] = Field(default=False, description="Whether a transform property has a key at the start.")
     id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The row id (referenced by `AeKeyframeRow.layer_id`).")
+    label: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The layer label color index.")
     layer_bitmap_height: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The source bitmap height.")
     layer_bitmap_width: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The source bitmap width.")
     layer_group: Optional[StrictStr] = Field(default=None, description="AeToOsb's `group;<name>;` marker comment.")
@@ -52,18 +59,27 @@ class AeLayerRow(BaseModel):
     layer_kind: Optional[OsbLayer] = Field(default=None, description="The assigned storyboard layer.")
     layer_name: Optional[StrictStr] = Field(default='', description="The layer name.")
     layer_type: Optional[AeLayerType] = Field(default=None, description="The layer type.")
+    locked: Optional[StrictBool] = Field(default=False, description="Whether the layer is locked.")
+    motion_blur: Optional[StrictBool] = Field(default=False, description="Whether motion blur is enabled.")
     name: Optional[StrictStr] = Field(default='', description="The source name.")
     origin: Optional[OsbOrigin] = Field(default=None, description="The sprite origin.")
     parent_index: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The parent layer index.")
     parent_layer_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The parent layer row id.")
     parent_name: Optional[StrictStr] = Field(default=None, description="The parent layer name.")
     path: Optional[StrictStr] = Field(default=None, description="The stored asset path.")
+    quality: Optional[StrictStr] = Field(default=None, description="The layer quality (`best`, `draft`, `wireframe`).")
+    sampling: Optional[StrictStr] = Field(default=None, description="The layer sampling (`bilinear`, `bicubic`).")
+    shy: Optional[StrictBool] = Field(default=False, description="Whether the layer is shy.")
+    solo: Optional[StrictBool] = Field(default=False, description="Whether the layer is soloed.")
+    source_item_id: Optional[StrictInt] = Field(default=None, description="The After Effects source item id (`Layer.source.id`).")
     start_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The in point in milliseconds.")
+    stretch: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The layer stretch in percent.")
     three_d: Optional[StrictBool] = Field(default=False, description="Whether the layer is 3D.")
     three_d_per_char: Optional[StrictBool] = Field(default=False, description="Whether text is 3D per character.")
+    time_remap_json: Optional[StrictStr] = Field(default=None, description="The time remap property as JSON.")
     visible: Optional[StrictBool] = Field(default=True, description="Whether the layer is visible.")
     was_three_d: Optional[StrictBool] = Field(default=False, description="Whether the layer was 3D (before conversion).")
-    __properties: ClassVar[List[str]] = ["additive", "audio_enabled", "audio_level_left", "audio_level_right", "auto_gen", "comment", "comp_id", "dimensions_separated", "duration_ms", "end_ms", "frame_rate", "has_key_at_end", "has_key_at_start", "id", "layer_bitmap_height", "layer_bitmap_width", "layer_group", "layer_index", "layer_kind", "layer_name", "layer_type", "name", "origin", "parent_index", "parent_layer_id", "parent_name", "path", "start_ms", "three_d", "three_d_per_char", "visible", "was_three_d"]
+    __properties: ClassVar[List[str]] = ["additive", "adjustment_layer", "ae_layer_id", "audio_enabled", "audio_level_left", "audio_level_right", "auto_gen", "collapse_transformations", "comment", "comp_id", "dimensions_separated", "duration_ms", "effects_enabled", "end_ms", "frame_blending", "frame_rate", "guide_layer", "has_key_at_end", "has_key_at_start", "id", "label", "layer_bitmap_height", "layer_bitmap_width", "layer_group", "layer_index", "layer_kind", "layer_name", "layer_type", "locked", "motion_blur", "name", "origin", "parent_index", "parent_layer_id", "parent_name", "path", "quality", "sampling", "shy", "solo", "source_item_id", "start_ms", "stretch", "three_d", "three_d_per_char", "time_remap_json", "visible", "was_three_d"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -104,6 +120,11 @@ class AeLayerRow(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if ae_layer_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.ae_layer_id is None and "ae_layer_id" in self.model_fields_set:
+            _dict['ae_layer_id'] = None
+
         # set to None if audio_level_left (nullable) is None
         # and model_fields_set contains the field
         if self.audio_level_left is None and "audio_level_left" in self.model_fields_set:
@@ -119,10 +140,20 @@ class AeLayerRow(BaseModel):
         if self.comment is None and "comment" in self.model_fields_set:
             _dict['comment'] = None
 
+        # set to None if frame_blending (nullable) is None
+        # and model_fields_set contains the field
+        if self.frame_blending is None and "frame_blending" in self.model_fields_set:
+            _dict['frame_blending'] = None
+
         # set to None if frame_rate (nullable) is None
         # and model_fields_set contains the field
         if self.frame_rate is None and "frame_rate" in self.model_fields_set:
             _dict['frame_rate'] = None
+
+        # set to None if label (nullable) is None
+        # and model_fields_set contains the field
+        if self.label is None and "label" in self.model_fields_set:
+            _dict['label'] = None
 
         # set to None if layer_bitmap_height (nullable) is None
         # and model_fields_set contains the field
@@ -164,6 +195,31 @@ class AeLayerRow(BaseModel):
         if self.path is None and "path" in self.model_fields_set:
             _dict['path'] = None
 
+        # set to None if quality (nullable) is None
+        # and model_fields_set contains the field
+        if self.quality is None and "quality" in self.model_fields_set:
+            _dict['quality'] = None
+
+        # set to None if sampling (nullable) is None
+        # and model_fields_set contains the field
+        if self.sampling is None and "sampling" in self.model_fields_set:
+            _dict['sampling'] = None
+
+        # set to None if source_item_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_item_id is None and "source_item_id" in self.model_fields_set:
+            _dict['source_item_id'] = None
+
+        # set to None if stretch (nullable) is None
+        # and model_fields_set contains the field
+        if self.stretch is None and "stretch" in self.model_fields_set:
+            _dict['stretch'] = None
+
+        # set to None if time_remap_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.time_remap_json is None and "time_remap_json" in self.model_fields_set:
+            _dict['time_remap_json'] = None
+
         return _dict
 
     @classmethod
@@ -177,19 +233,26 @@ class AeLayerRow(BaseModel):
 
         _obj = cls.model_validate({
             "additive": obj.get("additive") if obj.get("additive") is not None else False,
+            "adjustment_layer": obj.get("adjustment_layer") if obj.get("adjustment_layer") is not None else False,
+            "ae_layer_id": obj.get("ae_layer_id"),
             "audio_enabled": obj.get("audio_enabled") if obj.get("audio_enabled") is not None else False,
             "audio_level_left": obj.get("audio_level_left"),
             "audio_level_right": obj.get("audio_level_right"),
             "auto_gen": obj.get("auto_gen") if obj.get("auto_gen") is not None else False,
+            "collapse_transformations": obj.get("collapse_transformations") if obj.get("collapse_transformations") is not None else False,
             "comment": obj.get("comment"),
             "comp_id": obj.get("comp_id") if obj.get("comp_id") is not None else 0,
             "dimensions_separated": obj.get("dimensions_separated") if obj.get("dimensions_separated") is not None else False,
             "duration_ms": obj.get("duration_ms") if obj.get("duration_ms") is not None else 0,
+            "effects_enabled": obj.get("effects_enabled") if obj.get("effects_enabled") is not None else True,
             "end_ms": obj.get("end_ms") if obj.get("end_ms") is not None else 0,
+            "frame_blending": obj.get("frame_blending"),
             "frame_rate": obj.get("frame_rate"),
+            "guide_layer": obj.get("guide_layer") if obj.get("guide_layer") is not None else False,
             "has_key_at_end": obj.get("has_key_at_end") if obj.get("has_key_at_end") is not None else False,
             "has_key_at_start": obj.get("has_key_at_start") if obj.get("has_key_at_start") is not None else False,
             "id": obj.get("id") if obj.get("id") is not None else 0,
+            "label": obj.get("label"),
             "layer_bitmap_height": obj.get("layer_bitmap_height"),
             "layer_bitmap_width": obj.get("layer_bitmap_width"),
             "layer_group": obj.get("layer_group"),
@@ -197,15 +260,24 @@ class AeLayerRow(BaseModel):
             "layer_kind": obj.get("layer_kind"),
             "layer_name": obj.get("layer_name") if obj.get("layer_name") is not None else '',
             "layer_type": obj.get("layer_type"),
+            "locked": obj.get("locked") if obj.get("locked") is not None else False,
+            "motion_blur": obj.get("motion_blur") if obj.get("motion_blur") is not None else False,
             "name": obj.get("name") if obj.get("name") is not None else '',
             "origin": obj.get("origin"),
             "parent_index": obj.get("parent_index"),
             "parent_layer_id": obj.get("parent_layer_id"),
             "parent_name": obj.get("parent_name"),
             "path": obj.get("path"),
+            "quality": obj.get("quality"),
+            "sampling": obj.get("sampling"),
+            "shy": obj.get("shy") if obj.get("shy") is not None else False,
+            "solo": obj.get("solo") if obj.get("solo") is not None else False,
+            "source_item_id": obj.get("source_item_id"),
             "start_ms": obj.get("start_ms") if obj.get("start_ms") is not None else 0,
+            "stretch": obj.get("stretch"),
             "three_d": obj.get("three_d") if obj.get("three_d") is not None else False,
             "three_d_per_char": obj.get("three_d_per_char") if obj.get("three_d_per_char") is not None else False,
+            "time_remap_json": obj.get("time_remap_json"),
             "visible": obj.get("visible") if obj.get("visible") is not None else True,
             "was_three_d": obj.get("was_three_d") if obj.get("was_three_d") is not None else False
         })

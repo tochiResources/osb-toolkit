@@ -57,6 +57,16 @@ public class AeTextRow {
   @javax.annotation.Nullable
   private Boolean allCaps = false;
 
+  public static final String SERIALIZED_NAME_APPLY_FILL = "apply_fill";
+  @SerializedName(SERIALIZED_NAME_APPLY_FILL)
+  @javax.annotation.Nullable
+  private Boolean applyFill = false;
+
+  public static final String SERIALIZED_NAME_APPLY_STROKE = "apply_stroke";
+  @SerializedName(SERIALIZED_NAME_APPLY_STROKE)
+  @javax.annotation.Nullable
+  private Boolean applyStroke = false;
+
   public static final String SERIALIZED_NAME_BASELINE_LOCS = "baseline_locs";
   @SerializedName(SERIALIZED_NAME_BASELINE_LOCS)
   @javax.annotation.Nullable
@@ -67,15 +77,35 @@ public class AeTextRow {
   @javax.annotation.Nullable
   private Double baselineShift;
 
+  public static final String SERIALIZED_NAME_BOX_JSON = "box_json";
+  @SerializedName(SERIALIZED_NAME_BOX_JSON)
+  @javax.annotation.Nullable
+  private String boxJson;
+
   public static final String SERIALIZED_NAME_COLOR = "color";
   @SerializedName(SERIALIZED_NAME_COLOR)
   @javax.annotation.Nullable
   private String color;
 
+  public static final String SERIALIZED_NAME_FAUX_BOLD = "faux_bold";
+  @SerializedName(SERIALIZED_NAME_FAUX_BOLD)
+  @javax.annotation.Nullable
+  private Boolean fauxBold = false;
+
+  public static final String SERIALIZED_NAME_FAUX_ITALIC = "faux_italic";
+  @SerializedName(SERIALIZED_NAME_FAUX_ITALIC)
+  @javax.annotation.Nullable
+  private Boolean fauxItalic = false;
+
   public static final String SERIALIZED_NAME_FONT_FAMILY = "font_family";
   @SerializedName(SERIALIZED_NAME_FONT_FAMILY)
   @javax.annotation.Nullable
   private String fontFamily;
+
+  public static final String SERIALIZED_NAME_FONT_INDEX = "font_index";
+  @SerializedName(SERIALIZED_NAME_FONT_INDEX)
+  @javax.annotation.Nullable
+  private Integer fontIndex;
 
   public static final String SERIALIZED_NAME_FONT_LOCATION = "font_location";
   @SerializedName(SERIALIZED_NAME_FONT_LOCATION)
@@ -97,6 +127,11 @@ public class AeTextRow {
   @javax.annotation.Nullable
   private String fontStyle;
 
+  public static final String SERIALIZED_NAME_FONTS_JSON = "fonts_json";
+  @SerializedName(SERIALIZED_NAME_FONTS_JSON)
+  @javax.annotation.Nullable
+  private String fontsJson;
+
   public static final String SERIALIZED_NAME_HAS_COLOR_FILL = "has_color_fill";
   @SerializedName(SERIALIZED_NAME_HAS_COLOR_FILL)
   @javax.annotation.Nullable
@@ -117,6 +152,16 @@ public class AeTextRow {
   @javax.annotation.Nullable
   private String input = "";
 
+  public static final String SERIALIZED_NAME_JUSTIFICATION = "justification";
+  @SerializedName(SERIALIZED_NAME_JUSTIFICATION)
+  @javax.annotation.Nullable
+  private String justification;
+
+  public static final String SERIALIZED_NAME_KERNING_JSON = "kerning_json";
+  @SerializedName(SERIALIZED_NAME_KERNING_JSON)
+  @javax.annotation.Nullable
+  private String kerningJson;
+
   public static final String SERIALIZED_NAME_LAYER_ID = "layer_id";
   @SerializedName(SERIALIZED_NAME_LAYER_ID)
   @javax.annotation.Nullable
@@ -126,6 +171,16 @@ public class AeTextRow {
   @SerializedName(SERIALIZED_NAME_LINE_HEIGHT)
   @javax.annotation.Nullable
   private Double lineHeight;
+
+  public static final String SERIALIZED_NAME_LINE_ORIENTATION = "line_orientation";
+  @SerializedName(SERIALIZED_NAME_LINE_ORIENTATION)
+  @javax.annotation.Nullable
+  private String lineOrientation;
+
+  public static final String SERIALIZED_NAME_PARAGRAPH_RUNS_JSON = "paragraph_runs_json";
+  @SerializedName(SERIALIZED_NAME_PARAGRAPH_RUNS_JSON)
+  @javax.annotation.Nullable
+  private String paragraphRunsJson;
 
   public static final String SERIALIZED_NAME_SCALE_X = "scale_x";
   @SerializedName(SERIALIZED_NAME_SCALE_X)
@@ -142,10 +197,25 @@ public class AeTextRow {
   @javax.annotation.Nullable
   private String strokeColor;
 
+  public static final String SERIALIZED_NAME_STROKE_OVER_FILL = "stroke_over_fill";
+  @SerializedName(SERIALIZED_NAME_STROKE_OVER_FILL)
+  @javax.annotation.Nullable
+  private Boolean strokeOverFill = false;
+
   public static final String SERIALIZED_NAME_STROKE_THICKNESS = "stroke_thickness";
   @SerializedName(SERIALIZED_NAME_STROKE_THICKNESS)
   @javax.annotation.Nullable
   private Double strokeThickness;
+
+  public static final String SERIALIZED_NAME_STYLE_RUNS_JSON = "style_runs_json";
+  @SerializedName(SERIALIZED_NAME_STYLE_RUNS_JSON)
+  @javax.annotation.Nullable
+  private String styleRunsJson;
+
+  public static final String SERIALIZED_NAME_TEXT_COMPOSER = "text_composer";
+  @SerializedName(SERIALIZED_NAME_TEXT_COMPOSER)
+  @javax.annotation.Nullable
+  private String textComposer;
 
   public static final String SERIALIZED_NAME_TRACKING = "tracking";
   @SerializedName(SERIALIZED_NAME_TRACKING)
@@ -176,6 +246,44 @@ public class AeTextRow {
 
   public void setAllCaps(@javax.annotation.Nullable Boolean allCaps) {
     this.allCaps = allCaps;
+  }
+
+
+  public AeTextRow applyFill(@javax.annotation.Nullable Boolean applyFill) {
+    this.applyFill = applyFill;
+    return this;
+  }
+
+  /**
+   * The apply_fill field of AeTextRow.
+   * @return applyFill
+   */
+  @javax.annotation.Nullable
+  public Boolean getApplyFill() {
+    return applyFill;
+  }
+
+  public void setApplyFill(@javax.annotation.Nullable Boolean applyFill) {
+    this.applyFill = applyFill;
+  }
+
+
+  public AeTextRow applyStroke(@javax.annotation.Nullable Boolean applyStroke) {
+    this.applyStroke = applyStroke;
+    return this;
+  }
+
+  /**
+   * The apply_stroke field of AeTextRow.
+   * @return applyStroke
+   */
+  @javax.annotation.Nullable
+  public Boolean getApplyStroke() {
+    return applyStroke;
+  }
+
+  public void setApplyStroke(@javax.annotation.Nullable Boolean applyStroke) {
+    this.applyStroke = applyStroke;
   }
 
 
@@ -217,6 +325,25 @@ public class AeTextRow {
   }
 
 
+  public AeTextRow boxJson(@javax.annotation.Nullable String boxJson) {
+    this.boxJson = boxJson;
+    return this;
+  }
+
+  /**
+   * The box_json field of AeTextRow.
+   * @return boxJson
+   */
+  @javax.annotation.Nullable
+  public String getBoxJson() {
+    return boxJson;
+  }
+
+  public void setBoxJson(@javax.annotation.Nullable String boxJson) {
+    this.boxJson = boxJson;
+  }
+
+
   public AeTextRow color(@javax.annotation.Nullable String color) {
     this.color = color;
     return this;
@@ -236,6 +363,44 @@ public class AeTextRow {
   }
 
 
+  public AeTextRow fauxBold(@javax.annotation.Nullable Boolean fauxBold) {
+    this.fauxBold = fauxBold;
+    return this;
+  }
+
+  /**
+   * The faux_bold field of AeTextRow.
+   * @return fauxBold
+   */
+  @javax.annotation.Nullable
+  public Boolean getFauxBold() {
+    return fauxBold;
+  }
+
+  public void setFauxBold(@javax.annotation.Nullable Boolean fauxBold) {
+    this.fauxBold = fauxBold;
+  }
+
+
+  public AeTextRow fauxItalic(@javax.annotation.Nullable Boolean fauxItalic) {
+    this.fauxItalic = fauxItalic;
+    return this;
+  }
+
+  /**
+   * The faux_italic field of AeTextRow.
+   * @return fauxItalic
+   */
+  @javax.annotation.Nullable
+  public Boolean getFauxItalic() {
+    return fauxItalic;
+  }
+
+  public void setFauxItalic(@javax.annotation.Nullable Boolean fauxItalic) {
+    this.fauxItalic = fauxItalic;
+  }
+
+
   public AeTextRow fontFamily(@javax.annotation.Nullable String fontFamily) {
     this.fontFamily = fontFamily;
     return this;
@@ -252,6 +417,26 @@ public class AeTextRow {
 
   public void setFontFamily(@javax.annotation.Nullable String fontFamily) {
     this.fontFamily = fontFamily;
+  }
+
+
+  public AeTextRow fontIndex(@javax.annotation.Nullable Integer fontIndex) {
+    this.fontIndex = fontIndex;
+    return this;
+  }
+
+  /**
+   * The font_index field of AeTextRow.
+   * minimum: 0
+   * @return fontIndex
+   */
+  @javax.annotation.Nullable
+  public Integer getFontIndex() {
+    return fontIndex;
+  }
+
+  public void setFontIndex(@javax.annotation.Nullable Integer fontIndex) {
+    this.fontIndex = fontIndex;
   }
 
 
@@ -331,6 +516,25 @@ public class AeTextRow {
   }
 
 
+  public AeTextRow fontsJson(@javax.annotation.Nullable String fontsJson) {
+    this.fontsJson = fontsJson;
+    return this;
+  }
+
+  /**
+   * The fonts_json field of AeTextRow.
+   * @return fontsJson
+   */
+  @javax.annotation.Nullable
+  public String getFontsJson() {
+    return fontsJson;
+  }
+
+  public void setFontsJson(@javax.annotation.Nullable String fontsJson) {
+    this.fontsJson = fontsJson;
+  }
+
+
   public AeTextRow hasColorFill(@javax.annotation.Nullable Boolean hasColorFill) {
     this.hasColorFill = hasColorFill;
     return this;
@@ -407,6 +611,44 @@ public class AeTextRow {
   }
 
 
+  public AeTextRow justification(@javax.annotation.Nullable String justification) {
+    this.justification = justification;
+    return this;
+  }
+
+  /**
+   * The justification field of AeTextRow.
+   * @return justification
+   */
+  @javax.annotation.Nullable
+  public String getJustification() {
+    return justification;
+  }
+
+  public void setJustification(@javax.annotation.Nullable String justification) {
+    this.justification = justification;
+  }
+
+
+  public AeTextRow kerningJson(@javax.annotation.Nullable String kerningJson) {
+    this.kerningJson = kerningJson;
+    return this;
+  }
+
+  /**
+   * The kerning_json field of AeTextRow.
+   * @return kerningJson
+   */
+  @javax.annotation.Nullable
+  public String getKerningJson() {
+    return kerningJson;
+  }
+
+  public void setKerningJson(@javax.annotation.Nullable String kerningJson) {
+    this.kerningJson = kerningJson;
+  }
+
+
   public AeTextRow layerId(@javax.annotation.Nullable Integer layerId) {
     this.layerId = layerId;
     return this;
@@ -443,6 +685,44 @@ public class AeTextRow {
 
   public void setLineHeight(@javax.annotation.Nullable Double lineHeight) {
     this.lineHeight = lineHeight;
+  }
+
+
+  public AeTextRow lineOrientation(@javax.annotation.Nullable String lineOrientation) {
+    this.lineOrientation = lineOrientation;
+    return this;
+  }
+
+  /**
+   * The line_orientation field of AeTextRow.
+   * @return lineOrientation
+   */
+  @javax.annotation.Nullable
+  public String getLineOrientation() {
+    return lineOrientation;
+  }
+
+  public void setLineOrientation(@javax.annotation.Nullable String lineOrientation) {
+    this.lineOrientation = lineOrientation;
+  }
+
+
+  public AeTextRow paragraphRunsJson(@javax.annotation.Nullable String paragraphRunsJson) {
+    this.paragraphRunsJson = paragraphRunsJson;
+    return this;
+  }
+
+  /**
+   * The paragraph_runs_json field of AeTextRow.
+   * @return paragraphRunsJson
+   */
+  @javax.annotation.Nullable
+  public String getParagraphRunsJson() {
+    return paragraphRunsJson;
+  }
+
+  public void setParagraphRunsJson(@javax.annotation.Nullable String paragraphRunsJson) {
+    this.paragraphRunsJson = paragraphRunsJson;
   }
 
 
@@ -503,6 +783,25 @@ public class AeTextRow {
   }
 
 
+  public AeTextRow strokeOverFill(@javax.annotation.Nullable Boolean strokeOverFill) {
+    this.strokeOverFill = strokeOverFill;
+    return this;
+  }
+
+  /**
+   * The stroke_over_fill field of AeTextRow.
+   * @return strokeOverFill
+   */
+  @javax.annotation.Nullable
+  public Boolean getStrokeOverFill() {
+    return strokeOverFill;
+  }
+
+  public void setStrokeOverFill(@javax.annotation.Nullable Boolean strokeOverFill) {
+    this.strokeOverFill = strokeOverFill;
+  }
+
+
   public AeTextRow strokeThickness(@javax.annotation.Nullable Double strokeThickness) {
     this.strokeThickness = strokeThickness;
     return this;
@@ -519,6 +818,44 @@ public class AeTextRow {
 
   public void setStrokeThickness(@javax.annotation.Nullable Double strokeThickness) {
     this.strokeThickness = strokeThickness;
+  }
+
+
+  public AeTextRow styleRunsJson(@javax.annotation.Nullable String styleRunsJson) {
+    this.styleRunsJson = styleRunsJson;
+    return this;
+  }
+
+  /**
+   * The style_runs_json field of AeTextRow.
+   * @return styleRunsJson
+   */
+  @javax.annotation.Nullable
+  public String getStyleRunsJson() {
+    return styleRunsJson;
+  }
+
+  public void setStyleRunsJson(@javax.annotation.Nullable String styleRunsJson) {
+    this.styleRunsJson = styleRunsJson;
+  }
+
+
+  public AeTextRow textComposer(@javax.annotation.Nullable String textComposer) {
+    this.textComposer = textComposer;
+    return this;
+  }
+
+  /**
+   * The text_composer field of AeTextRow.
+   * @return textComposer
+   */
+  @javax.annotation.Nullable
+  public String getTextComposer() {
+    return textComposer;
+  }
+
+  public void setTextComposer(@javax.annotation.Nullable String textComposer) {
+    this.textComposer = textComposer;
   }
 
 
@@ -571,24 +908,38 @@ public class AeTextRow {
     }
     AeTextRow aeTextRow = (AeTextRow) o;
     return Objects.equals(this.allCaps, aeTextRow.allCaps) &&
+        Objects.equals(this.applyFill, aeTextRow.applyFill) &&
+        Objects.equals(this.applyStroke, aeTextRow.applyStroke) &&
         Objects.equals(this.baselineLocs, aeTextRow.baselineLocs) &&
         Objects.equals(this.baselineShift, aeTextRow.baselineShift) &&
+        Objects.equals(this.boxJson, aeTextRow.boxJson) &&
         Objects.equals(this.color, aeTextRow.color) &&
+        Objects.equals(this.fauxBold, aeTextRow.fauxBold) &&
+        Objects.equals(this.fauxItalic, aeTextRow.fauxItalic) &&
         Objects.equals(this.fontFamily, aeTextRow.fontFamily) &&
+        Objects.equals(this.fontIndex, aeTextRow.fontIndex) &&
         Objects.equals(this.fontLocation, aeTextRow.fontLocation) &&
         Objects.equals(this.fontName, aeTextRow.fontName) &&
         Objects.equals(this.fontSize, aeTextRow.fontSize) &&
         Objects.equals(this.fontStyle, aeTextRow.fontStyle) &&
+        Objects.equals(this.fontsJson, aeTextRow.fontsJson) &&
         Objects.equals(this.hasColorFill, aeTextRow.hasColorFill) &&
         Objects.equals(this.hasStroke, aeTextRow.hasStroke) &&
         Objects.equals(this.horizontal, aeTextRow.horizontal) &&
         Objects.equals(this.input, aeTextRow.input) &&
+        Objects.equals(this.justification, aeTextRow.justification) &&
+        Objects.equals(this.kerningJson, aeTextRow.kerningJson) &&
         Objects.equals(this.layerId, aeTextRow.layerId) &&
         Objects.equals(this.lineHeight, aeTextRow.lineHeight) &&
+        Objects.equals(this.lineOrientation, aeTextRow.lineOrientation) &&
+        Objects.equals(this.paragraphRunsJson, aeTextRow.paragraphRunsJson) &&
         Objects.equals(this.scaleX, aeTextRow.scaleX) &&
         Objects.equals(this.scaleY, aeTextRow.scaleY) &&
         Objects.equals(this.strokeColor, aeTextRow.strokeColor) &&
+        Objects.equals(this.strokeOverFill, aeTextRow.strokeOverFill) &&
         Objects.equals(this.strokeThickness, aeTextRow.strokeThickness) &&
+        Objects.equals(this.styleRunsJson, aeTextRow.styleRunsJson) &&
+        Objects.equals(this.textComposer, aeTextRow.textComposer) &&
         Objects.equals(this.tracking, aeTextRow.tracking) &&
         Objects.equals(this.tsume, aeTextRow.tsume);
   }
@@ -599,7 +950,7 @@ public class AeTextRow {
 
   @Override
   public int hashCode() {
-    return Objects.hash(allCaps, baselineLocs, baselineShift, color, fontFamily, fontLocation, fontName, fontSize, fontStyle, hasColorFill, hasStroke, horizontal, input, layerId, lineHeight, scaleX, scaleY, strokeColor, strokeThickness, tracking, tsume);
+    return Objects.hash(allCaps, applyFill, applyStroke, baselineLocs, baselineShift, boxJson, color, fauxBold, fauxItalic, fontFamily, fontIndex, fontLocation, fontName, fontSize, fontStyle, fontsJson, hasColorFill, hasStroke, horizontal, input, justification, kerningJson, layerId, lineHeight, lineOrientation, paragraphRunsJson, scaleX, scaleY, strokeColor, strokeOverFill, strokeThickness, styleRunsJson, textComposer, tracking, tsume);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -614,24 +965,38 @@ public class AeTextRow {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeTextRow {\n");
     sb.append("    allCaps: ").append(toIndentedString(allCaps)).append("\n");
+    sb.append("    applyFill: ").append(toIndentedString(applyFill)).append("\n");
+    sb.append("    applyStroke: ").append(toIndentedString(applyStroke)).append("\n");
     sb.append("    baselineLocs: ").append(toIndentedString(baselineLocs)).append("\n");
     sb.append("    baselineShift: ").append(toIndentedString(baselineShift)).append("\n");
+    sb.append("    boxJson: ").append(toIndentedString(boxJson)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
+    sb.append("    fauxBold: ").append(toIndentedString(fauxBold)).append("\n");
+    sb.append("    fauxItalic: ").append(toIndentedString(fauxItalic)).append("\n");
     sb.append("    fontFamily: ").append(toIndentedString(fontFamily)).append("\n");
+    sb.append("    fontIndex: ").append(toIndentedString(fontIndex)).append("\n");
     sb.append("    fontLocation: ").append(toIndentedString(fontLocation)).append("\n");
     sb.append("    fontName: ").append(toIndentedString(fontName)).append("\n");
     sb.append("    fontSize: ").append(toIndentedString(fontSize)).append("\n");
     sb.append("    fontStyle: ").append(toIndentedString(fontStyle)).append("\n");
+    sb.append("    fontsJson: ").append(toIndentedString(fontsJson)).append("\n");
     sb.append("    hasColorFill: ").append(toIndentedString(hasColorFill)).append("\n");
     sb.append("    hasStroke: ").append(toIndentedString(hasStroke)).append("\n");
     sb.append("    horizontal: ").append(toIndentedString(horizontal)).append("\n");
     sb.append("    input: ").append(toIndentedString(input)).append("\n");
+    sb.append("    justification: ").append(toIndentedString(justification)).append("\n");
+    sb.append("    kerningJson: ").append(toIndentedString(kerningJson)).append("\n");
     sb.append("    layerId: ").append(toIndentedString(layerId)).append("\n");
     sb.append("    lineHeight: ").append(toIndentedString(lineHeight)).append("\n");
+    sb.append("    lineOrientation: ").append(toIndentedString(lineOrientation)).append("\n");
+    sb.append("    paragraphRunsJson: ").append(toIndentedString(paragraphRunsJson)).append("\n");
     sb.append("    scaleX: ").append(toIndentedString(scaleX)).append("\n");
     sb.append("    scaleY: ").append(toIndentedString(scaleY)).append("\n");
     sb.append("    strokeColor: ").append(toIndentedString(strokeColor)).append("\n");
+    sb.append("    strokeOverFill: ").append(toIndentedString(strokeOverFill)).append("\n");
     sb.append("    strokeThickness: ").append(toIndentedString(strokeThickness)).append("\n");
+    sb.append("    styleRunsJson: ").append(toIndentedString(styleRunsJson)).append("\n");
+    sb.append("    textComposer: ").append(toIndentedString(textComposer)).append("\n");
     sb.append("    tracking: ").append(toIndentedString(tracking)).append("\n");
     sb.append("    tsume: ").append(toIndentedString(tsume)).append("\n");
     sb.append("}");
@@ -652,7 +1017,7 @@ public class AeTextRow {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("all_caps", "baseline_locs", "baseline_shift", "color", "font_family", "font_location", "font_name", "font_size", "font_style", "has_color_fill", "has_stroke", "horizontal", "input", "layer_id", "line_height", "scale_x", "scale_y", "stroke_color", "stroke_thickness", "tracking", "tsume"));
+    openapiFields = new HashSet<String>(Arrays.asList("all_caps", "apply_fill", "apply_stroke", "baseline_locs", "baseline_shift", "box_json", "color", "faux_bold", "faux_italic", "font_family", "font_index", "font_location", "font_name", "font_size", "font_style", "fonts_json", "has_color_fill", "has_stroke", "horizontal", "input", "justification", "kerning_json", "layer_id", "line_height", "line_orientation", "paragraph_runs_json", "scale_x", "scale_y", "stroke_color", "stroke_over_fill", "stroke_thickness", "style_runs_json", "text_composer", "tracking", "tsume"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -682,6 +1047,9 @@ public class AeTextRow {
       if ((jsonObj.get("baseline_locs") != null && !jsonObj.get("baseline_locs").isJsonNull()) && !jsonObj.get("baseline_locs").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `baseline_locs` to be a primitive type in the JSON string but got `%s`", jsonObj.get("baseline_locs").toString()));
       }
+      if ((jsonObj.get("box_json") != null && !jsonObj.get("box_json").isJsonNull()) && !jsonObj.get("box_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `box_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("box_json").toString()));
+      }
       if ((jsonObj.get("color") != null && !jsonObj.get("color").isJsonNull()) && !jsonObj.get("color").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `color` to be a primitive type in the JSON string but got `%s`", jsonObj.get("color").toString()));
       }
@@ -697,11 +1065,32 @@ public class AeTextRow {
       if ((jsonObj.get("font_style") != null && !jsonObj.get("font_style").isJsonNull()) && !jsonObj.get("font_style").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `font_style` to be a primitive type in the JSON string but got `%s`", jsonObj.get("font_style").toString()));
       }
+      if ((jsonObj.get("fonts_json") != null && !jsonObj.get("fonts_json").isJsonNull()) && !jsonObj.get("fonts_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `fonts_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("fonts_json").toString()));
+      }
       if ((jsonObj.get("input") != null && !jsonObj.get("input").isJsonNull()) && !jsonObj.get("input").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `input` to be a primitive type in the JSON string but got `%s`", jsonObj.get("input").toString()));
       }
+      if ((jsonObj.get("justification") != null && !jsonObj.get("justification").isJsonNull()) && !jsonObj.get("justification").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `justification` to be a primitive type in the JSON string but got `%s`", jsonObj.get("justification").toString()));
+      }
+      if ((jsonObj.get("kerning_json") != null && !jsonObj.get("kerning_json").isJsonNull()) && !jsonObj.get("kerning_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `kerning_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("kerning_json").toString()));
+      }
+      if ((jsonObj.get("line_orientation") != null && !jsonObj.get("line_orientation").isJsonNull()) && !jsonObj.get("line_orientation").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `line_orientation` to be a primitive type in the JSON string but got `%s`", jsonObj.get("line_orientation").toString()));
+      }
+      if ((jsonObj.get("paragraph_runs_json") != null && !jsonObj.get("paragraph_runs_json").isJsonNull()) && !jsonObj.get("paragraph_runs_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `paragraph_runs_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("paragraph_runs_json").toString()));
+      }
       if ((jsonObj.get("stroke_color") != null && !jsonObj.get("stroke_color").isJsonNull()) && !jsonObj.get("stroke_color").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `stroke_color` to be a primitive type in the JSON string but got `%s`", jsonObj.get("stroke_color").toString()));
+      }
+      if ((jsonObj.get("style_runs_json") != null && !jsonObj.get("style_runs_json").isJsonNull()) && !jsonObj.get("style_runs_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `style_runs_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("style_runs_json").toString()));
+      }
+      if ((jsonObj.get("text_composer") != null && !jsonObj.get("text_composer").isJsonNull()) && !jsonObj.get("text_composer").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text_composer` to be a primitive type in the JSON string but got `%s`", jsonObj.get("text_composer").toString()));
       }
   }
 

@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,6 +52,31 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeEffectRow {
+  public static final String SERIALIZED_NAME_ARBITRARY_JSON = "arbitrary_json";
+  @SerializedName(SERIALIZED_NAME_ARBITRARY_JSON)
+  @javax.annotation.Nullable
+  private String arbitraryJson;
+
+  public static final String SERIALIZED_NAME_CATEGORY = "category";
+  @SerializedName(SERIALIZED_NAME_CATEGORY)
+  @javax.annotation.Nullable
+  private String category;
+
+  public static final String SERIALIZED_NAME_DEFAULTS_JSON = "defaults_json";
+  @SerializedName(SERIALIZED_NAME_DEFAULTS_JSON)
+  @javax.annotation.Nullable
+  private String defaultsJson;
+
+  public static final String SERIALIZED_NAME_DEFINITION_SOURCE = "definition_source";
+  @SerializedName(SERIALIZED_NAME_DEFINITION_SOURCE)
+  @javax.annotation.Nullable
+  private String definitionSource;
+
+  public static final String SERIALIZED_NAME_DISPLAY_NAME = "display_name";
+  @SerializedName(SERIALIZED_NAME_DISPLAY_NAME)
+  @javax.annotation.Nullable
+  private String displayName;
+
   public static final String SERIALIZED_NAME_EFFECT_INDEX = "effect_index";
   @SerializedName(SERIALIZED_NAME_EFFECT_INDEX)
   @javax.annotation.Nullable
@@ -60,6 +86,11 @@ public class AeEffectRow {
   @SerializedName(SERIALIZED_NAME_EFFECT_TYPE)
   @javax.annotation.Nullable
   private String effectType = "";
+
+  public static final String SERIALIZED_NAME_ENABLED = "enabled";
+  @SerializedName(SERIALIZED_NAME_ENABLED)
+  @javax.annotation.Nullable
+  private Boolean enabled = true;
 
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -76,6 +107,11 @@ public class AeEffectRow {
   @javax.annotation.Nullable
   private String matchName = "";
 
+  public static final String SERIALIZED_NAME_PARAM_DEFINITIONS_JSON = "param_definitions_json";
+  @SerializedName(SERIALIZED_NAME_PARAM_DEFINITIONS_JSON)
+  @javax.annotation.Nullable
+  private String paramDefinitionsJson;
+
   public static final String SERIALIZED_NAME_PARAMS_JSON = "params_json";
   @SerializedName(SERIALIZED_NAME_PARAMS_JSON)
   @javax.annotation.Nullable
@@ -83,6 +119,101 @@ public class AeEffectRow {
 
   public AeEffectRow() {
   }
+
+  public AeEffectRow arbitraryJson(@javax.annotation.Nullable String arbitraryJson) {
+    this.arbitraryJson = arbitraryJson;
+    return this;
+  }
+
+  /**
+   * The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp).
+   * @return arbitraryJson
+   */
+  @javax.annotation.Nullable
+  public String getArbitraryJson() {
+    return arbitraryJson;
+  }
+
+  public void setArbitraryJson(@javax.annotation.Nullable String arbitraryJson) {
+    this.arbitraryJson = arbitraryJson;
+  }
+
+
+  public AeEffectRow category(@javax.annotation.Nullable String category) {
+    this.category = category;
+    return this;
+  }
+
+  /**
+   * The effect category.
+   * @return category
+   */
+  @javax.annotation.Nullable
+  public String getCategory() {
+    return category;
+  }
+
+  public void setCategory(@javax.annotation.Nullable String category) {
+    this.category = category;
+  }
+
+
+  public AeEffectRow defaultsJson(@javax.annotation.Nullable String defaultsJson) {
+    this.defaultsJson = defaultsJson;
+    return this;
+  }
+
+  /**
+   * The parameter default values as JSON.
+   * @return defaultsJson
+   */
+  @javax.annotation.Nullable
+  public String getDefaultsJson() {
+    return defaultsJson;
+  }
+
+  public void setDefaultsJson(@javax.annotation.Nullable String defaultsJson) {
+    this.defaultsJson = defaultsJson;
+  }
+
+
+  public AeEffectRow definitionSource(@javax.annotation.Nullable String definitionSource) {
+    this.definitionSource = definitionSource;
+    return this;
+  }
+
+  /**
+   * Where the parameter definitions come from.
+   * @return definitionSource
+   */
+  @javax.annotation.Nullable
+  public String getDefinitionSource() {
+    return definitionSource;
+  }
+
+  public void setDefinitionSource(@javax.annotation.Nullable String definitionSource) {
+    this.definitionSource = definitionSource;
+  }
+
+
+  public AeEffectRow displayName(@javax.annotation.Nullable String displayName) {
+    this.displayName = displayName;
+    return this;
+  }
+
+  /**
+   * The effect display name.
+   * @return displayName
+   */
+  @javax.annotation.Nullable
+  public String getDisplayName() {
+    return displayName;
+  }
+
+  public void setDisplayName(@javax.annotation.Nullable String displayName) {
+    this.displayName = displayName;
+  }
+
 
   public AeEffectRow effectIndex(@javax.annotation.Nullable Integer effectIndex) {
     this.effectIndex = effectIndex;
@@ -120,6 +251,25 @@ public class AeEffectRow {
 
   public void setEffectType(@javax.annotation.Nullable String effectType) {
     this.effectType = effectType;
+  }
+
+
+  public AeEffectRow enabled(@javax.annotation.Nullable Boolean enabled) {
+    this.enabled = enabled;
+    return this;
+  }
+
+  /**
+   * Whether the effect is enabled.
+   * @return enabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getEnabled() {
+    return enabled;
+  }
+
+  public void setEnabled(@javax.annotation.Nullable Boolean enabled) {
+    this.enabled = enabled;
   }
 
 
@@ -182,6 +332,25 @@ public class AeEffectRow {
   }
 
 
+  public AeEffectRow paramDefinitionsJson(@javax.annotation.Nullable String paramDefinitionsJson) {
+    this.paramDefinitionsJson = paramDefinitionsJson;
+    return this;
+  }
+
+  /**
+   * The parameter definitions as JSON.
+   * @return paramDefinitionsJson
+   */
+  @javax.annotation.Nullable
+  public String getParamDefinitionsJson() {
+    return paramDefinitionsJson;
+  }
+
+  public void setParamDefinitionsJson(@javax.annotation.Nullable String paramDefinitionsJson) {
+    this.paramDefinitionsJson = paramDefinitionsJson;
+  }
+
+
   public AeEffectRow paramsJson(@javax.annotation.Nullable String paramsJson) {
     this.paramsJson = paramsJson;
     return this;
@@ -211,28 +380,53 @@ public class AeEffectRow {
       return false;
     }
     AeEffectRow aeEffectRow = (AeEffectRow) o;
-    return Objects.equals(this.effectIndex, aeEffectRow.effectIndex) &&
+    return Objects.equals(this.arbitraryJson, aeEffectRow.arbitraryJson) &&
+        Objects.equals(this.category, aeEffectRow.category) &&
+        Objects.equals(this.defaultsJson, aeEffectRow.defaultsJson) &&
+        Objects.equals(this.definitionSource, aeEffectRow.definitionSource) &&
+        Objects.equals(this.displayName, aeEffectRow.displayName) &&
+        Objects.equals(this.effectIndex, aeEffectRow.effectIndex) &&
         Objects.equals(this.effectType, aeEffectRow.effectType) &&
+        Objects.equals(this.enabled, aeEffectRow.enabled) &&
         Objects.equals(this.id, aeEffectRow.id) &&
         Objects.equals(this.layerId, aeEffectRow.layerId) &&
         Objects.equals(this.matchName, aeEffectRow.matchName) &&
+        Objects.equals(this.paramDefinitionsJson, aeEffectRow.paramDefinitionsJson) &&
         Objects.equals(this.paramsJson, aeEffectRow.paramsJson);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(effectIndex, effectType, id, layerId, matchName, paramsJson);
+    return Objects.hash(arbitraryJson, category, defaultsJson, definitionSource, displayName, effectIndex, effectType, enabled, id, layerId, matchName, paramDefinitionsJson, paramsJson);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeEffectRow {\n");
+    sb.append("    arbitraryJson: ").append(toIndentedString(arbitraryJson)).append("\n");
+    sb.append("    category: ").append(toIndentedString(category)).append("\n");
+    sb.append("    defaultsJson: ").append(toIndentedString(defaultsJson)).append("\n");
+    sb.append("    definitionSource: ").append(toIndentedString(definitionSource)).append("\n");
+    sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    effectIndex: ").append(toIndentedString(effectIndex)).append("\n");
     sb.append("    effectType: ").append(toIndentedString(effectType)).append("\n");
+    sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    layerId: ").append(toIndentedString(layerId)).append("\n");
     sb.append("    matchName: ").append(toIndentedString(matchName)).append("\n");
+    sb.append("    paramDefinitionsJson: ").append(toIndentedString(paramDefinitionsJson)).append("\n");
     sb.append("    paramsJson: ").append(toIndentedString(paramsJson)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -252,7 +446,7 @@ public class AeEffectRow {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("effect_index", "effect_type", "id", "layer_id", "match_name", "params_json"));
+    openapiFields = new HashSet<String>(Arrays.asList("arbitrary_json", "category", "defaults_json", "definition_source", "display_name", "effect_index", "effect_type", "enabled", "id", "layer_id", "match_name", "param_definitions_json", "params_json"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -279,11 +473,29 @@ public class AeEffectRow {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("arbitrary_json") != null && !jsonObj.get("arbitrary_json").isJsonNull()) && !jsonObj.get("arbitrary_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `arbitrary_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("arbitrary_json").toString()));
+      }
+      if ((jsonObj.get("category") != null && !jsonObj.get("category").isJsonNull()) && !jsonObj.get("category").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `category` to be a primitive type in the JSON string but got `%s`", jsonObj.get("category").toString()));
+      }
+      if ((jsonObj.get("defaults_json") != null && !jsonObj.get("defaults_json").isJsonNull()) && !jsonObj.get("defaults_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `defaults_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("defaults_json").toString()));
+      }
+      if ((jsonObj.get("definition_source") != null && !jsonObj.get("definition_source").isJsonNull()) && !jsonObj.get("definition_source").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `definition_source` to be a primitive type in the JSON string but got `%s`", jsonObj.get("definition_source").toString()));
+      }
+      if ((jsonObj.get("display_name") != null && !jsonObj.get("display_name").isJsonNull()) && !jsonObj.get("display_name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `display_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("display_name").toString()));
+      }
       if ((jsonObj.get("effect_type") != null && !jsonObj.get("effect_type").isJsonNull()) && !jsonObj.get("effect_type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `effect_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("effect_type").toString()));
       }
       if ((jsonObj.get("match_name") != null && !jsonObj.get("match_name").isJsonNull()) && !jsonObj.get("match_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `match_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("match_name").toString()));
+      }
+      if ((jsonObj.get("param_definitions_json") != null && !jsonObj.get("param_definitions_json").isJsonNull()) && !jsonObj.get("param_definitions_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `param_definitions_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("param_definitions_json").toString()));
       }
       if ((jsonObj.get("params_json") != null && !jsonObj.get("params_json").isJsonNull()) && !jsonObj.get("params_json").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `params_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("params_json").toString()));

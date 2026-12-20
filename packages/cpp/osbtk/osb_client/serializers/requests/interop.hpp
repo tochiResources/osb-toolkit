@@ -86,6 +86,7 @@ inline std::string request_json(const AeParseLiveOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.enrichment) add("enrichment", json(*value.enrichment));
     if (value.options) add("options", json(*value.options));
     add("snapshot", json(value.snapshot));
     body += "}";

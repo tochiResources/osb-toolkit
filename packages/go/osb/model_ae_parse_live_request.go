@@ -21,6 +21,8 @@ var _ MappedNullable = &AeParseLiveRequest{}
 
 // AeParseLiveRequest `AfterEffects.parseLive`: the live-extraction rows of a project database.
 type AeParseLiveRequest struct {
+	// An optional static `.aep`/`.aepx` project used to fill missing structural metadata and act as a differential oracle; live values and timing win.
+	Enrichment NullableAeLiveEnrichment `json:"enrichment,omitempty"`
 	// How keyframes are parsed (custom easing intensity, ...).
 	Options NullableAeParseOptions `json:"options,omitempty"`
 	// The rows (from `Project.snapshotAe` or a live extraction).
@@ -45,6 +47,49 @@ func NewAeParseLiveRequest(snapshot AeLiveSnapshot) *AeParseLiveRequest {
 func NewAeParseLiveRequestWithDefaults() *AeParseLiveRequest {
 	this := AeParseLiveRequest{}
 	return &this
+}
+
+// GetEnrichment returns the Enrichment field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeParseLiveRequest) GetEnrichment() AeLiveEnrichment {
+	if o == nil || IsNil(o.Enrichment.Get()) {
+		var ret AeLiveEnrichment
+		return ret
+	}
+	return *o.Enrichment.Get()
+}
+
+// GetEnrichmentOk returns a tuple with the Enrichment field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeParseLiveRequest) GetEnrichmentOk() (*AeLiveEnrichment, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Enrichment.Get(), o.Enrichment.IsSet()
+}
+
+// HasEnrichment returns a boolean if a field has been set.
+func (o *AeParseLiveRequest) HasEnrichment() bool {
+	if o != nil && o.Enrichment.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEnrichment gets a reference to the given NullableAeLiveEnrichment and assigns it to the Enrichment field.
+func (o *AeParseLiveRequest) SetEnrichment(v AeLiveEnrichment) {
+	o.Enrichment.Set(&v)
+}
+
+// SetEnrichmentNil sets the value for Enrichment to be an explicit nil
+func (o *AeParseLiveRequest) SetEnrichmentNil() {
+	o.Enrichment.Set(nil)
+}
+
+// UnsetEnrichment ensures that no value is present for Enrichment, not even an explicit nil
+func (o *AeParseLiveRequest) UnsetEnrichment() {
+	o.Enrichment.Unset()
 }
 
 // GetOptions returns the Options field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -124,6 +169,9 @@ func (o AeParseLiveRequest) MarshalJSON() ([]byte, error) {
 
 func (o AeParseLiveRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Enrichment.IsSet() {
+		toSerialize["enrichment"] = o.Enrichment.Get()
+	}
 	if o.Options.IsSet() {
 		toSerialize["options"] = o.Options.Get()
 	}

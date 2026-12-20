@@ -52,14 +52,60 @@ struct AeParseOptions {
     std::optional<std::string> project_root;
 };
 
+/// An optional static `.aep`/`.aepx` project supplied to enrich live rows.
+struct AeLiveEnrichment {
+    /// The static project bytes.
+    std::optional<std::vector<int>> bytes;
+    /// The static file's checksum, for the stale guard.
+    std::optional<std::string> checksum;
+    /// The format; inferred from the path or content when absent.
+    std::optional<std::string> format;
+    /// The static file's modification time in milliseconds, for the stale guard.
+    std::optional<double> mtime_ms;
+    /// The static project file path (used when `bytes` is empty).
+    std::optional<std::string> path;
+    /// The static file's version/save stamp, for the stale guard.
+    std::optional<std::string> version;
+};
+
+/// A `cameras` row of a live After Effects extraction.
+struct AeCameraRow {
+    /// The aperture in pixels.
+    std::optional<double> aperture;
+    /// Whether the camera auto-focuses.
+    std::optional<bool> auto_focus;
+    /// The depth-of-field blur level in percent.
+    std::optional<double> blur_level;
+    /// Whether depth of field is enabled.
+    std::optional<bool> depth_of_field;
+    /// The focus distance in pixels.
+    std::optional<double> focus_distance;
+    /// The layer row id.
+    std::optional<int> layer_id;
+    /// The orientation (`[x, y, z]` degrees) as JSON.
+    std::optional<std::string> orientation;
+    /// The point of interest (`[x, y, z]`) as JSON.
+    std::optional<std::string> point_of_interest;
+    /// The position (`[x, y, z]`) as JSON.
+    std::optional<std::string> position;
+    /// Any remaining camera properties as JSON.
+    std::optional<std::string> properties_json;
+    /// The camera zoom in pixels.
+    std::optional<double> zoom;
+};
+
 /// A `compositions` row of a live After Effects extraction.
 struct AeCompositionRow {
+    /// The background color (`#rrggbb`).
+    std::optional<std::string> background_color;
     /// The After Effects item id.
     std::optional<int> comp_id;
     /// The duration in milliseconds.
     std::optional<double> duration_ms;
     /// The work-area end in milliseconds.
     std::optional<double> end_ms;
+    /// The frame duration in time-base units.
+    std::optional<int> frame_duration;
     /// The frame duration in milliseconds.
     std::optional<double> frame_duration_ms;
     /// The frame rate.
@@ -70,34 +116,88 @@ struct AeCompositionRow {
     std::optional<int> height;
     /// The row id (referenced by `AeLayerRow.comp_id`).
     std::optional<int> id;
+    /// Whether composition motion blur is enabled.
+    std::optional<bool> motion_blur;
     /// The composition name.
     std::optional<std::string> name;
     /// The parent layer row id, when nested.
     std::optional<int> parent_layer_id;
+    /// The pixel aspect x component.
+    std::optional<double> pixel_aspect_x;
+    /// The pixel aspect y component.
+    std::optional<double> pixel_aspect_y;
     /// The project name.
     std::optional<std::string> project;
+    /// The renderer name.
+    std::optional<std::string> renderer;
+    /// The shutter angle in degrees.
+    std::optional<double> shutter_angle;
     /// The work-area start in milliseconds.
     std::optional<double> start_ms;
+    /// The composition time scale (units per second).
+    std::optional<int> time_scale;
     /// The width in pixels.
     std::optional<int> width;
     /// Whether the composition is nested inside another composition.
     std::optional<bool> within_composition;
+    /// The work-area end in milliseconds.
+    std::optional<double> work_area_end_ms;
+    /// The work-area start in milliseconds.
+    std::optional<double> work_area_start_ms;
 };
 
 /// An `effects` row of a live After Effects extraction.
 struct AeEffectRow {
+    /// The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp).
+    std::optional<std::string> arbitrary_json;
+    /// The effect category.
+    std::optional<std::string> category;
+    /// The parameter default values as JSON.
+    std::optional<std::string> defaults_json;
+    /// Where the parameter definitions come from.
+    std::optional<std::string> definition_source;
+    /// The effect display name.
+    std::optional<std::string> display_name;
     /// The effect_index field of AeEffectRow.
     std::optional<int> effect_index;
     /// The effect_type field of AeEffectRow.
     std::optional<std::string> effect_type;
+    /// Whether the effect is enabled.
+    std::optional<bool> enabled;
     /// The id field of AeEffectRow.
     std::optional<int> id;
     /// The layer_id field of AeEffectRow.
     std::optional<int> layer_id;
     /// The match_name field of AeEffectRow.
     std::optional<std::string> match_name;
+    /// The parameter definitions as JSON.
+    std::optional<std::string> param_definitions_json;
     /// The params_json field of AeEffectRow.
     std::optional<std::string> params_json;
+};
+
+/// An `expressions` row of a live After Effects extraction.
+struct AeExpressionRow {
+    /// The property axis (`""`, `x`, `y`, `z`).
+    std::optional<std::string> axis;
+    /// The explicit disabled flag (`tdb4` byte 119 / `expressionEnabled` false).
+    std::optional<bool> disabled;
+    /// The effect row id, for effect property expressions.
+    std::optional<int> effect_id;
+    /// Whether the expression is enabled.
+    std::optional<bool> enabled;
+    /// The expression error reported by After Effects, when any.
+    std::optional<std::string> error;
+    /// The row id.
+    std::optional<int> id;
+    /// The layer row id.
+    std::optional<int> layer_id;
+    /// The After Effects match name of the property, when known.
+    std::optional<std::string> match_name;
+    /// The property name or match name.
+    std::optional<std::string> property;
+    /// The expression source (`property.expression`).
+    std::optional<std::string> source;
 };
 
 /// A `keyframes` row of a live After Effects extraction.
@@ -138,6 +238,10 @@ struct AeKeyframeRow {
 struct AeLayerRow {
     /// Whether the layer blends additively.
     std::optional<bool> additive;
+    /// Whether this is an adjustment layer.
+    std::optional<bool> adjustment_layer;
+    /// The After Effects layer id (`Layer.id`).
+    std::optional<int> ae_layer_id;
     /// Whether the layer's audio is enabled.
     std::optional<bool> audio_enabled;
     /// The left audio level in decibels.
@@ -146,6 +250,8 @@ struct AeLayerRow {
     std::optional<double> audio_level_right;
     /// Whether the frames are auto-generated.
     std::optional<bool> auto_gen;
+    /// Whether transformations are collapsed.
+    std::optional<bool> collapse_transformations;
     /// The layer comment.
     std::optional<std::string> comment;
     /// The composition row id.
@@ -154,16 +260,24 @@ struct AeLayerRow {
     std::optional<bool> dimensions_separated;
     /// The duration in milliseconds.
     std::optional<double> duration_ms;
+    /// Whether effects are enabled.
+    std::optional<bool> effects_enabled;
     /// The out point in milliseconds.
     std::optional<double> end_ms;
+    /// The frame-blending mode (`frameMix`, `pixelMotion`).
+    std::optional<std::string> frame_blending;
     /// The source frame rate.
     std::optional<double> frame_rate;
+    /// Whether this is a guide layer.
+    std::optional<bool> guide_layer;
     /// Whether a transform property has a key at the end.
     std::optional<bool> has_key_at_end;
     /// Whether a transform property has a key at the start.
     std::optional<bool> has_key_at_start;
     /// The row id (referenced by `AeKeyframeRow.layer_id`).
     std::optional<int> id;
+    /// The layer label color index.
+    std::optional<int> label;
     /// The source bitmap height.
     std::optional<int> layer_bitmap_height;
     /// The source bitmap width.
@@ -178,6 +292,10 @@ struct AeLayerRow {
     std::optional<std::string> layer_name;
     /// The layer type.
     std::optional<std::string> layer_type;
+    /// Whether the layer is locked.
+    std::optional<bool> locked;
+    /// Whether motion blur is enabled.
+    std::optional<bool> motion_blur;
     /// The source name.
     std::optional<std::string> name;
     /// The sprite origin.
@@ -190,16 +308,54 @@ struct AeLayerRow {
     std::optional<std::string> parent_name;
     /// The stored asset path.
     std::optional<std::string> path;
+    /// The layer quality (`best`, `draft`, `wireframe`).
+    std::optional<std::string> quality;
+    /// The layer sampling (`bilinear`, `bicubic`).
+    std::optional<std::string> sampling;
+    /// Whether the layer is shy.
+    std::optional<bool> shy;
+    /// Whether the layer is soloed.
+    std::optional<bool> solo;
+    /// The After Effects source item id (`Layer.source.id`).
+    std::optional<int> source_item_id;
     /// The in point in milliseconds.
     std::optional<double> start_ms;
+    /// The layer stretch in percent.
+    std::optional<double> stretch;
     /// Whether the layer is 3D.
     std::optional<bool> three_d;
     /// Whether text is 3D per character.
     std::optional<bool> three_d_per_char;
+    /// The time remap property as JSON.
+    std::optional<std::string> time_remap_json;
     /// Whether the layer is visible.
     std::optional<bool> visible;
     /// Whether the layer was 3D (before conversion).
     std::optional<bool> was_three_d;
+};
+
+/// A `lights` row of a live After Effects extraction.
+struct AeLightRow {
+    /// Whether the light casts shadows.
+    std::optional<bool> casts_shadows;
+    /// The light color (`#rrggbb`).
+    std::optional<std::string> color;
+    /// The light falloff distance in pixels.
+    std::optional<double> falloff;
+    /// The light intensity in percent.
+    std::optional<double> intensity;
+    /// The layer row id.
+    std::optional<int> layer_id;
+    /// The light type (`parallel`, `spot`, `point`, `ambient`).
+    std::optional<std::string> light_type;
+    /// Any remaining light properties as JSON.
+    std::optional<std::string> properties_json;
+    /// The light radius in pixels.
+    std::optional<double> radius;
+    /// The shadow darkness in percent.
+    std::optional<double> shadow_darkness;
+    /// The shadow diffusion in pixels.
+    std::optional<double> shadow_diffusion;
 };
 
 /// A `markers` row of a live After Effects extraction.
@@ -220,6 +376,56 @@ struct AeMarkerRow {
     std::optional<std::string> value;
 };
 
+/// A `masks` row of a live After Effects extraction.
+struct AeMaskRow {
+    /// The mask expansion in pixels.
+    std::optional<double> expansion;
+    /// The horizontal feather in pixels.
+    std::optional<double> feather_x;
+    /// The vertical feather in pixels.
+    std::optional<double> feather_y;
+    /// The row id.
+    std::optional<int> id;
+    /// Whether the mask is inverted.
+    std::optional<bool> inverted;
+    /// The layer row id.
+    std::optional<int> layer_id;
+    /// The 1-based mask index in the mask parade.
+    std::optional<int> mask_index;
+    /// The mask mode (`add`, `subtract`, `intersect`, `lighten`, `darken`, `difference`, `none`).
+    std::optional<std::string> mode;
+    /// The mask name.
+    std::optional<std::string> name;
+    /// The mask opacity in percent.
+    std::optional<double> opacity;
+    /// The mask path as JSON (`{ "vertices": [...], "closed": true }`, or an array of subpaths).
+    std::optional<std::string> path_json;
+    /// The animated mask path keys as JSON (`[{ "time": 0, "value": {...} }]` or ms).
+    std::optional<std::string> path_keys_json;
+};
+
+/// A `mattes` row of a live After Effects extraction.
+struct AeMatteRow {
+    /// The row id.
+    std::optional<int> id;
+    /// Whether the matte is inverted.
+    std::optional<bool> inverted;
+    /// The layer row id the matte applies to.
+    std::optional<int> layer_id;
+    /// Whether the matte is linked to the source layer (`setTrackMatte`).
+    std::optional<bool> linked;
+    /// The After Effects layer id of the matte layer.
+    std::optional<int> matte_ae_layer_id;
+    /// The matte layer row id.
+    std::optional<int> matte_layer_id;
+    /// The matte layer index in the composition.
+    std::optional<double> matte_layer_index;
+    /// The matte layer name.
+    std::optional<std::string> matte_layer_name;
+    /// The matte mode (`alpha`, `alphaInverted`, `luma`, `lumaInverted`).
+    std::optional<std::string> mode;
+};
+
 /// A `shape` row of a live After Effects extraction.
 struct AeShapeRow {
     /// The dash_gap field of AeShapeRow.
@@ -230,6 +436,20 @@ struct AeShapeRow {
     std::optional<double> dash_spacing;
     /// The fill_composite field of AeShapeRow.
     std::optional<std::string> fill_composite;
+    /// The fill_opacity field of AeShapeRow.
+    std::optional<double> fill_opacity;
+    /// The gradient_end_x field of AeShapeRow.
+    std::optional<double> gradient_end_x;
+    /// The gradient_end_y field of AeShapeRow.
+    std::optional<double> gradient_end_y;
+    /// The gradient_start_x field of AeShapeRow.
+    std::optional<double> gradient_start_x;
+    /// The gradient_start_y field of AeShapeRow.
+    std::optional<double> gradient_start_y;
+    /// The gradient_type field of AeShapeRow.
+    std::optional<std::string> gradient_type;
+    /// The group_path field of AeShapeRow.
+    std::optional<std::string> group_path;
     /// The has_dash field of AeShapeRow.
     std::optional<bool> has_dash;
     /// The has_fill field of AeShapeRow.
@@ -248,6 +468,12 @@ struct AeShapeRow {
     std::optional<std::string> line_join;
     /// The line_miter_limit field of AeShapeRow.
     std::optional<double> line_miter_limit;
+    /// The merge_mode field of AeShapeRow.
+    std::optional<int> merge_mode;
+    /// The offset_amount field of AeShapeRow.
+    std::optional<double> offset_amount;
+    /// The operators_json field of AeShapeRow.
+    std::optional<std::string> operators_json;
     /// The outer_radius field of AeShapeRow.
     std::optional<double> outer_radius;
     /// The outer_roundness field of AeShapeRow.
@@ -258,10 +484,24 @@ struct AeShapeRow {
     std::optional<double> pos_offset_x;
     /// The pos_offset_y field of AeShapeRow.
     std::optional<double> pos_offset_y;
+    /// The pucker_amount field of AeShapeRow.
+    std::optional<double> pucker_amount;
     /// The rect_roundness field of AeShapeRow.
     std::optional<double> rect_roundness;
+    /// The repeater_copies field of AeShapeRow.
+    std::optional<double> repeater_copies;
+    /// The repeater_offset_x field of AeShapeRow.
+    std::optional<double> repeater_offset_x;
+    /// The repeater_offset_y field of AeShapeRow.
+    std::optional<double> repeater_offset_y;
+    /// The repeater_rotation field of AeShapeRow.
+    std::optional<double> repeater_rotation;
+    /// The repeater_scale field of AeShapeRow.
+    std::optional<double> repeater_scale;
     /// The rotation field of AeShapeRow.
     std::optional<double> rotation;
+    /// The round_radius field of AeShapeRow.
+    std::optional<double> round_radius;
     /// The shape_size_x field of AeShapeRow.
     std::optional<double> shape_size_x;
     /// The shape_size_y field of AeShapeRow.
@@ -272,10 +512,28 @@ struct AeShapeRow {
     std::optional<double> skew;
     /// The skew_axis field of AeShapeRow.
     std::optional<double> skew_axis;
+    /// The stroke_opacity field of AeShapeRow.
+    std::optional<double> stroke_opacity;
     /// The stroke_width field of AeShapeRow.
     std::optional<double> stroke_width;
+    /// The trim_end field of AeShapeRow.
+    std::optional<double> trim_end;
+    /// The trim_offset field of AeShapeRow.
+    std::optional<double> trim_offset;
+    /// The trim_start field of AeShapeRow.
+    std::optional<double> trim_start;
+    /// The twist_angle field of AeShapeRow.
+    std::optional<double> twist_angle;
     /// The vertices_json field of AeShapeRow.
     std::optional<std::string> vertices_json;
+    /// The wiggle_amount field of AeShapeRow.
+    std::optional<double> wiggle_amount;
+    /// The wiggle_frequency field of AeShapeRow.
+    std::optional<double> wiggle_frequency;
+    /// The zigzag_ridges field of AeShapeRow.
+    std::optional<double> zigzag_ridges;
+    /// The zigzag_size field of AeShapeRow.
+    std::optional<double> zigzag_size;
 };
 
 /// A `solid` row of a live After Effects extraction.
@@ -296,14 +554,26 @@ struct AeSolidRow {
 struct AeTextRow {
     /// The all_caps field of AeTextRow.
     std::optional<bool> all_caps;
+    /// The apply_fill field of AeTextRow.
+    std::optional<bool> apply_fill;
+    /// The apply_stroke field of AeTextRow.
+    std::optional<bool> apply_stroke;
     /// The baseline_locs field of AeTextRow.
     std::optional<std::string> baseline_locs;
     /// The baseline_shift field of AeTextRow.
     std::optional<double> baseline_shift;
+    /// The box_json field of AeTextRow.
+    std::optional<std::string> box_json;
     /// The color field of AeTextRow.
     std::optional<std::string> color;
+    /// The faux_bold field of AeTextRow.
+    std::optional<bool> faux_bold;
+    /// The faux_italic field of AeTextRow.
+    std::optional<bool> faux_italic;
     /// The font_family field of AeTextRow.
     std::optional<std::string> font_family;
+    /// The font_index field of AeTextRow.
+    std::optional<int> font_index;
     /// The font_location field of AeTextRow.
     std::optional<std::string> font_location;
     /// The font_name field of AeTextRow.
@@ -312,6 +582,8 @@ struct AeTextRow {
     std::optional<double> font_size;
     /// The font_style field of AeTextRow.
     std::optional<std::string> font_style;
+    /// The fonts_json field of AeTextRow.
+    std::optional<std::string> fonts_json;
     /// The has_color_fill field of AeTextRow.
     std::optional<bool> has_color_fill;
     /// The has_stroke field of AeTextRow.
@@ -320,18 +592,32 @@ struct AeTextRow {
     std::optional<bool> horizontal;
     /// The input field of AeTextRow.
     std::optional<std::string> input;
+    /// The justification field of AeTextRow.
+    std::optional<std::string> justification;
+    /// The kerning_json field of AeTextRow.
+    std::optional<std::string> kerning_json;
     /// The layer_id field of AeTextRow.
     std::optional<int> layer_id;
     /// The line_height field of AeTextRow.
     std::optional<double> line_height;
+    /// The line_orientation field of AeTextRow.
+    std::optional<std::string> line_orientation;
+    /// The paragraph_runs_json field of AeTextRow.
+    std::optional<std::string> paragraph_runs_json;
     /// The scale_x field of AeTextRow.
     std::optional<double> scale_x;
     /// The scale_y field of AeTextRow.
     std::optional<double> scale_y;
     /// The stroke_color field of AeTextRow.
     std::optional<std::string> stroke_color;
+    /// The stroke_over_fill field of AeTextRow.
+    std::optional<bool> stroke_over_fill;
     /// The stroke_thickness field of AeTextRow.
     std::optional<double> stroke_thickness;
+    /// The style_runs_json field of AeTextRow.
+    std::optional<std::string> style_runs_json;
+    /// The text_composer field of AeTextRow.
+    std::optional<std::string> text_composer;
     /// The tracking field of AeTextRow.
     std::optional<double> tracking;
     /// The tsume field of AeTextRow.
@@ -340,20 +626,40 @@ struct AeTextRow {
 
 /// The rows of a live After Effects extraction (a project database).
 struct AeLiveSnapshot {
+    /// The `cameras` rows.
+    std::optional<std::vector<AeCameraRow>> cameras;
     /// The `compositions` rows.
     std::optional<std::vector<AeCompositionRow>> compositions;
     /// The `effects` rows.
     std::optional<std::vector<AeEffectRow>> effects;
+    /// The `expressions` rows.
+    std::optional<std::vector<AeExpressionRow>> expressions;
     /// The `keyframes` rows.
     std::optional<std::vector<AeKeyframeRow>> keyframes;
     /// The `layers` rows, in extraction order.
     std::optional<std::vector<AeLayerRow>> layers;
+    /// The `lights` rows.
+    std::optional<std::vector<AeLightRow>> lights;
     /// The `markers` rows.
     std::optional<std::vector<AeMarkerRow>> markers;
+    /// The `masks` rows.
+    std::optional<std::vector<AeMaskRow>> masks;
+    /// The `mattes` rows.
+    std::optional<std::vector<AeMatteRow>> mattes;
+    /// The extraction schema version.
+    std::optional<int> schema_version;
     /// The `shape` rows.
     std::optional<std::vector<AeShapeRow>> shape;
     /// The `solid` rows.
     std::optional<std::vector<AeSolidRow>> solid;
+    /// The static project's checksum, for the stale guard.
+    std::optional<std::string> source_checksum;
+    /// The static project file the extraction came from, when known.
+    std::optional<std::string> source_file;
+    /// The static project's modification time in milliseconds, for the stale guard.
+    std::optional<double> source_mtime_ms;
+    /// The static project's version/save stamp, for the stale guard.
+    std::optional<std::string> source_version;
     /// The `text` rows.
     std::optional<std::vector<AeTextRow>> text;
 };
@@ -1654,6 +1960,42 @@ struct AeStoryboardOptions {
     std::optional<bool> include_invisible;
 };
 
+/// One diagnostic from optional static enrichment or row normalization.
+struct AeDiagnostic {
+    /// The After Effects layer id, when applicable.
+    std::optional<int> ae_layer_id;
+    /// The After Effects composition item id, when applicable.
+    std::optional<int> comp_id;
+    /// A stable short category (`stale-static-source`, `merged-layer-metadata`, ...).
+    std::optional<std::string> kind;
+    /// A human-readable detail.
+    std::optional<std::string> message;
+};
+
+/// A normalized camera layer's properties.
+struct AeCamera {
+    /// The aperture in pixels.
+    std::optional<double> aperture;
+    /// Whether the camera auto-focuses.
+    std::optional<bool> auto_focus;
+    /// The depth-of-field blur level in percent.
+    std::optional<double> blur_level;
+    /// Whether depth of field is enabled.
+    std::optional<bool> depth_of_field;
+    /// The focus distance in pixels.
+    std::optional<double> focus_distance;
+    /// The orientation `[x, y, z]` in degrees.
+    std::optional<std::string> orientation;
+    /// The point of interest `[x, y, z]`.
+    std::optional<std::string> point_of_interest;
+    /// The position `[x, y, z]`.
+    std::optional<std::string> position;
+    /// Any remaining properties.
+    std::optional<std::string> properties;
+    /// The zoom in pixels.
+    std::optional<double> zoom;
+};
+
 /// One keyframe of an [`AeChannel`], in storyboard units.
 struct AeKeyframe {
     /// The exact After Effects temporal ease of that segment, when known.
@@ -1680,16 +2022,148 @@ struct AeChannel {
     std::string property = "";
 };
 
+/// One point of a curves LUT.
+struct AeCurvePoint {
+    /// The input value (0-255).
+    std::optional<int> x;
+    /// The output value (0-255).
+    std::optional<int> y;
+};
+
+/// A Curves effect's arbitrary data.
+struct AeCurves {
+    /// The RGB, Red, Green, Blue and Alpha curves as `(input, output)` points.
+    std::optional<std::vector<std::vector<AeCurvePoint>>> curves;
+};
+
+/// A normalized property expression on a layer or effect.
+struct AeExpression {
+    /// The property axis (`""`, `x`, `y`, `z`).
+    std::optional<std::string> axis;
+    /// Whether the expression is explicitly disabled.
+    std::optional<bool> disabled;
+    /// The 1-based effect index, for effect property expressions.
+    std::optional<int> effect_index;
+    /// Whether the expression is enabled.
+    std::optional<bool> enabled;
+    /// The expression error reported by After Effects, when any.
+    std::optional<std::string> error;
+    /// The After Effects match name, when known.
+    std::optional<std::string> match_name;
+    /// The property name or match name.
+    std::optional<std::string> property;
+    /// The expression source.
+    std::optional<std::string> source;
+};
+
+/// One Hue/Saturation color range.
+struct AeHueSaturationRange {
+    /// The hue, saturation and lightness offsets.
+    std::optional<std::vector<int>> hsl;
+    /// The four boundary values (two lower, two upper).
+    std::optional<std::vector<int>> points;
+};
+
+/// A Hue/Saturation effect's arbitrary data.
+struct AeHueSaturation {
+    /// The master hue, saturation and lightness.
+    std::optional<std::vector<int>> master;
+    /// The six color ranges.
+    std::optional<std::vector<AeHueSaturationRange>> ranges;
+};
+
+/// A Levels effect's arbitrary data.
+struct AeLevels {
+    /// RGB, Red, Green, Blue and Alpha channels: input black, white, gamma, output black, white.
+    std::optional<std::vector<std::vector<double>>> channels;
+    /// The stored header words.
+    std::optional<std::vector<int>> header;
+};
+
+/// One Mesh Warp vertex.
+struct AeMeshVertex {
+    /// The bottom handle.
+    std::optional<std::vector<double>> bottom;
+    /// The left handle.
+    std::optional<std::vector<double>> left;
+    /// The vertex position.
+    std::optional<std::vector<double>> position;
+    /// The right handle.
+    std::optional<std::vector<double>> right;
+    /// The top handle.
+    std::optional<std::vector<double>> top;
+};
+
+/// A Mesh Warp effect's arbitrary data.
+struct AeMeshWarp {
+    /// The number of grid columns (vertices - 1).
+    std::optional<int> columns;
+    /// The number of grid rows (vertices - 1).
+    std::optional<int> rows;
+    /// The stored tail bytes.
+    std::optional<std::vector<int>> tail;
+    /// Per-vertex position and four tangents.
+    std::optional<std::vector<AeMeshVertex>> vertices;
+};
+
 /// A supported After Effects effect on a layer.
 struct AeEffect {
+    /// The effect's arbitrary data as JSON.
+    std::optional<std::string> arbitrary;
+    /// The effect category.
+    std::optional<std::string> category;
+    /// Decoded Curves arbitrary data, when present.
+    std::optional<AeCurves> curves;
+    /// The parameter default values.
+    std::optional<std::string> defaults;
+    /// Where the parameter definitions come from (`instance`, `project`, `otherInstance`, `missing`).
+    std::optional<std::string> definition_source;
+    /// The effect display name.
+    std::optional<std::string> display_name;
     /// The 1-based effect index in the effect stack.
     std::optional<int> effect_index;
     /// The effect family (`fill`, `audioSpectrum`, `audioWaveform`, ...).
     std::optional<std::string> effect_type;
+    /// Whether the effect is enabled.
+    std::optional<bool> enabled;
+    /// Expressions on this effect's parameters.
+    std::optional<std::vector<AeExpression>> expressions;
+    /// Decoded Hue/Saturation arbitrary data, when present.
+    std::optional<AeHueSaturation> hue_saturation;
+    /// The effect row id from a live extraction.
+    std::optional<int> id;
+    /// Decoded Levels arbitrary data, when present.
+    std::optional<AeLevels> levels;
     /// The After Effects match name (e.g. `ADBE Fill`).
     std::optional<std::string> match_name;
+    /// Decoded Mesh Warp arbitrary data, when present.
+    std::optional<AeMeshWarp> mesh_warp;
+    /// The parameter definitions (name, kind, options, range, default).
+    std::optional<std::string> param_definitions;
     /// The effect parameters, including color keyframes for `fill`.
     std::optional<std::string> params;
+};
+
+/// A normalized light layer's properties.
+struct AeLight {
+    /// Whether the light casts shadows.
+    std::optional<bool> casts_shadows;
+    /// The color (`#rrggbb`).
+    std::optional<std::string> color;
+    /// The falloff distance in pixels.
+    std::optional<double> falloff;
+    /// The intensity in percent.
+    std::optional<double> intensity;
+    /// The light type (`parallel`, `spot`, `point`, `ambient`).
+    std::optional<std::string> light_type;
+    /// Any remaining properties.
+    std::optional<std::string> properties;
+    /// The radius in pixels.
+    std::optional<double> radius;
+    /// The shadow darkness in percent.
+    std::optional<double> shadow_darkness;
+    /// The shadow diffusion in pixels.
+    std::optional<double> shadow_diffusion;
 };
 
 /// A layer or composition marker.
@@ -1704,6 +2178,58 @@ struct AeMarker {
     std::optional<std::string> value;
 };
 
+/// One key of an animated mask path.
+struct AeMaskPathKey {
+    /// The named easing of the segment starting at this key.
+    std::optional<std::string> easing;
+    /// Whether the segment holds.
+    std::optional<bool> hold;
+    /// The composition time in milliseconds.
+    std::optional<double> time;
+    /// The path at this key.
+    std::optional<std::string> value;
+};
+
+/// A normalized layer mask.
+struct AeMask {
+    /// The mask expansion in pixels.
+    std::optional<double> expansion;
+    /// The horizontal feather in pixels.
+    std::optional<double> feather_x;
+    /// The vertical feather in pixels.
+    std::optional<double> feather_y;
+    /// The 1-based mask index.
+    std::optional<int> index;
+    /// Whether the mask is inverted.
+    std::optional<bool> inverted;
+    /// The mask mode (`add`, `subtract`, `intersect`, `lighten`, `darken`, `difference`, `none`).
+    std::optional<std::string> mode;
+    /// The mask name.
+    std::optional<std::string> name;
+    /// The mask opacity in percent.
+    std::optional<double> opacity;
+    /// The mask path (static or first key).
+    std::optional<std::string> path;
+    /// The animated path keys.
+    std::optional<std::vector<AeMaskPathKey>> path_keys;
+};
+
+/// A normalized track matte on a layer.
+struct AeTrackMatte {
+    /// The After Effects layer id of the matte layer.
+    std::optional<int> ae_layer_id;
+    /// Whether the matte is inverted.
+    std::optional<bool> inverted;
+    /// The matte layer row id.
+    std::optional<int> layer_id;
+    /// The matte layer index in the composition.
+    std::optional<double> layer_index;
+    /// The matte layer name.
+    std::optional<std::string> layer_name;
+    /// The matte mode (`alpha`, `alphaInverted`, `luma`, `lumaInverted`).
+    std::optional<std::string> mode;
+};
+
 /// A shape geometry item with its paint details.
 struct AeShape {
     /// The dashGap field of AeShape.
@@ -1716,6 +2242,20 @@ struct AeShape {
     std::optional<std::string> fill_color;
     /// The fillComposite field of AeShape.
     std::optional<std::string> fill_composite;
+    /// The fill opacity in percent.
+    std::optional<double> fill_opacity;
+    /// The gradient end point.
+    std::optional<double> gradient_end_x;
+    /// The gradient end point.
+    std::optional<double> gradient_end_y;
+    /// The gradient start point.
+    std::optional<double> gradient_start_x;
+    /// The gradient start point.
+    std::optional<double> gradient_start_y;
+    /// The gradient type (`linear`, `radial`).
+    std::optional<std::string> gradient_type;
+    /// The shape group path (`name/name`), when nested.
+    std::optional<std::string> group_path;
     /// The hasDash field of AeShape.
     std::optional<bool> has_dash;
     /// The hasFill field of AeShape.
@@ -1732,6 +2272,12 @@ struct AeShape {
     std::optional<std::string> line_join;
     /// The lineMiterLimit field of AeShape.
     std::optional<double> line_miter_limit;
+    /// Merge Paths mode code.
+    std::optional<int> merge_mode;
+    /// Offset Paths amount.
+    std::optional<double> offset_amount;
+    /// Any additional shape operators as JSON.
+    std::optional<std::string> operators;
     /// The outerRadius field of AeShape.
     std::optional<double> outer_radius;
     /// The outerRoundness field of AeShape.
@@ -1742,10 +2288,24 @@ struct AeShape {
     std::optional<double> pos_offset_x;
     /// The posOffsetY field of AeShape.
     std::optional<double> pos_offset_y;
+    /// Pucker & Bloat amount.
+    std::optional<double> pucker_amount;
     /// The rectRoundness field of AeShape.
     std::optional<double> rect_roundness;
+    /// Repeater copies.
+    std::optional<double> repeater_copies;
+    /// Repeater offset x.
+    std::optional<double> repeater_offset_x;
+    /// Repeater offset y.
+    std::optional<double> repeater_offset_y;
+    /// Repeater rotation in degrees.
+    std::optional<double> repeater_rotation;
+    /// Repeater scale in percent.
+    std::optional<double> repeater_scale;
     /// The rotation field of AeShape.
     std::optional<double> rotation;
+    /// Round Corners radius.
+    std::optional<double> round_radius;
     /// The shapeSizeX field of AeShape.
     std::optional<double> shape_size_x;
     /// The shapeSizeY field of AeShape.
@@ -1758,10 +2318,28 @@ struct AeShape {
     std::optional<double> skew_axis;
     /// The stroke color (`#rrggbb`), when read from the vector paint.
     std::optional<std::string> stroke_color;
+    /// The stroke opacity in percent.
+    std::optional<double> stroke_opacity;
     /// The strokeWidth field of AeShape.
     std::optional<double> stroke_width;
+    /// Trim Paths end in percent.
+    std::optional<double> trim_end;
+    /// Trim Paths offset in degrees.
+    std::optional<double> trim_offset;
+    /// Trim Paths start in percent.
+    std::optional<double> trim_start;
+    /// Twist angle in degrees.
+    std::optional<double> twist_angle;
     /// The verticesJson field of AeShape.
     std::optional<std::string> vertices_json;
+    /// Wiggle Paths size.
+    std::optional<double> wiggle_amount;
+    /// Wiggle Paths frequency.
+    std::optional<double> wiggle_frequency;
+    /// Zig Zag ridges per segment.
+    std::optional<double> zigzag_ridges;
+    /// Zig Zag size.
+    std::optional<double> zigzag_size;
 };
 
 /// A solid layer's source details.
@@ -1776,18 +2354,134 @@ struct AeSolid {
     std::optional<bool> hide;
 };
 
+/// A paragraph (box) text frame.
+struct AeTextBox {
+    /// The frame height.
+    std::optional<double> height;
+    /// The frame width.
+    std::optional<double> width;
+    /// The frame's left edge.
+    std::optional<double> x;
+    /// The frame's top edge.
+    std::optional<double> y;
+};
+
+/// One manual kerning run of a text document.
+struct AeKernRun {
+    /// The kerning amount.
+    std::optional<double> amount;
+    /// The run length in characters.
+    std::optional<int> length;
+};
+
+/// One paragraph run of a text document.
+struct AeTextParagraphRun {
+    /// Whether auto-hyphenation is on.
+    std::optional<bool> auto_hyphenate;
+    /// The text direction code.
+    std::optional<int> direction;
+    /// The end indent.
+    std::optional<double> end_indent;
+    /// Whether the every-line composer is on.
+    std::optional<bool> every_line_composer;
+    /// The first line indent.
+    std::optional<double> first_line_indent;
+    /// Whether hanging roman punctuation is on.
+    std::optional<bool> hanging_roman;
+    /// The justification (`left`, `right`, `center`, `fullLeft`, ...).
+    std::optional<std::string> justification;
+    /// The leading type code.
+    std::optional<int> leading_type;
+    /// The run length in characters.
+    std::optional<int> length;
+    /// Space after the paragraph.
+    std::optional<double> space_after;
+    /// Space before the paragraph.
+    std::optional<double> space_before;
+    /// The start indent.
+    std::optional<double> start_indent;
+};
+
+/// One style run of a text document.
+struct AeTextStyleRun {
+    /// Whether fill is applied.
+    std::optional<bool> apply_fill;
+    /// Whether stroke is applied.
+    std::optional<bool> apply_stroke;
+    /// The auto kerning mode (`none`, `metrics`, `optical`).
+    std::optional<std::string> auto_kern;
+    /// Whether auto leading is on.
+    std::optional<bool> auto_leading;
+    /// The baseline mode (`normal`, `superscript`, `subscript`).
+    std::optional<std::string> baseline;
+    /// The baseline direction.
+    std::optional<int> baseline_direction;
+    /// The baseline shift.
+    std::optional<double> baseline_shift;
+    /// The capitalisation (`normal`, `small`, `all`).
+    std::optional<std::string> caps;
+    /// The digit set.
+    std::optional<int> digit_set;
+    /// Whether faux bold is on.
+    std::optional<bool> faux_bold;
+    /// Whether faux italic is on.
+    std::optional<bool> faux_italic;
+    /// The fill color (`#rrggbb`).
+    std::optional<std::string> fill_color;
+    /// The font index into the document's font list.
+    std::optional<int> font_index;
+    /// The font size.
+    std::optional<double> font_size;
+    /// The horizontal scale multiplier.
+    std::optional<double> horizontal_scale;
+    /// The leading, when set.
+    std::optional<double> leading;
+    /// The run length in characters.
+    std::optional<int> length;
+    /// Whether ligatures are on.
+    std::optional<bool> ligatures;
+    /// The stroke line join.
+    std::optional<int> line_join;
+    /// Whether line breaks are suppressed.
+    std::optional<bool> no_break;
+    /// The stroke color (`#rrggbb`).
+    std::optional<std::string> stroke_color;
+    /// Whether stroke draws over fill.
+    std::optional<bool> stroke_over_fill;
+    /// The stroke width.
+    std::optional<double> stroke_width;
+    /// The tracking amount.
+    std::optional<double> tracking;
+    /// The tsume setting.
+    std::optional<double> tsume;
+    /// The vertical scale multiplier.
+    std::optional<double> vertical_scale;
+};
+
 /// A text layer's document details.
 struct AeText {
     /// The allCaps field of AeText.
     std::optional<bool> all_caps;
+    /// Whether fill is applied.
+    std::optional<bool> apply_fill;
+    /// Whether stroke is applied.
+    std::optional<bool> apply_stroke;
     /// The baselineLocs field of AeText.
     std::optional<std::string> baseline_locs;
     /// The baselineShift field of AeText.
     std::optional<double> baseline_shift;
+    /// The paragraph (box) text frame.
+    std::optional<AeTextBox> box_frame;
     /// The color field of AeText.
     std::optional<std::string> color;
+    /// Whether faux bold is on.
+    std::optional<bool> faux_bold;
+    /// Whether faux italic is on.
+    std::optional<bool> faux_italic;
     /// The fontFamily field of AeText.
     std::optional<std::string> font_family;
+    /// The selected font index.
+    std::optional<int> font_index;
     /// The fontLocation field of AeText.
     std::optional<std::string> font_location;
     /// The fontName field of AeText.
@@ -1796,6 +2490,8 @@ struct AeText {
     std::optional<double> font_size;
     /// The fontStyle field of AeText.
     std::optional<std::string> font_style;
+    /// The document's font list.
+    std::optional<std::vector<std::string>> fonts;
     /// The hasColorFill field of AeText.
     std::optional<bool> has_color_fill;
     /// The hasStroke field of AeText.
@@ -1804,16 +2500,30 @@ struct AeText {
     std::optional<bool> horizontal;
     /// The input field of AeText.
     std::optional<std::string> input;
+    /// The paragraph justification.
+    std::optional<std::string> justification;
+    /// Manual kerning runs.
+    std::optional<std::vector<AeKernRun>> kerning;
     /// The lineHeight field of AeText.
     std::optional<double> line_height;
+    /// The line orientation (`horizontal`/`vertical`).
+    std::optional<std::string> line_orientation;
+    /// Paragraph runs.
+    std::optional<std::vector<AeTextParagraphRun>> paragraph_runs;
     /// The scaleX field of AeText.
     std::optional<double> scale_x;
     /// The scaleY field of AeText.
     std::optional<double> scale_y;
     /// The strokeColor field of AeText.
     std::optional<std::string> stroke_color;
+    /// Whether stroke draws over fill.
+    std::optional<bool> stroke_over_fill;
     /// The strokeThickness field of AeText.
     std::optional<double> stroke_thickness;
+    /// Style runs.
+    std::optional<std::vector<AeTextStyleRun>> style_runs;
+    /// The text composer name.
+    std::optional<std::string> text_composer;
     /// The tracking field of AeText.
     std::optional<double> tracking;
     /// The tsume field of AeText.
@@ -1824,6 +2534,10 @@ struct AeText {
 struct AeLayer {
     /// Whether the layer blends additively.
     std::optional<bool> additive;
+    /// Whether this is an adjustment layer.
+    std::optional<bool> adjustment;
+    /// The After Effects layer id (`Layer.id`), when known.
+    std::optional<int> ae_layer_id;
     /// Whether the layer's audio is enabled.
     std::optional<bool> audio_enabled;
     /// The left audio level in decibels (audio layers).
@@ -1834,28 +2548,52 @@ struct AeLayer {
     std::optional<bool> auto_gen;
     /// The normalized After Effects blending mode (`Normal`, `Add`, ...).
     std::optional<std::string> blending_mode;
+    /// Camera properties, for camera layers.
+    std::optional<AeCamera> camera;
     /// The animatable property axes.
     std::optional<std::vector<AeChannel>> channels;
+    /// Whether transformations are collapsed.
+    std::optional<bool> collapse_transformations;
     /// The layer comment, when set.
     std::optional<std::string> comment;
     /// Supported effects on this layer.
     std::optional<std::vector<AeEffect>> effects;
+    /// Whether effects are enabled.
+    std::optional<bool> effects_enabled;
     /// The composition out point in milliseconds.
     double end_time = 0.0;
+    /// Property expressions on this layer.
+    std::optional<std::vector<AeExpression>> expressions;
+    /// The frame-blending mode (`frameMix`, `pixelMotion`).
+    std::optional<std::string> frame_blending;
     /// The source frame rate, for sequences.
     std::optional<double> frame_rate;
+    /// Whether this is a guide layer.
+    std::optional<bool> guide;
     /// The layer id (unique within the project).
     int id = 0;
     /// Whether an AeToOsb `ignore` marker asks to skip this layer.
     std::optional<bool> ignore;
     /// The 1-based layer index in its composition.
     int index = 0;
+    /// The layer label color index.
+    std::optional<int> label;
     /// AeToOsb's `group;<name>;` marker comment, when present.
     std::optional<std::string> layer_group;
     /// The layer type.
     std::string layer_type = "Composition";
+    /// Light properties, for light layers.
+    std::optional<AeLight> light;
+    /// Whether the layer is locked.
+    std::optional<bool> locked;
     /// The layer markers.
     std::optional<std::vector<AeMarker>> markers;
+    /// Layer masks.
+    std::optional<std::vector<AeMask>> masks;
+    /// The track matte, when present.
+    std::optional<AeTrackMatte> matte;
+    /// Whether motion blur is enabled.
+    std::optional<bool> motion_blur;
     /// The layer name.
     std::string name = "";
     /// The sprite origin.
@@ -1866,26 +2604,46 @@ struct AeLayer {
     std::optional<int> parent_id;
     /// The source asset path (relative to the project), when known.
     std::optional<std::string> path;
+    /// The render quality (`best`, `draft`, `wireframe`).
+    std::optional<std::string> quality;
+    /// The sampling mode (`bilinear`, `bicubic`).
+    std::optional<std::string> sampling;
     /// Shape layer geometries.
     std::optional<std::vector<AeShape>> shapes;
+    /// Whether the layer is shy.
+    std::optional<bool> shy;
     /// Solid layer details.
     std::optional<AeSolid> solid;
+    /// Whether the layer is soloed.
+    std::optional<bool> solo;
+    /// The After Effects source item id, when known.
+    std::optional<int> source_ae_item_id;
     /// The source item id, when the layer draws one.
     std::optional<int> source_id;
     /// The composition in point in milliseconds.
     double start_time = 0.0;
+    /// The layer stretch in percent (100 = normal, negative = reversed).
+    std::optional<double> stretch;
     /// Text layer details.
     std::optional<AeText> text;
     /// Whether the layer is a 3D layer.
     std::optional<bool> three_d;
+    /// The time remap property, when present.
+    std::optional<std::string> time_remap;
     /// Whether the layer is visible (video enabled).
     std::optional<bool> visible;
 };
 
 /// A project item: a folder, composition or footage.
 struct AeItem {
+    /// The After Effects item id (`Item.id`), when known.
+    std::optional<int> ae_item_id;
+    /// The composition background color (`#rrggbb`).
+    std::optional<std::string> background_color;
     /// The duration in milliseconds (compositions and footage).
     std::optional<double> duration;
+    /// The composition frame duration in time-base units.
+    std::optional<int> frame_duration;
     /// The frame rate (compositions and footage).
     std::optional<double> frame_rate;
     /// The height in pixels (compositions and footage).
@@ -1898,26 +2656,44 @@ struct AeItem {
     std::optional<std::vector<AeLayer>> layers;
     /// Composition markers.
     std::optional<std::vector<AeMarker>> markers;
+    /// Whether composition motion blur is enabled.
+    std::optional<bool> motion_blur;
     /// The item name.
     std::string name = "";
     /// The containing folder's id.
     std::optional<int> parent_id;
     /// The footage file path or source item path, when known.
     std::optional<std::string> path;
+    /// The composition pixel aspect x component.
+    std::optional<double> pixel_aspect_x;
+    /// The composition pixel aspect y component.
+    std::optional<double> pixel_aspect_y;
+    /// The composition renderer name.
+    std::optional<std::string> renderer;
+    /// The composition shutter angle in degrees.
+    std::optional<double> shutter_angle;
     /// Whether the footage is a solid.
     std::optional<bool> solid;
     /// The solid fill color (`#rrggbb`), for solid footage.
     std::optional<std::string> solid_color;
+    /// The composition time scale (units per second).
+    std::optional<int> time_scale;
     /// The width in pixels (compositions and footage).
     std::optional<int> width;
     /// Whether a live extraction marked this composition as nested.
     std::optional<bool> within_composition;
+    /// The work-area end in milliseconds.
+    std::optional<double> work_area_end;
+    /// The work-area start in milliseconds.
+    std::optional<double> work_area_start;
 };
 
 /// An After Effects project in storyboard units.
 struct AeProject {
     /// Bits per channel (8, 16 or 32).
     std::optional<int> bit_depth;
+    /// Diagnostics from optional static enrichment or row normalization.
+    std::optional<std::vector<AeDiagnostic>> diagnostics;
     /// The expression engine (`javascript-1.0`/`extendscript`), when known.
     std::optional<std::string> expression_engine;
     /// Every item, depth-first; folders, compositions and footage.

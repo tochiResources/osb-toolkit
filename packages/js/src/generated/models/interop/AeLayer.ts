@@ -20,27 +20,6 @@ import {
     AeLayerTypeToJSON,
     AeLayerTypeToJSONTyped,
 } from './AeLayerType';
-import type { AeText } from './AeText';
-import {
-    AeTextFromJSON,
-    AeTextFromJSONTyped,
-    AeTextToJSON,
-    AeTextToJSONTyped,
-} from './AeText';
-import type { OsbLayer } from '../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
-import type { AeSolid } from './AeSolid';
-import {
-    AeSolidFromJSON,
-    AeSolidFromJSONTyped,
-    AeSolidToJSON,
-    AeSolidToJSONTyped,
-} from './AeSolid';
 import type { AeChannel } from './AeChannel';
 import {
     AeChannelFromJSON,
@@ -48,13 +27,13 @@ import {
     AeChannelToJSON,
     AeChannelToJSONTyped,
 } from './AeChannel';
-import type { AeEffect } from './AeEffect';
+import type { AeCamera } from './AeCamera';
 import {
-    AeEffectFromJSON,
-    AeEffectFromJSONTyped,
-    AeEffectToJSON,
-    AeEffectToJSONTyped,
-} from './AeEffect';
+    AeCameraFromJSON,
+    AeCameraFromJSONTyped,
+    AeCameraToJSON,
+    AeCameraToJSONTyped,
+} from './AeCamera';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
     OsbOriginFromJSON,
@@ -76,6 +55,62 @@ import {
     AeShapeToJSON,
     AeShapeToJSONTyped,
 } from './AeShape';
+import type { AeMask } from './AeMask';
+import {
+    AeMaskFromJSON,
+    AeMaskFromJSONTyped,
+    AeMaskToJSON,
+    AeMaskToJSONTyped,
+} from './AeMask';
+import type { AeTrackMatte } from './AeTrackMatte';
+import {
+    AeTrackMatteFromJSON,
+    AeTrackMatteFromJSONTyped,
+    AeTrackMatteToJSON,
+    AeTrackMatteToJSONTyped,
+} from './AeTrackMatte';
+import type { AeText } from './AeText';
+import {
+    AeTextFromJSON,
+    AeTextFromJSONTyped,
+    AeTextToJSON,
+    AeTextToJSONTyped,
+} from './AeText';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
+import type { AeSolid } from './AeSolid';
+import {
+    AeSolidFromJSON,
+    AeSolidFromJSONTyped,
+    AeSolidToJSON,
+    AeSolidToJSONTyped,
+} from './AeSolid';
+import type { AeEffect } from './AeEffect';
+import {
+    AeEffectFromJSON,
+    AeEffectFromJSONTyped,
+    AeEffectToJSON,
+    AeEffectToJSONTyped,
+} from './AeEffect';
+import type { AeLight } from './AeLight';
+import {
+    AeLightFromJSON,
+    AeLightFromJSONTyped,
+    AeLightToJSON,
+    AeLightToJSONTyped,
+} from './AeLight';
+import type { AeExpression } from './AeExpression';
+import {
+    AeExpressionFromJSON,
+    AeExpressionFromJSONTyped,
+    AeExpressionToJSON,
+    AeExpressionToJSONTyped,
+} from './AeExpression';
 
 /**
  * A composition layer.
@@ -87,6 +122,14 @@ export interface AeLayer {
      * Whether the layer blends additively.
      */
     additive?: boolean;
+    /**
+     * Whether this is an adjustment layer.
+     */
+    adjustment?: boolean;
+    /**
+     * The After Effects layer id (`Layer.id`), when known.
+     */
+    aeLayerId?: number | null;
     /**
      * Whether the layer's audio is enabled.
      */
@@ -108,9 +151,17 @@ export interface AeLayer {
      */
     blendingMode?: string;
     /**
+     * Camera properties, for camera layers.
+     */
+    camera?: AeCamera | null;
+    /**
      * The animatable property axes.
      */
     channels?: Array<AeChannel>;
+    /**
+     * Whether transformations are collapsed.
+     */
+    collapseTransformations?: boolean;
     /**
      * The layer comment, when set.
      */
@@ -120,13 +171,29 @@ export interface AeLayer {
      */
     effects?: Array<AeEffect>;
     /**
+     * Whether effects are enabled.
+     */
+    effectsEnabled?: boolean;
+    /**
      * The composition out point in milliseconds.
      */
     endTime: number;
     /**
+     * Property expressions on this layer.
+     */
+    expressions?: Array<AeExpression>;
+    /**
+     * The frame-blending mode (`frameMix`, `pixelMotion`).
+     */
+    frameBlending?: string | null;
+    /**
      * The source frame rate, for sequences.
      */
     frameRate?: number | null;
+    /**
+     * Whether this is a guide layer.
+     */
+    guide?: boolean;
     /**
      * The layer id (unique within the project).
      */
@@ -140,6 +207,10 @@ export interface AeLayer {
      */
     index: number;
     /**
+     * The layer label color index.
+     */
+    label?: number | null;
+    /**
      * AeToOsb's `group;<name>;` marker comment, when present.
      */
     layerGroup?: string | null;
@@ -148,9 +219,29 @@ export interface AeLayer {
      */
     layerType: AeLayerType;
     /**
+     * Light properties, for light layers.
+     */
+    light?: AeLight | null;
+    /**
+     * Whether the layer is locked.
+     */
+    locked?: boolean;
+    /**
      * The layer markers.
      */
     markers?: Array<AeMarker>;
+    /**
+     * Layer masks.
+     */
+    masks?: Array<AeMask>;
+    /**
+     * The track matte, when present.
+     */
+    matte?: AeTrackMatte | null;
+    /**
+     * Whether motion blur is enabled.
+     */
+    motionBlur?: boolean;
     /**
      * The layer name.
      */
@@ -172,13 +263,33 @@ export interface AeLayer {
      */
     path?: string | null;
     /**
+     * The render quality (`best`, `draft`, `wireframe`).
+     */
+    quality?: string | null;
+    /**
+     * The sampling mode (`bilinear`, `bicubic`).
+     */
+    sampling?: string | null;
+    /**
      * Shape layer geometries.
      */
     shapes?: Array<AeShape>;
     /**
+     * Whether the layer is shy.
+     */
+    shy?: boolean;
+    /**
      * Solid layer details.
      */
     solid?: AeSolid | null;
+    /**
+     * Whether the layer is soloed.
+     */
+    solo?: boolean;
+    /**
+     * The After Effects source item id, when known.
+     */
+    sourceAeItemId?: number | null;
     /**
      * The source item id, when the layer draws one.
      */
@@ -188,6 +299,10 @@ export interface AeLayer {
      */
     startTime: number;
     /**
+     * The layer stretch in percent (100 = normal, negative = reversed).
+     */
+    stretch?: number | null;
+    /**
      * Text layer details.
      */
     text?: AeText | null;
@@ -195,6 +310,10 @@ export interface AeLayer {
      * Whether the layer is a 3D layer.
      */
     threeD?: boolean;
+    /**
+     * The time remap property, when present.
+     */
+    timeRemap?: object | null;
     /**
      * Whether the layer is visible (video enabled).
      */
@@ -233,33 +352,54 @@ export function AeLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
     return {
         
         'additive': json['additive'] == null ? undefined : json['additive'],
+        'adjustment': json['adjustment'] == null ? undefined : json['adjustment'],
+        'aeLayerId': json['aeLayerId'] === undefined ? undefined : json['aeLayerId'] === null ? null : json['aeLayerId'],
         'audioEnabled': json['audioEnabled'] == null ? undefined : json['audioEnabled'],
         'audioLevelLeft': json['audioLevelLeft'] === undefined ? undefined : json['audioLevelLeft'] === null ? null : json['audioLevelLeft'],
         'audioLevelRight': json['audioLevelRight'] === undefined ? undefined : json['audioLevelRight'] === null ? null : json['audioLevelRight'],
         'autoGen': json['autoGen'] == null ? undefined : json['autoGen'],
         'blendingMode': json['blendingMode'] == null ? undefined : json['blendingMode'],
+        'camera': json['camera'] === undefined ? undefined : json['camera'] === null ? null : AeCameraFromJSON(json['camera']),
         'channels': json['channels'] == null ? undefined : ((json['channels'] as Array<any>).map(AeChannelFromJSON)),
+        'collapseTransformations': json['collapseTransformations'] == null ? undefined : json['collapseTransformations'],
         'comment': json['comment'] === undefined ? undefined : json['comment'] === null ? null : json['comment'],
         'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(AeEffectFromJSON)),
+        'effectsEnabled': json['effectsEnabled'] == null ? undefined : json['effectsEnabled'],
         'endTime': json['endTime'],
+        'expressions': json['expressions'] == null ? undefined : ((json['expressions'] as Array<any>).map(AeExpressionFromJSON)),
+        'frameBlending': json['frameBlending'] === undefined ? undefined : json['frameBlending'] === null ? null : json['frameBlending'],
         'frameRate': json['frameRate'] === undefined ? undefined : json['frameRate'] === null ? null : json['frameRate'],
+        'guide': json['guide'] == null ? undefined : json['guide'],
         'id': json['id'],
         'ignore': json['ignore'] == null ? undefined : json['ignore'],
         'index': json['index'],
+        'label': json['label'] === undefined ? undefined : json['label'] === null ? null : json['label'],
         'layerGroup': json['layerGroup'] === undefined ? undefined : json['layerGroup'] === null ? null : json['layerGroup'],
         'layerType': AeLayerTypeFromJSON(json['layerType']),
+        'light': json['light'] === undefined ? undefined : json['light'] === null ? null : AeLightFromJSON(json['light']),
+        'locked': json['locked'] == null ? undefined : json['locked'],
         'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(AeMarkerFromJSON)),
+        'masks': json['masks'] == null ? undefined : ((json['masks'] as Array<any>).map(AeMaskFromJSON)),
+        'matte': json['matte'] === undefined ? undefined : json['matte'] === null ? null : AeTrackMatteFromJSON(json['matte']),
+        'motionBlur': json['motionBlur'] == null ? undefined : json['motionBlur'],
         'name': json['name'],
         'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
         'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromJSON(json['osbLayer']),
         'parentId': json['parentId'] === undefined ? undefined : json['parentId'] === null ? null : json['parentId'],
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
+        'quality': json['quality'] === undefined ? undefined : json['quality'] === null ? null : json['quality'],
+        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : json['sampling'],
         'shapes': json['shapes'] == null ? undefined : ((json['shapes'] as Array<any>).map(AeShapeFromJSON)),
+        'shy': json['shy'] == null ? undefined : json['shy'],
         'solid': json['solid'] === undefined ? undefined : json['solid'] === null ? null : AeSolidFromJSON(json['solid']),
+        'solo': json['solo'] == null ? undefined : json['solo'],
+        'sourceAeItemId': json['sourceAeItemId'] === undefined ? undefined : json['sourceAeItemId'] === null ? null : json['sourceAeItemId'],
         'sourceId': json['sourceId'] === undefined ? undefined : json['sourceId'] === null ? null : json['sourceId'],
         'startTime': json['startTime'],
+        'stretch': json['stretch'] === undefined ? undefined : json['stretch'] === null ? null : json['stretch'],
         'text': json['text'] === undefined ? undefined : json['text'] === null ? null : AeTextFromJSON(json['text']),
         'threeD': json['threeD'] == null ? undefined : json['threeD'],
+        'timeRemap': json['timeRemap'] === undefined ? undefined : json['timeRemap'] === null ? null : json['timeRemap'],
         'visible': json['visible'] == null ? undefined : json['visible'],
     };
 }
@@ -282,33 +422,54 @@ export function AeLayerToJSONTyped(value?: AeLayer | null, ignoreDiscriminator: 
     return {
         
         'additive': value['additive'],
+        'adjustment': value['adjustment'],
+        'aeLayerId': value['aeLayerId'],
         'audioEnabled': value['audioEnabled'],
         'audioLevelLeft': value['audioLevelLeft'],
         'audioLevelRight': value['audioLevelRight'],
         'autoGen': value['autoGen'],
         'blendingMode': value['blendingMode'],
+        'camera': AeCameraToJSON(value['camera']),
         'channels': value['channels'] == null ? undefined : ((value['channels'] as Array<any>).map(AeChannelToJSON)),
+        'collapseTransformations': value['collapseTransformations'],
         'comment': value['comment'],
         'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(AeEffectToJSON)),
+        'effectsEnabled': value['effectsEnabled'],
         'endTime': value['endTime'],
+        'expressions': value['expressions'] == null ? undefined : ((value['expressions'] as Array<any>).map(AeExpressionToJSON)),
+        'frameBlending': value['frameBlending'],
         'frameRate': value['frameRate'],
+        'guide': value['guide'],
         'id': value['id'],
         'ignore': value['ignore'],
         'index': value['index'],
+        'label': value['label'],
         'layerGroup': value['layerGroup'],
         'layerType': AeLayerTypeToJSON(value['layerType']),
+        'light': AeLightToJSON(value['light']),
+        'locked': value['locked'],
         'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(AeMarkerToJSON)),
+        'masks': value['masks'] == null ? undefined : ((value['masks'] as Array<any>).map(AeMaskToJSON)),
+        'matte': AeTrackMatteToJSON(value['matte']),
+        'motionBlur': value['motionBlur'],
         'name': value['name'],
         'origin': OsbOriginToJSON(value['origin']),
         'osbLayer': OsbLayerToJSON(value['osbLayer']),
         'parentId': value['parentId'],
         'path': value['path'],
+        'quality': value['quality'],
+        'sampling': value['sampling'],
         'shapes': value['shapes'] == null ? undefined : ((value['shapes'] as Array<any>).map(AeShapeToJSON)),
+        'shy': value['shy'],
         'solid': AeSolidToJSON(value['solid']),
+        'solo': value['solo'],
+        'sourceAeItemId': value['sourceAeItemId'],
         'sourceId': value['sourceId'],
         'startTime': value['startTime'],
+        'stretch': value['stretch'],
         'text': AeTextToJSON(value['text']),
         'threeD': value['threeD'],
+        'timeRemap': value['timeRemap'],
         'visible': value['visible'],
     };
 }

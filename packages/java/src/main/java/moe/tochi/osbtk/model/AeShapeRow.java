@@ -72,6 +72,41 @@ public class AeShapeRow {
   @javax.annotation.Nullable
   private String fillComposite;
 
+  public static final String SERIALIZED_NAME_FILL_OPACITY = "fill_opacity";
+  @SerializedName(SERIALIZED_NAME_FILL_OPACITY)
+  @javax.annotation.Nullable
+  private Double fillOpacity;
+
+  public static final String SERIALIZED_NAME_GRADIENT_END_X = "gradient_end_x";
+  @SerializedName(SERIALIZED_NAME_GRADIENT_END_X)
+  @javax.annotation.Nullable
+  private Double gradientEndX;
+
+  public static final String SERIALIZED_NAME_GRADIENT_END_Y = "gradient_end_y";
+  @SerializedName(SERIALIZED_NAME_GRADIENT_END_Y)
+  @javax.annotation.Nullable
+  private Double gradientEndY;
+
+  public static final String SERIALIZED_NAME_GRADIENT_START_X = "gradient_start_x";
+  @SerializedName(SERIALIZED_NAME_GRADIENT_START_X)
+  @javax.annotation.Nullable
+  private Double gradientStartX;
+
+  public static final String SERIALIZED_NAME_GRADIENT_START_Y = "gradient_start_y";
+  @SerializedName(SERIALIZED_NAME_GRADIENT_START_Y)
+  @javax.annotation.Nullable
+  private Double gradientStartY;
+
+  public static final String SERIALIZED_NAME_GRADIENT_TYPE = "gradient_type";
+  @SerializedName(SERIALIZED_NAME_GRADIENT_TYPE)
+  @javax.annotation.Nullable
+  private String gradientType;
+
+  public static final String SERIALIZED_NAME_GROUP_PATH = "group_path";
+  @SerializedName(SERIALIZED_NAME_GROUP_PATH)
+  @javax.annotation.Nullable
+  private String groupPath;
+
   public static final String SERIALIZED_NAME_HAS_DASH = "has_dash";
   @SerializedName(SERIALIZED_NAME_HAS_DASH)
   @javax.annotation.Nullable
@@ -117,6 +152,21 @@ public class AeShapeRow {
   @javax.annotation.Nullable
   private Double lineMiterLimit;
 
+  public static final String SERIALIZED_NAME_MERGE_MODE = "merge_mode";
+  @SerializedName(SERIALIZED_NAME_MERGE_MODE)
+  @javax.annotation.Nullable
+  private Long mergeMode;
+
+  public static final String SERIALIZED_NAME_OFFSET_AMOUNT = "offset_amount";
+  @SerializedName(SERIALIZED_NAME_OFFSET_AMOUNT)
+  @javax.annotation.Nullable
+  private Double offsetAmount;
+
+  public static final String SERIALIZED_NAME_OPERATORS_JSON = "operators_json";
+  @SerializedName(SERIALIZED_NAME_OPERATORS_JSON)
+  @javax.annotation.Nullable
+  private String operatorsJson;
+
   public static final String SERIALIZED_NAME_OUTER_RADIUS = "outer_radius";
   @SerializedName(SERIALIZED_NAME_OUTER_RADIUS)
   @javax.annotation.Nullable
@@ -142,15 +192,50 @@ public class AeShapeRow {
   @javax.annotation.Nullable
   private Double posOffsetY;
 
+  public static final String SERIALIZED_NAME_PUCKER_AMOUNT = "pucker_amount";
+  @SerializedName(SERIALIZED_NAME_PUCKER_AMOUNT)
+  @javax.annotation.Nullable
+  private Double puckerAmount;
+
   public static final String SERIALIZED_NAME_RECT_ROUNDNESS = "rect_roundness";
   @SerializedName(SERIALIZED_NAME_RECT_ROUNDNESS)
   @javax.annotation.Nullable
   private Double rectRoundness;
 
+  public static final String SERIALIZED_NAME_REPEATER_COPIES = "repeater_copies";
+  @SerializedName(SERIALIZED_NAME_REPEATER_COPIES)
+  @javax.annotation.Nullable
+  private Double repeaterCopies;
+
+  public static final String SERIALIZED_NAME_REPEATER_OFFSET_X = "repeater_offset_x";
+  @SerializedName(SERIALIZED_NAME_REPEATER_OFFSET_X)
+  @javax.annotation.Nullable
+  private Double repeaterOffsetX;
+
+  public static final String SERIALIZED_NAME_REPEATER_OFFSET_Y = "repeater_offset_y";
+  @SerializedName(SERIALIZED_NAME_REPEATER_OFFSET_Y)
+  @javax.annotation.Nullable
+  private Double repeaterOffsetY;
+
+  public static final String SERIALIZED_NAME_REPEATER_ROTATION = "repeater_rotation";
+  @SerializedName(SERIALIZED_NAME_REPEATER_ROTATION)
+  @javax.annotation.Nullable
+  private Double repeaterRotation;
+
+  public static final String SERIALIZED_NAME_REPEATER_SCALE = "repeater_scale";
+  @SerializedName(SERIALIZED_NAME_REPEATER_SCALE)
+  @javax.annotation.Nullable
+  private Double repeaterScale;
+
   public static final String SERIALIZED_NAME_ROTATION = "rotation";
   @SerializedName(SERIALIZED_NAME_ROTATION)
   @javax.annotation.Nullable
   private Double rotation;
+
+  public static final String SERIALIZED_NAME_ROUND_RADIUS = "round_radius";
+  @SerializedName(SERIALIZED_NAME_ROUND_RADIUS)
+  @javax.annotation.Nullable
+  private Double roundRadius;
 
   public static final String SERIALIZED_NAME_SHAPE_SIZE_X = "shape_size_x";
   @SerializedName(SERIALIZED_NAME_SHAPE_SIZE_X)
@@ -177,15 +262,60 @@ public class AeShapeRow {
   @javax.annotation.Nullable
   private Double skewAxis;
 
+  public static final String SERIALIZED_NAME_STROKE_OPACITY = "stroke_opacity";
+  @SerializedName(SERIALIZED_NAME_STROKE_OPACITY)
+  @javax.annotation.Nullable
+  private Double strokeOpacity;
+
   public static final String SERIALIZED_NAME_STROKE_WIDTH = "stroke_width";
   @SerializedName(SERIALIZED_NAME_STROKE_WIDTH)
   @javax.annotation.Nullable
   private Double strokeWidth;
 
+  public static final String SERIALIZED_NAME_TRIM_END = "trim_end";
+  @SerializedName(SERIALIZED_NAME_TRIM_END)
+  @javax.annotation.Nullable
+  private Double trimEnd;
+
+  public static final String SERIALIZED_NAME_TRIM_OFFSET = "trim_offset";
+  @SerializedName(SERIALIZED_NAME_TRIM_OFFSET)
+  @javax.annotation.Nullable
+  private Double trimOffset;
+
+  public static final String SERIALIZED_NAME_TRIM_START = "trim_start";
+  @SerializedName(SERIALIZED_NAME_TRIM_START)
+  @javax.annotation.Nullable
+  private Double trimStart;
+
+  public static final String SERIALIZED_NAME_TWIST_ANGLE = "twist_angle";
+  @SerializedName(SERIALIZED_NAME_TWIST_ANGLE)
+  @javax.annotation.Nullable
+  private Double twistAngle;
+
   public static final String SERIALIZED_NAME_VERTICES_JSON = "vertices_json";
   @SerializedName(SERIALIZED_NAME_VERTICES_JSON)
   @javax.annotation.Nullable
   private String verticesJson;
+
+  public static final String SERIALIZED_NAME_WIGGLE_AMOUNT = "wiggle_amount";
+  @SerializedName(SERIALIZED_NAME_WIGGLE_AMOUNT)
+  @javax.annotation.Nullable
+  private Double wiggleAmount;
+
+  public static final String SERIALIZED_NAME_WIGGLE_FREQUENCY = "wiggle_frequency";
+  @SerializedName(SERIALIZED_NAME_WIGGLE_FREQUENCY)
+  @javax.annotation.Nullable
+  private Double wiggleFrequency;
+
+  public static final String SERIALIZED_NAME_ZIGZAG_RIDGES = "zigzag_ridges";
+  @SerializedName(SERIALIZED_NAME_ZIGZAG_RIDGES)
+  @javax.annotation.Nullable
+  private Double zigzagRidges;
+
+  public static final String SERIALIZED_NAME_ZIGZAG_SIZE = "zigzag_size";
+  @SerializedName(SERIALIZED_NAME_ZIGZAG_SIZE)
+  @javax.annotation.Nullable
+  private Double zigzagSize;
 
   public AeShapeRow() {
   }
@@ -263,6 +393,139 @@ public class AeShapeRow {
 
   public void setFillComposite(@javax.annotation.Nullable String fillComposite) {
     this.fillComposite = fillComposite;
+  }
+
+
+  public AeShapeRow fillOpacity(@javax.annotation.Nullable Double fillOpacity) {
+    this.fillOpacity = fillOpacity;
+    return this;
+  }
+
+  /**
+   * The fill_opacity field of AeShapeRow.
+   * @return fillOpacity
+   */
+  @javax.annotation.Nullable
+  public Double getFillOpacity() {
+    return fillOpacity;
+  }
+
+  public void setFillOpacity(@javax.annotation.Nullable Double fillOpacity) {
+    this.fillOpacity = fillOpacity;
+  }
+
+
+  public AeShapeRow gradientEndX(@javax.annotation.Nullable Double gradientEndX) {
+    this.gradientEndX = gradientEndX;
+    return this;
+  }
+
+  /**
+   * The gradient_end_x field of AeShapeRow.
+   * @return gradientEndX
+   */
+  @javax.annotation.Nullable
+  public Double getGradientEndX() {
+    return gradientEndX;
+  }
+
+  public void setGradientEndX(@javax.annotation.Nullable Double gradientEndX) {
+    this.gradientEndX = gradientEndX;
+  }
+
+
+  public AeShapeRow gradientEndY(@javax.annotation.Nullable Double gradientEndY) {
+    this.gradientEndY = gradientEndY;
+    return this;
+  }
+
+  /**
+   * The gradient_end_y field of AeShapeRow.
+   * @return gradientEndY
+   */
+  @javax.annotation.Nullable
+  public Double getGradientEndY() {
+    return gradientEndY;
+  }
+
+  public void setGradientEndY(@javax.annotation.Nullable Double gradientEndY) {
+    this.gradientEndY = gradientEndY;
+  }
+
+
+  public AeShapeRow gradientStartX(@javax.annotation.Nullable Double gradientStartX) {
+    this.gradientStartX = gradientStartX;
+    return this;
+  }
+
+  /**
+   * The gradient_start_x field of AeShapeRow.
+   * @return gradientStartX
+   */
+  @javax.annotation.Nullable
+  public Double getGradientStartX() {
+    return gradientStartX;
+  }
+
+  public void setGradientStartX(@javax.annotation.Nullable Double gradientStartX) {
+    this.gradientStartX = gradientStartX;
+  }
+
+
+  public AeShapeRow gradientStartY(@javax.annotation.Nullable Double gradientStartY) {
+    this.gradientStartY = gradientStartY;
+    return this;
+  }
+
+  /**
+   * The gradient_start_y field of AeShapeRow.
+   * @return gradientStartY
+   */
+  @javax.annotation.Nullable
+  public Double getGradientStartY() {
+    return gradientStartY;
+  }
+
+  public void setGradientStartY(@javax.annotation.Nullable Double gradientStartY) {
+    this.gradientStartY = gradientStartY;
+  }
+
+
+  public AeShapeRow gradientType(@javax.annotation.Nullable String gradientType) {
+    this.gradientType = gradientType;
+    return this;
+  }
+
+  /**
+   * The gradient_type field of AeShapeRow.
+   * @return gradientType
+   */
+  @javax.annotation.Nullable
+  public String getGradientType() {
+    return gradientType;
+  }
+
+  public void setGradientType(@javax.annotation.Nullable String gradientType) {
+    this.gradientType = gradientType;
+  }
+
+
+  public AeShapeRow groupPath(@javax.annotation.Nullable String groupPath) {
+    this.groupPath = groupPath;
+    return this;
+  }
+
+  /**
+   * The group_path field of AeShapeRow.
+   * @return groupPath
+   */
+  @javax.annotation.Nullable
+  public String getGroupPath() {
+    return groupPath;
+  }
+
+  public void setGroupPath(@javax.annotation.Nullable String groupPath) {
+    this.groupPath = groupPath;
   }
 
 
@@ -438,6 +701,63 @@ public class AeShapeRow {
   }
 
 
+  public AeShapeRow mergeMode(@javax.annotation.Nullable Long mergeMode) {
+    this.mergeMode = mergeMode;
+    return this;
+  }
+
+  /**
+   * The merge_mode field of AeShapeRow.
+   * @return mergeMode
+   */
+  @javax.annotation.Nullable
+  public Long getMergeMode() {
+    return mergeMode;
+  }
+
+  public void setMergeMode(@javax.annotation.Nullable Long mergeMode) {
+    this.mergeMode = mergeMode;
+  }
+
+
+  public AeShapeRow offsetAmount(@javax.annotation.Nullable Double offsetAmount) {
+    this.offsetAmount = offsetAmount;
+    return this;
+  }
+
+  /**
+   * The offset_amount field of AeShapeRow.
+   * @return offsetAmount
+   */
+  @javax.annotation.Nullable
+  public Double getOffsetAmount() {
+    return offsetAmount;
+  }
+
+  public void setOffsetAmount(@javax.annotation.Nullable Double offsetAmount) {
+    this.offsetAmount = offsetAmount;
+  }
+
+
+  public AeShapeRow operatorsJson(@javax.annotation.Nullable String operatorsJson) {
+    this.operatorsJson = operatorsJson;
+    return this;
+  }
+
+  /**
+   * The operators_json field of AeShapeRow.
+   * @return operatorsJson
+   */
+  @javax.annotation.Nullable
+  public String getOperatorsJson() {
+    return operatorsJson;
+  }
+
+  public void setOperatorsJson(@javax.annotation.Nullable String operatorsJson) {
+    this.operatorsJson = operatorsJson;
+  }
+
+
   public AeShapeRow outerRadius(@javax.annotation.Nullable Double outerRadius) {
     this.outerRadius = outerRadius;
     return this;
@@ -533,6 +853,25 @@ public class AeShapeRow {
   }
 
 
+  public AeShapeRow puckerAmount(@javax.annotation.Nullable Double puckerAmount) {
+    this.puckerAmount = puckerAmount;
+    return this;
+  }
+
+  /**
+   * The pucker_amount field of AeShapeRow.
+   * @return puckerAmount
+   */
+  @javax.annotation.Nullable
+  public Double getPuckerAmount() {
+    return puckerAmount;
+  }
+
+  public void setPuckerAmount(@javax.annotation.Nullable Double puckerAmount) {
+    this.puckerAmount = puckerAmount;
+  }
+
+
   public AeShapeRow rectRoundness(@javax.annotation.Nullable Double rectRoundness) {
     this.rectRoundness = rectRoundness;
     return this;
@@ -552,6 +891,101 @@ public class AeShapeRow {
   }
 
 
+  public AeShapeRow repeaterCopies(@javax.annotation.Nullable Double repeaterCopies) {
+    this.repeaterCopies = repeaterCopies;
+    return this;
+  }
+
+  /**
+   * The repeater_copies field of AeShapeRow.
+   * @return repeaterCopies
+   */
+  @javax.annotation.Nullable
+  public Double getRepeaterCopies() {
+    return repeaterCopies;
+  }
+
+  public void setRepeaterCopies(@javax.annotation.Nullable Double repeaterCopies) {
+    this.repeaterCopies = repeaterCopies;
+  }
+
+
+  public AeShapeRow repeaterOffsetX(@javax.annotation.Nullable Double repeaterOffsetX) {
+    this.repeaterOffsetX = repeaterOffsetX;
+    return this;
+  }
+
+  /**
+   * The repeater_offset_x field of AeShapeRow.
+   * @return repeaterOffsetX
+   */
+  @javax.annotation.Nullable
+  public Double getRepeaterOffsetX() {
+    return repeaterOffsetX;
+  }
+
+  public void setRepeaterOffsetX(@javax.annotation.Nullable Double repeaterOffsetX) {
+    this.repeaterOffsetX = repeaterOffsetX;
+  }
+
+
+  public AeShapeRow repeaterOffsetY(@javax.annotation.Nullable Double repeaterOffsetY) {
+    this.repeaterOffsetY = repeaterOffsetY;
+    return this;
+  }
+
+  /**
+   * The repeater_offset_y field of AeShapeRow.
+   * @return repeaterOffsetY
+   */
+  @javax.annotation.Nullable
+  public Double getRepeaterOffsetY() {
+    return repeaterOffsetY;
+  }
+
+  public void setRepeaterOffsetY(@javax.annotation.Nullable Double repeaterOffsetY) {
+    this.repeaterOffsetY = repeaterOffsetY;
+  }
+
+
+  public AeShapeRow repeaterRotation(@javax.annotation.Nullable Double repeaterRotation) {
+    this.repeaterRotation = repeaterRotation;
+    return this;
+  }
+
+  /**
+   * The repeater_rotation field of AeShapeRow.
+   * @return repeaterRotation
+   */
+  @javax.annotation.Nullable
+  public Double getRepeaterRotation() {
+    return repeaterRotation;
+  }
+
+  public void setRepeaterRotation(@javax.annotation.Nullable Double repeaterRotation) {
+    this.repeaterRotation = repeaterRotation;
+  }
+
+
+  public AeShapeRow repeaterScale(@javax.annotation.Nullable Double repeaterScale) {
+    this.repeaterScale = repeaterScale;
+    return this;
+  }
+
+  /**
+   * The repeater_scale field of AeShapeRow.
+   * @return repeaterScale
+   */
+  @javax.annotation.Nullable
+  public Double getRepeaterScale() {
+    return repeaterScale;
+  }
+
+  public void setRepeaterScale(@javax.annotation.Nullable Double repeaterScale) {
+    this.repeaterScale = repeaterScale;
+  }
+
+
   public AeShapeRow rotation(@javax.annotation.Nullable Double rotation) {
     this.rotation = rotation;
     return this;
@@ -568,6 +1002,25 @@ public class AeShapeRow {
 
   public void setRotation(@javax.annotation.Nullable Double rotation) {
     this.rotation = rotation;
+  }
+
+
+  public AeShapeRow roundRadius(@javax.annotation.Nullable Double roundRadius) {
+    this.roundRadius = roundRadius;
+    return this;
+  }
+
+  /**
+   * The round_radius field of AeShapeRow.
+   * @return roundRadius
+   */
+  @javax.annotation.Nullable
+  public Double getRoundRadius() {
+    return roundRadius;
+  }
+
+  public void setRoundRadius(@javax.annotation.Nullable Double roundRadius) {
+    this.roundRadius = roundRadius;
   }
 
 
@@ -666,6 +1119,25 @@ public class AeShapeRow {
   }
 
 
+  public AeShapeRow strokeOpacity(@javax.annotation.Nullable Double strokeOpacity) {
+    this.strokeOpacity = strokeOpacity;
+    return this;
+  }
+
+  /**
+   * The stroke_opacity field of AeShapeRow.
+   * @return strokeOpacity
+   */
+  @javax.annotation.Nullable
+  public Double getStrokeOpacity() {
+    return strokeOpacity;
+  }
+
+  public void setStrokeOpacity(@javax.annotation.Nullable Double strokeOpacity) {
+    this.strokeOpacity = strokeOpacity;
+  }
+
+
   public AeShapeRow strokeWidth(@javax.annotation.Nullable Double strokeWidth) {
     this.strokeWidth = strokeWidth;
     return this;
@@ -682,6 +1154,82 @@ public class AeShapeRow {
 
   public void setStrokeWidth(@javax.annotation.Nullable Double strokeWidth) {
     this.strokeWidth = strokeWidth;
+  }
+
+
+  public AeShapeRow trimEnd(@javax.annotation.Nullable Double trimEnd) {
+    this.trimEnd = trimEnd;
+    return this;
+  }
+
+  /**
+   * The trim_end field of AeShapeRow.
+   * @return trimEnd
+   */
+  @javax.annotation.Nullable
+  public Double getTrimEnd() {
+    return trimEnd;
+  }
+
+  public void setTrimEnd(@javax.annotation.Nullable Double trimEnd) {
+    this.trimEnd = trimEnd;
+  }
+
+
+  public AeShapeRow trimOffset(@javax.annotation.Nullable Double trimOffset) {
+    this.trimOffset = trimOffset;
+    return this;
+  }
+
+  /**
+   * The trim_offset field of AeShapeRow.
+   * @return trimOffset
+   */
+  @javax.annotation.Nullable
+  public Double getTrimOffset() {
+    return trimOffset;
+  }
+
+  public void setTrimOffset(@javax.annotation.Nullable Double trimOffset) {
+    this.trimOffset = trimOffset;
+  }
+
+
+  public AeShapeRow trimStart(@javax.annotation.Nullable Double trimStart) {
+    this.trimStart = trimStart;
+    return this;
+  }
+
+  /**
+   * The trim_start field of AeShapeRow.
+   * @return trimStart
+   */
+  @javax.annotation.Nullable
+  public Double getTrimStart() {
+    return trimStart;
+  }
+
+  public void setTrimStart(@javax.annotation.Nullable Double trimStart) {
+    this.trimStart = trimStart;
+  }
+
+
+  public AeShapeRow twistAngle(@javax.annotation.Nullable Double twistAngle) {
+    this.twistAngle = twistAngle;
+    return this;
+  }
+
+  /**
+   * The twist_angle field of AeShapeRow.
+   * @return twistAngle
+   */
+  @javax.annotation.Nullable
+  public Double getTwistAngle() {
+    return twistAngle;
+  }
+
+  public void setTwistAngle(@javax.annotation.Nullable Double twistAngle) {
+    this.twistAngle = twistAngle;
   }
 
 
@@ -704,6 +1252,82 @@ public class AeShapeRow {
   }
 
 
+  public AeShapeRow wiggleAmount(@javax.annotation.Nullable Double wiggleAmount) {
+    this.wiggleAmount = wiggleAmount;
+    return this;
+  }
+
+  /**
+   * The wiggle_amount field of AeShapeRow.
+   * @return wiggleAmount
+   */
+  @javax.annotation.Nullable
+  public Double getWiggleAmount() {
+    return wiggleAmount;
+  }
+
+  public void setWiggleAmount(@javax.annotation.Nullable Double wiggleAmount) {
+    this.wiggleAmount = wiggleAmount;
+  }
+
+
+  public AeShapeRow wiggleFrequency(@javax.annotation.Nullable Double wiggleFrequency) {
+    this.wiggleFrequency = wiggleFrequency;
+    return this;
+  }
+
+  /**
+   * The wiggle_frequency field of AeShapeRow.
+   * @return wiggleFrequency
+   */
+  @javax.annotation.Nullable
+  public Double getWiggleFrequency() {
+    return wiggleFrequency;
+  }
+
+  public void setWiggleFrequency(@javax.annotation.Nullable Double wiggleFrequency) {
+    this.wiggleFrequency = wiggleFrequency;
+  }
+
+
+  public AeShapeRow zigzagRidges(@javax.annotation.Nullable Double zigzagRidges) {
+    this.zigzagRidges = zigzagRidges;
+    return this;
+  }
+
+  /**
+   * The zigzag_ridges field of AeShapeRow.
+   * @return zigzagRidges
+   */
+  @javax.annotation.Nullable
+  public Double getZigzagRidges() {
+    return zigzagRidges;
+  }
+
+  public void setZigzagRidges(@javax.annotation.Nullable Double zigzagRidges) {
+    this.zigzagRidges = zigzagRidges;
+  }
+
+
+  public AeShapeRow zigzagSize(@javax.annotation.Nullable Double zigzagSize) {
+    this.zigzagSize = zigzagSize;
+    return this;
+  }
+
+  /**
+   * The zigzag_size field of AeShapeRow.
+   * @return zigzagSize
+   */
+  @javax.annotation.Nullable
+  public Double getZigzagSize() {
+    return zigzagSize;
+  }
+
+  public void setZigzagSize(@javax.annotation.Nullable Double zigzagSize) {
+    this.zigzagSize = zigzagSize;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -718,6 +1342,13 @@ public class AeShapeRow {
         Objects.equals(this.dashOffset, aeShapeRow.dashOffset) &&
         Objects.equals(this.dashSpacing, aeShapeRow.dashSpacing) &&
         Objects.equals(this.fillComposite, aeShapeRow.fillComposite) &&
+        Objects.equals(this.fillOpacity, aeShapeRow.fillOpacity) &&
+        Objects.equals(this.gradientEndX, aeShapeRow.gradientEndX) &&
+        Objects.equals(this.gradientEndY, aeShapeRow.gradientEndY) &&
+        Objects.equals(this.gradientStartX, aeShapeRow.gradientStartX) &&
+        Objects.equals(this.gradientStartY, aeShapeRow.gradientStartY) &&
+        Objects.equals(this.gradientType, aeShapeRow.gradientType) &&
+        Objects.equals(this.groupPath, aeShapeRow.groupPath) &&
         Objects.equals(this.hasDash, aeShapeRow.hasDash) &&
         Objects.equals(this.hasFill, aeShapeRow.hasFill) &&
         Objects.equals(this.hasStroke, aeShapeRow.hasStroke) &&
@@ -727,20 +1358,39 @@ public class AeShapeRow {
         Objects.equals(this.lineCap, aeShapeRow.lineCap) &&
         Objects.equals(this.lineJoin, aeShapeRow.lineJoin) &&
         Objects.equals(this.lineMiterLimit, aeShapeRow.lineMiterLimit) &&
+        Objects.equals(this.mergeMode, aeShapeRow.mergeMode) &&
+        Objects.equals(this.offsetAmount, aeShapeRow.offsetAmount) &&
+        Objects.equals(this.operatorsJson, aeShapeRow.operatorsJson) &&
         Objects.equals(this.outerRadius, aeShapeRow.outerRadius) &&
         Objects.equals(this.outerRoundness, aeShapeRow.outerRoundness) &&
         Objects.equals(this.polyPoints, aeShapeRow.polyPoints) &&
         Objects.equals(this.posOffsetX, aeShapeRow.posOffsetX) &&
         Objects.equals(this.posOffsetY, aeShapeRow.posOffsetY) &&
+        Objects.equals(this.puckerAmount, aeShapeRow.puckerAmount) &&
         Objects.equals(this.rectRoundness, aeShapeRow.rectRoundness) &&
+        Objects.equals(this.repeaterCopies, aeShapeRow.repeaterCopies) &&
+        Objects.equals(this.repeaterOffsetX, aeShapeRow.repeaterOffsetX) &&
+        Objects.equals(this.repeaterOffsetY, aeShapeRow.repeaterOffsetY) &&
+        Objects.equals(this.repeaterRotation, aeShapeRow.repeaterRotation) &&
+        Objects.equals(this.repeaterScale, aeShapeRow.repeaterScale) &&
         Objects.equals(this.rotation, aeShapeRow.rotation) &&
+        Objects.equals(this.roundRadius, aeShapeRow.roundRadius) &&
         Objects.equals(this.shapeSizeX, aeShapeRow.shapeSizeX) &&
         Objects.equals(this.shapeSizeY, aeShapeRow.shapeSizeY) &&
         Objects.equals(this.shapeType, aeShapeRow.shapeType) &&
         Objects.equals(this.skew, aeShapeRow.skew) &&
         Objects.equals(this.skewAxis, aeShapeRow.skewAxis) &&
+        Objects.equals(this.strokeOpacity, aeShapeRow.strokeOpacity) &&
         Objects.equals(this.strokeWidth, aeShapeRow.strokeWidth) &&
-        Objects.equals(this.verticesJson, aeShapeRow.verticesJson);
+        Objects.equals(this.trimEnd, aeShapeRow.trimEnd) &&
+        Objects.equals(this.trimOffset, aeShapeRow.trimOffset) &&
+        Objects.equals(this.trimStart, aeShapeRow.trimStart) &&
+        Objects.equals(this.twistAngle, aeShapeRow.twistAngle) &&
+        Objects.equals(this.verticesJson, aeShapeRow.verticesJson) &&
+        Objects.equals(this.wiggleAmount, aeShapeRow.wiggleAmount) &&
+        Objects.equals(this.wiggleFrequency, aeShapeRow.wiggleFrequency) &&
+        Objects.equals(this.zigzagRidges, aeShapeRow.zigzagRidges) &&
+        Objects.equals(this.zigzagSize, aeShapeRow.zigzagSize);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -749,7 +1399,7 @@ public class AeShapeRow {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dashGap, dashOffset, dashSpacing, fillComposite, hasDash, hasFill, hasStroke, innerRadius, innerRoundness, layerId, lineCap, lineJoin, lineMiterLimit, outerRadius, outerRoundness, polyPoints, posOffsetX, posOffsetY, rectRoundness, rotation, shapeSizeX, shapeSizeY, shapeType, skew, skewAxis, strokeWidth, verticesJson);
+    return Objects.hash(dashGap, dashOffset, dashSpacing, fillComposite, fillOpacity, gradientEndX, gradientEndY, gradientStartX, gradientStartY, gradientType, groupPath, hasDash, hasFill, hasStroke, innerRadius, innerRoundness, layerId, lineCap, lineJoin, lineMiterLimit, mergeMode, offsetAmount, operatorsJson, outerRadius, outerRoundness, polyPoints, posOffsetX, posOffsetY, puckerAmount, rectRoundness, repeaterCopies, repeaterOffsetX, repeaterOffsetY, repeaterRotation, repeaterScale, rotation, roundRadius, shapeSizeX, shapeSizeY, shapeType, skew, skewAxis, strokeOpacity, strokeWidth, trimEnd, trimOffset, trimStart, twistAngle, verticesJson, wiggleAmount, wiggleFrequency, zigzagRidges, zigzagSize);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -767,6 +1417,13 @@ public class AeShapeRow {
     sb.append("    dashOffset: ").append(toIndentedString(dashOffset)).append("\n");
     sb.append("    dashSpacing: ").append(toIndentedString(dashSpacing)).append("\n");
     sb.append("    fillComposite: ").append(toIndentedString(fillComposite)).append("\n");
+    sb.append("    fillOpacity: ").append(toIndentedString(fillOpacity)).append("\n");
+    sb.append("    gradientEndX: ").append(toIndentedString(gradientEndX)).append("\n");
+    sb.append("    gradientEndY: ").append(toIndentedString(gradientEndY)).append("\n");
+    sb.append("    gradientStartX: ").append(toIndentedString(gradientStartX)).append("\n");
+    sb.append("    gradientStartY: ").append(toIndentedString(gradientStartY)).append("\n");
+    sb.append("    gradientType: ").append(toIndentedString(gradientType)).append("\n");
+    sb.append("    groupPath: ").append(toIndentedString(groupPath)).append("\n");
     sb.append("    hasDash: ").append(toIndentedString(hasDash)).append("\n");
     sb.append("    hasFill: ").append(toIndentedString(hasFill)).append("\n");
     sb.append("    hasStroke: ").append(toIndentedString(hasStroke)).append("\n");
@@ -776,20 +1433,39 @@ public class AeShapeRow {
     sb.append("    lineCap: ").append(toIndentedString(lineCap)).append("\n");
     sb.append("    lineJoin: ").append(toIndentedString(lineJoin)).append("\n");
     sb.append("    lineMiterLimit: ").append(toIndentedString(lineMiterLimit)).append("\n");
+    sb.append("    mergeMode: ").append(toIndentedString(mergeMode)).append("\n");
+    sb.append("    offsetAmount: ").append(toIndentedString(offsetAmount)).append("\n");
+    sb.append("    operatorsJson: ").append(toIndentedString(operatorsJson)).append("\n");
     sb.append("    outerRadius: ").append(toIndentedString(outerRadius)).append("\n");
     sb.append("    outerRoundness: ").append(toIndentedString(outerRoundness)).append("\n");
     sb.append("    polyPoints: ").append(toIndentedString(polyPoints)).append("\n");
     sb.append("    posOffsetX: ").append(toIndentedString(posOffsetX)).append("\n");
     sb.append("    posOffsetY: ").append(toIndentedString(posOffsetY)).append("\n");
+    sb.append("    puckerAmount: ").append(toIndentedString(puckerAmount)).append("\n");
     sb.append("    rectRoundness: ").append(toIndentedString(rectRoundness)).append("\n");
+    sb.append("    repeaterCopies: ").append(toIndentedString(repeaterCopies)).append("\n");
+    sb.append("    repeaterOffsetX: ").append(toIndentedString(repeaterOffsetX)).append("\n");
+    sb.append("    repeaterOffsetY: ").append(toIndentedString(repeaterOffsetY)).append("\n");
+    sb.append("    repeaterRotation: ").append(toIndentedString(repeaterRotation)).append("\n");
+    sb.append("    repeaterScale: ").append(toIndentedString(repeaterScale)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
+    sb.append("    roundRadius: ").append(toIndentedString(roundRadius)).append("\n");
     sb.append("    shapeSizeX: ").append(toIndentedString(shapeSizeX)).append("\n");
     sb.append("    shapeSizeY: ").append(toIndentedString(shapeSizeY)).append("\n");
     sb.append("    shapeType: ").append(toIndentedString(shapeType)).append("\n");
     sb.append("    skew: ").append(toIndentedString(skew)).append("\n");
     sb.append("    skewAxis: ").append(toIndentedString(skewAxis)).append("\n");
+    sb.append("    strokeOpacity: ").append(toIndentedString(strokeOpacity)).append("\n");
     sb.append("    strokeWidth: ").append(toIndentedString(strokeWidth)).append("\n");
+    sb.append("    trimEnd: ").append(toIndentedString(trimEnd)).append("\n");
+    sb.append("    trimOffset: ").append(toIndentedString(trimOffset)).append("\n");
+    sb.append("    trimStart: ").append(toIndentedString(trimStart)).append("\n");
+    sb.append("    twistAngle: ").append(toIndentedString(twistAngle)).append("\n");
     sb.append("    verticesJson: ").append(toIndentedString(verticesJson)).append("\n");
+    sb.append("    wiggleAmount: ").append(toIndentedString(wiggleAmount)).append("\n");
+    sb.append("    wiggleFrequency: ").append(toIndentedString(wiggleFrequency)).append("\n");
+    sb.append("    zigzagRidges: ").append(toIndentedString(zigzagRidges)).append("\n");
+    sb.append("    zigzagSize: ").append(toIndentedString(zigzagSize)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -808,7 +1484,7 @@ public class AeShapeRow {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("dash_gap", "dash_offset", "dash_spacing", "fill_composite", "has_dash", "has_fill", "has_stroke", "inner_radius", "inner_roundness", "layer_id", "line_cap", "line_join", "line_miter_limit", "outer_radius", "outer_roundness", "poly_points", "pos_offset_x", "pos_offset_y", "rect_roundness", "rotation", "shape_size_x", "shape_size_y", "shape_type", "skew", "skew_axis", "stroke_width", "vertices_json"));
+    openapiFields = new HashSet<String>(Arrays.asList("dash_gap", "dash_offset", "dash_spacing", "fill_composite", "fill_opacity", "gradient_end_x", "gradient_end_y", "gradient_start_x", "gradient_start_y", "gradient_type", "group_path", "has_dash", "has_fill", "has_stroke", "inner_radius", "inner_roundness", "layer_id", "line_cap", "line_join", "line_miter_limit", "merge_mode", "offset_amount", "operators_json", "outer_radius", "outer_roundness", "poly_points", "pos_offset_x", "pos_offset_y", "pucker_amount", "rect_roundness", "repeater_copies", "repeater_offset_x", "repeater_offset_y", "repeater_rotation", "repeater_scale", "rotation", "round_radius", "shape_size_x", "shape_size_y", "shape_type", "skew", "skew_axis", "stroke_opacity", "stroke_width", "trim_end", "trim_offset", "trim_start", "twist_angle", "vertices_json", "wiggle_amount", "wiggle_frequency", "zigzag_ridges", "zigzag_size"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -838,11 +1514,20 @@ public class AeShapeRow {
       if ((jsonObj.get("fill_composite") != null && !jsonObj.get("fill_composite").isJsonNull()) && !jsonObj.get("fill_composite").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `fill_composite` to be a primitive type in the JSON string but got `%s`", jsonObj.get("fill_composite").toString()));
       }
+      if ((jsonObj.get("gradient_type") != null && !jsonObj.get("gradient_type").isJsonNull()) && !jsonObj.get("gradient_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gradient_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gradient_type").toString()));
+      }
+      if ((jsonObj.get("group_path") != null && !jsonObj.get("group_path").isJsonNull()) && !jsonObj.get("group_path").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `group_path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("group_path").toString()));
+      }
       if ((jsonObj.get("line_cap") != null && !jsonObj.get("line_cap").isJsonNull()) && !jsonObj.get("line_cap").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `line_cap` to be a primitive type in the JSON string but got `%s`", jsonObj.get("line_cap").toString()));
       }
       if ((jsonObj.get("line_join") != null && !jsonObj.get("line_join").isJsonNull()) && !jsonObj.get("line_join").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `line_join` to be a primitive type in the JSON string but got `%s`", jsonObj.get("line_join").toString()));
+      }
+      if ((jsonObj.get("operators_json") != null && !jsonObj.get("operators_json").isJsonNull()) && !jsonObj.get("operators_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `operators_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("operators_json").toString()));
       }
       if ((jsonObj.get("shape_type") != null && !jsonObj.get("shape_type").isJsonNull()) && !jsonObj.get("shape_type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `shape_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("shape_type").toString()));

@@ -147,7 +147,7 @@ public abstract class AfterEffects
     /// </summary>
     /// <param name="options">`AfterEffects.parseLive`: the live-extraction rows of a project database.</param>
     /// <returns>The project</returns>
-    public static Model.AeProject ParseLive(AeParseLiveOptions options) => Api.ParseLive(new Model.AeParseLiveRequest(options: options.Options, snapshot: options.Snapshot));
+    public static Model.AeProject ParseLive(AeParseLiveOptions options) => Api.ParseLive(new Model.AeParseLiveRequest(enrichment: options.Enrichment, options: options.Options, snapshot: options.Snapshot));
 
     /// <summary>
     /// Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.

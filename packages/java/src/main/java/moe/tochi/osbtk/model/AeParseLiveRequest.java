@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.AeLiveEnrichment;
 import moe.tochi.osbtk.model.AeLiveSnapshot;
 import moe.tochi.osbtk.model.AeParseOptions;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -54,6 +55,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeParseLiveRequest {
+  public static final String SERIALIZED_NAME_ENRICHMENT = "enrichment";
+  @SerializedName(SERIALIZED_NAME_ENRICHMENT)
+  @javax.annotation.Nullable
+  private AeLiveEnrichment enrichment;
+
   public static final String SERIALIZED_NAME_OPTIONS = "options";
   @SerializedName(SERIALIZED_NAME_OPTIONS)
   @javax.annotation.Nullable
@@ -75,6 +81,25 @@ public class AeParseLiveRequest {
   public AeParseLiveRequest(AeLiveSnapshot snapshot) {
     this.snapshot = java.util.Objects.requireNonNull(snapshot, "snapshot");
   }
+
+  public AeParseLiveRequest enrichment(@javax.annotation.Nullable AeLiveEnrichment enrichment) {
+    this.enrichment = enrichment;
+    return this;
+  }
+
+  /**
+   * An optional static &#x60;.aep&#x60;/&#x60;.aepx&#x60; project used to fill missing structural metadata and act as a differential oracle; live values and timing win.
+   * @return enrichment
+   */
+  @javax.annotation.Nullable
+  public AeLiveEnrichment getEnrichment() {
+    return enrichment;
+  }
+
+  public void setEnrichment(@javax.annotation.Nullable AeLiveEnrichment enrichment) {
+    this.enrichment = enrichment;
+  }
+
 
   public AeParseLiveRequest options(@javax.annotation.Nullable AeParseOptions options) {
     this.options = options;
@@ -124,7 +149,8 @@ public class AeParseLiveRequest {
       return false;
     }
     AeParseLiveRequest aeParseLiveRequest = (AeParseLiveRequest) o;
-    return Objects.equals(this.options, aeParseLiveRequest.options) &&
+    return Objects.equals(this.enrichment, aeParseLiveRequest.enrichment) &&
+        Objects.equals(this.options, aeParseLiveRequest.options) &&
         Objects.equals(this.snapshot, aeParseLiveRequest.snapshot);
   }
 
@@ -134,7 +160,7 @@ public class AeParseLiveRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(options, snapshot);
+    return Objects.hash(enrichment, options, snapshot);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -148,6 +174,7 @@ public class AeParseLiveRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeParseLiveRequest {\n");
+    sb.append("    enrichment: ").append(toIndentedString(enrichment)).append("\n");
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    snapshot: ").append(toIndentedString(snapshot)).append("\n");
     sb.append("}");
@@ -168,7 +195,7 @@ public class AeParseLiveRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("options", "snapshot"));
+    openapiFields = new HashSet<String>(Arrays.asList("enrichment", "options", "snapshot"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("snapshot"));
@@ -202,6 +229,10 @@ public class AeParseLiveRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `enrichment`
+      if (jsonObj.get("enrichment") != null && !jsonObj.get("enrichment").isJsonNull()) {
+        AeLiveEnrichment.validateJsonElement(jsonObj.get("enrichment"));
+      }
       // validate the optional field `options`
       if (jsonObj.get("options") != null && !jsonObj.get("options").isJsonNull()) {
         AeParseOptions.validateJsonElement(jsonObj.get("options"));

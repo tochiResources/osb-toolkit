@@ -17,6 +17,9 @@ pub struct AeProject {
     /// Bits per channel (8, 16 or 32).
     #[serde(rename = "bitDepth", skip_serializing_if = "Option::is_none")]
     pub bit_depth: Option<i32>,
+    /// Diagnostics from optional static enrichment or row normalization.
+    #[serde(rename = "diagnostics", skip_serializing_if = "Option::is_none")]
+    pub diagnostics: Option<Vec<models::AeDiagnostic>>,
     /// The expression engine (`javascript-1.0`/`extendscript`), when known.
     #[serde(rename = "expressionEngine", skip_serializing_if = "Option::is_none")]
     pub expression_engine: Option<String>,
@@ -30,6 +33,7 @@ impl AeProject {
     pub fn new(items: Vec<models::AeItem>) -> AeProject {
         AeProject {
             bit_depth: None,
+            diagnostics: None,
             expression_engine: None,
             items,
         }

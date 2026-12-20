@@ -83,6 +83,9 @@ func (c afterEffectsBase) ParseDocument(ctx context.Context, options osbClient.A
 // returns: The project
 func (c afterEffectsBase) ParseLive(ctx context.Context, options osbClient.AeParseLiveOptions) (*osb.AeProject, *http.Response, error) {
 	body := osb.NewAeParseLiveRequest(options.Snapshot)
+	if options.Enrichment != nil {
+		body.SetEnrichment(*options.Enrichment)
+	}
 	if options.Options != nil {
 		body.SetOptions(*options.Options)
 	}

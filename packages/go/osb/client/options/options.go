@@ -58,6 +58,9 @@ type AeParseAepxOptions struct {
 
 // `AfterEffects.parseLive`: the live-extraction rows of a project database.
 type AeParseLiveOptions struct {
+	// An optional static `.aep`/`.aepx` project used to fill missing structural
+	// metadata and act as a differential oracle; live values and timing win.
+	Enrichment *osb.AeLiveEnrichment
 	// How keyframes are parsed (custom easing intensity, ...).
 	Options *osb.AeParseOptions
 	// The rows (from `Project.snapshotAe` or a live extraction).

@@ -41,6 +41,13 @@ namespace tochiRes.osbTK.Model
         /// <param name="dashOffset">The dash_offset field of AeShapeRow..</param>
         /// <param name="dashSpacing">The dash_spacing field of AeShapeRow..</param>
         /// <param name="fillComposite">The fill_composite field of AeShapeRow..</param>
+        /// <param name="fillOpacity">The fill_opacity field of AeShapeRow..</param>
+        /// <param name="gradientEndX">The gradient_end_x field of AeShapeRow..</param>
+        /// <param name="gradientEndY">The gradient_end_y field of AeShapeRow..</param>
+        /// <param name="gradientStartX">The gradient_start_x field of AeShapeRow..</param>
+        /// <param name="gradientStartY">The gradient_start_y field of AeShapeRow..</param>
+        /// <param name="gradientType">The gradient_type field of AeShapeRow..</param>
+        /// <param name="groupPath">The group_path field of AeShapeRow..</param>
         /// <param name="hasDash">The has_dash field of AeShapeRow. (default to false).</param>
         /// <param name="hasFill">The has_fill field of AeShapeRow. (default to false).</param>
         /// <param name="hasStroke">The has_stroke field of AeShapeRow. (default to false).</param>
@@ -50,26 +57,52 @@ namespace tochiRes.osbTK.Model
         /// <param name="lineCap">The line_cap field of AeShapeRow..</param>
         /// <param name="lineJoin">The line_join field of AeShapeRow..</param>
         /// <param name="lineMiterLimit">The line_miter_limit field of AeShapeRow..</param>
+        /// <param name="mergeMode">The merge_mode field of AeShapeRow..</param>
+        /// <param name="offsetAmount">The offset_amount field of AeShapeRow..</param>
+        /// <param name="operatorsJson">The operators_json field of AeShapeRow..</param>
         /// <param name="outerRadius">The outer_radius field of AeShapeRow..</param>
         /// <param name="outerRoundness">The outer_roundness field of AeShapeRow..</param>
         /// <param name="polyPoints">The poly_points field of AeShapeRow..</param>
         /// <param name="posOffsetX">The pos_offset_x field of AeShapeRow..</param>
         /// <param name="posOffsetY">The pos_offset_y field of AeShapeRow..</param>
+        /// <param name="puckerAmount">The pucker_amount field of AeShapeRow..</param>
         /// <param name="rectRoundness">The rect_roundness field of AeShapeRow..</param>
+        /// <param name="repeaterCopies">The repeater_copies field of AeShapeRow..</param>
+        /// <param name="repeaterOffsetX">The repeater_offset_x field of AeShapeRow..</param>
+        /// <param name="repeaterOffsetY">The repeater_offset_y field of AeShapeRow..</param>
+        /// <param name="repeaterRotation">The repeater_rotation field of AeShapeRow..</param>
+        /// <param name="repeaterScale">The repeater_scale field of AeShapeRow..</param>
         /// <param name="rotation">The rotation field of AeShapeRow..</param>
+        /// <param name="roundRadius">The round_radius field of AeShapeRow..</param>
         /// <param name="shapeSizeX">The shape_size_x field of AeShapeRow..</param>
         /// <param name="shapeSizeY">The shape_size_y field of AeShapeRow..</param>
         /// <param name="shapeType">The shape_type field of AeShapeRow. (default to &quot;&quot;).</param>
         /// <param name="skew">The skew field of AeShapeRow..</param>
         /// <param name="skewAxis">The skew_axis field of AeShapeRow..</param>
+        /// <param name="strokeOpacity">The stroke_opacity field of AeShapeRow..</param>
         /// <param name="strokeWidth">The stroke_width field of AeShapeRow..</param>
+        /// <param name="trimEnd">The trim_end field of AeShapeRow..</param>
+        /// <param name="trimOffset">The trim_offset field of AeShapeRow..</param>
+        /// <param name="trimStart">The trim_start field of AeShapeRow..</param>
+        /// <param name="twistAngle">The twist_angle field of AeShapeRow..</param>
         /// <param name="verticesJson">The vertices_json field of AeShapeRow..</param>
-        public AeShapeRow(double? dashGap = default, double? dashOffset = default, double? dashSpacing = default, string fillComposite = default, bool hasDash = false, bool hasFill = false, bool hasStroke = false, double? innerRadius = default, double? innerRoundness = default, int layerId = 0, string lineCap = default, string lineJoin = default, double? lineMiterLimit = default, double? outerRadius = default, double? outerRoundness = default, double? polyPoints = default, double? posOffsetX = default, double? posOffsetY = default, double? rectRoundness = default, double? rotation = default, double? shapeSizeX = default, double? shapeSizeY = default, string shapeType = @"", double? skew = default, double? skewAxis = default, double? strokeWidth = default, string verticesJson = default)
+        /// <param name="wiggleAmount">The wiggle_amount field of AeShapeRow..</param>
+        /// <param name="wiggleFrequency">The wiggle_frequency field of AeShapeRow..</param>
+        /// <param name="zigzagRidges">The zigzag_ridges field of AeShapeRow..</param>
+        /// <param name="zigzagSize">The zigzag_size field of AeShapeRow..</param>
+        public AeShapeRow(double? dashGap = default, double? dashOffset = default, double? dashSpacing = default, string fillComposite = default, double? fillOpacity = default, double? gradientEndX = default, double? gradientEndY = default, double? gradientStartX = default, double? gradientStartY = default, string gradientType = default, string groupPath = default, bool hasDash = false, bool hasFill = false, bool hasStroke = false, double? innerRadius = default, double? innerRoundness = default, int layerId = 0, string lineCap = default, string lineJoin = default, double? lineMiterLimit = default, long? mergeMode = default, double? offsetAmount = default, string operatorsJson = default, double? outerRadius = default, double? outerRoundness = default, double? polyPoints = default, double? posOffsetX = default, double? posOffsetY = default, double? puckerAmount = default, double? rectRoundness = default, double? repeaterCopies = default, double? repeaterOffsetX = default, double? repeaterOffsetY = default, double? repeaterRotation = default, double? repeaterScale = default, double? rotation = default, double? roundRadius = default, double? shapeSizeX = default, double? shapeSizeY = default, string shapeType = @"", double? skew = default, double? skewAxis = default, double? strokeOpacity = default, double? strokeWidth = default, double? trimEnd = default, double? trimOffset = default, double? trimStart = default, double? twistAngle = default, string verticesJson = default, double? wiggleAmount = default, double? wiggleFrequency = default, double? zigzagRidges = default, double? zigzagSize = default)
         {
             this.DashGap = dashGap;
             this.DashOffset = dashOffset;
             this.DashSpacing = dashSpacing;
             this.FillComposite = fillComposite;
+            this.FillOpacity = fillOpacity;
+            this.GradientEndX = gradientEndX;
+            this.GradientEndY = gradientEndY;
+            this.GradientStartX = gradientStartX;
+            this.GradientStartY = gradientStartY;
+            this.GradientType = gradientType;
+            this.GroupPath = groupPath;
             this.HasDash = hasDash;
             this.HasFill = hasFill;
             this.HasStroke = hasStroke;
@@ -79,21 +112,40 @@ namespace tochiRes.osbTK.Model
             this.LineCap = lineCap;
             this.LineJoin = lineJoin;
             this.LineMiterLimit = lineMiterLimit;
+            this.MergeMode = mergeMode;
+            this.OffsetAmount = offsetAmount;
+            this.OperatorsJson = operatorsJson;
             this.OuterRadius = outerRadius;
             this.OuterRoundness = outerRoundness;
             this.PolyPoints = polyPoints;
             this.PosOffsetX = posOffsetX;
             this.PosOffsetY = posOffsetY;
+            this.PuckerAmount = puckerAmount;
             this.RectRoundness = rectRoundness;
+            this.RepeaterCopies = repeaterCopies;
+            this.RepeaterOffsetX = repeaterOffsetX;
+            this.RepeaterOffsetY = repeaterOffsetY;
+            this.RepeaterRotation = repeaterRotation;
+            this.RepeaterScale = repeaterScale;
             this.Rotation = rotation;
+            this.RoundRadius = roundRadius;
             this.ShapeSizeX = shapeSizeX;
             this.ShapeSizeY = shapeSizeY;
             // use default value if no "shapeType" provided
             this.ShapeType = shapeType ?? @"";
             this.Skew = skew;
             this.SkewAxis = skewAxis;
+            this.StrokeOpacity = strokeOpacity;
             this.StrokeWidth = strokeWidth;
+            this.TrimEnd = trimEnd;
+            this.TrimOffset = trimOffset;
+            this.TrimStart = trimStart;
+            this.TwistAngle = twistAngle;
             this.VerticesJson = verticesJson;
+            this.WiggleAmount = wiggleAmount;
+            this.WiggleFrequency = wiggleFrequency;
+            this.ZigzagRidges = zigzagRidges;
+            this.ZigzagSize = zigzagSize;
         }
 
         /// <summary>
@@ -123,6 +175,55 @@ namespace tochiRes.osbTK.Model
         /// <value>The fill_composite field of AeShapeRow.</value>
         [DataMember(Name = "fill_composite", EmitDefaultValue = true)]
         public string FillComposite { get; set; }
+
+        /// <summary>
+        /// The fill_opacity field of AeShapeRow.
+        /// </summary>
+        /// <value>The fill_opacity field of AeShapeRow.</value>
+        [DataMember(Name = "fill_opacity", EmitDefaultValue = true)]
+        public double? FillOpacity { get; set; }
+
+        /// <summary>
+        /// The gradient_end_x field of AeShapeRow.
+        /// </summary>
+        /// <value>The gradient_end_x field of AeShapeRow.</value>
+        [DataMember(Name = "gradient_end_x", EmitDefaultValue = true)]
+        public double? GradientEndX { get; set; }
+
+        /// <summary>
+        /// The gradient_end_y field of AeShapeRow.
+        /// </summary>
+        /// <value>The gradient_end_y field of AeShapeRow.</value>
+        [DataMember(Name = "gradient_end_y", EmitDefaultValue = true)]
+        public double? GradientEndY { get; set; }
+
+        /// <summary>
+        /// The gradient_start_x field of AeShapeRow.
+        /// </summary>
+        /// <value>The gradient_start_x field of AeShapeRow.</value>
+        [DataMember(Name = "gradient_start_x", EmitDefaultValue = true)]
+        public double? GradientStartX { get; set; }
+
+        /// <summary>
+        /// The gradient_start_y field of AeShapeRow.
+        /// </summary>
+        /// <value>The gradient_start_y field of AeShapeRow.</value>
+        [DataMember(Name = "gradient_start_y", EmitDefaultValue = true)]
+        public double? GradientStartY { get; set; }
+
+        /// <summary>
+        /// The gradient_type field of AeShapeRow.
+        /// </summary>
+        /// <value>The gradient_type field of AeShapeRow.</value>
+        [DataMember(Name = "gradient_type", EmitDefaultValue = true)]
+        public string GradientType { get; set; }
+
+        /// <summary>
+        /// The group_path field of AeShapeRow.
+        /// </summary>
+        /// <value>The group_path field of AeShapeRow.</value>
+        [DataMember(Name = "group_path", EmitDefaultValue = true)]
+        public string GroupPath { get; set; }
 
         /// <summary>
         /// The has_dash field of AeShapeRow.
@@ -188,6 +289,27 @@ namespace tochiRes.osbTK.Model
         public double? LineMiterLimit { get; set; }
 
         /// <summary>
+        /// The merge_mode field of AeShapeRow.
+        /// </summary>
+        /// <value>The merge_mode field of AeShapeRow.</value>
+        [DataMember(Name = "merge_mode", EmitDefaultValue = true)]
+        public long? MergeMode { get; set; }
+
+        /// <summary>
+        /// The offset_amount field of AeShapeRow.
+        /// </summary>
+        /// <value>The offset_amount field of AeShapeRow.</value>
+        [DataMember(Name = "offset_amount", EmitDefaultValue = true)]
+        public double? OffsetAmount { get; set; }
+
+        /// <summary>
+        /// The operators_json field of AeShapeRow.
+        /// </summary>
+        /// <value>The operators_json field of AeShapeRow.</value>
+        [DataMember(Name = "operators_json", EmitDefaultValue = true)]
+        public string OperatorsJson { get; set; }
+
+        /// <summary>
         /// The outer_radius field of AeShapeRow.
         /// </summary>
         /// <value>The outer_radius field of AeShapeRow.</value>
@@ -223,6 +345,13 @@ namespace tochiRes.osbTK.Model
         public double? PosOffsetY { get; set; }
 
         /// <summary>
+        /// The pucker_amount field of AeShapeRow.
+        /// </summary>
+        /// <value>The pucker_amount field of AeShapeRow.</value>
+        [DataMember(Name = "pucker_amount", EmitDefaultValue = true)]
+        public double? PuckerAmount { get; set; }
+
+        /// <summary>
         /// The rect_roundness field of AeShapeRow.
         /// </summary>
         /// <value>The rect_roundness field of AeShapeRow.</value>
@@ -230,11 +359,53 @@ namespace tochiRes.osbTK.Model
         public double? RectRoundness { get; set; }
 
         /// <summary>
+        /// The repeater_copies field of AeShapeRow.
+        /// </summary>
+        /// <value>The repeater_copies field of AeShapeRow.</value>
+        [DataMember(Name = "repeater_copies", EmitDefaultValue = true)]
+        public double? RepeaterCopies { get; set; }
+
+        /// <summary>
+        /// The repeater_offset_x field of AeShapeRow.
+        /// </summary>
+        /// <value>The repeater_offset_x field of AeShapeRow.</value>
+        [DataMember(Name = "repeater_offset_x", EmitDefaultValue = true)]
+        public double? RepeaterOffsetX { get; set; }
+
+        /// <summary>
+        /// The repeater_offset_y field of AeShapeRow.
+        /// </summary>
+        /// <value>The repeater_offset_y field of AeShapeRow.</value>
+        [DataMember(Name = "repeater_offset_y", EmitDefaultValue = true)]
+        public double? RepeaterOffsetY { get; set; }
+
+        /// <summary>
+        /// The repeater_rotation field of AeShapeRow.
+        /// </summary>
+        /// <value>The repeater_rotation field of AeShapeRow.</value>
+        [DataMember(Name = "repeater_rotation", EmitDefaultValue = true)]
+        public double? RepeaterRotation { get; set; }
+
+        /// <summary>
+        /// The repeater_scale field of AeShapeRow.
+        /// </summary>
+        /// <value>The repeater_scale field of AeShapeRow.</value>
+        [DataMember(Name = "repeater_scale", EmitDefaultValue = true)]
+        public double? RepeaterScale { get; set; }
+
+        /// <summary>
         /// The rotation field of AeShapeRow.
         /// </summary>
         /// <value>The rotation field of AeShapeRow.</value>
         [DataMember(Name = "rotation", EmitDefaultValue = true)]
         public double? Rotation { get; set; }
+
+        /// <summary>
+        /// The round_radius field of AeShapeRow.
+        /// </summary>
+        /// <value>The round_radius field of AeShapeRow.</value>
+        [DataMember(Name = "round_radius", EmitDefaultValue = true)]
+        public double? RoundRadius { get; set; }
 
         /// <summary>
         /// The shape_size_x field of AeShapeRow.
@@ -272,6 +443,13 @@ namespace tochiRes.osbTK.Model
         public double? SkewAxis { get; set; }
 
         /// <summary>
+        /// The stroke_opacity field of AeShapeRow.
+        /// </summary>
+        /// <value>The stroke_opacity field of AeShapeRow.</value>
+        [DataMember(Name = "stroke_opacity", EmitDefaultValue = true)]
+        public double? StrokeOpacity { get; set; }
+
+        /// <summary>
         /// The stroke_width field of AeShapeRow.
         /// </summary>
         /// <value>The stroke_width field of AeShapeRow.</value>
@@ -279,11 +457,67 @@ namespace tochiRes.osbTK.Model
         public double? StrokeWidth { get; set; }
 
         /// <summary>
+        /// The trim_end field of AeShapeRow.
+        /// </summary>
+        /// <value>The trim_end field of AeShapeRow.</value>
+        [DataMember(Name = "trim_end", EmitDefaultValue = true)]
+        public double? TrimEnd { get; set; }
+
+        /// <summary>
+        /// The trim_offset field of AeShapeRow.
+        /// </summary>
+        /// <value>The trim_offset field of AeShapeRow.</value>
+        [DataMember(Name = "trim_offset", EmitDefaultValue = true)]
+        public double? TrimOffset { get; set; }
+
+        /// <summary>
+        /// The trim_start field of AeShapeRow.
+        /// </summary>
+        /// <value>The trim_start field of AeShapeRow.</value>
+        [DataMember(Name = "trim_start", EmitDefaultValue = true)]
+        public double? TrimStart { get; set; }
+
+        /// <summary>
+        /// The twist_angle field of AeShapeRow.
+        /// </summary>
+        /// <value>The twist_angle field of AeShapeRow.</value>
+        [DataMember(Name = "twist_angle", EmitDefaultValue = true)]
+        public double? TwistAngle { get; set; }
+
+        /// <summary>
         /// The vertices_json field of AeShapeRow.
         /// </summary>
         /// <value>The vertices_json field of AeShapeRow.</value>
         [DataMember(Name = "vertices_json", EmitDefaultValue = true)]
         public string VerticesJson { get; set; }
+
+        /// <summary>
+        /// The wiggle_amount field of AeShapeRow.
+        /// </summary>
+        /// <value>The wiggle_amount field of AeShapeRow.</value>
+        [DataMember(Name = "wiggle_amount", EmitDefaultValue = true)]
+        public double? WiggleAmount { get; set; }
+
+        /// <summary>
+        /// The wiggle_frequency field of AeShapeRow.
+        /// </summary>
+        /// <value>The wiggle_frequency field of AeShapeRow.</value>
+        [DataMember(Name = "wiggle_frequency", EmitDefaultValue = true)]
+        public double? WiggleFrequency { get; set; }
+
+        /// <summary>
+        /// The zigzag_ridges field of AeShapeRow.
+        /// </summary>
+        /// <value>The zigzag_ridges field of AeShapeRow.</value>
+        [DataMember(Name = "zigzag_ridges", EmitDefaultValue = true)]
+        public double? ZigzagRidges { get; set; }
+
+        /// <summary>
+        /// The zigzag_size field of AeShapeRow.
+        /// </summary>
+        /// <value>The zigzag_size field of AeShapeRow.</value>
+        [DataMember(Name = "zigzag_size", EmitDefaultValue = true)]
+        public double? ZigzagSize { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -297,6 +531,13 @@ namespace tochiRes.osbTK.Model
             sb.Append("  DashOffset: ").Append(DashOffset).Append("\n");
             sb.Append("  DashSpacing: ").Append(DashSpacing).Append("\n");
             sb.Append("  FillComposite: ").Append(FillComposite).Append("\n");
+            sb.Append("  FillOpacity: ").Append(FillOpacity).Append("\n");
+            sb.Append("  GradientEndX: ").Append(GradientEndX).Append("\n");
+            sb.Append("  GradientEndY: ").Append(GradientEndY).Append("\n");
+            sb.Append("  GradientStartX: ").Append(GradientStartX).Append("\n");
+            sb.Append("  GradientStartY: ").Append(GradientStartY).Append("\n");
+            sb.Append("  GradientType: ").Append(GradientType).Append("\n");
+            sb.Append("  GroupPath: ").Append(GroupPath).Append("\n");
             sb.Append("  HasDash: ").Append(HasDash).Append("\n");
             sb.Append("  HasFill: ").Append(HasFill).Append("\n");
             sb.Append("  HasStroke: ").Append(HasStroke).Append("\n");
@@ -306,20 +547,39 @@ namespace tochiRes.osbTK.Model
             sb.Append("  LineCap: ").Append(LineCap).Append("\n");
             sb.Append("  LineJoin: ").Append(LineJoin).Append("\n");
             sb.Append("  LineMiterLimit: ").Append(LineMiterLimit).Append("\n");
+            sb.Append("  MergeMode: ").Append(MergeMode).Append("\n");
+            sb.Append("  OffsetAmount: ").Append(OffsetAmount).Append("\n");
+            sb.Append("  OperatorsJson: ").Append(OperatorsJson).Append("\n");
             sb.Append("  OuterRadius: ").Append(OuterRadius).Append("\n");
             sb.Append("  OuterRoundness: ").Append(OuterRoundness).Append("\n");
             sb.Append("  PolyPoints: ").Append(PolyPoints).Append("\n");
             sb.Append("  PosOffsetX: ").Append(PosOffsetX).Append("\n");
             sb.Append("  PosOffsetY: ").Append(PosOffsetY).Append("\n");
+            sb.Append("  PuckerAmount: ").Append(PuckerAmount).Append("\n");
             sb.Append("  RectRoundness: ").Append(RectRoundness).Append("\n");
+            sb.Append("  RepeaterCopies: ").Append(RepeaterCopies).Append("\n");
+            sb.Append("  RepeaterOffsetX: ").Append(RepeaterOffsetX).Append("\n");
+            sb.Append("  RepeaterOffsetY: ").Append(RepeaterOffsetY).Append("\n");
+            sb.Append("  RepeaterRotation: ").Append(RepeaterRotation).Append("\n");
+            sb.Append("  RepeaterScale: ").Append(RepeaterScale).Append("\n");
             sb.Append("  Rotation: ").Append(Rotation).Append("\n");
+            sb.Append("  RoundRadius: ").Append(RoundRadius).Append("\n");
             sb.Append("  ShapeSizeX: ").Append(ShapeSizeX).Append("\n");
             sb.Append("  ShapeSizeY: ").Append(ShapeSizeY).Append("\n");
             sb.Append("  ShapeType: ").Append(ShapeType).Append("\n");
             sb.Append("  Skew: ").Append(Skew).Append("\n");
             sb.Append("  SkewAxis: ").Append(SkewAxis).Append("\n");
+            sb.Append("  StrokeOpacity: ").Append(StrokeOpacity).Append("\n");
             sb.Append("  StrokeWidth: ").Append(StrokeWidth).Append("\n");
+            sb.Append("  TrimEnd: ").Append(TrimEnd).Append("\n");
+            sb.Append("  TrimOffset: ").Append(TrimOffset).Append("\n");
+            sb.Append("  TrimStart: ").Append(TrimStart).Append("\n");
+            sb.Append("  TwistAngle: ").Append(TwistAngle).Append("\n");
             sb.Append("  VerticesJson: ").Append(VerticesJson).Append("\n");
+            sb.Append("  WiggleAmount: ").Append(WiggleAmount).Append("\n");
+            sb.Append("  WiggleFrequency: ").Append(WiggleFrequency).Append("\n");
+            sb.Append("  ZigzagRidges: ").Append(ZigzagRidges).Append("\n");
+            sb.Append("  ZigzagSize: ").Append(ZigzagSize).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

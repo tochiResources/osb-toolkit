@@ -13,20 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { AeCompositionRow } from './AeCompositionRow';
+import type { AeExpressionRow } from './AeExpressionRow';
 import {
-    AeCompositionRowFromJSON,
-    AeCompositionRowFromJSONTyped,
-    AeCompositionRowToJSON,
-    AeCompositionRowToJSONTyped,
-} from './AeCompositionRow';
-import type { AeShapeRow } from './AeShapeRow';
-import {
-    AeShapeRowFromJSON,
-    AeShapeRowFromJSONTyped,
-    AeShapeRowToJSON,
-    AeShapeRowToJSONTyped,
-} from './AeShapeRow';
+    AeExpressionRowFromJSON,
+    AeExpressionRowFromJSONTyped,
+    AeExpressionRowToJSON,
+    AeExpressionRowToJSONTyped,
+} from './AeExpressionRow';
 import type { AeTextRow } from './AeTextRow';
 import {
     AeTextRowFromJSON,
@@ -34,20 +27,6 @@ import {
     AeTextRowToJSON,
     AeTextRowToJSONTyped,
 } from './AeTextRow';
-import type { AeEffectRow } from './AeEffectRow';
-import {
-    AeEffectRowFromJSON,
-    AeEffectRowFromJSONTyped,
-    AeEffectRowToJSON,
-    AeEffectRowToJSONTyped,
-} from './AeEffectRow';
-import type { AeLayerRow } from './AeLayerRow';
-import {
-    AeLayerRowFromJSON,
-    AeLayerRowFromJSONTyped,
-    AeLayerRowToJSON,
-    AeLayerRowToJSONTyped,
-} from './AeLayerRow';
 import type { AeKeyframeRow } from './AeKeyframeRow';
 import {
     AeKeyframeRowFromJSON,
@@ -55,6 +34,27 @@ import {
     AeKeyframeRowToJSON,
     AeKeyframeRowToJSONTyped,
 } from './AeKeyframeRow';
+import type { AeMaskRow } from './AeMaskRow';
+import {
+    AeMaskRowFromJSON,
+    AeMaskRowFromJSONTyped,
+    AeMaskRowToJSON,
+    AeMaskRowToJSONTyped,
+} from './AeMaskRow';
+import type { AeCameraRow } from './AeCameraRow';
+import {
+    AeCameraRowFromJSON,
+    AeCameraRowFromJSONTyped,
+    AeCameraRowToJSON,
+    AeCameraRowToJSONTyped,
+} from './AeCameraRow';
+import type { AeMatteRow } from './AeMatteRow';
+import {
+    AeMatteRowFromJSON,
+    AeMatteRowFromJSONTyped,
+    AeMatteRowToJSON,
+    AeMatteRowToJSONTyped,
+} from './AeMatteRow';
 import type { AeMarkerRow } from './AeMarkerRow';
 import {
     AeMarkerRowFromJSON,
@@ -69,6 +69,41 @@ import {
     AeSolidRowToJSON,
     AeSolidRowToJSONTyped,
 } from './AeSolidRow';
+import type { AeCompositionRow } from './AeCompositionRow';
+import {
+    AeCompositionRowFromJSON,
+    AeCompositionRowFromJSONTyped,
+    AeCompositionRowToJSON,
+    AeCompositionRowToJSONTyped,
+} from './AeCompositionRow';
+import type { AeShapeRow } from './AeShapeRow';
+import {
+    AeShapeRowFromJSON,
+    AeShapeRowFromJSONTyped,
+    AeShapeRowToJSON,
+    AeShapeRowToJSONTyped,
+} from './AeShapeRow';
+import type { AeEffectRow } from './AeEffectRow';
+import {
+    AeEffectRowFromJSON,
+    AeEffectRowFromJSONTyped,
+    AeEffectRowToJSON,
+    AeEffectRowToJSONTyped,
+} from './AeEffectRow';
+import type { AeLayerRow } from './AeLayerRow';
+import {
+    AeLayerRowFromJSON,
+    AeLayerRowFromJSONTyped,
+    AeLayerRowToJSON,
+    AeLayerRowToJSONTyped,
+} from './AeLayerRow';
+import type { AeLightRow } from './AeLightRow';
+import {
+    AeLightRowFromJSON,
+    AeLightRowFromJSONTyped,
+    AeLightRowToJSON,
+    AeLightRowToJSONTyped,
+} from './AeLightRow';
 
 /**
  * The rows of a live After Effects extraction (a project database).
@@ -76,6 +111,10 @@ import {
  * @interface AeLiveSnapshot
  */
 export interface AeLiveSnapshot {
+    /**
+     * The `cameras` rows.
+     */
+    cameras?: Array<AeCameraRow>;
     /**
      * The `compositions` rows.
      */
@@ -85,6 +124,10 @@ export interface AeLiveSnapshot {
      */
     effects?: Array<AeEffectRow>;
     /**
+     * The `expressions` rows.
+     */
+    expressions?: Array<AeExpressionRow>;
+    /**
      * The `keyframes` rows.
      */
     keyframes?: Array<AeKeyframeRow>;
@@ -93,9 +136,25 @@ export interface AeLiveSnapshot {
      */
     layers?: Array<AeLayerRow>;
     /**
+     * The `lights` rows.
+     */
+    lights?: Array<AeLightRow>;
+    /**
      * The `markers` rows.
      */
     markers?: Array<AeMarkerRow>;
+    /**
+     * The `masks` rows.
+     */
+    masks?: Array<AeMaskRow>;
+    /**
+     * The `mattes` rows.
+     */
+    mattes?: Array<AeMatteRow>;
+    /**
+     * The extraction schema version.
+     */
+    schemaVersion?: number | null;
     /**
      * The `shape` rows.
      */
@@ -104,6 +163,22 @@ export interface AeLiveSnapshot {
      * The `solid` rows.
      */
     solid?: Array<AeSolidRow>;
+    /**
+     * The static project's checksum, for the stale guard.
+     */
+    sourceChecksum?: string | null;
+    /**
+     * The static project file the extraction came from, when known.
+     */
+    sourceFile?: string | null;
+    /**
+     * The static project's modification time in milliseconds, for the stale guard.
+     */
+    sourceMtimeMs?: number | null;
+    /**
+     * The static project's version/save stamp, for the stale guard.
+     */
+    sourceVersion?: string | null;
     /**
      * The `text` rows.
      */
@@ -133,13 +208,23 @@ export function AeLiveSnapshotFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
+        'cameras': json['cameras'] == null ? undefined : ((json['cameras'] as Array<any>).map(AeCameraRowFromJSON)),
         'compositions': json['compositions'] == null ? undefined : ((json['compositions'] as Array<any>).map(AeCompositionRowFromJSON)),
         'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(AeEffectRowFromJSON)),
+        'expressions': json['expressions'] == null ? undefined : ((json['expressions'] as Array<any>).map(AeExpressionRowFromJSON)),
         'keyframes': json['keyframes'] == null ? undefined : ((json['keyframes'] as Array<any>).map(AeKeyframeRowFromJSON)),
         'layers': json['layers'] == null ? undefined : ((json['layers'] as Array<any>).map(AeLayerRowFromJSON)),
+        'lights': json['lights'] == null ? undefined : ((json['lights'] as Array<any>).map(AeLightRowFromJSON)),
         'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(AeMarkerRowFromJSON)),
+        'masks': json['masks'] == null ? undefined : ((json['masks'] as Array<any>).map(AeMaskRowFromJSON)),
+        'mattes': json['mattes'] == null ? undefined : ((json['mattes'] as Array<any>).map(AeMatteRowFromJSON)),
+        'schemaVersion': json['schemaVersion'] === undefined ? undefined : json['schemaVersion'] === null ? null : json['schemaVersion'],
         'shape': json['shape'] == null ? undefined : ((json['shape'] as Array<any>).map(AeShapeRowFromJSON)),
         'solid': json['solid'] == null ? undefined : ((json['solid'] as Array<any>).map(AeSolidRowFromJSON)),
+        'sourceChecksum': json['sourceChecksum'] === undefined ? undefined : json['sourceChecksum'] === null ? null : json['sourceChecksum'],
+        'sourceFile': json['sourceFile'] === undefined ? undefined : json['sourceFile'] === null ? null : json['sourceFile'],
+        'sourceMtimeMs': json['sourceMtimeMs'] === undefined ? undefined : json['sourceMtimeMs'] === null ? null : json['sourceMtimeMs'],
+        'sourceVersion': json['sourceVersion'] === undefined ? undefined : json['sourceVersion'] === null ? null : json['sourceVersion'],
         'text': json['text'] == null ? undefined : ((json['text'] as Array<any>).map(AeTextRowFromJSON)),
     };
 }
@@ -161,13 +246,23 @@ export function AeLiveSnapshotToJSONTyped(value?: AeLiveSnapshot | null, ignoreD
 
     return {
         
+        'cameras': value['cameras'] == null ? undefined : ((value['cameras'] as Array<any>).map(AeCameraRowToJSON)),
         'compositions': value['compositions'] == null ? undefined : ((value['compositions'] as Array<any>).map(AeCompositionRowToJSON)),
         'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(AeEffectRowToJSON)),
+        'expressions': value['expressions'] == null ? undefined : ((value['expressions'] as Array<any>).map(AeExpressionRowToJSON)),
         'keyframes': value['keyframes'] == null ? undefined : ((value['keyframes'] as Array<any>).map(AeKeyframeRowToJSON)),
         'layers': value['layers'] == null ? undefined : ((value['layers'] as Array<any>).map(AeLayerRowToJSON)),
+        'lights': value['lights'] == null ? undefined : ((value['lights'] as Array<any>).map(AeLightRowToJSON)),
         'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(AeMarkerRowToJSON)),
+        'masks': value['masks'] == null ? undefined : ((value['masks'] as Array<any>).map(AeMaskRowToJSON)),
+        'mattes': value['mattes'] == null ? undefined : ((value['mattes'] as Array<any>).map(AeMatteRowToJSON)),
+        'schemaVersion': value['schemaVersion'],
         'shape': value['shape'] == null ? undefined : ((value['shape'] as Array<any>).map(AeShapeRowToJSON)),
         'solid': value['solid'] == null ? undefined : ((value['solid'] as Array<any>).map(AeSolidRowToJSON)),
+        'sourceChecksum': value['sourceChecksum'],
+        'sourceFile': value['sourceFile'],
+        'sourceMtimeMs': value['sourceMtimeMs'],
+        'sourceVersion': value['sourceVersion'],
         'text': value['text'] == null ? undefined : ((value['text'] as Array<any>).map(AeTextRowToJSON)),
     };
 }

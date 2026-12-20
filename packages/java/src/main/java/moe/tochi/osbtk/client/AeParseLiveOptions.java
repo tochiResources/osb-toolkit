@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.AeLiveEnrichment;
 import moe.tochi.osbtk.model.AeLiveSnapshot;
 import moe.tochi.osbtk.model.AeParseOptions;
 import java.util.List;
@@ -10,6 +11,11 @@ import java.util.Map;
  */
 public final class AeParseLiveOptions {
     /**
+     * An optional static `.aep`/`.aepx` project used to fill missing structural
+     * metadata and act as a differential oracle; live values and timing win.
+     */
+    public final AeLiveEnrichment enrichment;
+    /**
      * How keyframes are parsed (custom easing intensity, ...).
      */
     public final AeParseOptions options;
@@ -19,6 +25,7 @@ public final class AeParseLiveOptions {
     public final AeLiveSnapshot snapshot;
 
     private AeParseLiveOptions(Builder builder) {
+        this.enrichment = builder.enrichment;
         this.options = builder.options;
         this.snapshot = builder.snapshot;
     }
@@ -28,6 +35,7 @@ public final class AeParseLiveOptions {
      */
     public AeParseLiveOptions(AeLiveSnapshot snapshot) {
         java.util.Objects.requireNonNull(snapshot, "snapshot");
+        this.enrichment = null;
         this.options = null;
         this.snapshot = snapshot;
     }
@@ -35,8 +43,19 @@ public final class AeParseLiveOptions {
     /**
      * Creates options for `AeParseLiveOptions` with positional values.
      */
-    public AeParseLiveOptions(AeLiveSnapshot snapshot, AeParseOptions options) {
+    public AeParseLiveOptions(AeLiveSnapshot snapshot, AeLiveEnrichment enrichment) {
         java.util.Objects.requireNonNull(snapshot, "snapshot");
+        this.enrichment = enrichment;
+        this.options = null;
+        this.snapshot = snapshot;
+    }
+
+    /**
+     * Creates options for `AeParseLiveOptions` with positional values.
+     */
+    public AeParseLiveOptions(AeLiveSnapshot snapshot, AeLiveEnrichment enrichment, AeParseOptions options) {
+        java.util.Objects.requireNonNull(snapshot, "snapshot");
+        this.enrichment = enrichment;
         this.options = options;
         this.snapshot = snapshot;
     }
@@ -54,8 +73,18 @@ public final class AeParseLiveOptions {
      * Builder for {@link AeParseLiveOptions}.
      */
     public static final class Builder {
+        private AeLiveEnrichment enrichment;
         private AeParseOptions options;
         private AeLiveSnapshot snapshot;
+
+        /**
+         * An optional static `.aep`/`.aepx` project used to fill missing structural
+         * metadata and act as a differential oracle; live values and timing win.
+         */
+        public Builder enrichment(AeLiveEnrichment value) {
+            this.enrichment = value;
+            return this;
+        }
 
         /**
          * How keyframes are parsed (custom easing intensity, ...).

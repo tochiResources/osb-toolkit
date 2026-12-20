@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// AeCompositionRow : A `compositions` row of a live After Effects extraction.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeCompositionRow {
+    /// The background color (`#rrggbb`).
+    #[serde(
+        rename = "background_color",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub background_color: Option<Option<String>>,
     /// The After Effects item id.
     #[serde(rename = "comp_id", skip_serializing_if = "Option::is_none")]
     pub comp_id: Option<i64>,
@@ -23,6 +31,14 @@ pub struct AeCompositionRow {
     /// The work-area end in milliseconds.
     #[serde(rename = "end_ms", skip_serializing_if = "Option::is_none")]
     pub end_ms: Option<f64>,
+    /// The frame duration in time-base units.
+    #[serde(
+        rename = "frame_duration",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub frame_duration: Option<Option<i32>>,
     /// The frame duration in milliseconds.
     #[serde(rename = "frame_duration_ms", skip_serializing_if = "Option::is_none")]
     pub frame_duration_ms: Option<f64>,
@@ -38,6 +54,9 @@ pub struct AeCompositionRow {
     /// The row id (referenced by `AeLayerRow.comp_id`).
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<i32>,
+    /// Whether composition motion blur is enabled.
+    #[serde(rename = "motion_blur", skip_serializing_if = "Option::is_none")]
+    pub motion_blur: Option<bool>,
     /// The composition name.
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -49,38 +68,104 @@ pub struct AeCompositionRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub parent_layer_id: Option<Option<i32>>,
+    /// The pixel aspect x component.
+    #[serde(
+        rename = "pixel_aspect_x",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pixel_aspect_x: Option<Option<f64>>,
+    /// The pixel aspect y component.
+    #[serde(
+        rename = "pixel_aspect_y",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pixel_aspect_y: Option<Option<f64>>,
     /// The project name.
     #[serde(rename = "project", skip_serializing_if = "Option::is_none")]
     pub project: Option<String>,
+    /// The renderer name.
+    #[serde(
+        rename = "renderer",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub renderer: Option<Option<String>>,
+    /// The shutter angle in degrees.
+    #[serde(
+        rename = "shutter_angle",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shutter_angle: Option<Option<f64>>,
     /// The work-area start in milliseconds.
     #[serde(rename = "start_ms", skip_serializing_if = "Option::is_none")]
     pub start_ms: Option<f64>,
+    /// The composition time scale (units per second).
+    #[serde(
+        rename = "time_scale",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_scale: Option<Option<i32>>,
     /// The width in pixels.
     #[serde(rename = "width", skip_serializing_if = "Option::is_none")]
     pub width: Option<i32>,
     /// Whether the composition is nested inside another composition.
     #[serde(rename = "within_composition", skip_serializing_if = "Option::is_none")]
     pub within_composition: Option<bool>,
+    /// The work-area end in milliseconds.
+    #[serde(
+        rename = "work_area_end_ms",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub work_area_end_ms: Option<Option<f64>>,
+    /// The work-area start in milliseconds.
+    #[serde(
+        rename = "work_area_start_ms",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub work_area_start_ms: Option<Option<f64>>,
 }
 
 impl AeCompositionRow {
     /// A `compositions` row of a live After Effects extraction.
     pub fn new() -> AeCompositionRow {
         AeCompositionRow {
+            background_color: None,
             comp_id: None,
             duration_ms: None,
             end_ms: None,
+            frame_duration: None,
             frame_duration_ms: None,
             frame_rate: None,
             has_camera: None,
             height: None,
             id: None,
+            motion_blur: None,
             name: None,
             parent_layer_id: None,
+            pixel_aspect_x: None,
+            pixel_aspect_y: None,
             project: None,
+            renderer: None,
+            shutter_angle: None,
             start_ms: None,
+            time_scale: None,
             width: None,
             within_composition: None,
+            work_area_end_ms: None,
+            work_area_start_ms: None,
         }
     }
 }

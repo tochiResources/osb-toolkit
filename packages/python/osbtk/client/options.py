@@ -9,6 +9,7 @@ from osbtk.models.interop.adapter_descriptor import AdapterDescriptor
 from osbtk.models.interop.ae_brew_script_options import AeBrewScriptOptions
 from osbtk.models.interop.ae_document import AeDocument
 from osbtk.models.interop.ae_document_format import AeDocumentFormat
+from osbtk.models.interop.ae_live_enrichment import AeLiveEnrichment
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
 from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_project import AeProject
@@ -190,6 +191,9 @@ class AeParseLiveOptions:
     """`AfterEffects.parseLive`: the live-extraction rows of a project database."""
     # The rows (from `Project.snapshotAe` or a live extraction).
     snapshot: AeLiveSnapshot
+    # An optional static `.aep`/`.aepx` project used to fill missing structural
+    # metadata and act as a differential oracle; live values and timing win.
+    enrichment: Optional[AeLiveEnrichment] = None
     # How keyframes are parsed (custom easing intensity, ...).
     options: Optional[AeParseOptions] = None
 

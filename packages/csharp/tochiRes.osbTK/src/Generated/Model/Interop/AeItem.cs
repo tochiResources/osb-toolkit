@@ -49,21 +49,32 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeItem" /> class.
         /// </summary>
+        /// <param name="aeItemId">The After Effects item id (&#x60;Item.id&#x60;), when known..</param>
+        /// <param name="backgroundColor">The composition background color (&#x60;#rrggbb&#x60;)..</param>
         /// <param name="duration">The duration in milliseconds (compositions and footage)..</param>
+        /// <param name="frameDuration">The composition frame duration in time-base units..</param>
         /// <param name="frameRate">The frame rate (compositions and footage)..</param>
         /// <param name="height">The height in pixels (compositions and footage)..</param>
         /// <param name="id">The project-wide item id. (required).</param>
         /// <param name="kind">The item kind. (required).</param>
         /// <param name="layers">The composition&#39;s layers, top to bottom..</param>
         /// <param name="markers">Composition markers..</param>
+        /// <param name="motionBlur">Whether composition motion blur is enabled..</param>
         /// <param name="name">The item name. (required).</param>
         /// <param name="parentId">The containing folder&#39;s id..</param>
         /// <param name="path">The footage file path or source item path, when known..</param>
+        /// <param name="pixelAspectX">The composition pixel aspect x component..</param>
+        /// <param name="pixelAspectY">The composition pixel aspect y component..</param>
+        /// <param name="renderer">The composition renderer name..</param>
+        /// <param name="shutterAngle">The composition shutter angle in degrees..</param>
         /// <param name="solid">Whether the footage is a solid..</param>
         /// <param name="solidColor">The solid fill color (&#x60;#rrggbb&#x60;), for solid footage..</param>
+        /// <param name="timeScale">The composition time scale (units per second)..</param>
         /// <param name="width">The width in pixels (compositions and footage)..</param>
         /// <param name="withinComposition">Whether a live extraction marked this composition as nested..</param>
-        public AeItem(double duration = default, double frameRate = default, int height = default, int id = default, AeItemKind kind = default, List<AeLayer> layers = default, List<AeMarker> markers = default, string name = default, int? parentId = default, string path = default, bool solid = default, string solidColor = default, int width = default, bool withinComposition = default)
+        /// <param name="workAreaEnd">The work-area end in milliseconds..</param>
+        /// <param name="workAreaStart">The work-area start in milliseconds..</param>
+        public AeItem(long? aeItemId = default, string backgroundColor = default, double duration = default, int? frameDuration = default, double frameRate = default, int height = default, int id = default, AeItemKind kind = default, List<AeLayer> layers = default, List<AeMarker> markers = default, bool motionBlur = default, string name = default, int? parentId = default, string path = default, double? pixelAspectX = default, double? pixelAspectY = default, string renderer = default, double? shutterAngle = default, bool solid = default, string solidColor = default, int? timeScale = default, int width = default, bool withinComposition = default, double? workAreaEnd = default, double? workAreaStart = default)
         {
             this.Id = id;
             this.Kind = kind;
@@ -73,17 +84,28 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("name is a required property for AeItem and cannot be null");
             }
             this.Name = name;
+            this.AeItemId = aeItemId;
+            this.BackgroundColor = backgroundColor;
             this.Duration = duration;
+            this.FrameDuration = frameDuration;
             this.FrameRate = frameRate;
             this.Height = height;
             this.Layers = layers;
             this.Markers = markers;
+            this.MotionBlur = motionBlur;
             this.ParentId = parentId;
             this.Path = path;
+            this.PixelAspectX = pixelAspectX;
+            this.PixelAspectY = pixelAspectY;
+            this.Renderer = renderer;
+            this.ShutterAngle = shutterAngle;
             this.Solid = solid;
             this.SolidColor = solidColor;
+            this.TimeScale = timeScale;
             this.Width = width;
             this.WithinComposition = withinComposition;
+            this.WorkAreaEnd = workAreaEnd;
+            this.WorkAreaStart = workAreaStart;
         }
 
         /// <summary>
@@ -100,11 +122,32 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// The After Effects item id (&#x60;Item.id&#x60;), when known.
+        /// </summary>
+        /// <value>The After Effects item id (&#x60;Item.id&#x60;), when known.</value>
+        [DataMember(Name = "aeItemId", EmitDefaultValue = true)]
+        public long? AeItemId { get; set; }
+
+        /// <summary>
+        /// The composition background color (&#x60;#rrggbb&#x60;).
+        /// </summary>
+        /// <value>The composition background color (&#x60;#rrggbb&#x60;).</value>
+        [DataMember(Name = "backgroundColor", EmitDefaultValue = true)]
+        public string BackgroundColor { get; set; }
+
+        /// <summary>
         /// The duration in milliseconds (compositions and footage).
         /// </summary>
         /// <value>The duration in milliseconds (compositions and footage).</value>
         [DataMember(Name = "duration", EmitDefaultValue = false)]
         public double Duration { get; set; }
+
+        /// <summary>
+        /// The composition frame duration in time-base units.
+        /// </summary>
+        /// <value>The composition frame duration in time-base units.</value>
+        [DataMember(Name = "frameDuration", EmitDefaultValue = true)]
+        public int? FrameDuration { get; set; }
 
         /// <summary>
         /// The frame rate (compositions and footage).
@@ -142,6 +185,13 @@ namespace tochiRes.osbTK.Model
         public List<AeMarker> Markers { get; set; }
 
         /// <summary>
+        /// Whether composition motion blur is enabled.
+        /// </summary>
+        /// <value>Whether composition motion blur is enabled.</value>
+        [DataMember(Name = "motionBlur", EmitDefaultValue = true)]
+        public bool MotionBlur { get; set; }
+
+        /// <summary>
         /// The item name.
         /// </summary>
         /// <value>The item name.</value>
@@ -163,6 +213,34 @@ namespace tochiRes.osbTK.Model
         public string Path { get; set; }
 
         /// <summary>
+        /// The composition pixel aspect x component.
+        /// </summary>
+        /// <value>The composition pixel aspect x component.</value>
+        [DataMember(Name = "pixelAspectX", EmitDefaultValue = true)]
+        public double? PixelAspectX { get; set; }
+
+        /// <summary>
+        /// The composition pixel aspect y component.
+        /// </summary>
+        /// <value>The composition pixel aspect y component.</value>
+        [DataMember(Name = "pixelAspectY", EmitDefaultValue = true)]
+        public double? PixelAspectY { get; set; }
+
+        /// <summary>
+        /// The composition renderer name.
+        /// </summary>
+        /// <value>The composition renderer name.</value>
+        [DataMember(Name = "renderer", EmitDefaultValue = true)]
+        public string Renderer { get; set; }
+
+        /// <summary>
+        /// The composition shutter angle in degrees.
+        /// </summary>
+        /// <value>The composition shutter angle in degrees.</value>
+        [DataMember(Name = "shutterAngle", EmitDefaultValue = true)]
+        public double? ShutterAngle { get; set; }
+
+        /// <summary>
         /// Whether the footage is a solid.
         /// </summary>
         /// <value>Whether the footage is a solid.</value>
@@ -175,6 +253,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The solid fill color (&#x60;#rrggbb&#x60;), for solid footage.</value>
         [DataMember(Name = "solidColor", EmitDefaultValue = true)]
         public string SolidColor { get; set; }
+
+        /// <summary>
+        /// The composition time scale (units per second).
+        /// </summary>
+        /// <value>The composition time scale (units per second).</value>
+        [DataMember(Name = "timeScale", EmitDefaultValue = true)]
+        public int? TimeScale { get; set; }
 
         /// <summary>
         /// The width in pixels (compositions and footage).
@@ -191,6 +276,20 @@ namespace tochiRes.osbTK.Model
         public bool WithinComposition { get; set; }
 
         /// <summary>
+        /// The work-area end in milliseconds.
+        /// </summary>
+        /// <value>The work-area end in milliseconds.</value>
+        [DataMember(Name = "workAreaEnd", EmitDefaultValue = true)]
+        public double? WorkAreaEnd { get; set; }
+
+        /// <summary>
+        /// The work-area start in milliseconds.
+        /// </summary>
+        /// <value>The work-area start in milliseconds.</value>
+        [DataMember(Name = "workAreaStart", EmitDefaultValue = true)]
+        public double? WorkAreaStart { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -198,20 +297,31 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeItem {\n");
+            sb.Append("  AeItemId: ").Append(AeItemId).Append("\n");
+            sb.Append("  BackgroundColor: ").Append(BackgroundColor).Append("\n");
             sb.Append("  Duration: ").Append(Duration).Append("\n");
+            sb.Append("  FrameDuration: ").Append(FrameDuration).Append("\n");
             sb.Append("  FrameRate: ").Append(FrameRate).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Layers: ").Append(Layers).Append("\n");
             sb.Append("  Markers: ").Append(Markers).Append("\n");
+            sb.Append("  MotionBlur: ").Append(MotionBlur).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  ParentId: ").Append(ParentId).Append("\n");
             sb.Append("  Path: ").Append(Path).Append("\n");
+            sb.Append("  PixelAspectX: ").Append(PixelAspectX).Append("\n");
+            sb.Append("  PixelAspectY: ").Append(PixelAspectY).Append("\n");
+            sb.Append("  Renderer: ").Append(Renderer).Append("\n");
+            sb.Append("  ShutterAngle: ").Append(ShutterAngle).Append("\n");
             sb.Append("  Solid: ").Append(Solid).Append("\n");
             sb.Append("  SolidColor: ").Append(SolidColor).Append("\n");
+            sb.Append("  TimeScale: ").Append(TimeScale).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("  WithinComposition: ").Append(WithinComposition).Append("\n");
+            sb.Append("  WorkAreaEnd: ").Append(WorkAreaEnd).Append("\n");
+            sb.Append("  WorkAreaStart: ").Append(WorkAreaStart).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -232,6 +342,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // FrameDuration (int?) minimum
+            if (this.FrameDuration < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for FrameDuration, must be a value greater than or equal to 0.", new [] { "FrameDuration" });
+            }
+
             // Height (int) minimum
             if (this.Height < (int)0)
             {
@@ -248,6 +364,12 @@ namespace tochiRes.osbTK.Model
             if (this.ParentId < (int?)0)
             {
                 yield return new ValidationResult("Invalid value for ParentId, must be a value greater than or equal to 0.", new [] { "ParentId" });
+            }
+
+            // TimeScale (int?) minimum
+            if (this.TimeScale < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for TimeScale, must be a value greater than or equal to 0.", new [] { "TimeScale" });
             }
 
             // Width (int) minimum

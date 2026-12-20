@@ -52,6 +52,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeCompositionRow {
+  public static final String SERIALIZED_NAME_BACKGROUND_COLOR = "background_color";
+  @SerializedName(SERIALIZED_NAME_BACKGROUND_COLOR)
+  @javax.annotation.Nullable
+  private String backgroundColor;
+
   public static final String SERIALIZED_NAME_COMP_ID = "comp_id";
   @SerializedName(SERIALIZED_NAME_COMP_ID)
   @javax.annotation.Nullable
@@ -66,6 +71,11 @@ public class AeCompositionRow {
   @SerializedName(SERIALIZED_NAME_END_MS)
   @javax.annotation.Nullable
   private Double endMs = 0d;
+
+  public static final String SERIALIZED_NAME_FRAME_DURATION = "frame_duration";
+  @SerializedName(SERIALIZED_NAME_FRAME_DURATION)
+  @javax.annotation.Nullable
+  private Integer frameDuration;
 
   public static final String SERIALIZED_NAME_FRAME_DURATION_MS = "frame_duration_ms";
   @SerializedName(SERIALIZED_NAME_FRAME_DURATION_MS)
@@ -92,6 +102,11 @@ public class AeCompositionRow {
   @javax.annotation.Nullable
   private Integer id = 0;
 
+  public static final String SERIALIZED_NAME_MOTION_BLUR = "motion_blur";
+  @SerializedName(SERIALIZED_NAME_MOTION_BLUR)
+  @javax.annotation.Nullable
+  private Boolean motionBlur = false;
+
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nullable
@@ -102,15 +117,40 @@ public class AeCompositionRow {
   @javax.annotation.Nullable
   private Integer parentLayerId;
 
+  public static final String SERIALIZED_NAME_PIXEL_ASPECT_X = "pixel_aspect_x";
+  @SerializedName(SERIALIZED_NAME_PIXEL_ASPECT_X)
+  @javax.annotation.Nullable
+  private Double pixelAspectX;
+
+  public static final String SERIALIZED_NAME_PIXEL_ASPECT_Y = "pixel_aspect_y";
+  @SerializedName(SERIALIZED_NAME_PIXEL_ASPECT_Y)
+  @javax.annotation.Nullable
+  private Double pixelAspectY;
+
   public static final String SERIALIZED_NAME_PROJECT = "project";
   @SerializedName(SERIALIZED_NAME_PROJECT)
   @javax.annotation.Nullable
   private String project = "";
 
+  public static final String SERIALIZED_NAME_RENDERER = "renderer";
+  @SerializedName(SERIALIZED_NAME_RENDERER)
+  @javax.annotation.Nullable
+  private String renderer;
+
+  public static final String SERIALIZED_NAME_SHUTTER_ANGLE = "shutter_angle";
+  @SerializedName(SERIALIZED_NAME_SHUTTER_ANGLE)
+  @javax.annotation.Nullable
+  private Double shutterAngle;
+
   public static final String SERIALIZED_NAME_START_MS = "start_ms";
   @SerializedName(SERIALIZED_NAME_START_MS)
   @javax.annotation.Nullable
   private Double startMs = 0d;
+
+  public static final String SERIALIZED_NAME_TIME_SCALE = "time_scale";
+  @SerializedName(SERIALIZED_NAME_TIME_SCALE)
+  @javax.annotation.Nullable
+  private Integer timeScale;
 
   public static final String SERIALIZED_NAME_WIDTH = "width";
   @SerializedName(SERIALIZED_NAME_WIDTH)
@@ -122,8 +162,37 @@ public class AeCompositionRow {
   @javax.annotation.Nullable
   private Boolean withinComposition = false;
 
+  public static final String SERIALIZED_NAME_WORK_AREA_END_MS = "work_area_end_ms";
+  @SerializedName(SERIALIZED_NAME_WORK_AREA_END_MS)
+  @javax.annotation.Nullable
+  private Double workAreaEndMs;
+
+  public static final String SERIALIZED_NAME_WORK_AREA_START_MS = "work_area_start_ms";
+  @SerializedName(SERIALIZED_NAME_WORK_AREA_START_MS)
+  @javax.annotation.Nullable
+  private Double workAreaStartMs;
+
   public AeCompositionRow() {
   }
+
+  public AeCompositionRow backgroundColor(@javax.annotation.Nullable String backgroundColor) {
+    this.backgroundColor = backgroundColor;
+    return this;
+  }
+
+  /**
+   * The background color (&#x60;#rrggbb&#x60;).
+   * @return backgroundColor
+   */
+  @javax.annotation.Nullable
+  public String getBackgroundColor() {
+    return backgroundColor;
+  }
+
+  public void setBackgroundColor(@javax.annotation.Nullable String backgroundColor) {
+    this.backgroundColor = backgroundColor;
+  }
+
 
   public AeCompositionRow compId(@javax.annotation.Nullable Long compId) {
     this.compId = compId;
@@ -179,6 +248,26 @@ public class AeCompositionRow {
 
   public void setEndMs(@javax.annotation.Nullable Double endMs) {
     this.endMs = endMs;
+  }
+
+
+  public AeCompositionRow frameDuration(@javax.annotation.Nullable Integer frameDuration) {
+    this.frameDuration = frameDuration;
+    return this;
+  }
+
+  /**
+   * The frame duration in time-base units.
+   * minimum: 0
+   * @return frameDuration
+   */
+  @javax.annotation.Nullable
+  public Integer getFrameDuration() {
+    return frameDuration;
+  }
+
+  public void setFrameDuration(@javax.annotation.Nullable Integer frameDuration) {
+    this.frameDuration = frameDuration;
   }
 
 
@@ -279,6 +368,25 @@ public class AeCompositionRow {
   }
 
 
+  public AeCompositionRow motionBlur(@javax.annotation.Nullable Boolean motionBlur) {
+    this.motionBlur = motionBlur;
+    return this;
+  }
+
+  /**
+   * Whether composition motion blur is enabled.
+   * @return motionBlur
+   */
+  @javax.annotation.Nullable
+  public Boolean getMotionBlur() {
+    return motionBlur;
+  }
+
+  public void setMotionBlur(@javax.annotation.Nullable Boolean motionBlur) {
+    this.motionBlur = motionBlur;
+  }
+
+
   public AeCompositionRow name(@javax.annotation.Nullable String name) {
     this.name = name;
     return this;
@@ -318,6 +426,44 @@ public class AeCompositionRow {
   }
 
 
+  public AeCompositionRow pixelAspectX(@javax.annotation.Nullable Double pixelAspectX) {
+    this.pixelAspectX = pixelAspectX;
+    return this;
+  }
+
+  /**
+   * The pixel aspect x component.
+   * @return pixelAspectX
+   */
+  @javax.annotation.Nullable
+  public Double getPixelAspectX() {
+    return pixelAspectX;
+  }
+
+  public void setPixelAspectX(@javax.annotation.Nullable Double pixelAspectX) {
+    this.pixelAspectX = pixelAspectX;
+  }
+
+
+  public AeCompositionRow pixelAspectY(@javax.annotation.Nullable Double pixelAspectY) {
+    this.pixelAspectY = pixelAspectY;
+    return this;
+  }
+
+  /**
+   * The pixel aspect y component.
+   * @return pixelAspectY
+   */
+  @javax.annotation.Nullable
+  public Double getPixelAspectY() {
+    return pixelAspectY;
+  }
+
+  public void setPixelAspectY(@javax.annotation.Nullable Double pixelAspectY) {
+    this.pixelAspectY = pixelAspectY;
+  }
+
+
   public AeCompositionRow project(@javax.annotation.Nullable String project) {
     this.project = project;
     return this;
@@ -337,6 +483,44 @@ public class AeCompositionRow {
   }
 
 
+  public AeCompositionRow renderer(@javax.annotation.Nullable String renderer) {
+    this.renderer = renderer;
+    return this;
+  }
+
+  /**
+   * The renderer name.
+   * @return renderer
+   */
+  @javax.annotation.Nullable
+  public String getRenderer() {
+    return renderer;
+  }
+
+  public void setRenderer(@javax.annotation.Nullable String renderer) {
+    this.renderer = renderer;
+  }
+
+
+  public AeCompositionRow shutterAngle(@javax.annotation.Nullable Double shutterAngle) {
+    this.shutterAngle = shutterAngle;
+    return this;
+  }
+
+  /**
+   * The shutter angle in degrees.
+   * @return shutterAngle
+   */
+  @javax.annotation.Nullable
+  public Double getShutterAngle() {
+    return shutterAngle;
+  }
+
+  public void setShutterAngle(@javax.annotation.Nullable Double shutterAngle) {
+    this.shutterAngle = shutterAngle;
+  }
+
+
   public AeCompositionRow startMs(@javax.annotation.Nullable Double startMs) {
     this.startMs = startMs;
     return this;
@@ -353,6 +537,26 @@ public class AeCompositionRow {
 
   public void setStartMs(@javax.annotation.Nullable Double startMs) {
     this.startMs = startMs;
+  }
+
+
+  public AeCompositionRow timeScale(@javax.annotation.Nullable Integer timeScale) {
+    this.timeScale = timeScale;
+    return this;
+  }
+
+  /**
+   * The composition time scale (units per second).
+   * minimum: 0
+   * @return timeScale
+   */
+  @javax.annotation.Nullable
+  public Integer getTimeScale() {
+    return timeScale;
+  }
+
+  public void setTimeScale(@javax.annotation.Nullable Integer timeScale) {
+    this.timeScale = timeScale;
   }
 
 
@@ -395,6 +599,44 @@ public class AeCompositionRow {
   }
 
 
+  public AeCompositionRow workAreaEndMs(@javax.annotation.Nullable Double workAreaEndMs) {
+    this.workAreaEndMs = workAreaEndMs;
+    return this;
+  }
+
+  /**
+   * The work-area end in milliseconds.
+   * @return workAreaEndMs
+   */
+  @javax.annotation.Nullable
+  public Double getWorkAreaEndMs() {
+    return workAreaEndMs;
+  }
+
+  public void setWorkAreaEndMs(@javax.annotation.Nullable Double workAreaEndMs) {
+    this.workAreaEndMs = workAreaEndMs;
+  }
+
+
+  public AeCompositionRow workAreaStartMs(@javax.annotation.Nullable Double workAreaStartMs) {
+    this.workAreaStartMs = workAreaStartMs;
+    return this;
+  }
+
+  /**
+   * The work-area start in milliseconds.
+   * @return workAreaStartMs
+   */
+  @javax.annotation.Nullable
+  public Double getWorkAreaStartMs() {
+    return workAreaStartMs;
+  }
+
+  public void setWorkAreaStartMs(@javax.annotation.Nullable Double workAreaStartMs) {
+    this.workAreaStartMs = workAreaStartMs;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -405,20 +647,30 @@ public class AeCompositionRow {
       return false;
     }
     AeCompositionRow aeCompositionRow = (AeCompositionRow) o;
-    return Objects.equals(this.compId, aeCompositionRow.compId) &&
+    return Objects.equals(this.backgroundColor, aeCompositionRow.backgroundColor) &&
+        Objects.equals(this.compId, aeCompositionRow.compId) &&
         Objects.equals(this.durationMs, aeCompositionRow.durationMs) &&
         Objects.equals(this.endMs, aeCompositionRow.endMs) &&
+        Objects.equals(this.frameDuration, aeCompositionRow.frameDuration) &&
         Objects.equals(this.frameDurationMs, aeCompositionRow.frameDurationMs) &&
         Objects.equals(this.frameRate, aeCompositionRow.frameRate) &&
         Objects.equals(this.hasCamera, aeCompositionRow.hasCamera) &&
         Objects.equals(this.height, aeCompositionRow.height) &&
         Objects.equals(this.id, aeCompositionRow.id) &&
+        Objects.equals(this.motionBlur, aeCompositionRow.motionBlur) &&
         Objects.equals(this.name, aeCompositionRow.name) &&
         Objects.equals(this.parentLayerId, aeCompositionRow.parentLayerId) &&
+        Objects.equals(this.pixelAspectX, aeCompositionRow.pixelAspectX) &&
+        Objects.equals(this.pixelAspectY, aeCompositionRow.pixelAspectY) &&
         Objects.equals(this.project, aeCompositionRow.project) &&
+        Objects.equals(this.renderer, aeCompositionRow.renderer) &&
+        Objects.equals(this.shutterAngle, aeCompositionRow.shutterAngle) &&
         Objects.equals(this.startMs, aeCompositionRow.startMs) &&
+        Objects.equals(this.timeScale, aeCompositionRow.timeScale) &&
         Objects.equals(this.width, aeCompositionRow.width) &&
-        Objects.equals(this.withinComposition, aeCompositionRow.withinComposition);
+        Objects.equals(this.withinComposition, aeCompositionRow.withinComposition) &&
+        Objects.equals(this.workAreaEndMs, aeCompositionRow.workAreaEndMs) &&
+        Objects.equals(this.workAreaStartMs, aeCompositionRow.workAreaStartMs);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -427,7 +679,7 @@ public class AeCompositionRow {
 
   @Override
   public int hashCode() {
-    return Objects.hash(compId, durationMs, endMs, frameDurationMs, frameRate, hasCamera, height, id, name, parentLayerId, project, startMs, width, withinComposition);
+    return Objects.hash(backgroundColor, compId, durationMs, endMs, frameDuration, frameDurationMs, frameRate, hasCamera, height, id, motionBlur, name, parentLayerId, pixelAspectX, pixelAspectY, project, renderer, shutterAngle, startMs, timeScale, width, withinComposition, workAreaEndMs, workAreaStartMs);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -441,20 +693,30 @@ public class AeCompositionRow {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeCompositionRow {\n");
+    sb.append("    backgroundColor: ").append(toIndentedString(backgroundColor)).append("\n");
     sb.append("    compId: ").append(toIndentedString(compId)).append("\n");
     sb.append("    durationMs: ").append(toIndentedString(durationMs)).append("\n");
     sb.append("    endMs: ").append(toIndentedString(endMs)).append("\n");
+    sb.append("    frameDuration: ").append(toIndentedString(frameDuration)).append("\n");
     sb.append("    frameDurationMs: ").append(toIndentedString(frameDurationMs)).append("\n");
     sb.append("    frameRate: ").append(toIndentedString(frameRate)).append("\n");
     sb.append("    hasCamera: ").append(toIndentedString(hasCamera)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    motionBlur: ").append(toIndentedString(motionBlur)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    parentLayerId: ").append(toIndentedString(parentLayerId)).append("\n");
+    sb.append("    pixelAspectX: ").append(toIndentedString(pixelAspectX)).append("\n");
+    sb.append("    pixelAspectY: ").append(toIndentedString(pixelAspectY)).append("\n");
     sb.append("    project: ").append(toIndentedString(project)).append("\n");
+    sb.append("    renderer: ").append(toIndentedString(renderer)).append("\n");
+    sb.append("    shutterAngle: ").append(toIndentedString(shutterAngle)).append("\n");
     sb.append("    startMs: ").append(toIndentedString(startMs)).append("\n");
+    sb.append("    timeScale: ").append(toIndentedString(timeScale)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("    withinComposition: ").append(toIndentedString(withinComposition)).append("\n");
+    sb.append("    workAreaEndMs: ").append(toIndentedString(workAreaEndMs)).append("\n");
+    sb.append("    workAreaStartMs: ").append(toIndentedString(workAreaStartMs)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -473,7 +735,7 @@ public class AeCompositionRow {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("comp_id", "duration_ms", "end_ms", "frame_duration_ms", "frame_rate", "has_camera", "height", "id", "name", "parent_layer_id", "project", "start_ms", "width", "within_composition"));
+    openapiFields = new HashSet<String>(Arrays.asList("background_color", "comp_id", "duration_ms", "end_ms", "frame_duration", "frame_duration_ms", "frame_rate", "has_camera", "height", "id", "motion_blur", "name", "parent_layer_id", "pixel_aspect_x", "pixel_aspect_y", "project", "renderer", "shutter_angle", "start_ms", "time_scale", "width", "within_composition", "work_area_end_ms", "work_area_start_ms"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -500,11 +762,17 @@ public class AeCompositionRow {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("background_color") != null && !jsonObj.get("background_color").isJsonNull()) && !jsonObj.get("background_color").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `background_color` to be a primitive type in the JSON string but got `%s`", jsonObj.get("background_color").toString()));
+      }
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
       if ((jsonObj.get("project") != null && !jsonObj.get("project").isJsonNull()) && !jsonObj.get("project").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `project` to be a primitive type in the JSON string but got `%s`", jsonObj.get("project").toString()));
+      }
+      if ((jsonObj.get("renderer") != null && !jsonObj.get("renderer").isJsonNull()) && !jsonObj.get("renderer").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `renderer` to be a primitive type in the JSON string but got `%s`", jsonObj.get("renderer").toString()));
       }
   }
 

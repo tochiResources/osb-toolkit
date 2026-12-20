@@ -42,9 +42,10 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeParseLiveRequest" /> class.
         /// </summary>
+        /// <param name="enrichment">An optional static &#x60;.aep&#x60;/&#x60;.aepx&#x60; project used to fill missing structural metadata and act as a differential oracle; live values and timing win..</param>
         /// <param name="options">How keyframes are parsed (custom easing intensity, ...)..</param>
         /// <param name="snapshot">The rows (from &#x60;Project.snapshotAe&#x60; or a live extraction). (required).</param>
-        public AeParseLiveRequest(AeParseOptions options = default, AeLiveSnapshot snapshot = default)
+        public AeParseLiveRequest(AeLiveEnrichment enrichment = default, AeParseOptions options = default, AeLiveSnapshot snapshot = default)
         {
             // to ensure "snapshot" is required (not null)
             if (snapshot == null)
@@ -52,6 +53,7 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("snapshot is a required property for AeParseLiveRequest and cannot be null");
             }
             this.Snapshot = snapshot;
+            this.Enrichment = enrichment;
             this.Options = options;
         }
 
@@ -63,6 +65,13 @@ namespace tochiRes.osbTK.Model
         {
             this.Snapshot = Snapshot;
         }
+
+        /// <summary>
+        /// An optional static &#x60;.aep&#x60;/&#x60;.aepx&#x60; project used to fill missing structural metadata and act as a differential oracle; live values and timing win.
+        /// </summary>
+        /// <value>An optional static &#x60;.aep&#x60;/&#x60;.aepx&#x60; project used to fill missing structural metadata and act as a differential oracle; live values and timing win.</value>
+        [DataMember(Name = "enrichment", EmitDefaultValue = true)]
+        public AeLiveEnrichment Enrichment { get; set; }
 
         /// <summary>
         /// How keyframes are parsed (custom easing intensity, ...).
@@ -86,6 +95,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeParseLiveRequest {\n");
+            sb.Append("  Enrichment: ").Append(Enrichment).Append("\n");
             sb.Append("  Options: ").Append(Options).Append("\n");
             sb.Append("  Snapshot: ").Append(Snapshot).Append("\n");
             sb.Append("}\n");

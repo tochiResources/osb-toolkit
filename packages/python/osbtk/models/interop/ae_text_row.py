@@ -29,27 +29,41 @@ class AeTextRow(BaseModel):
     A `text` row of a live After Effects extraction.
     """ # noqa: E501
     all_caps: Optional[StrictBool] = Field(default=False, description="The all_caps field of AeTextRow.")
+    apply_fill: Optional[StrictBool] = Field(default=False, description="The apply_fill field of AeTextRow.")
+    apply_stroke: Optional[StrictBool] = Field(default=False, description="The apply_stroke field of AeTextRow.")
     baseline_locs: Optional[StrictStr] = Field(default=None, description="The baseline_locs field of AeTextRow.")
     baseline_shift: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The baseline_shift field of AeTextRow.")
+    box_json: Optional[StrictStr] = Field(default=None, description="The box_json field of AeTextRow.")
     color: Optional[StrictStr] = Field(default=None, description="The color field of AeTextRow.")
+    faux_bold: Optional[StrictBool] = Field(default=False, description="The faux_bold field of AeTextRow.")
+    faux_italic: Optional[StrictBool] = Field(default=False, description="The faux_italic field of AeTextRow.")
     font_family: Optional[StrictStr] = Field(default=None, description="The font_family field of AeTextRow.")
+    font_index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The font_index field of AeTextRow.")
     font_location: Optional[StrictStr] = Field(default=None, description="The font_location field of AeTextRow.")
     font_name: Optional[StrictStr] = Field(default=None, description="The font_name field of AeTextRow.")
     font_size: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The font_size field of AeTextRow.")
     font_style: Optional[StrictStr] = Field(default=None, description="The font_style field of AeTextRow.")
+    fonts_json: Optional[StrictStr] = Field(default=None, description="The fonts_json field of AeTextRow.")
     has_color_fill: Optional[StrictBool] = Field(default=False, description="The has_color_fill field of AeTextRow.")
     has_stroke: Optional[StrictBool] = Field(default=False, description="The has_stroke field of AeTextRow.")
     horizontal: Optional[StrictBool] = Field(default=False, description="The horizontal field of AeTextRow.")
     input: Optional[StrictStr] = Field(default='', description="The input field of AeTextRow.")
+    justification: Optional[StrictStr] = Field(default=None, description="The justification field of AeTextRow.")
+    kerning_json: Optional[StrictStr] = Field(default=None, description="The kerning_json field of AeTextRow.")
     layer_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The layer_id field of AeTextRow.")
     line_height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The line_height field of AeTextRow.")
+    line_orientation: Optional[StrictStr] = Field(default=None, description="The line_orientation field of AeTextRow.")
+    paragraph_runs_json: Optional[StrictStr] = Field(default=None, description="The paragraph_runs_json field of AeTextRow.")
     scale_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The scale_x field of AeTextRow.")
     scale_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The scale_y field of AeTextRow.")
     stroke_color: Optional[StrictStr] = Field(default=None, description="The stroke_color field of AeTextRow.")
+    stroke_over_fill: Optional[StrictBool] = Field(default=False, description="The stroke_over_fill field of AeTextRow.")
     stroke_thickness: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The stroke_thickness field of AeTextRow.")
+    style_runs_json: Optional[StrictStr] = Field(default=None, description="The style_runs_json field of AeTextRow.")
+    text_composer: Optional[StrictStr] = Field(default=None, description="The text_composer field of AeTextRow.")
     tracking: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The tracking field of AeTextRow.")
     tsume: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The tsume field of AeTextRow.")
-    __properties: ClassVar[List[str]] = ["all_caps", "baseline_locs", "baseline_shift", "color", "font_family", "font_location", "font_name", "font_size", "font_style", "has_color_fill", "has_stroke", "horizontal", "input", "layer_id", "line_height", "scale_x", "scale_y", "stroke_color", "stroke_thickness", "tracking", "tsume"]
+    __properties: ClassVar[List[str]] = ["all_caps", "apply_fill", "apply_stroke", "baseline_locs", "baseline_shift", "box_json", "color", "faux_bold", "faux_italic", "font_family", "font_index", "font_location", "font_name", "font_size", "font_style", "fonts_json", "has_color_fill", "has_stroke", "horizontal", "input", "justification", "kerning_json", "layer_id", "line_height", "line_orientation", "paragraph_runs_json", "scale_x", "scale_y", "stroke_color", "stroke_over_fill", "stroke_thickness", "style_runs_json", "text_composer", "tracking", "tsume"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -100,6 +114,11 @@ class AeTextRow(BaseModel):
         if self.baseline_shift is None and "baseline_shift" in self.model_fields_set:
             _dict['baseline_shift'] = None
 
+        # set to None if box_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.box_json is None and "box_json" in self.model_fields_set:
+            _dict['box_json'] = None
+
         # set to None if color (nullable) is None
         # and model_fields_set contains the field
         if self.color is None and "color" in self.model_fields_set:
@@ -109,6 +128,11 @@ class AeTextRow(BaseModel):
         # and model_fields_set contains the field
         if self.font_family is None and "font_family" in self.model_fields_set:
             _dict['font_family'] = None
+
+        # set to None if font_index (nullable) is None
+        # and model_fields_set contains the field
+        if self.font_index is None and "font_index" in self.model_fields_set:
+            _dict['font_index'] = None
 
         # set to None if font_location (nullable) is None
         # and model_fields_set contains the field
@@ -130,10 +154,35 @@ class AeTextRow(BaseModel):
         if self.font_style is None and "font_style" in self.model_fields_set:
             _dict['font_style'] = None
 
+        # set to None if fonts_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.fonts_json is None and "fonts_json" in self.model_fields_set:
+            _dict['fonts_json'] = None
+
+        # set to None if justification (nullable) is None
+        # and model_fields_set contains the field
+        if self.justification is None and "justification" in self.model_fields_set:
+            _dict['justification'] = None
+
+        # set to None if kerning_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.kerning_json is None and "kerning_json" in self.model_fields_set:
+            _dict['kerning_json'] = None
+
         # set to None if line_height (nullable) is None
         # and model_fields_set contains the field
         if self.line_height is None and "line_height" in self.model_fields_set:
             _dict['line_height'] = None
+
+        # set to None if line_orientation (nullable) is None
+        # and model_fields_set contains the field
+        if self.line_orientation is None and "line_orientation" in self.model_fields_set:
+            _dict['line_orientation'] = None
+
+        # set to None if paragraph_runs_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.paragraph_runs_json is None and "paragraph_runs_json" in self.model_fields_set:
+            _dict['paragraph_runs_json'] = None
 
         # set to None if scale_x (nullable) is None
         # and model_fields_set contains the field
@@ -154,6 +203,16 @@ class AeTextRow(BaseModel):
         # and model_fields_set contains the field
         if self.stroke_thickness is None and "stroke_thickness" in self.model_fields_set:
             _dict['stroke_thickness'] = None
+
+        # set to None if style_runs_json (nullable) is None
+        # and model_fields_set contains the field
+        if self.style_runs_json is None and "style_runs_json" in self.model_fields_set:
+            _dict['style_runs_json'] = None
+
+        # set to None if text_composer (nullable) is None
+        # and model_fields_set contains the field
+        if self.text_composer is None and "text_composer" in self.model_fields_set:
+            _dict['text_composer'] = None
 
         # set to None if tracking (nullable) is None
         # and model_fields_set contains the field
@@ -178,24 +237,38 @@ class AeTextRow(BaseModel):
 
         _obj = cls.model_validate({
             "all_caps": obj.get("all_caps") if obj.get("all_caps") is not None else False,
+            "apply_fill": obj.get("apply_fill") if obj.get("apply_fill") is not None else False,
+            "apply_stroke": obj.get("apply_stroke") if obj.get("apply_stroke") is not None else False,
             "baseline_locs": obj.get("baseline_locs"),
             "baseline_shift": obj.get("baseline_shift"),
+            "box_json": obj.get("box_json"),
             "color": obj.get("color"),
+            "faux_bold": obj.get("faux_bold") if obj.get("faux_bold") is not None else False,
+            "faux_italic": obj.get("faux_italic") if obj.get("faux_italic") is not None else False,
             "font_family": obj.get("font_family"),
+            "font_index": obj.get("font_index"),
             "font_location": obj.get("font_location"),
             "font_name": obj.get("font_name"),
             "font_size": obj.get("font_size"),
             "font_style": obj.get("font_style"),
+            "fonts_json": obj.get("fonts_json"),
             "has_color_fill": obj.get("has_color_fill") if obj.get("has_color_fill") is not None else False,
             "has_stroke": obj.get("has_stroke") if obj.get("has_stroke") is not None else False,
             "horizontal": obj.get("horizontal") if obj.get("horizontal") is not None else False,
             "input": obj.get("input") if obj.get("input") is not None else '',
+            "justification": obj.get("justification"),
+            "kerning_json": obj.get("kerning_json"),
             "layer_id": obj.get("layer_id") if obj.get("layer_id") is not None else 0,
             "line_height": obj.get("line_height"),
+            "line_orientation": obj.get("line_orientation"),
+            "paragraph_runs_json": obj.get("paragraph_runs_json"),
             "scale_x": obj.get("scale_x"),
             "scale_y": obj.get("scale_y"),
             "stroke_color": obj.get("stroke_color"),
+            "stroke_over_fill": obj.get("stroke_over_fill") if obj.get("stroke_over_fill") is not None else False,
             "stroke_thickness": obj.get("stroke_thickness"),
+            "style_runs_json": obj.get("style_runs_json"),
+            "text_composer": obj.get("text_composer"),
             "tracking": obj.get("tracking"),
             "tsume": obj.get("tsume")
         })

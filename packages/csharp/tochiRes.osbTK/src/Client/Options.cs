@@ -218,6 +218,12 @@ public sealed class AeParseAepxOptions
 public sealed class AeParseLiveOptions
 {
     /// <summary>
+    /// An optional static `.aep`/`.aepx` project used to fill missing structural
+    /// metadata and act as a differential oracle; live values and timing win.
+    /// </summary>
+    public AeLiveEnrichment Enrichment { get; set; }
+
+    /// <summary>
     /// How keyframes are parsed (custom easing intensity, ...).
     /// </summary>
     public AeParseOptions Options { get; set; }
@@ -243,9 +249,19 @@ public sealed class AeParseLiveOptions
     /// <summary>
     /// Initializes a new instance of AeParseLiveOptions with positional values.
     /// </summary>
-    public AeParseLiveOptions(AeLiveSnapshot Snapshot, AeParseOptions Options)
+    public AeParseLiveOptions(AeLiveSnapshot Snapshot, AeLiveEnrichment Enrichment)
     {
         this.Snapshot = Snapshot;
+        this.Enrichment = Enrichment;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeParseLiveOptions with positional values.
+    /// </summary>
+    public AeParseLiveOptions(AeLiveSnapshot Snapshot, AeLiveEnrichment Enrichment, AeParseOptions Options)
+    {
+        this.Snapshot = Snapshot;
+        this.Enrichment = Enrichment;
         this.Options = Options;
     }
 }

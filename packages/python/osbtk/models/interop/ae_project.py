@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from osbtk.models.interop.ae_diagnostic import AeDiagnostic
 from osbtk.models.interop.ae_item import AeItem
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,9 +34,10 @@ class AeProject(BaseModel):
     An After Effects project in storyboard units.
     """ # noqa: E501
     bit_depth: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Bits per channel (8, 16 or 32).", alias="bitDepth")
+    diagnostics: Optional[List[AeDiagnostic]] = Field(default=None, description="Diagnostics from optional static enrichment or row normalization.")
     expression_engine: Optional[StrictStr] = Field(default=None, description="The expression engine (`javascript-1.0`/`extendscript`), when known.", alias="expressionEngine")
     items: List[AeItem] = Field(description="Every item, depth-first; folders, compositions and footage.")
-    __properties: ClassVar[List[str]] = ["bitDepth", "expressionEngine", "items"]
+    __properties: ClassVar[List[str]] = ["bitDepth", "diagnostics", "expressionEngine", "items"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +88,12 @@ class AeProject(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in diagnostics (list)
+        _items = []
+        if self.diagnostics:
+            for _item_diagnostics in self.diagnostics:
+                _items.append(_item_diagnostics.to_dict() if _item_diagnostics is not None else None)
+            _dict['diagnostics'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in items (list)
         _items = []
         if self.items:
@@ -105,6 +113,7 @@ class AeProject(BaseModel):
 
         _obj = cls.model_validate({
             "bitDepth": obj.get("bitDepth"),
+            "diagnostics": [AeDiagnostic.from_dict(_item) for _item in obj["diagnostics"]] if obj.get("diagnostics") is not None else None,
             "expressionEngine": obj.get("expressionEngine"),
             "items": [AeItem.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None
         })

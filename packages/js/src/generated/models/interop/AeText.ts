@@ -13,6 +13,35 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { AeTextBox } from './AeTextBox';
+import {
+    AeTextBoxFromJSON,
+    AeTextBoxFromJSONTyped,
+    AeTextBoxToJSON,
+    AeTextBoxToJSONTyped,
+} from './AeTextBox';
+import type { AeKernRun } from './AeKernRun';
+import {
+    AeKernRunFromJSON,
+    AeKernRunFromJSONTyped,
+    AeKernRunToJSON,
+    AeKernRunToJSONTyped,
+} from './AeKernRun';
+import type { AeTextParagraphRun } from './AeTextParagraphRun';
+import {
+    AeTextParagraphRunFromJSON,
+    AeTextParagraphRunFromJSONTyped,
+    AeTextParagraphRunToJSON,
+    AeTextParagraphRunToJSONTyped,
+} from './AeTextParagraphRun';
+import type { AeTextStyleRun } from './AeTextStyleRun';
+import {
+    AeTextStyleRunFromJSON,
+    AeTextStyleRunFromJSONTyped,
+    AeTextStyleRunToJSON,
+    AeTextStyleRunToJSONTyped,
+} from './AeTextStyleRun';
+
 /**
  * A text layer's document details.
  * @export
@@ -24,6 +53,14 @@ export interface AeText {
      */
     allCaps?: boolean;
     /**
+     * Whether fill is applied.
+     */
+    applyFill?: boolean;
+    /**
+     * Whether stroke is applied.
+     */
+    applyStroke?: boolean;
+    /**
      * The baselineLocs field of AeText.
      */
     baselineLocs?: string | null;
@@ -32,13 +69,29 @@ export interface AeText {
      */
     baselineShift?: number | null;
     /**
+     * The paragraph (box) text frame.
+     */
+    boxFrame?: AeTextBox | null;
+    /**
      * The color field of AeText.
      */
     color?: string | null;
     /**
+     * Whether faux bold is on.
+     */
+    fauxBold?: boolean;
+    /**
+     * Whether faux italic is on.
+     */
+    fauxItalic?: boolean;
+    /**
      * The fontFamily field of AeText.
      */
     fontFamily?: string | null;
+    /**
+     * The selected font index.
+     */
+    fontIndex?: number | null;
     /**
      * The fontLocation field of AeText.
      */
@@ -56,6 +109,10 @@ export interface AeText {
      */
     fontStyle?: string | null;
     /**
+     * The document's font list.
+     */
+    fonts?: Array<string>;
+    /**
      * The hasColorFill field of AeText.
      */
     hasColorFill?: boolean;
@@ -72,9 +129,25 @@ export interface AeText {
      */
     input?: string;
     /**
+     * The paragraph justification.
+     */
+    justification?: string | null;
+    /**
+     * Manual kerning runs.
+     */
+    kerning?: Array<AeKernRun>;
+    /**
      * The lineHeight field of AeText.
      */
     lineHeight?: number | null;
+    /**
+     * The line orientation (`horizontal`/`vertical`).
+     */
+    lineOrientation?: string | null;
+    /**
+     * Paragraph runs.
+     */
+    paragraphRuns?: Array<AeTextParagraphRun>;
     /**
      * The scaleX field of AeText.
      */
@@ -88,9 +161,21 @@ export interface AeText {
      */
     strokeColor?: string | null;
     /**
+     * Whether stroke draws over fill.
+     */
+    strokeOverFill?: boolean;
+    /**
      * The strokeThickness field of AeText.
      */
     strokeThickness?: number | null;
+    /**
+     * Style runs.
+     */
+    styleRuns?: Array<AeTextStyleRun>;
+    /**
+     * The text composer name.
+     */
+    textComposer?: string | null;
     /**
      * The tracking field of AeText.
      */
@@ -125,23 +210,37 @@ export function AeTextFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ae
     return {
         
         'allCaps': json['allCaps'] == null ? undefined : json['allCaps'],
+        'applyFill': json['applyFill'] == null ? undefined : json['applyFill'],
+        'applyStroke': json['applyStroke'] == null ? undefined : json['applyStroke'],
         'baselineLocs': json['baselineLocs'] === undefined ? undefined : json['baselineLocs'] === null ? null : json['baselineLocs'],
         'baselineShift': json['baselineShift'] === undefined ? undefined : json['baselineShift'] === null ? null : json['baselineShift'],
+        'boxFrame': json['boxFrame'] === undefined ? undefined : json['boxFrame'] === null ? null : AeTextBoxFromJSON(json['boxFrame']),
         'color': json['color'] === undefined ? undefined : json['color'] === null ? null : json['color'],
+        'fauxBold': json['fauxBold'] == null ? undefined : json['fauxBold'],
+        'fauxItalic': json['fauxItalic'] == null ? undefined : json['fauxItalic'],
         'fontFamily': json['fontFamily'] === undefined ? undefined : json['fontFamily'] === null ? null : json['fontFamily'],
+        'fontIndex': json['fontIndex'] === undefined ? undefined : json['fontIndex'] === null ? null : json['fontIndex'],
         'fontLocation': json['fontLocation'] === undefined ? undefined : json['fontLocation'] === null ? null : json['fontLocation'],
         'fontName': json['fontName'] === undefined ? undefined : json['fontName'] === null ? null : json['fontName'],
         'fontSize': json['fontSize'] === undefined ? undefined : json['fontSize'] === null ? null : json['fontSize'],
         'fontStyle': json['fontStyle'] === undefined ? undefined : json['fontStyle'] === null ? null : json['fontStyle'],
+        'fonts': json['fonts'] == null ? undefined : json['fonts'],
         'hasColorFill': json['hasColorFill'] == null ? undefined : json['hasColorFill'],
         'hasStroke': json['hasStroke'] == null ? undefined : json['hasStroke'],
         'horizontal': json['horizontal'] == null ? undefined : json['horizontal'],
         'input': json['input'] == null ? undefined : json['input'],
+        'justification': json['justification'] === undefined ? undefined : json['justification'] === null ? null : json['justification'],
+        'kerning': json['kerning'] == null ? undefined : ((json['kerning'] as Array<any>).map(AeKernRunFromJSON)),
         'lineHeight': json['lineHeight'] === undefined ? undefined : json['lineHeight'] === null ? null : json['lineHeight'],
+        'lineOrientation': json['lineOrientation'] === undefined ? undefined : json['lineOrientation'] === null ? null : json['lineOrientation'],
+        'paragraphRuns': json['paragraphRuns'] == null ? undefined : ((json['paragraphRuns'] as Array<any>).map(AeTextParagraphRunFromJSON)),
         'scaleX': json['scaleX'] === undefined ? undefined : json['scaleX'] === null ? null : json['scaleX'],
         'scaleY': json['scaleY'] === undefined ? undefined : json['scaleY'] === null ? null : json['scaleY'],
         'strokeColor': json['strokeColor'] === undefined ? undefined : json['strokeColor'] === null ? null : json['strokeColor'],
+        'strokeOverFill': json['strokeOverFill'] == null ? undefined : json['strokeOverFill'],
         'strokeThickness': json['strokeThickness'] === undefined ? undefined : json['strokeThickness'] === null ? null : json['strokeThickness'],
+        'styleRuns': json['styleRuns'] == null ? undefined : ((json['styleRuns'] as Array<any>).map(AeTextStyleRunFromJSON)),
+        'textComposer': json['textComposer'] === undefined ? undefined : json['textComposer'] === null ? null : json['textComposer'],
         'tracking': json['tracking'] === undefined ? undefined : json['tracking'] === null ? null : json['tracking'],
         'tsume': json['tsume'] === undefined ? undefined : json['tsume'] === null ? null : json['tsume'],
     };
@@ -165,23 +264,37 @@ export function AeTextToJSONTyped(value?: AeText | null, ignoreDiscriminator: bo
     return {
         
         'allCaps': value['allCaps'],
+        'applyFill': value['applyFill'],
+        'applyStroke': value['applyStroke'],
         'baselineLocs': value['baselineLocs'],
         'baselineShift': value['baselineShift'],
+        'boxFrame': AeTextBoxToJSON(value['boxFrame']),
         'color': value['color'],
+        'fauxBold': value['fauxBold'],
+        'fauxItalic': value['fauxItalic'],
         'fontFamily': value['fontFamily'],
+        'fontIndex': value['fontIndex'],
         'fontLocation': value['fontLocation'],
         'fontName': value['fontName'],
         'fontSize': value['fontSize'],
         'fontStyle': value['fontStyle'],
+        'fonts': value['fonts'],
         'hasColorFill': value['hasColorFill'],
         'hasStroke': value['hasStroke'],
         'horizontal': value['horizontal'],
         'input': value['input'],
+        'justification': value['justification'],
+        'kerning': value['kerning'] == null ? undefined : ((value['kerning'] as Array<any>).map(AeKernRunToJSON)),
         'lineHeight': value['lineHeight'],
+        'lineOrientation': value['lineOrientation'],
+        'paragraphRuns': value['paragraphRuns'] == null ? undefined : ((value['paragraphRuns'] as Array<any>).map(AeTextParagraphRunToJSON)),
         'scaleX': value['scaleX'],
         'scaleY': value['scaleY'],
         'strokeColor': value['strokeColor'],
+        'strokeOverFill': value['strokeOverFill'],
         'strokeThickness': value['strokeThickness'],
+        'styleRuns': value['styleRuns'] == null ? undefined : ((value['styleRuns'] as Array<any>).map(AeTextStyleRunToJSON)),
+        'textComposer': value['textComposer'],
         'tracking': value['tracking'],
         'tsume': value['tsume'],
     };

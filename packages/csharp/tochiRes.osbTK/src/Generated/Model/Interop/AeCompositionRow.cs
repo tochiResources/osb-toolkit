@@ -37,39 +37,66 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeCompositionRow" /> class.
         /// </summary>
+        /// <param name="backgroundColor">The background color (&#x60;#rrggbb&#x60;)..</param>
         /// <param name="compId">The After Effects item id. (default to 0).</param>
         /// <param name="durationMs">The duration in milliseconds. (default to 0D).</param>
         /// <param name="endMs">The work-area end in milliseconds. (default to 0D).</param>
+        /// <param name="frameDuration">The frame duration in time-base units..</param>
         /// <param name="frameDurationMs">The frame duration in milliseconds. (default to 0D).</param>
         /// <param name="frameRate">The frame rate. (default to 0D).</param>
         /// <param name="hasCamera">Whether the composition has a camera. (default to false).</param>
         /// <param name="height">The height in pixels. (default to 0).</param>
         /// <param name="id">The row id (referenced by &#x60;AeLayerRow.comp_id&#x60;). (default to 0).</param>
+        /// <param name="motionBlur">Whether composition motion blur is enabled. (default to false).</param>
         /// <param name="name">The composition name. (default to &quot;&quot;).</param>
         /// <param name="parentLayerId">The parent layer row id, when nested..</param>
+        /// <param name="pixelAspectX">The pixel aspect x component..</param>
+        /// <param name="pixelAspectY">The pixel aspect y component..</param>
         /// <param name="project">The project name. (default to &quot;&quot;).</param>
+        /// <param name="renderer">The renderer name..</param>
+        /// <param name="shutterAngle">The shutter angle in degrees..</param>
         /// <param name="startMs">The work-area start in milliseconds. (default to 0D).</param>
+        /// <param name="timeScale">The composition time scale (units per second)..</param>
         /// <param name="width">The width in pixels. (default to 0).</param>
         /// <param name="withinComposition">Whether the composition is nested inside another composition. (default to false).</param>
-        public AeCompositionRow(long compId = 0, double durationMs = 0D, double endMs = 0D, double frameDurationMs = 0D, double frameRate = 0D, bool hasCamera = false, int height = 0, int id = 0, string name = @"", int? parentLayerId = default, string project = @"", double startMs = 0D, int width = 0, bool withinComposition = false)
+        /// <param name="workAreaEndMs">The work-area end in milliseconds..</param>
+        /// <param name="workAreaStartMs">The work-area start in milliseconds..</param>
+        public AeCompositionRow(string backgroundColor = default, long compId = 0, double durationMs = 0D, double endMs = 0D, int? frameDuration = default, double frameDurationMs = 0D, double frameRate = 0D, bool hasCamera = false, int height = 0, int id = 0, bool motionBlur = false, string name = @"", int? parentLayerId = default, double? pixelAspectX = default, double? pixelAspectY = default, string project = @"", string renderer = default, double? shutterAngle = default, double startMs = 0D, int? timeScale = default, int width = 0, bool withinComposition = false, double? workAreaEndMs = default, double? workAreaStartMs = default)
         {
+            this.BackgroundColor = backgroundColor;
             this.CompId = compId;
             this.DurationMs = durationMs;
             this.EndMs = endMs;
+            this.FrameDuration = frameDuration;
             this.FrameDurationMs = frameDurationMs;
             this.FrameRate = frameRate;
             this.HasCamera = hasCamera;
             this.Height = height;
             this.Id = id;
+            this.MotionBlur = motionBlur;
             // use default value if no "name" provided
             this.Name = name ?? @"";
             this.ParentLayerId = parentLayerId;
+            this.PixelAspectX = pixelAspectX;
+            this.PixelAspectY = pixelAspectY;
             // use default value if no "project" provided
             this.Project = project ?? @"";
+            this.Renderer = renderer;
+            this.ShutterAngle = shutterAngle;
             this.StartMs = startMs;
+            this.TimeScale = timeScale;
             this.Width = width;
             this.WithinComposition = withinComposition;
+            this.WorkAreaEndMs = workAreaEndMs;
+            this.WorkAreaStartMs = workAreaStartMs;
         }
+
+        /// <summary>
+        /// The background color (&#x60;#rrggbb&#x60;).
+        /// </summary>
+        /// <value>The background color (&#x60;#rrggbb&#x60;).</value>
+        [DataMember(Name = "background_color", EmitDefaultValue = true)]
+        public string BackgroundColor { get; set; }
 
         /// <summary>
         /// The After Effects item id.
@@ -91,6 +118,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The work-area end in milliseconds.</value>
         [DataMember(Name = "end_ms", EmitDefaultValue = false)]
         public double EndMs { get; set; }
+
+        /// <summary>
+        /// The frame duration in time-base units.
+        /// </summary>
+        /// <value>The frame duration in time-base units.</value>
+        [DataMember(Name = "frame_duration", EmitDefaultValue = true)]
+        public int? FrameDuration { get; set; }
 
         /// <summary>
         /// The frame duration in milliseconds.
@@ -128,6 +162,13 @@ namespace tochiRes.osbTK.Model
         public int Id { get; set; }
 
         /// <summary>
+        /// Whether composition motion blur is enabled.
+        /// </summary>
+        /// <value>Whether composition motion blur is enabled.</value>
+        [DataMember(Name = "motion_blur", EmitDefaultValue = true)]
+        public bool MotionBlur { get; set; }
+
+        /// <summary>
         /// The composition name.
         /// </summary>
         /// <value>The composition name.</value>
@@ -142,6 +183,20 @@ namespace tochiRes.osbTK.Model
         public int? ParentLayerId { get; set; }
 
         /// <summary>
+        /// The pixel aspect x component.
+        /// </summary>
+        /// <value>The pixel aspect x component.</value>
+        [DataMember(Name = "pixel_aspect_x", EmitDefaultValue = true)]
+        public double? PixelAspectX { get; set; }
+
+        /// <summary>
+        /// The pixel aspect y component.
+        /// </summary>
+        /// <value>The pixel aspect y component.</value>
+        [DataMember(Name = "pixel_aspect_y", EmitDefaultValue = true)]
+        public double? PixelAspectY { get; set; }
+
+        /// <summary>
         /// The project name.
         /// </summary>
         /// <value>The project name.</value>
@@ -149,11 +204,32 @@ namespace tochiRes.osbTK.Model
         public string Project { get; set; }
 
         /// <summary>
+        /// The renderer name.
+        /// </summary>
+        /// <value>The renderer name.</value>
+        [DataMember(Name = "renderer", EmitDefaultValue = true)]
+        public string Renderer { get; set; }
+
+        /// <summary>
+        /// The shutter angle in degrees.
+        /// </summary>
+        /// <value>The shutter angle in degrees.</value>
+        [DataMember(Name = "shutter_angle", EmitDefaultValue = true)]
+        public double? ShutterAngle { get; set; }
+
+        /// <summary>
         /// The work-area start in milliseconds.
         /// </summary>
         /// <value>The work-area start in milliseconds.</value>
         [DataMember(Name = "start_ms", EmitDefaultValue = false)]
         public double StartMs { get; set; }
+
+        /// <summary>
+        /// The composition time scale (units per second).
+        /// </summary>
+        /// <value>The composition time scale (units per second).</value>
+        [DataMember(Name = "time_scale", EmitDefaultValue = true)]
+        public int? TimeScale { get; set; }
 
         /// <summary>
         /// The width in pixels.
@@ -170,6 +246,20 @@ namespace tochiRes.osbTK.Model
         public bool WithinComposition { get; set; }
 
         /// <summary>
+        /// The work-area end in milliseconds.
+        /// </summary>
+        /// <value>The work-area end in milliseconds.</value>
+        [DataMember(Name = "work_area_end_ms", EmitDefaultValue = true)]
+        public double? WorkAreaEndMs { get; set; }
+
+        /// <summary>
+        /// The work-area start in milliseconds.
+        /// </summary>
+        /// <value>The work-area start in milliseconds.</value>
+        [DataMember(Name = "work_area_start_ms", EmitDefaultValue = true)]
+        public double? WorkAreaStartMs { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -177,20 +267,30 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeCompositionRow {\n");
+            sb.Append("  BackgroundColor: ").Append(BackgroundColor).Append("\n");
             sb.Append("  CompId: ").Append(CompId).Append("\n");
             sb.Append("  DurationMs: ").Append(DurationMs).Append("\n");
             sb.Append("  EndMs: ").Append(EndMs).Append("\n");
+            sb.Append("  FrameDuration: ").Append(FrameDuration).Append("\n");
             sb.Append("  FrameDurationMs: ").Append(FrameDurationMs).Append("\n");
             sb.Append("  FrameRate: ").Append(FrameRate).Append("\n");
             sb.Append("  HasCamera: ").Append(HasCamera).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  MotionBlur: ").Append(MotionBlur).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  ParentLayerId: ").Append(ParentLayerId).Append("\n");
+            sb.Append("  PixelAspectX: ").Append(PixelAspectX).Append("\n");
+            sb.Append("  PixelAspectY: ").Append(PixelAspectY).Append("\n");
             sb.Append("  Project: ").Append(Project).Append("\n");
+            sb.Append("  Renderer: ").Append(Renderer).Append("\n");
+            sb.Append("  ShutterAngle: ").Append(ShutterAngle).Append("\n");
             sb.Append("  StartMs: ").Append(StartMs).Append("\n");
+            sb.Append("  TimeScale: ").Append(TimeScale).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("  WithinComposition: ").Append(WithinComposition).Append("\n");
+            sb.Append("  WorkAreaEndMs: ").Append(WorkAreaEndMs).Append("\n");
+            sb.Append("  WorkAreaStartMs: ").Append(WorkAreaStartMs).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -211,6 +311,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // FrameDuration (int?) minimum
+            if (this.FrameDuration < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for FrameDuration, must be a value greater than or equal to 0.", new [] { "FrameDuration" });
+            }
+
             // Height (int) minimum
             if (this.Height < (int)0)
             {
@@ -227,6 +333,12 @@ namespace tochiRes.osbTK.Model
             if (this.ParentLayerId < (int?)0)
             {
                 yield return new ValidationResult("Invalid value for ParentLayerId, must be a value greater than or equal to 0.", new [] { "ParentLayerId" });
+            }
+
+            // TimeScale (int?) minimum
+            if (this.TimeScale < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for TimeScale, must be a value greater than or equal to 0.", new [] { "TimeScale" });
             }
 
             // Width (int) minimum

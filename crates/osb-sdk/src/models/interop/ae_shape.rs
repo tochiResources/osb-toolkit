@@ -54,6 +54,62 @@ pub struct AeShape {
         skip_serializing_if = "Option::is_none"
     )]
     pub fill_composite: Option<Option<String>>,
+    /// The fill opacity in percent.
+    #[serde(
+        rename = "fillOpacity",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fill_opacity: Option<Option<f64>>,
+    /// The gradient end point.
+    #[serde(
+        rename = "gradientEndX",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gradient_end_x: Option<Option<f64>>,
+    /// The gradient end point.
+    #[serde(
+        rename = "gradientEndY",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gradient_end_y: Option<Option<f64>>,
+    /// The gradient start point.
+    #[serde(
+        rename = "gradientStartX",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gradient_start_x: Option<Option<f64>>,
+    /// The gradient start point.
+    #[serde(
+        rename = "gradientStartY",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gradient_start_y: Option<Option<f64>>,
+    /// The gradient type (`linear`, `radial`).
+    #[serde(
+        rename = "gradientType",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gradient_type: Option<Option<String>>,
+    /// The shape group path (`name/name`), when nested.
+    #[serde(
+        rename = "groupPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_path: Option<Option<String>>,
     /// The hasDash field of AeShape.
     #[serde(rename = "hasDash", skip_serializing_if = "Option::is_none")]
     pub has_dash: Option<bool>,
@@ -103,6 +159,30 @@ pub struct AeShape {
         skip_serializing_if = "Option::is_none"
     )]
     pub line_miter_limit: Option<Option<f64>>,
+    /// Merge Paths mode code.
+    #[serde(
+        rename = "mergeMode",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub merge_mode: Option<Option<i64>>,
+    /// Offset Paths amount.
+    #[serde(
+        rename = "offsetAmount",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub offset_amount: Option<Option<f64>>,
+    /// Any additional shape operators as JSON.
+    #[serde(
+        rename = "operators",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub operators: Option<Option<serde_json::Value>>,
     /// The outerRadius field of AeShape.
     #[serde(
         rename = "outerRadius",
@@ -143,6 +223,14 @@ pub struct AeShape {
         skip_serializing_if = "Option::is_none"
     )]
     pub pos_offset_y: Option<Option<f64>>,
+    /// Pucker & Bloat amount.
+    #[serde(
+        rename = "puckerAmount",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pucker_amount: Option<Option<f64>>,
     /// The rectRoundness field of AeShape.
     #[serde(
         rename = "rectRoundness",
@@ -151,6 +239,46 @@ pub struct AeShape {
         skip_serializing_if = "Option::is_none"
     )]
     pub rect_roundness: Option<Option<f64>>,
+    /// Repeater copies.
+    #[serde(
+        rename = "repeaterCopies",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub repeater_copies: Option<Option<f64>>,
+    /// Repeater offset x.
+    #[serde(
+        rename = "repeaterOffsetX",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub repeater_offset_x: Option<Option<f64>>,
+    /// Repeater offset y.
+    #[serde(
+        rename = "repeaterOffsetY",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub repeater_offset_y: Option<Option<f64>>,
+    /// Repeater rotation in degrees.
+    #[serde(
+        rename = "repeaterRotation",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub repeater_rotation: Option<Option<f64>>,
+    /// Repeater scale in percent.
+    #[serde(
+        rename = "repeaterScale",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub repeater_scale: Option<Option<f64>>,
     /// The rotation field of AeShape.
     #[serde(
         rename = "rotation",
@@ -159,6 +287,14 @@ pub struct AeShape {
         skip_serializing_if = "Option::is_none"
     )]
     pub rotation: Option<Option<f64>>,
+    /// Round Corners radius.
+    #[serde(
+        rename = "roundRadius",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub round_radius: Option<Option<f64>>,
     /// The shapeSizeX field of AeShape.
     #[serde(
         rename = "shapeSizeX",
@@ -202,6 +338,14 @@ pub struct AeShape {
         skip_serializing_if = "Option::is_none"
     )]
     pub stroke_color: Option<Option<String>>,
+    /// The stroke opacity in percent.
+    #[serde(
+        rename = "strokeOpacity",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stroke_opacity: Option<Option<f64>>,
     /// The strokeWidth field of AeShape.
     #[serde(
         rename = "strokeWidth",
@@ -210,6 +354,38 @@ pub struct AeShape {
         skip_serializing_if = "Option::is_none"
     )]
     pub stroke_width: Option<Option<f64>>,
+    /// Trim Paths end in percent.
+    #[serde(
+        rename = "trimEnd",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub trim_end: Option<Option<f64>>,
+    /// Trim Paths offset in degrees.
+    #[serde(
+        rename = "trimOffset",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub trim_offset: Option<Option<f64>>,
+    /// Trim Paths start in percent.
+    #[serde(
+        rename = "trimStart",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub trim_start: Option<Option<f64>>,
+    /// Twist angle in degrees.
+    #[serde(
+        rename = "twistAngle",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub twist_angle: Option<Option<f64>>,
     /// The verticesJson field of AeShape.
     #[serde(
         rename = "verticesJson",
@@ -218,6 +394,38 @@ pub struct AeShape {
         skip_serializing_if = "Option::is_none"
     )]
     pub vertices_json: Option<Option<String>>,
+    /// Wiggle Paths size.
+    #[serde(
+        rename = "wiggleAmount",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wiggle_amount: Option<Option<f64>>,
+    /// Wiggle Paths frequency.
+    #[serde(
+        rename = "wiggleFrequency",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wiggle_frequency: Option<Option<f64>>,
+    /// Zig Zag ridges per segment.
+    #[serde(
+        rename = "zigzagRidges",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub zigzag_ridges: Option<Option<f64>>,
+    /// Zig Zag size.
+    #[serde(
+        rename = "zigzagSize",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub zigzag_size: Option<Option<f64>>,
 }
 
 impl AeShape {
@@ -229,6 +437,13 @@ impl AeShape {
             dash_spacing: None,
             fill_color: None,
             fill_composite: None,
+            fill_opacity: None,
+            gradient_end_x: None,
+            gradient_end_y: None,
+            gradient_start_x: None,
+            gradient_start_y: None,
+            gradient_type: None,
+            group_path: None,
             has_dash: None,
             has_fill: None,
             has_stroke: None,
@@ -237,21 +452,40 @@ impl AeShape {
             line_cap: None,
             line_join: None,
             line_miter_limit: None,
+            merge_mode: None,
+            offset_amount: None,
+            operators: None,
             outer_radius: None,
             outer_roundness: None,
             poly_points: None,
             pos_offset_x: None,
             pos_offset_y: None,
+            pucker_amount: None,
             rect_roundness: None,
+            repeater_copies: None,
+            repeater_offset_x: None,
+            repeater_offset_y: None,
+            repeater_rotation: None,
+            repeater_scale: None,
             rotation: None,
+            round_radius: None,
             shape_size_x: None,
             shape_size_y: None,
             shape_type: None,
             skew: None,
             skew_axis: None,
             stroke_color: None,
+            stroke_opacity: None,
             stroke_width: None,
+            trim_end: None,
+            trim_offset: None,
+            trim_start: None,
+            twist_angle: None,
             vertices_json: None,
+            wiggle_amount: None,
+            wiggle_frequency: None,
+            zigzag_ridges: None,
+            zigzag_size: None,
         }
     }
 }

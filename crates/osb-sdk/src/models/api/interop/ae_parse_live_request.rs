@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// AeParseLiveRequest : `AfterEffects.parseLive`: the live-extraction rows of a project database.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeParseLiveRequest {
+    /// An optional static `.aep`/`.aepx` project used to fill missing structural metadata and act as a differential oracle; live values and timing win.
+    #[serde(
+        rename = "enrichment",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enrichment: Option<Option<Box<models::AeLiveEnrichment>>>,
     /// How keyframes are parsed (custom easing intensity, ...).
     #[serde(
         rename = "options",
@@ -31,6 +39,7 @@ impl AeParseLiveRequest {
     /// `AfterEffects.parseLive`: the live-extraction rows of a project database.
     pub fn new(snapshot: models::AeLiveSnapshot) -> AeParseLiveRequest {
         AeParseLiveRequest {
+            enrichment: None,
             options: None,
             snapshot: Box::new(snapshot),
         }

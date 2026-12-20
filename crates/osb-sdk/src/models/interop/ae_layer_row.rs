@@ -17,6 +17,17 @@ pub struct AeLayerRow {
     /// Whether the layer blends additively.
     #[serde(rename = "additive", skip_serializing_if = "Option::is_none")]
     pub additive: Option<bool>,
+    /// Whether this is an adjustment layer.
+    #[serde(rename = "adjustment_layer", skip_serializing_if = "Option::is_none")]
+    pub adjustment_layer: Option<bool>,
+    /// The After Effects layer id (`Layer.id`).
+    #[serde(
+        rename = "ae_layer_id",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ae_layer_id: Option<Option<i64>>,
     /// Whether the layer's audio is enabled.
     #[serde(rename = "audio_enabled", skip_serializing_if = "Option::is_none")]
     pub audio_enabled: Option<bool>,
@@ -39,6 +50,12 @@ pub struct AeLayerRow {
     /// Whether the frames are auto-generated.
     #[serde(rename = "auto_gen", skip_serializing_if = "Option::is_none")]
     pub auto_gen: Option<bool>,
+    /// Whether transformations are collapsed.
+    #[serde(
+        rename = "collapse_transformations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub collapse_transformations: Option<bool>,
     /// The layer comment.
     #[serde(
         rename = "comment",
@@ -59,9 +76,20 @@ pub struct AeLayerRow {
     /// The duration in milliseconds.
     #[serde(rename = "duration_ms", skip_serializing_if = "Option::is_none")]
     pub duration_ms: Option<f64>,
+    /// Whether effects are enabled.
+    #[serde(rename = "effects_enabled", skip_serializing_if = "Option::is_none")]
+    pub effects_enabled: Option<bool>,
     /// The out point in milliseconds.
     #[serde(rename = "end_ms", skip_serializing_if = "Option::is_none")]
     pub end_ms: Option<f64>,
+    /// The frame-blending mode (`frameMix`, `pixelMotion`).
+    #[serde(
+        rename = "frame_blending",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub frame_blending: Option<Option<String>>,
     /// The source frame rate.
     #[serde(
         rename = "frame_rate",
@@ -70,6 +98,9 @@ pub struct AeLayerRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub frame_rate: Option<Option<f64>>,
+    /// Whether this is a guide layer.
+    #[serde(rename = "guide_layer", skip_serializing_if = "Option::is_none")]
+    pub guide_layer: Option<bool>,
     /// Whether a transform property has a key at the end.
     #[serde(rename = "has_key_at_end", skip_serializing_if = "Option::is_none")]
     pub has_key_at_end: Option<bool>,
@@ -79,6 +110,14 @@ pub struct AeLayerRow {
     /// The row id (referenced by `AeKeyframeRow.layer_id`).
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<i32>,
+    /// The layer label color index.
+    #[serde(
+        rename = "label",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub label: Option<Option<i32>>,
     /// The source bitmap height.
     #[serde(
         rename = "layer_bitmap_height",
@@ -120,6 +159,12 @@ pub struct AeLayerRow {
     /// The layer type.
     #[serde(rename = "layer_type", skip_serializing_if = "Option::is_none")]
     pub layer_type: Option<models::AeLayerType>,
+    /// Whether the layer is locked.
+    #[serde(rename = "locked", skip_serializing_if = "Option::is_none")]
+    pub locked: Option<bool>,
+    /// Whether motion blur is enabled.
+    #[serde(rename = "motion_blur", skip_serializing_if = "Option::is_none")]
+    pub motion_blur: Option<bool>,
     /// The source name.
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -158,15 +203,61 @@ pub struct AeLayerRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub path: Option<Option<String>>,
+    /// The layer quality (`best`, `draft`, `wireframe`).
+    #[serde(
+        rename = "quality",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub quality: Option<Option<String>>,
+    /// The layer sampling (`bilinear`, `bicubic`).
+    #[serde(
+        rename = "sampling",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sampling: Option<Option<String>>,
+    /// Whether the layer is shy.
+    #[serde(rename = "shy", skip_serializing_if = "Option::is_none")]
+    pub shy: Option<bool>,
+    /// Whether the layer is soloed.
+    #[serde(rename = "solo", skip_serializing_if = "Option::is_none")]
+    pub solo: Option<bool>,
+    /// The After Effects source item id (`Layer.source.id`).
+    #[serde(
+        rename = "source_item_id",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_item_id: Option<Option<i64>>,
     /// The in point in milliseconds.
     #[serde(rename = "start_ms", skip_serializing_if = "Option::is_none")]
     pub start_ms: Option<f64>,
+    /// The layer stretch in percent.
+    #[serde(
+        rename = "stretch",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stretch: Option<Option<f64>>,
     /// Whether the layer is 3D.
     #[serde(rename = "three_d", skip_serializing_if = "Option::is_none")]
     pub three_d: Option<bool>,
     /// Whether text is 3D per character.
     #[serde(rename = "three_d_per_char", skip_serializing_if = "Option::is_none")]
     pub three_d_per_char: Option<bool>,
+    /// The time remap property as JSON.
+    #[serde(
+        rename = "time_remap_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_remap_json: Option<Option<String>>,
     /// Whether the layer is visible.
     #[serde(rename = "visible", skip_serializing_if = "Option::is_none")]
     pub visible: Option<bool>,
@@ -180,19 +271,26 @@ impl AeLayerRow {
     pub fn new() -> AeLayerRow {
         AeLayerRow {
             additive: None,
+            adjustment_layer: None,
+            ae_layer_id: None,
             audio_enabled: None,
             audio_level_left: None,
             audio_level_right: None,
             auto_gen: None,
+            collapse_transformations: None,
             comment: None,
             comp_id: None,
             dimensions_separated: None,
             duration_ms: None,
+            effects_enabled: None,
             end_ms: None,
+            frame_blending: None,
             frame_rate: None,
+            guide_layer: None,
             has_key_at_end: None,
             has_key_at_start: None,
             id: None,
+            label: None,
             layer_bitmap_height: None,
             layer_bitmap_width: None,
             layer_group: None,
@@ -200,15 +298,24 @@ impl AeLayerRow {
             layer_kind: None,
             layer_name: None,
             layer_type: None,
+            locked: None,
+            motion_blur: None,
             name: None,
             origin: None,
             parent_index: None,
             parent_layer_id: None,
             parent_name: None,
             path: None,
+            quality: None,
+            sampling: None,
+            shy: None,
+            solo: None,
+            source_item_id: None,
             start_ms: None,
+            stretch: None,
             three_d: None,
             three_d_per_char: None,
+            time_remap_json: None,
             visible: None,
             was_three_d: None,
         }

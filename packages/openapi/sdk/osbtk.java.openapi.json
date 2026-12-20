@@ -290,6 +290,177 @@
         },
         "type": "object"
       },
+      "AeCamera": {
+        "description": "A normalized camera layer's properties.",
+        "properties": {
+          "aperture": {
+            "default": null,
+            "description": "The aperture in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "autoFocus": {
+            "default": false,
+            "description": "Whether the camera auto-focuses.",
+            "type": "boolean"
+          },
+          "blurLevel": {
+            "default": null,
+            "description": "The depth-of-field blur level in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "depthOfField": {
+            "default": false,
+            "description": "Whether depth of field is enabled.",
+            "type": "boolean"
+          },
+          "focusDistance": {
+            "default": null,
+            "description": "The focus distance in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "orientation": {
+            "description": "The orientation `[x, y, z]` in degrees.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "pointOfInterest": {
+            "description": "The point of interest `[x, y, z]`.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "position": {
+            "description": "The position `[x, y, z]`.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "properties": {
+            "description": "Any remaining properties.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "zoom": {
+            "default": null,
+            "description": "The zoom in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeCameraRow": {
+        "description": "A `cameras` row of a live After Effects extraction.",
+        "properties": {
+          "aperture": {
+            "default": null,
+            "description": "The aperture in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "auto_focus": {
+            "default": false,
+            "description": "Whether the camera auto-focuses.",
+            "type": "boolean"
+          },
+          "blur_level": {
+            "default": null,
+            "description": "The depth-of-field blur level in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "depth_of_field": {
+            "default": false,
+            "description": "Whether depth of field is enabled.",
+            "type": "boolean"
+          },
+          "focus_distance": {
+            "default": null,
+            "description": "The focus distance in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "layer_id": {
+            "default": 0,
+            "description": "The layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "orientation": {
+            "default": null,
+            "description": "The orientation (`[x, y, z]` degrees) as JSON.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "point_of_interest": {
+            "default": null,
+            "description": "The point of interest (`[x, y, z]`) as JSON.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "default": null,
+            "description": "The position (`[x, y, z]`) as JSON.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "properties_json": {
+            "default": null,
+            "description": "Any remaining camera properties as JSON.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zoom": {
+            "default": null,
+            "description": "The camera zoom in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "AeChannel": {
         "description": "An animatable layer property axis (`position`/`x`, `opacity`, `fillColor`, ...).",
         "properties": {
@@ -318,6 +489,14 @@
       "AeCompositionRow": {
         "description": "A `compositions` row of a live After Effects extraction.",
         "properties": {
+          "background_color": {
+            "default": null,
+            "description": "The background color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "comp_id": {
             "default": 0,
             "description": "The After Effects item id.",
@@ -335,6 +514,16 @@
             "description": "The work-area end in milliseconds.",
             "format": "double",
             "type": "number"
+          },
+          "frame_duration": {
+            "default": null,
+            "description": "The frame duration in time-base units.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "frame_duration_ms": {
             "default": 0,
@@ -367,6 +556,11 @@
             "minimum": 0,
             "type": "integer"
           },
+          "motion_blur": {
+            "default": false,
+            "description": "Whether composition motion blur is enabled.",
+            "type": "boolean"
+          },
           "name": {
             "default": "",
             "description": "The composition name.",
@@ -382,16 +576,61 @@
               "null"
             ]
           },
+          "pixel_aspect_x": {
+            "default": null,
+            "description": "The pixel aspect x component.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pixel_aspect_y": {
+            "default": null,
+            "description": "The pixel aspect y component.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "project": {
             "default": "",
             "description": "The project name.",
             "type": "string"
+          },
+          "renderer": {
+            "default": null,
+            "description": "The renderer name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shutter_angle": {
+            "default": null,
+            "description": "The shutter angle in degrees.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "start_ms": {
             "default": 0,
             "description": "The work-area start in milliseconds.",
             "format": "double",
             "type": "number"
+          },
+          "time_scale": {
+            "default": null,
+            "description": "The composition time scale (units per second).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "width": {
             "default": 0,
@@ -404,6 +643,95 @@
             "default": false,
             "description": "Whether the composition is nested inside another composition.",
             "type": "boolean"
+          },
+          "work_area_end_ms": {
+            "default": null,
+            "description": "The work-area end in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "work_area_start_ms": {
+            "default": null,
+            "description": "The work-area start in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeCurvePoint": {
+        "description": "One point of a curves LUT.",
+        "properties": {
+          "x": {
+            "default": 0,
+            "description": "The input value (0-255).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "y": {
+            "default": 0,
+            "description": "The output value (0-255).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "AeCurves": {
+        "description": "A Curves effect's arbitrary data.",
+        "properties": {
+          "curves": {
+            "default": [],
+            "description": "The RGB, Red, Green, Blue and Alpha curves as `(input, output)` points.",
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/AeCurvePoint"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "AeDiagnostic": {
+        "description": "One diagnostic from optional static enrichment or row normalization.",
+        "properties": {
+          "aeLayerId": {
+            "default": null,
+            "description": "The After Effects layer id, when applicable.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "compId": {
+            "default": null,
+            "description": "The After Effects composition item id, when applicable.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "kind": {
+            "default": "",
+            "description": "A stable short category (`stale-static-source`, `merged-layer-metadata`, ...).",
+            "type": "string"
+          },
+          "message": {
+            "default": "",
+            "description": "A human-readable detail.",
+            "type": "string"
           }
         },
         "type": "object"
@@ -531,6 +859,57 @@
       "AeEffect": {
         "description": "A supported After Effects effect on a layer.",
         "properties": {
+          "arbitrary": {
+            "description": "The effect's arbitrary data as JSON.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "category": {
+            "default": null,
+            "description": "The effect category.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "curves": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeCurves",
+                "description": "Decoded Curves arbitrary data, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Decoded Curves arbitrary data, when present."
+          },
+          "defaults": {
+            "description": "The parameter default values.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "definitionSource": {
+            "default": null,
+            "description": "Where the parameter definitions come from (`instance`, `project`, `otherInstance`, `missing`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "displayName": {
+            "default": null,
+            "description": "The effect display name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "effectIndex": {
             "default": 0,
             "description": "The 1-based effect index in the effect stack.",
@@ -543,10 +922,79 @@
             "description": "The effect family (`fill`, `audioSpectrum`, `audioWaveform`, ...).",
             "type": "string"
           },
+          "enabled": {
+            "default": false,
+            "description": "Whether the effect is enabled.",
+            "type": "boolean"
+          },
+          "expressions": {
+            "default": [],
+            "description": "Expressions on this effect's parameters.",
+            "items": {
+              "$ref": "#/components/schemas/AeExpression"
+            },
+            "type": "array"
+          },
+          "hueSaturation": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeHueSaturation",
+                "description": "Decoded Hue/Saturation arbitrary data, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Decoded Hue/Saturation arbitrary data, when present."
+          },
+          "id": {
+            "default": null,
+            "description": "The effect row id from a live extraction.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "levels": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeLevels",
+                "description": "Decoded Levels arbitrary data, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Decoded Levels arbitrary data, when present."
+          },
           "matchName": {
             "default": "",
             "description": "The After Effects match name (e.g. `ADBE Fill`).",
             "type": "string"
+          },
+          "meshWarp": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeMeshWarp",
+                "description": "Decoded Mesh Warp arbitrary data, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Decoded Mesh Warp arbitrary data, when present."
+          },
+          "paramDefinitions": {
+            "description": "The parameter definitions (name, kind, options, range, default).",
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "params": {
             "description": "The effect parameters, including color keyframes for `fill`.",
@@ -561,6 +1009,46 @@
       "AeEffectRow": {
         "description": "An `effects` row of a live After Effects extraction.",
         "properties": {
+          "arbitrary_json": {
+            "default": null,
+            "description": "The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category": {
+            "default": null,
+            "description": "The effect category.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "defaults_json": {
+            "default": null,
+            "description": "The parameter default values as JSON.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "definition_source": {
+            "default": null,
+            "description": "Where the parameter definitions come from.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_name": {
+            "default": null,
+            "description": "The effect display name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "effect_index": {
             "default": 0,
             "format": "int32",
@@ -572,6 +1060,11 @@
             "default": "",
             "type": "string",
             "description": "The effect_type field of AeEffectRow."
+          },
+          "enabled": {
+            "default": true,
+            "description": "Whether the effect is enabled.",
+            "type": "boolean"
           },
           "id": {
             "default": 0,
@@ -592,6 +1085,14 @@
             "type": "string",
             "description": "The match_name field of AeEffectRow."
           },
+          "param_definitions_json": {
+            "default": null,
+            "description": "The parameter definitions as JSON.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "params_json": {
             "default": "",
             "type": "string",
@@ -600,13 +1101,212 @@
         },
         "type": "object"
       },
+      "AeExpression": {
+        "description": "A normalized property expression on a layer or effect.",
+        "properties": {
+          "axis": {
+            "default": "",
+            "description": "The property axis (`\"\"`, `x`, `y`, `z`).",
+            "type": "string"
+          },
+          "disabled": {
+            "default": false,
+            "description": "Whether the expression is explicitly disabled.",
+            "type": "boolean"
+          },
+          "effectIndex": {
+            "default": null,
+            "description": "The 1-based effect index, for effect property expressions.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "enabled": {
+            "default": true,
+            "description": "Whether the expression is enabled.",
+            "type": "boolean"
+          },
+          "error": {
+            "default": null,
+            "description": "The expression error reported by After Effects, when any.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "matchName": {
+            "default": null,
+            "description": "The After Effects match name, when known.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "property": {
+            "default": "",
+            "description": "The property name or match name.",
+            "type": "string"
+          },
+          "source": {
+            "default": "",
+            "description": "The expression source.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AeExpressionRow": {
+        "description": "An `expressions` row of a live After Effects extraction.",
+        "properties": {
+          "axis": {
+            "default": "",
+            "description": "The property axis (`\"\"`, `x`, `y`, `z`).",
+            "type": "string"
+          },
+          "disabled": {
+            "default": false,
+            "description": "The explicit disabled flag (`tdb4` byte 119 / `expressionEnabled` false).",
+            "type": "boolean"
+          },
+          "effect_id": {
+            "default": null,
+            "description": "The effect row id, for effect property expressions.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "enabled": {
+            "default": true,
+            "description": "Whether the expression is enabled.",
+            "type": "boolean"
+          },
+          "error": {
+            "default": null,
+            "description": "The expression error reported by After Effects, when any.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "default": 0,
+            "description": "The row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "layer_id": {
+            "default": 0,
+            "description": "The layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "match_name": {
+            "default": null,
+            "description": "The After Effects match name of the property, when known.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "property": {
+            "default": "",
+            "description": "The property name or match name.",
+            "type": "string"
+          },
+          "source": {
+            "default": "",
+            "description": "The expression source (`property.expression`).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AeHueSaturation": {
+        "description": "A Hue/Saturation effect's arbitrary data.",
+        "properties": {
+          "master": {
+            "default": [],
+            "description": "The master hue, saturation and lightness.",
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "ranges": {
+            "default": [],
+            "description": "The six color ranges.",
+            "items": {
+              "$ref": "#/components/schemas/AeHueSaturationRange"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "AeHueSaturationRange": {
+        "description": "One Hue/Saturation color range.",
+        "properties": {
+          "hsl": {
+            "default": [],
+            "description": "The hue, saturation and lightness offsets.",
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "points": {
+            "default": [],
+            "description": "The four boundary values (two lower, two upper).",
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "AeItem": {
         "description": "A project item: a folder, composition or footage.",
         "properties": {
+          "aeItemId": {
+            "description": "The After Effects item id (`Item.id`), when known.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "backgroundColor": {
+            "description": "The composition background color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "duration": {
             "description": "The duration in milliseconds (compositions and footage).",
             "format": "double",
             "type": "number"
+          },
+          "frameDuration": {
+            "description": "The composition frame duration in time-base units.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "frameRate": {
             "description": "The frame rate (compositions and footage).",
@@ -643,6 +1343,10 @@
             },
             "type": "array"
           },
+          "motionBlur": {
+            "description": "Whether composition motion blur is enabled.",
+            "type": "boolean"
+          },
           "name": {
             "description": "The item name.",
             "type": "string"
@@ -663,6 +1367,37 @@
               "null"
             ]
           },
+          "pixelAspectX": {
+            "description": "The composition pixel aspect x component.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pixelAspectY": {
+            "description": "The composition pixel aspect y component.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "renderer": {
+            "description": "The composition renderer name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shutterAngle": {
+            "description": "The composition shutter angle in degrees.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "solid": {
             "description": "Whether the footage is a solid.",
             "type": "boolean"
@@ -671,6 +1406,15 @@
             "description": "The solid fill color (`#rrggbb`), for solid footage.",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "timeScale": {
+            "description": "The composition time scale (units per second).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
               "null"
             ]
           },
@@ -683,6 +1427,22 @@
           "withinComposition": {
             "description": "Whether a live extraction marked this composition as nested.",
             "type": "boolean"
+          },
+          "workAreaEnd": {
+            "description": "The work-area end in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "workAreaStart": {
+            "description": "The work-area start in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "required": [
@@ -700,6 +1460,28 @@
           "footage"
         ],
         "type": "string"
+      },
+      "AeKernRun": {
+        "description": "One manual kerning run of a text document.",
+        "properties": {
+          "amount": {
+            "default": null,
+            "description": "The kerning amount.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "length": {
+            "default": 0,
+            "description": "The run length in characters.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
       },
       "AeKeyframe": {
         "description": "One keyframe of an [`AeChannel`], in storyboard units.",
@@ -870,6 +1652,18 @@
             "description": "Whether the layer blends additively.",
             "type": "boolean"
           },
+          "adjustment": {
+            "description": "Whether this is an adjustment layer.",
+            "type": "boolean"
+          },
+          "aeLayerId": {
+            "description": "The After Effects layer id (`Layer.id`), when known.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "audioEnabled": {
             "description": "Whether the layer's audio is enabled.",
             "type": "boolean"
@@ -898,12 +1692,28 @@
             "description": "The normalized After Effects blending mode (`Normal`, `Add`, ...).",
             "type": "string"
           },
+          "camera": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeCamera",
+                "description": "Camera properties, for camera layers."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Camera properties, for camera layers."
+          },
           "channels": {
             "description": "The animatable property axes.",
             "items": {
               "$ref": "#/components/schemas/AeChannel"
             },
             "type": "array"
+          },
+          "collapseTransformations": {
+            "description": "Whether transformations are collapsed.",
+            "type": "boolean"
           },
           "comment": {
             "description": "The layer comment, when set.",
@@ -919,10 +1729,28 @@
             },
             "type": "array"
           },
+          "effectsEnabled": {
+            "description": "Whether effects are enabled.",
+            "type": "boolean"
+          },
           "endTime": {
             "description": "The composition out point in milliseconds.",
             "format": "double",
             "type": "number"
+          },
+          "expressions": {
+            "description": "Property expressions on this layer.",
+            "items": {
+              "$ref": "#/components/schemas/AeExpression"
+            },
+            "type": "array"
+          },
+          "frameBlending": {
+            "description": "The frame-blending mode (`frameMix`, `pixelMotion`).",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "frameRate": {
             "description": "The source frame rate, for sequences.",
@@ -931,6 +1759,10 @@
               "number",
               "null"
             ]
+          },
+          "guide": {
+            "description": "Whether this is a guide layer.",
+            "type": "boolean"
           },
           "id": {
             "description": "The layer id (unique within the project).",
@@ -948,6 +1780,15 @@
             "minimum": 0,
             "type": "integer"
           },
+          "label": {
+            "description": "The layer label color index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "layerGroup": {
             "description": "AeToOsb's `group;<name>;` marker comment, when present.",
             "type": [
@@ -959,12 +1800,51 @@
             "$ref": "#/components/schemas/AeLayerType",
             "description": "The layer type."
           },
+          "light": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeLight",
+                "description": "Light properties, for light layers."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Light properties, for light layers."
+          },
+          "locked": {
+            "description": "Whether the layer is locked.",
+            "type": "boolean"
+          },
           "markers": {
             "description": "The layer markers.",
             "items": {
               "$ref": "#/components/schemas/AeMarker"
             },
             "type": "array"
+          },
+          "masks": {
+            "description": "Layer masks.",
+            "items": {
+              "$ref": "#/components/schemas/AeMask"
+            },
+            "type": "array"
+          },
+          "matte": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeTrackMatte",
+                "description": "The track matte, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The track matte, when present."
+          },
+          "motionBlur": {
+            "description": "Whether motion blur is enabled.",
+            "type": "boolean"
           },
           "name": {
             "description": "The layer name.",
@@ -1002,12 +1882,30 @@
               "null"
             ]
           },
+          "quality": {
+            "description": "The render quality (`best`, `draft`, `wireframe`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sampling": {
+            "description": "The sampling mode (`bilinear`, `bicubic`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "shapes": {
             "description": "Shape layer geometries.",
             "items": {
               "$ref": "#/components/schemas/AeShape"
             },
             "type": "array"
+          },
+          "shy": {
+            "description": "Whether the layer is shy.",
+            "type": "boolean"
           },
           "solid": {
             "oneOf": [
@@ -1020,6 +1918,18 @@
               }
             ],
             "description": "Solid layer details."
+          },
+          "solo": {
+            "description": "Whether the layer is soloed.",
+            "type": "boolean"
+          },
+          "sourceAeItemId": {
+            "description": "The After Effects source item id, when known.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "sourceId": {
             "description": "The source item id, when the layer draws one.",
@@ -1034,6 +1944,14 @@
             "description": "The composition in point in milliseconds.",
             "format": "double",
             "type": "number"
+          },
+          "stretch": {
+            "description": "The layer stretch in percent (100 = normal, negative = reversed).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "text": {
             "oneOf": [
@@ -1050,6 +1968,13 @@
           "threeD": {
             "description": "Whether the layer is a 3D layer.",
             "type": "boolean"
+          },
+          "timeRemap": {
+            "description": "The time remap property, when present.",
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "visible": {
             "description": "Whether the layer is visible (video enabled).",
@@ -1073,6 +1998,20 @@
             "default": false,
             "description": "Whether the layer blends additively.",
             "type": "boolean"
+          },
+          "adjustment_layer": {
+            "default": false,
+            "description": "Whether this is an adjustment layer.",
+            "type": "boolean"
+          },
+          "ae_layer_id": {
+            "default": null,
+            "description": "The After Effects layer id (`Layer.id`).",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "audio_enabled": {
             "default": false,
@@ -1102,6 +2041,11 @@
             "description": "Whether the frames are auto-generated.",
             "type": "boolean"
           },
+          "collapse_transformations": {
+            "default": false,
+            "description": "Whether transformations are collapsed.",
+            "type": "boolean"
+          },
           "comment": {
             "default": null,
             "description": "The layer comment.",
@@ -1128,11 +2072,24 @@
             "format": "double",
             "type": "number"
           },
+          "effects_enabled": {
+            "default": true,
+            "description": "Whether effects are enabled.",
+            "type": "boolean"
+          },
           "end_ms": {
             "default": 0,
             "description": "The out point in milliseconds.",
             "format": "double",
             "type": "number"
+          },
+          "frame_blending": {
+            "default": null,
+            "description": "The frame-blending mode (`frameMix`, `pixelMotion`).",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "frame_rate": {
             "default": null,
@@ -1142,6 +2099,11 @@
               "number",
               "null"
             ]
+          },
+          "guide_layer": {
+            "default": false,
+            "description": "Whether this is a guide layer.",
+            "type": "boolean"
           },
           "has_key_at_end": {
             "default": false,
@@ -1159,6 +2121,16 @@
             "format": "int32",
             "minimum": 0,
             "type": "integer"
+          },
+          "label": {
+            "default": null,
+            "description": "The layer label color index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "layer_bitmap_height": {
             "default": null,
@@ -1217,6 +2189,16 @@
             "default": "Image",
             "description": "The layer type."
           },
+          "locked": {
+            "default": false,
+            "description": "Whether the layer is locked.",
+            "type": "boolean"
+          },
+          "motion_blur": {
+            "default": false,
+            "description": "Whether motion blur is enabled.",
+            "type": "boolean"
+          },
           "name": {
             "default": "",
             "description": "The source name.",
@@ -1262,11 +2244,55 @@
               "null"
             ]
           },
+          "quality": {
+            "default": null,
+            "description": "The layer quality (`best`, `draft`, `wireframe`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sampling": {
+            "default": null,
+            "description": "The layer sampling (`bilinear`, `bicubic`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shy": {
+            "default": false,
+            "description": "Whether the layer is shy.",
+            "type": "boolean"
+          },
+          "solo": {
+            "default": false,
+            "description": "Whether the layer is soloed.",
+            "type": "boolean"
+          },
+          "source_item_id": {
+            "default": null,
+            "description": "The After Effects source item id (`Layer.source.id`).",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "start_ms": {
             "default": 0,
             "description": "The in point in milliseconds.",
             "format": "double",
             "type": "number"
+          },
+          "stretch": {
+            "default": null,
+            "description": "The layer stretch in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "three_d": {
             "default": false,
@@ -1277,6 +2303,14 @@
             "default": false,
             "description": "Whether text is 3D per character.",
             "type": "boolean"
+          },
+          "time_remap_json": {
+            "default": null,
+            "description": "The time remap property as JSON.",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "visible": {
             "default": true,
@@ -1317,9 +2351,260 @@
         ],
         "type": "string"
       },
+      "AeLevels": {
+        "description": "A Levels effect's arbitrary data.",
+        "properties": {
+          "channels": {
+            "default": [],
+            "description": "RGB, Red, Green, Blue and Alpha channels: input black, white, gamma, output black, white.",
+            "items": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "header": {
+            "default": [],
+            "description": "The stored header words.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "AeLight": {
+        "description": "A normalized light layer's properties.",
+        "properties": {
+          "castsShadows": {
+            "default": false,
+            "description": "Whether the light casts shadows.",
+            "type": "boolean"
+          },
+          "color": {
+            "default": null,
+            "description": "The color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "falloff": {
+            "default": null,
+            "description": "The falloff distance in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "intensity": {
+            "default": null,
+            "description": "The intensity in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lightType": {
+            "default": "",
+            "description": "The light type (`parallel`, `spot`, `point`, `ambient`).",
+            "type": "string"
+          },
+          "properties": {
+            "description": "Any remaining properties.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "radius": {
+            "default": null,
+            "description": "The radius in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "shadowDarkness": {
+            "default": null,
+            "description": "The shadow darkness in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "shadowDiffusion": {
+            "default": null,
+            "description": "The shadow diffusion in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeLightRow": {
+        "description": "A `lights` row of a live After Effects extraction.",
+        "properties": {
+          "casts_shadows": {
+            "default": false,
+            "description": "Whether the light casts shadows.",
+            "type": "boolean"
+          },
+          "color": {
+            "default": null,
+            "description": "The light color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "falloff": {
+            "default": null,
+            "description": "The light falloff distance in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "intensity": {
+            "default": null,
+            "description": "The light intensity in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "layer_id": {
+            "default": 0,
+            "description": "The layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "light_type": {
+            "default": "",
+            "description": "The light type (`parallel`, `spot`, `point`, `ambient`).",
+            "type": "string"
+          },
+          "properties_json": {
+            "default": null,
+            "description": "Any remaining light properties as JSON.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "radius": {
+            "default": null,
+            "description": "The light radius in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "shadow_darkness": {
+            "default": null,
+            "description": "The shadow darkness in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "shadow_diffusion": {
+            "default": null,
+            "description": "The shadow diffusion in pixels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeLiveEnrichment": {
+        "description": "An optional static `.aep`/`.aepx` project supplied to enrich live rows.",
+        "properties": {
+          "bytes": {
+            "description": "The static project bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "checksum": {
+            "description": "The static file's checksum, for the stale guard.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "format": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeStaticFormat",
+                "description": "The format; inferred from the path or content when absent."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The format; inferred from the path or content when absent."
+          },
+          "mtimeMs": {
+            "description": "The static file's modification time in milliseconds, for the stale guard.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "The static project file path (used when `bytes` is empty).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "description": "The static file's version/save stamp, for the stale guard.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "AeLiveSnapshot": {
         "description": "The rows of a live After Effects extraction (a project database).",
         "properties": {
+          "cameras": {
+            "description": "The `cameras` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeCameraRow"
+            },
+            "type": "array"
+          },
           "compositions": {
             "description": "The `compositions` rows.",
             "items": {
@@ -1331,6 +2616,13 @@
             "description": "The `effects` rows.",
             "items": {
               "$ref": "#/components/schemas/AeEffectRow"
+            },
+            "type": "array"
+          },
+          "expressions": {
+            "description": "The `expressions` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeExpressionRow"
             },
             "type": "array"
           },
@@ -1348,12 +2640,42 @@
             },
             "type": "array"
           },
+          "lights": {
+            "description": "The `lights` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeLightRow"
+            },
+            "type": "array"
+          },
           "markers": {
             "description": "The `markers` rows.",
             "items": {
               "$ref": "#/components/schemas/AeMarkerRow"
             },
             "type": "array"
+          },
+          "masks": {
+            "description": "The `masks` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeMaskRow"
+            },
+            "type": "array"
+          },
+          "mattes": {
+            "description": "The `mattes` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeMatteRow"
+            },
+            "type": "array"
+          },
+          "schemaVersion": {
+            "description": "The extraction schema version.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "shape": {
             "description": "The `shape` rows.",
@@ -1368,6 +2690,35 @@
               "$ref": "#/components/schemas/AeSolidRow"
             },
             "type": "array"
+          },
+          "sourceChecksum": {
+            "description": "The static project's checksum, for the stale guard.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceFile": {
+            "description": "The static project file the extraction came from, when known.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceMtimeMs": {
+            "description": "The static project's modification time in milliseconds, for the stale guard.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sourceVersion": {
+            "description": "The static project's version/save stamp, for the stale guard.",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "text": {
             "description": "The `text` rows.",
@@ -1469,6 +2820,350 @@
         },
         "type": "object"
       },
+      "AeMask": {
+        "description": "A normalized layer mask.",
+        "properties": {
+          "expansion": {
+            "default": 0,
+            "description": "The mask expansion in pixels.",
+            "format": "double",
+            "type": "number"
+          },
+          "featherX": {
+            "default": 0,
+            "description": "The horizontal feather in pixels.",
+            "format": "double",
+            "type": "number"
+          },
+          "featherY": {
+            "default": 0,
+            "description": "The vertical feather in pixels.",
+            "format": "double",
+            "type": "number"
+          },
+          "index": {
+            "default": 0,
+            "description": "The 1-based mask index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "inverted": {
+            "default": false,
+            "description": "Whether the mask is inverted.",
+            "type": "boolean"
+          },
+          "mode": {
+            "default": "add",
+            "description": "The mask mode (`add`, `subtract`, `intersect`, `lighten`, `darken`, `difference`, `none`).",
+            "type": "string"
+          },
+          "name": {
+            "default": null,
+            "description": "The mask name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "opacity": {
+            "default": 100,
+            "description": "The mask opacity in percent.",
+            "format": "double",
+            "type": "number"
+          },
+          "path": {
+            "description": "The mask path (static or first key).",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "pathKeys": {
+            "default": [],
+            "description": "The animated path keys.",
+            "items": {
+              "$ref": "#/components/schemas/AeMaskPathKey"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "AeMaskPathKey": {
+        "description": "One key of an animated mask path.",
+        "properties": {
+          "easing": {
+            "$ref": "#/components/schemas/OsbEasing",
+            "default": "None",
+            "description": "The named easing of the segment starting at this key."
+          },
+          "hold": {
+            "default": false,
+            "description": "Whether the segment holds.",
+            "type": "boolean"
+          },
+          "time": {
+            "default": 0,
+            "description": "The composition time in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "value": {
+            "description": "The path at this key.",
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeMaskRow": {
+        "description": "A `masks` row of a live After Effects extraction.",
+        "properties": {
+          "expansion": {
+            "default": 0,
+            "description": "The mask expansion in pixels.",
+            "format": "double",
+            "type": "number"
+          },
+          "feather_x": {
+            "default": 0,
+            "description": "The horizontal feather in pixels.",
+            "format": "double",
+            "type": "number"
+          },
+          "feather_y": {
+            "default": 0,
+            "description": "The vertical feather in pixels.",
+            "format": "double",
+            "type": "number"
+          },
+          "id": {
+            "default": 0,
+            "description": "The row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "inverted": {
+            "default": false,
+            "description": "Whether the mask is inverted.",
+            "type": "boolean"
+          },
+          "layer_id": {
+            "default": 0,
+            "description": "The layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "mask_index": {
+            "default": 0,
+            "description": "The 1-based mask index in the mask parade.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "mode": {
+            "default": "add",
+            "description": "The mask mode (`add`, `subtract`, `intersect`, `lighten`, `darken`, `difference`, `none`).",
+            "type": "string"
+          },
+          "name": {
+            "default": null,
+            "description": "The mask name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "opacity": {
+            "default": 100,
+            "description": "The mask opacity in percent.",
+            "format": "double",
+            "type": "number"
+          },
+          "path_json": {
+            "default": null,
+            "description": "The mask path as JSON (`{ \"vertices\": [...], \"closed\": true }`, or an array of subpaths).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path_keys_json": {
+            "default": null,
+            "description": "The animated mask path keys as JSON (`[{ \"time\": 0, \"value\": {...} }]` or ms).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeMatteRow": {
+        "description": "A `mattes` row of a live After Effects extraction.",
+        "properties": {
+          "id": {
+            "default": 0,
+            "description": "The row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "inverted": {
+            "default": false,
+            "description": "Whether the matte is inverted.",
+            "type": "boolean"
+          },
+          "layer_id": {
+            "default": 0,
+            "description": "The layer row id the matte applies to.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "linked": {
+            "default": true,
+            "description": "Whether the matte is linked to the source layer (`setTrackMatte`).",
+            "type": "boolean"
+          },
+          "matte_ae_layer_id": {
+            "default": null,
+            "description": "The After Effects layer id of the matte layer.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "matte_layer_id": {
+            "default": null,
+            "description": "The matte layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "matte_layer_index": {
+            "default": null,
+            "description": "The matte layer index in the composition.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "matte_layer_name": {
+            "default": null,
+            "description": "The matte layer name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mode": {
+            "default": "alpha",
+            "description": "The matte mode (`alpha`, `alphaInverted`, `luma`, `lumaInverted`).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AeMeshVertex": {
+        "description": "One Mesh Warp vertex.",
+        "properties": {
+          "bottom": {
+            "default": [],
+            "description": "The bottom handle.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "left": {
+            "default": [],
+            "description": "The left handle.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "position": {
+            "default": [],
+            "description": "The vertex position.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "right": {
+            "default": [],
+            "description": "The right handle.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "top": {
+            "default": [],
+            "description": "The top handle.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "AeMeshWarp": {
+        "description": "A Mesh Warp effect's arbitrary data.",
+        "properties": {
+          "columns": {
+            "default": 0,
+            "description": "The number of grid columns (vertices - 1).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "rows": {
+            "default": 0,
+            "description": "The number of grid rows (vertices - 1).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "tail": {
+            "default": [],
+            "description": "The stored tail bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "vertices": {
+            "default": [],
+            "description": "Per-vertex position and four tangents.",
+            "items": {
+              "$ref": "#/components/schemas/AeMeshVertex"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "AeParseAepRequest": {
         "description": "`AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.",
         "properties": {
@@ -1538,6 +3233,18 @@
       "AeParseLiveRequest": {
         "description": "`AfterEffects.parseLive`: the live-extraction rows of a project database.",
         "properties": {
+          "enrichment": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeLiveEnrichment",
+                "description": "An optional static `.aep`/`.aepx` project used to fill missing structural\nmetadata and act as a differential oracle; live values and timing win."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "An optional static `.aep`/`.aepx` project used to fill missing structural\nmetadata and act as a differential oracle; live values and timing win."
+          },
           "options": {
             "oneOf": [
               {
@@ -1596,6 +3303,13 @@
             "format": "int32",
             "minimum": 0,
             "type": "integer"
+          },
+          "diagnostics": {
+            "description": "Diagnostics from optional static enrichment or row normalization.",
+            "items": {
+              "$ref": "#/components/schemas/AeDiagnostic"
+            },
+            "type": "array"
           },
           "expressionEngine": {
             "description": "The expression engine (`javascript-1.0`/`extendscript`), when known.",
@@ -1722,6 +3436,67 @@
             ],
             "description": "The fillComposite field of AeShape."
           },
+          "fillOpacity": {
+            "default": null,
+            "description": "The fill opacity in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "gradientEndX": {
+            "default": null,
+            "description": "The gradient end point.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "gradientEndY": {
+            "default": null,
+            "description": "The gradient end point.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "gradientStartX": {
+            "default": null,
+            "description": "The gradient start point.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "gradientStartY": {
+            "default": null,
+            "description": "The gradient start point.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "gradientType": {
+            "default": null,
+            "description": "The gradient type (`linear`, `radial`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "groupPath": {
+            "default": null,
+            "description": "The shape group path (`name/name`), when nested.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "hasDash": {
             "default": false,
             "type": "boolean",
@@ -1780,6 +3555,31 @@
             ],
             "description": "The lineMiterLimit field of AeShape."
           },
+          "mergeMode": {
+            "default": null,
+            "description": "Merge Paths mode code.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "offsetAmount": {
+            "default": null,
+            "description": "Offset Paths amount.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "operators": {
+            "description": "Any additional shape operators as JSON.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
           "outerRadius": {
             "default": null,
             "format": "double",
@@ -1825,6 +3625,15 @@
             ],
             "description": "The posOffsetY field of AeShape."
           },
+          "puckerAmount": {
+            "default": null,
+            "description": "Pucker & Bloat amount.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "rectRoundness": {
             "default": null,
             "format": "double",
@@ -1834,6 +3643,51 @@
             ],
             "description": "The rectRoundness field of AeShape."
           },
+          "repeaterCopies": {
+            "default": null,
+            "description": "Repeater copies.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "repeaterOffsetX": {
+            "default": null,
+            "description": "Repeater offset x.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "repeaterOffsetY": {
+            "default": null,
+            "description": "Repeater offset y.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "repeaterRotation": {
+            "default": null,
+            "description": "Repeater rotation in degrees.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "repeaterScale": {
+            "default": null,
+            "description": "Repeater scale in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "rotation": {
             "default": null,
             "format": "double",
@@ -1842,6 +3696,15 @@
               "null"
             ],
             "description": "The rotation field of AeShape."
+          },
+          "roundRadius": {
+            "default": null,
+            "description": "Round Corners radius.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "shapeSizeX": {
             "default": null,
@@ -1892,6 +3755,15 @@
               "null"
             ]
           },
+          "strokeOpacity": {
+            "default": null,
+            "description": "The stroke opacity in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "strokeWidth": {
             "default": null,
             "format": "double",
@@ -1901,6 +3773,42 @@
             ],
             "description": "The strokeWidth field of AeShape."
           },
+          "trimEnd": {
+            "default": null,
+            "description": "Trim Paths end in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "trimOffset": {
+            "default": null,
+            "description": "Trim Paths offset in degrees.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "trimStart": {
+            "default": null,
+            "description": "Trim Paths start in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "twistAngle": {
+            "default": null,
+            "description": "Twist angle in degrees.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "verticesJson": {
             "default": null,
             "type": [
@@ -1908,6 +3816,42 @@
               "null"
             ],
             "description": "The verticesJson field of AeShape."
+          },
+          "wiggleAmount": {
+            "default": null,
+            "description": "Wiggle Paths size.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "wiggleFrequency": {
+            "default": null,
+            "description": "Wiggle Paths frequency.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "zigzagRidges": {
+            "default": null,
+            "description": "Zig Zag ridges per segment.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "zigzagSize": {
+            "default": null,
+            "description": "Zig Zag size.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "type": "object"
@@ -1949,6 +3893,67 @@
               "null"
             ],
             "description": "The fill_composite field of AeShapeRow."
+          },
+          "fill_opacity": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The fill_opacity field of AeShapeRow."
+          },
+          "gradient_end_x": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The gradient_end_x field of AeShapeRow."
+          },
+          "gradient_end_y": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The gradient_end_y field of AeShapeRow."
+          },
+          "gradient_start_x": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The gradient_start_x field of AeShapeRow."
+          },
+          "gradient_start_y": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The gradient_start_y field of AeShapeRow."
+          },
+          "gradient_type": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The gradient_type field of AeShapeRow."
+          },
+          "group_path": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The group_path field of AeShapeRow."
           },
           "has_dash": {
             "default": false,
@@ -2015,6 +4020,32 @@
             ],
             "description": "The line_miter_limit field of AeShapeRow."
           },
+          "merge_mode": {
+            "default": null,
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The merge_mode field of AeShapeRow."
+          },
+          "offset_amount": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The offset_amount field of AeShapeRow."
+          },
+          "operators_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The operators_json field of AeShapeRow."
+          },
           "outer_radius": {
             "default": null,
             "format": "double",
@@ -2060,6 +4091,15 @@
             ],
             "description": "The pos_offset_y field of AeShapeRow."
           },
+          "pucker_amount": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The pucker_amount field of AeShapeRow."
+          },
           "rect_roundness": {
             "default": null,
             "format": "double",
@@ -2069,6 +4109,51 @@
             ],
             "description": "The rect_roundness field of AeShapeRow."
           },
+          "repeater_copies": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The repeater_copies field of AeShapeRow."
+          },
+          "repeater_offset_x": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The repeater_offset_x field of AeShapeRow."
+          },
+          "repeater_offset_y": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The repeater_offset_y field of AeShapeRow."
+          },
+          "repeater_rotation": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The repeater_rotation field of AeShapeRow."
+          },
+          "repeater_scale": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The repeater_scale field of AeShapeRow."
+          },
           "rotation": {
             "default": null,
             "format": "double",
@@ -2077,6 +4162,15 @@
               "null"
             ],
             "description": "The rotation field of AeShapeRow."
+          },
+          "round_radius": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The round_radius field of AeShapeRow."
           },
           "shape_size_x": {
             "default": null,
@@ -2119,6 +4213,15 @@
             ],
             "description": "The skew_axis field of AeShapeRow."
           },
+          "stroke_opacity": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The stroke_opacity field of AeShapeRow."
+          },
           "stroke_width": {
             "default": null,
             "format": "double",
@@ -2128,6 +4231,42 @@
             ],
             "description": "The stroke_width field of AeShapeRow."
           },
+          "trim_end": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The trim_end field of AeShapeRow."
+          },
+          "trim_offset": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The trim_offset field of AeShapeRow."
+          },
+          "trim_start": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The trim_start field of AeShapeRow."
+          },
+          "twist_angle": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The twist_angle field of AeShapeRow."
+          },
           "vertices_json": {
             "default": null,
             "type": [
@@ -2135,6 +4274,42 @@
               "null"
             ],
             "description": "The vertices_json field of AeShapeRow."
+          },
+          "wiggle_amount": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The wiggle_amount field of AeShapeRow."
+          },
+          "wiggle_frequency": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The wiggle_frequency field of AeShapeRow."
+          },
+          "zigzag_ridges": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The zigzag_ridges field of AeShapeRow."
+          },
+          "zigzag_size": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The zigzag_size field of AeShapeRow."
           }
         },
         "type": "object"
@@ -2206,6 +4381,14 @@
         },
         "type": "object"
       },
+      "AeStaticFormat": {
+        "description": "The on-disk format of an optional static enrichment project.",
+        "enum": [
+          "aep",
+          "aepx"
+        ],
+        "type": "string"
+      },
       "AeStoryboardOptions": {
         "description": "Options for [`from_ae_project`].",
         "properties": {
@@ -2261,6 +4444,16 @@
             "type": "boolean",
             "description": "The allCaps field of AeText."
           },
+          "applyFill": {
+            "default": false,
+            "description": "Whether fill is applied.",
+            "type": "boolean"
+          },
+          "applyStroke": {
+            "default": false,
+            "description": "Whether stroke is applied.",
+            "type": "boolean"
+          },
           "baselineLocs": {
             "default": null,
             "type": [
@@ -2278,6 +4471,19 @@
             ],
             "description": "The baselineShift field of AeText."
           },
+          "boxFrame": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeTextBox",
+                "description": "The paragraph (box) text frame."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The paragraph (box) text frame."
+          },
           "color": {
             "default": null,
             "type": [
@@ -2286,6 +4492,16 @@
             ],
             "description": "The color field of AeText."
           },
+          "fauxBold": {
+            "default": false,
+            "description": "Whether faux bold is on.",
+            "type": "boolean"
+          },
+          "fauxItalic": {
+            "default": false,
+            "description": "Whether faux italic is on.",
+            "type": "boolean"
+          },
           "fontFamily": {
             "default": null,
             "type": [
@@ -2293,6 +4509,16 @@
               "null"
             ],
             "description": "The fontFamily field of AeText."
+          },
+          "fontIndex": {
+            "default": null,
+            "description": "The selected font index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "fontLocation": {
             "default": null,
@@ -2327,6 +4553,14 @@
             ],
             "description": "The fontStyle field of AeText."
           },
+          "fonts": {
+            "default": [],
+            "description": "The document's font list.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "hasColorFill": {
             "default": false,
             "type": "boolean",
@@ -2347,6 +4581,22 @@
             "type": "string",
             "description": "The input field of AeText."
           },
+          "justification": {
+            "default": null,
+            "description": "The paragraph justification.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kerning": {
+            "default": [],
+            "description": "Manual kerning runs.",
+            "items": {
+              "$ref": "#/components/schemas/AeKernRun"
+            },
+            "type": "array"
+          },
           "lineHeight": {
             "default": null,
             "format": "double",
@@ -2355,6 +4605,22 @@
               "null"
             ],
             "description": "The lineHeight field of AeText."
+          },
+          "lineOrientation": {
+            "default": null,
+            "description": "The line orientation (`horizontal`/`vertical`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "paragraphRuns": {
+            "default": [],
+            "description": "Paragraph runs.",
+            "items": {
+              "$ref": "#/components/schemas/AeTextParagraphRun"
+            },
+            "type": "array"
           },
           "scaleX": {
             "default": null,
@@ -2382,6 +4648,11 @@
             ],
             "description": "The strokeColor field of AeText."
           },
+          "strokeOverFill": {
+            "default": false,
+            "description": "Whether stroke draws over fill.",
+            "type": "boolean"
+          },
           "strokeThickness": {
             "default": null,
             "format": "double",
@@ -2390,6 +4661,22 @@
               "null"
             ],
             "description": "The strokeThickness field of AeText."
+          },
+          "styleRuns": {
+            "default": [],
+            "description": "Style runs.",
+            "items": {
+              "$ref": "#/components/schemas/AeTextStyleRun"
+            },
+            "type": "array"
+          },
+          "textComposer": {
+            "default": null,
+            "description": "The text composer name.",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "tracking": {
             "default": null,
@@ -2412,6 +4699,120 @@
         },
         "type": "object"
       },
+      "AeTextBox": {
+        "description": "A paragraph (box) text frame.",
+        "properties": {
+          "height": {
+            "default": 0,
+            "description": "The frame height.",
+            "format": "double",
+            "type": "number"
+          },
+          "width": {
+            "default": 0,
+            "description": "The frame width.",
+            "format": "double",
+            "type": "number"
+          },
+          "x": {
+            "default": 0,
+            "description": "The frame's left edge.",
+            "format": "double",
+            "type": "number"
+          },
+          "y": {
+            "default": 0,
+            "description": "The frame's top edge.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "AeTextParagraphRun": {
+        "description": "One paragraph run of a text document.",
+        "properties": {
+          "autoHyphenate": {
+            "default": false,
+            "description": "Whether auto-hyphenation is on.",
+            "type": "boolean"
+          },
+          "direction": {
+            "default": null,
+            "description": "The text direction code.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endIndent": {
+            "default": 0,
+            "description": "The end indent.",
+            "format": "double",
+            "type": "number"
+          },
+          "everyLineComposer": {
+            "default": false,
+            "description": "Whether the every-line composer is on.",
+            "type": "boolean"
+          },
+          "firstLineIndent": {
+            "default": 0,
+            "description": "The first line indent.",
+            "format": "double",
+            "type": "number"
+          },
+          "hangingRoman": {
+            "default": false,
+            "description": "Whether hanging roman punctuation is on.",
+            "type": "boolean"
+          },
+          "justification": {
+            "default": null,
+            "description": "The justification (`left`, `right`, `center`, `fullLeft`, ...).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "leadingType": {
+            "default": null,
+            "description": "The leading type code.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "length": {
+            "default": 0,
+            "description": "The run length in characters.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "spaceAfter": {
+            "default": 0,
+            "description": "Space after the paragraph.",
+            "format": "double",
+            "type": "number"
+          },
+          "spaceBefore": {
+            "default": 0,
+            "description": "Space before the paragraph.",
+            "format": "double",
+            "type": "number"
+          },
+          "startIndent": {
+            "default": 0,
+            "description": "The start indent.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
       "AeTextRow": {
         "description": "A `text` row of a live After Effects extraction.",
         "properties": {
@@ -2419,6 +4820,16 @@
             "default": false,
             "type": "boolean",
             "description": "The all_caps field of AeTextRow."
+          },
+          "apply_fill": {
+            "default": false,
+            "type": "boolean",
+            "description": "The apply_fill field of AeTextRow."
+          },
+          "apply_stroke": {
+            "default": false,
+            "type": "boolean",
+            "description": "The apply_stroke field of AeTextRow."
           },
           "baseline_locs": {
             "default": null,
@@ -2437,6 +4848,14 @@
             ],
             "description": "The baseline_shift field of AeTextRow."
           },
+          "box_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The box_json field of AeTextRow."
+          },
           "color": {
             "default": null,
             "type": [
@@ -2445,6 +4864,16 @@
             ],
             "description": "The color field of AeTextRow."
           },
+          "faux_bold": {
+            "default": false,
+            "type": "boolean",
+            "description": "The faux_bold field of AeTextRow."
+          },
+          "faux_italic": {
+            "default": false,
+            "type": "boolean",
+            "description": "The faux_italic field of AeTextRow."
+          },
           "font_family": {
             "default": null,
             "type": [
@@ -2452,6 +4881,16 @@
               "null"
             ],
             "description": "The font_family field of AeTextRow."
+          },
+          "font_index": {
+            "default": null,
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The font_index field of AeTextRow."
           },
           "font_location": {
             "default": null,
@@ -2486,6 +4925,14 @@
             ],
             "description": "The font_style field of AeTextRow."
           },
+          "fonts_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The fonts_json field of AeTextRow."
+          },
           "has_color_fill": {
             "default": false,
             "type": "boolean",
@@ -2506,6 +4953,22 @@
             "type": "string",
             "description": "The input field of AeTextRow."
           },
+          "justification": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The justification field of AeTextRow."
+          },
+          "kerning_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The kerning_json field of AeTextRow."
+          },
           "layer_id": {
             "default": 0,
             "format": "int32",
@@ -2521,6 +4984,22 @@
               "null"
             ],
             "description": "The line_height field of AeTextRow."
+          },
+          "line_orientation": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The line_orientation field of AeTextRow."
+          },
+          "paragraph_runs_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The paragraph_runs_json field of AeTextRow."
           },
           "scale_x": {
             "default": null,
@@ -2548,6 +5027,11 @@
             ],
             "description": "The stroke_color field of AeTextRow."
           },
+          "stroke_over_fill": {
+            "default": false,
+            "type": "boolean",
+            "description": "The stroke_over_fill field of AeTextRow."
+          },
           "stroke_thickness": {
             "default": null,
             "format": "double",
@@ -2556,6 +5040,22 @@
               "null"
             ],
             "description": "The stroke_thickness field of AeTextRow."
+          },
+          "style_runs_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The style_runs_json field of AeTextRow."
+          },
+          "text_composer": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The text_composer field of AeTextRow."
           },
           "tracking": {
             "default": null,
@@ -2574,6 +5074,260 @@
               "null"
             ],
             "description": "The tsume field of AeTextRow."
+          }
+        },
+        "type": "object"
+      },
+      "AeTextStyleRun": {
+        "description": "One style run of a text document.",
+        "properties": {
+          "applyFill": {
+            "default": false,
+            "description": "Whether fill is applied.",
+            "type": "boolean"
+          },
+          "applyStroke": {
+            "default": false,
+            "description": "Whether stroke is applied.",
+            "type": "boolean"
+          },
+          "autoKern": {
+            "default": null,
+            "description": "The auto kerning mode (`none`, `metrics`, `optical`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "autoLeading": {
+            "default": false,
+            "description": "Whether auto leading is on.",
+            "type": "boolean"
+          },
+          "baseline": {
+            "default": null,
+            "description": "The baseline mode (`normal`, `superscript`, `subscript`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "baselineDirection": {
+            "default": null,
+            "description": "The baseline direction.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "baselineShift": {
+            "default": null,
+            "description": "The baseline shift.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "caps": {
+            "default": null,
+            "description": "The capitalisation (`normal`, `small`, `all`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "digitSet": {
+            "default": null,
+            "description": "The digit set.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "fauxBold": {
+            "default": false,
+            "description": "Whether faux bold is on.",
+            "type": "boolean"
+          },
+          "fauxItalic": {
+            "default": false,
+            "description": "Whether faux italic is on.",
+            "type": "boolean"
+          },
+          "fillColor": {
+            "default": null,
+            "description": "The fill color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fontIndex": {
+            "default": null,
+            "description": "The font index into the document's font list.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "fontSize": {
+            "default": null,
+            "description": "The font size.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "horizontalScale": {
+            "default": null,
+            "description": "The horizontal scale multiplier.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "leading": {
+            "default": null,
+            "description": "The leading, when set.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "length": {
+            "default": 0,
+            "description": "The run length in characters.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ligatures": {
+            "default": false,
+            "description": "Whether ligatures are on.",
+            "type": "boolean"
+          },
+          "lineJoin": {
+            "default": null,
+            "description": "The stroke line join.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "noBreak": {
+            "default": false,
+            "description": "Whether line breaks are suppressed.",
+            "type": "boolean"
+          },
+          "strokeColor": {
+            "default": null,
+            "description": "The stroke color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "strokeOverFill": {
+            "default": false,
+            "description": "Whether stroke draws over fill.",
+            "type": "boolean"
+          },
+          "strokeWidth": {
+            "default": null,
+            "description": "The stroke width.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tracking": {
+            "default": null,
+            "description": "The tracking amount.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tsume": {
+            "default": null,
+            "description": "The tsume setting.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "verticalScale": {
+            "default": null,
+            "description": "The vertical scale multiplier.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeTrackMatte": {
+        "description": "A normalized track matte on a layer.",
+        "properties": {
+          "aeLayerId": {
+            "default": null,
+            "description": "The After Effects layer id of the matte layer.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "inverted": {
+            "default": false,
+            "description": "Whether the matte is inverted.",
+            "type": "boolean"
+          },
+          "layerId": {
+            "default": null,
+            "description": "The matte layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "layerIndex": {
+            "default": null,
+            "description": "The matte layer index in the composition.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "layerName": {
+            "default": null,
+            "description": "The matte layer name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mode": {
+            "default": "alpha",
+            "description": "The matte mode (`alpha`, `alphaInverted`, `luma`, `lumaInverted`).",
+            "type": "string"
           }
         },
         "type": "object"
@@ -34059,6 +36813,7 @@
                 "name": "options",
                 "type": "Options.Builder (positional values take precedence)",
                 "fields": [
+                  "enrichment",
                   "options"
                 ]
               }

@@ -37,24 +37,73 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeEffectRow" /> class.
         /// </summary>
+        /// <param name="arbitraryJson">The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp)..</param>
+        /// <param name="category">The effect category..</param>
+        /// <param name="defaultsJson">The parameter default values as JSON..</param>
+        /// <param name="definitionSource">Where the parameter definitions come from..</param>
+        /// <param name="displayName">The effect display name..</param>
         /// <param name="effectIndex">The effect_index field of AeEffectRow. (default to 0).</param>
         /// <param name="effectType">The effect_type field of AeEffectRow. (default to &quot;&quot;).</param>
+        /// <param name="enabled">Whether the effect is enabled. (default to true).</param>
         /// <param name="id">The id field of AeEffectRow. (default to 0).</param>
         /// <param name="layerId">The layer_id field of AeEffectRow. (default to 0).</param>
         /// <param name="matchName">The match_name field of AeEffectRow. (default to &quot;&quot;).</param>
+        /// <param name="paramDefinitionsJson">The parameter definitions as JSON..</param>
         /// <param name="paramsJson">The params_json field of AeEffectRow. (default to &quot;&quot;).</param>
-        public AeEffectRow(int effectIndex = 0, string effectType = @"", int id = 0, int layerId = 0, string matchName = @"", string paramsJson = @"")
+        public AeEffectRow(string arbitraryJson = default, string category = default, string defaultsJson = default, string definitionSource = default, string displayName = default, int effectIndex = 0, string effectType = @"", bool enabled = true, int id = 0, int layerId = 0, string matchName = @"", string paramDefinitionsJson = default, string paramsJson = @"")
         {
+            this.ArbitraryJson = arbitraryJson;
+            this.Category = category;
+            this.DefaultsJson = defaultsJson;
+            this.DefinitionSource = definitionSource;
+            this.DisplayName = displayName;
             this.EffectIndex = effectIndex;
             // use default value if no "effectType" provided
             this.EffectType = effectType ?? @"";
+            this.Enabled = enabled;
             this.Id = id;
             this.LayerId = layerId;
             // use default value if no "matchName" provided
             this.MatchName = matchName ?? @"";
+            this.ParamDefinitionsJson = paramDefinitionsJson;
             // use default value if no "paramsJson" provided
             this.ParamsJson = paramsJson ?? @"";
         }
+
+        /// <summary>
+        /// The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp).
+        /// </summary>
+        /// <value>The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp).</value>
+        [DataMember(Name = "arbitrary_json", EmitDefaultValue = true)]
+        public string ArbitraryJson { get; set; }
+
+        /// <summary>
+        /// The effect category.
+        /// </summary>
+        /// <value>The effect category.</value>
+        [DataMember(Name = "category", EmitDefaultValue = true)]
+        public string Category { get; set; }
+
+        /// <summary>
+        /// The parameter default values as JSON.
+        /// </summary>
+        /// <value>The parameter default values as JSON.</value>
+        [DataMember(Name = "defaults_json", EmitDefaultValue = true)]
+        public string DefaultsJson { get; set; }
+
+        /// <summary>
+        /// Where the parameter definitions come from.
+        /// </summary>
+        /// <value>Where the parameter definitions come from.</value>
+        [DataMember(Name = "definition_source", EmitDefaultValue = true)]
+        public string DefinitionSource { get; set; }
+
+        /// <summary>
+        /// The effect display name.
+        /// </summary>
+        /// <value>The effect display name.</value>
+        [DataMember(Name = "display_name", EmitDefaultValue = true)]
+        public string DisplayName { get; set; }
 
         /// <summary>
         /// The effect_index field of AeEffectRow.
@@ -69,6 +118,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The effect_type field of AeEffectRow.</value>
         [DataMember(Name = "effect_type", EmitDefaultValue = false)]
         public string EffectType { get; set; }
+
+        /// <summary>
+        /// Whether the effect is enabled.
+        /// </summary>
+        /// <value>Whether the effect is enabled.</value>
+        [DataMember(Name = "enabled", EmitDefaultValue = true)]
+        public bool Enabled { get; set; }
 
         /// <summary>
         /// The id field of AeEffectRow.
@@ -92,6 +148,13 @@ namespace tochiRes.osbTK.Model
         public string MatchName { get; set; }
 
         /// <summary>
+        /// The parameter definitions as JSON.
+        /// </summary>
+        /// <value>The parameter definitions as JSON.</value>
+        [DataMember(Name = "param_definitions_json", EmitDefaultValue = true)]
+        public string ParamDefinitionsJson { get; set; }
+
+        /// <summary>
         /// The params_json field of AeEffectRow.
         /// </summary>
         /// <value>The params_json field of AeEffectRow.</value>
@@ -106,11 +169,18 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeEffectRow {\n");
+            sb.Append("  ArbitraryJson: ").Append(ArbitraryJson).Append("\n");
+            sb.Append("  Category: ").Append(Category).Append("\n");
+            sb.Append("  DefaultsJson: ").Append(DefaultsJson).Append("\n");
+            sb.Append("  DefinitionSource: ").Append(DefinitionSource).Append("\n");
+            sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  EffectIndex: ").Append(EffectIndex).Append("\n");
             sb.Append("  EffectType: ").Append(EffectType).Append("\n");
+            sb.Append("  Enabled: ").Append(Enabled).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  LayerId: ").Append(LayerId).Append("\n");
             sb.Append("  MatchName: ").Append(MatchName).Append("\n");
+            sb.Append("  ParamDefinitionsJson: ").Append(ParamDefinitionsJson).Append("\n");
             sb.Append("  ParamsJson: ").Append(ParamsJson).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

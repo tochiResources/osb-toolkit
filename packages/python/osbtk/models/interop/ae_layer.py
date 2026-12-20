@@ -20,13 +20,18 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.interop.ae_camera import AeCamera
 from osbtk.models.interop.ae_channel import AeChannel
 from osbtk.models.interop.ae_effect import AeEffect
+from osbtk.models.interop.ae_expression import AeExpression
 from osbtk.models.interop.ae_layer_type import AeLayerType
+from osbtk.models.interop.ae_light import AeLight
 from osbtk.models.interop.ae_marker import AeMarker
+from osbtk.models.interop.ae_mask import AeMask
 from osbtk.models.interop.ae_shape import AeShape
 from osbtk.models.interop.ae_solid import AeSolid
 from osbtk.models.interop.ae_text import AeText
+from osbtk.models.interop.ae_track_matte import AeTrackMatte
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_origin import OsbOrigin
 from typing import Optional, Set
@@ -41,35 +46,56 @@ class AeLayer(BaseModel):
     A composition layer.
     """ # noqa: E501
     additive: Optional[StrictBool] = Field(default=None, description="Whether the layer blends additively.")
+    adjustment: Optional[StrictBool] = Field(default=None, description="Whether this is an adjustment layer.")
+    ae_layer_id: Optional[StrictInt] = Field(default=None, description="The After Effects layer id (`Layer.id`), when known.", alias="aeLayerId")
     audio_enabled: Optional[StrictBool] = Field(default=None, description="Whether the layer's audio is enabled.", alias="audioEnabled")
     audio_level_left: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The left audio level in decibels (audio layers).", alias="audioLevelLeft")
     audio_level_right: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The right audio level in decibels (audio layers).", alias="audioLevelRight")
     auto_gen: Optional[StrictBool] = Field(default=None, description="Whether the layer's frames are auto-generated (written as an `Animation`).", alias="autoGen")
     blending_mode: Optional[StrictStr] = Field(default=None, description="The normalized After Effects blending mode (`Normal`, `Add`, ...).", alias="blendingMode")
+    camera: Optional[AeCamera] = Field(default=None, description="Camera properties, for camera layers.")
     channels: Optional[List[AeChannel]] = Field(default=None, description="The animatable property axes.")
+    collapse_transformations: Optional[StrictBool] = Field(default=None, description="Whether transformations are collapsed.", alias="collapseTransformations")
     comment: Optional[StrictStr] = Field(default=None, description="The layer comment, when set.")
     effects: Optional[List[AeEffect]] = Field(default=None, description="Supported effects on this layer.")
+    effects_enabled: Optional[StrictBool] = Field(default=None, description="Whether effects are enabled.", alias="effectsEnabled")
     end_time: Union[StrictFloat, StrictInt] = Field(description="The composition out point in milliseconds.", alias="endTime")
+    expressions: Optional[List[AeExpression]] = Field(default=None, description="Property expressions on this layer.")
+    frame_blending: Optional[StrictStr] = Field(default=None, description="The frame-blending mode (`frameMix`, `pixelMotion`).", alias="frameBlending")
     frame_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The source frame rate, for sequences.", alias="frameRate")
+    guide: Optional[StrictBool] = Field(default=None, description="Whether this is a guide layer.")
     id: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer id (unique within the project).")
     ignore: Optional[StrictBool] = Field(default=None, description="Whether an AeToOsb `ignore` marker asks to skip this layer.")
     index: Annotated[int, Field(strict=True, ge=0)] = Field(description="The 1-based layer index in its composition.")
+    label: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The layer label color index.")
     layer_group: Optional[StrictStr] = Field(default=None, description="AeToOsb's `group;<name>;` marker comment, when present.", alias="layerGroup")
     layer_type: AeLayerType = Field(description="The layer type.", alias="layerType")
+    light: Optional[AeLight] = Field(default=None, description="Light properties, for light layers.")
+    locked: Optional[StrictBool] = Field(default=None, description="Whether the layer is locked.")
     markers: Optional[List[AeMarker]] = Field(default=None, description="The layer markers.")
+    masks: Optional[List[AeMask]] = Field(default=None, description="Layer masks.")
+    matte: Optional[AeTrackMatte] = Field(default=None, description="The track matte, when present.")
+    motion_blur: Optional[StrictBool] = Field(default=None, description="Whether motion blur is enabled.", alias="motionBlur")
     name: StrictStr = Field(description="The layer name.")
     origin: Optional[OsbOrigin] = Field(default=None, description="The sprite origin.")
     osb_layer: Optional[OsbLayer] = Field(default=None, description="The storyboard layer assigned to this layer, when one was assigned.", alias="osbLayer")
     parent_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The parent layer id.", alias="parentId")
     path: Optional[StrictStr] = Field(default=None, description="The source asset path (relative to the project), when known.")
+    quality: Optional[StrictStr] = Field(default=None, description="The render quality (`best`, `draft`, `wireframe`).")
+    sampling: Optional[StrictStr] = Field(default=None, description="The sampling mode (`bilinear`, `bicubic`).")
     shapes: Optional[List[AeShape]] = Field(default=None, description="Shape layer geometries.")
+    shy: Optional[StrictBool] = Field(default=None, description="Whether the layer is shy.")
     solid: Optional[AeSolid] = Field(default=None, description="Solid layer details.")
+    solo: Optional[StrictBool] = Field(default=None, description="Whether the layer is soloed.")
+    source_ae_item_id: Optional[StrictInt] = Field(default=None, description="The After Effects source item id, when known.", alias="sourceAeItemId")
     source_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The source item id, when the layer draws one.", alias="sourceId")
     start_time: Union[StrictFloat, StrictInt] = Field(description="The composition in point in milliseconds.", alias="startTime")
+    stretch: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The layer stretch in percent (100 = normal, negative = reversed).")
     text: Optional[AeText] = Field(default=None, description="Text layer details.")
     three_d: Optional[StrictBool] = Field(default=None, description="Whether the layer is a 3D layer.", alias="threeD")
+    time_remap: Optional[Dict[str, Any]] = Field(default=None, description="The time remap property, when present.", alias="timeRemap")
     visible: Optional[StrictBool] = Field(default=None, description="Whether the layer is visible (video enabled).")
-    __properties: ClassVar[List[str]] = ["additive", "audioEnabled", "audioLevelLeft", "audioLevelRight", "autoGen", "blendingMode", "channels", "comment", "effects", "endTime", "frameRate", "id", "ignore", "index", "layerGroup", "layerType", "markers", "name", "origin", "osbLayer", "parentId", "path", "shapes", "solid", "sourceId", "startTime", "text", "threeD", "visible"]
+    __properties: ClassVar[List[str]] = ["additive", "adjustment", "aeLayerId", "audioEnabled", "audioLevelLeft", "audioLevelRight", "autoGen", "blendingMode", "camera", "channels", "collapseTransformations", "comment", "effects", "effectsEnabled", "endTime", "expressions", "frameBlending", "frameRate", "guide", "id", "ignore", "index", "label", "layerGroup", "layerType", "light", "locked", "markers", "masks", "matte", "motionBlur", "name", "origin", "osbLayer", "parentId", "path", "quality", "sampling", "shapes", "shy", "solid", "solo", "sourceAeItemId", "sourceId", "startTime", "stretch", "text", "threeD", "timeRemap", "visible"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -135,6 +161,9 @@ class AeLayer(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of camera
+        if self.camera:
+            _dict['camera'] = self.camera.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in channels (list)
         _items = []
         if self.channels:
@@ -147,12 +176,30 @@ class AeLayer(BaseModel):
             for _item_effects in self.effects:
                 _items.append(_item_effects.to_dict() if _item_effects is not None else None)
             _dict['effects'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in expressions (list)
+        _items = []
+        if self.expressions:
+            for _item_expressions in self.expressions:
+                _items.append(_item_expressions.to_dict() if _item_expressions is not None else None)
+            _dict['expressions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of light
+        if self.light:
+            _dict['light'] = self.light.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in markers (list)
         _items = []
         if self.markers:
             for _item_markers in self.markers:
                 _items.append(_item_markers.to_dict() if _item_markers is not None else None)
             _dict['markers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in masks (list)
+        _items = []
+        if self.masks:
+            for _item_masks in self.masks:
+                _items.append(_item_masks.to_dict() if _item_masks is not None else None)
+            _dict['masks'] = _items
+        # override the default output from pydantic by calling `to_dict()` of matte
+        if self.matte:
+            _dict['matte'] = self.matte.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in shapes (list)
         _items = []
         if self.shapes:
@@ -165,6 +212,11 @@ class AeLayer(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of text
         if self.text:
             _dict['text'] = self.text.to_dict()
+        # set to None if ae_layer_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.ae_layer_id is None and "ae_layer_id" in self.model_fields_set:
+            _dict['aeLayerId'] = None
+
         # set to None if audio_level_left (nullable) is None
         # and model_fields_set contains the field
         if self.audio_level_left is None and "audio_level_left" in self.model_fields_set:
@@ -175,20 +227,45 @@ class AeLayer(BaseModel):
         if self.audio_level_right is None and "audio_level_right" in self.model_fields_set:
             _dict['audioLevelRight'] = None
 
+        # set to None if camera (nullable) is None
+        # and model_fields_set contains the field
+        if self.camera is None and "camera" in self.model_fields_set:
+            _dict['camera'] = None
+
         # set to None if comment (nullable) is None
         # and model_fields_set contains the field
         if self.comment is None and "comment" in self.model_fields_set:
             _dict['comment'] = None
+
+        # set to None if frame_blending (nullable) is None
+        # and model_fields_set contains the field
+        if self.frame_blending is None and "frame_blending" in self.model_fields_set:
+            _dict['frameBlending'] = None
 
         # set to None if frame_rate (nullable) is None
         # and model_fields_set contains the field
         if self.frame_rate is None and "frame_rate" in self.model_fields_set:
             _dict['frameRate'] = None
 
+        # set to None if label (nullable) is None
+        # and model_fields_set contains the field
+        if self.label is None and "label" in self.model_fields_set:
+            _dict['label'] = None
+
         # set to None if layer_group (nullable) is None
         # and model_fields_set contains the field
         if self.layer_group is None and "layer_group" in self.model_fields_set:
             _dict['layerGroup'] = None
+
+        # set to None if light (nullable) is None
+        # and model_fields_set contains the field
+        if self.light is None and "light" in self.model_fields_set:
+            _dict['light'] = None
+
+        # set to None if matte (nullable) is None
+        # and model_fields_set contains the field
+        if self.matte is None and "matte" in self.model_fields_set:
+            _dict['matte'] = None
 
         # set to None if osb_layer (nullable) is None
         # and model_fields_set contains the field
@@ -205,20 +282,45 @@ class AeLayer(BaseModel):
         if self.path is None and "path" in self.model_fields_set:
             _dict['path'] = None
 
+        # set to None if quality (nullable) is None
+        # and model_fields_set contains the field
+        if self.quality is None and "quality" in self.model_fields_set:
+            _dict['quality'] = None
+
+        # set to None if sampling (nullable) is None
+        # and model_fields_set contains the field
+        if self.sampling is None and "sampling" in self.model_fields_set:
+            _dict['sampling'] = None
+
         # set to None if solid (nullable) is None
         # and model_fields_set contains the field
         if self.solid is None and "solid" in self.model_fields_set:
             _dict['solid'] = None
+
+        # set to None if source_ae_item_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_ae_item_id is None and "source_ae_item_id" in self.model_fields_set:
+            _dict['sourceAeItemId'] = None
 
         # set to None if source_id (nullable) is None
         # and model_fields_set contains the field
         if self.source_id is None and "source_id" in self.model_fields_set:
             _dict['sourceId'] = None
 
+        # set to None if stretch (nullable) is None
+        # and model_fields_set contains the field
+        if self.stretch is None and "stretch" in self.model_fields_set:
+            _dict['stretch'] = None
+
         # set to None if text (nullable) is None
         # and model_fields_set contains the field
         if self.text is None and "text" in self.model_fields_set:
             _dict['text'] = None
+
+        # set to None if time_remap (nullable) is None
+        # and model_fields_set contains the field
+        if self.time_remap is None and "time_remap" in self.model_fields_set:
+            _dict['timeRemap'] = None
 
         return _dict
 
@@ -233,33 +335,54 @@ class AeLayer(BaseModel):
 
         _obj = cls.model_validate({
             "additive": obj.get("additive"),
+            "adjustment": obj.get("adjustment"),
+            "aeLayerId": obj.get("aeLayerId"),
             "audioEnabled": obj.get("audioEnabled"),
             "audioLevelLeft": obj.get("audioLevelLeft"),
             "audioLevelRight": obj.get("audioLevelRight"),
             "autoGen": obj.get("autoGen"),
             "blendingMode": obj.get("blendingMode"),
+            "camera": AeCamera.from_dict(obj["camera"]) if obj.get("camera") is not None else None,
             "channels": [AeChannel.from_dict(_item) for _item in obj["channels"]] if obj.get("channels") is not None else None,
+            "collapseTransformations": obj.get("collapseTransformations"),
             "comment": obj.get("comment"),
             "effects": [AeEffect.from_dict(_item) for _item in obj["effects"]] if obj.get("effects") is not None else None,
+            "effectsEnabled": obj.get("effectsEnabled"),
             "endTime": obj.get("endTime"),
+            "expressions": [AeExpression.from_dict(_item) for _item in obj["expressions"]] if obj.get("expressions") is not None else None,
+            "frameBlending": obj.get("frameBlending"),
             "frameRate": obj.get("frameRate"),
+            "guide": obj.get("guide"),
             "id": obj.get("id"),
             "ignore": obj.get("ignore"),
             "index": obj.get("index"),
+            "label": obj.get("label"),
             "layerGroup": obj.get("layerGroup"),
             "layerType": obj.get("layerType"),
+            "light": AeLight.from_dict(obj["light"]) if obj.get("light") is not None else None,
+            "locked": obj.get("locked"),
             "markers": [AeMarker.from_dict(_item) for _item in obj["markers"]] if obj.get("markers") is not None else None,
+            "masks": [AeMask.from_dict(_item) for _item in obj["masks"]] if obj.get("masks") is not None else None,
+            "matte": AeTrackMatte.from_dict(obj["matte"]) if obj.get("matte") is not None else None,
+            "motionBlur": obj.get("motionBlur"),
             "name": obj.get("name"),
             "origin": obj.get("origin"),
             "osbLayer": obj.get("osbLayer"),
             "parentId": obj.get("parentId"),
             "path": obj.get("path"),
+            "quality": obj.get("quality"),
+            "sampling": obj.get("sampling"),
             "shapes": [AeShape.from_dict(_item) for _item in obj["shapes"]] if obj.get("shapes") is not None else None,
+            "shy": obj.get("shy"),
             "solid": AeSolid.from_dict(obj["solid"]) if obj.get("solid") is not None else None,
+            "solo": obj.get("solo"),
+            "sourceAeItemId": obj.get("sourceAeItemId"),
             "sourceId": obj.get("sourceId"),
             "startTime": obj.get("startTime"),
+            "stretch": obj.get("stretch"),
             "text": AeText.from_dict(obj["text"]) if obj.get("text") is not None else None,
             "threeD": obj.get("threeD"),
+            "timeRemap": obj.get("timeRemap"),
             "visible": obj.get("visible")
         })
         return _obj

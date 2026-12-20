@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.AeDiagnostic;
 import moe.tochi.osbtk.model.AeItem;
 
 import com.google.gson.Gson;
@@ -58,6 +59,11 @@ public class AeProject {
   @SerializedName(SERIALIZED_NAME_BIT_DEPTH)
   @javax.annotation.Nullable
   private Integer bitDepth;
+
+  public static final String SERIALIZED_NAME_DIAGNOSTICS = "diagnostics";
+  @SerializedName(SERIALIZED_NAME_DIAGNOSTICS)
+  @javax.annotation.Nullable
+  private List<AeDiagnostic> diagnostics = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_EXPRESSION_ENGINE = "expressionEngine";
   @SerializedName(SERIALIZED_NAME_EXPRESSION_ENGINE)
@@ -98,6 +104,33 @@ public class AeProject {
 
   public void setBitDepth(@javax.annotation.Nullable Integer bitDepth) {
     this.bitDepth = bitDepth;
+  }
+
+
+  public AeProject diagnostics(@javax.annotation.Nullable List<AeDiagnostic> diagnostics) {
+    this.diagnostics = diagnostics;
+    return this;
+  }
+
+  public AeProject addDiagnosticsItem(AeDiagnostic diagnosticsItem) {
+    if (this.diagnostics == null) {
+      this.diagnostics = new ArrayList<>();
+    }
+    this.diagnostics.add(diagnosticsItem);
+    return this;
+  }
+
+  /**
+   * Diagnostics from optional static enrichment or row normalization.
+   * @return diagnostics
+   */
+  @javax.annotation.Nullable
+  public List<AeDiagnostic> getDiagnostics() {
+    return diagnostics;
+  }
+
+  public void setDiagnostics(@javax.annotation.Nullable List<AeDiagnostic> diagnostics) {
+    this.diagnostics = diagnostics;
   }
 
 
@@ -158,13 +191,14 @@ public class AeProject {
     }
     AeProject aeProject = (AeProject) o;
     return Objects.equals(this.bitDepth, aeProject.bitDepth) &&
+        Objects.equals(this.diagnostics, aeProject.diagnostics) &&
         Objects.equals(this.expressionEngine, aeProject.expressionEngine) &&
         Objects.equals(this.items, aeProject.items);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bitDepth, expressionEngine, items);
+    return Objects.hash(bitDepth, diagnostics, expressionEngine, items);
   }
 
   @Override
@@ -172,6 +206,7 @@ public class AeProject {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeProject {\n");
     sb.append("    bitDepth: ").append(toIndentedString(bitDepth)).append("\n");
+    sb.append("    diagnostics: ").append(toIndentedString(diagnostics)).append("\n");
     sb.append("    expressionEngine: ").append(toIndentedString(expressionEngine)).append("\n");
     sb.append("    items: ").append(toIndentedString(items)).append("\n");
     sb.append("}");
@@ -192,7 +227,7 @@ public class AeProject {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("bitDepth", "expressionEngine", "items"));
+    openapiFields = new HashSet<String>(Arrays.asList("bitDepth", "diagnostics", "expressionEngine", "items"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("items"));
@@ -226,6 +261,20 @@ public class AeProject {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("diagnostics") != null && !jsonObj.get("diagnostics").isJsonNull()) {
+        JsonArray jsonArraydiagnostics = jsonObj.getAsJsonArray("diagnostics");
+        if (jsonArraydiagnostics != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("diagnostics").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `diagnostics` to be an array in the JSON string but got `%s`", jsonObj.get("diagnostics").toString()));
+          }
+
+          // validate the optional field `diagnostics` (array)
+          for (int i = 0; i < jsonArraydiagnostics.size(); i++) {
+            AeDiagnostic.validateJsonElement(jsonArraydiagnostics.get(i));
+          };
+        }
+      }
       if ((jsonObj.get("expressionEngine") != null && !jsonObj.get("expressionEngine").isJsonNull()) && !jsonObj.get("expressionEngine").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `expressionEngine` to be a primitive type in the JSON string but got `%s`", jsonObj.get("expressionEngine").toString()));
       }

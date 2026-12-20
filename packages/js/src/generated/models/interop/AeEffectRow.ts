@@ -20,6 +20,26 @@ import { mapValues } from '../../runtime';
  */
 export interface AeEffectRow {
     /**
+     * The arbitrary data as JSON (Curves, Levels, Hue/Saturation, Mesh Warp).
+     */
+    arbitraryJson?: string | null;
+    /**
+     * The effect category.
+     */
+    category?: string | null;
+    /**
+     * The parameter default values as JSON.
+     */
+    defaultsJson?: string | null;
+    /**
+     * Where the parameter definitions come from.
+     */
+    definitionSource?: string | null;
+    /**
+     * The effect display name.
+     */
+    displayName?: string | null;
+    /**
      * The effect_index field of AeEffectRow.
      */
     effectIndex?: number;
@@ -27,6 +47,10 @@ export interface AeEffectRow {
      * The effect_type field of AeEffectRow.
      */
     effectType?: string;
+    /**
+     * Whether the effect is enabled.
+     */
+    enabled?: boolean;
     /**
      * The id field of AeEffectRow.
      */
@@ -39,6 +63,10 @@ export interface AeEffectRow {
      * The match_name field of AeEffectRow.
      */
     matchName?: string;
+    /**
+     * The parameter definitions as JSON.
+     */
+    paramDefinitionsJson?: string | null;
     /**
      * The params_json field of AeEffectRow.
      */
@@ -68,11 +96,18 @@ export function AeEffectRowFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
+        'arbitraryJson': json['arbitrary_json'] === undefined ? undefined : json['arbitrary_json'] === null ? null : json['arbitrary_json'],
+        'category': json['category'] === undefined ? undefined : json['category'] === null ? null : json['category'],
+        'defaultsJson': json['defaults_json'] === undefined ? undefined : json['defaults_json'] === null ? null : json['defaults_json'],
+        'definitionSource': json['definition_source'] === undefined ? undefined : json['definition_source'] === null ? null : json['definition_source'],
+        'displayName': json['display_name'] === undefined ? undefined : json['display_name'] === null ? null : json['display_name'],
         'effectIndex': json['effect_index'] == null ? undefined : json['effect_index'],
         'effectType': json['effect_type'] == null ? undefined : json['effect_type'],
+        'enabled': json['enabled'] == null ? undefined : json['enabled'],
         'id': json['id'] == null ? undefined : json['id'],
         'layerId': json['layer_id'] == null ? undefined : json['layer_id'],
         'matchName': json['match_name'] == null ? undefined : json['match_name'],
+        'paramDefinitionsJson': json['param_definitions_json'] === undefined ? undefined : json['param_definitions_json'] === null ? null : json['param_definitions_json'],
         'paramsJson': json['params_json'] == null ? undefined : json['params_json'],
     };
 }
@@ -94,11 +129,18 @@ export function AeEffectRowToJSONTyped(value?: AeEffectRow | null, ignoreDiscrim
 
     return {
         
+        'arbitrary_json': value['arbitraryJson'],
+        'category': value['category'],
+        'defaults_json': value['defaultsJson'],
+        'definition_source': value['definitionSource'],
+        'display_name': value['displayName'],
         'effect_index': value['effectIndex'],
         'effect_type': value['effectType'],
+        'enabled': value['enabled'],
         'id': value['id'],
         'layer_id': value['layerId'],
         'match_name': value['matchName'],
+        'param_definitions_json': value['paramDefinitionsJson'],
         'params_json': value['paramsJson'],
     };
 }

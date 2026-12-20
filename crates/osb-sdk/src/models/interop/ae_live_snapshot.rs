@@ -14,27 +14,82 @@ use serde::{Deserialize, Serialize};
 /// AeLiveSnapshot : The rows of a live After Effects extraction (a project database).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeLiveSnapshot {
+    /// The `cameras` rows.
+    #[serde(rename = "cameras", skip_serializing_if = "Option::is_none")]
+    pub cameras: Option<Vec<models::AeCameraRow>>,
     /// The `compositions` rows.
     #[serde(rename = "compositions", skip_serializing_if = "Option::is_none")]
     pub compositions: Option<Vec<models::AeCompositionRow>>,
     /// The `effects` rows.
     #[serde(rename = "effects", skip_serializing_if = "Option::is_none")]
     pub effects: Option<Vec<models::AeEffectRow>>,
+    /// The `expressions` rows.
+    #[serde(rename = "expressions", skip_serializing_if = "Option::is_none")]
+    pub expressions: Option<Vec<models::AeExpressionRow>>,
     /// The `keyframes` rows.
     #[serde(rename = "keyframes", skip_serializing_if = "Option::is_none")]
     pub keyframes: Option<Vec<models::AeKeyframeRow>>,
     /// The `layers` rows, in extraction order.
     #[serde(rename = "layers", skip_serializing_if = "Option::is_none")]
     pub layers: Option<Vec<models::AeLayerRow>>,
+    /// The `lights` rows.
+    #[serde(rename = "lights", skip_serializing_if = "Option::is_none")]
+    pub lights: Option<Vec<models::AeLightRow>>,
     /// The `markers` rows.
     #[serde(rename = "markers", skip_serializing_if = "Option::is_none")]
     pub markers: Option<Vec<models::AeMarkerRow>>,
+    /// The `masks` rows.
+    #[serde(rename = "masks", skip_serializing_if = "Option::is_none")]
+    pub masks: Option<Vec<models::AeMaskRow>>,
+    /// The `mattes` rows.
+    #[serde(rename = "mattes", skip_serializing_if = "Option::is_none")]
+    pub mattes: Option<Vec<models::AeMatteRow>>,
+    /// The extraction schema version.
+    #[serde(
+        rename = "schemaVersion",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub schema_version: Option<Option<i32>>,
     /// The `shape` rows.
     #[serde(rename = "shape", skip_serializing_if = "Option::is_none")]
     pub shape: Option<Vec<models::AeShapeRow>>,
     /// The `solid` rows.
     #[serde(rename = "solid", skip_serializing_if = "Option::is_none")]
     pub solid: Option<Vec<models::AeSolidRow>>,
+    /// The static project's checksum, for the stale guard.
+    #[serde(
+        rename = "sourceChecksum",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_checksum: Option<Option<String>>,
+    /// The static project file the extraction came from, when known.
+    #[serde(
+        rename = "sourceFile",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_file: Option<Option<String>>,
+    /// The static project's modification time in milliseconds, for the stale guard.
+    #[serde(
+        rename = "sourceMtimeMs",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_mtime_ms: Option<Option<f64>>,
+    /// The static project's version/save stamp, for the stale guard.
+    #[serde(
+        rename = "sourceVersion",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_version: Option<Option<String>>,
     /// The `text` rows.
     #[serde(rename = "text", skip_serializing_if = "Option::is_none")]
     pub text: Option<Vec<models::AeTextRow>>,
@@ -44,13 +99,23 @@ impl AeLiveSnapshot {
     /// The rows of a live After Effects extraction (a project database).
     pub fn new() -> AeLiveSnapshot {
         AeLiveSnapshot {
+            cameras: None,
             compositions: None,
             effects: None,
+            expressions: None,
             keyframes: None,
             layers: None,
+            lights: None,
             markers: None,
+            masks: None,
+            mattes: None,
+            schema_version: None,
             shape: None,
             solid: None,
+            source_checksum: None,
+            source_file: None,
+            source_mtime_ms: None,
+            source_version: None,
             text: None,
         }
     }

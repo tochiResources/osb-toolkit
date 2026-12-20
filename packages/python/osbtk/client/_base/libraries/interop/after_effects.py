@@ -6,6 +6,7 @@ from osbtk.api.interop.after_effects_api import AfterEffectsAPI
 from osbtk.models.interop.ae_document import AeDocument
 from osbtk.models.interop.ae_document_format import AeDocumentFormat
 from osbtk.models.api.interop.ae_document_parse_request import AeDocumentParseRequest
+from osbtk.models.interop.ae_live_enrichment import AeLiveEnrichment
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
 from osbtk.models.api.interop.ae_parse_aep_request import AeParseAepRequest
 from osbtk.models.api.interop.ae_parse_aepx_request import AeParseAepxRequest
@@ -225,7 +226,7 @@ class AfterEffects(ABC):
 
     @overload
     @classmethod
-    def parse_live(cls, snapshot: AeLiveSnapshot, *, options: Optional[AeParseOptions] = None) -> AeProject:
+    def parse_live(cls, snapshot: AeLiveSnapshot, *, enrichment: Optional[AeLiveEnrichment] = None, options: Optional[AeParseOptions] = None) -> AeProject:
         """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
         Args:

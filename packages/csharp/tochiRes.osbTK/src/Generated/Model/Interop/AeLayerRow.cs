@@ -59,19 +59,26 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="AeLayerRow" /> class.
         /// </summary>
         /// <param name="additive">Whether the layer blends additively. (default to false).</param>
+        /// <param name="adjustmentLayer">Whether this is an adjustment layer. (default to false).</param>
+        /// <param name="aeLayerId">The After Effects layer id (&#x60;Layer.id&#x60;)..</param>
         /// <param name="audioEnabled">Whether the layer&#39;s audio is enabled. (default to false).</param>
         /// <param name="audioLevelLeft">The left audio level in decibels..</param>
         /// <param name="audioLevelRight">The right audio level in decibels..</param>
         /// <param name="autoGen">Whether the frames are auto-generated. (default to false).</param>
+        /// <param name="collapseTransformations">Whether transformations are collapsed. (default to false).</param>
         /// <param name="comment">The layer comment..</param>
         /// <param name="compId">The composition row id. (default to 0).</param>
         /// <param name="dimensionsSeparated">Whether the position dimensions are separated. (default to false).</param>
         /// <param name="durationMs">The duration in milliseconds. (default to 0D).</param>
+        /// <param name="effectsEnabled">Whether effects are enabled. (default to true).</param>
         /// <param name="endMs">The out point in milliseconds. (default to 0D).</param>
+        /// <param name="frameBlending">The frame-blending mode (&#x60;frameMix&#x60;, &#x60;pixelMotion&#x60;)..</param>
         /// <param name="frameRate">The source frame rate..</param>
+        /// <param name="guideLayer">Whether this is a guide layer. (default to false).</param>
         /// <param name="hasKeyAtEnd">Whether a transform property has a key at the end. (default to false).</param>
         /// <param name="hasKeyAtStart">Whether a transform property has a key at the start. (default to false).</param>
         /// <param name="id">The row id (referenced by &#x60;AeKeyframeRow.layer_id&#x60;). (default to 0).</param>
+        /// <param name="label">The layer label color index..</param>
         /// <param name="layerBitmapHeight">The source bitmap height..</param>
         /// <param name="layerBitmapWidth">The source bitmap width..</param>
         /// <param name="layerGroup">AeToOsb&#39;s &#x60;group;&lt;name&gt;;&#x60; marker comment..</param>
@@ -79,33 +86,49 @@ namespace tochiRes.osbTK.Model
         /// <param name="layerKind">The assigned storyboard layer..</param>
         /// <param name="layerName">The layer name. (default to &quot;&quot;).</param>
         /// <param name="layerType">The layer type..</param>
+        /// <param name="locked">Whether the layer is locked. (default to false).</param>
+        /// <param name="motionBlur">Whether motion blur is enabled. (default to false).</param>
         /// <param name="name">The source name. (default to &quot;&quot;).</param>
         /// <param name="origin">The sprite origin..</param>
         /// <param name="parentIndex">The parent layer index..</param>
         /// <param name="parentLayerId">The parent layer row id..</param>
         /// <param name="parentName">The parent layer name..</param>
         /// <param name="path">The stored asset path..</param>
+        /// <param name="quality">The layer quality (&#x60;best&#x60;, &#x60;draft&#x60;, &#x60;wireframe&#x60;)..</param>
+        /// <param name="sampling">The layer sampling (&#x60;bilinear&#x60;, &#x60;bicubic&#x60;)..</param>
+        /// <param name="shy">Whether the layer is shy. (default to false).</param>
+        /// <param name="solo">Whether the layer is soloed. (default to false).</param>
+        /// <param name="sourceItemId">The After Effects source item id (&#x60;Layer.source.id&#x60;)..</param>
         /// <param name="startMs">The in point in milliseconds. (default to 0D).</param>
+        /// <param name="stretch">The layer stretch in percent..</param>
         /// <param name="threeD">Whether the layer is 3D. (default to false).</param>
         /// <param name="threeDPerChar">Whether text is 3D per character. (default to false).</param>
+        /// <param name="timeRemapJson">The time remap property as JSON..</param>
         /// <param name="visible">Whether the layer is visible. (default to true).</param>
         /// <param name="wasThreeD">Whether the layer was 3D (before conversion). (default to false).</param>
-        public AeLayerRow(bool additive = false, bool audioEnabled = false, double? audioLevelLeft = default, double? audioLevelRight = default, bool autoGen = false, string comment = default, int compId = 0, bool dimensionsSeparated = false, double durationMs = 0D, double endMs = 0D, double? frameRate = default, bool hasKeyAtEnd = false, bool hasKeyAtStart = false, int id = 0, int? layerBitmapHeight = default, int? layerBitmapWidth = default, string layerGroup = default, double layerIndex = 0D, OsbLayer? layerKind = default, string layerName = @"", AeLayerType? layerType = default, string name = @"", OsbOrigin? origin = default, double? parentIndex = default, int? parentLayerId = default, string parentName = default, string path = default, double startMs = 0D, bool threeD = false, bool threeDPerChar = false, bool visible = true, bool wasThreeD = false)
+        public AeLayerRow(bool additive = false, bool adjustmentLayer = false, long? aeLayerId = default, bool audioEnabled = false, double? audioLevelLeft = default, double? audioLevelRight = default, bool autoGen = false, bool collapseTransformations = false, string comment = default, int compId = 0, bool dimensionsSeparated = false, double durationMs = 0D, bool effectsEnabled = true, double endMs = 0D, string frameBlending = default, double? frameRate = default, bool guideLayer = false, bool hasKeyAtEnd = false, bool hasKeyAtStart = false, int id = 0, int? label = default, int? layerBitmapHeight = default, int? layerBitmapWidth = default, string layerGroup = default, double layerIndex = 0D, OsbLayer? layerKind = default, string layerName = @"", AeLayerType? layerType = default, bool locked = false, bool motionBlur = false, string name = @"", OsbOrigin? origin = default, double? parentIndex = default, int? parentLayerId = default, string parentName = default, string path = default, string quality = default, string sampling = default, bool shy = false, bool solo = false, long? sourceItemId = default, double startMs = 0D, double? stretch = default, bool threeD = false, bool threeDPerChar = false, string timeRemapJson = default, bool visible = true, bool wasThreeD = false)
         {
             this.Additive = additive;
+            this.AdjustmentLayer = adjustmentLayer;
+            this.AeLayerId = aeLayerId;
             this.AudioEnabled = audioEnabled;
             this.AudioLevelLeft = audioLevelLeft;
             this.AudioLevelRight = audioLevelRight;
             this.AutoGen = autoGen;
+            this.CollapseTransformations = collapseTransformations;
             this.Comment = comment;
             this.CompId = compId;
             this.DimensionsSeparated = dimensionsSeparated;
             this.DurationMs = durationMs;
+            this.EffectsEnabled = effectsEnabled;
             this.EndMs = endMs;
+            this.FrameBlending = frameBlending;
             this.FrameRate = frameRate;
+            this.GuideLayer = guideLayer;
             this.HasKeyAtEnd = hasKeyAtEnd;
             this.HasKeyAtStart = hasKeyAtStart;
             this.Id = id;
+            this.Label = label;
             this.LayerBitmapHeight = layerBitmapHeight;
             this.LayerBitmapWidth = layerBitmapWidth;
             this.LayerGroup = layerGroup;
@@ -114,6 +137,8 @@ namespace tochiRes.osbTK.Model
             // use default value if no "layerName" provided
             this.LayerName = layerName ?? @"";
             this.LayerType = layerType;
+            this.Locked = locked;
+            this.MotionBlur = motionBlur;
             // use default value if no "name" provided
             this.Name = name ?? @"";
             this.Origin = origin;
@@ -121,9 +146,16 @@ namespace tochiRes.osbTK.Model
             this.ParentLayerId = parentLayerId;
             this.ParentName = parentName;
             this.Path = path;
+            this.Quality = quality;
+            this.Sampling = sampling;
+            this.Shy = shy;
+            this.Solo = solo;
+            this.SourceItemId = sourceItemId;
             this.StartMs = startMs;
+            this.Stretch = stretch;
             this.ThreeD = threeD;
             this.ThreeDPerChar = threeDPerChar;
+            this.TimeRemapJson = timeRemapJson;
             this.Visible = visible;
             this.WasThreeD = wasThreeD;
         }
@@ -134,6 +166,20 @@ namespace tochiRes.osbTK.Model
         /// <value>Whether the layer blends additively.</value>
         [DataMember(Name = "additive", EmitDefaultValue = true)]
         public bool Additive { get; set; }
+
+        /// <summary>
+        /// Whether this is an adjustment layer.
+        /// </summary>
+        /// <value>Whether this is an adjustment layer.</value>
+        [DataMember(Name = "adjustment_layer", EmitDefaultValue = true)]
+        public bool AdjustmentLayer { get; set; }
+
+        /// <summary>
+        /// The After Effects layer id (&#x60;Layer.id&#x60;).
+        /// </summary>
+        /// <value>The After Effects layer id (&#x60;Layer.id&#x60;).</value>
+        [DataMember(Name = "ae_layer_id", EmitDefaultValue = true)]
+        public long? AeLayerId { get; set; }
 
         /// <summary>
         /// Whether the layer&#39;s audio is enabled.
@@ -164,6 +210,13 @@ namespace tochiRes.osbTK.Model
         public bool AutoGen { get; set; }
 
         /// <summary>
+        /// Whether transformations are collapsed.
+        /// </summary>
+        /// <value>Whether transformations are collapsed.</value>
+        [DataMember(Name = "collapse_transformations", EmitDefaultValue = true)]
+        public bool CollapseTransformations { get; set; }
+
+        /// <summary>
         /// The layer comment.
         /// </summary>
         /// <value>The layer comment.</value>
@@ -192,6 +245,13 @@ namespace tochiRes.osbTK.Model
         public double DurationMs { get; set; }
 
         /// <summary>
+        /// Whether effects are enabled.
+        /// </summary>
+        /// <value>Whether effects are enabled.</value>
+        [DataMember(Name = "effects_enabled", EmitDefaultValue = true)]
+        public bool EffectsEnabled { get; set; }
+
+        /// <summary>
         /// The out point in milliseconds.
         /// </summary>
         /// <value>The out point in milliseconds.</value>
@@ -199,11 +259,25 @@ namespace tochiRes.osbTK.Model
         public double EndMs { get; set; }
 
         /// <summary>
+        /// The frame-blending mode (&#x60;frameMix&#x60;, &#x60;pixelMotion&#x60;).
+        /// </summary>
+        /// <value>The frame-blending mode (&#x60;frameMix&#x60;, &#x60;pixelMotion&#x60;).</value>
+        [DataMember(Name = "frame_blending", EmitDefaultValue = true)]
+        public string FrameBlending { get; set; }
+
+        /// <summary>
         /// The source frame rate.
         /// </summary>
         /// <value>The source frame rate.</value>
         [DataMember(Name = "frame_rate", EmitDefaultValue = true)]
         public double? FrameRate { get; set; }
+
+        /// <summary>
+        /// Whether this is a guide layer.
+        /// </summary>
+        /// <value>Whether this is a guide layer.</value>
+        [DataMember(Name = "guide_layer", EmitDefaultValue = true)]
+        public bool GuideLayer { get; set; }
 
         /// <summary>
         /// Whether a transform property has a key at the end.
@@ -225,6 +299,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The row id (referenced by &#x60;AeKeyframeRow.layer_id&#x60;).</value>
         [DataMember(Name = "id", EmitDefaultValue = false)]
         public int Id { get; set; }
+
+        /// <summary>
+        /// The layer label color index.
+        /// </summary>
+        /// <value>The layer label color index.</value>
+        [DataMember(Name = "label", EmitDefaultValue = true)]
+        public int? Label { get; set; }
 
         /// <summary>
         /// The source bitmap height.
@@ -262,6 +343,20 @@ namespace tochiRes.osbTK.Model
         public string LayerName { get; set; }
 
         /// <summary>
+        /// Whether the layer is locked.
+        /// </summary>
+        /// <value>Whether the layer is locked.</value>
+        [DataMember(Name = "locked", EmitDefaultValue = true)]
+        public bool Locked { get; set; }
+
+        /// <summary>
+        /// Whether motion blur is enabled.
+        /// </summary>
+        /// <value>Whether motion blur is enabled.</value>
+        [DataMember(Name = "motion_blur", EmitDefaultValue = true)]
+        public bool MotionBlur { get; set; }
+
+        /// <summary>
         /// The source name.
         /// </summary>
         /// <value>The source name.</value>
@@ -297,11 +392,53 @@ namespace tochiRes.osbTK.Model
         public string Path { get; set; }
 
         /// <summary>
+        /// The layer quality (&#x60;best&#x60;, &#x60;draft&#x60;, &#x60;wireframe&#x60;).
+        /// </summary>
+        /// <value>The layer quality (&#x60;best&#x60;, &#x60;draft&#x60;, &#x60;wireframe&#x60;).</value>
+        [DataMember(Name = "quality", EmitDefaultValue = true)]
+        public string Quality { get; set; }
+
+        /// <summary>
+        /// The layer sampling (&#x60;bilinear&#x60;, &#x60;bicubic&#x60;).
+        /// </summary>
+        /// <value>The layer sampling (&#x60;bilinear&#x60;, &#x60;bicubic&#x60;).</value>
+        [DataMember(Name = "sampling", EmitDefaultValue = true)]
+        public string Sampling { get; set; }
+
+        /// <summary>
+        /// Whether the layer is shy.
+        /// </summary>
+        /// <value>Whether the layer is shy.</value>
+        [DataMember(Name = "shy", EmitDefaultValue = true)]
+        public bool Shy { get; set; }
+
+        /// <summary>
+        /// Whether the layer is soloed.
+        /// </summary>
+        /// <value>Whether the layer is soloed.</value>
+        [DataMember(Name = "solo", EmitDefaultValue = true)]
+        public bool Solo { get; set; }
+
+        /// <summary>
+        /// The After Effects source item id (&#x60;Layer.source.id&#x60;).
+        /// </summary>
+        /// <value>The After Effects source item id (&#x60;Layer.source.id&#x60;).</value>
+        [DataMember(Name = "source_item_id", EmitDefaultValue = true)]
+        public long? SourceItemId { get; set; }
+
+        /// <summary>
         /// The in point in milliseconds.
         /// </summary>
         /// <value>The in point in milliseconds.</value>
         [DataMember(Name = "start_ms", EmitDefaultValue = false)]
         public double StartMs { get; set; }
+
+        /// <summary>
+        /// The layer stretch in percent.
+        /// </summary>
+        /// <value>The layer stretch in percent.</value>
+        [DataMember(Name = "stretch", EmitDefaultValue = true)]
+        public double? Stretch { get; set; }
 
         /// <summary>
         /// Whether the layer is 3D.
@@ -316,6 +453,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Whether text is 3D per character.</value>
         [DataMember(Name = "three_d_per_char", EmitDefaultValue = true)]
         public bool ThreeDPerChar { get; set; }
+
+        /// <summary>
+        /// The time remap property as JSON.
+        /// </summary>
+        /// <value>The time remap property as JSON.</value>
+        [DataMember(Name = "time_remap_json", EmitDefaultValue = true)]
+        public string TimeRemapJson { get; set; }
 
         /// <summary>
         /// Whether the layer is visible.
@@ -340,19 +484,26 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeLayerRow {\n");
             sb.Append("  Additive: ").Append(Additive).Append("\n");
+            sb.Append("  AdjustmentLayer: ").Append(AdjustmentLayer).Append("\n");
+            sb.Append("  AeLayerId: ").Append(AeLayerId).Append("\n");
             sb.Append("  AudioEnabled: ").Append(AudioEnabled).Append("\n");
             sb.Append("  AudioLevelLeft: ").Append(AudioLevelLeft).Append("\n");
             sb.Append("  AudioLevelRight: ").Append(AudioLevelRight).Append("\n");
             sb.Append("  AutoGen: ").Append(AutoGen).Append("\n");
+            sb.Append("  CollapseTransformations: ").Append(CollapseTransformations).Append("\n");
             sb.Append("  Comment: ").Append(Comment).Append("\n");
             sb.Append("  CompId: ").Append(CompId).Append("\n");
             sb.Append("  DimensionsSeparated: ").Append(DimensionsSeparated).Append("\n");
             sb.Append("  DurationMs: ").Append(DurationMs).Append("\n");
+            sb.Append("  EffectsEnabled: ").Append(EffectsEnabled).Append("\n");
             sb.Append("  EndMs: ").Append(EndMs).Append("\n");
+            sb.Append("  FrameBlending: ").Append(FrameBlending).Append("\n");
             sb.Append("  FrameRate: ").Append(FrameRate).Append("\n");
+            sb.Append("  GuideLayer: ").Append(GuideLayer).Append("\n");
             sb.Append("  HasKeyAtEnd: ").Append(HasKeyAtEnd).Append("\n");
             sb.Append("  HasKeyAtStart: ").Append(HasKeyAtStart).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  Label: ").Append(Label).Append("\n");
             sb.Append("  LayerBitmapHeight: ").Append(LayerBitmapHeight).Append("\n");
             sb.Append("  LayerBitmapWidth: ").Append(LayerBitmapWidth).Append("\n");
             sb.Append("  LayerGroup: ").Append(LayerGroup).Append("\n");
@@ -360,15 +511,24 @@ namespace tochiRes.osbTK.Model
             sb.Append("  LayerKind: ").Append(LayerKind).Append("\n");
             sb.Append("  LayerName: ").Append(LayerName).Append("\n");
             sb.Append("  LayerType: ").Append(LayerType).Append("\n");
+            sb.Append("  Locked: ").Append(Locked).Append("\n");
+            sb.Append("  MotionBlur: ").Append(MotionBlur).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
             sb.Append("  ParentIndex: ").Append(ParentIndex).Append("\n");
             sb.Append("  ParentLayerId: ").Append(ParentLayerId).Append("\n");
             sb.Append("  ParentName: ").Append(ParentName).Append("\n");
             sb.Append("  Path: ").Append(Path).Append("\n");
+            sb.Append("  Quality: ").Append(Quality).Append("\n");
+            sb.Append("  Sampling: ").Append(Sampling).Append("\n");
+            sb.Append("  Shy: ").Append(Shy).Append("\n");
+            sb.Append("  Solo: ").Append(Solo).Append("\n");
+            sb.Append("  SourceItemId: ").Append(SourceItemId).Append("\n");
             sb.Append("  StartMs: ").Append(StartMs).Append("\n");
+            sb.Append("  Stretch: ").Append(Stretch).Append("\n");
             sb.Append("  ThreeD: ").Append(ThreeD).Append("\n");
             sb.Append("  ThreeDPerChar: ").Append(ThreeDPerChar).Append("\n");
+            sb.Append("  TimeRemapJson: ").Append(TimeRemapJson).Append("\n");
             sb.Append("  Visible: ").Append(Visible).Append("\n");
             sb.Append("  WasThreeD: ").Append(WasThreeD).Append("\n");
             sb.Append("}\n");
@@ -401,6 +561,12 @@ namespace tochiRes.osbTK.Model
             if (this.Id < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Id, must be a value greater than or equal to 0.", new [] { "Id" });
+            }
+
+            // Label (int?) minimum
+            if (this.Label < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for Label, must be a value greater than or equal to 0.", new [] { "Label" });
             }
 
             // LayerBitmapHeight (int?) minimum

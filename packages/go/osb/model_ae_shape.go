@@ -29,6 +29,20 @@ type AeShape struct {
 	FillColor NullableString `json:"fillColor,omitempty"`
 	// The fillComposite field of AeShape.
 	FillComposite NullableString `json:"fillComposite,omitempty"`
+	// The fill opacity in percent.
+	FillOpacity NullableFloat64 `json:"fillOpacity,omitempty"`
+	// The gradient end point.
+	GradientEndX NullableFloat64 `json:"gradientEndX,omitempty"`
+	// The gradient end point.
+	GradientEndY NullableFloat64 `json:"gradientEndY,omitempty"`
+	// The gradient start point.
+	GradientStartX NullableFloat64 `json:"gradientStartX,omitempty"`
+	// The gradient start point.
+	GradientStartY NullableFloat64 `json:"gradientStartY,omitempty"`
+	// The gradient type (`linear`, `radial`).
+	GradientType NullableString `json:"gradientType,omitempty"`
+	// The shape group path (`name/name`), when nested.
+	GroupPath NullableString `json:"groupPath,omitempty"`
 	// The hasDash field of AeShape.
 	HasDash *bool `json:"hasDash,omitempty"`
 	// The hasFill field of AeShape.
@@ -45,6 +59,12 @@ type AeShape struct {
 	LineJoin NullableString `json:"lineJoin,omitempty"`
 	// The lineMiterLimit field of AeShape.
 	LineMiterLimit NullableFloat64 `json:"lineMiterLimit,omitempty"`
+	// Merge Paths mode code.
+	MergeMode NullableInt64 `json:"mergeMode,omitempty"`
+	// Offset Paths amount.
+	OffsetAmount NullableFloat64 `json:"offsetAmount,omitempty"`
+	// Any additional shape operators as JSON.
+	Operators map[string]interface{} `json:"operators,omitempty"`
 	// The outerRadius field of AeShape.
 	OuterRadius NullableFloat64 `json:"outerRadius,omitempty"`
 	// The outerRoundness field of AeShape.
@@ -55,10 +75,24 @@ type AeShape struct {
 	PosOffsetX NullableFloat64 `json:"posOffsetX,omitempty"`
 	// The posOffsetY field of AeShape.
 	PosOffsetY NullableFloat64 `json:"posOffsetY,omitempty"`
+	// Pucker & Bloat amount.
+	PuckerAmount NullableFloat64 `json:"puckerAmount,omitempty"`
 	// The rectRoundness field of AeShape.
 	RectRoundness NullableFloat64 `json:"rectRoundness,omitempty"`
+	// Repeater copies.
+	RepeaterCopies NullableFloat64 `json:"repeaterCopies,omitempty"`
+	// Repeater offset x.
+	RepeaterOffsetX NullableFloat64 `json:"repeaterOffsetX,omitempty"`
+	// Repeater offset y.
+	RepeaterOffsetY NullableFloat64 `json:"repeaterOffsetY,omitempty"`
+	// Repeater rotation in degrees.
+	RepeaterRotation NullableFloat64 `json:"repeaterRotation,omitempty"`
+	// Repeater scale in percent.
+	RepeaterScale NullableFloat64 `json:"repeaterScale,omitempty"`
 	// The rotation field of AeShape.
 	Rotation NullableFloat64 `json:"rotation,omitempty"`
+	// Round Corners radius.
+	RoundRadius NullableFloat64 `json:"roundRadius,omitempty"`
 	// The shapeSizeX field of AeShape.
 	ShapeSizeX NullableFloat64 `json:"shapeSizeX,omitempty"`
 	// The shapeSizeY field of AeShape.
@@ -71,10 +105,28 @@ type AeShape struct {
 	SkewAxis NullableFloat64 `json:"skewAxis,omitempty"`
 	// The stroke color (`#rrggbb`), when read from the vector paint.
 	StrokeColor NullableString `json:"strokeColor,omitempty"`
+	// The stroke opacity in percent.
+	StrokeOpacity NullableFloat64 `json:"strokeOpacity,omitempty"`
 	// The strokeWidth field of AeShape.
 	StrokeWidth NullableFloat64 `json:"strokeWidth,omitempty"`
+	// Trim Paths end in percent.
+	TrimEnd NullableFloat64 `json:"trimEnd,omitempty"`
+	// Trim Paths offset in degrees.
+	TrimOffset NullableFloat64 `json:"trimOffset,omitempty"`
+	// Trim Paths start in percent.
+	TrimStart NullableFloat64 `json:"trimStart,omitempty"`
+	// Twist angle in degrees.
+	TwistAngle NullableFloat64 `json:"twistAngle,omitempty"`
 	// The verticesJson field of AeShape.
 	VerticesJson NullableString `json:"verticesJson,omitempty"`
+	// Wiggle Paths size.
+	WiggleAmount NullableFloat64 `json:"wiggleAmount,omitempty"`
+	// Wiggle Paths frequency.
+	WiggleFrequency NullableFloat64 `json:"wiggleFrequency,omitempty"`
+	// Zig Zag ridges per segment.
+	ZigzagRidges NullableFloat64 `json:"zigzagRidges,omitempty"`
+	// Zig Zag size.
+	ZigzagSize NullableFloat64 `json:"zigzagSize,omitempty"`
 }
 
 // NewAeShape instantiates a new AeShape object
@@ -323,6 +375,307 @@ func (o *AeShape) SetFillCompositeNil() {
 // UnsetFillComposite ensures that no value is present for FillComposite, not even an explicit nil
 func (o *AeShape) UnsetFillComposite() {
 	o.FillComposite.Unset()
+}
+
+// GetFillOpacity returns the FillOpacity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetFillOpacity() float64 {
+	if o == nil || IsNil(o.FillOpacity.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.FillOpacity.Get()
+}
+
+// GetFillOpacityOk returns a tuple with the FillOpacity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetFillOpacityOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FillOpacity.Get(), o.FillOpacity.IsSet()
+}
+
+// HasFillOpacity returns a boolean if a field has been set.
+func (o *AeShape) HasFillOpacity() bool {
+	if o != nil && o.FillOpacity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFillOpacity gets a reference to the given NullableFloat64 and assigns it to the FillOpacity field.
+func (o *AeShape) SetFillOpacity(v float64) {
+	o.FillOpacity.Set(&v)
+}
+
+// SetFillOpacityNil sets the value for FillOpacity to be an explicit nil
+func (o *AeShape) SetFillOpacityNil() {
+	o.FillOpacity.Set(nil)
+}
+
+// UnsetFillOpacity ensures that no value is present for FillOpacity, not even an explicit nil
+func (o *AeShape) UnsetFillOpacity() {
+	o.FillOpacity.Unset()
+}
+
+// GetGradientEndX returns the GradientEndX field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGradientEndX() float64 {
+	if o == nil || IsNil(o.GradientEndX.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GradientEndX.Get()
+}
+
+// GetGradientEndXOk returns a tuple with the GradientEndX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGradientEndXOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GradientEndX.Get(), o.GradientEndX.IsSet()
+}
+
+// HasGradientEndX returns a boolean if a field has been set.
+func (o *AeShape) HasGradientEndX() bool {
+	if o != nil && o.GradientEndX.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGradientEndX gets a reference to the given NullableFloat64 and assigns it to the GradientEndX field.
+func (o *AeShape) SetGradientEndX(v float64) {
+	o.GradientEndX.Set(&v)
+}
+
+// SetGradientEndXNil sets the value for GradientEndX to be an explicit nil
+func (o *AeShape) SetGradientEndXNil() {
+	o.GradientEndX.Set(nil)
+}
+
+// UnsetGradientEndX ensures that no value is present for GradientEndX, not even an explicit nil
+func (o *AeShape) UnsetGradientEndX() {
+	o.GradientEndX.Unset()
+}
+
+// GetGradientEndY returns the GradientEndY field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGradientEndY() float64 {
+	if o == nil || IsNil(o.GradientEndY.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GradientEndY.Get()
+}
+
+// GetGradientEndYOk returns a tuple with the GradientEndY field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGradientEndYOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GradientEndY.Get(), o.GradientEndY.IsSet()
+}
+
+// HasGradientEndY returns a boolean if a field has been set.
+func (o *AeShape) HasGradientEndY() bool {
+	if o != nil && o.GradientEndY.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGradientEndY gets a reference to the given NullableFloat64 and assigns it to the GradientEndY field.
+func (o *AeShape) SetGradientEndY(v float64) {
+	o.GradientEndY.Set(&v)
+}
+
+// SetGradientEndYNil sets the value for GradientEndY to be an explicit nil
+func (o *AeShape) SetGradientEndYNil() {
+	o.GradientEndY.Set(nil)
+}
+
+// UnsetGradientEndY ensures that no value is present for GradientEndY, not even an explicit nil
+func (o *AeShape) UnsetGradientEndY() {
+	o.GradientEndY.Unset()
+}
+
+// GetGradientStartX returns the GradientStartX field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGradientStartX() float64 {
+	if o == nil || IsNil(o.GradientStartX.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GradientStartX.Get()
+}
+
+// GetGradientStartXOk returns a tuple with the GradientStartX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGradientStartXOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GradientStartX.Get(), o.GradientStartX.IsSet()
+}
+
+// HasGradientStartX returns a boolean if a field has been set.
+func (o *AeShape) HasGradientStartX() bool {
+	if o != nil && o.GradientStartX.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGradientStartX gets a reference to the given NullableFloat64 and assigns it to the GradientStartX field.
+func (o *AeShape) SetGradientStartX(v float64) {
+	o.GradientStartX.Set(&v)
+}
+
+// SetGradientStartXNil sets the value for GradientStartX to be an explicit nil
+func (o *AeShape) SetGradientStartXNil() {
+	o.GradientStartX.Set(nil)
+}
+
+// UnsetGradientStartX ensures that no value is present for GradientStartX, not even an explicit nil
+func (o *AeShape) UnsetGradientStartX() {
+	o.GradientStartX.Unset()
+}
+
+// GetGradientStartY returns the GradientStartY field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGradientStartY() float64 {
+	if o == nil || IsNil(o.GradientStartY.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GradientStartY.Get()
+}
+
+// GetGradientStartYOk returns a tuple with the GradientStartY field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGradientStartYOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GradientStartY.Get(), o.GradientStartY.IsSet()
+}
+
+// HasGradientStartY returns a boolean if a field has been set.
+func (o *AeShape) HasGradientStartY() bool {
+	if o != nil && o.GradientStartY.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGradientStartY gets a reference to the given NullableFloat64 and assigns it to the GradientStartY field.
+func (o *AeShape) SetGradientStartY(v float64) {
+	o.GradientStartY.Set(&v)
+}
+
+// SetGradientStartYNil sets the value for GradientStartY to be an explicit nil
+func (o *AeShape) SetGradientStartYNil() {
+	o.GradientStartY.Set(nil)
+}
+
+// UnsetGradientStartY ensures that no value is present for GradientStartY, not even an explicit nil
+func (o *AeShape) UnsetGradientStartY() {
+	o.GradientStartY.Unset()
+}
+
+// GetGradientType returns the GradientType field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGradientType() string {
+	if o == nil || IsNil(o.GradientType.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.GradientType.Get()
+}
+
+// GetGradientTypeOk returns a tuple with the GradientType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGradientTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GradientType.Get(), o.GradientType.IsSet()
+}
+
+// HasGradientType returns a boolean if a field has been set.
+func (o *AeShape) HasGradientType() bool {
+	if o != nil && o.GradientType.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGradientType gets a reference to the given NullableString and assigns it to the GradientType field.
+func (o *AeShape) SetGradientType(v string) {
+	o.GradientType.Set(&v)
+}
+
+// SetGradientTypeNil sets the value for GradientType to be an explicit nil
+func (o *AeShape) SetGradientTypeNil() {
+	o.GradientType.Set(nil)
+}
+
+// UnsetGradientType ensures that no value is present for GradientType, not even an explicit nil
+func (o *AeShape) UnsetGradientType() {
+	o.GradientType.Unset()
+}
+
+// GetGroupPath returns the GroupPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGroupPath() string {
+	if o == nil || IsNil(o.GroupPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.GroupPath.Get()
+}
+
+// GetGroupPathOk returns a tuple with the GroupPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGroupPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GroupPath.Get(), o.GroupPath.IsSet()
+}
+
+// HasGroupPath returns a boolean if a field has been set.
+func (o *AeShape) HasGroupPath() bool {
+	if o != nil && o.GroupPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupPath gets a reference to the given NullableString and assigns it to the GroupPath field.
+func (o *AeShape) SetGroupPath(v string) {
+	o.GroupPath.Set(&v)
+}
+
+// SetGroupPathNil sets the value for GroupPath to be an explicit nil
+func (o *AeShape) SetGroupPathNil() {
+	o.GroupPath.Set(nil)
+}
+
+// UnsetGroupPath ensures that no value is present for GroupPath, not even an explicit nil
+func (o *AeShape) UnsetGroupPath() {
+	o.GroupPath.Unset()
 }
 
 // GetHasDash returns the HasDash field value if set, zero value otherwise.
@@ -636,6 +989,125 @@ func (o *AeShape) UnsetLineMiterLimit() {
 	o.LineMiterLimit.Unset()
 }
 
+// GetMergeMode returns the MergeMode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetMergeMode() int64 {
+	if o == nil || IsNil(o.MergeMode.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.MergeMode.Get()
+}
+
+// GetMergeModeOk returns a tuple with the MergeMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetMergeModeOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MergeMode.Get(), o.MergeMode.IsSet()
+}
+
+// HasMergeMode returns a boolean if a field has been set.
+func (o *AeShape) HasMergeMode() bool {
+	if o != nil && o.MergeMode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMergeMode gets a reference to the given NullableInt64 and assigns it to the MergeMode field.
+func (o *AeShape) SetMergeMode(v int64) {
+	o.MergeMode.Set(&v)
+}
+
+// SetMergeModeNil sets the value for MergeMode to be an explicit nil
+func (o *AeShape) SetMergeModeNil() {
+	o.MergeMode.Set(nil)
+}
+
+// UnsetMergeMode ensures that no value is present for MergeMode, not even an explicit nil
+func (o *AeShape) UnsetMergeMode() {
+	o.MergeMode.Unset()
+}
+
+// GetOffsetAmount returns the OffsetAmount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetOffsetAmount() float64 {
+	if o == nil || IsNil(o.OffsetAmount.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.OffsetAmount.Get()
+}
+
+// GetOffsetAmountOk returns a tuple with the OffsetAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetOffsetAmountOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OffsetAmount.Get(), o.OffsetAmount.IsSet()
+}
+
+// HasOffsetAmount returns a boolean if a field has been set.
+func (o *AeShape) HasOffsetAmount() bool {
+	if o != nil && o.OffsetAmount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOffsetAmount gets a reference to the given NullableFloat64 and assigns it to the OffsetAmount field.
+func (o *AeShape) SetOffsetAmount(v float64) {
+	o.OffsetAmount.Set(&v)
+}
+
+// SetOffsetAmountNil sets the value for OffsetAmount to be an explicit nil
+func (o *AeShape) SetOffsetAmountNil() {
+	o.OffsetAmount.Set(nil)
+}
+
+// UnsetOffsetAmount ensures that no value is present for OffsetAmount, not even an explicit nil
+func (o *AeShape) UnsetOffsetAmount() {
+	o.OffsetAmount.Unset()
+}
+
+// GetOperators returns the Operators field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetOperators() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Operators
+}
+
+// GetOperatorsOk returns a tuple with the Operators field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetOperatorsOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Operators) {
+		return map[string]interface{}{}, false
+	}
+	return o.Operators, true
+}
+
+// HasOperators returns a boolean if a field has been set.
+func (o *AeShape) HasOperators() bool {
+	if o != nil && !IsNil(o.Operators) {
+		return true
+	}
+
+	return false
+}
+
+// SetOperators gets a reference to the given map[string]interface{} and assigns it to the Operators field.
+func (o *AeShape) SetOperators(v map[string]interface{}) {
+	o.Operators = v
+}
+
 // GetOuterRadius returns the OuterRadius field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeShape) GetOuterRadius() float64 {
 	if o == nil || IsNil(o.OuterRadius.Get()) {
@@ -851,6 +1323,49 @@ func (o *AeShape) UnsetPosOffsetY() {
 	o.PosOffsetY.Unset()
 }
 
+// GetPuckerAmount returns the PuckerAmount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetPuckerAmount() float64 {
+	if o == nil || IsNil(o.PuckerAmount.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.PuckerAmount.Get()
+}
+
+// GetPuckerAmountOk returns a tuple with the PuckerAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetPuckerAmountOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PuckerAmount.Get(), o.PuckerAmount.IsSet()
+}
+
+// HasPuckerAmount returns a boolean if a field has been set.
+func (o *AeShape) HasPuckerAmount() bool {
+	if o != nil && o.PuckerAmount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPuckerAmount gets a reference to the given NullableFloat64 and assigns it to the PuckerAmount field.
+func (o *AeShape) SetPuckerAmount(v float64) {
+	o.PuckerAmount.Set(&v)
+}
+
+// SetPuckerAmountNil sets the value for PuckerAmount to be an explicit nil
+func (o *AeShape) SetPuckerAmountNil() {
+	o.PuckerAmount.Set(nil)
+}
+
+// UnsetPuckerAmount ensures that no value is present for PuckerAmount, not even an explicit nil
+func (o *AeShape) UnsetPuckerAmount() {
+	o.PuckerAmount.Unset()
+}
+
 // GetRectRoundness returns the RectRoundness field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeShape) GetRectRoundness() float64 {
 	if o == nil || IsNil(o.RectRoundness.Get()) {
@@ -894,6 +1409,221 @@ func (o *AeShape) UnsetRectRoundness() {
 	o.RectRoundness.Unset()
 }
 
+// GetRepeaterCopies returns the RepeaterCopies field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetRepeaterCopies() float64 {
+	if o == nil || IsNil(o.RepeaterCopies.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.RepeaterCopies.Get()
+}
+
+// GetRepeaterCopiesOk returns a tuple with the RepeaterCopies field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetRepeaterCopiesOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RepeaterCopies.Get(), o.RepeaterCopies.IsSet()
+}
+
+// HasRepeaterCopies returns a boolean if a field has been set.
+func (o *AeShape) HasRepeaterCopies() bool {
+	if o != nil && o.RepeaterCopies.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRepeaterCopies gets a reference to the given NullableFloat64 and assigns it to the RepeaterCopies field.
+func (o *AeShape) SetRepeaterCopies(v float64) {
+	o.RepeaterCopies.Set(&v)
+}
+
+// SetRepeaterCopiesNil sets the value for RepeaterCopies to be an explicit nil
+func (o *AeShape) SetRepeaterCopiesNil() {
+	o.RepeaterCopies.Set(nil)
+}
+
+// UnsetRepeaterCopies ensures that no value is present for RepeaterCopies, not even an explicit nil
+func (o *AeShape) UnsetRepeaterCopies() {
+	o.RepeaterCopies.Unset()
+}
+
+// GetRepeaterOffsetX returns the RepeaterOffsetX field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetRepeaterOffsetX() float64 {
+	if o == nil || IsNil(o.RepeaterOffsetX.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.RepeaterOffsetX.Get()
+}
+
+// GetRepeaterOffsetXOk returns a tuple with the RepeaterOffsetX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetRepeaterOffsetXOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RepeaterOffsetX.Get(), o.RepeaterOffsetX.IsSet()
+}
+
+// HasRepeaterOffsetX returns a boolean if a field has been set.
+func (o *AeShape) HasRepeaterOffsetX() bool {
+	if o != nil && o.RepeaterOffsetX.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRepeaterOffsetX gets a reference to the given NullableFloat64 and assigns it to the RepeaterOffsetX field.
+func (o *AeShape) SetRepeaterOffsetX(v float64) {
+	o.RepeaterOffsetX.Set(&v)
+}
+
+// SetRepeaterOffsetXNil sets the value for RepeaterOffsetX to be an explicit nil
+func (o *AeShape) SetRepeaterOffsetXNil() {
+	o.RepeaterOffsetX.Set(nil)
+}
+
+// UnsetRepeaterOffsetX ensures that no value is present for RepeaterOffsetX, not even an explicit nil
+func (o *AeShape) UnsetRepeaterOffsetX() {
+	o.RepeaterOffsetX.Unset()
+}
+
+// GetRepeaterOffsetY returns the RepeaterOffsetY field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetRepeaterOffsetY() float64 {
+	if o == nil || IsNil(o.RepeaterOffsetY.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.RepeaterOffsetY.Get()
+}
+
+// GetRepeaterOffsetYOk returns a tuple with the RepeaterOffsetY field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetRepeaterOffsetYOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RepeaterOffsetY.Get(), o.RepeaterOffsetY.IsSet()
+}
+
+// HasRepeaterOffsetY returns a boolean if a field has been set.
+func (o *AeShape) HasRepeaterOffsetY() bool {
+	if o != nil && o.RepeaterOffsetY.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRepeaterOffsetY gets a reference to the given NullableFloat64 and assigns it to the RepeaterOffsetY field.
+func (o *AeShape) SetRepeaterOffsetY(v float64) {
+	o.RepeaterOffsetY.Set(&v)
+}
+
+// SetRepeaterOffsetYNil sets the value for RepeaterOffsetY to be an explicit nil
+func (o *AeShape) SetRepeaterOffsetYNil() {
+	o.RepeaterOffsetY.Set(nil)
+}
+
+// UnsetRepeaterOffsetY ensures that no value is present for RepeaterOffsetY, not even an explicit nil
+func (o *AeShape) UnsetRepeaterOffsetY() {
+	o.RepeaterOffsetY.Unset()
+}
+
+// GetRepeaterRotation returns the RepeaterRotation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetRepeaterRotation() float64 {
+	if o == nil || IsNil(o.RepeaterRotation.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.RepeaterRotation.Get()
+}
+
+// GetRepeaterRotationOk returns a tuple with the RepeaterRotation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetRepeaterRotationOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RepeaterRotation.Get(), o.RepeaterRotation.IsSet()
+}
+
+// HasRepeaterRotation returns a boolean if a field has been set.
+func (o *AeShape) HasRepeaterRotation() bool {
+	if o != nil && o.RepeaterRotation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRepeaterRotation gets a reference to the given NullableFloat64 and assigns it to the RepeaterRotation field.
+func (o *AeShape) SetRepeaterRotation(v float64) {
+	o.RepeaterRotation.Set(&v)
+}
+
+// SetRepeaterRotationNil sets the value for RepeaterRotation to be an explicit nil
+func (o *AeShape) SetRepeaterRotationNil() {
+	o.RepeaterRotation.Set(nil)
+}
+
+// UnsetRepeaterRotation ensures that no value is present for RepeaterRotation, not even an explicit nil
+func (o *AeShape) UnsetRepeaterRotation() {
+	o.RepeaterRotation.Unset()
+}
+
+// GetRepeaterScale returns the RepeaterScale field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetRepeaterScale() float64 {
+	if o == nil || IsNil(o.RepeaterScale.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.RepeaterScale.Get()
+}
+
+// GetRepeaterScaleOk returns a tuple with the RepeaterScale field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetRepeaterScaleOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RepeaterScale.Get(), o.RepeaterScale.IsSet()
+}
+
+// HasRepeaterScale returns a boolean if a field has been set.
+func (o *AeShape) HasRepeaterScale() bool {
+	if o != nil && o.RepeaterScale.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRepeaterScale gets a reference to the given NullableFloat64 and assigns it to the RepeaterScale field.
+func (o *AeShape) SetRepeaterScale(v float64) {
+	o.RepeaterScale.Set(&v)
+}
+
+// SetRepeaterScaleNil sets the value for RepeaterScale to be an explicit nil
+func (o *AeShape) SetRepeaterScaleNil() {
+	o.RepeaterScale.Set(nil)
+}
+
+// UnsetRepeaterScale ensures that no value is present for RepeaterScale, not even an explicit nil
+func (o *AeShape) UnsetRepeaterScale() {
+	o.RepeaterScale.Unset()
+}
+
 // GetRotation returns the Rotation field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeShape) GetRotation() float64 {
 	if o == nil || IsNil(o.Rotation.Get()) {
@@ -935,6 +1665,49 @@ func (o *AeShape) SetRotationNil() {
 // UnsetRotation ensures that no value is present for Rotation, not even an explicit nil
 func (o *AeShape) UnsetRotation() {
 	o.Rotation.Unset()
+}
+
+// GetRoundRadius returns the RoundRadius field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetRoundRadius() float64 {
+	if o == nil || IsNil(o.RoundRadius.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.RoundRadius.Get()
+}
+
+// GetRoundRadiusOk returns a tuple with the RoundRadius field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetRoundRadiusOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RoundRadius.Get(), o.RoundRadius.IsSet()
+}
+
+// HasRoundRadius returns a boolean if a field has been set.
+func (o *AeShape) HasRoundRadius() bool {
+	if o != nil && o.RoundRadius.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRoundRadius gets a reference to the given NullableFloat64 and assigns it to the RoundRadius field.
+func (o *AeShape) SetRoundRadius(v float64) {
+	o.RoundRadius.Set(&v)
+}
+
+// SetRoundRadiusNil sets the value for RoundRadius to be an explicit nil
+func (o *AeShape) SetRoundRadiusNil() {
+	o.RoundRadius.Set(nil)
+}
+
+// UnsetRoundRadius ensures that no value is present for RoundRadius, not even an explicit nil
+func (o *AeShape) UnsetRoundRadius() {
+	o.RoundRadius.Unset()
 }
 
 // GetShapeSizeX returns the ShapeSizeX field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1184,6 +1957,49 @@ func (o *AeShape) UnsetStrokeColor() {
 	o.StrokeColor.Unset()
 }
 
+// GetStrokeOpacity returns the StrokeOpacity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetStrokeOpacity() float64 {
+	if o == nil || IsNil(o.StrokeOpacity.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.StrokeOpacity.Get()
+}
+
+// GetStrokeOpacityOk returns a tuple with the StrokeOpacity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetStrokeOpacityOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StrokeOpacity.Get(), o.StrokeOpacity.IsSet()
+}
+
+// HasStrokeOpacity returns a boolean if a field has been set.
+func (o *AeShape) HasStrokeOpacity() bool {
+	if o != nil && o.StrokeOpacity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStrokeOpacity gets a reference to the given NullableFloat64 and assigns it to the StrokeOpacity field.
+func (o *AeShape) SetStrokeOpacity(v float64) {
+	o.StrokeOpacity.Set(&v)
+}
+
+// SetStrokeOpacityNil sets the value for StrokeOpacity to be an explicit nil
+func (o *AeShape) SetStrokeOpacityNil() {
+	o.StrokeOpacity.Set(nil)
+}
+
+// UnsetStrokeOpacity ensures that no value is present for StrokeOpacity, not even an explicit nil
+func (o *AeShape) UnsetStrokeOpacity() {
+	o.StrokeOpacity.Unset()
+}
+
 // GetStrokeWidth returns the StrokeWidth field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeShape) GetStrokeWidth() float64 {
 	if o == nil || IsNil(o.StrokeWidth.Get()) {
@@ -1225,6 +2041,178 @@ func (o *AeShape) SetStrokeWidthNil() {
 // UnsetStrokeWidth ensures that no value is present for StrokeWidth, not even an explicit nil
 func (o *AeShape) UnsetStrokeWidth() {
 	o.StrokeWidth.Unset()
+}
+
+// GetTrimEnd returns the TrimEnd field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetTrimEnd() float64 {
+	if o == nil || IsNil(o.TrimEnd.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.TrimEnd.Get()
+}
+
+// GetTrimEndOk returns a tuple with the TrimEnd field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetTrimEndOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TrimEnd.Get(), o.TrimEnd.IsSet()
+}
+
+// HasTrimEnd returns a boolean if a field has been set.
+func (o *AeShape) HasTrimEnd() bool {
+	if o != nil && o.TrimEnd.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTrimEnd gets a reference to the given NullableFloat64 and assigns it to the TrimEnd field.
+func (o *AeShape) SetTrimEnd(v float64) {
+	o.TrimEnd.Set(&v)
+}
+
+// SetTrimEndNil sets the value for TrimEnd to be an explicit nil
+func (o *AeShape) SetTrimEndNil() {
+	o.TrimEnd.Set(nil)
+}
+
+// UnsetTrimEnd ensures that no value is present for TrimEnd, not even an explicit nil
+func (o *AeShape) UnsetTrimEnd() {
+	o.TrimEnd.Unset()
+}
+
+// GetTrimOffset returns the TrimOffset field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetTrimOffset() float64 {
+	if o == nil || IsNil(o.TrimOffset.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.TrimOffset.Get()
+}
+
+// GetTrimOffsetOk returns a tuple with the TrimOffset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetTrimOffsetOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TrimOffset.Get(), o.TrimOffset.IsSet()
+}
+
+// HasTrimOffset returns a boolean if a field has been set.
+func (o *AeShape) HasTrimOffset() bool {
+	if o != nil && o.TrimOffset.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTrimOffset gets a reference to the given NullableFloat64 and assigns it to the TrimOffset field.
+func (o *AeShape) SetTrimOffset(v float64) {
+	o.TrimOffset.Set(&v)
+}
+
+// SetTrimOffsetNil sets the value for TrimOffset to be an explicit nil
+func (o *AeShape) SetTrimOffsetNil() {
+	o.TrimOffset.Set(nil)
+}
+
+// UnsetTrimOffset ensures that no value is present for TrimOffset, not even an explicit nil
+func (o *AeShape) UnsetTrimOffset() {
+	o.TrimOffset.Unset()
+}
+
+// GetTrimStart returns the TrimStart field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetTrimStart() float64 {
+	if o == nil || IsNil(o.TrimStart.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.TrimStart.Get()
+}
+
+// GetTrimStartOk returns a tuple with the TrimStart field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetTrimStartOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TrimStart.Get(), o.TrimStart.IsSet()
+}
+
+// HasTrimStart returns a boolean if a field has been set.
+func (o *AeShape) HasTrimStart() bool {
+	if o != nil && o.TrimStart.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTrimStart gets a reference to the given NullableFloat64 and assigns it to the TrimStart field.
+func (o *AeShape) SetTrimStart(v float64) {
+	o.TrimStart.Set(&v)
+}
+
+// SetTrimStartNil sets the value for TrimStart to be an explicit nil
+func (o *AeShape) SetTrimStartNil() {
+	o.TrimStart.Set(nil)
+}
+
+// UnsetTrimStart ensures that no value is present for TrimStart, not even an explicit nil
+func (o *AeShape) UnsetTrimStart() {
+	o.TrimStart.Unset()
+}
+
+// GetTwistAngle returns the TwistAngle field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetTwistAngle() float64 {
+	if o == nil || IsNil(o.TwistAngle.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.TwistAngle.Get()
+}
+
+// GetTwistAngleOk returns a tuple with the TwistAngle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetTwistAngleOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TwistAngle.Get(), o.TwistAngle.IsSet()
+}
+
+// HasTwistAngle returns a boolean if a field has been set.
+func (o *AeShape) HasTwistAngle() bool {
+	if o != nil && o.TwistAngle.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTwistAngle gets a reference to the given NullableFloat64 and assigns it to the TwistAngle field.
+func (o *AeShape) SetTwistAngle(v float64) {
+	o.TwistAngle.Set(&v)
+}
+
+// SetTwistAngleNil sets the value for TwistAngle to be an explicit nil
+func (o *AeShape) SetTwistAngleNil() {
+	o.TwistAngle.Set(nil)
+}
+
+// UnsetTwistAngle ensures that no value is present for TwistAngle, not even an explicit nil
+func (o *AeShape) UnsetTwistAngle() {
+	o.TwistAngle.Unset()
 }
 
 // GetVerticesJson returns the VerticesJson field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1270,6 +2258,178 @@ func (o *AeShape) UnsetVerticesJson() {
 	o.VerticesJson.Unset()
 }
 
+// GetWiggleAmount returns the WiggleAmount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetWiggleAmount() float64 {
+	if o == nil || IsNil(o.WiggleAmount.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.WiggleAmount.Get()
+}
+
+// GetWiggleAmountOk returns a tuple with the WiggleAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetWiggleAmountOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WiggleAmount.Get(), o.WiggleAmount.IsSet()
+}
+
+// HasWiggleAmount returns a boolean if a field has been set.
+func (o *AeShape) HasWiggleAmount() bool {
+	if o != nil && o.WiggleAmount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWiggleAmount gets a reference to the given NullableFloat64 and assigns it to the WiggleAmount field.
+func (o *AeShape) SetWiggleAmount(v float64) {
+	o.WiggleAmount.Set(&v)
+}
+
+// SetWiggleAmountNil sets the value for WiggleAmount to be an explicit nil
+func (o *AeShape) SetWiggleAmountNil() {
+	o.WiggleAmount.Set(nil)
+}
+
+// UnsetWiggleAmount ensures that no value is present for WiggleAmount, not even an explicit nil
+func (o *AeShape) UnsetWiggleAmount() {
+	o.WiggleAmount.Unset()
+}
+
+// GetWiggleFrequency returns the WiggleFrequency field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetWiggleFrequency() float64 {
+	if o == nil || IsNil(o.WiggleFrequency.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.WiggleFrequency.Get()
+}
+
+// GetWiggleFrequencyOk returns a tuple with the WiggleFrequency field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetWiggleFrequencyOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WiggleFrequency.Get(), o.WiggleFrequency.IsSet()
+}
+
+// HasWiggleFrequency returns a boolean if a field has been set.
+func (o *AeShape) HasWiggleFrequency() bool {
+	if o != nil && o.WiggleFrequency.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWiggleFrequency gets a reference to the given NullableFloat64 and assigns it to the WiggleFrequency field.
+func (o *AeShape) SetWiggleFrequency(v float64) {
+	o.WiggleFrequency.Set(&v)
+}
+
+// SetWiggleFrequencyNil sets the value for WiggleFrequency to be an explicit nil
+func (o *AeShape) SetWiggleFrequencyNil() {
+	o.WiggleFrequency.Set(nil)
+}
+
+// UnsetWiggleFrequency ensures that no value is present for WiggleFrequency, not even an explicit nil
+func (o *AeShape) UnsetWiggleFrequency() {
+	o.WiggleFrequency.Unset()
+}
+
+// GetZigzagRidges returns the ZigzagRidges field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetZigzagRidges() float64 {
+	if o == nil || IsNil(o.ZigzagRidges.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.ZigzagRidges.Get()
+}
+
+// GetZigzagRidgesOk returns a tuple with the ZigzagRidges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetZigzagRidgesOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ZigzagRidges.Get(), o.ZigzagRidges.IsSet()
+}
+
+// HasZigzagRidges returns a boolean if a field has been set.
+func (o *AeShape) HasZigzagRidges() bool {
+	if o != nil && o.ZigzagRidges.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetZigzagRidges gets a reference to the given NullableFloat64 and assigns it to the ZigzagRidges field.
+func (o *AeShape) SetZigzagRidges(v float64) {
+	o.ZigzagRidges.Set(&v)
+}
+
+// SetZigzagRidgesNil sets the value for ZigzagRidges to be an explicit nil
+func (o *AeShape) SetZigzagRidgesNil() {
+	o.ZigzagRidges.Set(nil)
+}
+
+// UnsetZigzagRidges ensures that no value is present for ZigzagRidges, not even an explicit nil
+func (o *AeShape) UnsetZigzagRidges() {
+	o.ZigzagRidges.Unset()
+}
+
+// GetZigzagSize returns the ZigzagSize field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetZigzagSize() float64 {
+	if o == nil || IsNil(o.ZigzagSize.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.ZigzagSize.Get()
+}
+
+// GetZigzagSizeOk returns a tuple with the ZigzagSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetZigzagSizeOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ZigzagSize.Get(), o.ZigzagSize.IsSet()
+}
+
+// HasZigzagSize returns a boolean if a field has been set.
+func (o *AeShape) HasZigzagSize() bool {
+	if o != nil && o.ZigzagSize.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetZigzagSize gets a reference to the given NullableFloat64 and assigns it to the ZigzagSize field.
+func (o *AeShape) SetZigzagSize(v float64) {
+	o.ZigzagSize.Set(&v)
+}
+
+// SetZigzagSizeNil sets the value for ZigzagSize to be an explicit nil
+func (o *AeShape) SetZigzagSizeNil() {
+	o.ZigzagSize.Set(nil)
+}
+
+// UnsetZigzagSize ensures that no value is present for ZigzagSize, not even an explicit nil
+func (o *AeShape) UnsetZigzagSize() {
+	o.ZigzagSize.Unset()
+}
+
 func (o AeShape) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -1295,6 +2455,27 @@ func (o AeShape) ToMap() (map[string]interface{}, error) {
 	if o.FillComposite.IsSet() {
 		toSerialize["fillComposite"] = o.FillComposite.Get()
 	}
+	if o.FillOpacity.IsSet() {
+		toSerialize["fillOpacity"] = o.FillOpacity.Get()
+	}
+	if o.GradientEndX.IsSet() {
+		toSerialize["gradientEndX"] = o.GradientEndX.Get()
+	}
+	if o.GradientEndY.IsSet() {
+		toSerialize["gradientEndY"] = o.GradientEndY.Get()
+	}
+	if o.GradientStartX.IsSet() {
+		toSerialize["gradientStartX"] = o.GradientStartX.Get()
+	}
+	if o.GradientStartY.IsSet() {
+		toSerialize["gradientStartY"] = o.GradientStartY.Get()
+	}
+	if o.GradientType.IsSet() {
+		toSerialize["gradientType"] = o.GradientType.Get()
+	}
+	if o.GroupPath.IsSet() {
+		toSerialize["groupPath"] = o.GroupPath.Get()
+	}
 	if !IsNil(o.HasDash) {
 		toSerialize["hasDash"] = o.HasDash
 	}
@@ -1319,6 +2500,15 @@ func (o AeShape) ToMap() (map[string]interface{}, error) {
 	if o.LineMiterLimit.IsSet() {
 		toSerialize["lineMiterLimit"] = o.LineMiterLimit.Get()
 	}
+	if o.MergeMode.IsSet() {
+		toSerialize["mergeMode"] = o.MergeMode.Get()
+	}
+	if o.OffsetAmount.IsSet() {
+		toSerialize["offsetAmount"] = o.OffsetAmount.Get()
+	}
+	if o.Operators != nil {
+		toSerialize["operators"] = o.Operators
+	}
 	if o.OuterRadius.IsSet() {
 		toSerialize["outerRadius"] = o.OuterRadius.Get()
 	}
@@ -1334,11 +2524,32 @@ func (o AeShape) ToMap() (map[string]interface{}, error) {
 	if o.PosOffsetY.IsSet() {
 		toSerialize["posOffsetY"] = o.PosOffsetY.Get()
 	}
+	if o.PuckerAmount.IsSet() {
+		toSerialize["puckerAmount"] = o.PuckerAmount.Get()
+	}
 	if o.RectRoundness.IsSet() {
 		toSerialize["rectRoundness"] = o.RectRoundness.Get()
 	}
+	if o.RepeaterCopies.IsSet() {
+		toSerialize["repeaterCopies"] = o.RepeaterCopies.Get()
+	}
+	if o.RepeaterOffsetX.IsSet() {
+		toSerialize["repeaterOffsetX"] = o.RepeaterOffsetX.Get()
+	}
+	if o.RepeaterOffsetY.IsSet() {
+		toSerialize["repeaterOffsetY"] = o.RepeaterOffsetY.Get()
+	}
+	if o.RepeaterRotation.IsSet() {
+		toSerialize["repeaterRotation"] = o.RepeaterRotation.Get()
+	}
+	if o.RepeaterScale.IsSet() {
+		toSerialize["repeaterScale"] = o.RepeaterScale.Get()
+	}
 	if o.Rotation.IsSet() {
 		toSerialize["rotation"] = o.Rotation.Get()
+	}
+	if o.RoundRadius.IsSet() {
+		toSerialize["roundRadius"] = o.RoundRadius.Get()
 	}
 	if o.ShapeSizeX.IsSet() {
 		toSerialize["shapeSizeX"] = o.ShapeSizeX.Get()
@@ -1358,11 +2569,38 @@ func (o AeShape) ToMap() (map[string]interface{}, error) {
 	if o.StrokeColor.IsSet() {
 		toSerialize["strokeColor"] = o.StrokeColor.Get()
 	}
+	if o.StrokeOpacity.IsSet() {
+		toSerialize["strokeOpacity"] = o.StrokeOpacity.Get()
+	}
 	if o.StrokeWidth.IsSet() {
 		toSerialize["strokeWidth"] = o.StrokeWidth.Get()
 	}
+	if o.TrimEnd.IsSet() {
+		toSerialize["trimEnd"] = o.TrimEnd.Get()
+	}
+	if o.TrimOffset.IsSet() {
+		toSerialize["trimOffset"] = o.TrimOffset.Get()
+	}
+	if o.TrimStart.IsSet() {
+		toSerialize["trimStart"] = o.TrimStart.Get()
+	}
+	if o.TwistAngle.IsSet() {
+		toSerialize["twistAngle"] = o.TwistAngle.Get()
+	}
 	if o.VerticesJson.IsSet() {
 		toSerialize["verticesJson"] = o.VerticesJson.Get()
+	}
+	if o.WiggleAmount.IsSet() {
+		toSerialize["wiggleAmount"] = o.WiggleAmount.Get()
+	}
+	if o.WiggleFrequency.IsSet() {
+		toSerialize["wiggleFrequency"] = o.WiggleFrequency.Get()
+	}
+	if o.ZigzagRidges.IsSet() {
+		toSerialize["zigzagRidges"] = o.ZigzagRidges.Get()
+	}
+	if o.ZigzagSize.IsSet() {
+		toSerialize["zigzagSize"] = o.ZigzagSize.Get()
 	}
 	return toSerialize, nil
 }

@@ -14,6 +14,18 @@ inline std::string json(const std::vector<AdapterCapability>& value) {
     });
 }
 
+inline std::string json(const std::vector<int>& value) {
+    return detail::array_json(value, [](const int& item) {
+        return std::to_string(item);
+    });
+}
+
+inline std::string json(const std::vector<AeCameraRow>& value) {
+    return detail::array_json(value, [](const AeCameraRow& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<AeCompositionRow>& value) {
     return detail::array_json(value, [](const AeCompositionRow& item) {
         return json(item);
@@ -22,6 +34,12 @@ inline std::string json(const std::vector<AeCompositionRow>& value) {
 
 inline std::string json(const std::vector<AeEffectRow>& value) {
     return detail::array_json(value, [](const AeEffectRow& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeExpressionRow>& value) {
+    return detail::array_json(value, [](const AeExpressionRow& item) {
         return json(item);
     });
 }
@@ -38,8 +56,26 @@ inline std::string json(const std::vector<AeLayerRow>& value) {
     });
 }
 
+inline std::string json(const std::vector<AeLightRow>& value) {
+    return detail::array_json(value, [](const AeLightRow& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<AeMarkerRow>& value) {
     return detail::array_json(value, [](const AeMarkerRow& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeMaskRow>& value) {
+    return detail::array_json(value, [](const AeMaskRow& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeMatteRow>& value) {
+    return detail::array_json(value, [](const AeMatteRow& item) {
         return json(item);
     });
 }
@@ -65,12 +101,6 @@ inline std::string json(const std::vector<AeTextRow>& value) {
 inline std::string json(const std::vector<AeDocumentChunk>& value) {
     return detail::array_json(value, [](const AeDocumentChunk& item) {
         return json(item);
-    });
-}
-
-inline std::string json(const std::vector<int>& value) {
-    return detail::array_json(value, [](const int& item) {
-        return std::to_string(item);
     });
 }
 
@@ -200,6 +230,60 @@ inline std::string json(const std::vector<AeKeyframe>& value) {
     });
 }
 
+inline std::string json(const std::vector<std::vector<AeCurvePoint>>& value) {
+    return detail::array_json(value, [](const std::vector<AeCurvePoint>& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeHueSaturationRange>& value) {
+    return detail::array_json(value, [](const AeHueSaturationRange& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<std::vector<double>>& value) {
+    return detail::array_json(value, [](const std::vector<double>& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeMeshVertex>& value) {
+    return detail::array_json(value, [](const AeMeshVertex& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeExpression>& value) {
+    return detail::array_json(value, [](const AeExpression& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeMaskPathKey>& value) {
+    return detail::array_json(value, [](const AeMaskPathKey& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeKernRun>& value) {
+    return detail::array_json(value, [](const AeKernRun& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeTextParagraphRun>& value) {
+    return detail::array_json(value, [](const AeTextParagraphRun& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeTextStyleRun>& value) {
+    return detail::array_json(value, [](const AeTextStyleRun& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<AeChannel>& value) {
     return detail::array_json(value, [](const AeChannel& item) {
         return json(item);
@@ -218,6 +302,12 @@ inline std::string json(const std::vector<AeMarker>& value) {
     });
 }
 
+inline std::string json(const std::vector<AeMask>& value) {
+    return detail::array_json(value, [](const AeMask& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<AeShape>& value) {
     return detail::array_json(value, [](const AeShape& item) {
         return json(item);
@@ -226,6 +316,12 @@ inline std::string json(const std::vector<AeShape>& value) {
 
 inline std::string json(const std::vector<AeLayer>& value) {
     return detail::array_json(value, [](const AeLayer& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeDiagnostic>& value) {
+    return detail::array_json(value, [](const AeDiagnostic& item) {
         return json(item);
     });
 }

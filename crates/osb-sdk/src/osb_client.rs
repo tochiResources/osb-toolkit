@@ -137,6 +137,9 @@ impl AeParseAepxOptions {
 pub struct AeParseLiveOptions {
     /// The rows (from `Project.snapshotAe` or a live extraction).
     pub snapshot: models::AeLiveSnapshot,
+    /// An optional static `.aep`/`.aepx` project used to fill missing structural metadata and act as a differential oracle; live values and timing win.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enrichment: Option<models::AeLiveEnrichment>,
     /// How keyframes are parsed (custom easing intensity, ...).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub options: Option<models::AeParseOptions>,

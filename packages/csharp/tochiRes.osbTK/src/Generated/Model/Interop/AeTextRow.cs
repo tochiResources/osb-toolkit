@@ -38,48 +38,76 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="AeTextRow" /> class.
         /// </summary>
         /// <param name="allCaps">The all_caps field of AeTextRow. (default to false).</param>
+        /// <param name="applyFill">The apply_fill field of AeTextRow. (default to false).</param>
+        /// <param name="applyStroke">The apply_stroke field of AeTextRow. (default to false).</param>
         /// <param name="baselineLocs">The baseline_locs field of AeTextRow..</param>
         /// <param name="baselineShift">The baseline_shift field of AeTextRow..</param>
+        /// <param name="boxJson">The box_json field of AeTextRow..</param>
         /// <param name="color">The color field of AeTextRow..</param>
+        /// <param name="fauxBold">The faux_bold field of AeTextRow. (default to false).</param>
+        /// <param name="fauxItalic">The faux_italic field of AeTextRow. (default to false).</param>
         /// <param name="fontFamily">The font_family field of AeTextRow..</param>
+        /// <param name="fontIndex">The font_index field of AeTextRow..</param>
         /// <param name="fontLocation">The font_location field of AeTextRow..</param>
         /// <param name="fontName">The font_name field of AeTextRow..</param>
         /// <param name="fontSize">The font_size field of AeTextRow..</param>
         /// <param name="fontStyle">The font_style field of AeTextRow..</param>
+        /// <param name="fontsJson">The fonts_json field of AeTextRow..</param>
         /// <param name="hasColorFill">The has_color_fill field of AeTextRow. (default to false).</param>
         /// <param name="hasStroke">The has_stroke field of AeTextRow. (default to false).</param>
         /// <param name="horizontal">The horizontal field of AeTextRow. (default to false).</param>
         /// <param name="input">The input field of AeTextRow. (default to &quot;&quot;).</param>
+        /// <param name="justification">The justification field of AeTextRow..</param>
+        /// <param name="kerningJson">The kerning_json field of AeTextRow..</param>
         /// <param name="layerId">The layer_id field of AeTextRow. (default to 0).</param>
         /// <param name="lineHeight">The line_height field of AeTextRow..</param>
+        /// <param name="lineOrientation">The line_orientation field of AeTextRow..</param>
+        /// <param name="paragraphRunsJson">The paragraph_runs_json field of AeTextRow..</param>
         /// <param name="scaleX">The scale_x field of AeTextRow..</param>
         /// <param name="scaleY">The scale_y field of AeTextRow..</param>
         /// <param name="strokeColor">The stroke_color field of AeTextRow..</param>
+        /// <param name="strokeOverFill">The stroke_over_fill field of AeTextRow. (default to false).</param>
         /// <param name="strokeThickness">The stroke_thickness field of AeTextRow..</param>
+        /// <param name="styleRunsJson">The style_runs_json field of AeTextRow..</param>
+        /// <param name="textComposer">The text_composer field of AeTextRow..</param>
         /// <param name="tracking">The tracking field of AeTextRow..</param>
         /// <param name="tsume">The tsume field of AeTextRow..</param>
-        public AeTextRow(bool allCaps = false, string baselineLocs = default, double? baselineShift = default, string color = default, string fontFamily = default, string fontLocation = default, string fontName = default, double? fontSize = default, string fontStyle = default, bool hasColorFill = false, bool hasStroke = false, bool horizontal = false, string input = @"", int layerId = 0, double? lineHeight = default, double? scaleX = default, double? scaleY = default, string strokeColor = default, double? strokeThickness = default, double? tracking = default, double? tsume = default)
+        public AeTextRow(bool allCaps = false, bool applyFill = false, bool applyStroke = false, string baselineLocs = default, double? baselineShift = default, string boxJson = default, string color = default, bool fauxBold = false, bool fauxItalic = false, string fontFamily = default, int? fontIndex = default, string fontLocation = default, string fontName = default, double? fontSize = default, string fontStyle = default, string fontsJson = default, bool hasColorFill = false, bool hasStroke = false, bool horizontal = false, string input = @"", string justification = default, string kerningJson = default, int layerId = 0, double? lineHeight = default, string lineOrientation = default, string paragraphRunsJson = default, double? scaleX = default, double? scaleY = default, string strokeColor = default, bool strokeOverFill = false, double? strokeThickness = default, string styleRunsJson = default, string textComposer = default, double? tracking = default, double? tsume = default)
         {
             this.AllCaps = allCaps;
+            this.ApplyFill = applyFill;
+            this.ApplyStroke = applyStroke;
             this.BaselineLocs = baselineLocs;
             this.BaselineShift = baselineShift;
+            this.BoxJson = boxJson;
             this.Color = color;
+            this.FauxBold = fauxBold;
+            this.FauxItalic = fauxItalic;
             this.FontFamily = fontFamily;
+            this.FontIndex = fontIndex;
             this.FontLocation = fontLocation;
             this.FontName = fontName;
             this.FontSize = fontSize;
             this.FontStyle = fontStyle;
+            this.FontsJson = fontsJson;
             this.HasColorFill = hasColorFill;
             this.HasStroke = hasStroke;
             this.Horizontal = horizontal;
             // use default value if no "input" provided
             this.Input = input ?? @"";
+            this.Justification = justification;
+            this.KerningJson = kerningJson;
             this.LayerId = layerId;
             this.LineHeight = lineHeight;
+            this.LineOrientation = lineOrientation;
+            this.ParagraphRunsJson = paragraphRunsJson;
             this.ScaleX = scaleX;
             this.ScaleY = scaleY;
             this.StrokeColor = strokeColor;
+            this.StrokeOverFill = strokeOverFill;
             this.StrokeThickness = strokeThickness;
+            this.StyleRunsJson = styleRunsJson;
+            this.TextComposer = textComposer;
             this.Tracking = tracking;
             this.Tsume = tsume;
         }
@@ -90,6 +118,20 @@ namespace tochiRes.osbTK.Model
         /// <value>The all_caps field of AeTextRow.</value>
         [DataMember(Name = "all_caps", EmitDefaultValue = true)]
         public bool AllCaps { get; set; }
+
+        /// <summary>
+        /// The apply_fill field of AeTextRow.
+        /// </summary>
+        /// <value>The apply_fill field of AeTextRow.</value>
+        [DataMember(Name = "apply_fill", EmitDefaultValue = true)]
+        public bool ApplyFill { get; set; }
+
+        /// <summary>
+        /// The apply_stroke field of AeTextRow.
+        /// </summary>
+        /// <value>The apply_stroke field of AeTextRow.</value>
+        [DataMember(Name = "apply_stroke", EmitDefaultValue = true)]
+        public bool ApplyStroke { get; set; }
 
         /// <summary>
         /// The baseline_locs field of AeTextRow.
@@ -106,6 +148,13 @@ namespace tochiRes.osbTK.Model
         public double? BaselineShift { get; set; }
 
         /// <summary>
+        /// The box_json field of AeTextRow.
+        /// </summary>
+        /// <value>The box_json field of AeTextRow.</value>
+        [DataMember(Name = "box_json", EmitDefaultValue = true)]
+        public string BoxJson { get; set; }
+
+        /// <summary>
         /// The color field of AeTextRow.
         /// </summary>
         /// <value>The color field of AeTextRow.</value>
@@ -113,11 +162,32 @@ namespace tochiRes.osbTK.Model
         public string Color { get; set; }
 
         /// <summary>
+        /// The faux_bold field of AeTextRow.
+        /// </summary>
+        /// <value>The faux_bold field of AeTextRow.</value>
+        [DataMember(Name = "faux_bold", EmitDefaultValue = true)]
+        public bool FauxBold { get; set; }
+
+        /// <summary>
+        /// The faux_italic field of AeTextRow.
+        /// </summary>
+        /// <value>The faux_italic field of AeTextRow.</value>
+        [DataMember(Name = "faux_italic", EmitDefaultValue = true)]
+        public bool FauxItalic { get; set; }
+
+        /// <summary>
         /// The font_family field of AeTextRow.
         /// </summary>
         /// <value>The font_family field of AeTextRow.</value>
         [DataMember(Name = "font_family", EmitDefaultValue = true)]
         public string FontFamily { get; set; }
+
+        /// <summary>
+        /// The font_index field of AeTextRow.
+        /// </summary>
+        /// <value>The font_index field of AeTextRow.</value>
+        [DataMember(Name = "font_index", EmitDefaultValue = true)]
+        public int? FontIndex { get; set; }
 
         /// <summary>
         /// The font_location field of AeTextRow.
@@ -148,6 +218,13 @@ namespace tochiRes.osbTK.Model
         public string FontStyle { get; set; }
 
         /// <summary>
+        /// The fonts_json field of AeTextRow.
+        /// </summary>
+        /// <value>The fonts_json field of AeTextRow.</value>
+        [DataMember(Name = "fonts_json", EmitDefaultValue = true)]
+        public string FontsJson { get; set; }
+
+        /// <summary>
         /// The has_color_fill field of AeTextRow.
         /// </summary>
         /// <value>The has_color_fill field of AeTextRow.</value>
@@ -176,6 +253,20 @@ namespace tochiRes.osbTK.Model
         public string Input { get; set; }
 
         /// <summary>
+        /// The justification field of AeTextRow.
+        /// </summary>
+        /// <value>The justification field of AeTextRow.</value>
+        [DataMember(Name = "justification", EmitDefaultValue = true)]
+        public string Justification { get; set; }
+
+        /// <summary>
+        /// The kerning_json field of AeTextRow.
+        /// </summary>
+        /// <value>The kerning_json field of AeTextRow.</value>
+        [DataMember(Name = "kerning_json", EmitDefaultValue = true)]
+        public string KerningJson { get; set; }
+
+        /// <summary>
         /// The layer_id field of AeTextRow.
         /// </summary>
         /// <value>The layer_id field of AeTextRow.</value>
@@ -188,6 +279,20 @@ namespace tochiRes.osbTK.Model
         /// <value>The line_height field of AeTextRow.</value>
         [DataMember(Name = "line_height", EmitDefaultValue = true)]
         public double? LineHeight { get; set; }
+
+        /// <summary>
+        /// The line_orientation field of AeTextRow.
+        /// </summary>
+        /// <value>The line_orientation field of AeTextRow.</value>
+        [DataMember(Name = "line_orientation", EmitDefaultValue = true)]
+        public string LineOrientation { get; set; }
+
+        /// <summary>
+        /// The paragraph_runs_json field of AeTextRow.
+        /// </summary>
+        /// <value>The paragraph_runs_json field of AeTextRow.</value>
+        [DataMember(Name = "paragraph_runs_json", EmitDefaultValue = true)]
+        public string ParagraphRunsJson { get; set; }
 
         /// <summary>
         /// The scale_x field of AeTextRow.
@@ -211,11 +316,32 @@ namespace tochiRes.osbTK.Model
         public string StrokeColor { get; set; }
 
         /// <summary>
+        /// The stroke_over_fill field of AeTextRow.
+        /// </summary>
+        /// <value>The stroke_over_fill field of AeTextRow.</value>
+        [DataMember(Name = "stroke_over_fill", EmitDefaultValue = true)]
+        public bool StrokeOverFill { get; set; }
+
+        /// <summary>
         /// The stroke_thickness field of AeTextRow.
         /// </summary>
         /// <value>The stroke_thickness field of AeTextRow.</value>
         [DataMember(Name = "stroke_thickness", EmitDefaultValue = true)]
         public double? StrokeThickness { get; set; }
+
+        /// <summary>
+        /// The style_runs_json field of AeTextRow.
+        /// </summary>
+        /// <value>The style_runs_json field of AeTextRow.</value>
+        [DataMember(Name = "style_runs_json", EmitDefaultValue = true)]
+        public string StyleRunsJson { get; set; }
+
+        /// <summary>
+        /// The text_composer field of AeTextRow.
+        /// </summary>
+        /// <value>The text_composer field of AeTextRow.</value>
+        [DataMember(Name = "text_composer", EmitDefaultValue = true)]
+        public string TextComposer { get; set; }
 
         /// <summary>
         /// The tracking field of AeTextRow.
@@ -240,24 +366,38 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeTextRow {\n");
             sb.Append("  AllCaps: ").Append(AllCaps).Append("\n");
+            sb.Append("  ApplyFill: ").Append(ApplyFill).Append("\n");
+            sb.Append("  ApplyStroke: ").Append(ApplyStroke).Append("\n");
             sb.Append("  BaselineLocs: ").Append(BaselineLocs).Append("\n");
             sb.Append("  BaselineShift: ").Append(BaselineShift).Append("\n");
+            sb.Append("  BoxJson: ").Append(BoxJson).Append("\n");
             sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  FauxBold: ").Append(FauxBold).Append("\n");
+            sb.Append("  FauxItalic: ").Append(FauxItalic).Append("\n");
             sb.Append("  FontFamily: ").Append(FontFamily).Append("\n");
+            sb.Append("  FontIndex: ").Append(FontIndex).Append("\n");
             sb.Append("  FontLocation: ").Append(FontLocation).Append("\n");
             sb.Append("  FontName: ").Append(FontName).Append("\n");
             sb.Append("  FontSize: ").Append(FontSize).Append("\n");
             sb.Append("  FontStyle: ").Append(FontStyle).Append("\n");
+            sb.Append("  FontsJson: ").Append(FontsJson).Append("\n");
             sb.Append("  HasColorFill: ").Append(HasColorFill).Append("\n");
             sb.Append("  HasStroke: ").Append(HasStroke).Append("\n");
             sb.Append("  Horizontal: ").Append(Horizontal).Append("\n");
             sb.Append("  Input: ").Append(Input).Append("\n");
+            sb.Append("  Justification: ").Append(Justification).Append("\n");
+            sb.Append("  KerningJson: ").Append(KerningJson).Append("\n");
             sb.Append("  LayerId: ").Append(LayerId).Append("\n");
             sb.Append("  LineHeight: ").Append(LineHeight).Append("\n");
+            sb.Append("  LineOrientation: ").Append(LineOrientation).Append("\n");
+            sb.Append("  ParagraphRunsJson: ").Append(ParagraphRunsJson).Append("\n");
             sb.Append("  ScaleX: ").Append(ScaleX).Append("\n");
             sb.Append("  ScaleY: ").Append(ScaleY).Append("\n");
             sb.Append("  StrokeColor: ").Append(StrokeColor).Append("\n");
+            sb.Append("  StrokeOverFill: ").Append(StrokeOverFill).Append("\n");
             sb.Append("  StrokeThickness: ").Append(StrokeThickness).Append("\n");
+            sb.Append("  StyleRunsJson: ").Append(StyleRunsJson).Append("\n");
+            sb.Append("  TextComposer: ").Append(TextComposer).Append("\n");
             sb.Append("  Tracking: ").Append(Tracking).Append("\n");
             sb.Append("  Tsume: ").Append(Tsume).Append("\n");
             sb.Append("}\n");
@@ -280,6 +420,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // FontIndex (int?) minimum
+            if (this.FontIndex < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for FontIndex, must be a value greater than or equal to 0.", new [] { "FontIndex" });
+            }
+
             // LayerId (int) minimum
             if (this.LayerId < (int)0)
             {

@@ -19,20 +19,40 @@ var _ MappedNullable = &AeLiveSnapshot{}
 
 // AeLiveSnapshot The rows of a live After Effects extraction (a project database).
 type AeLiveSnapshot struct {
+	// The `cameras` rows.
+	Cameras []AeCameraRow `json:"cameras,omitempty"`
 	// The `compositions` rows.
 	Compositions []AeCompositionRow `json:"compositions,omitempty"`
 	// The `effects` rows.
 	Effects []AeEffectRow `json:"effects,omitempty"`
+	// The `expressions` rows.
+	Expressions []AeExpressionRow `json:"expressions,omitempty"`
 	// The `keyframes` rows.
 	Keyframes []AeKeyframeRow `json:"keyframes,omitempty"`
 	// The `layers` rows, in extraction order.
 	Layers []AeLayerRow `json:"layers,omitempty"`
+	// The `lights` rows.
+	Lights []AeLightRow `json:"lights,omitempty"`
 	// The `markers` rows.
 	Markers []AeMarkerRow `json:"markers,omitempty"`
+	// The `masks` rows.
+	Masks []AeMaskRow `json:"masks,omitempty"`
+	// The `mattes` rows.
+	Mattes []AeMatteRow `json:"mattes,omitempty"`
+	// The extraction schema version.
+	SchemaVersion NullableInt32 `json:"schemaVersion,omitempty"`
 	// The `shape` rows.
 	Shape []AeShapeRow `json:"shape,omitempty"`
 	// The `solid` rows.
 	Solid []AeSolidRow `json:"solid,omitempty"`
+	// The static project's checksum, for the stale guard.
+	SourceChecksum NullableString `json:"sourceChecksum,omitempty"`
+	// The static project file the extraction came from, when known.
+	SourceFile NullableString `json:"sourceFile,omitempty"`
+	// The static project's modification time in milliseconds, for the stale guard.
+	SourceMtimeMs NullableFloat64 `json:"sourceMtimeMs,omitempty"`
+	// The static project's version/save stamp, for the stale guard.
+	SourceVersion NullableString `json:"sourceVersion,omitempty"`
 	// The `text` rows.
 	Text []AeTextRow `json:"text,omitempty"`
 }
@@ -52,6 +72,38 @@ func NewAeLiveSnapshot() *AeLiveSnapshot {
 func NewAeLiveSnapshotWithDefaults() *AeLiveSnapshot {
 	this := AeLiveSnapshot{}
 	return &this
+}
+
+// GetCameras returns the Cameras field value if set, zero value otherwise.
+func (o *AeLiveSnapshot) GetCameras() []AeCameraRow {
+	if o == nil || IsNil(o.Cameras) {
+		var ret []AeCameraRow
+		return ret
+	}
+	return o.Cameras
+}
+
+// GetCamerasOk returns a tuple with the Cameras field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLiveSnapshot) GetCamerasOk() ([]AeCameraRow, bool) {
+	if o == nil || IsNil(o.Cameras) {
+		return nil, false
+	}
+	return o.Cameras, true
+}
+
+// HasCameras returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasCameras() bool {
+	if o != nil && !IsNil(o.Cameras) {
+		return true
+	}
+
+	return false
+}
+
+// SetCameras gets a reference to the given []AeCameraRow and assigns it to the Cameras field.
+func (o *AeLiveSnapshot) SetCameras(v []AeCameraRow) {
+	o.Cameras = v
 }
 
 // GetCompositions returns the Compositions field value if set, zero value otherwise.
@@ -118,6 +170,38 @@ func (o *AeLiveSnapshot) SetEffects(v []AeEffectRow) {
 	o.Effects = v
 }
 
+// GetExpressions returns the Expressions field value if set, zero value otherwise.
+func (o *AeLiveSnapshot) GetExpressions() []AeExpressionRow {
+	if o == nil || IsNil(o.Expressions) {
+		var ret []AeExpressionRow
+		return ret
+	}
+	return o.Expressions
+}
+
+// GetExpressionsOk returns a tuple with the Expressions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLiveSnapshot) GetExpressionsOk() ([]AeExpressionRow, bool) {
+	if o == nil || IsNil(o.Expressions) {
+		return nil, false
+	}
+	return o.Expressions, true
+}
+
+// HasExpressions returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasExpressions() bool {
+	if o != nil && !IsNil(o.Expressions) {
+		return true
+	}
+
+	return false
+}
+
+// SetExpressions gets a reference to the given []AeExpressionRow and assigns it to the Expressions field.
+func (o *AeLiveSnapshot) SetExpressions(v []AeExpressionRow) {
+	o.Expressions = v
+}
+
 // GetKeyframes returns the Keyframes field value if set, zero value otherwise.
 func (o *AeLiveSnapshot) GetKeyframes() []AeKeyframeRow {
 	if o == nil || IsNil(o.Keyframes) {
@@ -182,6 +266,38 @@ func (o *AeLiveSnapshot) SetLayers(v []AeLayerRow) {
 	o.Layers = v
 }
 
+// GetLights returns the Lights field value if set, zero value otherwise.
+func (o *AeLiveSnapshot) GetLights() []AeLightRow {
+	if o == nil || IsNil(o.Lights) {
+		var ret []AeLightRow
+		return ret
+	}
+	return o.Lights
+}
+
+// GetLightsOk returns a tuple with the Lights field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLiveSnapshot) GetLightsOk() ([]AeLightRow, bool) {
+	if o == nil || IsNil(o.Lights) {
+		return nil, false
+	}
+	return o.Lights, true
+}
+
+// HasLights returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasLights() bool {
+	if o != nil && !IsNil(o.Lights) {
+		return true
+	}
+
+	return false
+}
+
+// SetLights gets a reference to the given []AeLightRow and assigns it to the Lights field.
+func (o *AeLiveSnapshot) SetLights(v []AeLightRow) {
+	o.Lights = v
+}
+
 // GetMarkers returns the Markers field value if set, zero value otherwise.
 func (o *AeLiveSnapshot) GetMarkers() []AeMarkerRow {
 	if o == nil || IsNil(o.Markers) {
@@ -212,6 +328,113 @@ func (o *AeLiveSnapshot) HasMarkers() bool {
 // SetMarkers gets a reference to the given []AeMarkerRow and assigns it to the Markers field.
 func (o *AeLiveSnapshot) SetMarkers(v []AeMarkerRow) {
 	o.Markers = v
+}
+
+// GetMasks returns the Masks field value if set, zero value otherwise.
+func (o *AeLiveSnapshot) GetMasks() []AeMaskRow {
+	if o == nil || IsNil(o.Masks) {
+		var ret []AeMaskRow
+		return ret
+	}
+	return o.Masks
+}
+
+// GetMasksOk returns a tuple with the Masks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLiveSnapshot) GetMasksOk() ([]AeMaskRow, bool) {
+	if o == nil || IsNil(o.Masks) {
+		return nil, false
+	}
+	return o.Masks, true
+}
+
+// HasMasks returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasMasks() bool {
+	if o != nil && !IsNil(o.Masks) {
+		return true
+	}
+
+	return false
+}
+
+// SetMasks gets a reference to the given []AeMaskRow and assigns it to the Masks field.
+func (o *AeLiveSnapshot) SetMasks(v []AeMaskRow) {
+	o.Masks = v
+}
+
+// GetMattes returns the Mattes field value if set, zero value otherwise.
+func (o *AeLiveSnapshot) GetMattes() []AeMatteRow {
+	if o == nil || IsNil(o.Mattes) {
+		var ret []AeMatteRow
+		return ret
+	}
+	return o.Mattes
+}
+
+// GetMattesOk returns a tuple with the Mattes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLiveSnapshot) GetMattesOk() ([]AeMatteRow, bool) {
+	if o == nil || IsNil(o.Mattes) {
+		return nil, false
+	}
+	return o.Mattes, true
+}
+
+// HasMattes returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasMattes() bool {
+	if o != nil && !IsNil(o.Mattes) {
+		return true
+	}
+
+	return false
+}
+
+// SetMattes gets a reference to the given []AeMatteRow and assigns it to the Mattes field.
+func (o *AeLiveSnapshot) SetMattes(v []AeMatteRow) {
+	o.Mattes = v
+}
+
+// GetSchemaVersion returns the SchemaVersion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLiveSnapshot) GetSchemaVersion() int32 {
+	if o == nil || IsNil(o.SchemaVersion.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.SchemaVersion.Get()
+}
+
+// GetSchemaVersionOk returns a tuple with the SchemaVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLiveSnapshot) GetSchemaVersionOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SchemaVersion.Get(), o.SchemaVersion.IsSet()
+}
+
+// HasSchemaVersion returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasSchemaVersion() bool {
+	if o != nil && o.SchemaVersion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSchemaVersion gets a reference to the given NullableInt32 and assigns it to the SchemaVersion field.
+func (o *AeLiveSnapshot) SetSchemaVersion(v int32) {
+	o.SchemaVersion.Set(&v)
+}
+
+// SetSchemaVersionNil sets the value for SchemaVersion to be an explicit nil
+func (o *AeLiveSnapshot) SetSchemaVersionNil() {
+	o.SchemaVersion.Set(nil)
+}
+
+// UnsetSchemaVersion ensures that no value is present for SchemaVersion, not even an explicit nil
+func (o *AeLiveSnapshot) UnsetSchemaVersion() {
+	o.SchemaVersion.Unset()
 }
 
 // GetShape returns the Shape field value if set, zero value otherwise.
@@ -278,6 +501,178 @@ func (o *AeLiveSnapshot) SetSolid(v []AeSolidRow) {
 	o.Solid = v
 }
 
+// GetSourceChecksum returns the SourceChecksum field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLiveSnapshot) GetSourceChecksum() string {
+	if o == nil || IsNil(o.SourceChecksum.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SourceChecksum.Get()
+}
+
+// GetSourceChecksumOk returns a tuple with the SourceChecksum field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLiveSnapshot) GetSourceChecksumOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SourceChecksum.Get(), o.SourceChecksum.IsSet()
+}
+
+// HasSourceChecksum returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasSourceChecksum() bool {
+	if o != nil && o.SourceChecksum.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceChecksum gets a reference to the given NullableString and assigns it to the SourceChecksum field.
+func (o *AeLiveSnapshot) SetSourceChecksum(v string) {
+	o.SourceChecksum.Set(&v)
+}
+
+// SetSourceChecksumNil sets the value for SourceChecksum to be an explicit nil
+func (o *AeLiveSnapshot) SetSourceChecksumNil() {
+	o.SourceChecksum.Set(nil)
+}
+
+// UnsetSourceChecksum ensures that no value is present for SourceChecksum, not even an explicit nil
+func (o *AeLiveSnapshot) UnsetSourceChecksum() {
+	o.SourceChecksum.Unset()
+}
+
+// GetSourceFile returns the SourceFile field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLiveSnapshot) GetSourceFile() string {
+	if o == nil || IsNil(o.SourceFile.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SourceFile.Get()
+}
+
+// GetSourceFileOk returns a tuple with the SourceFile field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLiveSnapshot) GetSourceFileOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SourceFile.Get(), o.SourceFile.IsSet()
+}
+
+// HasSourceFile returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasSourceFile() bool {
+	if o != nil && o.SourceFile.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceFile gets a reference to the given NullableString and assigns it to the SourceFile field.
+func (o *AeLiveSnapshot) SetSourceFile(v string) {
+	o.SourceFile.Set(&v)
+}
+
+// SetSourceFileNil sets the value for SourceFile to be an explicit nil
+func (o *AeLiveSnapshot) SetSourceFileNil() {
+	o.SourceFile.Set(nil)
+}
+
+// UnsetSourceFile ensures that no value is present for SourceFile, not even an explicit nil
+func (o *AeLiveSnapshot) UnsetSourceFile() {
+	o.SourceFile.Unset()
+}
+
+// GetSourceMtimeMs returns the SourceMtimeMs field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLiveSnapshot) GetSourceMtimeMs() float64 {
+	if o == nil || IsNil(o.SourceMtimeMs.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.SourceMtimeMs.Get()
+}
+
+// GetSourceMtimeMsOk returns a tuple with the SourceMtimeMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLiveSnapshot) GetSourceMtimeMsOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SourceMtimeMs.Get(), o.SourceMtimeMs.IsSet()
+}
+
+// HasSourceMtimeMs returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasSourceMtimeMs() bool {
+	if o != nil && o.SourceMtimeMs.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceMtimeMs gets a reference to the given NullableFloat64 and assigns it to the SourceMtimeMs field.
+func (o *AeLiveSnapshot) SetSourceMtimeMs(v float64) {
+	o.SourceMtimeMs.Set(&v)
+}
+
+// SetSourceMtimeMsNil sets the value for SourceMtimeMs to be an explicit nil
+func (o *AeLiveSnapshot) SetSourceMtimeMsNil() {
+	o.SourceMtimeMs.Set(nil)
+}
+
+// UnsetSourceMtimeMs ensures that no value is present for SourceMtimeMs, not even an explicit nil
+func (o *AeLiveSnapshot) UnsetSourceMtimeMs() {
+	o.SourceMtimeMs.Unset()
+}
+
+// GetSourceVersion returns the SourceVersion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLiveSnapshot) GetSourceVersion() string {
+	if o == nil || IsNil(o.SourceVersion.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SourceVersion.Get()
+}
+
+// GetSourceVersionOk returns a tuple with the SourceVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLiveSnapshot) GetSourceVersionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SourceVersion.Get(), o.SourceVersion.IsSet()
+}
+
+// HasSourceVersion returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasSourceVersion() bool {
+	if o != nil && o.SourceVersion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceVersion gets a reference to the given NullableString and assigns it to the SourceVersion field.
+func (o *AeLiveSnapshot) SetSourceVersion(v string) {
+	o.SourceVersion.Set(&v)
+}
+
+// SetSourceVersionNil sets the value for SourceVersion to be an explicit nil
+func (o *AeLiveSnapshot) SetSourceVersionNil() {
+	o.SourceVersion.Set(nil)
+}
+
+// UnsetSourceVersion ensures that no value is present for SourceVersion, not even an explicit nil
+func (o *AeLiveSnapshot) UnsetSourceVersion() {
+	o.SourceVersion.Unset()
+}
+
 // GetText returns the Text field value if set, zero value otherwise.
 func (o *AeLiveSnapshot) GetText() []AeTextRow {
 	if o == nil || IsNil(o.Text) {
@@ -320,11 +715,17 @@ func (o AeLiveSnapshot) MarshalJSON() ([]byte, error) {
 
 func (o AeLiveSnapshot) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Cameras) {
+		toSerialize["cameras"] = o.Cameras
+	}
 	if !IsNil(o.Compositions) {
 		toSerialize["compositions"] = o.Compositions
 	}
 	if !IsNil(o.Effects) {
 		toSerialize["effects"] = o.Effects
+	}
+	if !IsNil(o.Expressions) {
+		toSerialize["expressions"] = o.Expressions
 	}
 	if !IsNil(o.Keyframes) {
 		toSerialize["keyframes"] = o.Keyframes
@@ -332,14 +733,38 @@ func (o AeLiveSnapshot) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Layers) {
 		toSerialize["layers"] = o.Layers
 	}
+	if !IsNil(o.Lights) {
+		toSerialize["lights"] = o.Lights
+	}
 	if !IsNil(o.Markers) {
 		toSerialize["markers"] = o.Markers
+	}
+	if !IsNil(o.Masks) {
+		toSerialize["masks"] = o.Masks
+	}
+	if !IsNil(o.Mattes) {
+		toSerialize["mattes"] = o.Mattes
+	}
+	if o.SchemaVersion.IsSet() {
+		toSerialize["schemaVersion"] = o.SchemaVersion.Get()
 	}
 	if !IsNil(o.Shape) {
 		toSerialize["shape"] = o.Shape
 	}
 	if !IsNil(o.Solid) {
 		toSerialize["solid"] = o.Solid
+	}
+	if o.SourceChecksum.IsSet() {
+		toSerialize["sourceChecksum"] = o.SourceChecksum.Get()
+	}
+	if o.SourceFile.IsSet() {
+		toSerialize["sourceFile"] = o.SourceFile.Get()
+	}
+	if o.SourceMtimeMs.IsSet() {
+		toSerialize["sourceMtimeMs"] = o.SourceMtimeMs.Get()
+	}
+	if o.SourceVersion.IsSet() {
+		toSerialize["sourceVersion"] = o.SourceVersion.Get()
 	}
 	if !IsNil(o.Text) {
 		toSerialize["text"] = o.Text

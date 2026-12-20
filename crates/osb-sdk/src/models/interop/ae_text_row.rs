@@ -17,6 +17,12 @@ pub struct AeTextRow {
     /// The all_caps field of AeTextRow.
     #[serde(rename = "all_caps", skip_serializing_if = "Option::is_none")]
     pub all_caps: Option<bool>,
+    /// The apply_fill field of AeTextRow.
+    #[serde(rename = "apply_fill", skip_serializing_if = "Option::is_none")]
+    pub apply_fill: Option<bool>,
+    /// The apply_stroke field of AeTextRow.
+    #[serde(rename = "apply_stroke", skip_serializing_if = "Option::is_none")]
+    pub apply_stroke: Option<bool>,
     /// The baseline_locs field of AeTextRow.
     #[serde(
         rename = "baseline_locs",
@@ -33,6 +39,14 @@ pub struct AeTextRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub baseline_shift: Option<Option<f64>>,
+    /// The box_json field of AeTextRow.
+    #[serde(
+        rename = "box_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub box_json: Option<Option<String>>,
     /// The color field of AeTextRow.
     #[serde(
         rename = "color",
@@ -41,6 +55,12 @@ pub struct AeTextRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub color: Option<Option<String>>,
+    /// The faux_bold field of AeTextRow.
+    #[serde(rename = "faux_bold", skip_serializing_if = "Option::is_none")]
+    pub faux_bold: Option<bool>,
+    /// The faux_italic field of AeTextRow.
+    #[serde(rename = "faux_italic", skip_serializing_if = "Option::is_none")]
+    pub faux_italic: Option<bool>,
     /// The font_family field of AeTextRow.
     #[serde(
         rename = "font_family",
@@ -49,6 +69,14 @@ pub struct AeTextRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub font_family: Option<Option<String>>,
+    /// The font_index field of AeTextRow.
+    #[serde(
+        rename = "font_index",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub font_index: Option<Option<i32>>,
     /// The font_location field of AeTextRow.
     #[serde(
         rename = "font_location",
@@ -81,6 +109,14 @@ pub struct AeTextRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub font_style: Option<Option<String>>,
+    /// The fonts_json field of AeTextRow.
+    #[serde(
+        rename = "fonts_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fonts_json: Option<Option<String>>,
     /// The has_color_fill field of AeTextRow.
     #[serde(rename = "has_color_fill", skip_serializing_if = "Option::is_none")]
     pub has_color_fill: Option<bool>,
@@ -93,6 +129,22 @@ pub struct AeTextRow {
     /// The input field of AeTextRow.
     #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
     pub input: Option<String>,
+    /// The justification field of AeTextRow.
+    #[serde(
+        rename = "justification",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub justification: Option<Option<String>>,
+    /// The kerning_json field of AeTextRow.
+    #[serde(
+        rename = "kerning_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub kerning_json: Option<Option<String>>,
     /// The layer_id field of AeTextRow.
     #[serde(rename = "layer_id", skip_serializing_if = "Option::is_none")]
     pub layer_id: Option<i32>,
@@ -104,6 +156,22 @@ pub struct AeTextRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub line_height: Option<Option<f64>>,
+    /// The line_orientation field of AeTextRow.
+    #[serde(
+        rename = "line_orientation",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub line_orientation: Option<Option<String>>,
+    /// The paragraph_runs_json field of AeTextRow.
+    #[serde(
+        rename = "paragraph_runs_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub paragraph_runs_json: Option<Option<String>>,
     /// The scale_x field of AeTextRow.
     #[serde(
         rename = "scale_x",
@@ -128,6 +196,9 @@ pub struct AeTextRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub stroke_color: Option<Option<String>>,
+    /// The stroke_over_fill field of AeTextRow.
+    #[serde(rename = "stroke_over_fill", skip_serializing_if = "Option::is_none")]
+    pub stroke_over_fill: Option<bool>,
     /// The stroke_thickness field of AeTextRow.
     #[serde(
         rename = "stroke_thickness",
@@ -136,6 +207,22 @@ pub struct AeTextRow {
         skip_serializing_if = "Option::is_none"
     )]
     pub stroke_thickness: Option<Option<f64>>,
+    /// The style_runs_json field of AeTextRow.
+    #[serde(
+        rename = "style_runs_json",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub style_runs_json: Option<Option<String>>,
+    /// The text_composer field of AeTextRow.
+    #[serde(
+        rename = "text_composer",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub text_composer: Option<Option<String>>,
     /// The tracking field of AeTextRow.
     #[serde(
         rename = "tracking",
@@ -159,24 +246,38 @@ impl AeTextRow {
     pub fn new() -> AeTextRow {
         AeTextRow {
             all_caps: None,
+            apply_fill: None,
+            apply_stroke: None,
             baseline_locs: None,
             baseline_shift: None,
+            box_json: None,
             color: None,
+            faux_bold: None,
+            faux_italic: None,
             font_family: None,
+            font_index: None,
             font_location: None,
             font_name: None,
             font_size: None,
             font_style: None,
+            fonts_json: None,
             has_color_fill: None,
             has_stroke: None,
             horizontal: None,
             input: None,
+            justification: None,
+            kerning_json: None,
             layer_id: None,
             line_height: None,
+            line_orientation: None,
+            paragraph_runs_json: None,
             scale_x: None,
             scale_y: None,
             stroke_color: None,
+            stroke_over_fill: None,
             stroke_thickness: None,
+            style_runs_json: None,
+            text_composer: None,
             tracking: None,
             tsume: None,
         }

@@ -13,12 +13,72 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { AeCurves } from './AeCurves';
+import {
+    AeCurvesFromJSON,
+    AeCurvesFromJSONTyped,
+    AeCurvesToJSON,
+    AeCurvesToJSONTyped,
+} from './AeCurves';
+import type { AeHueSaturation } from './AeHueSaturation';
+import {
+    AeHueSaturationFromJSON,
+    AeHueSaturationFromJSONTyped,
+    AeHueSaturationToJSON,
+    AeHueSaturationToJSONTyped,
+} from './AeHueSaturation';
+import type { AeLevels } from './AeLevels';
+import {
+    AeLevelsFromJSON,
+    AeLevelsFromJSONTyped,
+    AeLevelsToJSON,
+    AeLevelsToJSONTyped,
+} from './AeLevels';
+import type { AeMeshWarp } from './AeMeshWarp';
+import {
+    AeMeshWarpFromJSON,
+    AeMeshWarpFromJSONTyped,
+    AeMeshWarpToJSON,
+    AeMeshWarpToJSONTyped,
+} from './AeMeshWarp';
+import type { AeExpression } from './AeExpression';
+import {
+    AeExpressionFromJSON,
+    AeExpressionFromJSONTyped,
+    AeExpressionToJSON,
+    AeExpressionToJSONTyped,
+} from './AeExpression';
+
 /**
  * A supported After Effects effect on a layer.
  * @export
  * @interface AeEffect
  */
 export interface AeEffect {
+    /**
+     * The effect's arbitrary data as JSON.
+     */
+    arbitrary?: object | null;
+    /**
+     * The effect category.
+     */
+    category?: string | null;
+    /**
+     * Decoded Curves arbitrary data, when present.
+     */
+    curves?: AeCurves | null;
+    /**
+     * The parameter default values.
+     */
+    defaults?: object | null;
+    /**
+     * Where the parameter definitions come from (`instance`, `project`, `otherInstance`, `missing`).
+     */
+    definitionSource?: string | null;
+    /**
+     * The effect display name.
+     */
+    displayName?: string | null;
     /**
      * The 1-based effect index in the effect stack.
      */
@@ -28,9 +88,37 @@ export interface AeEffect {
      */
     effectType?: string;
     /**
+     * Whether the effect is enabled.
+     */
+    enabled?: boolean;
+    /**
+     * Expressions on this effect's parameters.
+     */
+    expressions?: Array<AeExpression>;
+    /**
+     * Decoded Hue/Saturation arbitrary data, when present.
+     */
+    hueSaturation?: AeHueSaturation | null;
+    /**
+     * The effect row id from a live extraction.
+     */
+    id?: number | null;
+    /**
+     * Decoded Levels arbitrary data, when present.
+     */
+    levels?: AeLevels | null;
+    /**
      * The After Effects match name (e.g. `ADBE Fill`).
      */
     matchName?: string;
+    /**
+     * Decoded Mesh Warp arbitrary data, when present.
+     */
+    meshWarp?: AeMeshWarp | null;
+    /**
+     * The parameter definitions (name, kind, options, range, default).
+     */
+    paramDefinitions?: object | null;
     /**
      * The effect parameters, including color keyframes for `fill`.
      */
@@ -60,9 +148,22 @@ export function AeEffectFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     }
     return {
         
+        'arbitrary': json['arbitrary'] === undefined ? undefined : json['arbitrary'] === null ? null : json['arbitrary'],
+        'category': json['category'] === undefined ? undefined : json['category'] === null ? null : json['category'],
+        'curves': json['curves'] === undefined ? undefined : json['curves'] === null ? null : AeCurvesFromJSON(json['curves']),
+        'defaults': json['defaults'] === undefined ? undefined : json['defaults'] === null ? null : json['defaults'],
+        'definitionSource': json['definitionSource'] === undefined ? undefined : json['definitionSource'] === null ? null : json['definitionSource'],
+        'displayName': json['displayName'] === undefined ? undefined : json['displayName'] === null ? null : json['displayName'],
         'effectIndex': json['effectIndex'] == null ? undefined : json['effectIndex'],
         'effectType': json['effectType'] == null ? undefined : json['effectType'],
+        'enabled': json['enabled'] == null ? undefined : json['enabled'],
+        'expressions': json['expressions'] == null ? undefined : ((json['expressions'] as Array<any>).map(AeExpressionFromJSON)),
+        'hueSaturation': json['hueSaturation'] === undefined ? undefined : json['hueSaturation'] === null ? null : AeHueSaturationFromJSON(json['hueSaturation']),
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'levels': json['levels'] === undefined ? undefined : json['levels'] === null ? null : AeLevelsFromJSON(json['levels']),
         'matchName': json['matchName'] == null ? undefined : json['matchName'],
+        'meshWarp': json['meshWarp'] === undefined ? undefined : json['meshWarp'] === null ? null : AeMeshWarpFromJSON(json['meshWarp']),
+        'paramDefinitions': json['paramDefinitions'] === undefined ? undefined : json['paramDefinitions'] === null ? null : json['paramDefinitions'],
         'params': json['params'] === undefined ? undefined : json['params'] === null ? null : json['params'],
     };
 }
@@ -84,9 +185,22 @@ export function AeEffectToJSONTyped(value?: AeEffect | null, ignoreDiscriminator
 
     return {
         
+        'arbitrary': value['arbitrary'],
+        'category': value['category'],
+        'curves': AeCurvesToJSON(value['curves']),
+        'defaults': value['defaults'],
+        'definitionSource': value['definitionSource'],
+        'displayName': value['displayName'],
         'effectIndex': value['effectIndex'],
         'effectType': value['effectType'],
+        'enabled': value['enabled'],
+        'expressions': value['expressions'] == null ? undefined : ((value['expressions'] as Array<any>).map(AeExpressionToJSON)),
+        'hueSaturation': AeHueSaturationToJSON(value['hueSaturation']),
+        'id': value['id'],
+        'levels': AeLevelsToJSON(value['levels']),
         'matchName': value['matchName'],
+        'meshWarp': AeMeshWarpToJSON(value['meshWarp']),
+        'paramDefinitions': value['paramDefinitions'],
         'params': value['params'],
     };
 }

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { AeLiveEnrichment } from '../../interop/AeLiveEnrichment';
+import {
+    AeLiveEnrichmentFromJSON,
+    AeLiveEnrichmentFromJSONTyped,
+    AeLiveEnrichmentToJSON,
+    AeLiveEnrichmentToJSONTyped,
+} from '../../interop/AeLiveEnrichment';
 import type { AeParseOptions } from '../../interop/AeParseOptions';
 import {
     AeParseOptionsFromJSON,
@@ -34,6 +41,11 @@ import {
  * @interface AeParseLiveRequest
  */
 export interface AeParseLiveRequest {
+    /**
+     * An optional static `.aep`/`.aepx` project used to fill missing structural
+     * metadata and act as a differential oracle; live values and timing win.
+     */
+    enrichment?: AeLiveEnrichment | null;
     /**
      * How keyframes are parsed (custom easing intensity, ...).
      */
@@ -68,6 +80,7 @@ export function AeParseLiveRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
+        'enrichment': json['enrichment'] === undefined ? undefined : json['enrichment'] === null ? null : AeLiveEnrichmentFromJSON(json['enrichment']),
         'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeParseOptionsFromJSON(json['options']),
         'snapshot': AeLiveSnapshotFromJSON(json['snapshot']),
     };
@@ -90,6 +103,7 @@ export function AeParseLiveRequestToJSONTyped(value?: AeParseLiveRequest | null,
 
     return {
         
+        'enrichment': AeLiveEnrichmentToJSON(value['enrichment']),
         'options': AeParseOptionsToJSON(value['options']),
         'snapshot': AeLiveSnapshotToJSON(value['snapshot']),
     };

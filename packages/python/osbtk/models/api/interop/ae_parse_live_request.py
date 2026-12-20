@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from osbtk.models.interop.ae_live_enrichment import AeLiveEnrichment
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
 from osbtk.models.interop.ae_parse_options import AeParseOptions
 from typing import Optional, Set
@@ -32,9 +33,10 @@ class AeParseLiveRequest(BaseModel):
     """
     `AfterEffects.parseLive`: the live-extraction rows of a project database.
     """ # noqa: E501
+    enrichment: Optional[AeLiveEnrichment] = Field(default=None, description="An optional static `.aep`/`.aepx` project used to fill missing structural metadata and act as a differential oracle; live values and timing win.")
     options: Optional[AeParseOptions] = Field(default=None, description="How keyframes are parsed (custom easing intensity, ...).")
     snapshot: AeLiveSnapshot = Field(description="The rows (from `Project.snapshotAe` or a live extraction).")
-    __properties: ClassVar[List[str]] = ["options", "snapshot"]
+    __properties: ClassVar[List[str]] = ["enrichment", "options", "snapshot"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,12 +87,20 @@ class AeParseLiveRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of enrichment
+        if self.enrichment:
+            _dict['enrichment'] = self.enrichment.to_dict()
         # override the default output from pydantic by calling `to_dict()` of options
         if self.options:
             _dict['options'] = self.options.to_dict()
         # override the default output from pydantic by calling `to_dict()` of snapshot
         if self.snapshot:
             _dict['snapshot'] = self.snapshot.to_dict()
+        # set to None if enrichment (nullable) is None
+        # and model_fields_set contains the field
+        if self.enrichment is None and "enrichment" in self.model_fields_set:
+            _dict['enrichment'] = None
+
         # set to None if options (nullable) is None
         # and model_fields_set contains the field
         if self.options is None and "options" in self.model_fields_set:
@@ -108,6 +118,7 @@ class AeParseLiveRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "enrichment": AeLiveEnrichment.from_dict(obj["enrichment"]) if obj.get("enrichment") is not None else None,
             "options": AeParseOptions.from_dict(obj["options"]) if obj.get("options") is not None else None,
             "snapshot": AeLiveSnapshot.from_dict(obj["snapshot"]) if obj.get("snapshot") is not None else None
         })

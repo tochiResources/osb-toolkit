@@ -17,9 +17,14 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from osbtk.models.interop.ae_curves import AeCurves
+from osbtk.models.interop.ae_expression import AeExpression
+from osbtk.models.interop.ae_hue_saturation import AeHueSaturation
+from osbtk.models.interop.ae_levels import AeLevels
+from osbtk.models.interop.ae_mesh_warp import AeMeshWarp
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,11 +33,24 @@ class AeEffect(BaseModel):
     """
     A supported After Effects effect on a layer.
     """ # noqa: E501
+    arbitrary: Optional[Dict[str, Any]] = Field(default=None, description="The effect's arbitrary data as JSON.")
+    category: Optional[StrictStr] = Field(default=None, description="The effect category.")
+    curves: Optional[AeCurves] = Field(default=None, description="Decoded Curves arbitrary data, when present.")
+    defaults: Optional[Dict[str, Any]] = Field(default=None, description="The parameter default values.")
+    definition_source: Optional[StrictStr] = Field(default=None, description="Where the parameter definitions come from (`instance`, `project`, `otherInstance`, `missing`).", alias="definitionSource")
+    display_name: Optional[StrictStr] = Field(default=None, description="The effect display name.", alias="displayName")
     effect_index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The 1-based effect index in the effect stack.", alias="effectIndex")
     effect_type: Optional[StrictStr] = Field(default='', description="The effect family (`fill`, `audioSpectrum`, `audioWaveform`, ...).", alias="effectType")
+    enabled: Optional[StrictBool] = Field(default=False, description="Whether the effect is enabled.")
+    expressions: Optional[List[AeExpression]] = Field(default=None, description="Expressions on this effect's parameters.")
+    hue_saturation: Optional[AeHueSaturation] = Field(default=None, description="Decoded Hue/Saturation arbitrary data, when present.", alias="hueSaturation")
+    id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The effect row id from a live extraction.")
+    levels: Optional[AeLevels] = Field(default=None, description="Decoded Levels arbitrary data, when present.")
     match_name: Optional[StrictStr] = Field(default='', description="The After Effects match name (e.g. `ADBE Fill`).", alias="matchName")
+    mesh_warp: Optional[AeMeshWarp] = Field(default=None, description="Decoded Mesh Warp arbitrary data, when present.", alias="meshWarp")
+    param_definitions: Optional[Dict[str, Any]] = Field(default=None, description="The parameter definitions (name, kind, options, range, default).", alias="paramDefinitions")
     params: Optional[Dict[str, Any]] = Field(default=None, description="The effect parameters, including color keyframes for `fill`.")
-    __properties: ClassVar[List[str]] = ["effectIndex", "effectType", "matchName", "params"]
+    __properties: ClassVar[List[str]] = ["arbitrary", "category", "curves", "defaults", "definitionSource", "displayName", "effectIndex", "effectType", "enabled", "expressions", "hueSaturation", "id", "levels", "matchName", "meshWarp", "paramDefinitions", "params"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,6 +91,79 @@ class AeEffect(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of curves
+        if self.curves:
+            _dict['curves'] = self.curves.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in expressions (list)
+        _items = []
+        if self.expressions:
+            for _item_expressions in self.expressions:
+                _items.append(_item_expressions.to_dict() if _item_expressions is not None else None)
+            _dict['expressions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of hue_saturation
+        if self.hue_saturation:
+            _dict['hueSaturation'] = self.hue_saturation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of levels
+        if self.levels:
+            _dict['levels'] = self.levels.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of mesh_warp
+        if self.mesh_warp:
+            _dict['meshWarp'] = self.mesh_warp.to_dict()
+        # set to None if arbitrary (nullable) is None
+        # and model_fields_set contains the field
+        if self.arbitrary is None and "arbitrary" in self.model_fields_set:
+            _dict['arbitrary'] = None
+
+        # set to None if category (nullable) is None
+        # and model_fields_set contains the field
+        if self.category is None and "category" in self.model_fields_set:
+            _dict['category'] = None
+
+        # set to None if curves (nullable) is None
+        # and model_fields_set contains the field
+        if self.curves is None and "curves" in self.model_fields_set:
+            _dict['curves'] = None
+
+        # set to None if defaults (nullable) is None
+        # and model_fields_set contains the field
+        if self.defaults is None and "defaults" in self.model_fields_set:
+            _dict['defaults'] = None
+
+        # set to None if definition_source (nullable) is None
+        # and model_fields_set contains the field
+        if self.definition_source is None and "definition_source" in self.model_fields_set:
+            _dict['definitionSource'] = None
+
+        # set to None if display_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.display_name is None and "display_name" in self.model_fields_set:
+            _dict['displayName'] = None
+
+        # set to None if hue_saturation (nullable) is None
+        # and model_fields_set contains the field
+        if self.hue_saturation is None and "hue_saturation" in self.model_fields_set:
+            _dict['hueSaturation'] = None
+
+        # set to None if id (nullable) is None
+        # and model_fields_set contains the field
+        if self.id is None and "id" in self.model_fields_set:
+            _dict['id'] = None
+
+        # set to None if levels (nullable) is None
+        # and model_fields_set contains the field
+        if self.levels is None and "levels" in self.model_fields_set:
+            _dict['levels'] = None
+
+        # set to None if mesh_warp (nullable) is None
+        # and model_fields_set contains the field
+        if self.mesh_warp is None and "mesh_warp" in self.model_fields_set:
+            _dict['meshWarp'] = None
+
+        # set to None if param_definitions (nullable) is None
+        # and model_fields_set contains the field
+        if self.param_definitions is None and "param_definitions" in self.model_fields_set:
+            _dict['paramDefinitions'] = None
+
         # set to None if params (nullable) is None
         # and model_fields_set contains the field
         if self.params is None and "params" in self.model_fields_set:
@@ -90,9 +181,22 @@ class AeEffect(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "arbitrary": obj.get("arbitrary"),
+            "category": obj.get("category"),
+            "curves": AeCurves.from_dict(obj["curves"]) if obj.get("curves") is not None else None,
+            "defaults": obj.get("defaults"),
+            "definitionSource": obj.get("definitionSource"),
+            "displayName": obj.get("displayName"),
             "effectIndex": obj.get("effectIndex") if obj.get("effectIndex") is not None else 0,
             "effectType": obj.get("effectType") if obj.get("effectType") is not None else '',
+            "enabled": obj.get("enabled") if obj.get("enabled") is not None else False,
+            "expressions": [AeExpression.from_dict(_item) for _item in obj["expressions"]] if obj.get("expressions") is not None else None,
+            "hueSaturation": AeHueSaturation.from_dict(obj["hueSaturation"]) if obj.get("hueSaturation") is not None else None,
+            "id": obj.get("id"),
+            "levels": AeLevels.from_dict(obj["levels"]) if obj.get("levels") is not None else None,
             "matchName": obj.get("matchName") if obj.get("matchName") is not None else '',
+            "meshWarp": AeMeshWarp.from_dict(obj["meshWarp"]) if obj.get("meshWarp") is not None else None,
+            "paramDefinitions": obj.get("paramDefinitions"),
             "params": obj.get("params")
         })
         return _obj

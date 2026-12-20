@@ -60,6 +60,16 @@ public class AeLayerRow {
   @javax.annotation.Nullable
   private Boolean additive = false;
 
+  public static final String SERIALIZED_NAME_ADJUSTMENT_LAYER = "adjustment_layer";
+  @SerializedName(SERIALIZED_NAME_ADJUSTMENT_LAYER)
+  @javax.annotation.Nullable
+  private Boolean adjustmentLayer = false;
+
+  public static final String SERIALIZED_NAME_AE_LAYER_ID = "ae_layer_id";
+  @SerializedName(SERIALIZED_NAME_AE_LAYER_ID)
+  @javax.annotation.Nullable
+  private Long aeLayerId;
+
   public static final String SERIALIZED_NAME_AUDIO_ENABLED = "audio_enabled";
   @SerializedName(SERIALIZED_NAME_AUDIO_ENABLED)
   @javax.annotation.Nullable
@@ -79,6 +89,11 @@ public class AeLayerRow {
   @SerializedName(SERIALIZED_NAME_AUTO_GEN)
   @javax.annotation.Nullable
   private Boolean autoGen = false;
+
+  public static final String SERIALIZED_NAME_COLLAPSE_TRANSFORMATIONS = "collapse_transformations";
+  @SerializedName(SERIALIZED_NAME_COLLAPSE_TRANSFORMATIONS)
+  @javax.annotation.Nullable
+  private Boolean collapseTransformations = false;
 
   public static final String SERIALIZED_NAME_COMMENT = "comment";
   @SerializedName(SERIALIZED_NAME_COMMENT)
@@ -100,15 +115,30 @@ public class AeLayerRow {
   @javax.annotation.Nullable
   private Double durationMs = 0d;
 
+  public static final String SERIALIZED_NAME_EFFECTS_ENABLED = "effects_enabled";
+  @SerializedName(SERIALIZED_NAME_EFFECTS_ENABLED)
+  @javax.annotation.Nullable
+  private Boolean effectsEnabled = true;
+
   public static final String SERIALIZED_NAME_END_MS = "end_ms";
   @SerializedName(SERIALIZED_NAME_END_MS)
   @javax.annotation.Nullable
   private Double endMs = 0d;
 
+  public static final String SERIALIZED_NAME_FRAME_BLENDING = "frame_blending";
+  @SerializedName(SERIALIZED_NAME_FRAME_BLENDING)
+  @javax.annotation.Nullable
+  private String frameBlending;
+
   public static final String SERIALIZED_NAME_FRAME_RATE = "frame_rate";
   @SerializedName(SERIALIZED_NAME_FRAME_RATE)
   @javax.annotation.Nullable
   private Double frameRate;
+
+  public static final String SERIALIZED_NAME_GUIDE_LAYER = "guide_layer";
+  @SerializedName(SERIALIZED_NAME_GUIDE_LAYER)
+  @javax.annotation.Nullable
+  private Boolean guideLayer = false;
 
   public static final String SERIALIZED_NAME_HAS_KEY_AT_END = "has_key_at_end";
   @SerializedName(SERIALIZED_NAME_HAS_KEY_AT_END)
@@ -124,6 +154,11 @@ public class AeLayerRow {
   @SerializedName(SERIALIZED_NAME_ID)
   @javax.annotation.Nullable
   private Integer id = 0;
+
+  public static final String SERIALIZED_NAME_LABEL = "label";
+  @SerializedName(SERIALIZED_NAME_LABEL)
+  @javax.annotation.Nullable
+  private Integer label;
 
   public static final String SERIALIZED_NAME_LAYER_BITMAP_HEIGHT = "layer_bitmap_height";
   @SerializedName(SERIALIZED_NAME_LAYER_BITMAP_HEIGHT)
@@ -160,6 +195,16 @@ public class AeLayerRow {
   @javax.annotation.Nullable
   private AeLayerType layerType = AeLayerType.IMAGE;
 
+  public static final String SERIALIZED_NAME_LOCKED = "locked";
+  @SerializedName(SERIALIZED_NAME_LOCKED)
+  @javax.annotation.Nullable
+  private Boolean locked = false;
+
+  public static final String SERIALIZED_NAME_MOTION_BLUR = "motion_blur";
+  @SerializedName(SERIALIZED_NAME_MOTION_BLUR)
+  @javax.annotation.Nullable
+  private Boolean motionBlur = false;
+
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nullable
@@ -190,10 +235,40 @@ public class AeLayerRow {
   @javax.annotation.Nullable
   private String path;
 
+  public static final String SERIALIZED_NAME_QUALITY = "quality";
+  @SerializedName(SERIALIZED_NAME_QUALITY)
+  @javax.annotation.Nullable
+  private String quality;
+
+  public static final String SERIALIZED_NAME_SAMPLING = "sampling";
+  @SerializedName(SERIALIZED_NAME_SAMPLING)
+  @javax.annotation.Nullable
+  private String sampling;
+
+  public static final String SERIALIZED_NAME_SHY = "shy";
+  @SerializedName(SERIALIZED_NAME_SHY)
+  @javax.annotation.Nullable
+  private Boolean shy = false;
+
+  public static final String SERIALIZED_NAME_SOLO = "solo";
+  @SerializedName(SERIALIZED_NAME_SOLO)
+  @javax.annotation.Nullable
+  private Boolean solo = false;
+
+  public static final String SERIALIZED_NAME_SOURCE_ITEM_ID = "source_item_id";
+  @SerializedName(SERIALIZED_NAME_SOURCE_ITEM_ID)
+  @javax.annotation.Nullable
+  private Long sourceItemId;
+
   public static final String SERIALIZED_NAME_START_MS = "start_ms";
   @SerializedName(SERIALIZED_NAME_START_MS)
   @javax.annotation.Nullable
   private Double startMs = 0d;
+
+  public static final String SERIALIZED_NAME_STRETCH = "stretch";
+  @SerializedName(SERIALIZED_NAME_STRETCH)
+  @javax.annotation.Nullable
+  private Double stretch;
 
   public static final String SERIALIZED_NAME_THREE_D = "three_d";
   @SerializedName(SERIALIZED_NAME_THREE_D)
@@ -204,6 +279,11 @@ public class AeLayerRow {
   @SerializedName(SERIALIZED_NAME_THREE_D_PER_CHAR)
   @javax.annotation.Nullable
   private Boolean threeDPerChar = false;
+
+  public static final String SERIALIZED_NAME_TIME_REMAP_JSON = "time_remap_json";
+  @SerializedName(SERIALIZED_NAME_TIME_REMAP_JSON)
+  @javax.annotation.Nullable
+  private String timeRemapJson;
 
   public static final String SERIALIZED_NAME_VISIBLE = "visible";
   @SerializedName(SERIALIZED_NAME_VISIBLE)
@@ -234,6 +314,44 @@ public class AeLayerRow {
 
   public void setAdditive(@javax.annotation.Nullable Boolean additive) {
     this.additive = additive;
+  }
+
+
+  public AeLayerRow adjustmentLayer(@javax.annotation.Nullable Boolean adjustmentLayer) {
+    this.adjustmentLayer = adjustmentLayer;
+    return this;
+  }
+
+  /**
+   * Whether this is an adjustment layer.
+   * @return adjustmentLayer
+   */
+  @javax.annotation.Nullable
+  public Boolean getAdjustmentLayer() {
+    return adjustmentLayer;
+  }
+
+  public void setAdjustmentLayer(@javax.annotation.Nullable Boolean adjustmentLayer) {
+    this.adjustmentLayer = adjustmentLayer;
+  }
+
+
+  public AeLayerRow aeLayerId(@javax.annotation.Nullable Long aeLayerId) {
+    this.aeLayerId = aeLayerId;
+    return this;
+  }
+
+  /**
+   * The After Effects layer id (&#x60;Layer.id&#x60;).
+   * @return aeLayerId
+   */
+  @javax.annotation.Nullable
+  public Long getAeLayerId() {
+    return aeLayerId;
+  }
+
+  public void setAeLayerId(@javax.annotation.Nullable Long aeLayerId) {
+    this.aeLayerId = aeLayerId;
   }
 
 
@@ -310,6 +428,25 @@ public class AeLayerRow {
 
   public void setAutoGen(@javax.annotation.Nullable Boolean autoGen) {
     this.autoGen = autoGen;
+  }
+
+
+  public AeLayerRow collapseTransformations(@javax.annotation.Nullable Boolean collapseTransformations) {
+    this.collapseTransformations = collapseTransformations;
+    return this;
+  }
+
+  /**
+   * Whether transformations are collapsed.
+   * @return collapseTransformations
+   */
+  @javax.annotation.Nullable
+  public Boolean getCollapseTransformations() {
+    return collapseTransformations;
+  }
+
+  public void setCollapseTransformations(@javax.annotation.Nullable Boolean collapseTransformations) {
+    this.collapseTransformations = collapseTransformations;
   }
 
 
@@ -390,6 +527,25 @@ public class AeLayerRow {
   }
 
 
+  public AeLayerRow effectsEnabled(@javax.annotation.Nullable Boolean effectsEnabled) {
+    this.effectsEnabled = effectsEnabled;
+    return this;
+  }
+
+  /**
+   * Whether effects are enabled.
+   * @return effectsEnabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getEffectsEnabled() {
+    return effectsEnabled;
+  }
+
+  public void setEffectsEnabled(@javax.annotation.Nullable Boolean effectsEnabled) {
+    this.effectsEnabled = effectsEnabled;
+  }
+
+
   public AeLayerRow endMs(@javax.annotation.Nullable Double endMs) {
     this.endMs = endMs;
     return this;
@@ -409,6 +565,25 @@ public class AeLayerRow {
   }
 
 
+  public AeLayerRow frameBlending(@javax.annotation.Nullable String frameBlending) {
+    this.frameBlending = frameBlending;
+    return this;
+  }
+
+  /**
+   * The frame-blending mode (&#x60;frameMix&#x60;, &#x60;pixelMotion&#x60;).
+   * @return frameBlending
+   */
+  @javax.annotation.Nullable
+  public String getFrameBlending() {
+    return frameBlending;
+  }
+
+  public void setFrameBlending(@javax.annotation.Nullable String frameBlending) {
+    this.frameBlending = frameBlending;
+  }
+
+
   public AeLayerRow frameRate(@javax.annotation.Nullable Double frameRate) {
     this.frameRate = frameRate;
     return this;
@@ -425,6 +600,25 @@ public class AeLayerRow {
 
   public void setFrameRate(@javax.annotation.Nullable Double frameRate) {
     this.frameRate = frameRate;
+  }
+
+
+  public AeLayerRow guideLayer(@javax.annotation.Nullable Boolean guideLayer) {
+    this.guideLayer = guideLayer;
+    return this;
+  }
+
+  /**
+   * Whether this is a guide layer.
+   * @return guideLayer
+   */
+  @javax.annotation.Nullable
+  public Boolean getGuideLayer() {
+    return guideLayer;
+  }
+
+  public void setGuideLayer(@javax.annotation.Nullable Boolean guideLayer) {
+    this.guideLayer = guideLayer;
   }
 
 
@@ -483,6 +677,26 @@ public class AeLayerRow {
 
   public void setId(@javax.annotation.Nullable Integer id) {
     this.id = id;
+  }
+
+
+  public AeLayerRow label(@javax.annotation.Nullable Integer label) {
+    this.label = label;
+    return this;
+  }
+
+  /**
+   * The layer label color index.
+   * minimum: 0
+   * @return label
+   */
+  @javax.annotation.Nullable
+  public Integer getLabel() {
+    return label;
+  }
+
+  public void setLabel(@javax.annotation.Nullable Integer label) {
+    this.label = label;
   }
 
 
@@ -621,6 +835,44 @@ public class AeLayerRow {
   }
 
 
+  public AeLayerRow locked(@javax.annotation.Nullable Boolean locked) {
+    this.locked = locked;
+    return this;
+  }
+
+  /**
+   * Whether the layer is locked.
+   * @return locked
+   */
+  @javax.annotation.Nullable
+  public Boolean getLocked() {
+    return locked;
+  }
+
+  public void setLocked(@javax.annotation.Nullable Boolean locked) {
+    this.locked = locked;
+  }
+
+
+  public AeLayerRow motionBlur(@javax.annotation.Nullable Boolean motionBlur) {
+    this.motionBlur = motionBlur;
+    return this;
+  }
+
+  /**
+   * Whether motion blur is enabled.
+   * @return motionBlur
+   */
+  @javax.annotation.Nullable
+  public Boolean getMotionBlur() {
+    return motionBlur;
+  }
+
+  public void setMotionBlur(@javax.annotation.Nullable Boolean motionBlur) {
+    this.motionBlur = motionBlur;
+  }
+
+
   public AeLayerRow name(@javax.annotation.Nullable String name) {
     this.name = name;
     return this;
@@ -736,6 +988,101 @@ public class AeLayerRow {
   }
 
 
+  public AeLayerRow quality(@javax.annotation.Nullable String quality) {
+    this.quality = quality;
+    return this;
+  }
+
+  /**
+   * The layer quality (&#x60;best&#x60;, &#x60;draft&#x60;, &#x60;wireframe&#x60;).
+   * @return quality
+   */
+  @javax.annotation.Nullable
+  public String getQuality() {
+    return quality;
+  }
+
+  public void setQuality(@javax.annotation.Nullable String quality) {
+    this.quality = quality;
+  }
+
+
+  public AeLayerRow sampling(@javax.annotation.Nullable String sampling) {
+    this.sampling = sampling;
+    return this;
+  }
+
+  /**
+   * The layer sampling (&#x60;bilinear&#x60;, &#x60;bicubic&#x60;).
+   * @return sampling
+   */
+  @javax.annotation.Nullable
+  public String getSampling() {
+    return sampling;
+  }
+
+  public void setSampling(@javax.annotation.Nullable String sampling) {
+    this.sampling = sampling;
+  }
+
+
+  public AeLayerRow shy(@javax.annotation.Nullable Boolean shy) {
+    this.shy = shy;
+    return this;
+  }
+
+  /**
+   * Whether the layer is shy.
+   * @return shy
+   */
+  @javax.annotation.Nullable
+  public Boolean getShy() {
+    return shy;
+  }
+
+  public void setShy(@javax.annotation.Nullable Boolean shy) {
+    this.shy = shy;
+  }
+
+
+  public AeLayerRow solo(@javax.annotation.Nullable Boolean solo) {
+    this.solo = solo;
+    return this;
+  }
+
+  /**
+   * Whether the layer is soloed.
+   * @return solo
+   */
+  @javax.annotation.Nullable
+  public Boolean getSolo() {
+    return solo;
+  }
+
+  public void setSolo(@javax.annotation.Nullable Boolean solo) {
+    this.solo = solo;
+  }
+
+
+  public AeLayerRow sourceItemId(@javax.annotation.Nullable Long sourceItemId) {
+    this.sourceItemId = sourceItemId;
+    return this;
+  }
+
+  /**
+   * The After Effects source item id (&#x60;Layer.source.id&#x60;).
+   * @return sourceItemId
+   */
+  @javax.annotation.Nullable
+  public Long getSourceItemId() {
+    return sourceItemId;
+  }
+
+  public void setSourceItemId(@javax.annotation.Nullable Long sourceItemId) {
+    this.sourceItemId = sourceItemId;
+  }
+
+
   public AeLayerRow startMs(@javax.annotation.Nullable Double startMs) {
     this.startMs = startMs;
     return this;
@@ -752,6 +1099,25 @@ public class AeLayerRow {
 
   public void setStartMs(@javax.annotation.Nullable Double startMs) {
     this.startMs = startMs;
+  }
+
+
+  public AeLayerRow stretch(@javax.annotation.Nullable Double stretch) {
+    this.stretch = stretch;
+    return this;
+  }
+
+  /**
+   * The layer stretch in percent.
+   * @return stretch
+   */
+  @javax.annotation.Nullable
+  public Double getStretch() {
+    return stretch;
+  }
+
+  public void setStretch(@javax.annotation.Nullable Double stretch) {
+    this.stretch = stretch;
   }
 
 
@@ -790,6 +1156,25 @@ public class AeLayerRow {
 
   public void setThreeDPerChar(@javax.annotation.Nullable Boolean threeDPerChar) {
     this.threeDPerChar = threeDPerChar;
+  }
+
+
+  public AeLayerRow timeRemapJson(@javax.annotation.Nullable String timeRemapJson) {
+    this.timeRemapJson = timeRemapJson;
+    return this;
+  }
+
+  /**
+   * The time remap property as JSON.
+   * @return timeRemapJson
+   */
+  @javax.annotation.Nullable
+  public String getTimeRemapJson() {
+    return timeRemapJson;
+  }
+
+  public void setTimeRemapJson(@javax.annotation.Nullable String timeRemapJson) {
+    this.timeRemapJson = timeRemapJson;
   }
 
 
@@ -842,19 +1227,26 @@ public class AeLayerRow {
     }
     AeLayerRow aeLayerRow = (AeLayerRow) o;
     return Objects.equals(this.additive, aeLayerRow.additive) &&
+        Objects.equals(this.adjustmentLayer, aeLayerRow.adjustmentLayer) &&
+        Objects.equals(this.aeLayerId, aeLayerRow.aeLayerId) &&
         Objects.equals(this.audioEnabled, aeLayerRow.audioEnabled) &&
         Objects.equals(this.audioLevelLeft, aeLayerRow.audioLevelLeft) &&
         Objects.equals(this.audioLevelRight, aeLayerRow.audioLevelRight) &&
         Objects.equals(this.autoGen, aeLayerRow.autoGen) &&
+        Objects.equals(this.collapseTransformations, aeLayerRow.collapseTransformations) &&
         Objects.equals(this.comment, aeLayerRow.comment) &&
         Objects.equals(this.compId, aeLayerRow.compId) &&
         Objects.equals(this.dimensionsSeparated, aeLayerRow.dimensionsSeparated) &&
         Objects.equals(this.durationMs, aeLayerRow.durationMs) &&
+        Objects.equals(this.effectsEnabled, aeLayerRow.effectsEnabled) &&
         Objects.equals(this.endMs, aeLayerRow.endMs) &&
+        Objects.equals(this.frameBlending, aeLayerRow.frameBlending) &&
         Objects.equals(this.frameRate, aeLayerRow.frameRate) &&
+        Objects.equals(this.guideLayer, aeLayerRow.guideLayer) &&
         Objects.equals(this.hasKeyAtEnd, aeLayerRow.hasKeyAtEnd) &&
         Objects.equals(this.hasKeyAtStart, aeLayerRow.hasKeyAtStart) &&
         Objects.equals(this.id, aeLayerRow.id) &&
+        Objects.equals(this.label, aeLayerRow.label) &&
         Objects.equals(this.layerBitmapHeight, aeLayerRow.layerBitmapHeight) &&
         Objects.equals(this.layerBitmapWidth, aeLayerRow.layerBitmapWidth) &&
         Objects.equals(this.layerGroup, aeLayerRow.layerGroup) &&
@@ -862,15 +1254,24 @@ public class AeLayerRow {
         Objects.equals(this.layerKind, aeLayerRow.layerKind) &&
         Objects.equals(this.layerName, aeLayerRow.layerName) &&
         Objects.equals(this.layerType, aeLayerRow.layerType) &&
+        Objects.equals(this.locked, aeLayerRow.locked) &&
+        Objects.equals(this.motionBlur, aeLayerRow.motionBlur) &&
         Objects.equals(this.name, aeLayerRow.name) &&
         Objects.equals(this.origin, aeLayerRow.origin) &&
         Objects.equals(this.parentIndex, aeLayerRow.parentIndex) &&
         Objects.equals(this.parentLayerId, aeLayerRow.parentLayerId) &&
         Objects.equals(this.parentName, aeLayerRow.parentName) &&
         Objects.equals(this.path, aeLayerRow.path) &&
+        Objects.equals(this.quality, aeLayerRow.quality) &&
+        Objects.equals(this.sampling, aeLayerRow.sampling) &&
+        Objects.equals(this.shy, aeLayerRow.shy) &&
+        Objects.equals(this.solo, aeLayerRow.solo) &&
+        Objects.equals(this.sourceItemId, aeLayerRow.sourceItemId) &&
         Objects.equals(this.startMs, aeLayerRow.startMs) &&
+        Objects.equals(this.stretch, aeLayerRow.stretch) &&
         Objects.equals(this.threeD, aeLayerRow.threeD) &&
         Objects.equals(this.threeDPerChar, aeLayerRow.threeDPerChar) &&
+        Objects.equals(this.timeRemapJson, aeLayerRow.timeRemapJson) &&
         Objects.equals(this.visible, aeLayerRow.visible) &&
         Objects.equals(this.wasThreeD, aeLayerRow.wasThreeD);
   }
@@ -881,7 +1282,7 @@ public class AeLayerRow {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, audioEnabled, audioLevelLeft, audioLevelRight, autoGen, comment, compId, dimensionsSeparated, durationMs, endMs, frameRate, hasKeyAtEnd, hasKeyAtStart, id, layerBitmapHeight, layerBitmapWidth, layerGroup, layerIndex, layerKind, layerName, layerType, name, origin, parentIndex, parentLayerId, parentName, path, startMs, threeD, threeDPerChar, visible, wasThreeD);
+    return Objects.hash(additive, adjustmentLayer, aeLayerId, audioEnabled, audioLevelLeft, audioLevelRight, autoGen, collapseTransformations, comment, compId, dimensionsSeparated, durationMs, effectsEnabled, endMs, frameBlending, frameRate, guideLayer, hasKeyAtEnd, hasKeyAtStart, id, label, layerBitmapHeight, layerBitmapWidth, layerGroup, layerIndex, layerKind, layerName, layerType, locked, motionBlur, name, origin, parentIndex, parentLayerId, parentName, path, quality, sampling, shy, solo, sourceItemId, startMs, stretch, threeD, threeDPerChar, timeRemapJson, visible, wasThreeD);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -896,19 +1297,26 @@ public class AeLayerRow {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeLayerRow {\n");
     sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
+    sb.append("    adjustmentLayer: ").append(toIndentedString(adjustmentLayer)).append("\n");
+    sb.append("    aeLayerId: ").append(toIndentedString(aeLayerId)).append("\n");
     sb.append("    audioEnabled: ").append(toIndentedString(audioEnabled)).append("\n");
     sb.append("    audioLevelLeft: ").append(toIndentedString(audioLevelLeft)).append("\n");
     sb.append("    audioLevelRight: ").append(toIndentedString(audioLevelRight)).append("\n");
     sb.append("    autoGen: ").append(toIndentedString(autoGen)).append("\n");
+    sb.append("    collapseTransformations: ").append(toIndentedString(collapseTransformations)).append("\n");
     sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
     sb.append("    compId: ").append(toIndentedString(compId)).append("\n");
     sb.append("    dimensionsSeparated: ").append(toIndentedString(dimensionsSeparated)).append("\n");
     sb.append("    durationMs: ").append(toIndentedString(durationMs)).append("\n");
+    sb.append("    effectsEnabled: ").append(toIndentedString(effectsEnabled)).append("\n");
     sb.append("    endMs: ").append(toIndentedString(endMs)).append("\n");
+    sb.append("    frameBlending: ").append(toIndentedString(frameBlending)).append("\n");
     sb.append("    frameRate: ").append(toIndentedString(frameRate)).append("\n");
+    sb.append("    guideLayer: ").append(toIndentedString(guideLayer)).append("\n");
     sb.append("    hasKeyAtEnd: ").append(toIndentedString(hasKeyAtEnd)).append("\n");
     sb.append("    hasKeyAtStart: ").append(toIndentedString(hasKeyAtStart)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    label: ").append(toIndentedString(label)).append("\n");
     sb.append("    layerBitmapHeight: ").append(toIndentedString(layerBitmapHeight)).append("\n");
     sb.append("    layerBitmapWidth: ").append(toIndentedString(layerBitmapWidth)).append("\n");
     sb.append("    layerGroup: ").append(toIndentedString(layerGroup)).append("\n");
@@ -916,15 +1324,24 @@ public class AeLayerRow {
     sb.append("    layerKind: ").append(toIndentedString(layerKind)).append("\n");
     sb.append("    layerName: ").append(toIndentedString(layerName)).append("\n");
     sb.append("    layerType: ").append(toIndentedString(layerType)).append("\n");
+    sb.append("    locked: ").append(toIndentedString(locked)).append("\n");
+    sb.append("    motionBlur: ").append(toIndentedString(motionBlur)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    parentIndex: ").append(toIndentedString(parentIndex)).append("\n");
     sb.append("    parentLayerId: ").append(toIndentedString(parentLayerId)).append("\n");
     sb.append("    parentName: ").append(toIndentedString(parentName)).append("\n");
     sb.append("    path: ").append(toIndentedString(path)).append("\n");
+    sb.append("    quality: ").append(toIndentedString(quality)).append("\n");
+    sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
+    sb.append("    shy: ").append(toIndentedString(shy)).append("\n");
+    sb.append("    solo: ").append(toIndentedString(solo)).append("\n");
+    sb.append("    sourceItemId: ").append(toIndentedString(sourceItemId)).append("\n");
     sb.append("    startMs: ").append(toIndentedString(startMs)).append("\n");
+    sb.append("    stretch: ").append(toIndentedString(stretch)).append("\n");
     sb.append("    threeD: ").append(toIndentedString(threeD)).append("\n");
     sb.append("    threeDPerChar: ").append(toIndentedString(threeDPerChar)).append("\n");
+    sb.append("    timeRemapJson: ").append(toIndentedString(timeRemapJson)).append("\n");
     sb.append("    visible: ").append(toIndentedString(visible)).append("\n");
     sb.append("    wasThreeD: ").append(toIndentedString(wasThreeD)).append("\n");
     sb.append("}");
@@ -945,7 +1362,7 @@ public class AeLayerRow {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "audio_enabled", "audio_level_left", "audio_level_right", "auto_gen", "comment", "comp_id", "dimensions_separated", "duration_ms", "end_ms", "frame_rate", "has_key_at_end", "has_key_at_start", "id", "layer_bitmap_height", "layer_bitmap_width", "layer_group", "layer_index", "layer_kind", "layer_name", "layer_type", "name", "origin", "parent_index", "parent_layer_id", "parent_name", "path", "start_ms", "three_d", "three_d_per_char", "visible", "was_three_d"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "adjustment_layer", "ae_layer_id", "audio_enabled", "audio_level_left", "audio_level_right", "auto_gen", "collapse_transformations", "comment", "comp_id", "dimensions_separated", "duration_ms", "effects_enabled", "end_ms", "frame_blending", "frame_rate", "guide_layer", "has_key_at_end", "has_key_at_start", "id", "label", "layer_bitmap_height", "layer_bitmap_width", "layer_group", "layer_index", "layer_kind", "layer_name", "layer_type", "locked", "motion_blur", "name", "origin", "parent_index", "parent_layer_id", "parent_name", "path", "quality", "sampling", "shy", "solo", "source_item_id", "start_ms", "stretch", "three_d", "three_d_per_char", "time_remap_json", "visible", "was_three_d"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -975,6 +1392,9 @@ public class AeLayerRow {
       if ((jsonObj.get("comment") != null && !jsonObj.get("comment").isJsonNull()) && !jsonObj.get("comment").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `comment` to be a primitive type in the JSON string but got `%s`", jsonObj.get("comment").toString()));
       }
+      if ((jsonObj.get("frame_blending") != null && !jsonObj.get("frame_blending").isJsonNull()) && !jsonObj.get("frame_blending").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `frame_blending` to be a primitive type in the JSON string but got `%s`", jsonObj.get("frame_blending").toString()));
+      }
       if ((jsonObj.get("layer_group") != null && !jsonObj.get("layer_group").isJsonNull()) && !jsonObj.get("layer_group").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `layer_group` to be a primitive type in the JSON string but got `%s`", jsonObj.get("layer_group").toString()));
       }
@@ -1001,6 +1421,15 @@ public class AeLayerRow {
       }
       if ((jsonObj.get("path") != null && !jsonObj.get("path").isJsonNull()) && !jsonObj.get("path").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("path").toString()));
+      }
+      if ((jsonObj.get("quality") != null && !jsonObj.get("quality").isJsonNull()) && !jsonObj.get("quality").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `quality` to be a primitive type in the JSON string but got `%s`", jsonObj.get("quality").toString()));
+      }
+      if ((jsonObj.get("sampling") != null && !jsonObj.get("sampling").isJsonNull()) && !jsonObj.get("sampling").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sampling` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sampling").toString()));
+      }
+      if ((jsonObj.get("time_remap_json") != null && !jsonObj.get("time_remap_json").isJsonNull()) && !jsonObj.get("time_remap_json").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `time_remap_json` to be a primitive type in the JSON string but got `%s`", jsonObj.get("time_remap_json").toString()));
       }
   }
 

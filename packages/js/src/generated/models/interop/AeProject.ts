@@ -20,6 +20,13 @@ import {
     AeItemToJSON,
     AeItemToJSONTyped,
 } from './AeItem';
+import type { AeDiagnostic } from './AeDiagnostic';
+import {
+    AeDiagnosticFromJSON,
+    AeDiagnosticFromJSONTyped,
+    AeDiagnosticToJSON,
+    AeDiagnosticToJSONTyped,
+} from './AeDiagnostic';
 
 /**
  * An After Effects project in storyboard units.
@@ -31,6 +38,10 @@ export interface AeProject {
      * Bits per channel (8, 16 or 32).
      */
     bitDepth?: number;
+    /**
+     * Diagnostics from optional static enrichment or row normalization.
+     */
+    diagnostics?: Array<AeDiagnostic>;
     /**
      * The expression engine (`javascript-1.0`/`extendscript`), when known.
      */
@@ -66,6 +77,7 @@ export function AeProjectFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     return {
         
         'bitDepth': json['bitDepth'] == null ? undefined : json['bitDepth'],
+        'diagnostics': json['diagnostics'] == null ? undefined : ((json['diagnostics'] as Array<any>).map(AeDiagnosticFromJSON)),
         'expressionEngine': json['expressionEngine'] == null ? undefined : json['expressionEngine'],
         'items': ((json['items'] as Array<any>).map(AeItemFromJSON)),
     };
@@ -89,6 +101,7 @@ export function AeProjectToJSONTyped(value?: AeProject | null, ignoreDiscriminat
     return {
         
         'bitDepth': value['bitDepth'],
+        'diagnostics': value['diagnostics'] == null ? undefined : ((value['diagnostics'] as Array<any>).map(AeDiagnosticToJSON)),
         'expressionEngine': value['expressionEngine'],
         'items': ((value['items'] as Array<any>).map(AeItemToJSON)),
     };

@@ -14,9 +14,33 @@ use serde::{Deserialize, Serialize};
 /// AeItem : A project item: a folder, composition or footage.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeItem {
+    /// The After Effects item id (`Item.id`), when known.
+    #[serde(
+        rename = "aeItemId",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ae_item_id: Option<Option<i64>>,
+    /// The composition background color (`#rrggbb`).
+    #[serde(
+        rename = "backgroundColor",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub background_color: Option<Option<String>>,
     /// The duration in milliseconds (compositions and footage).
     #[serde(rename = "duration", skip_serializing_if = "Option::is_none")]
     pub duration: Option<f64>,
+    /// The composition frame duration in time-base units.
+    #[serde(
+        rename = "frameDuration",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub frame_duration: Option<Option<i32>>,
     /// The frame rate (compositions and footage).
     #[serde(rename = "frameRate", skip_serializing_if = "Option::is_none")]
     pub frame_rate: Option<f64>,
@@ -35,6 +59,9 @@ pub struct AeItem {
     /// Composition markers.
     #[serde(rename = "markers", skip_serializing_if = "Option::is_none")]
     pub markers: Option<Vec<models::AeMarker>>,
+    /// Whether composition motion blur is enabled.
+    #[serde(rename = "motionBlur", skip_serializing_if = "Option::is_none")]
+    pub motion_blur: Option<bool>,
     /// The item name.
     #[serde(rename = "name")]
     pub name: String,
@@ -54,6 +81,38 @@ pub struct AeItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub path: Option<Option<String>>,
+    /// The composition pixel aspect x component.
+    #[serde(
+        rename = "pixelAspectX",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pixel_aspect_x: Option<Option<f64>>,
+    /// The composition pixel aspect y component.
+    #[serde(
+        rename = "pixelAspectY",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pixel_aspect_y: Option<Option<f64>>,
+    /// The composition renderer name.
+    #[serde(
+        rename = "renderer",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub renderer: Option<Option<String>>,
+    /// The composition shutter angle in degrees.
+    #[serde(
+        rename = "shutterAngle",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shutter_angle: Option<Option<f64>>,
     /// Whether the footage is a solid.
     #[serde(rename = "solid", skip_serializing_if = "Option::is_none")]
     pub solid: Option<bool>,
@@ -65,32 +124,67 @@ pub struct AeItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub solid_color: Option<Option<String>>,
+    /// The composition time scale (units per second).
+    #[serde(
+        rename = "timeScale",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_scale: Option<Option<i32>>,
     /// The width in pixels (compositions and footage).
     #[serde(rename = "width", skip_serializing_if = "Option::is_none")]
     pub width: Option<i32>,
     /// Whether a live extraction marked this composition as nested.
     #[serde(rename = "withinComposition", skip_serializing_if = "Option::is_none")]
     pub within_composition: Option<bool>,
+    /// The work-area end in milliseconds.
+    #[serde(
+        rename = "workAreaEnd",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub work_area_end: Option<Option<f64>>,
+    /// The work-area start in milliseconds.
+    #[serde(
+        rename = "workAreaStart",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub work_area_start: Option<Option<f64>>,
 }
 
 impl AeItem {
     /// A project item: a folder, composition or footage.
     pub fn new(id: i32, kind: models::AeItemKind, name: String) -> AeItem {
         AeItem {
+            ae_item_id: None,
+            background_color: None,
             duration: None,
+            frame_duration: None,
             frame_rate: None,
             height: None,
             id,
             kind,
             layers: None,
             markers: None,
+            motion_blur: None,
             name,
             parent_id: None,
             path: None,
+            pixel_aspect_x: None,
+            pixel_aspect_y: None,
+            renderer: None,
+            shutter_angle: None,
             solid: None,
             solid_color: None,
+            time_scale: None,
             width: None,
             within_composition: None,
+            work_area_end: None,
+            work_area_start: None,
         }
     }
 }

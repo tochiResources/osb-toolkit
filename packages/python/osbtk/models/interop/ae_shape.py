@@ -32,6 +32,13 @@ class AeShape(BaseModel):
     dash_spacing: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The dashSpacing field of AeShape.", alias="dashSpacing")
     fill_color: Optional[StrictStr] = Field(default=None, description="The fill color (`#rrggbb`), when read from the vector paint.", alias="fillColor")
     fill_composite: Optional[StrictStr] = Field(default=None, description="The fillComposite field of AeShape.", alias="fillComposite")
+    fill_opacity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The fill opacity in percent.", alias="fillOpacity")
+    gradient_end_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gradient end point.", alias="gradientEndX")
+    gradient_end_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gradient end point.", alias="gradientEndY")
+    gradient_start_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gradient start point.", alias="gradientStartX")
+    gradient_start_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gradient start point.", alias="gradientStartY")
+    gradient_type: Optional[StrictStr] = Field(default=None, description="The gradient type (`linear`, `radial`).", alias="gradientType")
+    group_path: Optional[StrictStr] = Field(default=None, description="The shape group path (`name/name`), when nested.", alias="groupPath")
     has_dash: Optional[StrictBool] = Field(default=False, description="The hasDash field of AeShape.", alias="hasDash")
     has_fill: Optional[StrictBool] = Field(default=False, description="The hasFill field of AeShape.", alias="hasFill")
     has_stroke: Optional[StrictBool] = Field(default=False, description="The hasStroke field of AeShape.", alias="hasStroke")
@@ -40,22 +47,41 @@ class AeShape(BaseModel):
     line_cap: Optional[StrictStr] = Field(default=None, description="The lineCap field of AeShape.", alias="lineCap")
     line_join: Optional[StrictStr] = Field(default=None, description="The lineJoin field of AeShape.", alias="lineJoin")
     line_miter_limit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The lineMiterLimit field of AeShape.", alias="lineMiterLimit")
+    merge_mode: Optional[StrictInt] = Field(default=None, description="Merge Paths mode code.", alias="mergeMode")
+    offset_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Offset Paths amount.", alias="offsetAmount")
+    operators: Optional[Dict[str, Any]] = Field(default=None, description="Any additional shape operators as JSON.")
     outer_radius: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The outerRadius field of AeShape.", alias="outerRadius")
     outer_roundness: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The outerRoundness field of AeShape.", alias="outerRoundness")
     poly_points: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The polyPoints field of AeShape.", alias="polyPoints")
     pos_offset_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The posOffsetX field of AeShape.", alias="posOffsetX")
     pos_offset_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The posOffsetY field of AeShape.", alias="posOffsetY")
+    pucker_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Pucker & Bloat amount.", alias="puckerAmount")
     rect_roundness: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The rectRoundness field of AeShape.", alias="rectRoundness")
+    repeater_copies: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Repeater copies.", alias="repeaterCopies")
+    repeater_offset_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Repeater offset x.", alias="repeaterOffsetX")
+    repeater_offset_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Repeater offset y.", alias="repeaterOffsetY")
+    repeater_rotation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Repeater rotation in degrees.", alias="repeaterRotation")
+    repeater_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Repeater scale in percent.", alias="repeaterScale")
     rotation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The rotation field of AeShape.")
+    round_radius: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Round Corners radius.", alias="roundRadius")
     shape_size_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The shapeSizeX field of AeShape.", alias="shapeSizeX")
     shape_size_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The shapeSizeY field of AeShape.", alias="shapeSizeY")
     shape_type: Optional[StrictStr] = Field(default='', description="The geometry kind (`rect`, `ellipse`, `star`, `path`).", alias="shapeType")
     skew: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The skew field of AeShape.")
     skew_axis: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The skewAxis field of AeShape.", alias="skewAxis")
     stroke_color: Optional[StrictStr] = Field(default=None, description="The stroke color (`#rrggbb`), when read from the vector paint.", alias="strokeColor")
+    stroke_opacity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The stroke opacity in percent.", alias="strokeOpacity")
     stroke_width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The strokeWidth field of AeShape.", alias="strokeWidth")
+    trim_end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Trim Paths end in percent.", alias="trimEnd")
+    trim_offset: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Trim Paths offset in degrees.", alias="trimOffset")
+    trim_start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Trim Paths start in percent.", alias="trimStart")
+    twist_angle: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Twist angle in degrees.", alias="twistAngle")
     vertices_json: Optional[StrictStr] = Field(default=None, description="The verticesJson field of AeShape.", alias="verticesJson")
-    __properties: ClassVar[List[str]] = ["dashGap", "dashOffset", "dashSpacing", "fillColor", "fillComposite", "hasDash", "hasFill", "hasStroke", "innerRadius", "innerRoundness", "lineCap", "lineJoin", "lineMiterLimit", "outerRadius", "outerRoundness", "polyPoints", "posOffsetX", "posOffsetY", "rectRoundness", "rotation", "shapeSizeX", "shapeSizeY", "shapeType", "skew", "skewAxis", "strokeColor", "strokeWidth", "verticesJson"]
+    wiggle_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Wiggle Paths size.", alias="wiggleAmount")
+    wiggle_frequency: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Wiggle Paths frequency.", alias="wiggleFrequency")
+    zigzag_ridges: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Zig Zag ridges per segment.", alias="zigzagRidges")
+    zigzag_size: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Zig Zag size.", alias="zigzagSize")
+    __properties: ClassVar[List[str]] = ["dashGap", "dashOffset", "dashSpacing", "fillColor", "fillComposite", "fillOpacity", "gradientEndX", "gradientEndY", "gradientStartX", "gradientStartY", "gradientType", "groupPath", "hasDash", "hasFill", "hasStroke", "innerRadius", "innerRoundness", "lineCap", "lineJoin", "lineMiterLimit", "mergeMode", "offsetAmount", "operators", "outerRadius", "outerRoundness", "polyPoints", "posOffsetX", "posOffsetY", "puckerAmount", "rectRoundness", "repeaterCopies", "repeaterOffsetX", "repeaterOffsetY", "repeaterRotation", "repeaterScale", "rotation", "roundRadius", "shapeSizeX", "shapeSizeY", "shapeType", "skew", "skewAxis", "strokeColor", "strokeOpacity", "strokeWidth", "trimEnd", "trimOffset", "trimStart", "twistAngle", "verticesJson", "wiggleAmount", "wiggleFrequency", "zigzagRidges", "zigzagSize"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -121,6 +147,41 @@ class AeShape(BaseModel):
         if self.fill_composite is None and "fill_composite" in self.model_fields_set:
             _dict['fillComposite'] = None
 
+        # set to None if fill_opacity (nullable) is None
+        # and model_fields_set contains the field
+        if self.fill_opacity is None and "fill_opacity" in self.model_fields_set:
+            _dict['fillOpacity'] = None
+
+        # set to None if gradient_end_x (nullable) is None
+        # and model_fields_set contains the field
+        if self.gradient_end_x is None and "gradient_end_x" in self.model_fields_set:
+            _dict['gradientEndX'] = None
+
+        # set to None if gradient_end_y (nullable) is None
+        # and model_fields_set contains the field
+        if self.gradient_end_y is None and "gradient_end_y" in self.model_fields_set:
+            _dict['gradientEndY'] = None
+
+        # set to None if gradient_start_x (nullable) is None
+        # and model_fields_set contains the field
+        if self.gradient_start_x is None and "gradient_start_x" in self.model_fields_set:
+            _dict['gradientStartX'] = None
+
+        # set to None if gradient_start_y (nullable) is None
+        # and model_fields_set contains the field
+        if self.gradient_start_y is None and "gradient_start_y" in self.model_fields_set:
+            _dict['gradientStartY'] = None
+
+        # set to None if gradient_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.gradient_type is None and "gradient_type" in self.model_fields_set:
+            _dict['gradientType'] = None
+
+        # set to None if group_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_path is None and "group_path" in self.model_fields_set:
+            _dict['groupPath'] = None
+
         # set to None if inner_radius (nullable) is None
         # and model_fields_set contains the field
         if self.inner_radius is None and "inner_radius" in self.model_fields_set:
@@ -145,6 +206,21 @@ class AeShape(BaseModel):
         # and model_fields_set contains the field
         if self.line_miter_limit is None and "line_miter_limit" in self.model_fields_set:
             _dict['lineMiterLimit'] = None
+
+        # set to None if merge_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.merge_mode is None and "merge_mode" in self.model_fields_set:
+            _dict['mergeMode'] = None
+
+        # set to None if offset_amount (nullable) is None
+        # and model_fields_set contains the field
+        if self.offset_amount is None and "offset_amount" in self.model_fields_set:
+            _dict['offsetAmount'] = None
+
+        # set to None if operators (nullable) is None
+        # and model_fields_set contains the field
+        if self.operators is None and "operators" in self.model_fields_set:
+            _dict['operators'] = None
 
         # set to None if outer_radius (nullable) is None
         # and model_fields_set contains the field
@@ -171,15 +247,50 @@ class AeShape(BaseModel):
         if self.pos_offset_y is None and "pos_offset_y" in self.model_fields_set:
             _dict['posOffsetY'] = None
 
+        # set to None if pucker_amount (nullable) is None
+        # and model_fields_set contains the field
+        if self.pucker_amount is None and "pucker_amount" in self.model_fields_set:
+            _dict['puckerAmount'] = None
+
         # set to None if rect_roundness (nullable) is None
         # and model_fields_set contains the field
         if self.rect_roundness is None and "rect_roundness" in self.model_fields_set:
             _dict['rectRoundness'] = None
 
+        # set to None if repeater_copies (nullable) is None
+        # and model_fields_set contains the field
+        if self.repeater_copies is None and "repeater_copies" in self.model_fields_set:
+            _dict['repeaterCopies'] = None
+
+        # set to None if repeater_offset_x (nullable) is None
+        # and model_fields_set contains the field
+        if self.repeater_offset_x is None and "repeater_offset_x" in self.model_fields_set:
+            _dict['repeaterOffsetX'] = None
+
+        # set to None if repeater_offset_y (nullable) is None
+        # and model_fields_set contains the field
+        if self.repeater_offset_y is None and "repeater_offset_y" in self.model_fields_set:
+            _dict['repeaterOffsetY'] = None
+
+        # set to None if repeater_rotation (nullable) is None
+        # and model_fields_set contains the field
+        if self.repeater_rotation is None and "repeater_rotation" in self.model_fields_set:
+            _dict['repeaterRotation'] = None
+
+        # set to None if repeater_scale (nullable) is None
+        # and model_fields_set contains the field
+        if self.repeater_scale is None and "repeater_scale" in self.model_fields_set:
+            _dict['repeaterScale'] = None
+
         # set to None if rotation (nullable) is None
         # and model_fields_set contains the field
         if self.rotation is None and "rotation" in self.model_fields_set:
             _dict['rotation'] = None
+
+        # set to None if round_radius (nullable) is None
+        # and model_fields_set contains the field
+        if self.round_radius is None and "round_radius" in self.model_fields_set:
+            _dict['roundRadius'] = None
 
         # set to None if shape_size_x (nullable) is None
         # and model_fields_set contains the field
@@ -206,15 +317,60 @@ class AeShape(BaseModel):
         if self.stroke_color is None and "stroke_color" in self.model_fields_set:
             _dict['strokeColor'] = None
 
+        # set to None if stroke_opacity (nullable) is None
+        # and model_fields_set contains the field
+        if self.stroke_opacity is None and "stroke_opacity" in self.model_fields_set:
+            _dict['strokeOpacity'] = None
+
         # set to None if stroke_width (nullable) is None
         # and model_fields_set contains the field
         if self.stroke_width is None and "stroke_width" in self.model_fields_set:
             _dict['strokeWidth'] = None
 
+        # set to None if trim_end (nullable) is None
+        # and model_fields_set contains the field
+        if self.trim_end is None and "trim_end" in self.model_fields_set:
+            _dict['trimEnd'] = None
+
+        # set to None if trim_offset (nullable) is None
+        # and model_fields_set contains the field
+        if self.trim_offset is None and "trim_offset" in self.model_fields_set:
+            _dict['trimOffset'] = None
+
+        # set to None if trim_start (nullable) is None
+        # and model_fields_set contains the field
+        if self.trim_start is None and "trim_start" in self.model_fields_set:
+            _dict['trimStart'] = None
+
+        # set to None if twist_angle (nullable) is None
+        # and model_fields_set contains the field
+        if self.twist_angle is None and "twist_angle" in self.model_fields_set:
+            _dict['twistAngle'] = None
+
         # set to None if vertices_json (nullable) is None
         # and model_fields_set contains the field
         if self.vertices_json is None and "vertices_json" in self.model_fields_set:
             _dict['verticesJson'] = None
+
+        # set to None if wiggle_amount (nullable) is None
+        # and model_fields_set contains the field
+        if self.wiggle_amount is None and "wiggle_amount" in self.model_fields_set:
+            _dict['wiggleAmount'] = None
+
+        # set to None if wiggle_frequency (nullable) is None
+        # and model_fields_set contains the field
+        if self.wiggle_frequency is None and "wiggle_frequency" in self.model_fields_set:
+            _dict['wiggleFrequency'] = None
+
+        # set to None if zigzag_ridges (nullable) is None
+        # and model_fields_set contains the field
+        if self.zigzag_ridges is None and "zigzag_ridges" in self.model_fields_set:
+            _dict['zigzagRidges'] = None
+
+        # set to None if zigzag_size (nullable) is None
+        # and model_fields_set contains the field
+        if self.zigzag_size is None and "zigzag_size" in self.model_fields_set:
+            _dict['zigzagSize'] = None
 
         return _dict
 
@@ -233,6 +389,13 @@ class AeShape(BaseModel):
             "dashSpacing": obj.get("dashSpacing"),
             "fillColor": obj.get("fillColor"),
             "fillComposite": obj.get("fillComposite"),
+            "fillOpacity": obj.get("fillOpacity"),
+            "gradientEndX": obj.get("gradientEndX"),
+            "gradientEndY": obj.get("gradientEndY"),
+            "gradientStartX": obj.get("gradientStartX"),
+            "gradientStartY": obj.get("gradientStartY"),
+            "gradientType": obj.get("gradientType"),
+            "groupPath": obj.get("groupPath"),
             "hasDash": obj.get("hasDash") if obj.get("hasDash") is not None else False,
             "hasFill": obj.get("hasFill") if obj.get("hasFill") is not None else False,
             "hasStroke": obj.get("hasStroke") if obj.get("hasStroke") is not None else False,
@@ -241,21 +404,40 @@ class AeShape(BaseModel):
             "lineCap": obj.get("lineCap"),
             "lineJoin": obj.get("lineJoin"),
             "lineMiterLimit": obj.get("lineMiterLimit"),
+            "mergeMode": obj.get("mergeMode"),
+            "offsetAmount": obj.get("offsetAmount"),
+            "operators": obj.get("operators"),
             "outerRadius": obj.get("outerRadius"),
             "outerRoundness": obj.get("outerRoundness"),
             "polyPoints": obj.get("polyPoints"),
             "posOffsetX": obj.get("posOffsetX"),
             "posOffsetY": obj.get("posOffsetY"),
+            "puckerAmount": obj.get("puckerAmount"),
             "rectRoundness": obj.get("rectRoundness"),
+            "repeaterCopies": obj.get("repeaterCopies"),
+            "repeaterOffsetX": obj.get("repeaterOffsetX"),
+            "repeaterOffsetY": obj.get("repeaterOffsetY"),
+            "repeaterRotation": obj.get("repeaterRotation"),
+            "repeaterScale": obj.get("repeaterScale"),
             "rotation": obj.get("rotation"),
+            "roundRadius": obj.get("roundRadius"),
             "shapeSizeX": obj.get("shapeSizeX"),
             "shapeSizeY": obj.get("shapeSizeY"),
             "shapeType": obj.get("shapeType") if obj.get("shapeType") is not None else '',
             "skew": obj.get("skew"),
             "skewAxis": obj.get("skewAxis"),
             "strokeColor": obj.get("strokeColor"),
+            "strokeOpacity": obj.get("strokeOpacity"),
             "strokeWidth": obj.get("strokeWidth"),
-            "verticesJson": obj.get("verticesJson")
+            "trimEnd": obj.get("trimEnd"),
+            "trimOffset": obj.get("trimOffset"),
+            "trimStart": obj.get("trimStart"),
+            "twistAngle": obj.get("twistAngle"),
+            "verticesJson": obj.get("verticesJson"),
+            "wiggleAmount": obj.get("wiggleAmount"),
+            "wiggleFrequency": obj.get("wiggleFrequency"),
+            "zigzagRidges": obj.get("zigzagRidges"),
+            "zigzagSize": obj.get("zigzagSize")
         })
         return _obj
 

@@ -40,6 +40,34 @@ export interface AeShape {
      */
     fillComposite?: string | null;
     /**
+     * The fill opacity in percent.
+     */
+    fillOpacity?: number | null;
+    /**
+     * The gradient end point.
+     */
+    gradientEndX?: number | null;
+    /**
+     * The gradient end point.
+     */
+    gradientEndY?: number | null;
+    /**
+     * The gradient start point.
+     */
+    gradientStartX?: number | null;
+    /**
+     * The gradient start point.
+     */
+    gradientStartY?: number | null;
+    /**
+     * The gradient type (`linear`, `radial`).
+     */
+    gradientType?: string | null;
+    /**
+     * The shape group path (`name/name`), when nested.
+     */
+    groupPath?: string | null;
+    /**
      * The hasDash field of AeShape.
      */
     hasDash?: boolean;
@@ -72,6 +100,18 @@ export interface AeShape {
      */
     lineMiterLimit?: number | null;
     /**
+     * Merge Paths mode code.
+     */
+    mergeMode?: number | null;
+    /**
+     * Offset Paths amount.
+     */
+    offsetAmount?: number | null;
+    /**
+     * Any additional shape operators as JSON.
+     */
+    operators?: object | null;
+    /**
      * The outerRadius field of AeShape.
      */
     outerRadius?: number | null;
@@ -92,13 +132,41 @@ export interface AeShape {
      */
     posOffsetY?: number | null;
     /**
+     * Pucker & Bloat amount.
+     */
+    puckerAmount?: number | null;
+    /**
      * The rectRoundness field of AeShape.
      */
     rectRoundness?: number | null;
     /**
+     * Repeater copies.
+     */
+    repeaterCopies?: number | null;
+    /**
+     * Repeater offset x.
+     */
+    repeaterOffsetX?: number | null;
+    /**
+     * Repeater offset y.
+     */
+    repeaterOffsetY?: number | null;
+    /**
+     * Repeater rotation in degrees.
+     */
+    repeaterRotation?: number | null;
+    /**
+     * Repeater scale in percent.
+     */
+    repeaterScale?: number | null;
+    /**
      * The rotation field of AeShape.
      */
     rotation?: number | null;
+    /**
+     * Round Corners radius.
+     */
+    roundRadius?: number | null;
     /**
      * The shapeSizeX field of AeShape.
      */
@@ -124,13 +192,49 @@ export interface AeShape {
      */
     strokeColor?: string | null;
     /**
+     * The stroke opacity in percent.
+     */
+    strokeOpacity?: number | null;
+    /**
      * The strokeWidth field of AeShape.
      */
     strokeWidth?: number | null;
     /**
+     * Trim Paths end in percent.
+     */
+    trimEnd?: number | null;
+    /**
+     * Trim Paths offset in degrees.
+     */
+    trimOffset?: number | null;
+    /**
+     * Trim Paths start in percent.
+     */
+    trimStart?: number | null;
+    /**
+     * Twist angle in degrees.
+     */
+    twistAngle?: number | null;
+    /**
      * The verticesJson field of AeShape.
      */
     verticesJson?: string | null;
+    /**
+     * Wiggle Paths size.
+     */
+    wiggleAmount?: number | null;
+    /**
+     * Wiggle Paths frequency.
+     */
+    wiggleFrequency?: number | null;
+    /**
+     * Zig Zag ridges per segment.
+     */
+    zigzagRidges?: number | null;
+    /**
+     * Zig Zag size.
+     */
+    zigzagSize?: number | null;
 }
 
 /**
@@ -161,6 +265,13 @@ export function AeShapeFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
         'dashSpacing': json['dashSpacing'] === undefined ? undefined : json['dashSpacing'] === null ? null : json['dashSpacing'],
         'fillColor': json['fillColor'] === undefined ? undefined : json['fillColor'] === null ? null : json['fillColor'],
         'fillComposite': json['fillComposite'] === undefined ? undefined : json['fillComposite'] === null ? null : json['fillComposite'],
+        'fillOpacity': json['fillOpacity'] === undefined ? undefined : json['fillOpacity'] === null ? null : json['fillOpacity'],
+        'gradientEndX': json['gradientEndX'] === undefined ? undefined : json['gradientEndX'] === null ? null : json['gradientEndX'],
+        'gradientEndY': json['gradientEndY'] === undefined ? undefined : json['gradientEndY'] === null ? null : json['gradientEndY'],
+        'gradientStartX': json['gradientStartX'] === undefined ? undefined : json['gradientStartX'] === null ? null : json['gradientStartX'],
+        'gradientStartY': json['gradientStartY'] === undefined ? undefined : json['gradientStartY'] === null ? null : json['gradientStartY'],
+        'gradientType': json['gradientType'] === undefined ? undefined : json['gradientType'] === null ? null : json['gradientType'],
+        'groupPath': json['groupPath'] === undefined ? undefined : json['groupPath'] === null ? null : json['groupPath'],
         'hasDash': json['hasDash'] == null ? undefined : json['hasDash'],
         'hasFill': json['hasFill'] == null ? undefined : json['hasFill'],
         'hasStroke': json['hasStroke'] == null ? undefined : json['hasStroke'],
@@ -169,21 +280,40 @@ export function AeShapeFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
         'lineCap': json['lineCap'] === undefined ? undefined : json['lineCap'] === null ? null : json['lineCap'],
         'lineJoin': json['lineJoin'] === undefined ? undefined : json['lineJoin'] === null ? null : json['lineJoin'],
         'lineMiterLimit': json['lineMiterLimit'] === undefined ? undefined : json['lineMiterLimit'] === null ? null : json['lineMiterLimit'],
+        'mergeMode': json['mergeMode'] === undefined ? undefined : json['mergeMode'] === null ? null : json['mergeMode'],
+        'offsetAmount': json['offsetAmount'] === undefined ? undefined : json['offsetAmount'] === null ? null : json['offsetAmount'],
+        'operators': json['operators'] === undefined ? undefined : json['operators'] === null ? null : json['operators'],
         'outerRadius': json['outerRadius'] === undefined ? undefined : json['outerRadius'] === null ? null : json['outerRadius'],
         'outerRoundness': json['outerRoundness'] === undefined ? undefined : json['outerRoundness'] === null ? null : json['outerRoundness'],
         'polyPoints': json['polyPoints'] === undefined ? undefined : json['polyPoints'] === null ? null : json['polyPoints'],
         'posOffsetX': json['posOffsetX'] === undefined ? undefined : json['posOffsetX'] === null ? null : json['posOffsetX'],
         'posOffsetY': json['posOffsetY'] === undefined ? undefined : json['posOffsetY'] === null ? null : json['posOffsetY'],
+        'puckerAmount': json['puckerAmount'] === undefined ? undefined : json['puckerAmount'] === null ? null : json['puckerAmount'],
         'rectRoundness': json['rectRoundness'] === undefined ? undefined : json['rectRoundness'] === null ? null : json['rectRoundness'],
+        'repeaterCopies': json['repeaterCopies'] === undefined ? undefined : json['repeaterCopies'] === null ? null : json['repeaterCopies'],
+        'repeaterOffsetX': json['repeaterOffsetX'] === undefined ? undefined : json['repeaterOffsetX'] === null ? null : json['repeaterOffsetX'],
+        'repeaterOffsetY': json['repeaterOffsetY'] === undefined ? undefined : json['repeaterOffsetY'] === null ? null : json['repeaterOffsetY'],
+        'repeaterRotation': json['repeaterRotation'] === undefined ? undefined : json['repeaterRotation'] === null ? null : json['repeaterRotation'],
+        'repeaterScale': json['repeaterScale'] === undefined ? undefined : json['repeaterScale'] === null ? null : json['repeaterScale'],
         'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : json['rotation'],
+        'roundRadius': json['roundRadius'] === undefined ? undefined : json['roundRadius'] === null ? null : json['roundRadius'],
         'shapeSizeX': json['shapeSizeX'] === undefined ? undefined : json['shapeSizeX'] === null ? null : json['shapeSizeX'],
         'shapeSizeY': json['shapeSizeY'] === undefined ? undefined : json['shapeSizeY'] === null ? null : json['shapeSizeY'],
         'shapeType': json['shapeType'] == null ? undefined : json['shapeType'],
         'skew': json['skew'] === undefined ? undefined : json['skew'] === null ? null : json['skew'],
         'skewAxis': json['skewAxis'] === undefined ? undefined : json['skewAxis'] === null ? null : json['skewAxis'],
         'strokeColor': json['strokeColor'] === undefined ? undefined : json['strokeColor'] === null ? null : json['strokeColor'],
+        'strokeOpacity': json['strokeOpacity'] === undefined ? undefined : json['strokeOpacity'] === null ? null : json['strokeOpacity'],
         'strokeWidth': json['strokeWidth'] === undefined ? undefined : json['strokeWidth'] === null ? null : json['strokeWidth'],
+        'trimEnd': json['trimEnd'] === undefined ? undefined : json['trimEnd'] === null ? null : json['trimEnd'],
+        'trimOffset': json['trimOffset'] === undefined ? undefined : json['trimOffset'] === null ? null : json['trimOffset'],
+        'trimStart': json['trimStart'] === undefined ? undefined : json['trimStart'] === null ? null : json['trimStart'],
+        'twistAngle': json['twistAngle'] === undefined ? undefined : json['twistAngle'] === null ? null : json['twistAngle'],
         'verticesJson': json['verticesJson'] === undefined ? undefined : json['verticesJson'] === null ? null : json['verticesJson'],
+        'wiggleAmount': json['wiggleAmount'] === undefined ? undefined : json['wiggleAmount'] === null ? null : json['wiggleAmount'],
+        'wiggleFrequency': json['wiggleFrequency'] === undefined ? undefined : json['wiggleFrequency'] === null ? null : json['wiggleFrequency'],
+        'zigzagRidges': json['zigzagRidges'] === undefined ? undefined : json['zigzagRidges'] === null ? null : json['zigzagRidges'],
+        'zigzagSize': json['zigzagSize'] === undefined ? undefined : json['zigzagSize'] === null ? null : json['zigzagSize'],
     };
 }
 
@@ -209,6 +339,13 @@ export function AeShapeToJSONTyped(value?: AeShape | null, ignoreDiscriminator: 
         'dashSpacing': value['dashSpacing'],
         'fillColor': value['fillColor'],
         'fillComposite': value['fillComposite'],
+        'fillOpacity': value['fillOpacity'],
+        'gradientEndX': value['gradientEndX'],
+        'gradientEndY': value['gradientEndY'],
+        'gradientStartX': value['gradientStartX'],
+        'gradientStartY': value['gradientStartY'],
+        'gradientType': value['gradientType'],
+        'groupPath': value['groupPath'],
         'hasDash': value['hasDash'],
         'hasFill': value['hasFill'],
         'hasStroke': value['hasStroke'],
@@ -217,21 +354,40 @@ export function AeShapeToJSONTyped(value?: AeShape | null, ignoreDiscriminator: 
         'lineCap': value['lineCap'],
         'lineJoin': value['lineJoin'],
         'lineMiterLimit': value['lineMiterLimit'],
+        'mergeMode': value['mergeMode'],
+        'offsetAmount': value['offsetAmount'],
+        'operators': value['operators'],
         'outerRadius': value['outerRadius'],
         'outerRoundness': value['outerRoundness'],
         'polyPoints': value['polyPoints'],
         'posOffsetX': value['posOffsetX'],
         'posOffsetY': value['posOffsetY'],
+        'puckerAmount': value['puckerAmount'],
         'rectRoundness': value['rectRoundness'],
+        'repeaterCopies': value['repeaterCopies'],
+        'repeaterOffsetX': value['repeaterOffsetX'],
+        'repeaterOffsetY': value['repeaterOffsetY'],
+        'repeaterRotation': value['repeaterRotation'],
+        'repeaterScale': value['repeaterScale'],
         'rotation': value['rotation'],
+        'roundRadius': value['roundRadius'],
         'shapeSizeX': value['shapeSizeX'],
         'shapeSizeY': value['shapeSizeY'],
         'shapeType': value['shapeType'],
         'skew': value['skew'],
         'skewAxis': value['skewAxis'],
         'strokeColor': value['strokeColor'],
+        'strokeOpacity': value['strokeOpacity'],
         'strokeWidth': value['strokeWidth'],
+        'trimEnd': value['trimEnd'],
+        'trimOffset': value['trimOffset'],
+        'trimStart': value['trimStart'],
+        'twistAngle': value['twistAngle'],
         'verticesJson': value['verticesJson'],
+        'wiggleAmount': value['wiggleAmount'],
+        'wiggleFrequency': value['wiggleFrequency'],
+        'zigzagRidges': value['zigzagRidges'],
+        'zigzagSize': value['zigzagSize'],
     };
 }
 

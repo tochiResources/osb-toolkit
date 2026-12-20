@@ -21,14 +21,26 @@ var _ MappedNullable = &AeText{}
 type AeText struct {
 	// The allCaps field of AeText.
 	AllCaps *bool `json:"allCaps,omitempty"`
+	// Whether fill is applied.
+	ApplyFill *bool `json:"applyFill,omitempty"`
+	// Whether stroke is applied.
+	ApplyStroke *bool `json:"applyStroke,omitempty"`
 	// The baselineLocs field of AeText.
 	BaselineLocs NullableString `json:"baselineLocs,omitempty"`
 	// The baselineShift field of AeText.
 	BaselineShift NullableFloat64 `json:"baselineShift,omitempty"`
+	// The paragraph (box) text frame.
+	BoxFrame NullableAeTextBox `json:"boxFrame,omitempty"`
 	// The color field of AeText.
 	Color NullableString `json:"color,omitempty"`
+	// Whether faux bold is on.
+	FauxBold *bool `json:"fauxBold,omitempty"`
+	// Whether faux italic is on.
+	FauxItalic *bool `json:"fauxItalic,omitempty"`
 	// The fontFamily field of AeText.
 	FontFamily NullableString `json:"fontFamily,omitempty"`
+	// The selected font index.
+	FontIndex NullableInt32 `json:"fontIndex,omitempty"`
 	// The fontLocation field of AeText.
 	FontLocation NullableString `json:"fontLocation,omitempty"`
 	// The fontName field of AeText.
@@ -37,6 +49,8 @@ type AeText struct {
 	FontSize NullableFloat64 `json:"fontSize,omitempty"`
 	// The fontStyle field of AeText.
 	FontStyle NullableString `json:"fontStyle,omitempty"`
+	// The document's font list.
+	Fonts []string `json:"fonts,omitempty"`
 	// The hasColorFill field of AeText.
 	HasColorFill *bool `json:"hasColorFill,omitempty"`
 	// The hasStroke field of AeText.
@@ -45,16 +59,30 @@ type AeText struct {
 	Horizontal *bool `json:"horizontal,omitempty"`
 	// The input field of AeText.
 	Input *string `json:"input,omitempty"`
+	// The paragraph justification.
+	Justification NullableString `json:"justification,omitempty"`
+	// Manual kerning runs.
+	Kerning []AeKernRun `json:"kerning,omitempty"`
 	// The lineHeight field of AeText.
 	LineHeight NullableFloat64 `json:"lineHeight,omitempty"`
+	// The line orientation (`horizontal`/`vertical`).
+	LineOrientation NullableString `json:"lineOrientation,omitempty"`
+	// Paragraph runs.
+	ParagraphRuns []AeTextParagraphRun `json:"paragraphRuns,omitempty"`
 	// The scaleX field of AeText.
 	ScaleX NullableFloat64 `json:"scaleX,omitempty"`
 	// The scaleY field of AeText.
 	ScaleY NullableFloat64 `json:"scaleY,omitempty"`
 	// The strokeColor field of AeText.
 	StrokeColor NullableString `json:"strokeColor,omitempty"`
+	// Whether stroke draws over fill.
+	StrokeOverFill *bool `json:"strokeOverFill,omitempty"`
 	// The strokeThickness field of AeText.
 	StrokeThickness NullableFloat64 `json:"strokeThickness,omitempty"`
+	// Style runs.
+	StyleRuns []AeTextStyleRun `json:"styleRuns,omitempty"`
+	// The text composer name.
+	TextComposer NullableString `json:"textComposer,omitempty"`
 	// The tracking field of AeText.
 	Tracking NullableFloat64 `json:"tracking,omitempty"`
 	// The tsume field of AeText.
@@ -69,6 +97,14 @@ func NewAeText() *AeText {
 	this := AeText{}
 	var allCaps bool = false
 	this.AllCaps = &allCaps
+	var applyFill bool = false
+	this.ApplyFill = &applyFill
+	var applyStroke bool = false
+	this.ApplyStroke = &applyStroke
+	var fauxBold bool = false
+	this.FauxBold = &fauxBold
+	var fauxItalic bool = false
+	this.FauxItalic = &fauxItalic
 	var hasColorFill bool = false
 	this.HasColorFill = &hasColorFill
 	var hasStroke bool = false
@@ -77,6 +113,8 @@ func NewAeText() *AeText {
 	this.Horizontal = &horizontal
 	var input string = ""
 	this.Input = &input
+	var strokeOverFill bool = false
+	this.StrokeOverFill = &strokeOverFill
 	return &this
 }
 
@@ -87,6 +125,14 @@ func NewAeTextWithDefaults() *AeText {
 	this := AeText{}
 	var allCaps bool = false
 	this.AllCaps = &allCaps
+	var applyFill bool = false
+	this.ApplyFill = &applyFill
+	var applyStroke bool = false
+	this.ApplyStroke = &applyStroke
+	var fauxBold bool = false
+	this.FauxBold = &fauxBold
+	var fauxItalic bool = false
+	this.FauxItalic = &fauxItalic
 	var hasColorFill bool = false
 	this.HasColorFill = &hasColorFill
 	var hasStroke bool = false
@@ -95,6 +141,8 @@ func NewAeTextWithDefaults() *AeText {
 	this.Horizontal = &horizontal
 	var input string = ""
 	this.Input = &input
+	var strokeOverFill bool = false
+	this.StrokeOverFill = &strokeOverFill
 	return &this
 }
 
@@ -128,6 +176,70 @@ func (o *AeText) HasAllCaps() bool {
 // SetAllCaps gets a reference to the given bool and assigns it to the AllCaps field.
 func (o *AeText) SetAllCaps(v bool) {
 	o.AllCaps = &v
+}
+
+// GetApplyFill returns the ApplyFill field value if set, zero value otherwise.
+func (o *AeText) GetApplyFill() bool {
+	if o == nil || IsNil(o.ApplyFill) {
+		var ret bool
+		return ret
+	}
+	return *o.ApplyFill
+}
+
+// GetApplyFillOk returns a tuple with the ApplyFill field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeText) GetApplyFillOk() (*bool, bool) {
+	if o == nil || IsNil(o.ApplyFill) {
+		return nil, false
+	}
+	return o.ApplyFill, true
+}
+
+// HasApplyFill returns a boolean if a field has been set.
+func (o *AeText) HasApplyFill() bool {
+	if o != nil && !IsNil(o.ApplyFill) {
+		return true
+	}
+
+	return false
+}
+
+// SetApplyFill gets a reference to the given bool and assigns it to the ApplyFill field.
+func (o *AeText) SetApplyFill(v bool) {
+	o.ApplyFill = &v
+}
+
+// GetApplyStroke returns the ApplyStroke field value if set, zero value otherwise.
+func (o *AeText) GetApplyStroke() bool {
+	if o == nil || IsNil(o.ApplyStroke) {
+		var ret bool
+		return ret
+	}
+	return *o.ApplyStroke
+}
+
+// GetApplyStrokeOk returns a tuple with the ApplyStroke field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeText) GetApplyStrokeOk() (*bool, bool) {
+	if o == nil || IsNil(o.ApplyStroke) {
+		return nil, false
+	}
+	return o.ApplyStroke, true
+}
+
+// HasApplyStroke returns a boolean if a field has been set.
+func (o *AeText) HasApplyStroke() bool {
+	if o != nil && !IsNil(o.ApplyStroke) {
+		return true
+	}
+
+	return false
+}
+
+// SetApplyStroke gets a reference to the given bool and assigns it to the ApplyStroke field.
+func (o *AeText) SetApplyStroke(v bool) {
+	o.ApplyStroke = &v
 }
 
 // GetBaselineLocs returns the BaselineLocs field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -216,6 +328,49 @@ func (o *AeText) UnsetBaselineShift() {
 	o.BaselineShift.Unset()
 }
 
+// GetBoxFrame returns the BoxFrame field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeText) GetBoxFrame() AeTextBox {
+	if o == nil || IsNil(o.BoxFrame.Get()) {
+		var ret AeTextBox
+		return ret
+	}
+	return *o.BoxFrame.Get()
+}
+
+// GetBoxFrameOk returns a tuple with the BoxFrame field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeText) GetBoxFrameOk() (*AeTextBox, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BoxFrame.Get(), o.BoxFrame.IsSet()
+}
+
+// HasBoxFrame returns a boolean if a field has been set.
+func (o *AeText) HasBoxFrame() bool {
+	if o != nil && o.BoxFrame.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBoxFrame gets a reference to the given NullableAeTextBox and assigns it to the BoxFrame field.
+func (o *AeText) SetBoxFrame(v AeTextBox) {
+	o.BoxFrame.Set(&v)
+}
+
+// SetBoxFrameNil sets the value for BoxFrame to be an explicit nil
+func (o *AeText) SetBoxFrameNil() {
+	o.BoxFrame.Set(nil)
+}
+
+// UnsetBoxFrame ensures that no value is present for BoxFrame, not even an explicit nil
+func (o *AeText) UnsetBoxFrame() {
+	o.BoxFrame.Unset()
+}
+
 // GetColor returns the Color field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeText) GetColor() string {
 	if o == nil || IsNil(o.Color.Get()) {
@@ -259,6 +414,70 @@ func (o *AeText) UnsetColor() {
 	o.Color.Unset()
 }
 
+// GetFauxBold returns the FauxBold field value if set, zero value otherwise.
+func (o *AeText) GetFauxBold() bool {
+	if o == nil || IsNil(o.FauxBold) {
+		var ret bool
+		return ret
+	}
+	return *o.FauxBold
+}
+
+// GetFauxBoldOk returns a tuple with the FauxBold field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeText) GetFauxBoldOk() (*bool, bool) {
+	if o == nil || IsNil(o.FauxBold) {
+		return nil, false
+	}
+	return o.FauxBold, true
+}
+
+// HasFauxBold returns a boolean if a field has been set.
+func (o *AeText) HasFauxBold() bool {
+	if o != nil && !IsNil(o.FauxBold) {
+		return true
+	}
+
+	return false
+}
+
+// SetFauxBold gets a reference to the given bool and assigns it to the FauxBold field.
+func (o *AeText) SetFauxBold(v bool) {
+	o.FauxBold = &v
+}
+
+// GetFauxItalic returns the FauxItalic field value if set, zero value otherwise.
+func (o *AeText) GetFauxItalic() bool {
+	if o == nil || IsNil(o.FauxItalic) {
+		var ret bool
+		return ret
+	}
+	return *o.FauxItalic
+}
+
+// GetFauxItalicOk returns a tuple with the FauxItalic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeText) GetFauxItalicOk() (*bool, bool) {
+	if o == nil || IsNil(o.FauxItalic) {
+		return nil, false
+	}
+	return o.FauxItalic, true
+}
+
+// HasFauxItalic returns a boolean if a field has been set.
+func (o *AeText) HasFauxItalic() bool {
+	if o != nil && !IsNil(o.FauxItalic) {
+		return true
+	}
+
+	return false
+}
+
+// SetFauxItalic gets a reference to the given bool and assigns it to the FauxItalic field.
+func (o *AeText) SetFauxItalic(v bool) {
+	o.FauxItalic = &v
+}
+
 // GetFontFamily returns the FontFamily field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeText) GetFontFamily() string {
 	if o == nil || IsNil(o.FontFamily.Get()) {
@@ -300,6 +519,49 @@ func (o *AeText) SetFontFamilyNil() {
 // UnsetFontFamily ensures that no value is present for FontFamily, not even an explicit nil
 func (o *AeText) UnsetFontFamily() {
 	o.FontFamily.Unset()
+}
+
+// GetFontIndex returns the FontIndex field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeText) GetFontIndex() int32 {
+	if o == nil || IsNil(o.FontIndex.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.FontIndex.Get()
+}
+
+// GetFontIndexOk returns a tuple with the FontIndex field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeText) GetFontIndexOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FontIndex.Get(), o.FontIndex.IsSet()
+}
+
+// HasFontIndex returns a boolean if a field has been set.
+func (o *AeText) HasFontIndex() bool {
+	if o != nil && o.FontIndex.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFontIndex gets a reference to the given NullableInt32 and assigns it to the FontIndex field.
+func (o *AeText) SetFontIndex(v int32) {
+	o.FontIndex.Set(&v)
+}
+
+// SetFontIndexNil sets the value for FontIndex to be an explicit nil
+func (o *AeText) SetFontIndexNil() {
+	o.FontIndex.Set(nil)
+}
+
+// UnsetFontIndex ensures that no value is present for FontIndex, not even an explicit nil
+func (o *AeText) UnsetFontIndex() {
+	o.FontIndex.Unset()
 }
 
 // GetFontLocation returns the FontLocation field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -474,6 +736,38 @@ func (o *AeText) UnsetFontStyle() {
 	o.FontStyle.Unset()
 }
 
+// GetFonts returns the Fonts field value if set, zero value otherwise.
+func (o *AeText) GetFonts() []string {
+	if o == nil || IsNil(o.Fonts) {
+		var ret []string
+		return ret
+	}
+	return o.Fonts
+}
+
+// GetFontsOk returns a tuple with the Fonts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeText) GetFontsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Fonts) {
+		return nil, false
+	}
+	return o.Fonts, true
+}
+
+// HasFonts returns a boolean if a field has been set.
+func (o *AeText) HasFonts() bool {
+	if o != nil && !IsNil(o.Fonts) {
+		return true
+	}
+
+	return false
+}
+
+// SetFonts gets a reference to the given []string and assigns it to the Fonts field.
+func (o *AeText) SetFonts(v []string) {
+	o.Fonts = v
+}
+
 // GetHasColorFill returns the HasColorFill field value if set, zero value otherwise.
 func (o *AeText) GetHasColorFill() bool {
 	if o == nil || IsNil(o.HasColorFill) {
@@ -602,6 +896,81 @@ func (o *AeText) SetInput(v string) {
 	o.Input = &v
 }
 
+// GetJustification returns the Justification field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeText) GetJustification() string {
+	if o == nil || IsNil(o.Justification.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Justification.Get()
+}
+
+// GetJustificationOk returns a tuple with the Justification field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeText) GetJustificationOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Justification.Get(), o.Justification.IsSet()
+}
+
+// HasJustification returns a boolean if a field has been set.
+func (o *AeText) HasJustification() bool {
+	if o != nil && o.Justification.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetJustification gets a reference to the given NullableString and assigns it to the Justification field.
+func (o *AeText) SetJustification(v string) {
+	o.Justification.Set(&v)
+}
+
+// SetJustificationNil sets the value for Justification to be an explicit nil
+func (o *AeText) SetJustificationNil() {
+	o.Justification.Set(nil)
+}
+
+// UnsetJustification ensures that no value is present for Justification, not even an explicit nil
+func (o *AeText) UnsetJustification() {
+	o.Justification.Unset()
+}
+
+// GetKerning returns the Kerning field value if set, zero value otherwise.
+func (o *AeText) GetKerning() []AeKernRun {
+	if o == nil || IsNil(o.Kerning) {
+		var ret []AeKernRun
+		return ret
+	}
+	return o.Kerning
+}
+
+// GetKerningOk returns a tuple with the Kerning field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeText) GetKerningOk() ([]AeKernRun, bool) {
+	if o == nil || IsNil(o.Kerning) {
+		return nil, false
+	}
+	return o.Kerning, true
+}
+
+// HasKerning returns a boolean if a field has been set.
+func (o *AeText) HasKerning() bool {
+	if o != nil && !IsNil(o.Kerning) {
+		return true
+	}
+
+	return false
+}
+
+// SetKerning gets a reference to the given []AeKernRun and assigns it to the Kerning field.
+func (o *AeText) SetKerning(v []AeKernRun) {
+	o.Kerning = v
+}
+
 // GetLineHeight returns the LineHeight field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeText) GetLineHeight() float64 {
 	if o == nil || IsNil(o.LineHeight.Get()) {
@@ -643,6 +1012,81 @@ func (o *AeText) SetLineHeightNil() {
 // UnsetLineHeight ensures that no value is present for LineHeight, not even an explicit nil
 func (o *AeText) UnsetLineHeight() {
 	o.LineHeight.Unset()
+}
+
+// GetLineOrientation returns the LineOrientation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeText) GetLineOrientation() string {
+	if o == nil || IsNil(o.LineOrientation.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LineOrientation.Get()
+}
+
+// GetLineOrientationOk returns a tuple with the LineOrientation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeText) GetLineOrientationOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LineOrientation.Get(), o.LineOrientation.IsSet()
+}
+
+// HasLineOrientation returns a boolean if a field has been set.
+func (o *AeText) HasLineOrientation() bool {
+	if o != nil && o.LineOrientation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLineOrientation gets a reference to the given NullableString and assigns it to the LineOrientation field.
+func (o *AeText) SetLineOrientation(v string) {
+	o.LineOrientation.Set(&v)
+}
+
+// SetLineOrientationNil sets the value for LineOrientation to be an explicit nil
+func (o *AeText) SetLineOrientationNil() {
+	o.LineOrientation.Set(nil)
+}
+
+// UnsetLineOrientation ensures that no value is present for LineOrientation, not even an explicit nil
+func (o *AeText) UnsetLineOrientation() {
+	o.LineOrientation.Unset()
+}
+
+// GetParagraphRuns returns the ParagraphRuns field value if set, zero value otherwise.
+func (o *AeText) GetParagraphRuns() []AeTextParagraphRun {
+	if o == nil || IsNil(o.ParagraphRuns) {
+		var ret []AeTextParagraphRun
+		return ret
+	}
+	return o.ParagraphRuns
+}
+
+// GetParagraphRunsOk returns a tuple with the ParagraphRuns field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeText) GetParagraphRunsOk() ([]AeTextParagraphRun, bool) {
+	if o == nil || IsNil(o.ParagraphRuns) {
+		return nil, false
+	}
+	return o.ParagraphRuns, true
+}
+
+// HasParagraphRuns returns a boolean if a field has been set.
+func (o *AeText) HasParagraphRuns() bool {
+	if o != nil && !IsNil(o.ParagraphRuns) {
+		return true
+	}
+
+	return false
+}
+
+// SetParagraphRuns gets a reference to the given []AeTextParagraphRun and assigns it to the ParagraphRuns field.
+func (o *AeText) SetParagraphRuns(v []AeTextParagraphRun) {
+	o.ParagraphRuns = v
 }
 
 // GetScaleX returns the ScaleX field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -774,6 +1218,38 @@ func (o *AeText) UnsetStrokeColor() {
 	o.StrokeColor.Unset()
 }
 
+// GetStrokeOverFill returns the StrokeOverFill field value if set, zero value otherwise.
+func (o *AeText) GetStrokeOverFill() bool {
+	if o == nil || IsNil(o.StrokeOverFill) {
+		var ret bool
+		return ret
+	}
+	return *o.StrokeOverFill
+}
+
+// GetStrokeOverFillOk returns a tuple with the StrokeOverFill field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeText) GetStrokeOverFillOk() (*bool, bool) {
+	if o == nil || IsNil(o.StrokeOverFill) {
+		return nil, false
+	}
+	return o.StrokeOverFill, true
+}
+
+// HasStrokeOverFill returns a boolean if a field has been set.
+func (o *AeText) HasStrokeOverFill() bool {
+	if o != nil && !IsNil(o.StrokeOverFill) {
+		return true
+	}
+
+	return false
+}
+
+// SetStrokeOverFill gets a reference to the given bool and assigns it to the StrokeOverFill field.
+func (o *AeText) SetStrokeOverFill(v bool) {
+	o.StrokeOverFill = &v
+}
+
 // GetStrokeThickness returns the StrokeThickness field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeText) GetStrokeThickness() float64 {
 	if o == nil || IsNil(o.StrokeThickness.Get()) {
@@ -815,6 +1291,81 @@ func (o *AeText) SetStrokeThicknessNil() {
 // UnsetStrokeThickness ensures that no value is present for StrokeThickness, not even an explicit nil
 func (o *AeText) UnsetStrokeThickness() {
 	o.StrokeThickness.Unset()
+}
+
+// GetStyleRuns returns the StyleRuns field value if set, zero value otherwise.
+func (o *AeText) GetStyleRuns() []AeTextStyleRun {
+	if o == nil || IsNil(o.StyleRuns) {
+		var ret []AeTextStyleRun
+		return ret
+	}
+	return o.StyleRuns
+}
+
+// GetStyleRunsOk returns a tuple with the StyleRuns field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeText) GetStyleRunsOk() ([]AeTextStyleRun, bool) {
+	if o == nil || IsNil(o.StyleRuns) {
+		return nil, false
+	}
+	return o.StyleRuns, true
+}
+
+// HasStyleRuns returns a boolean if a field has been set.
+func (o *AeText) HasStyleRuns() bool {
+	if o != nil && !IsNil(o.StyleRuns) {
+		return true
+	}
+
+	return false
+}
+
+// SetStyleRuns gets a reference to the given []AeTextStyleRun and assigns it to the StyleRuns field.
+func (o *AeText) SetStyleRuns(v []AeTextStyleRun) {
+	o.StyleRuns = v
+}
+
+// GetTextComposer returns the TextComposer field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeText) GetTextComposer() string {
+	if o == nil || IsNil(o.TextComposer.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.TextComposer.Get()
+}
+
+// GetTextComposerOk returns a tuple with the TextComposer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeText) GetTextComposerOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TextComposer.Get(), o.TextComposer.IsSet()
+}
+
+// HasTextComposer returns a boolean if a field has been set.
+func (o *AeText) HasTextComposer() bool {
+	if o != nil && o.TextComposer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTextComposer gets a reference to the given NullableString and assigns it to the TextComposer field.
+func (o *AeText) SetTextComposer(v string) {
+	o.TextComposer.Set(&v)
+}
+
+// SetTextComposerNil sets the value for TextComposer to be an explicit nil
+func (o *AeText) SetTextComposerNil() {
+	o.TextComposer.Set(nil)
+}
+
+// UnsetTextComposer ensures that no value is present for TextComposer, not even an explicit nil
+func (o *AeText) UnsetTextComposer() {
+	o.TextComposer.Unset()
 }
 
 // GetTracking returns the Tracking field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -916,17 +1467,35 @@ func (o AeText) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AllCaps) {
 		toSerialize["allCaps"] = o.AllCaps
 	}
+	if !IsNil(o.ApplyFill) {
+		toSerialize["applyFill"] = o.ApplyFill
+	}
+	if !IsNil(o.ApplyStroke) {
+		toSerialize["applyStroke"] = o.ApplyStroke
+	}
 	if o.BaselineLocs.IsSet() {
 		toSerialize["baselineLocs"] = o.BaselineLocs.Get()
 	}
 	if o.BaselineShift.IsSet() {
 		toSerialize["baselineShift"] = o.BaselineShift.Get()
 	}
+	if o.BoxFrame.IsSet() {
+		toSerialize["boxFrame"] = o.BoxFrame.Get()
+	}
 	if o.Color.IsSet() {
 		toSerialize["color"] = o.Color.Get()
 	}
+	if !IsNil(o.FauxBold) {
+		toSerialize["fauxBold"] = o.FauxBold
+	}
+	if !IsNil(o.FauxItalic) {
+		toSerialize["fauxItalic"] = o.FauxItalic
+	}
 	if o.FontFamily.IsSet() {
 		toSerialize["fontFamily"] = o.FontFamily.Get()
+	}
+	if o.FontIndex.IsSet() {
+		toSerialize["fontIndex"] = o.FontIndex.Get()
 	}
 	if o.FontLocation.IsSet() {
 		toSerialize["fontLocation"] = o.FontLocation.Get()
@@ -940,6 +1509,9 @@ func (o AeText) ToMap() (map[string]interface{}, error) {
 	if o.FontStyle.IsSet() {
 		toSerialize["fontStyle"] = o.FontStyle.Get()
 	}
+	if !IsNil(o.Fonts) {
+		toSerialize["fonts"] = o.Fonts
+	}
 	if !IsNil(o.HasColorFill) {
 		toSerialize["hasColorFill"] = o.HasColorFill
 	}
@@ -952,8 +1524,20 @@ func (o AeText) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Input) {
 		toSerialize["input"] = o.Input
 	}
+	if o.Justification.IsSet() {
+		toSerialize["justification"] = o.Justification.Get()
+	}
+	if !IsNil(o.Kerning) {
+		toSerialize["kerning"] = o.Kerning
+	}
 	if o.LineHeight.IsSet() {
 		toSerialize["lineHeight"] = o.LineHeight.Get()
+	}
+	if o.LineOrientation.IsSet() {
+		toSerialize["lineOrientation"] = o.LineOrientation.Get()
+	}
+	if !IsNil(o.ParagraphRuns) {
+		toSerialize["paragraphRuns"] = o.ParagraphRuns
 	}
 	if o.ScaleX.IsSet() {
 		toSerialize["scaleX"] = o.ScaleX.Get()
@@ -964,8 +1548,17 @@ func (o AeText) ToMap() (map[string]interface{}, error) {
 	if o.StrokeColor.IsSet() {
 		toSerialize["strokeColor"] = o.StrokeColor.Get()
 	}
+	if !IsNil(o.StrokeOverFill) {
+		toSerialize["strokeOverFill"] = o.StrokeOverFill
+	}
 	if o.StrokeThickness.IsSet() {
 		toSerialize["strokeThickness"] = o.StrokeThickness.Get()
+	}
+	if !IsNil(o.StyleRuns) {
+		toSerialize["styleRuns"] = o.StyleRuns
+	}
+	if o.TextComposer.IsSet() {
+		toSerialize["textComposer"] = o.TextComposer.Get()
 	}
 	if o.Tracking.IsSet() {
 		toSerialize["tracking"] = o.Tracking.Get()

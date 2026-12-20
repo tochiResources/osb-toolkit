@@ -17,6 +17,12 @@ pub struct AeText {
     /// The allCaps field of AeText.
     #[serde(rename = "allCaps", skip_serializing_if = "Option::is_none")]
     pub all_caps: Option<bool>,
+    /// Whether fill is applied.
+    #[serde(rename = "applyFill", skip_serializing_if = "Option::is_none")]
+    pub apply_fill: Option<bool>,
+    /// Whether stroke is applied.
+    #[serde(rename = "applyStroke", skip_serializing_if = "Option::is_none")]
+    pub apply_stroke: Option<bool>,
     /// The baselineLocs field of AeText.
     #[serde(
         rename = "baselineLocs",
@@ -33,6 +39,14 @@ pub struct AeText {
         skip_serializing_if = "Option::is_none"
     )]
     pub baseline_shift: Option<Option<f64>>,
+    /// The paragraph (box) text frame.
+    #[serde(
+        rename = "boxFrame",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub box_frame: Option<Option<Box<models::AeTextBox>>>,
     /// The color field of AeText.
     #[serde(
         rename = "color",
@@ -41,6 +55,12 @@ pub struct AeText {
         skip_serializing_if = "Option::is_none"
     )]
     pub color: Option<Option<String>>,
+    /// Whether faux bold is on.
+    #[serde(rename = "fauxBold", skip_serializing_if = "Option::is_none")]
+    pub faux_bold: Option<bool>,
+    /// Whether faux italic is on.
+    #[serde(rename = "fauxItalic", skip_serializing_if = "Option::is_none")]
+    pub faux_italic: Option<bool>,
     /// The fontFamily field of AeText.
     #[serde(
         rename = "fontFamily",
@@ -49,6 +69,14 @@ pub struct AeText {
         skip_serializing_if = "Option::is_none"
     )]
     pub font_family: Option<Option<String>>,
+    /// The selected font index.
+    #[serde(
+        rename = "fontIndex",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub font_index: Option<Option<i32>>,
     /// The fontLocation field of AeText.
     #[serde(
         rename = "fontLocation",
@@ -81,6 +109,9 @@ pub struct AeText {
         skip_serializing_if = "Option::is_none"
     )]
     pub font_style: Option<Option<String>>,
+    /// The document's font list.
+    #[serde(rename = "fonts", skip_serializing_if = "Option::is_none")]
+    pub fonts: Option<Vec<String>>,
     /// The hasColorFill field of AeText.
     #[serde(rename = "hasColorFill", skip_serializing_if = "Option::is_none")]
     pub has_color_fill: Option<bool>,
@@ -93,6 +124,17 @@ pub struct AeText {
     /// The input field of AeText.
     #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
     pub input: Option<String>,
+    /// The paragraph justification.
+    #[serde(
+        rename = "justification",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub justification: Option<Option<String>>,
+    /// Manual kerning runs.
+    #[serde(rename = "kerning", skip_serializing_if = "Option::is_none")]
+    pub kerning: Option<Vec<models::AeKernRun>>,
     /// The lineHeight field of AeText.
     #[serde(
         rename = "lineHeight",
@@ -101,6 +143,17 @@ pub struct AeText {
         skip_serializing_if = "Option::is_none"
     )]
     pub line_height: Option<Option<f64>>,
+    /// The line orientation (`horizontal`/`vertical`).
+    #[serde(
+        rename = "lineOrientation",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub line_orientation: Option<Option<String>>,
+    /// Paragraph runs.
+    #[serde(rename = "paragraphRuns", skip_serializing_if = "Option::is_none")]
+    pub paragraph_runs: Option<Vec<models::AeTextParagraphRun>>,
     /// The scaleX field of AeText.
     #[serde(
         rename = "scaleX",
@@ -125,6 +178,9 @@ pub struct AeText {
         skip_serializing_if = "Option::is_none"
     )]
     pub stroke_color: Option<Option<String>>,
+    /// Whether stroke draws over fill.
+    #[serde(rename = "strokeOverFill", skip_serializing_if = "Option::is_none")]
+    pub stroke_over_fill: Option<bool>,
     /// The strokeThickness field of AeText.
     #[serde(
         rename = "strokeThickness",
@@ -133,6 +189,17 @@ pub struct AeText {
         skip_serializing_if = "Option::is_none"
     )]
     pub stroke_thickness: Option<Option<f64>>,
+    /// Style runs.
+    #[serde(rename = "styleRuns", skip_serializing_if = "Option::is_none")]
+    pub style_runs: Option<Vec<models::AeTextStyleRun>>,
+    /// The text composer name.
+    #[serde(
+        rename = "textComposer",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub text_composer: Option<Option<String>>,
     /// The tracking field of AeText.
     #[serde(
         rename = "tracking",
@@ -156,23 +223,37 @@ impl AeText {
     pub fn new() -> AeText {
         AeText {
             all_caps: None,
+            apply_fill: None,
+            apply_stroke: None,
             baseline_locs: None,
             baseline_shift: None,
+            box_frame: None,
             color: None,
+            faux_bold: None,
+            faux_italic: None,
             font_family: None,
+            font_index: None,
             font_location: None,
             font_name: None,
             font_size: None,
             font_style: None,
+            fonts: None,
             has_color_fill: None,
             has_stroke: None,
             horizontal: None,
             input: None,
+            justification: None,
+            kerning: None,
             line_height: None,
+            line_orientation: None,
+            paragraph_runs: None,
             scale_x: None,
             scale_y: None,
             stroke_color: None,
+            stroke_over_fill: None,
             stroke_thickness: None,
+            style_runs: None,
+            text_composer: None,
             tracking: None,
             tsume: None,
         }
