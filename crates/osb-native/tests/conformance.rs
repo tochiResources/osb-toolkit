@@ -139,6 +139,41 @@ fn reads_the_golden_live_snapshot() {
 }
 
 #[test]
+fn parses_and_writes_after_effects_documents() {
+    let xml = br#"<?xml version="1.0"?>
+<AfterEffectsProject><head bdata="000000000f110e02"/><Fold><string>Root &amp; co</string></Fold><nhed bdata="00000000000000000000000000000002"/></AfterEffectsProject>"#;
+    let document = call(json!({
+        "op": "AfterEffects.parseDocument",
+        "bytes": xml.to_vec(),
+        "format": "aepx"
+    }));
+    assert!(document["error"].is_null(), "{document}");
+    assert_eq!(document["chunks"].as_array().unwrap().len(), 3);
+    let binary = call(json!({ "op": "AfterEffects.writeAep", "document": document }));
+    assert!(binary["error"].is_null(), "{binary}");
+    assert!(binary["report"]["lossless"].as_bool().unwrap());
+    assert_eq!(binary["bytes"].as_array().unwrap()[0], 0x52);
+    let reparsed = call(json!({
+        "op": "AfterEffects.parseDocument",
+        "bytes": binary["bytes"]
+    }));
+    assert_eq!(reparsed, document, "{reparsed}");
+    let xml_again = call(json!({
+        "op": "AfterEffects.writeAepx",
+        "document": reparsed,
+        "allowLosses": false
+    }));
+    assert!(xml_again["error"].is_null(), "{xml_again}");
+    assert!(xml_again["report"]["lossless"].as_bool().unwrap());
+    let reparsed_xml = call(json!({
+        "op": "AfterEffects.parseDocument",
+        "bytes": xml_again["bytes"],
+        "format": "aepx"
+    }));
+    assert_eq!(reparsed_xml, document, "{reparsed_xml}");
+}
+
+#[test]
 fn reports_unparseable_after_effects_projects() {
     let result = call(json!({ "op": "AfterEffects.parseAep", "bytes": [1, 2, 3, 4] }));
     assert!(result["error"].is_string(), "{result}");

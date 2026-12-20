@@ -20,10 +20,13 @@
 //! (which builds on `rioam2/rifx`), keeping the same offsets and flag bits.
 
 pub mod aepx;
+mod aepx_write;
+pub mod document;
 mod error;
 mod item;
 mod layer;
 mod property;
+pub mod report;
 pub mod rifx;
 pub mod tree;
 pub mod typed;
@@ -33,10 +36,12 @@ use std::io::Read;
 use std::path::Path;
 
 pub use aepx::{index_aepx, is_aepx, parse_any, AepxDrafts};
+pub use document::AeDocument;
 pub use error::{AeError, AeResult};
 pub use item::{FootageType, Item, ItemType};
 pub use layer::{Layer, LayerFrameBlendMode, LayerQuality, LayerSamplingMode};
 pub use property::{Interpolation, Keyframe, Marker, Property, PropertyType, Stream, TextDocument};
+pub use report::{AeLoss, AeReport};
 pub use rifx::{Block, Data, List};
 pub use tree::{AepFile, Body, Chunk, Draft, EntryKind, IndexEntry, Limits, TreeIndex};
 

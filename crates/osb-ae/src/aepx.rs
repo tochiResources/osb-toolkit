@@ -716,7 +716,7 @@ fn decode_entities_into(raw: &[u8], offset: usize, out: &mut Vec<u8>) -> AeResul
     Ok(())
 }
 
-fn alias_json(attrs: &[(String, String)]) -> String {
+pub(crate) fn alias_json(attrs: &[(String, String)]) -> String {
     let mut out = String::from("{");
     for (index, (key, value)) in attrs.iter().enumerate() {
         if index > 0 {

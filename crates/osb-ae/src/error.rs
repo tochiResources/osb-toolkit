@@ -1,5 +1,7 @@
 use thiserror::Error;
 
+use crate::report::AeReport;
+
 /// Errors produced while parsing or writing After Effects projects.
 #[derive(Debug, Error)]
 pub enum AeError {
@@ -34,6 +36,10 @@ pub enum AeError {
     /// The `.aepx` XML is not in the supported, well-formed subset.
     #[error("malformed .aepx XML at byte {offset}: {what}")]
     Xml { offset: usize, what: String },
+
+    /// The write would lose data and `allowLosses` was not enabled.
+    #[error("{0}")]
+    Lossy(AeReport),
 
     /// Reading or writing the file failed.
     #[error("i/o error: {0}")]

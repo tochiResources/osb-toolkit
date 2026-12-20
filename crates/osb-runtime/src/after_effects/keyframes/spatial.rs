@@ -155,10 +155,9 @@ pub fn spatial_tangents(keys: &[Keyframe], i: usize) -> ([f64; 3], [f64; 3]) {
     }
 }
 
-pub(crate) fn spatial_seg_for(
-    keys: &[Keyframe],
-    i: usize,
-) -> Option<([f64; 3], [f64; 3], [[f64; 3]; 4])> {
+type SpatialSegment = ([f64; 3], [f64; 3], [[f64; 3]; 4]);
+
+pub(crate) fn spatial_seg_for(keys: &[Keyframe], i: usize) -> Option<SpatialSegment> {
     let a = keys.get(i)?;
     let b = keys.get(i + 1)?;
     let p0 = value3(&a.value);

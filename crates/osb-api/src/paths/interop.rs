@@ -39,6 +39,42 @@ pub(crate) fn after_effects_parse_live() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/AfterEffects.parseDocument",
+    tag = "AfterEffects",
+    operation_id = "AfterEffects.parseDocument",
+    description = "Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.",
+    request_body = crate::after_effects::AeDocumentParseRequest,
+    responses((status = 200, description = "The lossless document", body = crate::after_effects::AeDocument))
+)]
+#[allow(dead_code)]
+pub(crate) fn after_effects_parse_document() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/AfterEffects.writeAep",
+    tag = "AfterEffects",
+    operation_id = "AfterEffects.writeAep",
+    description = "Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.",
+    request_body = crate::after_effects::AeWriteDocumentRequest,
+    responses((status = 200, description = "The written bytes and loss report", body = crate::after_effects::AeWriteResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn after_effects_write_aep() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/AfterEffects.writeAepx",
+    tag = "AfterEffects",
+    operation_id = "AfterEffects.writeAepx",
+    description = "Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.",
+    request_body = crate::after_effects::AeWriteDocumentRequest,
+    responses((status = 200, description = "The written bytes and loss report", body = crate::after_effects::AeWriteResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn after_effects_write_aepx() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/ImportPlan.create",
     tag = "ImportPlan",
     operation_id = "ImportPlan.create",

@@ -4,6 +4,12 @@ use serde_json::Value;
 
 use super::parse_request;
 use crate::{error_json, to_json};
+use osb_ae::tree::{Body, Chunk};
+use osb_ae::AepFile;
+use osb_api::after_effects::{
+    AeDocument as WireDocument, AeDocumentChunk, AeDocumentFormat, AeDocumentParseRequest,
+    AeReport as WireReport, AeReportLoss, AeWriteDocumentRequest, AeWriteResult,
+};
 
 pub(super) fn ae_project_json(
     result: Result<osb_ae::Project, osb_ae::AeError>,
@@ -81,4 +87,241 @@ pub(super) fn bake_ae(
         crate::apply::apply_ae_project(&mut project, &context, options.clip_to_layer);
     }
     (project, options)
+}
+
+fn chunk_id(text: &str) -> Result<[u8; 4], String> {
+    let bytes = text.as_bytes();
+    if bytes.is_empty() || bytes.len() > 4 || !bytes.iter().all(|byte| byte.is_ascii_graphic()) {
+        return Err(format!(
+            "invalid chunk id `{text}` (expected 1 to 4 printable ASCII bytes)"
+        ));
+    }
+    let mut id = [b' '; 4];
+    for (target, source) in id.iter_mut().zip(bytes) {
+        *target = *source;
+    }
+    Ok(id)
+}
+
+fn id_text(id: &[u8; 4]) -> String {
+    let end = id
+        .iter()
+        .rposition(|byte| *byte != b' ' && *byte != 0)
+        .map_or(0, |index| index + 1);
+    String::from_utf8_lossy(&id[..end]).into_owned()
+}
+
+fn wire_chunk_to_osb(chunk: &AeDocumentChunk) -> Result<Chunk, String> {
+    let id = chunk_id(&chunk.id)?;
+    let body = if chunk.nested {
+        if chunk.opaque || chunk.list_type.is_some() {
+            return Err(format!("chunk `{}` is both nested and a list", chunk.id));
+        }
+        let children = chunk
+            .children
+            .iter()
+            .map(wire_chunk_to_osb)
+            .collect::<Result<Vec<_>, _>>()?;
+        Body::Chunks(children)
+    } else if let Some(list_type) = &chunk.list_type {
+        let list_type = chunk_id(list_type)?;
+        if chunk.opaque {
+            Body::OpaqueList {
+                list_type,
+                data: chunk.data.clone(),
+            }
+        } else {
+            if !chunk.data.is_empty() {
+                return Err(format!(
+                    "parsed list chunk `{}` cannot carry data bytes",
+                    chunk.id
+                ));
+            }
+            let children = chunk
+                .children
+                .iter()
+                .map(wire_chunk_to_osb)
+                .collect::<Result<Vec<_>, _>>()?;
+            Body::List {
+                list_type,
+                children,
+            }
+        }
+    } else {
+        if !chunk.children.is_empty() {
+            return Err(format!(
+                "data chunk `{}` cannot carry child chunks",
+                chunk.id
+            ));
+        }
+        Body::Data(chunk.data.clone())
+    };
+    Ok(Chunk {
+        id,
+        body,
+        pad: chunk.pad,
+    })
+}
+
+fn wire_to_file(document: &WireDocument) -> Result<AepFile, String> {
+    let chunks = document
+        .chunks
+        .iter()
+        .map(wire_chunk_to_osb)
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(AepFile {
+        chunks,
+        trailer: document.trailer.clone(),
+    })
+}
+
+fn chunk_to_wire(chunk: &Chunk) -> AeDocumentChunk {
+    let (data, list_type, children, opaque, nested) = match &chunk.body {
+        Body::Data(data) => (data.clone(), None, Vec::new(), false, false),
+        Body::Chunks(children) => (
+            Vec::new(),
+            None,
+            children.iter().map(chunk_to_wire).collect(),
+            false,
+            true,
+        ),
+        Body::List {
+            list_type,
+            children,
+        } => (
+            Vec::new(),
+            Some(id_text(list_type)),
+            children.iter().map(chunk_to_wire).collect(),
+            false,
+            false,
+        ),
+        Body::OpaqueList { list_type, data } => (
+            data.clone(),
+            Some(id_text(list_type)),
+            Vec::new(),
+            true,
+            false,
+        ),
+    };
+    AeDocumentChunk {
+        id: id_text(&chunk.id),
+        data,
+        list_type,
+        children,
+        opaque,
+        nested,
+        pad: chunk.pad,
+    }
+}
+
+fn file_to_wire(file: &AepFile) -> WireDocument {
+    WireDocument {
+        chunks: file.chunks.iter().map(chunk_to_wire).collect(),
+        trailer: file.trailer.clone(),
+    }
+}
+
+fn report_to_wire(report: &osb_ae::AeReport) -> WireReport {
+    WireReport {
+        lossless: report.is_lossless(),
+        total: report.total(),
+        categories: report.categories().into_iter().collect(),
+        losses: report
+            .losses
+            .iter()
+            .map(|loss| AeReportLoss {
+                category: loss.category.clone(),
+                detail: loss.detail.clone(),
+            })
+            .collect(),
+        limitations: report.limitations.clone(),
+    }
+}
+
+fn infer_format(path: Option<&str>, bytes: &[u8]) -> AeDocumentFormat {
+    if let Some(path) = path {
+        let lower = path.to_ascii_lowercase();
+        if lower.ends_with(".aepx") {
+            return AeDocumentFormat::Aepx;
+        }
+        if lower.ends_with(".aep") {
+            return AeDocumentFormat::Aep;
+        }
+    }
+    if bytes.starts_with(b"RIFX") {
+        AeDocumentFormat::Aep
+    } else if osb_ae::is_aepx(bytes) {
+        AeDocumentFormat::Aepx
+    } else {
+        AeDocumentFormat::Aep
+    }
+}
+
+pub(super) fn parse_document(value: &Value) -> String {
+    let request: AeDocumentParseRequest = request!(value);
+    let (bytes, path) = if !request.bytes.is_empty() {
+        (request.bytes, request.path)
+    } else if let Some(path) = &request.path {
+        match osb_core::io::read(path) {
+            Ok(bytes) => (bytes, Some(path.clone())),
+            Err(error) => return error_json(&error.to_string()),
+        }
+    } else {
+        return error_json("AfterEffects.parseDocument requires `path` or `bytes`");
+    };
+    let format = request
+        .format
+        .unwrap_or_else(|| infer_format(path.as_deref(), &bytes));
+    let document = match format {
+        AeDocumentFormat::Aep => osb_ae::AeDocument::parse_aep(&bytes),
+        AeDocumentFormat::Aepx => osb_ae::AeDocument::parse_aepx(&bytes),
+    };
+    match document {
+        Ok(document) => to_json(&file_to_wire(document.file())),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn write_document_result(bytes: Vec<u8>, report: osb_ae::AeReport, path: Option<String>) -> String {
+    if let Some(path) = path {
+        if let Err(error) = osb_core::io::write(&path, &bytes) {
+            return error_json(&error.to_string());
+        }
+    }
+    let result = AeWriteResult {
+        bytes,
+        report: report_to_wire(&report),
+    };
+    to_json(&result)
+}
+
+pub(super) fn write_aep(value: &Value) -> String {
+    let request: AeWriteDocumentRequest = request!(value);
+    let file = match wire_to_file(&request.document) {
+        Ok(file) => file,
+        Err(error) => return error_json(&error),
+    };
+    let document = osb_ae::AeDocument::from_file(file);
+    match document.write_aep_with_report() {
+        Ok((bytes, report)) => write_document_result(bytes, report, request.path),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn write_aepx(value: &Value) -> String {
+    let request: AeWriteDocumentRequest = request!(value);
+    let file = match wire_to_file(&request.document) {
+        Ok(file) => file,
+        Err(error) => return error_json(&error),
+    };
+    let document = osb_ae::AeDocument::from_file(file);
+    match document.write_aepx_with_report() {
+        Ok((bytes, report)) => {
+            if !report.is_lossless() && !request.allow_losses {
+                return error_json(&report.to_string());
+            }
+            write_document_result(bytes, report, request.path)
+        }
+        Err(error) => error_json(&error.to_string()),
+    }
 }
