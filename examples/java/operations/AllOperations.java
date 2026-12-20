@@ -1166,7 +1166,7 @@ public final class AllOperations {
                     new OperationCoverage("Sprite.parameterEasingAt", "Sprite", "client", "parameterEasingAt", "client.parameterEasingAt(options)"),
                     new OperationCoverage("Sprite.rotateEasingAt", "Sprite", "client", "rotateEasingAt", "client.rotateEasingAt(options)"),
                     new OperationCoverage("Sprite.scaleEasingAt", "Sprite", "client", "scaleEasingAt", "client.scaleEasingAt(options)"),
-                    new OperationCoverage("Sprite.scaleVecEasingAt", "Sprite", "client", "scaleVecEasingAt", "client.scaleVecEasingAt(options)"),
+                    new OperationCoverage("Sprite.scaleVecEasingAt", "Sprite", "client", "scaleVecEasingAt", "client.scaleVecEasingAt(options)")
             );
 
     private AllOperations() {}
