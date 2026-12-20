@@ -86,6 +86,7 @@ yarn sdk:build --target windows-x64
 yarn sdk:build --help  # target, profile and component flags
 yarn sdk:build --target windows-x86,linux-arm  # 32-bit targets (needs their Rust targets/linkers)
 yarn sdk:test --target windows-x64  # run examples against the staged built SDKs
+yarn bench             # benchmark every SDK (docs/benchmarks.md)
 yarn sdk:changelog --dry-run  # preview syncing root version/changelog to SDKs
 yarn sdk:publish --dry-run    # preview publishing changed SDK versions
 

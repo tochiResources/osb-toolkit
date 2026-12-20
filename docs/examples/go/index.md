@@ -82,6 +82,18 @@ operation with its tag, client expression, method name and call shape:
 go run ./operations/all_operations.go
 ```
 
+## Benchmark
+
+[`benchmark/benchmark.go`](./benchmark/benchmark) times the per-call transport cost (`Engine.version`) and
+`Parsing.parseOsb`, `Diagnostics.diagnoseOsb` and `Optimize.optimizeOsb` on a
+generated storyboard of 4,000 sprites, and prints one `BENCH {json}` line.
+`yarn bench` runs every SDK's benchmark and tabulates them; see
+[the benchmarks page](https://github.com/tochiResources/osb-toolkit/blob/dev/docs/benchmarks.md).
+
+```bash
+go run ./benchmark/benchmark.go
+```
+
 ## Running
 
 From `examples/go`:

@@ -89,6 +89,18 @@ operation with its tag, client expression, method name and call shape:
 node examples/java/run.mjs operations/AllOperations.java
 ```
 
+## Benchmark
+
+[`benchmark/Benchmark.java`](./benchmark/Benchmark) times the per-call transport cost (`Engine.version`) and
+`Parsing.parseOsb`, `Diagnostics.diagnoseOsb` and `Optimize.optimizeOsb` on a
+generated storyboard of 4,000 sprites, and prints one `BENCH {json}` line.
+`yarn bench` runs every SDK's benchmark and tabulates them; see
+[the benchmarks page](https://github.com/tochiResources/osb-toolkit/blob/dev/docs/benchmarks.md).
+
+```bash
+node examples/java/run.mjs benchmark/Benchmark.java
+```
+
 ## Running
 
 Run from the repository root:

@@ -182,6 +182,16 @@
         ]
       },
       {
+        "text": "Benchmark",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Benchmark",
+            "link": "/examples/typescript/benchmark/benchmark"
+          }
+        ]
+      },
+      {
         "text": "Operations",
         "collapsed": true,
         "items": [
@@ -360,6 +370,16 @@
           {
             "text": "Timeline helper client",
             "link": "/examples/python/libraries/timeline"
+          }
+        ]
+      },
+      {
+        "text": "Benchmark",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Benchmark",
+            "link": "/examples/python/benchmark/benchmark"
           }
         ]
       },
@@ -550,6 +570,16 @@
         ]
       },
       {
+        "text": "Benchmark",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Benchmark",
+            "link": "/examples/csharp/benchmark/Benchmark"
+          }
+        ]
+      },
+      {
         "text": "Operations",
         "collapsed": true,
         "items": [
@@ -728,6 +758,16 @@
           {
             "text": "Timeline",
             "link": "/examples/java/libraries/Timeline"
+          }
+        ]
+      },
+      {
+        "text": "Benchmark",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Benchmark",
+            "link": "/examples/java/benchmark/Benchmark"
           }
         ]
       },
@@ -918,6 +958,16 @@
         ]
       },
       {
+        "text": "Benchmark",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Benchmark",
+            "link": "/examples/go/benchmark/benchmark"
+          }
+        ]
+      },
+      {
         "text": "Operations",
         "collapsed": true,
         "items": [
@@ -1080,6 +1130,16 @@
           {
             "text": "Timeline helper client",
             "link": "/examples/rust/libraries/timeline"
+          }
+        ]
+      },
+      {
+        "text": "Benchmark",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Benchmark",
+            "link": "/examples/rust/benchmark/benchmark"
           }
         ]
       },
@@ -1262,6 +1322,16 @@
           {
             "text": "Timeline helper client",
             "link": "/examples/cpp/libraries/timeline"
+          }
+        ]
+      },
+      {
+        "text": "Benchmark",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Benchmark",
+            "link": "/examples/cpp/benchmark/benchmark"
           }
         ]
       },

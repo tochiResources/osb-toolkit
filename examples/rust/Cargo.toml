@@ -141,3 +141,7 @@ path = "libraries/io.rs"
 [[example]]
 name = "all_operations"
 path = "operations/all_operations.rs"
+
+[[example]]
+name = "benchmark"
+path = "benchmark/benchmark.rs"

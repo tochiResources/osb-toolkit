@@ -80,6 +80,18 @@ point. A small build target stamps the selected entry point so incremental
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`AllOperations.cs`](./operations/AllOperations) | A compile-checked operation coverage manifest listing **every** osbClient operation with its tag, client expression, method name and call shape. |
 
+## Benchmark
+
+[`benchmark/Benchmark.cs`](./benchmark/Benchmark) times the per-call transport cost (`Engine.version`) and
+`Parsing.parseOsb`, `Diagnostics.diagnoseOsb` and `Optimize.optimizeOsb` on a
+generated storyboard of 4,000 sprites, and prints one `BENCH {json}` line.
+`yarn bench` runs every SDK's benchmark and tabulates them; see
+[the benchmarks page](https://github.com/tochiResources/osb-toolkit/blob/dev/docs/benchmarks.md).
+
+```bash
+dotnet run -c Release --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Benchmark.Benchmark
+```
+
 ## Running
 
 The examples require the .NET 8 SDK or newer and a built native library

@@ -18,7 +18,7 @@ param(
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $out = if ($env:OSBTK_CPP_OUT) { $env:OSBTK_CPP_OUT } else { Join-Path $PSScriptRoot "build" }
-$categories = @("storyboard", "runtime", "libraries", "operations")
+$categories = @("storyboard", "runtime", "libraries", "operations", "benchmark")
 
 if ($Clean) {
     if (Test-Path $out) { Remove-Item -Recurse -Force $out }
@@ -99,11 +99,11 @@ foreach ($item in $selected) {
     Write-Host "==> building $($item.Relative)"
     $compileCode = 0
     if ($onWindows) {
-        $command = "call `"$devcmd`" -arch=x64 -no_logo >nul && cl /nologo /std:c++17 /EHsc /I `"$includeBinding`" /I `"$includeExamples`" `"$($item.Source)`" /Fo:`"$obj`" /Fe:`"$exe`""
+        $command = "call `"$devcmd`" -arch=x64 -no_logo >nul && cl /nologo /std:c++17 /EHsc /O2 /I `"$includeBinding`" /I `"$includeExamples`" `"$($item.Source)`" /Fo:`"$obj`" /Fe:`"$exe`""
         cmd /c $command
         $compileCode = $LASTEXITCODE
     } else {
-        c++ -std=c++17 -I "$includeBinding" -I "$includeExamples" "$($item.Source)" -o "$exe"
+        c++ -std=c++17 -O2 -I "$includeBinding" -I "$includeExamples" "$($item.Source)" -o "$exe"
         $compileCode = $LASTEXITCODE
     }
     if ($compileCode -ne 0) {

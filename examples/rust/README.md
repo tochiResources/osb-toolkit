@@ -69,6 +69,18 @@ operation with its tag, client expression, method name and call shape:
 cargo run --manifest-path examples/rust/Cargo.toml --example all_operations
 ```
 
+## Benchmark
+
+[`benchmark/benchmark.rs`](./benchmark/benchmark.rs) times the per-call transport cost (`Engine.version`) and
+`Parsing.parseOsb`, `Diagnostics.diagnoseOsb` and `Optimize.optimizeOsb` on a
+generated storyboard of 4,000 sprites, and prints one `BENCH {json}` line.
+`yarn bench` runs every SDK's benchmark and tabulates them; see
+[the benchmarks page](../../docs/benchmarks.md).
+
+```bash
+cargo run --release --manifest-path examples/rust/Cargo.toml --example benchmark
+```
+
 ## Running
 
 Run any example from the repository root with Cargo's `--manifest-path` option:

@@ -64,6 +64,7 @@ const categories = [
   { dir: 'storyboard', title: 'Storyboard' },
   { dir: 'runtime', title: 'Runtime' },
   { dir: 'libraries', title: 'Libraries' },
+  { dir: 'benchmark', title: 'Benchmark' },
   { dir: 'operations', title: 'Operations' },
 ];
 

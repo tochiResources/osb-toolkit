@@ -74,6 +74,18 @@ operation with its tag, client expression, method name and call shape:
 .\examples\cpp\build.ps1 operations/all_operations
 ```
 
+## Benchmark
+
+[`benchmark/benchmark.cpp`](./benchmark/benchmark.cpp) times the per-call transport cost (`Engine.version`) and
+`Parsing.parseOsb`, `Diagnostics.diagnoseOsb` and `Optimize.optimizeOsb` on a
+generated storyboard of 4,000 sprites, and prints one `BENCH {json}` line.
+`yarn bench` runs every SDK's benchmark and tabulates them; see
+[the benchmarks page](../../docs/benchmarks.md).
+
+```powershell
+.\examples\cpp\build.ps1 benchmark/benchmark
+```
+
 ## Building and running
 
 Run from the repository root. The helper script locates MSVC with `vswhere` on

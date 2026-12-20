@@ -1,0 +1,122 @@
+package benchmark;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+
+import moe.tochi.osbtk.model.OptimizeOptions;
+
+/**
+ * Benchmark: per-call transport cost and three storyboard-sized native operations.
+ *
+ * <p>Times {@code Engine.version} (the smallest call: what crossing into the native library and
+ * decoding the result costs) and {@code Parsing.parseOsb}, {@code Diagnostics.diagnoseOsb} and
+ * {@code Optimize.optimizeOsb} on one storyboard: the {@code .osb} file at {@code OSBTK_BENCH_OSB},
+ * or a generated one of {@code OSBTK_BENCH_SPRITES} sprites (default 4,000) with {@code
+ * OSBTK_BENCH_COMMANDS} commands each (default 24). {@code OSBTK_BENCH_RUNS} (default 7), {@code
+ * OSBTK_BENCH_WARMUPS} (default 1) and {@code OSBTK_BENCH_VERSION_CALLS} (default 10,000) set the
+ * timing. Prints one {@code BENCH {json}} line; {@code yarn bench} runs every SDK's benchmark over
+ * several scenarios and tabulates them.
+ *
+ * <p>Run from the repository root: {@code node examples/java/run.mjs benchmark/Benchmark.java}
+ */
+public final class Benchmark {
+    private static final int RUNS = setting("OSBTK_BENCH_RUNS", 7);
+    private static final int WARMUPS = setting("OSBTK_BENCH_WARMUPS", 1);
+    private static final int VERSION_CALLS = setting("OSBTK_BENCH_VERSION_CALLS", 10000);
+
+    private Benchmark() {}
+
+    private static int setting(String name, int fallback) {
+        String value = System.getenv(name);
+        return value == null || value.isEmpty() ? fallback : Integer.parseInt(value);
+    }
+
+    /**
+     * The benchmark storyboard: the {@code OSBTK_BENCH_OSB} file, or the generated one every SDK's
+     * benchmark builds the same way.
+     */
+    private static String storyboard() throws Exception {
+        String path = System.getenv("OSBTK_BENCH_OSB");
+        if (path != null && !path.isEmpty()) {
+            return Files.readString(Path.of(path), StandardCharsets.UTF_8);
+        }
+        int sprites = setting("OSBTK_BENCH_SPRITES", 4000);
+        int commands = setting("OSBTK_BENCH_COMMANDS", 24);
+        StringBuilder osb = new StringBuilder("[Events]\n");
+        for (int i = 0; i < sprites; i++) {
+            osb.append("Sprite,Foreground,Centre,\"sb/p").append(i % 50).append(".png\",320,240\n");
+            for (int k = 0; k < commands; k++) {
+                int c = k / 2;
+                int s = i * 10 + c * 500;
+                if (k % 2 == 0) {
+                    osb.append(" F,0,").append(s).append(',').append(s + 500).append(",0,1\n");
+                } else {
+                    osb.append(" M,1,").append(s).append(',').append(s + 500).append(',').append(c)
+                            .append(',').append(c * 2).append(',').append(c + 10).append(',')
+                            .append(c * 3).append('\n');
+                }
+            }
+        }
+        return osb.toString();
+    }
+
+    @FunctionalInterface
+    private interface Action {
+        void run() throws Exception;
+    }
+
+    /** The median of {@code RUNS} timed runs after the warm-ups, in milliseconds. */
+    private static double median(Action action) throws Exception {
+        for (int i = 0; i < WARMUPS; i++) {
+            action.run();
+        }
+        double[] runs = new double[RUNS];
+        for (int i = 0; i < RUNS; i++) {
+            long start = System.nanoTime();
+            action.run();
+            runs[i] = (System.nanoTime() - start) / 1e6;
+        }
+        Arrays.sort(runs);
+        return runs[RUNS / 2];
+    }
+
+    public static void main(String[] args) throws Exception {
+        String osb = storyboard();
+        OptimizeOptions optimizeOptions =
+                new OptimizeOptions()
+                        .deduplicate(true)
+                        .removeRedundant(false)
+                        .mergeAdjacent(false)
+                        .flattenLoops(false)
+                        .flattenTriggers(false)
+                        .deduplicateSprites(false)
+                        .sortSprites(false);
+
+        double versionMs =
+                median(
+                        () -> {
+                            for (int i = 0; i < VERSION_CALLS; i++) {
+                                moe.tochi.osbtk.client.core.Engine.version();
+                            }
+                        });
+        double parseMs = median(() -> moe.tochi.osbtk.client.core.Parsing.parseOsb(osb));
+        double diagnoseMs =
+                median(() -> moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseOsb(osb));
+        double optimizeMs =
+                median(
+                        () ->
+                                moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(
+                                        osb, optimizeOptions));
+
+        System.out.println(
+                String.format(
+                        java.util.Locale.ROOT,
+                        "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f}",
+                        versionMs * 1000 / VERSION_CALLS,
+                        parseMs,
+                        diagnoseMs,
+                        optimizeMs));
+    }
+}

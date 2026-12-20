@@ -64,6 +64,18 @@ its own runnable file. Shared fixtures and host helpers live in
 | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`all-operations.ts`](./operations/all-operations.ts) | A compile-checked operation coverage manifest listing **every** osbClient client operation (grouped by tag) with its client expression and options-object/no-argument call shape. |
 
+## Benchmark
+
+[`benchmark/benchmark.ts`](./benchmark/benchmark.ts) times the per-call transport cost (`Engine.version`) and
+`Parsing.parseOsb`, `Diagnostics.diagnoseOsb` and `Optimize.optimizeOsb` on a
+generated storyboard of 4,000 sprites, and prints one `BENCH {json}` line.
+`yarn bench` runs every SDK's benchmark and tabulates them; see
+[the benchmarks page](../../docs/benchmarks.md).
+
+```bash
+yarn tsx examples/typescript/benchmark/benchmark.ts
+```
+
 ## Running
 
 Run any example from the repository root after building the native WASM package

@@ -68,6 +68,18 @@ expression, method name and call shape:
 python examples/python/operations/all_operations.py
 ```
 
+## Benchmark
+
+[`benchmark/benchmark.py`](./benchmark/benchmark.py) times the per-call transport cost (`Engine.version`) and
+`Parsing.parseOsb`, `Diagnostics.diagnoseOsb` and `Optimize.optimizeOsb` on a
+generated storyboard of 4,000 sprites, and prints one `BENCH {json}` line.
+`yarn bench` runs every SDK's benchmark and tabulates them; see
+[the benchmarks page](../../docs/benchmarks.md).
+
+```bash
+python examples/python/benchmark/benchmark.py
+```
+
 ## Running
 
 The examples locate `packages/python` and the native library automatically from
