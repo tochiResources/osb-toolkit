@@ -8,11 +8,12 @@ import java.util.Arrays;
 import moe.tochi.osbtk.model.OptimizeOptions;
 
 /**
- * Benchmark: per-call transport cost and three storyboard-sized native operations.
+ * Benchmark: per-call transport cost and four storyboard-sized native operations.
  *
  * <p>Times {@code Engine.version} (the smallest call: what crossing into the native library and
- * decoding the result costs) and {@code Parsing.parseOsb}, {@code Diagnostics.diagnoseOsb} and
- * {@code Optimize.optimizeOsb} on one storyboard: the {@code .osb} file at {@code OSBTK_BENCH_OSB},
+ * decoding the result costs) and {@code Parsing.parseOsb}, {@code Diagnostics.diagnoseOsb},
+ * {@code Optimize.optimizeOsb} and the export (the parsed {@code Storyboard} model back to {@code
+ * .osb} text with {@code IO.exportStoryboard}, then written to a file) on one storyboard: the {@code .osb} file at {@code OSBTK_BENCH_OSB},
  * or a generated one of {@code OSBTK_BENCH_SPRITES} sprites (default 4,000) with {@code
  * OSBTK_BENCH_COMMANDS} commands each (default 24). {@code OSBTK_BENCH_RUNS} (default 7), {@code
  * OSBTK_BENCH_WARMUPS} (default 1) and {@code OSBTK_BENCH_VERSION_CALLS} (default 10,000) set the
@@ -110,13 +111,28 @@ public final class Benchmark {
                                 moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(
                                         osb, optimizeOptions));
 
+        // The export starts from the parsed model, the way a script that builds or
+        // edits a storyboard ends: model -> .osb text -> file.
+        moe.tochi.osbtk.model.Storyboard model =
+                moe.tochi.osbtk.client.core.Parsing.parseStoryboard(osb);
+        Path exportPath =
+                Path.of(System.getProperty("java.io.tmpdir"), "osbtk-bench-" + ProcessHandle.current().pid() + ".osb");
+        double exportMs =
+                median(
+                        () ->
+                                moe.tochi.osbtk.client.libraries.IO.writeString(
+                                        exportPath.toString(),
+                                        moe.tochi.osbtk.client.libraries.IO.exportStoryboard(model)));
+        Files.deleteIfExists(exportPath);
+
         System.out.println(
                 String.format(
                         java.util.Locale.ROOT,
-                        "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f}",
+                        "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f}",
                         versionMs * 1000 / VERSION_CALLS,
                         parseMs,
                         diagnoseMs,
-                        optimizeMs));
+                        optimizeMs,
+                        exportMs));
     }
 }

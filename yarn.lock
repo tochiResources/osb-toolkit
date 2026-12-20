@@ -588,7 +588,7 @@ __metadata:
       optional: true
   bin:
     dbx: dist/cli/index.js
-  checksum: 10c0/28754125ee93fe84c11835783967364f74a362f710bacc07ffbf2feb2e347ab8f1879e1b192b26904a275421ba24985b56442af5782d2404c6b88d6c55c0fadd
+  checksum: 10c0/92fa6c63d44a19bd387d47c471c28481e98b1cf6eca5105bb4f8904979f072e1e434cd9f70f994df340914c50b483f3552eeca80be3c0db1fea712d5d052d033
   languageName: node
   linkType: hard
 
@@ -1237,6 +1237,13 @@ __metadata:
     "@jridgewell/resolve-uri": "npm:^3.1.0"
     "@jridgewell/sourcemap-codec": "npm:^1.4.14"
   checksum: 10c0/4b30ec8cd56c5fd9a661f088230af01e0c1a3888d11ffb6b47639700f71225be21d1f7e168048d6d4f9449207b978a235c07c8f15c07705685d16dc06280e9d9
+  languageName: node
+  linkType: hard
+
+"@kurkle/color@npm:^0.6.6":
+  version: 0.6.6
+  resolution: "@kurkle/color@npm:0.6.6"
+  checksum: 10c0/ce7c1393621b5c8d51e51478ddb2390259af13e2673b5e10f145a468a5efc686e8c0072b6941fe58299817fac8f62576a7bdd4ab6ea218c9d85817e53b71bec8
   languageName: node
   linkType: hard
 
@@ -2244,9 +2251,11 @@ __metadata:
   resolution: "@tochii/osb-toolkit-docs@workspace:docs"
   dependencies:
     "@types/node": "catalog:"
+    chart.js: "npm:^4.6.3"
     tsx: "catalog:"
     typescript: "catalog:"
     vitepress: "npm:^1.6.4"
+    vue-chartjs: "npm:^5.3.7"
   languageName: unknown
   linkType: soft
 
@@ -3670,6 +3679,15 @@ __metadata:
   version: 3.0.0
   resolution: "character-entities-legacy@npm:3.0.0"
   checksum: 10c0/ec4b430af873661aa754a896a2b55af089b4e938d3d010fad5219299a6b6d32ab175142699ee250640678cd64bdecd6db3c9af0b8759ab7b155d970d84c4c7d1
+  languageName: node
+  linkType: hard
+
+"chart.js@npm:^4.6.3":
+  version: 4.6.3
+  resolution: "chart.js@npm:4.6.3"
+  dependencies:
+    "@kurkle/color": "npm:^0.6.6"
+  checksum: 10c0/b2e533a447c8b52a524da6b04277834297115f621314dee5552f73227e397218723de84bfca721fbb7cf7e7b9f4925b52be0314fe4dd5934ebd4adbad94c0b0f
   languageName: node
   linkType: hard
 
@@ -7751,6 +7769,16 @@ __metadata:
   bin:
     vitest: ./vitest.mjs
   checksum: 10c0/4f29cea4aa8e056ab1200708b423ad7cb2dfeaad0b80b3b49bdcb9f4064180f1cd09c2916035c7619135d0cd4d087c55fb6e7db5e4077a58fcb297fb44ffd77c
+  languageName: node
+  linkType: hard
+
+"vue-chartjs@npm:^5.3.7":
+  version: 5.3.7
+  resolution: "vue-chartjs@npm:5.3.7"
+  peerDependencies:
+    chart.js: ^4.1.1
+    vue: ^3.0.0-0 || ^2.7.0
+  checksum: 10c0/a3e70b76570608cb318a46c02f72835a460064c1a395c96ab68698770df7875acb4cc460e00c35dae99cd42bf8e815cbd875cc9e53770f4035d123afdb63a74c
   languageName: node
   linkType: hard
 

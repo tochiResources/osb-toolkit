@@ -1,8 +1,10 @@
-// Benchmark: per-call transport cost and three storyboard-sized native operations.
+// Benchmark: per-call transport cost and four storyboard-sized native operations.
 //
 // Times `Engine.Version` (the smallest call: what crossing into the native
 // library and decoding the result costs) and `Parsing.ParseOsb`,
-// `Diagnostics.DiagnoseOsb` and `Optimize.OptimizeOsb` on one storyboard: the
+// `Diagnostics.DiagnoseOsb`, `Optimize.OptimizeOsb` and the export (the parsed
+// `Storyboard` model back to `.osb` text with `IO.ExportStoryboard`, then
+// written to a file) on one storyboard: the
 // `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES
 // sprites (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24).
 // OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and
@@ -114,9 +116,20 @@ public static class Benchmark
             )
         );
 
+        // The export starts from the parsed model, the way a script that builds
+        // or edits a storyboard ends: model -> .osb text -> file.
+        var model = tochiRes.osbTK.Client.Core.Parsing.ParseStoryboard(osb);
+        string exportPath = Path.Combine(Path.GetTempPath(), $"osbtk-bench-{Environment.ProcessId}.osb");
+        double exportMs = Median(() =>
+        {
+            string text = tochiRes.osbTK.Client.Libraries.IO.ExportStoryboard(model);
+            tochiRes.osbTK.Client.Libraries.IO.WriteString(exportPath, text);
+        });
+        File.Delete(exportPath);
+
         Console.WriteLine(
             FormattableString.Invariant(
-                $"BENCH {{\"sdk\":\"csharp\",\"versionUs\":{versionMs * 1000 / VersionCalls:F2},\"parseOsbMs\":{parseMs:F1},\"diagnoseOsbMs\":{diagnoseMs:F1},\"optimizeOsbMs\":{optimizeMs:F1}}}"
+                $"BENCH {{\"sdk\":\"csharp\",\"versionUs\":{versionMs * 1000 / VersionCalls:F2},\"parseOsbMs\":{parseMs:F1},\"diagnoseOsbMs\":{diagnoseMs:F1},\"optimizeOsbMs\":{optimizeMs:F1},\"exportOsbMs\":{exportMs:F1}}}"
             )
         );
     }

@@ -1,6 +1,6 @@
 ---
 title: "Benchmark (Go)"
-description: "Per-call transport cost and three storyboard-sized native operations."
+description: "Per-call transport cost and four storyboard-sized native operations."
 outline: deep
 editLink: false
 ---
@@ -9,11 +9,11 @@ editLink: false
 
 # Benchmark
 
-Per-call transport cost and three storyboard-sized native operations.
+Per-call transport cost and four storyboard-sized native operations.
 
 Source: [`examples/go/benchmark/benchmark.go`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/go/benchmark/benchmark.go)
 
-Times Engine.Version (the smallest call: what crossing into the native library and decoding the result costs) and Parsing.ParseOsb, Diagnostics.DiagnoseOsb and Optimize.OptimizeOsb on a generated storyboard of 4,000 sprites and 96,000 commands. Prints one `BENCH {json}` line; `yarn bench` runs every SDK's benchmark and tabulates them.
+Times Engine.Version (the smallest call: what crossing into the native library and decoding the result costs) and Parsing.ParseOsb, Diagnostics.DiagnoseOsb, Optimize.OptimizeOsb and the export (the parsed Storyboard model back to `.osb` text with IO.ExportStoryboard, then written to a file) on one storyboard: the `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES sprites (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24). OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing. Prints one `BENCH {json}` line; `yarn bench` runs every SDK's benchmark over several scenarios and tabulates them.
 
 Run from examples/go:
 
@@ -21,120 +21,27 @@ Run from examples/go:
 go run ./benchmark/benchmark.go
 ```
 
-```go
-package main
+## Results
 
-import (
-	"context"
-	"fmt"
-	"sort"
-	"strings"
-	"time"
-
-	"github.com/tochiResources/osb-toolkit/packages/go/osb"
-	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
-	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-)
-
-const (
-	sprites      = 4000
-	versionCalls = 10000
-	runs         = 7
-)
-```
-
-storyboard is the benchmark storyboard: every SDK's benchmark generates the same text.
-
-```go
-func storyboard() string {
-	var osb strings.Builder
-	osb.WriteString("[Events]\n")
-	for i := 0; i < sprites; i++ {
-		fmt.Fprintf(&osb, "Sprite,Foreground,Centre,\"sb/p%d.png\",320,240\n", i%50)
-		for c := 0; c < 12; c++ {
-			s := i*10 + c*500
-			fmt.Fprintf(&osb, " F,0,%d,%d,0,1\n M,1,%d,%d,%d,%d,%d,%d\n", s, s+500, s, s+500, c, c*2, c+10, c*3)
-		}
-	}
-	return osb.String()
-}
-```
-
-median is the median of `runs` timed runs after one warm-up, in milliseconds.
-
-```go
-func median(action func() error) float64 {
-	if err := action(); err != nil {
-		panic(err)
-	}
-	times := make([]float64, runs)
-	for i := range times {
-		start := time.Now()
-		if err := action(); err != nil {
-			panic(err)
-		}
-		times[i] = float64(time.Since(start).Nanoseconds()) / 1e6
-	}
-	sort.Float64s(times)
-	return times[runs/2]
-}
-
-func main() {
-	ctx := context.Background()
-	client, err := clientkit.New()
-	if err != nil {
-		panic(err)
-	}
-	text := storyboard()
-	var optimizeOptions osb.OptimizeOptions
-	optimizeOptions.SetDeduplicate(true)
-	optimizeOptions.SetRemoveRedundant(false)
-	optimizeOptions.SetMergeAdjacent(false)
-	optimizeOptions.SetFlattenLoops(false)
-	optimizeOptions.SetFlattenTriggers(false)
-	optimizeOptions.SetDeduplicateSprites(false)
-	optimizeOptions.SetSortSprites(false)
-
-	versionMs := median(func() error {
-		for i := 0; i < versionCalls; i++ {
-			if _, _, err := client.Engine.Version(ctx); err != nil {
-				return err
-			}
-		}
-		return nil
-	})
-	parseMs := median(func() error {
-		_, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{Text: text})
-		return err
-	})
-	diagnoseMs := median(func() error {
-		_, _, err := client.Diagnostics.DiagnoseOsb(ctx, options.TextRequestOptions{Text: text})
-		return err
-	})
-	optimizeMs := median(func() error {
-		_, _, err := client.Optimize.OptimizeOsb(ctx, options.OptimizeRequestOptions{Text: text, Options: optimizeOptions})
-		return err
-	})
-
-	fmt.Printf(
-		"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f}\n",
-		versionMs*1000/versionCalls, parseMs, diagnoseMs, optimizeMs,
-	)
-}
-```
+<BenchmarkResults sdk="go" />
 
 ::: details Full source
 
 ```go
 //go:build ignore
 
-// Benchmark: per-call transport cost and three storyboard-sized native operations.
+// Benchmark: per-call transport cost and four storyboard-sized native operations.
 //
 // Times Engine.Version (the smallest call: what crossing into the native
 // library and decoding the result costs) and Parsing.ParseOsb,
-// Diagnostics.DiagnoseOsb and Optimize.OptimizeOsb on a generated storyboard of
-// 4,000 sprites and 96,000 commands. Prints one `BENCH {json}` line; `yarn bench`
-// runs every SDK's benchmark and tabulates them.
+// Diagnostics.DiagnoseOsb, Optimize.OptimizeOsb and the export (the parsed
+// Storyboard model back to `.osb` text with IO.ExportStoryboard, then written
+// to a file) on one storyboard: the `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES sprites
+// (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24).
+// OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and
+// OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing. Prints one
+// `BENCH {json}` line; `yarn bench` runs every SDK's benchmark over several
+// scenarios and tabulates them.
 //
 // Run from examples/go:
 //   go run ./benchmark/benchmark.go
@@ -144,7 +51,10 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
+	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -153,30 +63,54 @@ import (
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
 )
 
-const (
-	sprites      = 4000
-	versionCalls = 10000
-	runs         = 7
+var (
+	runs         = setting("OSBTK_BENCH_RUNS", 7)
+	warmups      = setting("OSBTK_BENCH_WARMUPS", 1)
+	versionCalls = setting("OSBTK_BENCH_VERSION_CALLS", 10000)
 )
 
-// storyboard is the benchmark storyboard: every SDK's benchmark generates the same text.
+func setting(name string, fallback int) int {
+	if value, err := strconv.Atoi(os.Getenv(name)); err == nil {
+		return value
+	}
+	return fallback
+}
+
+// storyboard is the benchmark storyboard: the OSBTK_BENCH_OSB file, or the
+// generated one every SDK's benchmark builds the same way.
 func storyboard() string {
+	if path := os.Getenv("OSBTK_BENCH_OSB"); path != "" {
+		text, err := os.ReadFile(path)
+		if err != nil {
+			panic(err)
+		}
+		return string(text)
+	}
+	sprites := setting("OSBTK_BENCH_SPRITES", 4000)
+	commands := setting("OSBTK_BENCH_COMMANDS", 24)
 	var osb strings.Builder
 	osb.WriteString("[Events]\n")
 	for i := 0; i < sprites; i++ {
 		fmt.Fprintf(&osb, "Sprite,Foreground,Centre,\"sb/p%d.png\",320,240\n", i%50)
-		for c := 0; c < 12; c++ {
+		for k := 0; k < commands; k++ {
+			c := k / 2
 			s := i*10 + c*500
-			fmt.Fprintf(&osb, " F,0,%d,%d,0,1\n M,1,%d,%d,%d,%d,%d,%d\n", s, s+500, s, s+500, c, c*2, c+10, c*3)
+			if k%2 == 0 {
+				fmt.Fprintf(&osb, " F,0,%d,%d,0,1\n", s, s+500)
+			} else {
+				fmt.Fprintf(&osb, " M,1,%d,%d,%d,%d,%d,%d\n", s, s+500, c, c*2, c+10, c*3)
+			}
 		}
 	}
 	return osb.String()
 }
 
-// median is the median of `runs` timed runs after one warm-up, in milliseconds.
+// median is the median of `runs` timed runs after the warm-ups, in milliseconds.
 func median(action func() error) float64 {
-	if err := action(); err != nil {
-		panic(err)
+	for i := 0; i < warmups; i++ {
+		if err := action(); err != nil {
+			panic(err)
+		}
 	}
 	times := make([]float64, runs)
 	for i := range times {
@@ -227,11 +161,174 @@ func main() {
 		return err
 	})
 
+	// The export starts from the parsed model, the way a script that builds or
+	// edits a storyboard ends: model -> .osb text -> file.
+	model, _, err := client.Parsing.ParseStoryboard(ctx, options.TextRequestOptions{Text: text})
+	if err != nil {
+		panic(err)
+	}
+	exportPath := filepath.Join(os.TempDir(), fmt.Sprintf("osbtk-bench-%d.osb", os.Getpid()))
+	exportMs := median(func() error {
+		exported, _, err := client.IO.ExportStoryboard(ctx, options.ExportStoryboardOptions{Storyboard: *model})
+		if err != nil {
+			return err
+		}
+		_, _, err = client.IO.WriteString(ctx, options.IoWriteTextOptions{Path: exportPath, Content: exported})
+		return err
+	})
+	os.Remove(exportPath)
+
 	fmt.Printf(
-		"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f}\n",
-		versionMs*1000/versionCalls, parseMs, diagnoseMs, optimizeMs,
+		"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f}\n",
+		versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs, exportMs,
 	)
 }
 ```
 
 :::
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/tochiResources/osb-toolkit/packages/go/osb"
+	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
+)
+
+var (
+	runs         = setting("OSBTK_BENCH_RUNS", 7)
+	warmups      = setting("OSBTK_BENCH_WARMUPS", 1)
+	versionCalls = setting("OSBTK_BENCH_VERSION_CALLS", 10000)
+)
+
+func setting(name string, fallback int) int {
+	if value, err := strconv.Atoi(os.Getenv(name)); err == nil {
+		return value
+	}
+	return fallback
+}
+```
+
+storyboard is the benchmark storyboard: the OSBTK_BENCH_OSB file, or the generated one every SDK's benchmark builds the same way.
+
+```go
+func storyboard() string {
+	if path := os.Getenv("OSBTK_BENCH_OSB"); path != "" {
+		text, err := os.ReadFile(path)
+		if err != nil {
+			panic(err)
+		}
+		return string(text)
+	}
+	sprites := setting("OSBTK_BENCH_SPRITES", 4000)
+	commands := setting("OSBTK_BENCH_COMMANDS", 24)
+	var osb strings.Builder
+	osb.WriteString("[Events]\n")
+	for i := 0; i < sprites; i++ {
+		fmt.Fprintf(&osb, "Sprite,Foreground,Centre,\"sb/p%d.png\",320,240\n", i%50)
+		for k := 0; k < commands; k++ {
+			c := k / 2
+			s := i*10 + c*500
+			if k%2 == 0 {
+				fmt.Fprintf(&osb, " F,0,%d,%d,0,1\n", s, s+500)
+			} else {
+				fmt.Fprintf(&osb, " M,1,%d,%d,%d,%d,%d,%d\n", s, s+500, c, c*2, c+10, c*3)
+			}
+		}
+	}
+	return osb.String()
+}
+```
+
+median is the median of `runs` timed runs after the warm-ups, in milliseconds.
+
+```go
+func median(action func() error) float64 {
+	for i := 0; i < warmups; i++ {
+		if err := action(); err != nil {
+			panic(err)
+		}
+	}
+	times := make([]float64, runs)
+	for i := range times {
+		start := time.Now()
+		if err := action(); err != nil {
+			panic(err)
+		}
+		times[i] = float64(time.Since(start).Nanoseconds()) / 1e6
+	}
+	sort.Float64s(times)
+	return times[runs/2]
+}
+
+func main() {
+	ctx := context.Background()
+	client, err := clientkit.New()
+	if err != nil {
+		panic(err)
+	}
+	text := storyboard()
+	var optimizeOptions osb.OptimizeOptions
+	optimizeOptions.SetDeduplicate(true)
+	optimizeOptions.SetRemoveRedundant(false)
+	optimizeOptions.SetMergeAdjacent(false)
+	optimizeOptions.SetFlattenLoops(false)
+	optimizeOptions.SetFlattenTriggers(false)
+	optimizeOptions.SetDeduplicateSprites(false)
+	optimizeOptions.SetSortSprites(false)
+
+	versionMs := median(func() error {
+		for i := 0; i < versionCalls; i++ {
+			if _, _, err := client.Engine.Version(ctx); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	parseMs := median(func() error {
+		_, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{Text: text})
+		return err
+	})
+	diagnoseMs := median(func() error {
+		_, _, err := client.Diagnostics.DiagnoseOsb(ctx, options.TextRequestOptions{Text: text})
+		return err
+	})
+	optimizeMs := median(func() error {
+		_, _, err := client.Optimize.OptimizeOsb(ctx, options.OptimizeRequestOptions{Text: text, Options: optimizeOptions})
+		return err
+	})
+```
+
+The export starts from the parsed model, the way a script that builds or edits a storyboard ends: model -&gt; .osb text -&gt; file.
+
+```go
+model, _, err := client.Parsing.ParseStoryboard(ctx, options.TextRequestOptions{Text: text})
+if err != nil {
+	panic(err)
+}
+exportPath := filepath.Join(os.TempDir(), fmt.Sprintf("osbtk-bench-%d.osb", os.Getpid()))
+exportMs := median(func() error {
+	exported, _, err := client.IO.ExportStoryboard(ctx, options.ExportStoryboardOptions{Storyboard: *model})
+	if err != nil {
+		return err
+	}
+	_, _, err = client.IO.WriteString(ctx, options.IoWriteTextOptions{Path: exportPath, Content: exported})
+	return err
+})
+os.Remove(exportPath)
+
+fmt.Printf(
+	"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f}\n",
+	versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs, exportMs,
+)
+```

@@ -64,3 +64,7 @@
 *.dylib binary
 *.node binary
 *.pdf binary
+
+# Real storyboards, kept byte-identical to the beatmap sets they come from
+# (CRLF line endings included) for the benchmarks and the end-to-end tests.
+fixtures/storyboards/*.osb -text

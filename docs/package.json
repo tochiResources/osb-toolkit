@@ -10,9 +10,11 @@
     },
     "devDependencies": {
         "@types/node": "catalog:",
+        "chart.js": "^4.6.3",
         "tsx": "catalog:",
         "typescript": "catalog:",
-        "vitepress": "^1.6.4"
+        "vitepress": "^1.6.4",
+        "vue-chartjs": "^5.3.7"
     },
     "packageManager": "yarn@4.17.1",
     "engines": {

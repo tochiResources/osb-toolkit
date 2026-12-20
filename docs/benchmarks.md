@@ -23,18 +23,21 @@ The scenarios:
 - **Generated storyboards** of a set size: `small` (1,000 sprites × 10
   commands), `medium` (4,000 × 24) and `large` (20,000 × 50, a million
   commands).
-- **Real storyboards** from osu! beatmap sets (their `.osb` files are not part
-  of the repository; `--songs` below reads them from an osu! install):
+- **Real storyboards** from osu! beatmap sets, stored in the repository under
+  [`fixtures/storyboards`](https://github.com/tochiResources/osb-toolkit/tree/dev/fixtures/storyboards)
+  so every machine and CI run measures the same files:
 
-  | Beatmap set                                                                                                             | Commands | `.osb` size |
-  | ----------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
-  | [SHIKI - Angelic layer (Kurubukko Remix)](https://osu.ppy.sh/beatmapsets/2301567)                                       | 188,875  | 7.7 MB      |
-  | [compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1](https://osu.ppy.sh/beatmapsets/1777727) | 112,036  | 4.2 MB      |
-  | [Endorfin. & Feryquitous - Sincuvate](https://osu.ppy.sh/beatmapsets/1382661)                                           | 217,725  | 7.6 MB      |
-  | [Camellia vs Akira Complex - Reality Distortion](https://osu.ppy.sh/beatmapsets/582089)                                 | 491,311  | 20.7 MB     |
+    | Beatmap set                                                                                                             | Storyboard by                               | Commands | `.osb` size |
+    | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | -------- | ----------- |
+    | [SHIKI - Angelic layer (Kurubukko Remix)](https://osu.ppy.sh/beatmapsets/2301567)                                       | [tochiii](https://osu.ppy.sh/users/3664366) | 188,875  | 7.7 MB      |
+    | [compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1](https://osu.ppy.sh/beatmapsets/1777727) | [tochiii](https://osu.ppy.sh/users/3664366) | 112,036  | 4.2 MB      |
+    | [Endorfin. & Feryquitous - Sincuvate](https://osu.ppy.sh/beatmapsets/1382661)                                           | [LeeGod](https://osu.ppy.sh/users/15148343) | 217,725  | 7.6 MB      |
+    | [Camellia vs Akira Complex - Reality Distortion](https://osu.ppy.sh/beatmapsets/582089)                                 | [rrtyui](https://osu.ppy.sh/users/352328)   | 491,311  | 20.7 MB     |
 
-  Commands are the indented lines of the `[Events]` section, loops and
-  triggers included.
+    Commands are the indented lines of the `[Events]` section, loops and
+    triggers included. Each storyboard is its storyboarder's work, credited
+    above and in `fixtures/storyboards/index.json`; they are used here only to
+    measure the toolkit.
 
 Each figure is the median of the timed runs after a warm-up: 7 runs on the
 generated storyboards, 3 on the real ones.
@@ -52,19 +55,16 @@ Run `yarn bench --write` to fill in this table.
 From the repository root, with each language's toolchain installed:
 
 ```sh
-yarn bench                                   # every SDK, the generated scenarios
+yarn bench                                   # every SDK, every scenario
 yarn bench --only rust,csharp                # some SDKs
 yarn bench --scenarios medium                # some generated scenarios
 yarn bench --sprites 50000 --commands 40     # plus a custom generated scenario
 yarn bench --osb path/to/storyboard.osb      # plus any .osb file (repeatable)
-yarn bench --songs "<osu!>/Songs"            # plus the beatmap sets above, by ID
-yarn bench --songs "<osu!>/Songs" --beatmaps 2301567,582089
+yarn bench --beatmaps 2301567,582089         # only some of the beatmap sets above
+yarn bench --beatmaps none                   # only the generated scenarios
 yarn bench --runs 5 --warmups 2 --version-calls 50000
 yarn bench --write                           # also updates the results above
 ```
-
-`--songs` (or `OSBTK_SONGS_DIR`) is an osu! `Songs` folder: each beatmap set is
-the folder whose name starts with its ID, and its largest `.osb` is used.
 
 Every benchmark also runs on its own with the same settings, as environment
 variables: `OSBTK_BENCH_OSB` (a `.osb` file), `OSBTK_BENCH_SPRITES`,

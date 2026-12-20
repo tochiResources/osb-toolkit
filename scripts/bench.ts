@@ -2,14 +2,15 @@
 // Runs every SDK's benchmark example (`examples/<language>/benchmark/`) over a set
 // of scenarios, one SDK after another, and tabulates them: the per-call cost of
 // the smallest call (`Engine.version`), and `Parsing.parseOsb`,
-// `Diagnostics.diagnoseOsb` and `Optimize.optimizeOsb` on each scenario's
-// storyboard. Each benchmark reads its settings from `OSBTK_BENCH_*` variables
+// `Diagnostics.diagnoseOsb`, `Optimize.optimizeOsb` and the export (the parsed
+// model back to `.osb` text with `IO.exportStoryboard`, written to a file) on
+// each scenario's storyboard. Each benchmark reads its settings from `OSBTK_BENCH_*` variables
 // and prints one `BENCH {json}` line.
 //
 // Scenarios are generated storyboards (`small`, `medium`, `large`, or `custom`
 // from --sprites/--commands) and real ones: `.osb` files given with --osb, and
-// the storyboards of the beatmap sets in BEATMAPSETS (or --beatmaps), found in an
-// osu! Songs folder (--songs, or OSBTK_SONGS_DIR) by their folder's ID prefix.
+// the beatmap-set storyboards in fixtures/storyboards (listed in its index.json,
+// tracked in git so every machine and CI run measures the same files).
 //
 // The native SDKs load the release `osb-native` library, which is built first;
 // the TypeScript SDK runs on the WASM package (`yarn build:wasm` builds it).
@@ -20,21 +21,21 @@
 //   --sprites <n>          add a `custom` generated scenario with n sprites ...
 //   --commands <n>         ... and n commands per sprite (default 24)
 //   --osb <file>           add a `.osb` file scenario (repeatable)
-//   --songs <dir>          osu! Songs folder for the beatmap-set scenarios
-//   --beatmaps <ids>       beatmap set IDs to look up (default: BEATMAPSETS)
+//   --beatmaps <ids>       beatmap-set storyboards to run, by ID (default: every
+//                          fixture; `none` for only the generated scenarios)
 //   --runs <n>             timed runs per operation (default 7; 3 for real storyboards)
 //   --warmups <n>          untimed warm-up runs per operation (default 1)
 //   --version-calls <n>    `Engine.version` calls per timed run (default 10000)
-//   --write                replace the results in docs/benchmarks.md
+//   --write                replace the results in docs/benchmarks.md and save them for
+//                          the docs charts (docs/.vitepress/data/benchmarks.json)
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { cpus, release } from 'node:os';
 import { join } from 'node:path';
 
 import { root } from './sdk-targets';
 
 /** Beatmap sets with large storyboards, benchmarked when a Songs folder is given. */
-const BEATMAPSETS = [2301567, 1777727, 1382661, 582089];
 
 /** The generated scenarios: sprites, and commands per sprite. */
 const GENERATED: Record<string, { sprites: number; commands: number }> = {
@@ -49,6 +50,8 @@ interface Result {
   parseOsbMs: number;
   diagnoseOsbMs: number;
   optimizeOsbMs: number;
+  /** `IO.exportStoryboard` of the parsed model plus writing the text to a file. */
+  exportOsbMs?: number;
 }
 
 interface Bench {
@@ -64,6 +67,10 @@ interface Scenario {
   id: string;
   /** Markdown heading text. */
   title: string;
+  /** Plain-text name for the docs charts. */
+  name: string;
+  /** The osu! beatmap set page, for beatmap-set scenarios. */
+  link?: string;
   env: Record<string, string>;
   commands: number;
   bytes: number;
@@ -208,6 +215,7 @@ function generated(id: string, sprites: number, commands: number): Scenario {
   return {
     id,
     title: `Generated \`${id}\`: ${number(sprites)} sprites × ${number(commands)} commands`,
+    name: `${id} (generated)`,
     env: { OSBTK_BENCH_SPRITES: String(sprites), OSBTK_BENCH_COMMANDS: String(commands) },
     commands: sprites * commands,
     bytes: generatedBytes(sprites, commands),
@@ -215,10 +223,12 @@ function generated(id: string, sprites: number, commands: number): Scenario {
   };
 }
 
-function fileScenario(id: string, title: string, path: string): Scenario {
+function fileScenario(id: string, title: string, path: string, name: string, link?: string): Scenario {
   return {
     id,
     title,
+    name,
+    ...(link ? { link } : {}),
     env: { OSBTK_BENCH_OSB: path },
     commands: countCommands(readFileSync(path, 'utf8')),
     bytes: statSync(path).size,
@@ -226,35 +236,28 @@ function fileScenario(id: string, title: string, path: string): Scenario {
   };
 }
 
-/** `Key: value` from a beatmap's `[Metadata]` section. */
-function metadata(text: string, key: string): string | undefined {
-  return new RegExp(`^${key}\\s*:\\s*(.*?)\\s*$`, 'm').exec(text)?.[1];
+/** One storyboard in `fixtures/storyboards/index.json`. */
+interface Fixture {
+  id: number;
+  file: string;
+  artist: string;
+  title: string;
+  link: string;
 }
 
-/** A beatmap set's storyboard: the largest `.osb` in its Songs folder, named by artist and title. */
-function beatmapScenario(songsDir: string, id: number): Scenario | undefined {
-  const folder = readdirSync(songsDir).find(
-    name => name === String(id) || name.startsWith(`${id} `)
+const FIXTURES = join(root, 'fixtures', 'storyboards');
+const fixtures: Fixture[] = JSON.parse(readFileSync(join(FIXTURES, 'index.json'), 'utf8')).storyboards;
+
+/** A beatmap set's storyboard from the fixtures, named by artist and title. */
+function beatmapScenario(fixture: Fixture): Scenario {
+  const name = `${fixture.artist} - ${fixture.title}`;
+  return fileScenario(
+    `beatmapset-${fixture.id}`,
+    `[${name}](${fixture.link})`,
+    join(FIXTURES, fixture.file),
+    name,
+    fixture.link
   );
-  if (!folder) {
-    console.log(`    beatmap set ${id}: no folder starting with "${id} " in ${songsDir}`);
-    return undefined;
-  }
-  const dir = join(songsDir, folder);
-  const files = readdirSync(dir);
-  const osb = files
-    .filter(name => name.toLowerCase().endsWith('.osb'))
-    .map(name => join(dir, name))
-    .sort((a, b) => statSync(b).size - statSync(a).size)[0];
-  if (!osb) {
-    console.log(`    beatmap set ${id}: no .osb file in ${dir}`);
-    return undefined;
-  }
-  const osu = files.find(name => name.toLowerCase().endsWith('.osu'));
-  const meta = osu ? readFileSync(join(dir, osu), 'utf8') : '';
-  const name =
-    [metadata(meta, 'Artist'), metadata(meta, 'Title')].filter(Boolean).join(' - ') || folder;
-  return fileScenario(`beatmapset-${id}`, `[${name}](https://osu.ppy.sh/beatmapsets/${id})`, osb);
 }
 
 const scenarios: Scenario[] = [];
@@ -270,15 +273,13 @@ if (customSprites !== undefined) {
   scenarios.push(generated('custom', customSprites, integer('--commands') ?? 24));
 }
 for (const [index, path] of options('--osb').entries()) {
-  scenarios.push(fileScenario(`osb-${index + 1}`, `\`${path.split(/[\\/]/).pop()}\``, path));
+  const file = path.split(/[\\/]/).pop() ?? path;
+  scenarios.push(fileScenario(`osb-${index + 1}`, `\`${file}\``, path, file));
 }
-const songs = option('--songs') ?? process.env.OSBTK_SONGS_DIR;
-if (songs) {
-  if (!existsSync(songs)) throw new Error(`The Songs folder ${songs} does not exist`);
-  for (const id of list('--beatmaps')?.map(Number) ?? BEATMAPSETS) {
-    const scenario = beatmapScenario(songs, id);
-    if (scenario) scenarios.push(scenario);
-  }
+const beatmaps = list('--beatmaps');
+for (const fixture of fixtures) {
+  if (beatmaps && !beatmaps.includes(String(fixture.id))) continue;
+  scenarios.push(beatmapScenario(fixture));
 }
 
 // ---- run -----------------------------------------------------------------------
@@ -286,7 +287,8 @@ if (songs) {
 function spawn(bench: Bench, env: Record<string, string>) {
   return spawnSync(bench.command, bench.args, {
     cwd: bench.cwd ?? root,
-    env: { ...process.env, ...bench.env, ...env },
+    // No MSBuild worker nodes outlive a C# run.
+    env: { ...process.env, MSBUILDDISABLENODEREUSE: '1', ...bench.env, ...env },
     encoding: 'utf8',
     shell: IS_WINDOWS,
     maxBuffer: 64 * 1024 * 1024,
@@ -304,6 +306,15 @@ if (selected.some(bench => bench.sdk !== 'rust' && bench.sdk !== 'typescript')) 
   );
   if (build.status !== 0) process.exit(build.status ?? 1);
 }
+
+// Whatever happens, stop the .NET build servers the C# benchmark may start, so
+// the run leaves no processes behind.
+process.on('exit', () => {
+  if (selected.some(bench => bench.sdk === 'csharp')) {
+    spawnSync('dotnet', ['build-server', 'shutdown'], { stdio: 'ignore', shell: IS_WINDOWS });
+  }
+});
+process.on('SIGINT', () => process.exit(130));
 
 /** results[scenario id][sdk] */
 const results = new Map<string, Map<string, Result>>();
@@ -351,10 +362,14 @@ function duration(milliseconds: number): string {
   return `${milliseconds >= 100 ? milliseconds.toFixed(0) : milliseconds.toFixed(1)} ms`;
 }
 
-function ms(value: number, base?: number): string {
+function ms(value: number | undefined, base?: number): string {
+  if (value === undefined) return '—';
   const ratio = base && base > 0 ? ` (${(value / base).toFixed(2)}×)` : '';
   return `${duration(value)}${ratio}`;
 }
+
+/** A line only the docs page gets: a chart component VitePress renders. */
+const CHART = '@@chart ';
 
 const sections: string[] = [];
 const firstScenario = scenarios[0];
@@ -370,6 +385,8 @@ if (first?.size) {
     ...selected
       .filter(bench => first.has(bench.sdk))
       .map(bench => `| ${bench.title} | ${first.get(bench.sdk)!.versionUs.toFixed(2)} µs |`),
+    '',
+    `${CHART}<BenchmarkChart transport />`,
     ''
   );
 }
@@ -382,20 +399,30 @@ for (const scenario of scenarios) {
     '',
     `${number(scenario.commands)} commands, ${megabytes(scenario.bytes)}.`,
     '',
-    '| SDK | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` |',
-    '| --- | --- | --- | --- |',
+    '| SDK | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export |',
+    '| --- | --- | --- | --- | --- |',
     ...selected
       .filter(bench => byScenario.has(bench.sdk))
       .map(bench => {
         const r = byScenario.get(bench.sdk)!;
         const b = bench.sdk === 'rust' ? undefined : base;
-        return `| ${bench.title} | ${ms(r.parseOsbMs, b?.parseOsbMs)} | ${ms(r.diagnoseOsbMs, b?.diagnoseOsbMs)} | ${ms(r.optimizeOsbMs, b?.optimizeOsbMs)} |`;
+        return `| ${bench.title} | ${ms(r.parseOsbMs, b?.parseOsbMs)} | ${ms(r.diagnoseOsbMs, b?.diagnoseOsbMs)} | ${ms(r.optimizeOsbMs, b?.optimizeOsbMs)} | ${ms(r.exportOsbMs, b?.exportOsbMs)} |`;
       }),
+    '',
+    `${CHART}<BenchmarkChart scenario="${scenario.id}" />`,
     ''
   );
 }
 const machine = `${process.platform} ${release()}, ${cpus()[0]?.model.trim() ?? 'unknown CPU'}`;
-const report = sections.join('\n').trimEnd();
+const report = sections
+  .filter(line => !line.startsWith(CHART))
+  .join('\n')
+  .replace(/\n{3,}/g, '\n\n')
+  .trimEnd();
+const docReport = sections
+  .map(line => (line.startsWith(CHART) ? line.slice(CHART.length) : line))
+  .join('\n')
+  .trimEnd();
 
 console.log(`\n${report}\n\nMeasured on ${machine}.`);
 if (skipped.size) console.log(`skipped: ${[...skipped].join(', ')}`);
@@ -408,7 +435,37 @@ if (write) {
   const from = doc.indexOf(start);
   const to = doc.indexOf(end);
   if (from === -1 || to === -1) throw new Error(`${path} has no ${start} / ${end} markers`);
-  const body = `${start}\n\nMeasured on ${machine}. The ratio beside each figure is against the Rust SDK.\n\n${report}\n\n${end}`;
+  const body = `${start}\n\nMeasured on ${machine}. The ratio beside each figure is against the Rust SDK.\n\n${docReport}\n\n${end}`;
   writeFileSync(path, doc.slice(0, from) + body + doc.slice(to + end.length));
   console.log(`wrote ${path}`);
+
+  // The same results for the docs charts (docs/.vitepress/theme/benchmarks.ts).
+  const data = {
+    machine,
+    generatedAt: new Date().toISOString(),
+    sdks: selected
+      .filter(bench => scenarios.some(scenario => results.get(scenario.id)?.has(bench.sdk)))
+      .map(bench => ({ id: bench.sdk, title: bench.title })),
+    transport: Object.fromEntries(
+      [...(first ?? new Map<string, Result>())].map(([sdk, result]) => [sdk, result.versionUs])
+    ),
+    scenarios: scenarios
+      .filter(scenario => results.get(scenario.id)?.size)
+      .map(scenario => ({
+        id: scenario.id,
+        name: scenario.name,
+        ...(scenario.link ? { link: scenario.link } : {}),
+        commands: scenario.commands,
+        bytes: scenario.bytes,
+        results: Object.fromEntries(
+          [...results.get(scenario.id)!].map(([sdk, { sdk: _sdk, versionUs: _version, ...times }]) => [
+            sdk,
+            times,
+          ])
+        ),
+      })),
+  };
+  const dataPath = join(root, 'docs', '.vitepress', 'data', 'benchmarks.json');
+  writeFileSync(dataPath, `${JSON.stringify(data, null, 4)}\n`);
+  console.log(`wrote ${dataPath}`);
 }

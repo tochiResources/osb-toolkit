@@ -1,11 +1,12 @@
 //go:build ignore
 
-// Benchmark: per-call transport cost and three storyboard-sized native operations.
+// Benchmark: per-call transport cost and four storyboard-sized native operations.
 //
 // Times Engine.Version (the smallest call: what crossing into the native
 // library and decoding the result costs) and Parsing.ParseOsb,
-// Diagnostics.DiagnoseOsb and Optimize.OptimizeOsb on one storyboard: the `.osb`
-// file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES sprites
+// Diagnostics.DiagnoseOsb, Optimize.OptimizeOsb and the export (the parsed
+// Storyboard model back to `.osb` text with IO.ExportStoryboard, then written
+// to a file) on one storyboard: the `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES sprites
 // (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24).
 // OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and
 // OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing. Prints one
@@ -21,6 +22,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"path/filepath"
 	"sort"
 	"strconv"
 	"strings"
@@ -129,8 +131,25 @@ func main() {
 		return err
 	})
 
+	// The export starts from the parsed model, the way a script that builds or
+	// edits a storyboard ends: model -> .osb text -> file.
+	model, _, err := client.Parsing.ParseStoryboard(ctx, options.TextRequestOptions{Text: text})
+	if err != nil {
+		panic(err)
+	}
+	exportPath := filepath.Join(os.TempDir(), fmt.Sprintf("osbtk-bench-%d.osb", os.Getpid()))
+	exportMs := median(func() error {
+		exported, _, err := client.IO.ExportStoryboard(ctx, options.ExportStoryboardOptions{Storyboard: *model})
+		if err != nil {
+			return err
+		}
+		_, _, err = client.IO.WriteString(ctx, options.IoWriteTextOptions{Path: exportPath, Content: exported})
+		return err
+	})
+	os.Remove(exportPath)
+
 	fmt.Printf(
-		"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f}\n",
-		versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs,
+		"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f}\n",
+		versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs, exportMs,
 	)
 }

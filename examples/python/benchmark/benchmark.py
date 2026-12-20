@@ -1,8 +1,10 @@
-"""Benchmark: per-call transport cost and three storyboard-sized native operations.
+"""Benchmark: per-call transport cost and four storyboard-sized native operations.
 
 Times `Engine.version` (the smallest call: what crossing into the native
 library and decoding the result costs) and `Parsing.parseOsb`,
-`Diagnostics.diagnoseOsb` and `Optimize.optimizeOsb` on one storyboard: the
+`Diagnostics.diagnoseOsb`, `Optimize.optimizeOsb` and the export (the parsed
+`Storyboard` model back to `.osb` text with `IO.exportStoryboard`, then written
+to a file) on one storyboard: the
 `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES
 sprites (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24).
 OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and
@@ -19,6 +21,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Callable
@@ -94,12 +97,25 @@ def main() -> None:
     diagnose_ms = median(lambda: client.diagnostics.diagnose_osb(TextRequestOptions(text=osb)))
     optimize_ms = median(lambda: client.optimize.optimize_osb(osb, optimize_options))
 
+    # The export starts from the parsed model, the way a script that builds or
+    # edits a storyboard ends: model -> .osb text -> file.
+    model = client.parsing.parse_storyboard(osb)
+    export_path = os.path.join(tempfile.gettempdir(), f"osbtk-bench-{os.getpid()}.osb")
+
+    def export() -> None:
+        client.io.write_string(export_path, client.io.export_storyboard(model))
+
+    export_ms = median(export)
+    if os.path.exists(export_path):
+        os.remove(export_path)
+
     result = {
         "sdk": "python",
         "versionUs": round(version_ms * 1000 / VERSION_CALLS, 2),
         "parseOsbMs": round(parse_ms, 1),
         "diagnoseOsbMs": round(diagnose_ms, 1),
         "optimizeOsbMs": round(optimize_ms, 1),
+        "exportOsbMs": round(export_ms, 1),
     }
     print("BENCH " + json.dumps(result, separators=(",", ":")))
 

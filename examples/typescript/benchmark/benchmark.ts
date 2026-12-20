@@ -1,8 +1,10 @@
-// Benchmark: per-call transport cost and three storyboard-sized native operations.
+// Benchmark: per-call transport cost and four storyboard-sized native operations.
 //
 // Times `Engine.version` (the smallest call: what crossing into the WASM engine
-// and decoding the result costs) and `Parsing.parseOsb`, `Diagnostics.diagnoseOsb`
-// and `Optimize.optimizeOsb` on one storyboard: the `.osb` file at
+// and decoding the result costs) and `Parsing.parseOsb`, `Diagnostics.diagnoseOsb`,
+// `Optimize.optimizeOsb` and the export (the parsed `Storyboard` model back to
+// `.osb` text with `IO.exportStoryboard`, then written to a file) on one
+// storyboard: the `.osb` file at
 // OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES sprites (default
 // 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24). OSBTK_BENCH_RUNS
 // (default 7), OSBTK_BENCH_WARMUPS (default 1) and OSBTK_BENCH_VERSION_CALLS
@@ -12,7 +14,9 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/benchmark/benchmark.ts
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 
 import { client } from '@tochii/osb-sdk-js';
@@ -80,12 +84,23 @@ async function main(): Promise<void> {
   const diagnoseMs = await median(() => client.diagnostics.diagnoseOsb(osb));
   const optimizeMs = await median(() => client.optimize.optimizeOsb(osb, optimizeOptions));
 
+  // The export starts from the parsed model, the way a script that builds or
+  // edits a storyboard ends: model -> .osb text -> file.
+  const model = await client.parsing.parseStoryboard(osb);
+  const exportPath = join(tmpdir(), `osbtk-bench-${process.pid}.osb`);
+  const exportMs = await median(async () => {
+    const text = await client.io.exportStoryboard(model);
+    await client.io.writeString(exportPath, text);
+  });
+  rmSync(exportPath, { force: true });
+
   const result = {
     sdk: 'typescript',
     versionUs: +((versionMs * 1000) / VERSION_CALLS).toFixed(2),
     parseOsbMs: +parseMs.toFixed(1),
     diagnoseOsbMs: +diagnoseMs.toFixed(1),
     optimizeOsbMs: +optimizeMs.toFixed(1),
+    exportOsbMs: +exportMs.toFixed(1),
   };
   console.log(`BENCH ${JSON.stringify(result)}`);
 }

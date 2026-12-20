@@ -1,7 +1,9 @@
-// Benchmark: per-call cost and three storyboard-sized native operations.
+// Benchmark: per-call cost and four storyboard-sized native operations.
 //
 // Times `Engine::version` (the smallest call) and `Parsing::parse_osb`,
-// `Diagnostics::diagnose_osb` and `Optimize::optimize_osb` on one storyboard:
+// `Diagnostics::diagnose_osb`, `Optimize::optimize_osb` and the export (the
+// parsed `Storyboard` model back to `.osb` text with `IO::export_storyboard`,
+// then written to a file) on one storyboard:
 // the `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES
 // sprites (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24).
 // OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and
@@ -18,7 +20,8 @@ use std::time::Instant;
 
 use osb_sdk::models::OptimizeOptions;
 use osb_sdk::osb_client::{
-    Client, Diagnostics, Engine, Optimize, OptimizeRequestOptions, Parsing, TextRequestOptions,
+    Client, Diagnostics, Engine, ExportStoryboardOptions, IoWriteTextOptions, Optimize,
+    OptimizeRequestOptions, Parsing, TextRequestOptions, IO,
 };
 
 fn setting(name: &str, fallback: usize) -> usize {
@@ -99,8 +102,22 @@ fn main() {
         Ok(())
     });
 
+    // The export starts from the parsed model, the way a script that builds or
+    // edits a storyboard ends: model -> .osb text -> file.
+    let model = Parsing::parse_storyboard(TextRequestOptions { text: osb.clone() }).expect("parse");
+    let export_path = std::env::temp_dir().join(format!("osbtk-bench-{}.osb", std::process::id()));
+    let export_ms = median(|| {
+        let text = IO::export_storyboard(ExportStoryboardOptions::new(model.clone()))?;
+        IO::write_string(IoWriteTextOptions {
+            path: export_path.to_string_lossy().into_owned(),
+            content: text,
+        })?;
+        Ok(())
+    });
+    let _ = std::fs::remove_file(&export_path);
+
     println!(
-        "BENCH {{\"sdk\":\"rust\",\"versionUs\":{:.2},\"parseOsbMs\":{parse_ms:.1},\"diagnoseOsbMs\":{diagnose_ms:.1},\"optimizeOsbMs\":{optimize_ms:.1}}}",
+        "BENCH {{\"sdk\":\"rust\",\"versionUs\":{:.2},\"parseOsbMs\":{parse_ms:.1},\"diagnoseOsbMs\":{diagnose_ms:.1},\"optimizeOsbMs\":{optimize_ms:.1},\"exportOsbMs\":{export_ms:.1}}}",
         version_ms * 1000.0 / version_calls as f64
     );
 }

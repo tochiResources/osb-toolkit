@@ -1,8 +1,10 @@
-// Benchmark: per-call transport cost and three storyboard-sized native operations.
+// Benchmark: per-call transport cost and four storyboard-sized native operations.
 //
 // Times Engine::version (the smallest call: what crossing into the native
 // library and decoding the result costs) and Parsing::parse_osb,
-// Diagnostics::diagnose_osb and Optimize::optimize_osb on one storyboard: the
+// Diagnostics::diagnose_osb, Optimize::optimize_osb and the export (the parsed
+// storyboard model back to `.osb` text with IO.exportStoryboard, then written
+// to a file) on one storyboard: the
 // `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES
 // sprites (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24).
 // OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and
@@ -15,6 +17,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
+#include <filesystem>
 #include <functional>
 
 #include "../shared/helpers.hpp"
@@ -99,10 +102,24 @@ int main() {
         const double diagnose_ms = median([&] { osbtk::osb_client::Diagnostics::diagnose_osb(text_options); });
         const double optimize_ms = median([&] { osbtk::osb_client::Optimize::optimize_osb(optimize_options); });
 
+        // The export starts from the parsed model, the way a script that builds
+        // or edits a storyboard ends: model -> .osb text -> file. The model stays
+        // the JSON the engine returned, since the C++ JSON type has no writer.
+        const std::string model =
+            lib.exec("{\"op\":\"Parsing.parseStoryboard\",\"text\":" + osbtk::sdk::detail::quote(osb) + "}");
+        const std::string export_request = "{\"storyboard\":" + model + "}";
+        osbtk::osb_client::IoWriteTextOptions write_options;
+        write_options.path = (std::filesystem::temp_directory_path() / "osbtk-bench-cpp.osb").string();
+        const double export_ms = median([&] {
+            write_options.content = examples::raw_call(lib, "IO.exportStoryboard", export_request).at("value").string();
+            osbtk::osb_client::IO::write_string(write_options);
+        });
+        std::filesystem::remove(write_options.path);
+
         std::printf(
             "BENCH {\"sdk\":\"cpp\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,"
-            "\"optimizeOsbMs\":%.1f}\n",
-            version_ms * 1000 / version_calls, parse_ms, diagnose_ms, optimize_ms);
+            "\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f}\n",
+            version_ms * 1000 / version_calls, parse_ms, diagnose_ms, optimize_ms, export_ms);
         return 0;
     } catch (const std::exception& error) {
         std::fprintf(stderr, "%s\n", error.what());

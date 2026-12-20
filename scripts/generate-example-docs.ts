@@ -328,7 +328,27 @@ function renderExample(
     '',
   ];
   if (intro) parts.push(intro, '');
+  // The benchmark pages show this SDK's latest results (`yarn bench --write`).
+  if (inLanguage.startsWith('benchmark/')) {
+    parts.push('## Results', '', `<BenchmarkResults sdk="${language.dir}" />`, '');
+  }
   const blocks = splitBody(body, language);
+  // The whole file comes first, folded, for readers who want to copy it; the
+  // walkthrough below explains it piece by piece. A page that is already one
+  // code block needs no second copy.
+  if (blocks.filter(block => block.kind === 'code').length > 1) {
+    const fence = source.includes('```') ? '````' : '```';
+    parts.push(
+      '::: details Full source',
+      '',
+      fence + language.fence,
+      source.replace(/\r\n/g, '\n').replace(/\n+$/, ''),
+      fence,
+      '',
+      ':::',
+      ''
+    );
+  }
   for (const block of blocks) {
     if (block.kind === 'prose') {
       const markdown = proseToMarkdown(block.lines);
@@ -337,20 +357,6 @@ function renderExample(
       parts.push('```' + language.fence, ...block.lines, '```', '');
     }
   }
-  // A page that is already one code block needs no second copy.
-  if (blocks.filter(block => block.kind === 'code').length <= 1)
-    return { title, page: parts.join('\n') };
-  const fence = source.includes('```') ? '````' : '```';
-  parts.push(
-    '::: details Full source',
-    '',
-    fence + language.fence,
-    source.replace(/\r\n/g, '\n').replace(/\n+$/, ''),
-    fence,
-    '',
-    ':::',
-    ''
-  );
   return { title, page: parts.join('\n') };
 }
 
