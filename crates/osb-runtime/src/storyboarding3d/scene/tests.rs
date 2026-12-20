@@ -77,7 +77,7 @@ fn multithreaded_and_single_threaded_many_sprites_match() {
     let camera = facing_camera();
     let mut root = Node3d::default();
     for index in 0..8 {
-        let mut sprite = Sprite3d::new(&format!("sb/dot{index}.png"), OsbOrigin::Centre);
+        let mut sprite = Sprite3d::new(format!("sb/dot{index}.png"), OsbOrigin::Centre);
         sprite
             .node
             .position

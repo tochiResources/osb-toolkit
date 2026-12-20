@@ -13,6 +13,8 @@ enum PreparedLayer<'a, T> {
     },
 }
 
+type ProcessedLayer<T> = Result<Option<(LayerObject, Option<T>)>, String>;
+
 // -- output ----------------------------------------------------------------
 
 fn bake_pending_2d(
@@ -267,10 +269,7 @@ pub(crate) fn apply_generate(
         .iter()
         .filter(|item| matches!(item, PreparedLayer::Work { .. }))
         .count();
-    let process2d = |item: &PreparedLayer<'_, Node2d>| -> Result<
-        Option<(LayerObject, Option<Node2d>)>,
-        String,
-    > {
+    let process2d = |item: &PreparedLayer<'_, Node2d>| -> ProcessedLayer<Node2d> {
         match item {
             PreparedLayer::Plain(object) => Ok(Some((*object, None))),
             PreparedLayer::Drop => Ok(None),
@@ -287,13 +286,12 @@ pub(crate) fn apply_generate(
             }
         }
     };
-    let results2d: Vec<Result<Option<(LayerObject, Option<Node2d>)>, String>> =
-        if parallel && work2d > 1 {
-            use rayon::prelude::*;
-            prepared2d.par_iter().map(process2d).collect()
-        } else {
-            prepared2d.iter().map(process2d).collect()
-        };
+    let results2d: Vec<ProcessedLayer<Node2d>> = if parallel && work2d > 1 {
+        use rayon::prelude::*;
+        prepared2d.par_iter().map(process2d).collect()
+    } else {
+        prepared2d.iter().map(process2d).collect()
+    };
     drop(prepared2d);
     let mut kept2d = Vec::with_capacity(results2d.len());
     for result in results2d {
@@ -330,10 +328,7 @@ pub(crate) fn apply_generate(
         .iter()
         .filter(|item| matches!(item, PreparedLayer::Work { .. }))
         .count();
-    let process3d = |item: &PreparedLayer<'_, Node3d>| -> Result<
-        Option<(LayerObject, Option<Node3d>)>,
-        String,
-    > {
+    let process3d = |item: &PreparedLayer<'_, Node3d>| -> ProcessedLayer<Node3d> {
         match item {
             PreparedLayer::Plain(object) => Ok(Some((*object, None))),
             PreparedLayer::Drop => Ok(None),
@@ -350,13 +345,12 @@ pub(crate) fn apply_generate(
             }
         }
     };
-    let results3d: Vec<Result<Option<(LayerObject, Option<Node3d>)>, String>> =
-        if parallel && work3d > 1 {
-            use rayon::prelude::*;
-            prepared3d.par_iter().map(process3d).collect()
-        } else {
-            prepared3d.iter().map(process3d).collect()
-        };
+    let results3d: Vec<ProcessedLayer<Node3d>> = if parallel && work3d > 1 {
+        use rayon::prelude::*;
+        prepared3d.par_iter().map(process3d).collect()
+    } else {
+        prepared3d.iter().map(process3d).collect()
+    };
     drop(prepared3d);
     let mut kept3d = Vec::with_capacity(results3d.len());
     for result in results3d {
