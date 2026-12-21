@@ -9,6 +9,7 @@
 //! remains authoritative; callers fall back cleanly when no hardware adapter
 //! is available.
 
+#[cfg(not(target_arch = "wasm32"))]
 use std::collections::HashMap;
 use std::sync::{Arc, LazyLock, Mutex};
 
@@ -153,14 +154,17 @@ impl GpuImage {
     }
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn block_on<F: std::future::Future>(future: F) -> F::Output {
     pollster::block_on(future)
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn instance() -> wgpu::Instance {
     wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle())
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn describe(index: usize, info: &wgpu::AdapterInfo) -> GpuAdapterInfo {
     GpuAdapterInfo {
         index: index as u32,
@@ -172,6 +176,13 @@ fn describe(index: usize, info: &wgpu::AdapterInfo) -> GpuAdapterInfo {
 }
 
 /// Enumerate all adapters visible to wgpu (including software adapters).
+#[cfg(target_arch = "wasm32")]
+pub fn adapters() -> Vec<GpuAdapterInfo> {
+    Vec::new()
+}
+
+/// Enumerate all adapters visible to wgpu (including software adapters).
+#[cfg(not(target_arch = "wasm32"))]
 pub fn adapters() -> Vec<GpuAdapterInfo> {
     let _guard = WGPU_LOCK.lock().unwrap_or_else(|error| error.into_inner());
     let instance = instance();
@@ -186,6 +197,7 @@ pub fn adapters() -> Vec<GpuAdapterInfo> {
     })
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 async fn select_adapter(
     instance: &wgpu::Instance,
     options: &GpuOptions,
@@ -233,6 +245,15 @@ async fn select_adapter(
 
 impl Gpu {
     /// Request a headless GPU device matching `options`.
+    #[cfg(target_arch = "wasm32")]
+    pub fn try_new(_options: &GpuOptions) -> GpuResult<Self> {
+        Err(GpuError::NoAdapter(
+            "GPU compute is unavailable in this wasm build".to_string(),
+        ))
+    }
+
+    /// Request a headless GPU device matching `options`.
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn try_new(options: &GpuOptions) -> GpuResult<Self> {
         let _guard = WGPU_LOCK.lock().unwrap_or_else(|error| error.into_inner());
         let instance = instance();
@@ -346,11 +367,14 @@ pub fn probe(options: &GpuOptions) -> Option<GpuAdapterInfo> {
     adapters().into_iter().find(allow)
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 static SHARED_DEVICES: LazyLock<Mutex<HashMap<String, Option<Gpu>>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
+#[cfg(not(target_arch = "wasm32"))]
 static DEVICE_INIT_LOCK: LazyLock<Mutex<()>> = LazyLock::new(|| Mutex::new(()));
 static WGPU_LOCK: LazyLock<Mutex<()>> = LazyLock::new(|| Mutex::new(()));
 
+#[cfg(not(target_arch = "wasm32"))]
 fn device_key(options: &GpuOptions) -> String {
     format!(
         "{}|{:?}|{:?}|{:?}|{}",
@@ -363,6 +387,13 @@ fn device_key(options: &GpuOptions) -> String {
 }
 
 /// Reuse one headless device per adapter/resource configuration.
+#[cfg(target_arch = "wasm32")]
+pub fn shared(_options: &GpuOptions) -> Option<Gpu> {
+    None
+}
+
+/// Reuse one headless device per adapter/resource configuration.
+#[cfg(not(target_arch = "wasm32"))]
 pub fn shared(options: &GpuOptions) -> Option<Gpu> {
     let key = device_key(options);
     if let Ok(cache) = SHARED_DEVICES.lock() {
