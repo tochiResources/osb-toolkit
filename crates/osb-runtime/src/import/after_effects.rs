@@ -1,6 +1,8 @@
 #[allow(unused_imports)]
 use super::*;
-use crate::after_effects::{AeItem, AeItemKind};
+use crate::after_effects::{
+    apply_native_effect_channels, is_native_fill_effect, AeItem, AeItemKind,
+};
 
 // ---------------------------------------------------------------------------
 // After Effects project -> storyboard
@@ -539,8 +541,12 @@ pub(super) fn bake_layer_with_layer(
     } else {
         scalar_commands(sprite, CommandType::Scale, scale_y);
     }
-    color_commands(sprite, channel(layer, "fillColor", ""));
-    color_commands(sprite, channel(layer, "strokeColor", ""));
+    let fill_color = channel(layer, "fillColor", "");
+    if !fill_color.is_empty() {
+        color_commands(sprite, fill_color);
+    } else {
+        color_commands(sprite, channel(layer, "strokeColor", ""));
+    }
     if !is_static {
         if axes_align(position_x, position_y) {
             vector_commands(sprite, CommandType::Move, position_x, position_y);
@@ -626,11 +632,23 @@ pub(super) fn prepared_project<'a>(
                 })
             })
         });
-    if !has_expressions {
+    let has_native_effects = project.items.iter().any(|item| {
+        item.layers
+            .iter()
+            .any(|layer| layer.effects.iter().any(is_native_fill_effect))
+    });
+    if !has_expressions && !has_native_effects {
         return std::borrow::Cow::Borrowed(project);
     }
     let mut prepared = project.clone();
-    crate::after_effects::bake_ae_expressions(&mut prepared, &expression_options);
+    if has_expressions {
+        crate::after_effects::bake_ae_expressions(&mut prepared, &expression_options);
+    }
+    for item in &mut prepared.items {
+        for layer in &mut item.layers {
+            apply_native_effect_channels(layer);
+        }
+    }
     std::borrow::Cow::Owned(prepared)
 }
 

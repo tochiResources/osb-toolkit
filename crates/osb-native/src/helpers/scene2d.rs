@@ -92,6 +92,18 @@ pub(super) fn parse_node2d_base(value: &Value) -> Result<Node2d, String> {
     node.inherits_opacity = bool_field(value, "inheritsOpacity", true);
     node.inherits_color = bool_field(value, "inheritsColor", true);
     node.inherits_transform = bool_field(value, "inheritsTransform", true);
+    node.dof_disabled = bool_field(value, "dofDisabled", false);
+    node.lod_disabled = bool_field(value, "lodDisabled", false);
+    node.dof_level = value.get("dofLevel").and_then(Value::as_u64).unwrap_or(0) as usize;
+    node.lod_level = value.get("lodLevel").and_then(Value::as_u64).unwrap_or(0) as usize;
+    if let Some(sprites) = value.get("dofSprites").filter(|value| !value.is_null()) {
+        node.dof_sprites = serde_json::from_value(sprites.clone())
+            .map_err(|error| format!("invalid `dofSprites`: {error}"))?;
+    }
+    if let Some(sprites) = value.get("lodSprites").filter(|value| !value.is_null()) {
+        node.lod_sprites = serde_json::from_value(sprites.clone())
+            .map_err(|error| format!("invalid `lodSprites`: {error}"))?;
+    }
     if let Some(spans) = value.get("activeSpans").filter(|value| !value.is_null()) {
         node.active_spans = serde_json::from_value(spans.clone())
             .map_err(|error| format!("invalid `activeSpans`: {error}"))?;
@@ -264,6 +276,12 @@ pub(super) fn node2d_json_at(object: &dyn Object2d, index: usize) -> Value {
         "inheritsOpacity": node.map(|node| node.inherits_opacity).unwrap_or(true),
         "inheritsColor": node.map(|node| node.inherits_color).unwrap_or(true),
         "inheritsTransform": node.map(|node| node.inherits_transform).unwrap_or(true),
+        "dofDisabled": node.map(|node| node.dof_disabled).unwrap_or(false),
+        "lodDisabled": node.map(|node| node.lod_disabled).unwrap_or(false),
+        "dofLevel": node.map(|node| node.dof_level).unwrap_or(0),
+        "lodLevel": node.map(|node| node.lod_level).unwrap_or(0),
+        "dofSprites": node.map(|node| node.dof_sprites.clone()).unwrap_or_default(),
+        "lodSprites": node.map(|node| node.lod_sprites.clone()).unwrap_or_default(),
     })
 }
 

@@ -62,6 +62,100 @@ fn autokern_name(value: typed::AutoKern) -> String {
     .to_string()
 }
 
+fn typed_keys_as_ae(keys: &typed::KeyList<'_>, scale: u32) -> Vec<osb_ae::Keyframe> {
+    let interpolation = |value: Option<typed::Interpolation>| match value {
+        Some(typed::Interpolation::Linear) => osb_ae::Interpolation::Linear,
+        Some(typed::Interpolation::Bezier) => osb_ae::Interpolation::Bezier,
+        Some(typed::Interpolation::Hold) => osb_ae::Interpolation::Hold,
+        _ => osb_ae::Interpolation::Unknown,
+    };
+    keys.keyframes()
+        .filter_map(|key| {
+            let time_seconds = key.seconds(scale)?;
+            let eases = key.ease_components().unwrap_or_default();
+            let flags = key.flags().unwrap_or(0);
+            Some(osb_ae::Keyframe {
+                time_units: key.time_units()?,
+                time_seconds,
+                in_interpolation: interpolation(key.interpolation_in()),
+                out_interpolation: interpolation(key.interpolation_out()),
+                temporal_continuous: flags & 0x0008 != 0,
+                temporal_auto_bezier: flags & 0x0010 != 0,
+                roving: flags & 0x0020 != 0,
+                label: key.label().unwrap_or(0),
+                spatial_continuous: false,
+                spatial_auto_bezier: false,
+                value: key.value().unwrap_or_default(),
+                in_tangent: Vec::new(),
+                out_tangent: Vec::new(),
+                in_speed: eases.iter().map(|ease| ease.in_speed).collect(),
+                in_influence: eases.iter().map(|ease| ease.in_influence).collect(),
+                out_speed: eases.iter().map(|ease| ease.out_speed).collect(),
+                out_influence: eases.iter().map(|ease| ease.out_influence).collect(),
+                segment_length: key
+                    .spatial()
+                    .map(|spatial| spatial.segment_length)
+                    .unwrap_or(0.0),
+            })
+        })
+        .collect()
+}
+
+fn keyed_timing_json(
+    command: &mut serde_json::Map<String, serde_json::Value>,
+    converted: &[osb_ae::Keyframe],
+    key: &typed::Keyframe<'_>,
+    index: usize,
+) {
+    command.insert("easing".to_string(), serde_json::json!("None"));
+    command.insert(
+        "hold".to_string(),
+        serde_json::json!(
+            converted
+                .get(index)
+                .is_some_and(|key| key.out_interpolation == osb_ae::Interpolation::Hold)
+                || matches!(key.interpolation_out(), Some(typed::Interpolation::Hold))
+        ),
+    );
+    if let Some(bezier) =
+        crate::after_effects::keyframes::segment_bezier(converted, index, 0, false)
+    {
+        command.insert(
+            "bezier".to_string(),
+            serde_json::to_value(bezier).unwrap_or_default(),
+        );
+    }
+}
+
+fn keyed_property_json(property: &typed::Property<'_, '_>) -> Option<serde_json::Value> {
+    let scale = property.time_scale().unwrap_or(0);
+    let keys = property.keys()?;
+    let converted = typed_keys_as_ae(&keys, scale);
+    let keyframes: Vec<serde_json::Value> = keys
+        .keyframes()
+        .enumerate()
+        .filter_map(|(index, key)| {
+            let time = key.seconds(scale)? * 1000.0;
+            let values = key.value()?;
+            let value = if values.len() == 1 {
+                serde_json::json!(values[0])
+            } else {
+                serde_json::json!(values)
+            };
+            let mut command = serde_json::Map::new();
+            command.insert("time".to_string(), serde_json::json!(time));
+            command.insert("value".to_string(), value);
+            keyed_timing_json(&mut command, &converted, &key, index);
+            Some(serde_json::Value::Object(command))
+        })
+        .collect();
+    if keyframes.len() > 1 {
+        Some(serde_json::Value::Array(keyframes))
+    } else {
+        None
+    }
+}
+
 fn text_selector_of(group: &PropGroup<'_, '_>) -> AeTextSelector {
     let mut selector = AeTextSelector::default();
     let mut properties = serde_json::Map::new();
@@ -72,7 +166,9 @@ fn text_selector_of(group: &PropGroup<'_, '_>) -> AeTextSelector {
         let values = property
             .static_value()
             .or_else(|| property.first_key_value());
-        if let Some(values) = &values {
+        if let Some(keyed) = keyed_property_json(&property) {
+            properties.insert(entry.match_name.clone(), keyed);
+        } else if let Some(values) = &values {
             if values.len() == 1 {
                 properties.insert(entry.match_name.clone(), serde_json::json!(values[0]));
             } else {
@@ -177,7 +273,9 @@ fn text_animators_of(layer: &typed::Layer<'_, '_>) -> Vec<AeTextAnimator> {
         for child in group.entries() {
             match child.node {
                 PropNode::Property(property) => {
-                    if let Some(values) = property
+                    if let Some(keyed) = keyed_property_json(&property) {
+                        properties.insert(child.match_name.clone(), keyed);
+                    } else if let Some(values) = property
                         .static_value()
                         .or_else(|| property.first_key_value())
                     {
@@ -525,15 +623,18 @@ fn param_params_json(param: &typed::EffectParam<'_, '_>) -> Option<serde_json::V
     let property = param.stored()?;
     if let Some(keys) = property.keys() {
         let scale = property.time_scale().unwrap_or(0);
+        let converted = typed_keys_as_ae(&keys, scale);
         let keyframes: Vec<serde_json::Value> = keys
             .keyframes()
-            .filter_map(|key| {
+            .enumerate()
+            .filter_map(|(index, key)| {
                 let time = key.seconds(scale)? * 1000.0;
                 let values = key.value()?;
-                Some(serde_json::json!({
-                    "time": time,
-                    "value": key_value_json(param.kind, &values),
-                }))
+                let mut command = serde_json::Map::new();
+                command.insert("time".to_string(), serde_json::json!(time));
+                command.insert("value".to_string(), key_value_json(param.kind, &values));
+                keyed_timing_json(&mut command, &converted, &key, index);
+                Some(serde_json::Value::Object(command))
             })
             .collect();
         if !keyframes.is_empty() {

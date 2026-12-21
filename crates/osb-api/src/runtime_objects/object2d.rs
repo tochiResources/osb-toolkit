@@ -209,6 +209,12 @@ pub struct Object2dConfiguration {
     /// Children inherit them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub active_spans: Option<Vec<ActiveSpan>>,
+    /// Depth-of-field fallback textures.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<crate::runtime_objects::DOFSpriteInfo>>,
+    /// Level-of-detail fallback textures.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<crate::runtime_objects::LODSpriteInfo>>,
 }
 
 /// Set a 2D object's static configuration and return its information.

@@ -280,3 +280,78 @@ pub(super) fn clear_command_map(
     }
     changed
 }
+
+impl OsbSprite {
+    /// Splits this sprite at each DOF/LOD texture swap using
+    /// [`switch_texture`](Self::switch_texture): the first piece keeps this
+    /// sprite's texture to the first swap time, each later piece carries the
+    /// swapped texture from that time on with the shared transform state.
+    pub fn split_texture_swaps(
+        mut self,
+        swaps: &[crate::storyboarding::TextureSwap],
+    ) -> Vec<OsbSprite> {
+        self.texture_swaps.clear();
+        if swaps.is_empty() {
+            return vec![self];
+        }
+        let mut pending: Vec<&crate::storyboarding::TextureSwap> = swaps.iter().collect();
+        pending.sort_by(|a, b| a.time.total_cmp(&b.time));
+        let mut pieces = Vec::with_capacity(pending.len() + 1);
+        let mut current = self;
+        for swap in pending {
+            if swap.texture_path.is_empty() || swap.texture_path == current.texture_path {
+                continue;
+            }
+            let next = current.switch_texture(swap.time, 0.0, swap.texture_path.clone());
+            pieces.push(current);
+            current = next;
+        }
+        pieces.push(current);
+        let mut expanded = Vec::new();
+        for mut piece in pieces {
+            let activity = crate::storyboarding::Activity::of(&piece.active_spans);
+            piece.active_spans.clear();
+            match activity.spans() {
+                None => expanded.push(piece),
+                Some(spans) => {
+                    for span in spans {
+                        let mut part = piece.clone();
+                        if part.clip_to(span.in_point, span.out_point) {
+                            expanded.push(part);
+                        }
+                    }
+                }
+            }
+        }
+        expanded
+    }
+}
+
+impl OsbSprite {
+    /// Multiplies this sprite's initial opacity and every fade command by
+    /// `factor` (used when a DOF/LOD fallback carries an opacity multiplier).
+    pub fn multiply_opacity(&mut self, factor: f64) {
+        if !factor.is_finite() || (factor - 1.0).abs() <= f64::EPSILON {
+            return;
+        }
+        self.initial_opacity *= factor;
+        // Scale fade timelines only (top-level, loops and triggers).
+        for map in std::iter::once(&mut self.commands)
+            .chain(self.loops.iter_mut().map(|group| group.commands_mut()))
+            .chain(
+                self.triggers
+                    .iter_mut()
+                    .map(|trigger| trigger.commands_mut()),
+            )
+        {
+            if let Some(fades) = map.get_mut(&CommandType::Fade) {
+                for command in fades {
+                    command.start_value =
+                        CommandValue::Scalar(command.start_value.as_scalar() * factor);
+                    command.end_value =
+                        CommandValue::Scalar(command.end_value.as_scalar() * factor);
+                }
+            }
+        }
+    }
+}

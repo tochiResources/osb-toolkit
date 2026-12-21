@@ -682,6 +682,16 @@ sprite is visible across the whole span, even without fade commands of its own.
 Texture swaps (`switchTexture`) are spans too: the old texture is active until
 the cut and the new one from it.
 
+**DOF/LOD fallbacks.** Nodes and layer objects accept `dofSprites` and
+`lodSprites` (entries with `texturePath`, `level` and an `opacity` multiplier)
+plus `dofLevel`/`lodLevel` and `dofDisabled`/`lodDisabled`. A sprite whose
+sampled level reaches a fallback entry swaps its texture to that entry and
+multiplies its opacity; inside baked scenes each sampled texture change is cut
+with the same texture-swapping spans as `switchTexture`, so the swapped sprites
+share the transform commands. In 3D scenes the LOD level is sampled from the
+camera distance and the DOF level from the camera's depth-of-field blur unless
+the node pins a level explicitly.
+
 **Easing intensity.** Easing intensities default to `1`, which leaves named
 easings and cubic-bezier curves unchanged. `AfterEffects.parseAep`, `parseAepx`
 and `parseLive` keep After Effects' exact speed/influence cubic-bezier curves
@@ -720,3 +730,15 @@ the layer objects themselves: keyframed objects get it on their stored
 keyframes (sampled, clipped, intensities baked, offsets applied, loops unrolled),
 and plain sprites on their commands. You can then inspect them with `commands`
 or the object values without generating a storyboard.
+
+## After Effects baking and native storyboard features
+
+The After Effects importer prefers native storyboard features whenever a layer
+can be represented without rasterizing whole frames. Transform channels keep
+their exact cubic-bezier easings, holds and keyframe interpolation. Animated
+`ADBE Fill` colour/opacity parameters become `Color`/`Fade` commands (the raster
+underlay is neutralised to white so the command tints it), animated text
+animators bake into per-glyph sprites with sampled `M`/`V`/`R`/`F`/`C`
+channels, and glyph texture changes use texture-swapping spans instead of frame
+sequences. Image-generation effect/text parameters also sample keyed values
+with their named easing, cubic-bezier control points and hold segments.

@@ -229,3 +229,48 @@ fn animation_plane_expands_frames_with_visibility_windows() {
     assert!(baked.sprites[1].opacity.value_at(150.0).unwrap() > 0.5);
     assert!(baked.sprites[0].opacity.value_at(150.0).unwrap() < 0.5);
 }
+
+#[test]
+fn camera_lod_fallbacks_bake_texture_swaps() {
+    let mut camera = PerspectiveCamera::default();
+    camera.position_z.add(0.0, 5.0);
+    let mut root = Node3d::default();
+    let mut sprite = Sprite3d::new("sb/base.png", OsbOrigin::Centre);
+    sprite.node.lod_sprites = vec![crate::storyboarding::SpriteFallback {
+        texture_path: "sb/lod.png".to_string(),
+        level: 4,
+        opacity: 0.5,
+    }];
+    sprite.node.position.add(0.0, Vec3::new(0.0, 0.0, 0.0));
+    sprite
+        .node
+        .position
+        .add(1000.0, Vec3::new(0.0, 0.0, -5000.0));
+    root.add(Box::new(sprite));
+    let options = BakeOptions {
+        start_time: 0.0,
+        end_time: 1000.0,
+        time_step: 100.0,
+        adaptive_sampling: false,
+        multithreaded: false,
+        ..BakeOptions::default()
+    };
+    let baked = bake(&root, &camera, &options);
+    assert_eq!(baked.sprites.len(), 1);
+    assert!(
+        !baked.sprites[0].texture_swaps.is_empty(),
+        "expected a LOD texture swap"
+    );
+    let storyboard = crate::storyboarding3d::bake_to_storyboard(&baked);
+    let sprites: Vec<_> = storyboard
+        .layers()
+        .flat_map(|layer| layer.sprites())
+        .collect();
+    assert!(sprites.len() >= 2, "expected swapped sprite pieces");
+    assert!(sprites
+        .iter()
+        .any(|sprite| sprite.texture_path == "sb/base.png"));
+    assert!(sprites
+        .iter()
+        .any(|sprite| sprite.texture_path == "sb/lod.png"));
+}

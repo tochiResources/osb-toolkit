@@ -16,7 +16,7 @@ use super::ae_bake_support::{
     fnv_number, glyph_channels, strip_texture_identity, text_animator_weights,
 };
 use super::ae_bake_transform as transform;
-use super::after_effects::{bake_layer_with_layer, BakedLayer, BakedObject};
+use super::after_effects::{bake_layer_with_layer, AeStoryboardOptions, BakedLayer, BakedObject};
 
 fn adjustment_fingerprint(comp: &AeItem, layer: &AeLayer) -> Vec<AeLayer> {
     let mut adjustments: Vec<AeLayer> = comp
@@ -216,7 +216,290 @@ fn clip_sprite_span(sprite: &mut OsbSprite, span: Option<(f64, f64)>, opacity: f
     }
 }
 
+fn command_channel_property(property: &str) -> bool {
+    matches!(
+        property,
+        "position" | "anchorPoint" | "scale" | "rotation" | "opacity" | "fillColor" | "strokeColor"
+    )
+}
+
+fn can_bake_animated_glyphs(comp: &AeItem, layer: &AeLayer) -> bool {
+    if layer.layer_type != AeLayerType::Text || !super::ae_frames::animated_text(layer) {
+        return false;
+    }
+    if layer
+        .text
+        .as_ref()
+        .is_none_or(|text| text.animators.is_empty())
+    {
+        return false;
+    }
+    let layer_post_effects = layer.effects_enabled
+        && layer
+            .effects
+            .iter()
+            .any(|effect| effect.enabled && !crate::after_effects::is_native_fill_effect(effect));
+    let adjustment_effects =
+        super::ae_frames::adjustment_layers(comp, layer)
+            .iter()
+            .any(|adjustment| {
+                adjustment.effects_enabled && adjustment.effects.iter().any(|effect| effect.enabled)
+            });
+    if layer_post_effects || adjustment_effects {
+        return false;
+    }
+    if !layer.masks.is_empty()
+        || layer.primitive.is_some()
+        || layer.puppet.as_ref().is_some_and(|puppet| puppet.enabled)
+    {
+        return false;
+    }
+    layer
+        .channels
+        .iter()
+        .all(|channel| command_channel_property(&channel.property) || channel.keyframes.len() <= 1)
+}
+
+fn glyph_sample_times(comp: &AeItem, layer: &AeLayer, options: &AeStoryboardOptions) -> Vec<f64> {
+    let start = layer.start_time.min(layer.end_time);
+    let end = layer.start_time.max(layer.end_time);
+    let mut times = vec![start, end];
+    super::ae_frames::text_animator_times(layer, &mut times);
+    for channel in &layer.channels {
+        if command_channel_property(&channel.property) {
+            times.extend(channel.keyframes.iter().map(|key| key.time));
+        }
+    }
+    times.retain(|time| time.is_finite());
+    let max_samples = options.max_baked_frames.unwrap_or(600).clamp(2, 2000) as usize;
+    let rate = super::ae_frames::frame_rate(comp, layer, options);
+    let step = (1000.0 / rate.max(1.0)).max(1.0);
+    if end > start {
+        let mut time = start + step;
+        while time < end {
+            times.push(time);
+            time += step;
+        }
+    }
+    times.sort_by(f64::total_cmp);
+    times.dedup_by(|a, b| (*a - *b).abs() <= 1e-9);
+    if times.len() > max_samples {
+        let sampled: Vec<f64> = (0..max_samples)
+            .map(|index| {
+                if max_samples <= 1 {
+                    start
+                } else {
+                    start + (end - start) * index as f64 / (max_samples - 1) as f64
+                }
+            })
+            .collect();
+        return sampled;
+    }
+    times
+}
+
+fn glyph_keyframe(time: f64, value: f64) -> crate::after_effects::AeKeyframe {
+    crate::after_effects::AeKeyframe {
+        time,
+        value,
+        ..crate::after_effects::AeKeyframe::default()
+    }
+}
+
 impl BakeContext<'_> {
+    #[allow(clippy::too_many_arguments)]
+    fn bake_animated_glyph_layer(
+        &mut self,
+        composition_name: &str,
+        comp: &AeItem,
+        layer: &AeLayer,
+        forced_layer: Option<OsbLayer>,
+        warp: bool,
+        out: &mut Vec<BakedLayer>,
+    ) -> bool {
+        let _ = warp;
+        let render_scale = self.options.render_scale(false);
+        let times = glyph_sample_times(comp, layer, self.options);
+        let mut samples: Vec<(f64, Vec<super::ae_raster::AeGlyphTexture>)> =
+            Vec::with_capacity(times.len());
+        for &time in &times {
+            let weights = text_animator_weights(layer, comp, self.options, &mut self.report, time);
+            let Some(texture) = self.render_tex(layer, comp, true, &weights, time, render_scale)
+            else {
+                return false;
+            };
+            if texture.glyphs.is_empty() {
+                return false;
+            }
+            samples.push((time, texture.glyphs));
+        }
+        let count = samples[0].1.len();
+        let mut glyphs_by_index: Vec<Vec<&super::ae_raster::AeGlyphTexture>> =
+            vec![Vec::with_capacity(samples.len()); count];
+        for (_, glyphs) in &samples {
+            if glyphs.len() != count {
+                return false;
+            }
+            for (position, glyph) in glyphs.iter().enumerate() {
+                if glyphs_by_index[position]
+                    .last()
+                    .is_some_and(|previous| previous.glyph_index != glyph.glyph_index)
+                {
+                    return false;
+                }
+                glyphs_by_index[position].push(glyph);
+            }
+        }
+        let mut built_out = Vec::new();
+        let stripped = strip_texture_identity(layer);
+        for glyphs in &glyphs_by_index {
+            let Some(first) = glyphs.first().copied() else {
+                return false;
+            };
+            let mut paths = Vec::with_capacity(glyphs.len());
+            for glyph in glyphs {
+                let mut hash = 0xcbf2_9ce4_8422_2325u64;
+                hash = fnv(hash, &serde_json::to_vec(&stripped).unwrap_or_default());
+                hash = fnv(hash, &comp.width.to_le_bytes());
+                hash = fnv(hash, &comp.height.to_le_bytes());
+                hash = fnv_number(hash, render_scale);
+                hash = fnv(hash, &(glyph.glyph_index as u64).to_le_bytes());
+                let (width, height) = glyph.image.dimensions();
+                hash = fnv(hash, &width.to_le_bytes());
+                hash = fnv(hash, &height.to_le_bytes());
+                hash = fnv(hash, glyph.image.as_raw());
+                let Ok(path) = self.write_texture(hash, &glyph.image) else {
+                    return false;
+                };
+                paths.push(path);
+            }
+            let base_path = paths[0].clone();
+            let mut texture_swaps = Vec::new();
+            let mut current_texture = base_path.clone();
+            for (&time, path) in times.iter().zip(paths.iter()).skip(1) {
+                if *path != current_texture {
+                    texture_swaps.push(crate::storyboarding::TextureSwap {
+                        time,
+                        texture_path: path.clone(),
+                    });
+                    current_texture = path.clone();
+                }
+            }
+            let mut channels = Vec::new();
+            let mut push = |property: &str, axis: &str, values: Vec<f64>| {
+                channels.push(crate::after_effects::AeChannel {
+                    property: property.to_string(),
+                    axis: axis.to_string(),
+                    keyframes: times
+                        .iter()
+                        .zip(values)
+                        .map(|(&time, value)| glyph_keyframe(time, value))
+                        .collect(),
+                });
+            };
+            let mut position_x = Vec::with_capacity(times.len());
+            let mut position_y = Vec::with_capacity(times.len());
+            let mut scale_x = Vec::with_capacity(times.len());
+            let mut scale_y = Vec::with_capacity(times.len());
+            let mut rotation = Vec::with_capacity(times.len());
+            let mut opacity = Vec::with_capacity(times.len());
+            let mut colors = Vec::with_capacity(times.len());
+            let native_fill = crate::after_effects::has_native_fill_animation(layer);
+            let fill_keys = layer
+                .channels
+                .iter()
+                .find(|channel| channel.property == "fillColor")
+                .map(|channel| channel.keyframes.as_slice());
+            for (&time, glyph) in times.iter().zip(glyphs.iter()) {
+                let center =
+                    Vec2::new(glyph.center.x / render_scale, glyph.center.y / render_scale);
+                position_x
+                    .push(evaluate_layer_channel(layer, "position", "x", time, 0.0) + center.x);
+                position_y
+                    .push(evaluate_layer_channel(layer, "position", "y", time, 0.0) + center.y);
+                scale_x
+                    .push(evaluate_layer_channel(layer, "scale", "x", time, 1.0) * glyph.scale.x);
+                scale_y
+                    .push(evaluate_layer_channel(layer, "scale", "y", time, 1.0) * glyph.scale.y);
+                rotation.push(
+                    evaluate_layer_channel(layer, "rotation", "", time, 0.0) + glyph.rotation,
+                );
+                opacity
+                    .push(evaluate_layer_channel(layer, "opacity", "", time, 1.0) * glyph.opacity);
+                let color = if native_fill {
+                    fill_keys
+                        .and_then(|keys| crate::after_effects::sample_channel_keyframes(keys, time))
+                        .and_then(|(_, text)| text)
+                        .unwrap_or_else(|| glyph.color.clone())
+                } else {
+                    glyph.color.clone()
+                };
+                colors.push(color);
+            }
+            push("position", "x", position_x);
+            push("position", "y", position_y);
+            push("scale", "x", scale_x);
+            push("scale", "y", scale_y);
+            push("rotation", "", rotation);
+            push("opacity", "", opacity);
+            channels.push(crate::after_effects::AeChannel {
+                property: "fillColor".to_string(),
+                axis: String::new(),
+                keyframes: times
+                    .iter()
+                    .zip(colors)
+                    .map(|(&time, color)| crate::after_effects::AeKeyframe {
+                        time,
+                        value: 0.0,
+                        text: Some(color),
+                        ..crate::after_effects::AeKeyframe::default()
+                    })
+                    .collect(),
+            });
+            let mut synthetic = layer.clone();
+            synthetic.name = format!("{} [{}]", layer.name, first.glyph_index);
+            synthetic.layer_type = AeLayerType::Image;
+            synthetic.path = Some(base_path.clone());
+            synthetic.origin = OsbOrigin::Centre;
+            synthetic.parent_id = None;
+            synthetic.expressions.clear();
+            synthetic.shapes.clear();
+            synthetic.text = None;
+            synthetic.solid = None;
+            synthetic.masks.clear();
+            synthetic.matte = None;
+            synthetic.layer_styles.clear();
+            synthetic.effects.clear();
+            synthetic.primitive = None;
+            synthetic.puppet = None;
+            synthetic.adjustment = false;
+            synthetic.channels = channels;
+            synthetic
+                .channels
+                .retain(|channel| channel.property != "strokeColor");
+            scale_channels(&mut synthetic, render_scale);
+            let (osb_layer, mut object) =
+                bake_layer_with_layer(&synthetic, self.options, forced_layer);
+            if let BakedObject::Sprite(sprite) = &mut object {
+                sprite.texture_path = base_path;
+                sprite.texture_swaps = texture_swaps;
+                compensate_sprite_scale(sprite, render_scale);
+                apply_markers(sprite, layer, &mut self.report);
+            }
+            built_out.push(BakedLayer {
+                composition: composition_name.to_string(),
+                osb_layer,
+                name: synthetic.name,
+                object,
+            });
+        }
+        if built_out.is_empty() {
+            return false;
+        }
+        out.extend(built_out);
+        true
+    }
+
     #[allow(clippy::too_many_arguments)]
     pub(super) fn bake_vector_layer(
         &mut self,
@@ -230,6 +513,18 @@ impl BakeContext<'_> {
     ) {
         if self.rasterizer.is_none() || !self.options.bake_textures {
             self.bake_base(composition_name, layer, forced_layer, out);
+            return;
+        }
+        if can_bake_animated_glyphs(comp, layer)
+            && self.bake_animated_glyph_layer(
+                composition_name,
+                comp,
+                layer,
+                forced_layer,
+                warp,
+                out,
+            )
+        {
             return;
         }
         let frame_bake =
@@ -307,6 +602,25 @@ impl BakeContext<'_> {
         clip_span: Option<(f64, f64)>,
         out: &mut Vec<BakedLayer>,
     ) -> bool {
+        let native_fill = crate::after_effects::has_native_fill_animation(layer);
+        let mut prepared_layer;
+        let layer = if native_fill {
+            prepared_layer = layer.clone();
+            crate::after_effects::prepare_raster_layer(&mut prepared_layer);
+            &prepared_layer
+        } else {
+            layer
+        };
+        let prepared_source = if native_fill {
+            source_layer.map(|source| {
+                let mut cloned = source.clone();
+                crate::after_effects::prepare_raster_layer(&mut cloned);
+                cloned
+            })
+        } else {
+            None
+        };
+        let source_layer = prepared_source.as_ref().or(source_layer);
         let raster_layer = source_layer.unwrap_or(layer);
         let post_effects = super::ae_frames::has_active_effects(comp, layer);
         let per_glyph = self.options.per_glyph_text && layer.text.is_some() && !post_effects;
@@ -428,6 +742,22 @@ impl BakeContext<'_> {
                 synthetic.primitive = None;
                 synthetic.puppet = None;
                 synthetic.channels = glyph_channels(layer, &glyph, start, end);
+                if native_fill {
+                    if let Some(fill_channel) = layer
+                        .channels
+                        .iter()
+                        .find(|channel| channel.property == "fillColor")
+                        .map(|channel| channel.keyframes.clone())
+                    {
+                        if let Some(color_channel) = synthetic
+                            .channels
+                            .iter_mut()
+                            .find(|channel| channel.property == "fillColor")
+                        {
+                            color_channel.keyframes = fill_channel;
+                        }
+                    }
+                }
                 scale_channels(&mut synthetic, render_scale);
                 let (osb_layer, mut object) =
                     bake_layer_with_layer(&synthetic, self.options, forced_layer);
@@ -465,9 +795,15 @@ impl BakeContext<'_> {
         synthetic.primitive = None;
         synthetic.puppet = None;
         synthetic.adjustment = false;
-        synthetic
-            .channels
-            .retain(|channel| channel.property != "fillColor" && channel.property != "strokeColor");
+        if native_fill {
+            synthetic
+                .channels
+                .retain(|channel| channel.property != "strokeColor");
+        } else {
+            synthetic.channels.retain(|channel| {
+                channel.property != "fillColor" && channel.property != "strokeColor"
+            });
+        }
         if let Some(center) = warped_center {
             set_warped_transform(&mut synthetic, center);
         }
@@ -503,6 +839,25 @@ impl BakeContext<'_> {
         clip_span: Option<(f64, f64)>,
         out: &mut Vec<BakedLayer>,
     ) -> bool {
+        let native_fill = crate::after_effects::has_native_fill_animation(layer);
+        let mut prepared_layer;
+        let layer = if native_fill {
+            prepared_layer = layer.clone();
+            crate::after_effects::prepare_raster_layer(&mut prepared_layer);
+            &prepared_layer
+        } else {
+            layer
+        };
+        let prepared_source = if native_fill {
+            source_layer.map(|source| {
+                let mut cloned = source.clone();
+                crate::after_effects::prepare_raster_layer(&mut cloned);
+                cloned
+            })
+        } else {
+            None
+        };
+        let source_layer = prepared_source.as_ref().or(source_layer);
         let raster_layer = source_layer.unwrap_or(layer);
         let matte_layer = find_matte_layer(comp, layer).cloned();
         let span = Some((
@@ -636,7 +991,7 @@ impl BakeContext<'_> {
             matches!(
                 channel.property.as_str(),
                 "position" | "anchorPoint" | "scale" | "rotation" | "opacity"
-            )
+            ) || (native_fill && channel.property == "fillColor")
         });
         if let Some(center) = warped_center {
             set_warped_transform(&mut synthetic, center);

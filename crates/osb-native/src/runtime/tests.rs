@@ -1582,3 +1582,143 @@ fn after_effects_clear_cache_clears_shared_cache_artifacts() {
     assert_eq!(response["ok"], true, "{response}");
     assert_eq!(cache_files(&directory), 0);
 }
+
+#[test]
+fn layer_sprite_lod_dof_fallbacks_swap_texture_and_report_state() {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let layer = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.getLayer2d", "name": "Foreground" }),
+    );
+    let sprite = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Layer2d.createSprite",
+            "layer": layer,
+            "texturePath": "sb/base.png",
+            "dofLevel": 1,
+            "lodLevel": 1,
+            "dofSprites": [
+                { "level": 1, "texturePath": "sb/dof.png", "opacity": 0.5 }
+            ],
+            "lodSprites": [
+                { "level": 1, "texturePath": "sb/lod.png", "opacity": 0.75 }
+            ]
+        }),
+    );
+    assert!(sprite.get("error").is_none(), "{sprite}");
+    let info = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite2d.info", "object": sprite }),
+    );
+    assert_eq!(info["dofSprites"].as_array().unwrap().len(), 1, "{info}");
+    assert_eq!(info["lodSprites"].as_array().unwrap().len(), 1, "{info}");
+    let state = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite2d.stateAt", "object": sprite, "time": 0 }),
+    );
+    assert_eq!(state["texturePath"], "sb/dof.png", "{state}");
+    assert_eq!(state["dof"]["texturePath"], "sb/dof.png", "{state}");
+    assert!(
+        (state["opacity"].as_f64().unwrap() - 0.5).abs() < 1e-9,
+        "{state}"
+    );
+    let lod = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite2d.lodAt", "object": sprite, "time": 0 }),
+    );
+    assert_eq!(lod["texturePath"], "sb/lod.png", "{lod}");
+    let dof = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite2d.dofAt", "object": sprite, "time": 0 }),
+    );
+    assert_eq!(dof["texturePath"], "sb/dof.png", "{dof}");
+    let storyboard = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.generate" }),
+    );
+    let foreground = storyboard["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|layer| layer["identifier"] == "Foreground")
+        .unwrap();
+    assert_eq!(
+        foreground["sprites"][0]["texturePath"], "sb/dof.png",
+        "{foreground}"
+    );
+    let disabled = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Sprite2d.configure", "object": sprite, "dofDisabled": true
+        }),
+    );
+    assert_eq!(disabled["dofDisabled"], true, "{disabled}");
+    let state = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite2d.stateAt", "object": sprite, "time": 0 }),
+    );
+    assert_eq!(state["texturePath"], "sb/lod.png", "{state}");
+    assert!(
+        (state["opacity"].as_f64().unwrap() - 0.75).abs() < 1e-9,
+        "{state}"
+    );
+}
+
+#[test]
+fn layer3d_sprite_lod_dof_fallbacks_use_fallback_texture_in_bake() {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let layer = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.getLayer3d", "name": "Foreground" }),
+    );
+    let sprite = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Layer3d.createSprite",
+            "layer": layer,
+            "texturePath": "sb/base.png",
+            "dofLevel": 1,
+            "lodLevel": 1,
+            "lodSprites": [
+                { "level": 1, "texturePath": "sb/lod.png", "opacity": 0.75 }
+            ],
+            "dofSprites": [
+                { "level": 1, "texturePath": "sb/dof.png", "opacity": 0.5 }
+            ]
+        }),
+    );
+    assert!(sprite.get("error").is_none(), "{sprite}");
+    let state = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite3d.stateAt", "object": sprite, "time": 0 }),
+    );
+    assert_eq!(state["texturePath"], "sb/dof.png", "{state}");
+    assert_eq!(state["dof"]["texturePath"], "sb/dof.png", "{state}");
+    let configured = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Sprite3d.configure", "object": sprite, "dofDisabled": true
+        }),
+    );
+    assert_eq!(configured["dofDisabled"], true, "{configured}");
+    let state = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Sprite3d.stateAt", "object": sprite, "time": 0 }),
+    );
+    assert_eq!(state["texturePath"], "sb/lod.png", "{state}");
+    let storyboard = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.generate" }),
+    );
+    let foreground = storyboard["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|layer| layer["identifier"] == "Foreground")
+        .unwrap();
+    assert_eq!(
+        foreground["sprites"][0]["texturePath"], "sb/lod.png",
+        "{foreground}"
+    );
+}

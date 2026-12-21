@@ -126,8 +126,8 @@ pub(super) fn at_operation(op: &str, value: &Value) -> Option<String> {
             ),
             "frameAt" | "animationFrameAt" => to_json(&osb_api::IntResult { value: 0 }),
             "animationFrameTexturePathAt" => optional_string_result(Some(node.sprite.clone())),
-            "dofAt" => to_json(&DOFSpriteInfo::default()),
-            "lodAt" => to_json(&LODSpriteInfo::default()),
+            "dofAt" => to_json(&active_dof_3d(&node).unwrap_or_default()),
+            "lodAt" => to_json(&active_lod_3d(&node).unwrap_or_default()),
             "verticesAt" => to_json(&osb_api::Vector3ListResult {
                 value: node.vertices.clone(),
             }),
@@ -236,8 +236,8 @@ pub(super) fn at_operation(op: &str, value: &Value) -> Option<String> {
         "animationFrameTexturePathAt" => {
             optional_string_result(state["texturePath"].as_str().map(str::to_string))
         }
-        "dofAt" => to_json(&DOFSpriteInfo::default()),
-        "lodAt" => to_json(&LODSpriteInfo::default()),
+        "dofAt" => to_json(&active_dof_2d(&node).unwrap_or_default()),
+        "lodAt" => to_json(&active_lod_2d(&node).unwrap_or_default()),
         "pointsAt" | "verticesAt" => {
             let points = node
                 .triangle

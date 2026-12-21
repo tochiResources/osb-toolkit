@@ -9,7 +9,7 @@ use crate::animations::keyframes::Channel;
 use crate::animations::timeline::Timeline;
 use crate::animations::{KeyframedValue, OsbEasing};
 use crate::math::{Color4, Quaternion, Vec2, Vec3};
-use crate::storyboarding::{ActiveSpan, OsbLayer, OsbOrigin};
+use crate::storyboarding::{ActiveSpan, OsbLayer, OsbOrigin, SpriteFallback};
 
 use super::camera::{Camera3d, OrthographicCamera, PerspectiveCamera};
 use super::mesh::Face;
@@ -157,6 +157,24 @@ pub struct NodeInput {
     /// The in/out point pairs the object is active in.
     #[serde(default)]
     pub active_spans: Vec<ActiveSpan>,
+    /// Whether depth-of-field fallbacks are disabled.
+    #[serde(default)]
+    pub dof_disabled: bool,
+    /// Whether level-of-detail fallbacks are disabled.
+    #[serde(default)]
+    pub lod_disabled: bool,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: usize,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: usize,
+    /// Depth-of-field fallback textures.
+    #[serde(default)]
+    pub dof_sprites: Vec<SpriteFallback>,
+    /// Level-of-detail fallback textures.
+    #[serde(default)]
+    pub lod_sprites: Vec<SpriteFallback>,
     /// Whether this object's children inherit its osu! layer.
     #[serde(default)]
     pub children_inherit_layer: Option<bool>,

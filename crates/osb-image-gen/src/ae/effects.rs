@@ -46,8 +46,81 @@ pub(crate) fn hex_rgba(text: &str) -> Option<[f64; 4]> {
     ])
 }
 
+fn easing_of(value: &serde_json::Value) -> Option<osb_api::OsbEasing> {
+    let name = match value {
+        serde_json::Value::String(name) => name.clone(),
+        serde_json::Value::Object(map) => map
+            .get("name")
+            .or_else(|| map.get("kind"))
+            .and_then(serde_json::Value::as_str)?
+            .to_string(),
+        _ => return None,
+    };
+    serde_json::from_value(serde_json::Value::String(name)).ok()
+}
+
+fn bezier_of(value: &serde_json::Value) -> Option<osb_api::CubicBezierEasing> {
+    let number = |value: &serde_json::Value, key: &str| -> Option<f64> {
+        value.get(key).and_then(serde_json::Value::as_f64)
+    };
+    let points: Vec<f64> = match value {
+        serde_json::Value::Object(map) => {
+            let x1 = number(value, "x1")?;
+            let y1 = number(value, "y1")?;
+            let x2 = number(value, "x2")?;
+            let y2 = number(value, "y2")?;
+            let intensity = map
+                .get("intensity")
+                .and_then(serde_json::Value::as_f64)
+                .unwrap_or(1.0);
+            return Some(osb_api::CubicBezierEasing::with_intensity(
+                x1, y1, x2, y2, intensity,
+            ));
+        }
+        serde_json::Value::Array(items) if items.len() >= 4 => items
+            .iter()
+            .take(4)
+            .map(serde_json::Value::as_f64)
+            .collect::<Option<Vec<f64>>>()?,
+        _ => return None,
+    };
+    Some(osb_api::CubicBezierEasing::new(
+        points[0], points[1], points[2], points[3],
+    ))
+}
+
+fn key_eased_progress(key: &serde_json::Value, linear: f64) -> f64 {
+    let hold = key
+        .get("hold")
+        .and_then(serde_json::Value::as_bool)
+        .unwrap_or(false)
+        || key
+            .get("outInterpolation")
+            .or_else(|| key.get("out_interpolation"))
+            .and_then(serde_json::Value::as_str)
+            .is_some_and(|value| value.eq_ignore_ascii_case("hold"));
+    if hold {
+        return 0.0;
+    }
+    if let Some(bezier) = key
+        .get("bezier")
+        .or_else(|| key.get("cubicBezier"))
+        .and_then(bezier_of)
+    {
+        return bezier.apply(linear);
+    }
+    if let Some(easing) = key
+        .get("easing")
+        .or_else(|| key.get("interpolation"))
+        .and_then(easing_of)
+    {
+        return easing.apply(linear as f32) as f64;
+    }
+    linear
+}
+
 /// Sample a stored parameter that may be a scalar, numeric array, hex string
-/// or a keyed array `[{time, value, easing}]`.
+/// or a keyed array `[{time, value, easing, bezier, hold}]`.
 pub(crate) fn sample_param(value: &serde_json::Value, time_ms: f64) -> serde_json::Value {
     let serde_json::Value::Array(items) = value else {
         return value.clone();
@@ -62,9 +135,9 @@ pub(crate) fn sample_param(value: &serde_json::Value, time_ms: f64) -> serde_jso
     if !keyed {
         return value.clone();
     }
-    let mut keys: Vec<(f64, &serde_json::Value)> = items
+    let mut keys: Vec<(f64, &serde_json::Value, &serde_json::Value)> = items
         .iter()
-        .filter_map(|item| Some((item.get("time")?.as_f64()?, item.get("value")?)))
+        .filter_map(|item| Some((item.get("time")?.as_f64()?, item.get("value")?, item)))
         .collect();
     keys.sort_by(|a, b| a.0.total_cmp(&b.0));
     let first = keys[0];
@@ -78,7 +151,8 @@ pub(crate) fn sample_param(value: &serde_json::Value, time_ms: f64) -> serde_jso
     for pair in keys.windows(2) {
         if time_ms <= pair[1].0 {
             let span = (pair[1].0 - pair[0].0).max(1e-9);
-            let t = ((time_ms - pair[0].0) / span).clamp(0.0, 1.0);
+            let linear = ((time_ms - pair[0].0) / span).clamp(0.0, 1.0);
+            let t = key_eased_progress(pair[0].2, linear);
             return blend_param(pair[0].1, pair[1].1, t);
         }
     }

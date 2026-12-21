@@ -771,3 +771,17 @@ fn primitive_perspective_projection_changes_the_rendered_mesh() {
     assert!(perspective.image.pixels().any(|pixel| pixel[3] > 200));
     assert_ne!(ortho.image, perspective.image);
 }
+
+#[test]
+fn effect_parameter_sampling_honors_easing_bezier_and_hold() {
+    let keyed = serde_json::json!([
+        { "time": 0.0, "value": 0.0, "easing": "OutQuad" },
+        { "time": 100.0, "value": 100.0, "bezier": { "x1": 0.25, "y1": 0.1, "x2": 0.25, "y2": 1.0 } },
+        { "time": 200.0, "value": 200.0, "hold": true },
+        { "time": 300.0, "value": 300.0 }
+    ]);
+    let at = |time: f64| super::effects::sample_param(&keyed, time).as_f64().unwrap();
+    assert!((at(50.0) - 75.0).abs() < 1e-6);
+    assert!(at(150.0) > 160.0 && at(150.0) < 200.0);
+    assert!((at(250.0) - 200.0).abs() < 1e-6);
+}

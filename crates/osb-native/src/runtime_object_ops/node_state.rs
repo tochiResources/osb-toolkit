@@ -45,8 +45,10 @@ pub(super) fn node2d_info(node: &Node2d) -> Value {
     object.insert("name".into(), json!(node.name));
     object.insert("layer".into(), layer_value(node.layer.as_ref()));
     object.insert("exclude".into(), json!(false));
-    object.insert("dofDisabled".into(), json!(false));
-    object.insert("lodDisabled".into(), json!(false));
+    object.insert("dofDisabled".into(), json!(node.dof_disabled));
+    object.insert("lodDisabled".into(), json!(node.lod_disabled));
+    object.insert("dofLevel".into(), json!(node.dof_level));
+    object.insert("lodLevel".into(), json!(node.lod_level));
     object.insert("commandSplitThreshold".into(), json!(0.0));
     object.insert(
         "children".into(),
@@ -79,8 +81,8 @@ pub(super) fn node2d_info(node: &Node2d) -> Value {
     );
     object.insert("animation".into(), Value::Null);
     object.insert("additive".into(), json!(additive));
-    object.insert("dofSprites".into(), json!([]));
-    object.insert("lodSprites".into(), json!([]));
+    object.insert("dofSprites".into(), json!(node.dof_sprites));
+    object.insert("lodSprites".into(), json!(node.lod_sprites));
     if let Some(line) = &node.line {
         object.insert("start".into(), json!(line.start));
         object.insert("end".into(), json!(line.end));
@@ -159,7 +161,17 @@ pub(super) fn node2d_state(node: &Node2d, time: f64) -> Value {
         })
         .or_else(|| node.mesh.as_ref().map(|mesh| mesh.texture_path.clone()))
         .unwrap_or_default();
-    object.insert("texturePath".into(), json!(texture_path));
+    let (active_texture, fallback_opacity) = active_texture_2d(node, &texture_path);
+    object.insert("texturePath".into(), json!(active_texture));
+    if let Some(opacity) = object.get("opacity").and_then(Value::as_f64) {
+        let opacity = opacity * fallback_opacity;
+        object.insert("opacity".into(), json!(opacity));
+        object.insert("worldOpacity".into(), json!(opacity));
+    }
+    object.insert("dofDisabled".into(), json!(node.dof_disabled));
+    object.insert("lodDisabled".into(), json!(node.lod_disabled));
+    object.insert("dofLevel".into(), json!(node.dof_level));
+    object.insert("lodLevel".into(), json!(node.lod_level));
     object.insert(
         "additive".into(),
         json!(node
@@ -170,14 +182,8 @@ pub(super) fn node2d_state(node: &Node2d, time: f64) -> Value {
     );
     object.insert("animationFrame".into(), Value::Null);
     object.insert("animationFrameTexturePath".into(), Value::Null);
-    object.insert(
-        "dof".into(),
-        json!({ "texturePath": "", "level": 0, "opacity": 1.0 }),
-    );
-    object.insert(
-        "lod".into(),
-        json!({ "texturePath": "", "level": 0, "opacity": 1.0 }),
-    );
+    object.insert("dof".into(), json!(active_dof_2d(node).unwrap_or_default()));
+    object.insert("lod".into(), json!(active_lod_2d(node).unwrap_or_default()));
     if let Some(line) = &node.line {
         let start = channel_value(line.start.as_ref()).unwrap_or_else(|| vec![0.0, 0.0]);
         let end = channel_value(line.end.as_ref()).unwrap_or_else(|| vec![0.0, 0.0]);
@@ -328,8 +334,10 @@ pub(super) fn node3d_info(node: &Node3d) -> Value {
     object.insert("name".into(), json!(node.name));
     object.insert("layer".into(), layer_value(node.layer.as_ref()));
     object.insert("exclude".into(), json!(false));
-    object.insert("dofDisabled".into(), json!(false));
-    object.insert("lodDisabled".into(), json!(false));
+    object.insert("dofDisabled".into(), json!(node.dof_disabled));
+    object.insert("lodDisabled".into(), json!(node.lod_disabled));
+    object.insert("dofLevel".into(), json!(node.dof_level));
+    object.insert("lodLevel".into(), json!(node.lod_level));
     object.insert("commandSplitThreshold".into(), json!(0.0));
     object.insert(
         "children".into(),
@@ -380,8 +388,8 @@ pub(super) fn node3d_info(node: &Node3d) -> Value {
     );
     object.insert("animation".into(), Value::Null);
     object.insert("additive".into(), json!(node.additive.unwrap_or(false)));
-    object.insert("dofSprites".into(), json!([]));
-    object.insert("lodSprites".into(), json!([]));
+    object.insert("dofSprites".into(), json!(node.dof_sprites));
+    object.insert("lodSprites".into(), json!(node.lod_sprites));
     object.insert("start".into(), json!(node.start));
     object.insert("end".into(), json!(node.end));
     object.insert("thickness".into(), json!(node.thickness));
@@ -457,18 +465,20 @@ pub(super) fn node3d_state(node: &Node3d, time: f64) -> Value {
         serde_json::to_value(node.sorter).unwrap_or(Value::Null),
     );
     object.insert("sortIndex".into(), json!(node.sort_index));
-    object.insert("texturePath".into(), json!(node.sprite));
+    let (active_texture, fallback_opacity) = active_texture_3d(node, &node.sprite);
+    object.insert("texturePath".into(), json!(active_texture));
+    if let Some(opacity) = object.get("opacity").and_then(Value::as_f64) {
+        object.insert("opacity".into(), json!(opacity * fallback_opacity));
+    }
+    object.insert("dofDisabled".into(), json!(node.dof_disabled));
+    object.insert("lodDisabled".into(), json!(node.lod_disabled));
+    object.insert("dofLevel".into(), json!(node.dof_level));
+    object.insert("lodLevel".into(), json!(node.lod_level));
     object.insert("additive".into(), json!(node.additive.unwrap_or(false)));
     object.insert("animationFrame".into(), Value::Null);
     object.insert("animationFrameTexturePath".into(), Value::Null);
-    object.insert(
-        "dof".into(),
-        json!({ "texturePath": "", "level": 0, "opacity": 1.0 }),
-    );
-    object.insert(
-        "lod".into(),
-        json!({ "texturePath": "", "level": 0, "opacity": 1.0 }),
-    );
+    object.insert("dof".into(), json!(active_dof_3d(node).unwrap_or_default()));
+    object.insert("lod".into(), json!(active_lod_3d(node).unwrap_or_default()));
     object.insert("vertices".into(), json!(node.vertices));
     object.insert("points".into(), json!([]));
     object.insert("faces".into(), json!(node.faces));
@@ -495,4 +505,80 @@ pub(super) fn node3d_state(node: &Node3d, time: f64) -> Value {
         .collect();
     object.insert("points".into(), Value::Array(points));
     value
+}
+
+pub(super) fn select_dof_fallback(
+    sprites: &[DOFSpriteInfo],
+    level: usize,
+) -> Option<&DOFSpriteInfo> {
+    sprites
+        .iter()
+        .filter(|sprite| !sprite.texture_path.is_empty() && sprite.level <= level)
+        .max_by_key(|sprite| sprite.level)
+}
+
+pub(super) fn select_lod_fallback(
+    sprites: &[LODSpriteInfo],
+    level: usize,
+) -> Option<&LODSpriteInfo> {
+    sprites
+        .iter()
+        .filter(|sprite| !sprite.texture_path.is_empty() && sprite.level <= level)
+        .max_by_key(|sprite| sprite.level)
+}
+
+fn fallback_opacity(opacity: f64) -> f64 {
+    if opacity.is_finite() {
+        opacity.max(0.0)
+    } else {
+        1.0
+    }
+}
+
+pub(crate) fn active_dof_2d(node: &Node2d) -> Option<DOFSpriteInfo> {
+    if node.dof_disabled {
+        return None;
+    }
+    select_dof_fallback(&node.dof_sprites, node.dof_level).cloned()
+}
+
+pub(crate) fn active_lod_2d(node: &Node2d) -> Option<LODSpriteInfo> {
+    if node.lod_disabled {
+        return None;
+    }
+    select_lod_fallback(&node.lod_sprites, node.lod_level).cloned()
+}
+
+pub(crate) fn active_texture_2d(node: &Node2d, base: &str) -> (String, f64) {
+    if let Some(dof) = active_dof_2d(node) {
+        return (dof.texture_path, fallback_opacity(dof.opacity));
+    }
+    if let Some(lod) = active_lod_2d(node) {
+        return (lod.texture_path, fallback_opacity(lod.opacity));
+    }
+    (base.to_string(), 1.0)
+}
+
+pub(crate) fn active_dof_3d(node: &Node3d) -> Option<DOFSpriteInfo> {
+    if node.dof_disabled {
+        return None;
+    }
+    select_dof_fallback(&node.dof_sprites, node.dof_level).cloned()
+}
+
+pub(crate) fn active_lod_3d(node: &Node3d) -> Option<LODSpriteInfo> {
+    if node.lod_disabled {
+        return None;
+    }
+    select_lod_fallback(&node.lod_sprites, node.lod_level).cloned()
+}
+
+pub(crate) fn active_texture_3d(node: &Node3d, base: &str) -> (String, f64) {
+    if let Some(dof) = active_dof_3d(node) {
+        return (dof.texture_path, fallback_opacity(dof.opacity));
+    }
+    if let Some(lod) = active_lod_3d(node) {
+        return (lod.texture_path, fallback_opacity(lod.opacity));
+    }
+    (base.to_string(), 1.0)
 }

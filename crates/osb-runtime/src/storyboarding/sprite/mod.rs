@@ -84,6 +84,9 @@ pub struct OsbSprite {
     /// holds the state at its edges (like an After Effects layer). Empty: active
     /// for the whole command span.
     pub active_spans: Vec<ActiveSpan>,
+    /// DOF/LOD or baked texture swaps to materialize as swapped sprites when the
+    /// storyboard is written.
+    pub texture_swaps: Vec<crate::storyboarding::TextureSwap>,
     commands: HashMap<CommandType, Vec<Command>>,
     loops: Vec<Loop>,
     triggers: Vec<Trigger>,
@@ -110,6 +113,7 @@ impl OsbSprite {
             command_split_threshold: 0.0,
             animation: None,
             active_spans: Vec::new(),
+            texture_swaps: Vec::new(),
             commands: HashMap::new(),
             loops: Vec::new(),
             triggers: Vec::new(),
@@ -295,3 +299,7 @@ mod state;
 mod analysis;
 
 mod cuts;
+mod fallback;
+pub use fallback::{
+    fallback_opacity, select_fallback, ActiveFallback, FallbackKind, SpriteFallback, TextureSwap,
+};

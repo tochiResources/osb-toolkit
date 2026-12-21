@@ -8,7 +8,7 @@ impl From<Object3d> for Node3d {
 }
 
 /// Depth-of-field fallback sprite metadata.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct DOFSpriteInfo {
     /// The fallback texture path.
@@ -22,8 +22,18 @@ pub struct DOFSpriteInfo {
     pub opacity: f64,
 }
 
+impl Default for DOFSpriteInfo {
+    fn default() -> Self {
+        DOFSpriteInfo {
+            texture_path: String::new(),
+            level: 0,
+            opacity: 1.0,
+        }
+    }
+}
+
 /// Level-of-detail fallback sprite metadata.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct LODSpriteInfo {
     /// The fallback texture path.
@@ -35,6 +45,16 @@ pub struct LODSpriteInfo {
     /// The fallback opacity multiplier.
     #[serde(default = "one")]
     pub opacity: f64,
+}
+
+impl Default for LODSpriteInfo {
+    fn default() -> Self {
+        LODSpriteInfo {
+            texture_path: String::new(),
+            level: 0,
+            opacity: 1.0,
+        }
+    }
 }
 
 pub(super) fn one() -> f64 {

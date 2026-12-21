@@ -115,6 +115,24 @@ pub struct Node3d {
     /// Children inherit them.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub active_spans: Vec<ActiveSpan>,
+    /// Whether depth-of-field fallbacks are disabled for this node.
+    #[serde(default)]
+    pub dof_disabled: bool,
+    /// Whether level-of-detail fallbacks are disabled for this node.
+    #[serde(default)]
+    pub lod_disabled: bool,
+    /// The active depth-of-field level used to select fallbacks.
+    #[serde(default)]
+    pub dof_level: usize,
+    /// The active level-of-detail level used to select fallbacks.
+    #[serde(default)]
+    pub lod_level: usize,
+    /// Depth-of-field fallback textures.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub dof_sprites: Vec<crate::runtime_objects::DOFSpriteInfo>,
+    /// Level-of-detail fallback textures.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub lod_sprites: Vec<crate::runtime_objects::LODSpriteInfo>,
     /// Whether this object's children inherit its osu! layer.
     #[serde(default)]
     pub children_inherit_layer: Option<bool>,

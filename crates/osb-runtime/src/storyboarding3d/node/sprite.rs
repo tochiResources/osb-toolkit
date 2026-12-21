@@ -113,6 +113,33 @@ impl Sprite3d {
             camera.dof_at(screen.w)
         };
         opacity *= dof.opacity;
+        let extent = (camera.far_clip - camera.near_clip).max(1e-6);
+        let camera_lod = if screen.w > 0.0 {
+            crate::storyboarding3d::lod_at_distance(screen.w, extent).level
+        } else {
+            0
+        };
+        let lod_level = if self.node.lod_level > 0 {
+            self.node.lod_level
+        } else {
+            camera_lod
+        };
+        let dof_level = if self.node.dof_level > 0 {
+            self.node.dof_level
+        } else if camera.dof_range > 0.0 && camera.dof_max_blur > 0.0 && dof.blur_px > 1e-6 {
+            let t = (dof.blur_px / camera.dof_max_blur).clamp(0.0, 1.0);
+            ((t * 4.0).ceil() as usize).clamp(1, 4)
+        } else {
+            0
+        };
+        let fallback = self.node.fallback_for_levels(dof_level, lod_level);
+        let mut fallback_texture = String::new();
+        if let Some(active) = fallback {
+            if !active.sprite.texture_path.is_empty() {
+                fallback_texture = active.sprite.texture_path.clone();
+                opacity *= crate::storyboarding::fallback_opacity(active.sprite);
+            }
+        }
 
         SpriteState {
             position: Vec2::new(screen.x, screen.y),
@@ -124,6 +151,7 @@ impl Sprite3d {
             depth: screen.z,
             z_depth: object_state.z_depth,
             blur: dof.blur_px,
+            texture_path: fallback_texture,
         }
     }
 }
@@ -160,7 +188,7 @@ impl Object3d for Sprite3d {
         if self.is_animated() {
             let current = self.frame_index_at(time, animation_start);
             for index in 0..self.frames.len() {
-                let mut frame_state = base;
+                let mut frame_state = base.clone();
                 if index != current {
                     frame_state.opacity = 0.0;
                 }

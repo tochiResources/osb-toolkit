@@ -125,6 +125,24 @@ pub struct Sprite3dCreateRequest {
     /// Optional animation loop mode.
     #[serde(default)]
     pub loop_type: Option<crate::enums::OsbLoopType>,
+    /// Depth-of-field fallback textures.
+    #[serde(default)]
+    pub dof_sprites: Vec<crate::runtime_objects::DOFSpriteInfo>,
+    /// Level-of-detail fallback textures.
+    #[serde(default)]
+    pub lod_sprites: Vec<crate::runtime_objects::LODSpriteInfo>,
+    /// Whether depth-of-field fallbacks are disabled.
+    #[serde(default)]
+    pub dof_disabled: bool,
+    /// Whether level-of-detail fallbacks are disabled.
+    #[serde(default)]
+    pub lod_disabled: bool,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: usize,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: usize,
 }
 
 /// Create a 2D sprite node value.
@@ -151,6 +169,24 @@ pub struct Sprite2dCreateRequest {
     /// Optional animation loop mode.
     #[serde(default)]
     pub loop_type: Option<crate::enums::OsbLoopType>,
+    /// Depth-of-field fallback textures.
+    #[serde(default)]
+    pub dof_sprites: Vec<crate::runtime_objects::DOFSpriteInfo>,
+    /// Level-of-detail fallback textures.
+    #[serde(default)]
+    pub lod_sprites: Vec<crate::runtime_objects::LODSpriteInfo>,
+    /// Whether depth-of-field fallbacks are disabled.
+    #[serde(default)]
+    pub dof_disabled: bool,
+    /// Whether level-of-detail fallbacks are disabled.
+    #[serde(default)]
+    pub lod_disabled: bool,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: usize,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: usize,
 }
 
 /// Create a 2D camera value for a generator runtime.

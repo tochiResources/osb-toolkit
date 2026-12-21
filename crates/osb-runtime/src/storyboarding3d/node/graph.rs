@@ -1,5 +1,6 @@
 #[allow(unused_imports)]
 use super::*;
+use crate::storyboarding::{select_fallback, ActiveFallback, FallbackKind, SpriteFallback};
 
 /// A transform-carrying node: position/scale/rotation/pivot keyframes plus
 /// inherited color/opacity/depth and children (the base of every visual object).
@@ -56,6 +57,18 @@ pub struct Node3d {
     /// sprites are written inside each resolved span, one sprite per span.
     /// Children inherit them.
     pub active_spans: Vec<ActiveSpan>,
+    /// Whether depth-of-field fallbacks are disabled for this node.
+    pub dof_disabled: bool,
+    /// Whether level-of-detail fallbacks are disabled for this node.
+    pub lod_disabled: bool,
+    /// The active depth-of-field level used to select fallbacks.
+    pub dof_level: usize,
+    /// The active level-of-detail level used to select fallbacks.
+    pub lod_level: usize,
+    /// Depth-of-field fallback textures, ordered by level.
+    pub dof_sprites: Vec<SpriteFallback>,
+    /// Level-of-detail fallback textures, ordered by level.
+    pub lod_sprites: Vec<SpriteFallback>,
 }
 
 impl Default for Node3d {
@@ -91,11 +104,80 @@ impl Default for Node3d {
             inherits_z_depth: true,
             scene2d: None,
             active_spans: Vec::new(),
+            dof_disabled: false,
+            lod_disabled: false,
+            dof_level: 0,
+            lod_level: 0,
+            dof_sprites: Vec::new(),
+            lod_sprites: Vec::new(),
         }
     }
 }
 
 impl Node3d {
+    /// The active DOF fallback for this node's configured level.
+    pub fn dof_fallback(&self) -> Option<&SpriteFallback> {
+        if self.dof_disabled {
+            return None;
+        }
+        select_fallback(&self.dof_sprites, self.dof_level)
+    }
+
+    /// The active LOD fallback for this node's configured level.
+    pub fn lod_fallback(&self) -> Option<&SpriteFallback> {
+        if self.lod_disabled {
+            return None;
+        }
+        select_fallback(&self.lod_sprites, self.lod_level)
+    }
+
+    /// The active fallback for explicit sampled levels (DOF wins over LOD).
+    pub fn fallback_for_levels(
+        &self,
+        dof_level: usize,
+        lod_level: usize,
+    ) -> Option<ActiveFallback<'_>> {
+        if !self.dof_disabled {
+            if let Some(sprite) = select_fallback(&self.dof_sprites, dof_level) {
+                return Some(ActiveFallback {
+                    kind: FallbackKind::Dof,
+                    sprite,
+                });
+            }
+        }
+        if !self.lod_disabled {
+            if let Some(sprite) = select_fallback(&self.lod_sprites, lod_level) {
+                return Some(ActiveFallback {
+                    kind: FallbackKind::Lod,
+                    sprite,
+                });
+            }
+        }
+        None
+    }
+
+    /// The active fallback using this node's configured levels.
+    pub fn active_fallback(&self) -> Option<ActiveFallback<'_>> {
+        self.fallback_for_levels(self.dof_level, self.lod_level)
+    }
+
+    /// The texture path drawn by this node: the active fallback texture, or
+    /// `base` when no fallback applies.
+    pub fn active_texture_path<'a>(&'a self, base: &'a str) -> &'a str {
+        self.active_fallback()
+            .map(|active| active.sprite.texture_path.as_str())
+            .filter(|path| !path.is_empty())
+            .unwrap_or(base)
+    }
+
+    /// The opacity multiplier of the active fallback (1.0 when none applies).
+    pub fn active_fallback_opacity(&self) -> f64 {
+        self.active_fallback()
+            .map(|active| crate::storyboarding::fallback_opacity(active.sprite))
+            .filter(|value| value.is_finite())
+            .unwrap_or(1.0)
+    }
+
     /// A named empty node.
     pub fn new(name: impl Into<String>) -> Self {
         Node3d {

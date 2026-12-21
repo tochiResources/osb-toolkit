@@ -41,7 +41,10 @@ pub use scene::{
     Triangle2d,
 };
 pub use spans::{ActiveSpan, Activity};
-pub use sprite::{AnimationMeta, Loop, OsbSprite, Trigger};
+pub use sprite::{
+    fallback_opacity, select_fallback, ActiveFallback, AnimationMeta, FallbackKind, Loop,
+    OsbSprite, SpriteFallback, TextureSwap, Trigger,
+};
 pub use types::{
     LayerHandle, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, SampleHandle, SpriteHandle,
 };

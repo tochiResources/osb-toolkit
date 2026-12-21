@@ -77,10 +77,11 @@ fn animated_masks(layer: &AeLayer) -> bool {
 
 fn animated_effects(layer: &AeLayer) -> bool {
     layer.effects_enabled
-        && layer
-            .effects
-            .iter()
-            .any(|effect| effect.enabled && effect_animated(effect))
+        && layer.effects.iter().any(|effect| {
+            effect.enabled
+                && !crate::after_effects::is_native_fill_effect(effect)
+                && effect_animated(effect)
+        })
 }
 
 fn animated_adjustments(comp: &AeItem, layer: &AeLayer) -> bool {
@@ -100,7 +101,7 @@ fn animated_shape_operators(layer: &AeLayer) -> bool {
         .any(|shape| shape.operators.as_ref().is_some_and(keyed_animation))
 }
 
-fn animated_text(layer: &AeLayer) -> bool {
+pub(super) fn animated_text(layer: &AeLayer) -> bool {
     layer.text.as_ref().is_some_and(|text| {
         text.animators.iter().any(|animator| {
             animator.properties.as_ref().is_some_and(keyed_animation)
@@ -249,6 +250,9 @@ fn collect_keyed_times(value: &serde_json::Value, out: &mut Vec<f64>) {
 }
 
 fn effect_times(effect: &AeEffect, out: &mut Vec<f64>) -> bool {
+    if crate::after_effects::is_native_fill_effect(effect) {
+        return false;
+    }
     let mut times = Vec::new();
     for value in [
         effect.params.as_ref(),
@@ -289,7 +293,7 @@ fn shape_operator_times(layer: &AeLayer, out: &mut Vec<f64>) {
     }
 }
 
-fn text_animator_full_span(layer: &AeLayer) -> bool {
+pub(super) fn text_animator_full_span(layer: &AeLayer) -> bool {
     layer.text.as_ref().is_some_and(|text| {
         text.animators.iter().any(|animator| {
             animator
@@ -300,7 +304,7 @@ fn text_animator_full_span(layer: &AeLayer) -> bool {
     })
 }
 
-fn text_animator_times(layer: &AeLayer, out: &mut Vec<f64>) {
+pub(super) fn text_animator_times(layer: &AeLayer, out: &mut Vec<f64>) {
     if let Some(text) = &layer.text {
         for animator in &text.animators {
             if let Some(properties) = &animator.properties {

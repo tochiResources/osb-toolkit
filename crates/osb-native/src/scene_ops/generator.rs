@@ -15,6 +15,12 @@ pub(super) fn node3d_sprite(value: &Value) -> Result<Node3d, String> {
             .collect();
     }
     node.frame_delay = request.frame_delay;
+    node.dof_sprites = request.dof_sprites;
+    node.lod_sprites = request.lod_sprites;
+    node.dof_disabled = request.dof_disabled;
+    node.lod_disabled = request.lod_disabled;
+    node.dof_level = request.dof_level;
+    node.lod_level = request.lod_level;
     if let Some(loop_type) = request.loop_type {
         node.rotation_mode = None;
         let _ = loop_type;
@@ -38,6 +44,12 @@ pub fn scene2d_create_sprite(value: &Value) -> String {
             frame_delay: request.frame_delay,
             loop_type: request.loop_type,
         }),
+        dof_disabled: request.dof_disabled,
+        lod_disabled: request.lod_disabled,
+        dof_level: request.dof_level,
+        lod_level: request.lod_level,
+        dof_sprites: request.dof_sprites,
+        lod_sprites: request.lod_sprites,
         ..Default::default()
     })
 }
@@ -215,6 +227,12 @@ pub(crate) fn empty_node3d() -> Node3d {
         sort_index: None,
         draw_below_parent: None,
         active_spans: Vec::new(),
+        dof_disabled: false,
+        lod_disabled: false,
+        dof_level: 0,
+        lod_level: 0,
+        dof_sprites: Vec::new(),
+        lod_sprites: Vec::new(),
         children_inherit_layer: None,
         within_composition: None,
         is_scene: None,

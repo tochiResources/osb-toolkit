@@ -261,6 +261,7 @@ pub fn channels_to_resolved_sprite(resolved: &ResolvedChannels2d) -> ResolvedSpr
         flip_h: resolved.flip_h,
         commands,
         time_range: resolved.time_range,
+        texture_swaps: resolved.texture_swaps.clone(),
     }
 }
 

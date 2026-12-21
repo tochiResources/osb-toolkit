@@ -191,3 +191,40 @@ fn clipping_cubic_bezier_preserves_its_motion() {
         1
     );
 }
+
+#[test]
+fn split_texture_swaps_cuts_multiple_spans_and_multiplies_opacity() {
+    let mut sprite = OsbSprite::new("sb/base.png", OsbOrigin::Centre);
+    sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+    sprite.move_x(0.0, 1000.0, 0.0, 100.0, OsbEasing::None);
+    sprite.multiply_opacity(0.5);
+    sprite.active_spans = vec![
+        ActiveSpan::between(0.0, 300.0),
+        ActiveSpan::between(500.0, 900.0),
+    ];
+    let pieces = sprite.split_texture_swaps(&[
+        TextureSwap {
+            time: 200.0,
+            texture_path: "sb/lod.png".to_string(),
+        },
+        TextureSwap {
+            time: 700.0,
+            texture_path: "sb/dof.png".to_string(),
+        },
+    ]);
+    let textures: Vec<&str> = pieces.iter().map(|p| p.texture_path.as_str()).collect();
+    assert_eq!(
+        textures,
+        vec!["sb/base.png", "sb/lod.png", "sb/lod.png", "sb/dof.png"]
+    );
+    assert!((pieces[0].opacity_at(100.0) - 0.05).abs() < 1e-9);
+    assert!((pieces[3].opacity_at(900.0) - 0.45).abs() < 1e-9);
+    let spans = |sprite: &OsbSprite| crate::storyboarding::spans::resolve(&sprite.active_spans);
+    assert!(spans(&pieces[0]).is_empty());
+    let times: Vec<(f64, f64)> = pieces
+        .iter()
+        .flat_map(|piece| piece.commands().values().flatten())
+        .map(|command| (command.start_time, command.end_time))
+        .collect();
+    assert!(times.iter().any(|&(_, end)| end <= 300.0));
+}

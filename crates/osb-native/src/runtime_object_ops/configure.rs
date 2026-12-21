@@ -76,6 +76,8 @@ pub(crate) fn configure_2d(value: &Value) -> Result<Value, String> {
         "commandSplitThreshold",
         "dofLevel",
         "lodLevel",
+        "dofSprites",
+        "lodSprites",
         "origin",
         "activeSpans",
     ] {
@@ -145,6 +147,8 @@ pub(crate) fn configure_3d(value: &Value) -> Result<Value, String> {
         "activeSpans",
         "dofLevel",
         "lodLevel",
+        "dofSprites",
+        "lodSprites",
         "start",
         "end",
         "thickness",

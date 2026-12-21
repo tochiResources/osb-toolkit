@@ -219,6 +219,7 @@ pub(super) fn culled_state(state: &Object3dState) -> SpriteState {
         depth: 0.0,
         z_depth: state.z_depth,
         blur: 0.0,
+        texture_path: String::new(),
     }
 }
 
@@ -238,5 +239,6 @@ pub(super) fn mesh_sprite_state(
         depth: sprite.depth,
         z_depth: state.z_depth,
         blur: 0.0,
+        texture_path: String::new(),
     }
 }

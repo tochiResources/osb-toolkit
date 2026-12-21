@@ -211,6 +211,10 @@ pub(super) fn resolve_leaf(
     let mut rotation = KeyframedValue::new();
     let mut opacity = KeyframedValue::new();
     let mut color = KeyframedValue::new();
+    let fallback_node = chain.last().map(|object| object.base_node());
+    let mut base_texture: Option<String> = None;
+    let mut current_texture = String::new();
+    let mut texture_swaps: Vec<crate::storyboarding::TextureSwap> = Vec::new();
 
     for &time in times {
         let (final_world, final_opacity, final_color) = compose_chain(camera, chain, time);
@@ -219,10 +223,28 @@ pub(super) fn resolve_leaf(
         // pivot in world space.
         let sprite_anchor = sprite.node.anchor_at(time);
         let (sprite_rotation, sprite_scale) = decompose(final_world.m);
+        let active = fallback_node.and_then(|node| node.active_fallback());
+        let active_texture = active
+            .map(|fallback| fallback.sprite.texture_path.clone())
+            .filter(|path| !path.is_empty())
+            .unwrap_or_else(|| sprite.texture_path.clone());
+        let opacity_multiplier = active
+            .map(|fallback| crate::storyboarding::fallback_opacity(fallback.sprite))
+            .unwrap_or(1.0);
+        if base_texture.is_none() {
+            base_texture = Some(active_texture.clone());
+            current_texture = active_texture;
+        } else if active_texture != current_texture {
+            texture_swaps.push(crate::storyboarding::TextureSwap {
+                time,
+                texture_path: active_texture.clone(),
+            });
+            current_texture = active_texture;
+        }
         position.add(time, final_world.apply(sprite_anchor));
         scale.add(time, sprite_scale);
         rotation.add(time, sprite_rotation);
-        opacity.add(time, final_opacity);
+        opacity.add(time, final_opacity * opacity_multiplier);
         color.add(time, final_color);
     }
 
@@ -254,7 +276,7 @@ pub(super) fn resolve_leaf(
         times.last().copied().unwrap_or(0.0),
     );
     vec![ResolvedChannels2d {
-        texture_path: sprite.texture_path.clone(),
+        texture_path: base_texture.unwrap_or_else(|| sprite.texture_path.clone()),
         origin: sprite.origin,
         layer,
         additive: sprite.additive,
@@ -266,6 +288,7 @@ pub(super) fn resolve_leaf(
         color,
         extra_commands,
         time_range,
+        texture_swaps,
     }]
 }
 
@@ -324,6 +347,7 @@ pub(super) fn resolve_line(
             times.first().copied().unwrap_or(0.0),
             times.last().copied().unwrap_or(0.0),
         ),
+        texture_swaps: Vec::new(),
     }
 }
 
@@ -369,6 +393,7 @@ pub(super) fn triangle_sprite(
             times.first().copied().unwrap_or(0.0),
             times.last().copied().unwrap_or(0.0),
         ),
+        texture_swaps: Vec::new(),
     }
 }
 

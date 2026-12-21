@@ -508,6 +508,7 @@ pub fn dispatch(op: &str, value: &Value) -> Option<String> {
 }
 
 mod node_state;
+pub(crate) use node_state::active_texture_2d;
 use node_state::*;
 mod configure;
 pub(crate) use configure::*;

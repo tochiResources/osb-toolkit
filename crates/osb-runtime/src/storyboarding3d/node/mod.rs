@@ -49,7 +49,7 @@ pub enum RotationMode {
 }
 
 /// The projected state of one sprite leaf at one time.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 pub struct SpriteState {
     pub position: Vec2,
     pub scale: Vec2,
@@ -62,6 +62,8 @@ pub struct SpriteState {
     pub z_depth: f64,
     /// Approximate depth-of-field blur radius in pixels.
     pub blur: f64,
+    /// Active DOF/LOD fallback texture path; empty uses the leaf's texture.
+    pub texture_path: String,
 }
 
 /// A sprite leaf's identity, stable across time (so the bake can group its

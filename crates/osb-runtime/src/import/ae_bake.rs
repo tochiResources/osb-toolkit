@@ -232,7 +232,14 @@ pub fn from_ae_project_with<'a>(
         let target = storyboard.layer(layer.osb_layer);
         match layer.object {
             BakedObject::Sprite(sprite) => {
-                target.add_sprite(*sprite);
+                let swaps = sprite.texture_swaps.clone();
+                if swaps.is_empty() {
+                    target.add_sprite(*sprite);
+                } else {
+                    for piece in sprite.split_texture_swaps(&swaps) {
+                        target.add_sprite(piece);
+                    }
+                }
             }
             BakedObject::Sample(sample) => {
                 target.create_sample(sample.path, sample.time, sample.volume);

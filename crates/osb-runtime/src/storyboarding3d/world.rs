@@ -117,14 +117,21 @@ pub fn write_baked(storyboard: &mut Storyboard, baked: &BakedStoryboard) {
         let layer = sprite
             .osb_layer
             .unwrap_or_else(|| OsbLayer::from_index(sprite.layer as usize));
-        let handle = storyboard.create_sprite(layer, sprite.sprite_path.clone(), sprite.origin);
-        let target = storyboard.sprite_mut(handle);
-        target.additive = sprite.additive;
-        target.flip_h = sprite.flip_h;
-        let commands = target.commands_mut();
-        for command in sprite.commands() {
-            let (kind, command) = to_command(&command);
-            commands.entry(kind).or_default().push(command);
+        let mut built =
+            crate::storyboarding::OsbSprite::new(sprite.sprite_path.clone(), sprite.origin);
+        built.additive = sprite.additive;
+        built.flip_h = sprite.flip_h;
+        {
+            let commands = built.commands_mut();
+            for command in sprite.commands() {
+                let (kind, command) = to_command(&command);
+                commands.entry(kind).or_default().push(command);
+            }
+        }
+        let pieces = built.split_texture_swaps(&sprite.texture_swaps);
+        let target = storyboard.layer(layer);
+        for piece in pieces {
+            target.add_sprite(piece);
         }
     }
 }

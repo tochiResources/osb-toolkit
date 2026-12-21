@@ -176,10 +176,21 @@ pub(crate) fn output_storyboard<'a>(
         .iter()
         .filter(|object| object.sprite.is_none())
         .collect();
+    let plain_fallback = runtime.layer_nodes2d.iter().any(|object| {
+        object.sprite.is_some()
+            && runtime
+                .generator_nodes2d
+                .get(object.index)
+                .is_some_and(|node| {
+                    let (texture, opacity) = crate::runtime_object_ops::active_texture_2d(node, "");
+                    !texture.is_empty() || (opacity - 1.0).abs() > 1e-9
+                })
+    });
     if plain
         && baked2d.is_empty()
         && runtime.layer_nodes3d.is_empty()
         && !runtime.storyboard.has_active_spans()
+        && !plain_fallback
     {
         return Ok(Cow::Borrowed(&runtime.storyboard));
     }
@@ -209,6 +220,28 @@ pub(crate) fn output_storyboard<'a>(
     };
     let sampling = crate::generate::bake_sampling(&runtime.sampling, options);
     let mut storyboard = runtime.storyboard.clone();
+    // Plain layer sprites: apply any configured DOF/LOD fallback texture and
+    // opacity multiplier to the backing storyboard sprite.
+    for object in &runtime.layer_nodes2d {
+        let Some(handle) = object.sprite else {
+            continue;
+        };
+        let Some(node) = runtime.generator_nodes2d.get(object.index) else {
+            continue;
+        };
+        let Some(sprite) = storyboard.sprite_mut_opt(handle) else {
+            continue;
+        };
+        let base = node
+            .sprite
+            .as_ref()
+            .map(|leaf| leaf.texture_path.clone())
+            .filter(|texture| !texture.is_empty())
+            .unwrap_or_else(|| sprite.texture_path.clone());
+        let (texture, opacity) = crate::runtime_object_ops::active_texture_2d(node, &base);
+        sprite.texture_path = texture;
+        sprite.multiply_opacity(opacity);
+    }
     // Object ids of the sprites backing plain layer sprites, for the id filters.
     let mut identities: HashMap<(usize, usize), (Option<u64>, bool)> = runtime
         .layer_nodes2d

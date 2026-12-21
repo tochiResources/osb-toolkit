@@ -216,6 +216,7 @@ impl Object3d for Line3dEx {
             depth: sa.z,
             z_depth: state.z_depth,
             blur: 0.0,
+            texture_path: String::new(),
         };
         if culled {
             for _ in 0..self.leaf_count() {

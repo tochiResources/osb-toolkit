@@ -358,3 +358,25 @@ fn a_node_timeline_multiplies_opacity() {
         .expect("a fade command");
     assert!((fade.value_at(0.0).as_scalar() - 0.25).abs() < 1e-6);
 }
+
+#[test]
+fn sprite_dof_lod_fallbacks_bake_with_texture_and_opacity() {
+    let mut sprite = Sprite2d::new("sb/base.png", OsbOrigin::Centre);
+    sprite.node.dof_level = 1;
+    sprite.node.dof_sprites = vec![crate::storyboarding::SpriteFallback {
+        texture_path: "sb/dof.png".to_string(),
+        level: 1,
+        opacity: 0.5,
+    }];
+    let mut root = Node2d::default();
+    root.add(Box::new(sprite));
+    let scene = Scene2d::from_root(root);
+    let storyboard = scene.bake(&Scene2dOptions::default());
+    let sprites: Vec<_> = storyboard
+        .layers()
+        .flat_map(|layer| layer.sprites())
+        .collect();
+    assert_eq!(sprites.len(), 1);
+    assert_eq!(sprites[0].texture_path, "sb/dof.png");
+    assert!((sprites[0].opacity_at(0.0) - 0.5).abs() < 1e-6);
+}

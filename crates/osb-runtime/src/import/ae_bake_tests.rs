@@ -1271,3 +1271,221 @@ fn ae_cache_option_disables_cache_hits_and_writes_but_keeps_outputs() {
         .join(sprite.texture_path.strip_prefix("ae/").unwrap())
         .exists());
 }
+
+#[test]
+fn animated_fill_effect_bakes_native_color_commands_with_easing_and_hold() {
+    let directory = temp_dir("native-fill");
+    let mut shape = shape_layer(10, "fill");
+    shape.effects_enabled = true;
+    shape.effects.push(crate::after_effects::AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Fill".to_string(),
+        effect_type: "fill".to_string(),
+        params: Some(serde_json::json!({
+            "color": [
+                { "time": 0.0, "value": "#ff0000", "easing": "OutQuad",
+                  "bezier": { "x1": 0.2, "y1": 0.0, "x2": 0.4, "y2": 1.0 } },
+                { "time": 500.0, "value": "#00ff00", "hold": true },
+                { "time": 1000.0, "value": "#0000ff" }
+            ],
+            "opacity": [
+                { "time": 0.0, "value": 25.0,
+                  "bezier": { "x1": 0.25, "y1": 0.1, "x2": 0.25, "y2": 1.0 } },
+                { "time": 1000.0, "value": 100.0 }
+            ]
+        })),
+        enabled: true,
+        ..Default::default()
+    });
+    let project = make_project("Main", vec![shape]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert!(report.animations.is_empty(), "{report:?}");
+    assert_eq!(report.baked_frames, 0, "{report:?}");
+    assert_eq!(raster.calls, 1, "Fill colour should not bake frames");
+    let baked = sprites(baked);
+    assert_eq!(baked.len(), 1);
+    let sprite = sprite_of(&baked[0]);
+    assert!(sprite.animation.is_none());
+    let colors = &sprite.commands()[&crate::storyboarding::CommandType::Color];
+    assert_eq!(colors.len(), 2, "{colors:?}");
+    assert_eq!(colors[0].start_time, 0.0);
+    assert_eq!(colors[0].end_time, 500.0);
+    assert_eq!(
+        colors[0].start_value,
+        crate::storyboarding::CommandValue::Color(crate::math::Color4::from_rgb(1.0, 0.0, 0.0))
+    );
+    assert_eq!(
+        colors[0].end_value,
+        crate::storyboarding::CommandValue::Color(crate::math::Color4::from_rgb(0.0, 1.0, 0.0))
+    );
+    assert_eq!(colors[0].easing, crate::animations::OsbEasing::OutQuad);
+    assert!(colors[0].cubic_bezier.is_some());
+    assert_eq!(colors[1].start_time, 500.0);
+    assert_eq!(colors[1].end_time, 1000.0);
+    assert_eq!(colors[1].start_value, colors[1].end_value);
+    let fades = &sprite.commands()[&crate::storyboarding::CommandType::Fade];
+    assert_eq!(fades.len(), 1, "{fades:?}");
+    assert!(
+        (fades[0].start_value.as_scalar() - 0.25).abs() < 1e-9,
+        "{fades:?}"
+    );
+    assert!((fades[0].end_value.as_scalar() - 1.0).abs() < 1e-9);
+    assert!(fades[0].cubic_bezier.is_some());
+}
+
+#[test]
+fn animated_text_animators_bake_native_per_glyph_commands() {
+    let directory = temp_dir("native-text-animator");
+    let mut text_layer = layer(10, "Title", AeLayerType::Text);
+    text_layer.text = Some(AeText {
+        input: "AB".to_string(),
+        font_size: Some(32.0),
+        color: Some("#ffffff".to_string()),
+        animators: vec![crate::after_effects::AeTextAnimator {
+            name: "Animator".to_string(),
+            properties: Some(serde_json::json!({
+                "ADBE Text Position 3D": [
+                    { "time": 0.0, "value": [0.0, 0.0], "easing": "OutQuad" },
+                    { "time": 1000.0, "value": [20.0, 0.0] }
+                ],
+                "ADBE Text Opacity": [
+                    { "time": 0.0, "value": 0.0 },
+                    { "time": 500.0, "value": 100.0, "hold": true },
+                    { "time": 1000.0, "value": 100.0 }
+                ]
+            })),
+            selectors: vec![crate::after_effects::AeTextSelector {
+                start: 0.0,
+                end: 100.0,
+                properties: Some(serde_json::json!({
+                    "ADBE Text Selector Offset": [
+                        { "time": 0.0, "value": 0.0 },
+                        { "time": 1000.0, "value": 0.0 }
+                    ]
+                })),
+                ..Default::default()
+            }],
+        }],
+        ..AeText::default()
+    });
+    text_layer
+        .channels
+        .push(static_channel("position", "x", 100.0));
+    text_layer
+        .channels
+        .push(static_channel("position", "y", 50.0));
+    let project = make_project("Main", vec![text_layer]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        animation_frame_rate: Some(10.0),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert!(report.animations.is_empty(), "{report:?}");
+    assert_eq!(report.baked_frames, 0, "{report:?}");
+    let baked = sprites(baked);
+    assert_eq!(
+        baked.len(),
+        2,
+        "{:?}",
+        baked.iter().map(|l| &l.name).collect::<Vec<_>>()
+    );
+    for glyph in &baked {
+        let sprite = sprite_of(glyph);
+        assert!(sprite.animation.is_none());
+        for kind in [
+            crate::storyboarding::CommandType::Move,
+            crate::storyboarding::CommandType::ScaleVec,
+            crate::storyboarding::CommandType::Rotate,
+            crate::storyboarding::CommandType::Fade,
+            crate::storyboarding::CommandType::Color,
+        ] {
+            assert!(sprite.commands().contains_key(&kind), "missing {kind:?}");
+        }
+    }
+}
+
+#[test]
+fn animated_glyph_texture_changes_use_texture_swapping_without_frame_baking() {
+    struct ChangingRasterizer;
+    impl AeRasterizer for ChangingRasterizer {
+        fn render_layer(
+            &mut self,
+            request: &AeLayerRenderRequest<'_>,
+        ) -> Result<AeLayerTexture, String> {
+            let pixel = if request.time_ms >= 500.0 {
+                Rgba([0, 255, 0, 255])
+            } else {
+                Rgba([255, 0, 0, 255])
+            };
+            Ok(AeLayerTexture {
+                image: RgbaImage::from_pixel(1, 1, Rgba([0, 0, 0, 0])),
+                glyphs: vec![AeGlyphTexture {
+                    glyph_index: 0,
+                    text: "A".to_string(),
+                    image: RgbaImage::from_pixel(2, 2, pixel),
+                    center: Vec2::ZERO,
+                    size: Vec2::new(8.0, 8.0),
+                    rotation: 0.0,
+                    scale: Vec2::new(1.0, 1.0),
+                    opacity: 1.0,
+                    color: "#ffffff".to_string(),
+                }],
+                warnings: Vec::new(),
+                skipped: Vec::new(),
+            })
+        }
+    }
+    let directory = temp_dir("native-glyph-swaps");
+    let mut text_layer = layer(10, "Title", AeLayerType::Text);
+    text_layer.text = Some(AeText {
+        input: "A".to_string(),
+        font_size: Some(32.0),
+        color: Some("#ffffff".to_string()),
+        animators: vec![crate::after_effects::AeTextAnimator {
+            name: "Animator".to_string(),
+            properties: Some(serde_json::json!({
+                "ADBE Text Position 3D": [
+                    { "time": 0.0, "value": [0.0, 0.0] },
+                    { "time": 1000.0, "value": [20.0, 0.0] }
+                ]
+            })),
+            selectors: Vec::new(),
+        }],
+        ..AeText::default()
+    });
+    text_layer
+        .channels
+        .push(static_channel("position", "x", 100.0));
+    text_layer
+        .channels
+        .push(static_channel("position", "y", 50.0));
+    let project = make_project("Main", vec![text_layer]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        animation_frame_rate: Some(10.0),
+        ..Default::default()
+    };
+    let mut raster = ChangingRasterizer;
+    let (storyboard, report) = from_ae_project_with(&project, &options, Some(&mut raster)).unwrap();
+    assert_eq!(report.baked_frames, 0, "{report:?}");
+    assert!(report.animations.is_empty(), "{report:?}");
+    let sprites: Vec<_> = storyboard
+        .layers()
+        .flat_map(|layer| layer.sprites())
+        .collect();
+    assert_eq!(
+        sprites.len(),
+        2,
+        "{:?}",
+        sprites.iter().map(|s| &s.texture_path).collect::<Vec<_>>()
+    );
+    assert_ne!(sprites[0].texture_path, sprites[1].texture_path);
+    assert!(sprites.iter().all(|sprite| sprite.animation.is_none()));
+}

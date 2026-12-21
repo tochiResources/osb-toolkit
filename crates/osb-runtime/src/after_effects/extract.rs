@@ -198,12 +198,26 @@ fn effect_param_json(
                         stream
                             .keyframes
                             .iter()
-                            .map(|key| {
-                                serde_json::json!({
+                            .enumerate()
+                            .map(|(index, key)| {
+                                let mut item = serde_json::json!({
                                     "time": to_ms(key.time_seconds),
                                     "value": color_hex(&key.value),
                                     "easing": "None",
-                                })
+                                    "hold": key.out_interpolation == osb_ae::Interpolation::Hold,
+                                });
+                                if let Some(bezier) =
+                                    crate::after_effects::keyframes::segment_bezier(
+                                        &stream.keyframes,
+                                        index,
+                                        0,
+                                        false,
+                                    )
+                                {
+                                    item["bezier"] =
+                                        serde_json::to_value(bezier).unwrap_or_default();
+                                }
+                                item
                             })
                             .collect()
                     } else if let Some(hex) = color_hex(&stream.static_value) {
@@ -221,7 +235,38 @@ fn effect_param_json(
                 map.insert("color".into(), serde_json::Value::Array(values));
             }
             if let Some(opacity) = find_property(&effect.properties, "ADBE Fill-0003") {
-                if let Some(value) = first_number(opacity) {
+                if let Some(stream) = &opacity.stream {
+                    if stream.animated && !stream.keyframes.is_empty() {
+                        let values: Vec<serde_json::Value> = stream
+                            .keyframes
+                            .iter()
+                            .enumerate()
+                            .map(|(index, key)| {
+                                let mut item = serde_json::json!({
+                                    "time": to_ms(key.time_seconds),
+                                    "value": key.value.first().copied().unwrap_or(100.0),
+                                    "easing": "None",
+                                    "hold": key.out_interpolation == osb_ae::Interpolation::Hold,
+                                });
+                                if let Some(bezier) =
+                                    crate::after_effects::keyframes::segment_bezier(
+                                        &stream.keyframes,
+                                        index,
+                                        0,
+                                        false,
+                                    )
+                                {
+                                    item["bezier"] =
+                                        serde_json::to_value(bezier).unwrap_or_default();
+                                }
+                                item
+                            })
+                            .collect();
+                        map.insert("opacity".into(), serde_json::Value::Array(values));
+                    } else if let Some(value) = stream.static_value.first().copied() {
+                        map.insert("opacity".into(), serde_json::json!(value));
+                    }
+                } else if let Some(value) = first_number(opacity) {
                     map.insert("opacity".into(), serde_json::json!(value));
                 }
             }

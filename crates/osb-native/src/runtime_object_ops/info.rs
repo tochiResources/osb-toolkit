@@ -163,11 +163,12 @@ pub(super) fn state_operation(tag: &str, value: &Value) -> Option<String> {
         let mut base: Value = node3d_state(&node, time);
         base = apply_state_flags(base, raw);
         if let (Some(base_obj), Some(raw_obj)) = (base.as_object_mut(), raw.as_object()) {
-            let texture = raw_obj
+            let raw_texture = raw_obj
                 .get("sprite")
                 .or_else(|| raw_obj.get("texturePath"))
                 .and_then(Value::as_str)
                 .unwrap_or(node.sprite.as_str());
+            let (texture, _) = active_texture_3d(&node, raw_texture);
             base_obj.insert("texturePath".into(), json!(texture));
             if let Some(additive) = raw_obj.get("additive") {
                 base_obj.insert("additive".into(), additive.clone());
@@ -354,10 +355,12 @@ pub(super) fn info_keys(tag: &str) -> Vec<&'static str> {
         "children",
         "commandSplitThreshold",
         "dofDisabled",
+        "dofLevel",
         "exclude",
         "index",
         "layer",
         "lodDisabled",
+        "lodLevel",
         "name",
     ];
     const NODE_2D: &[&str] = &[

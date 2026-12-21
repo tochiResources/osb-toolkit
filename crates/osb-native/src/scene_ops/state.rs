@@ -59,6 +59,7 @@ pub fn object3d_state_at(value: &Value) -> String {
         request.time,
         &RuntimeObject3dState::initial(),
     );
+    let base_node = node.base_node();
     to_json(&Object3dState {
         world_transform: state.world_transform,
         color: state.color,
@@ -68,6 +69,10 @@ pub fn object3d_state_at(value: &Value) -> String {
         rotation_before: state.rotation_before,
         time: state.time,
         determinant: state.determinant,
+        dof_level: base_node.dof_level,
+        dof_disabled: base_node.dof_disabled,
+        lod_level: base_node.lod_level,
+        lod_disabled: base_node.lod_disabled,
         ..Default::default()
     })
 }
@@ -192,6 +197,7 @@ pub fn object2d_state_at(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let time = request.time;
+    let base_node = node.base_node();
     to_json(&Object2dState {
         position: node.position_at(time),
         scale: node.scale_at(time),
@@ -199,10 +205,10 @@ pub fn object2d_state_at(value: &Value) -> String {
         opacity: node.opacity_at(time),
         color: node.color_at(time),
         anchor: node.anchor_at(time),
-        dof_level: 0,
-        dof_disabled: false,
-        lod_level: 0,
-        lod_disabled: false,
+        dof_level: base_node.dof_level,
+        dof_disabled: base_node.dof_disabled,
+        lod_level: base_node.lod_level,
+        lod_disabled: base_node.lod_disabled,
     })
 }
 

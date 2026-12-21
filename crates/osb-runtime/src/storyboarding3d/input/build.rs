@@ -388,6 +388,12 @@ pub fn build_node_base(input: &NodeInput) -> Node3d {
     node.sort_index = input.sort_index.unwrap_or(0.0);
     node.draw_below_parent = input.draw_below_parent.unwrap_or(false);
     node.active_spans = input.active_spans.clone();
+    node.dof_disabled = input.dof_disabled;
+    node.lod_disabled = input.lod_disabled;
+    node.dof_level = input.dof_level;
+    node.lod_level = input.lod_level;
+    node.dof_sprites = input.dof_sprites.clone();
+    node.lod_sprites = input.lod_sprites.clone();
     node.children_inherit_layer = input.children_inherit_layer.unwrap_or(false);
     node.within_composition = input.within_composition.unwrap_or(false);
     node.is_scene = input.is_scene.unwrap_or(false);

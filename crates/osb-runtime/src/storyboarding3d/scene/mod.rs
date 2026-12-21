@@ -91,6 +91,8 @@ pub struct BakedSprite {
     pub rotation: KeyframedValue<f64>,
     pub opacity: KeyframedValue<f64>,
     pub color: KeyframedValue<Color4>,
+    /// DOF/LOD texture swaps applied while writing the sprite to a storyboard.
+    pub texture_swaps: Vec<crate::storyboarding::TextureSwap>,
 }
 
 impl BakedSprite {
@@ -268,12 +270,30 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
             let mut depth_sum = 0.0;
             let mut z_depth_sum = 0.0;
             let mut samples = 0usize;
+            let mut base_path: Option<String> = None;
+            let mut current_texture = String::new();
+            let mut texture_swaps: Vec<crate::storyboarding::TextureSwap> = Vec::new();
             for (time_index, &time) in times.iter().enumerate() {
                 if time < low - 1e-9 || time > high + 1e-9 {
                     continue;
                 }
                 samples += 1;
-                let state = frames[time_index][index];
+                let state = frames[time_index][index].clone();
+                let active_texture = if state.texture_path.is_empty() {
+                    leaf.sprite_path.clone()
+                } else {
+                    state.texture_path.clone()
+                };
+                if base_path.is_none() {
+                    base_path = Some(active_texture.clone());
+                    current_texture = active_texture;
+                } else if active_texture != current_texture {
+                    texture_swaps.push(crate::storyboarding::TextureSwap {
+                        time,
+                        texture_path: active_texture.clone(),
+                    });
+                    current_texture = active_texture;
+                }
                 position.add(time, state.position);
                 scale.add(time, state.scale);
                 rotation.add(time, state.rotation);
@@ -293,7 +313,7 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
                 &mut color,
             );
             out.push(BakedSprite {
-                sprite_path: leaf.sprite_path.clone(),
+                sprite_path: base_path.unwrap_or_else(|| leaf.sprite_path.clone()),
                 origin: leaf.origin,
                 osb_layer: leaf.osb_layer,
                 additive: leaf.additive,
@@ -306,6 +326,7 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
                 rotation,
                 opacity,
                 color,
+                texture_swaps,
             });
         }
         out

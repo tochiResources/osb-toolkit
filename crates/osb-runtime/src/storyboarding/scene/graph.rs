@@ -68,6 +68,8 @@ pub struct ResolvedSprite2d {
     pub commands: Vec<KindedCommand>,
     /// The resolved `[start, end]` time range.
     pub time_range: (f64, f64),
+    /// DOF/LOD texture swaps for this sprite.
+    pub texture_swaps: Vec<crate::storyboarding::TextureSwap>,
 }
 
 /// A sprite resolved from the scene as keyframe **channels** (before they are
@@ -99,6 +101,8 @@ pub struct ResolvedChannels2d {
     pub extra_commands: Vec<KindedCommand>,
     /// The resolved `[start, end]` time range.
     pub time_range: (f64, f64),
+    /// DOF/LOD texture swaps for this sprite.
+    pub texture_swaps: Vec<crate::storyboarding::TextureSwap>,
 }
 
 /// A 2D scene: a root [`Node2d`] and a time range. Cameras belong to worlds
@@ -273,14 +277,21 @@ impl Scene2d {
             .iter()
             .map(channels_to_resolved_sprite)
         {
-            let handle =
-                storyboard.create_sprite(resolved.layer, resolved.texture_path, resolved.origin);
-            let sprite = storyboard.sprite_mut(handle);
+            let mut sprite = crate::storyboarding::OsbSprite::new(
+                resolved.texture_path.clone(),
+                resolved.origin,
+            );
             sprite.additive = resolved.additive;
             sprite.flip_h = resolved.flip_h;
-            let commands = sprite.commands_mut();
-            for (kind, command) in resolved.commands {
-                commands.entry(kind).or_default().push(command);
+            {
+                let commands = sprite.commands_mut();
+                for (kind, command) in resolved.commands {
+                    commands.entry(kind).or_default().push(command);
+                }
+            }
+            let layer = storyboard.layer(resolved.layer);
+            for piece in sprite.split_texture_swaps(&resolved.texture_swaps) {
+                layer.add_sprite(piece);
             }
         }
     }
@@ -293,14 +304,23 @@ impl Scene2d {
         target: S,
         options: &Scene2dOptions,
     ) {
+        let layer = target.resolve(storyboard);
         for resolved in self.resolve(options) {
-            let handle = storyboard.create_sprite(target, resolved.texture_path, resolved.origin);
-            let sprite = storyboard.sprite_mut(handle);
+            let mut sprite = crate::storyboarding::OsbSprite::new(
+                resolved.texture_path.clone(),
+                resolved.origin,
+            );
             sprite.additive = resolved.additive;
             sprite.flip_h = resolved.flip_h;
-            let commands = sprite.commands_mut();
-            for (kind, command) in resolved.commands {
-                commands.entry(kind).or_default().push(command);
+            {
+                let commands = sprite.commands_mut();
+                for (kind, command) in resolved.commands {
+                    commands.entry(kind).or_default().push(command);
+                }
+            }
+            let target_layer = storyboard.group_mut(crate::storyboarding::LayerHandle(layer));
+            for piece in sprite.split_texture_swaps(&resolved.texture_swaps) {
+                target_layer.add_sprite(piece);
             }
         }
     }

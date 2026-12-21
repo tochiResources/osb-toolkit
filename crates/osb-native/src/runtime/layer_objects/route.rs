@@ -115,6 +115,14 @@ pub(super) fn configure_stored(
             let sprite = runtime.storyboard.sprite_mut(handle);
             sprite.active_spans = configured.active_spans.clone();
             sprite.name = configured.name.clone().unwrap_or_default();
+            if let Some(texture) = configured
+                .sprite
+                .as_ref()
+                .map(|leaf| leaf.texture_path.as_str())
+                .filter(|texture| !texture.is_empty())
+            {
+                sprite.texture_path = texture.to_string();
+            }
         }
         let stored = stored2d(runtime, id).ok_or("unknown object id")?;
         *stored = configured;
