@@ -115,10 +115,8 @@ fn safe_join(root: &Path, relative: &Path) -> Result<PathBuf, String> {
 mod tests {
     use super::*;
 
-    fn work_dir() -> PathBuf {
-        let directory = osb_core::io::temp_dir().join("osbtk-osz-tests");
-        osb_core::io::create_dir_all(&directory).unwrap();
-        directory
+    fn work_dir() -> osb_core::io::TempDir {
+        osb_core::io::temp_dir_guard("osbtk-osz-tests").unwrap()
     }
 
     #[test]

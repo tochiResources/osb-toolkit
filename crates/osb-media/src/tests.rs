@@ -1,9 +1,7 @@
 use super::*;
 
-fn work_dir() -> std::path::PathBuf {
-    let directory = osb_core::io::temp_dir().join("osbtk-media-tests");
-    osb_core::io::create_dir_all(&directory).unwrap();
-    directory
+fn work_dir() -> osb_core::io::TempDir {
+    osb_core::io::temp_dir_guard("osbtk-media-tests").unwrap()
 }
 
 fn make_clip(path: &Path) {

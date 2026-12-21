@@ -48,9 +48,7 @@ fn rollback_restores_the_storyboard_and_commit_keeps_it() {
 }
 #[test]
 fn loads_mapsets_and_queries_beatmap_lists() {
-    let dir = std::env::temp_dir().join("osbtk_g3_mapset_test");
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = osb_core::io::temp_dir_guard("osbtk_g3_mapset_test").unwrap();
     let template = |version: &str| {
         format!(
             "osu file format v14\n\n[General]\nAudioFilename: song.mp3\n[Metadata]\nTitle:T\nArtist:A\nCreator:C\nVersion:{version}\n[TimingPoints]\n0,500,4,2,1,100,1,0\n2000,250,4,2,1,100,1,0\n2500,-50,4,2,1,100,0,0\n[HitObjects]\n100,100,1000,1,0\n200,200,1500,1,0\n"
@@ -134,7 +132,6 @@ fn loads_mapsets_and_queries_beatmap_lists() {
         serde_json::json!({ "op": "Generator.beatmap" }),
     );
     assert_eq!(current["version"], "Easy");
-    let _ = std::fs::remove_dir_all(&dir);
 }
 #[test]
 fn edits_sprite_commands_state_and_bounds() {
@@ -312,8 +309,7 @@ fn write_test_wav(path: &std::path::Path, sample_rate: u32) {
 
 #[test]
 fn configures_generator_context_random_fft_and_paths() {
-    let dir = std::env::temp_dir().join("osbtk_g6_context_test");
-    let _ = std::fs::remove_dir_all(&dir);
+    let dir = osb_core::io::temp_dir_guard("osbtk_g6_context_test").unwrap();
     let project = dir.join("project");
     let mapset = dir.join("mapset");
     std::fs::create_dir_all(&project).unwrap();
@@ -500,7 +496,6 @@ fn configures_generator_context_random_fft_and_paths() {
     assert_eq!(context["dependencies"][0], "notes.txt");
     assert_eq!(context["audioSampleRate"], 8000.0);
     assert_eq!(context["randomSeed"], 1234);
-    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]

@@ -261,11 +261,8 @@ mod tests {
 
     #[test]
     fn disk_cache_creates_directories_and_reuses_bytes() {
-        let directory = std::env::temp_dir().join(format!(
-            "osbtk-cache-test-{}/nested/cache",
-            std::process::id()
-        ));
-        let _ = std::fs::remove_dir_all(directory.parent().unwrap());
+        let root = osb_core::io::temp_dir_guard("osbtk-cache-test").unwrap();
+        let directory = root.join("nested/cache");
         let dirs = vec![directory.to_string_lossy().to_string()];
         let mut cache = crate::cache::CacheStore::new(true, &dirs).unwrap();
         assert!(directory.exists());
@@ -276,6 +273,5 @@ mod tests {
         assert!(cache.hits() >= 1);
         let mut reopened = crate::cache::CacheStore::new(false, &dirs).unwrap();
         assert_eq!(reopened.load("a.png").as_deref(), Some(&b"hello"[..]));
-        let _ = std::fs::remove_dir_all(directory.parent().unwrap().parent().unwrap());
     }
 }

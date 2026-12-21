@@ -32,6 +32,15 @@ static int fail(const std::string& message) {
     return 1;
 }
 
+struct TempFile {
+    fs::path path;
+    explicit TempFile(const char* name) : path(fs::temp_directory_path() / name) {}
+    ~TempFile() {
+        std::error_code error;
+        fs::remove(path, error);
+    }
+};
+
 int main() {
     std::string path = find_library();
     if (path.empty()) {
@@ -495,10 +504,12 @@ int main() {
         return fail("client scene3d embeds scene2d");
     }
 
+    TempFile shapes_file("osbtk_osb_client_shapes.png");
+    TempFile processed_file("osbtk_osb_client_processed.png");
     osbtk::osb_client::RenderShapesOptions shapes;
     shapes.width = 32;
     shapes.height = 32;
-    shapes.output = (fs::temp_directory_path() / "osbtk_osb_client_shapes.png").string();
+    shapes.output = shapes_file.path.string();
     osbtk::osb_client::Shape rect;
     rect.kind = "Rect";
     rect.center = {16.0, 16.0};
@@ -515,7 +526,7 @@ int main() {
 
     osbtk::osb_client::ImageProcessOptions process;
     process.path = shapes.output;
-    process.output = (fs::temp_directory_path() / "osbtk_osb_client_processed.png").string();
+    process.output = processed_file.path.string();
     process.options.grayscale = true;
     osbtk::osb_client::Image::process(process);
     osbtk::sdk::Json processed = osbtk::osb_client::Image::info({process.output});

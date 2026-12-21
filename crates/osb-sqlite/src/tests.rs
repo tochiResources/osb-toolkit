@@ -78,7 +78,7 @@ fn runs_statements_with_positional_named_and_blob_parameters() {
 #[test]
 fn opens_native_files_directly() {
     let _serial = serial();
-    let dir = osb_core::io::temp_dir_create("osb-sqlite-native").unwrap();
+    let dir = osb_core::io::temp_dir_guard("osb-sqlite-native").unwrap();
     let path = dir.join("project.db").to_string_lossy().into_owned();
 
     let db = open(Some(&path), OpenOptions::default()).unwrap();
@@ -308,7 +308,7 @@ fn mounts_into_a_custom_table_and_rejects_unsafe_names() {
 #[test]
 fn applies_and_validates_the_defaults() {
     let _serial = serial();
-    let dir = osb_core::io::temp_dir_create("osb-sqlite-defaults").unwrap();
+    let dir = osb_core::io::temp_dir_guard("osb-sqlite-defaults").unwrap();
     let path = dir.join("default.sqlite").to_string_lossy().into_owned();
     let before = defaults();
 

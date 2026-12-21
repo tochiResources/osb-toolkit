@@ -185,8 +185,8 @@ mod tests {
 
     #[test]
     fn reads_extraction_rows() {
-        let path = std::env::temp_dir().join(format!("osbtk-db-{}.db", std::process::id()));
-        let _ = std::fs::remove_file(&path);
+        let directory = osb_core::io::temp_dir_guard("osbtk-db").unwrap();
+        let path = directory.join("test.db");
         {
             let connection = rusqlite::Connection::open(&path).unwrap();
             connection
@@ -269,6 +269,5 @@ mod tests {
         assert_eq!(layer.shapes[0].repeater_copies, Some(3.0));
         assert_eq!(layer.text.as_ref().unwrap().style_runs[0].length, 2);
         assert!(layer.text.as_ref().unwrap().faux_bold);
-        std::fs::remove_file(&path).unwrap();
     }
 }

@@ -556,7 +556,7 @@ mod tests {
 
     #[test]
     fn native_io_round_trips() {
-        let dir = crate::io::temp_dir_create("osb-io-wasm").unwrap();
+        let dir = crate::io::temp_dir_guard("osb-io-wasm").unwrap();
         let file = dir.join("a.txt");
         let written = write_string(&file, "hello").unwrap();
         assert!(written.written);

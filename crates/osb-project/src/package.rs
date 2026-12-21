@@ -153,7 +153,7 @@ mod tests {
 
     #[test]
     fn packs_opens_and_unpacks_a_folder() {
-        let base = std::env::temp_dir().join(format!("osbtk-project-{}", std::process::id()));
+        let base = osb_core::io::temp_dir_guard("osbtk-project").unwrap();
         let root = base.join("project");
         std::fs::create_dir_all(root.join("assets/sub")).unwrap();
         std::fs::write(

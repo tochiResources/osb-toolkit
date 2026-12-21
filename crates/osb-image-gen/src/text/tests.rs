@@ -28,7 +28,7 @@ fn measures_builtin_text_and_wraps() {
 
 #[test]
 fn renders_cached_letter_units() {
-    let directory = std::env::temp_dir().join(format!("osbtk-text-{}", std::process::id()));
+    let directory = osb_core::io::temp_dir_guard("osbtk-text").unwrap();
     let request = TextUnitsRequest {
         text: "aa b".to_string(),
         directory: directory.to_string_lossy().to_string(),
@@ -47,7 +47,6 @@ fn renders_cached_letter_units() {
     assert_eq!(result.units[0].path, result.units[1].path);
     assert_eq!(result.rendered, 2);
     assert_eq!(result.units[0].image_size.x, 20.0);
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -127,8 +126,7 @@ fn style_runs_justification_box_and_caps_layout_and_render() {
     assert!((wrapped_metrics.lines[0].size.x - 24.0).abs() < 1e-9);
 
     // Per-run colors render independently.
-    let directory = std::env::temp_dir().join(format!("osbtk-text-runs-{}", std::process::id()));
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-text-runs").unwrap();
     let output = directory.join("runs.png");
     let render_style = TextStyle {
         size: 16.0,
@@ -178,5 +176,4 @@ fn style_runs_justification_box_and_caps_layout_and_render() {
         .filter(|pixel| pixel[2] > 150 && pixel[0] < 80)
         .count();
     assert!(red > 0 && blue > 0, "red={red} blue={blue}");
-    let _ = std::fs::remove_dir_all(directory);
 }

@@ -10,8 +10,7 @@ fn probes_and_extracts_media() {
     {
         return;
     }
-    let directory = osb_core::io::temp_dir().join("osbtk-sdk-media");
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-sdk-media").unwrap();
     let clip = directory.join("clip.mp4");
     let status = Command::new("ffmpeg")
         .args([
@@ -52,7 +51,8 @@ fn probes_and_extracts_media() {
 fn renders_shapes() {
     use osb_sdk::models::{RenderShapesRequest, RgbaColor, Shape, ShapeKind, Vector2};
 
-    let output = osb_core::io::temp_dir().join("osbtk-sdk-render.png");
+    let directory = osb_core::io::temp_dir_guard("osbtk-sdk-render").unwrap();
+    let output = directory.join("render.png");
     let request = RenderShapesRequest {
         width: 32,
         height: 32,

@@ -178,12 +178,13 @@ class SdkTestsHelpers(unittest.TestCase):
             try:
                 import tempfile
 
-                with tempfile.NamedTemporaryFile("w", suffix=".osb", delete=False) as handle:
-                    handle.write(result.osb)
-                sb.import_osb(handle.name)
-                reimported = sb.storyboard()
-                again = client.optimize.optimize_storyboard(reimported, OptimizeOptions())
-                self.assertEqual(again.osb, result.osb)
+                with tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / "storyboard.osb"
+                    path.write_text(result.osb, encoding="utf-8")
+                    sb.import_osb(str(path))
+                    reimported = sb.storyboard()
+                    again = client.optimize.optimize_storyboard(reimported, OptimizeOptions())
+                    self.assertEqual(again.osb, result.osb)
             finally:
                 sb.close()
         finally:
@@ -256,20 +257,24 @@ class SdkTestsHelpers(unittest.TestCase):
         self.assertAlmostEqual(fade["start"]["value"], 1.0, 6)
 
     def test_renders_shapes(self) -> None:
-        info = client.image_gen.render_shapes(
-            32,
-            32,
-            [
-                Shape(
-                    kind=ShapeKind("Rect"),
-                    center=Vector2(x=16.0, y=16.0),
-                    size=Vector2(x=20.0, y=20.0),
-                    fill=RgbaColor(r=10, g=20, b=30, a=255),
-                )
-            ],
-            "osbtk-python-render.png",
-        )
-        self.assertEqual(info.width, 32)
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as directory:
+            output = str(Path(directory) / "render.png")
+            info = client.image_gen.render_shapes(
+                32,
+                32,
+                [
+                    Shape(
+                        kind=ShapeKind("Rect"),
+                        center=Vector2(x=16.0, y=16.0),
+                        size=Vector2(x=20.0, y=20.0),
+                        fill=RgbaColor(r=10, g=20, b=30, a=255),
+                    )
+                ],
+                output,
+            )
+            self.assertEqual(info.width, 32)
 
 
 

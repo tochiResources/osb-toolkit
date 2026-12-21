@@ -433,16 +433,8 @@ mod tests {
         serde_json::to_value(osb_api::Beatmap::from(&parsed)).unwrap()
     }
 
-    fn test_runtime(name: &str) -> (OsbTKRuntime, PathBuf) {
-        let mapset = std::env::temp_dir().join(format!(
-            "osbtk-gameplay-{name}-{}-{}",
-            std::process::id(),
-            std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
-                .as_nanos()
-        ));
-        std::fs::create_dir_all(&mapset).unwrap();
+    fn test_runtime(name: &str) -> (OsbTKRuntime, osb_core::io::TempDir) {
+        let mapset = osb_core::io::temp_dir_guard(&format!("osbtk-gameplay-{name}")).unwrap();
         let mut runtime = OsbTKRuntime::new(640.0, 480.0);
         runtime
             .context
@@ -555,7 +547,6 @@ mod tests {
         for path in &cursor_paths {
             assert!(mapset.join(path).is_file(), "missing materialized {path}");
         }
-        let _ = std::fs::remove_dir_all(mapset);
     }
 
     #[test]
@@ -673,6 +664,5 @@ mod tests {
                 .as_str()
                 .is_some_and(|path| path.contains("/flashlight.png"))
         }));
-        let _ = std::fs::remove_dir_all(mapset);
     }
 }

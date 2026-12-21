@@ -61,22 +61,32 @@ public partial class SdkTests
     [Fact]
     public void RendersShapes()
     {
-        string output = Path.Combine(Path.GetTempPath(), "osbtk-csharp-render.png");
-        ImageInfo info = tochiRes.osbTK.Client.Libraries.ImageGen.RenderShapes(
-            32,
-            32,
-            [
-                new Shape(
-                    kind: ShapeKind.Rect,
-                    center: new Vector2 { X = 16, Y = 16 },
-                    size: new Vector2 { X = 20, Y = 20 },
-                    fill: new RgbaColor { R = 10, G = 20, B = 30, A = 255 }
-                ),
-            ],
-            output
+        string output = Path.Combine(
+            Path.GetTempPath(),
+            $"osbtk-csharp-render-{Guid.NewGuid():N}.png"
         );
-        Assert.Equal(32, info.Width);
-        Assert.True(File.Exists(output));
+        try
+        {
+            ImageInfo info = tochiRes.osbTK.Client.Libraries.ImageGen.RenderShapes(
+                32,
+                32,
+                [
+                    new Shape(
+                        kind: ShapeKind.Rect,
+                        center: new Vector2 { X = 16, Y = 16 },
+                        size: new Vector2 { X = 20, Y = 20 },
+                        fill: new RgbaColor { R = 10, G = 20, B = 30, A = 255 }
+                    ),
+                ],
+                output
+            );
+            Assert.Equal(32, info.Width);
+            Assert.True(File.Exists(output));
+        }
+        finally
+        {
+            File.Delete(output);
+        }
     }
 
     [Fact]

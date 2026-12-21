@@ -32,6 +32,15 @@ static int fail(const std::string& message) {
     return 1;
 }
 
+struct TempFile {
+    fs::path path;
+    explicit TempFile(const char* name) : path(fs::temp_directory_path() / name) {}
+    ~TempFile() {
+        std::error_code error;
+        fs::remove(path, error);
+    }
+};
+
 int main() {
     std::string path = find_library();
     if (path.empty()) {
@@ -208,10 +217,13 @@ int main() {
     }
 
     osbtk::sdk::ImageGen image_gen(lib);
-    osbtk::sdk::Json rendered = image_gen.render_shapes(
+    TempFile rendered_file("osbtk-cpp-render.png");
+    const std::string rendered_request =
         "{\"width\":32,\"height\":32,\"shapes\":[{\"kind\":\"Rect\",\"center\":{\"x\":16,\"y\":16},"
         "\"size\":{\"x\":20,\"y\":20},\"fill\":{\"r\":10,\"g\":20,\"b\":30,\"a\":255}}],"
-        "\"output\":\"osbtk-cpp-render.png\"}");
+        "\"output\":\"" +
+        rendered_file.path.generic_string() + "\"}";
+    osbtk::sdk::Json rendered = image_gen.render_shapes(rendered_request);
     if (rendered.at("width").number() != 32) {
         return fail("renderShapes width");
     }

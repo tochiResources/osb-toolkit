@@ -449,7 +449,8 @@ fn every_openapi_operation_is_dispatched() {
 
 #[test]
 fn parses_a_beatmap_file() {
-    let path = std::env::temp_dir().join("osbtk_parse_osu_file_test.osu");
+    let directory = osb_core::io::temp_dir_guard("osbtk_parse_osu_file_test").unwrap();
+    let path = directory.join("parse.osu");
     std::fs::write(
         &path,
         "osu file format v14\n\n[General]\nAudioFilename: file.mp3\n[Metadata]\nTitle:File\nArtist:Artist\nCreator:Creator\nVersion:Hard\n[TimingPoints]\n0,500,4,2,1,100,1,0\n[HitObjects]\n100,100,1000,1,0\n",
@@ -825,7 +826,7 @@ fn exports_osb_with_writer_settings_and_direct_model_ops() {
 
 #[test]
 fn io_write_operations_return_content_and_filepath() {
-    let root = osb_core::io::temp_dir().join(format!("osbtk-io-exec-{}", std::process::id()));
+    let root = osb_core::io::temp_dir_guard("osbtk-io-exec").unwrap();
     let file = root.join("a.txt");
     let filepath = file.to_string_lossy().to_string();
     let root_path = root.to_string_lossy().to_string();

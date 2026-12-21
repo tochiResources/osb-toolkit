@@ -407,3 +407,58 @@ pub fn temp_dir_create(prefix: &str) -> Result<PathBuf> {
     create_dir_all(&path)?;
     Ok(path)
 }
+
+/// A temporary directory that removes itself and everything inside it on drop.
+///
+/// Use this in tests and other scoped work so cache entries, generated sprites
+/// and other files are cleaned up on success, assertion failure or panic. The
+/// directory uses the active filesystem context, so it also removes files from
+/// the memory filesystem.
+#[derive(Debug)]
+pub struct TempDir {
+    path: PathBuf,
+}
+
+impl TempDir {
+    /// Creates a unique temporary directory prefixed with `prefix`.
+    pub fn new(prefix: &str) -> Result<Self> {
+        Ok(Self {
+            path: temp_dir_create(prefix)?,
+        })
+    }
+
+    /// The directory path.
+    pub fn path(&self) -> &Path {
+        &self.path
+    }
+
+    /// Joins a relative path inside this temporary directory.
+    pub fn join(&self, path: impl AsRef<Path>) -> PathBuf {
+        self.path.join(path)
+    }
+}
+
+impl std::ops::Deref for TempDir {
+    type Target = Path;
+
+    fn deref(&self) -> &Self::Target {
+        &self.path
+    }
+}
+
+impl AsRef<Path> for TempDir {
+    fn as_ref(&self) -> &Path {
+        &self.path
+    }
+}
+
+impl Drop for TempDir {
+    fn drop(&mut self) {
+        let _ = remove_dir_all(&self.path);
+    }
+}
+
+/// Creates a [`TempDir`] removed when the guard drops.
+pub fn temp_dir_guard(prefix: &str) -> Result<TempDir> {
+    TempDir::new(prefix)
+}

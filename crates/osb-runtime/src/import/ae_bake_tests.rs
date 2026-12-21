@@ -187,12 +187,8 @@ fn sprite_of(layer: &BakedLayer) -> &crate::storyboarding::OsbSprite {
     }
 }
 
-fn temp_dir(name: &str) -> std::path::PathBuf {
-    let directory =
-        std::env::temp_dir().join(format!("osbtk-ae-bake-{}-{}", name, std::process::id()));
-    let _ = std::fs::remove_dir_all(&directory);
-    std::fs::create_dir_all(&directory).unwrap();
-    directory
+fn temp_dir(name: &str) -> osb_core::io::TempDir {
+    osb_core::io::temp_dir_guard(&format!("osbtk-ae-bake-{name}")).unwrap()
 }
 
 #[test]
@@ -228,7 +224,6 @@ fn bakes_vectors_to_content_addressed_cached_textures() {
     let mut raster = MockRasterizer::default();
     let (_, _) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
     assert_eq!(std::fs::metadata(&file).unwrap().len(), cached_len);
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -295,7 +290,6 @@ fn bakes_per_glyph_sprites_with_move_scale_rotate_fade_and_color() {
         second_scale.start_value,
         CommandValue::Vector2(Vec2::new(1.5, 1.5))
     );
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -540,7 +534,6 @@ fn bakes_mattes_camera_projection_lights_and_reports_unsupported() {
     let image = image::open(&file).unwrap().to_rgba8();
     assert!(image.pixels().all(|pixel| pixel[3] <= 130));
     assert!(image.pixels().any(|pixel| pixel[3] > 100));
-    let _ = std::fs::remove_dir_all(directory);
 
     // 2D camera projection and 2D light tint.
     let directory = temp_dir("camera");
@@ -583,7 +576,6 @@ fn bakes_mattes_camera_projection_lights_and_reports_unsupported() {
         .unsupported
         .iter()
         .any(|entry| entry.contains("blend-mode") && entry.contains("Screen")));
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -664,7 +656,6 @@ fn auto_bakes_animated_effects_into_cpu_texture_animation_frames() {
     // The synthetic sprite keeps the layer's transform state.
     assert!((sprite.initial_position.x - 42.0).abs() < 1e-9);
     assert!((sprite.initial_position.y - 24.0).abs() < 1e-9);
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -734,7 +725,6 @@ fn auto_bakes_animated_masks_and_skips_adjustment_and_environment_layers() {
         .unsupported
         .iter()
         .any(|entry| entry.contains("adjustment") || entry.contains("masked")));
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -808,7 +798,6 @@ fn applies_fine_grained_bake_filters_and_generate_filters() {
     assert!(sprite.commands().contains_key(&CommandType::MoveX));
     assert!(!sprite.commands().contains_key(&CommandType::MoveY));
     assert!(sprite.commands().contains_key(&CommandType::Rotate));
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -838,8 +827,9 @@ fn normalizes_3d_primitives_and_puppet_pins_and_bakes_them() {
         mesh: None,
     });
     let project = make_project("Main", vec![primitive, puppet_layer]);
+    let directory = temp_dir("extras");
     let options = AeStoryboardOptions {
-        texture_directory: Some(temp_dir("extras").to_string_lossy().to_string()),
+        texture_directory: Some(directory.to_string_lossy().to_string()),
         ..Default::default()
     };
     let mut raster = MockRasterizer::default();
@@ -1001,7 +991,6 @@ fn splits_frame_baking_to_unsupported_spans_with_bleed_and_overlap() {
     let (_, second) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
     assert!(second.cache_hits >= 3, "{second:?}");
     assert_eq!(second.cache_writes, 0);
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -1026,7 +1015,6 @@ fn applies_sprite_and_animation_scale_without_changing_screen_size() {
     assert!((sprite.initial_scale.x - 0.5).abs() < 1e-9);
     assert!((sprite.initial_scale.y - 0.5).abs() < 1e-9);
     assert!((sprite.initial_position.x - 100.0).abs() < 1e-9);
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -1084,7 +1072,6 @@ fn animation_frames_use_their_own_scale_and_skip_report_lists_gpu_only_effects()
         .notes
         .iter()
         .any(|note| note.contains("cpu=true, gpu=false")));
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -1145,7 +1132,6 @@ fn projects_3d_layers_with_camera_perspective_orthographic_and_flat_modes() {
     assert!((auto_pos.x - 410.0).abs() < 1e-3, "{auto_pos:?}");
     assert!((auto_scale.x - 0.5).abs() < 1e-3, "{auto_scale:?}");
     assert!(!auto_warning);
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -1188,7 +1174,6 @@ fn perspective_warp_bakes_rotated_3d_layers_into_screen_space() {
         "rotated texture should be warped: {warped_dims:?}"
     );
     assert!((warped_pos.y - affine_pos.y).abs() < 1e-6);
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -1263,7 +1248,6 @@ fn bakes_complete_composition_frames_from_adobe_disk_cache() {
         .notes
         .iter()
         .any(|note| note == "adobe-cache: disabled"));
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -1286,5 +1270,4 @@ fn ae_cache_option_disables_cache_hits_and_writes_but_keeps_outputs() {
     assert!(directory
         .join(sprite.texture_path.strip_prefix("ae/").unwrap())
         .exists());
-    let _ = std::fs::remove_dir_all(directory);
 }

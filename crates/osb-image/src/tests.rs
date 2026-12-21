@@ -1,9 +1,7 @@
 use super::*;
 
-fn sample_path() -> std::path::PathBuf {
-    let directory = osb_core::io::temp_dir().join("osbtk-image-tests");
-    osb_core::io::create_dir_all(&directory).unwrap();
-    directory.join("sample.png")
+fn test_dir() -> osb_core::io::TempDir {
+    osb_core::io::temp_dir_guard("osbtk-image-tests").unwrap()
 }
 
 fn write_sample(path: &std::path::Path) {
@@ -13,7 +11,8 @@ fn write_sample(path: &std::path::Path) {
 
 #[test]
 fn reads_metadata() {
-    let path = sample_path();
+    let dir = test_dir();
+    let path = dir.join("sample.png");
     write_sample(&path);
     let info = image_info(path.to_str().unwrap()).unwrap();
     assert_eq!(info.width, 64);
@@ -23,7 +22,8 @@ fn reads_metadata() {
 
 #[test]
 fn resizes_crops_and_transforms() {
-    let path = sample_path();
+    let dir = test_dir();
+    let path = dir.join("sample.png");
     write_sample(&path);
     let output = path.with_file_name("out.png");
     let info = process(
@@ -61,13 +61,10 @@ fn write_gradient(path: &std::path::Path) {
     DynamicImage::ImageRgba8(image).save(path).unwrap();
 }
 
-fn gradient_path(name: &str) -> std::path::PathBuf {
-    sample_path().with_file_name(name)
-}
-
 #[test]
 fn applies_filters_and_effects() {
-    let path = gradient_path("gradient-effects.png");
+    let dir = test_dir();
+    let path = dir.join("gradient-effects.png");
     write_gradient(&path);
     let output = path.with_file_name("effects.png");
     let info = process(
@@ -91,7 +88,8 @@ fn applies_filters_and_effects() {
 
 #[test]
 fn thresholds_and_posterizes() {
-    let path = gradient_path("gradient-threshold.png");
+    let dir = test_dir();
+    let path = dir.join("gradient-threshold.png");
     write_gradient(&path);
     let output = path.with_file_name("threshold.png");
     process(
@@ -113,7 +111,8 @@ fn thresholds_and_posterizes() {
 
 #[test]
 fn edge_filter_preserves_alpha() {
-    let path = gradient_path("gradient-edge.png");
+    let dir = test_dir();
+    let path = dir.join("gradient-edge.png");
     write_gradient(&path);
     let output = path.with_file_name("edge.png");
     process(
@@ -146,7 +145,8 @@ fn run(input: &std::path::Path, output: &std::path::Path, options: ImageOptions)
 
 #[test]
 fn reports_colour_alpha_and_frames() {
-    let path = gradient_path("gradient-meta.png");
+    let dir = test_dir();
+    let path = dir.join("gradient-meta.png");
     write_gradient(&path);
     let info = image_info(path.to_str().unwrap()).unwrap();
     assert_eq!(info.format, "PNG");
@@ -157,12 +157,13 @@ fn reports_colour_alpha_and_frames() {
 
 #[test]
 fn maps_luminance_between_two_colours() {
-    let path = gradient_path("gradient-map.png");
+    let dir = test_dir();
+    let path = dir.join("gradient-map.png");
     let mut image = image::RgbaImage::new(2, 1);
     image.put_pixel(0, 0, image::Rgba([0, 0, 0, 255]));
     image.put_pixel(1, 0, image::Rgba([255, 255, 255, 255]));
     DynamicImage::ImageRgba8(image).save(&path).unwrap();
-    let output = gradient_path("gradient-map-out.png");
+    let output = dir.join("gradient-map-out.png");
     run(
         &path,
         &output,
@@ -191,14 +192,15 @@ fn maps_luminance_between_two_colours() {
 
 #[test]
 fn blends_patterns_only_on_visible_pixels() {
-    let path = gradient_path("pattern.png");
+    let dir = test_dir();
+    let path = dir.join("pattern.png");
     let mut image = image::RgbaImage::new(8, 8);
     for pixel in image.pixels_mut() {
         *pixel = image::Rgba([255, 255, 255, 255]);
     }
     image.put_pixel(7, 7, image::Rgba([0, 0, 0, 0]));
     DynamicImage::ImageRgba8(image).save(&path).unwrap();
-    let output = gradient_path("pattern-out.png");
+    let output = dir.join("pattern-out.png");
     run(
         &path,
         &output,
@@ -225,9 +227,10 @@ fn blends_patterns_only_on_visible_pixels() {
 
 #[test]
 fn draws_outline_glow_and_shadow_behind_the_image() {
-    let path = gradient_path("square.png");
+    let dir = test_dir();
+    let path = dir.join("square.png");
     write_centered_square(&path, 32, 4);
-    let output = gradient_path("square-outline.png");
+    let output = dir.join("square-outline.png");
     run(
         &path,
         &output,
@@ -248,7 +251,7 @@ fn draws_outline_glow_and_shadow_behind_the_image() {
     assert_eq!(image.get_pixel(14, 16)[3], 255);
     assert_eq!(image.get_pixel(0, 0)[3], 0);
 
-    let shadow_output = gradient_path("square-shadow.png");
+    let shadow_output = dir.join("square-shadow.png");
     run(
         &path,
         &shadow_output,
@@ -270,7 +273,7 @@ fn draws_outline_glow_and_shadow_behind_the_image() {
     let shadow = image::open(&shadow_output).unwrap().to_rgba8();
     assert_eq!(shadow.get_pixel(22, 22)[3], 255);
 
-    let glow_output = gradient_path("square-glow.png");
+    let glow_output = dir.join("square-glow.png");
     run(
         &path,
         &glow_output,
@@ -293,9 +296,10 @@ fn draws_outline_glow_and_shadow_behind_the_image() {
 
 #[test]
 fn rotates_by_arbitrary_angles() {
-    let path = gradient_path("rotate.png");
+    let dir = test_dir();
+    let path = dir.join("rotate.png");
     write_centered_square(&path, 8, 8);
-    let output = gradient_path("rotate-out.png");
+    let output = dir.join("rotate-out.png");
     run(
         &path,
         &output,

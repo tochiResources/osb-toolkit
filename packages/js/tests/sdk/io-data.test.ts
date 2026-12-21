@@ -63,14 +63,19 @@ describe('typed async and Sync IO', () => {
 
   it('exposes temp-dir operations asynchronously and synchronously', async () => {
     const dir = await client.io.createTempDir('osbtk-js-temp-');
+    let syncDir: string | undefined;
     try {
       expect(dir).toContain('osbtk-js-temp-');
       expect(await client.io.exists(dir)).toBe(true);
       expect(client.io.tempDirSync()).toBe(tmpdir());
       expect(client.io.tempPathSync('osbtk-js-path-')).toContain('osbtk-js-path-');
-      expect(client.io.createTempDirSync('osbtk-js-temp-sync-')).toContain('osbtk-js-temp-sync-');
+      syncDir = client.io.createTempDirSync('osbtk-js-temp-sync-');
+      expect(syncDir).toContain('osbtk-js-temp-sync-');
     } finally {
       await client.io.removeDirAll(dir);
+      if (syncDir !== undefined) {
+        await client.io.removeDirAll(syncDir);
+      }
     }
   });
 });

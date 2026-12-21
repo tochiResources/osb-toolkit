@@ -522,10 +522,7 @@ fn generate_filters_select_after_effects_layers_by_name_and_osb_layer() {
 
 #[test]
 fn auto_bakes_animated_effects_to_numbered_cpu_frames() {
-    let directory =
-        std::env::temp_dir().join(format!("osbtk-ae-native-frames-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&directory);
-    std::fs::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-ae-native-frames").unwrap();
     let project = json!({
         "items": [{
             "id": 1,
@@ -605,13 +602,11 @@ fn auto_bakes_animated_effects_to_numbered_cpu_frames() {
             .any(|entry| { entry.as_str().is_some_and(|text| text.contains("effect")) }),
         "{report}"
     );
-    let _ = std::fs::remove_dir_all(&directory);
 }
 
 #[test]
 fn generate_options_propagate_cache_resources_scales_and_skip_reports() {
-    let root = std::env::temp_dir().join(format!("osbtk-ae-native-options-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&root);
+    let root = osb_core::io::temp_dir_guard("osbtk-ae-native-options").unwrap();
     let cache = root.join("nested/cache");
     let project = json!({
         "items": [{
@@ -712,5 +707,4 @@ fn generate_options_propagate_cache_resources_scales_and_skip_reports() {
     assert_eq!(sprite["animation"]["frames"], 4, "{sprite}");
     assert_eq!(sprite["scale"]["x"], 2.0, "{sprite}");
     assert_eq!(sprite["scale"]["y"], 2.0, "{sprite}");
-    let _ = std::fs::remove_dir_all(&root);
 }

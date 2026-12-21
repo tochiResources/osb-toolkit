@@ -6,8 +6,7 @@ fn exports_a_storyboard_to_video() {
     if !available() {
         return;
     }
-    let directory = osb_core::io::temp_dir().join("osbtk-media-video");
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-video").unwrap();
     image::RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]))
         .save(directory.join("dot.png"))
         .unwrap();
@@ -155,8 +154,7 @@ fn exports_webm_with_a_trimmed_soundtrack() {
     if !available() {
         return;
     }
-    let directory = osb_core::io::temp_dir().join("osbtk-media-settings");
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-settings").unwrap();
     image::RgbaImage::from_pixel(8, 8, image::Rgba([0, 128, 255, 255]))
         .save(directory.join("dot.png"))
         .unwrap();
@@ -193,8 +191,7 @@ fn exports_webm_with_a_trimmed_soundtrack() {
 
 #[test]
 fn exports_storyboard_gif_and_frames() {
-    let directory = osb_core::io::temp_path("osbtk-media-gif-frames");
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-gif-frames").unwrap();
     let dot = directory.join("dot.png");
     image::RgbaImage::from_pixel(8, 8, image::Rgba([0, 200, 100, 255]))
         .save(&dot)
@@ -245,8 +242,7 @@ fn mixes_beatmap_hitsounds_and_pre_roll_into_a_video() {
     if !available() {
         return;
     }
-    let directory = osb_core::io::temp_dir().join("osbtk-media-hitsounds");
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-hitsounds").unwrap();
     image::RgbaImage::from_pixel(8, 8, image::Rgba([255, 255, 0, 255]))
         .save(directory.join("dot.png"))
         .unwrap();
@@ -300,8 +296,7 @@ fn embeds_metadata_and_the_background_thumbnail_with_hitsounds() {
     if !available() {
         return;
     }
-    let directory = osb_core::io::temp_dir().join("osbtk-media-metadata");
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-metadata").unwrap();
     image::RgbaImage::from_pixel(8, 8, image::Rgba([10, 20, 30, 255]))
         .save(directory.join("bg.png"))
         .unwrap();
@@ -377,8 +372,7 @@ fn sprite_paths(frames: &StoryboardFrames) -> Vec<String> {
 
 #[test]
 fn gameplay_exports_include_spinner_sprites_and_mod_effects() {
-    let directory = osb_core::io::temp_path("osbtk-media-spinner");
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-spinner").unwrap();
     image::RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]))
         .save(directory.join("dot.png"))
         .unwrap();
@@ -416,8 +410,7 @@ fn gameplay_exports_include_spinner_sprites_and_mod_effects() {
 
 #[test]
 fn cinema_is_the_default_mod_and_auto_replay_mode_shows_the_cursor() {
-    let directory = osb_core::io::temp_path("osbtk-media-mods");
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-mods").unwrap();
     image::RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]))
         .save(directory.join("dot.png"))
         .unwrap();
@@ -527,8 +520,7 @@ fn keeps_the_video_duration_when_the_soundtrack_is_shorter() {
     if !available() {
         return;
     }
-    let directory = osb_core::io::temp_dir().join("osbtk-media-short-audio");
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-short-audio").unwrap();
     let audio = directory.join("short.wav");
     let status = Command::new(tools::ffmpeg(None).unwrap())
         .args([

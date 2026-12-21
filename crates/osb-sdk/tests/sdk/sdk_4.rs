@@ -8,8 +8,7 @@ fn exports_osu_and_osz_archives() {
     assert!(exported.text.contains("AudioFilename: song.mp3"));
     assert!(exported.text.contains("Title:Roundtrip"));
 
-    let directory = osb_core::io::temp_dir().join("osbtk-sdk-osz");
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-sdk-osz").unwrap();
     let osu_path = directory.join("roundtrip.osu");
     std::fs::write(&osu_path, &exported.text).unwrap();
     let archive = directory.join("roundtrip.osz");

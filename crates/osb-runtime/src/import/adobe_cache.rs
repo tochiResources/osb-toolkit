@@ -552,10 +552,7 @@ mod tests {
 
     #[test]
     fn resolver_conditionally_uses_project_or_configured_full_resolution_frames() {
-        let directory =
-            std::env::temp_dir().join(format!("osbtk-adobe-cache-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&directory);
-        std::fs::create_dir_all(&directory).unwrap();
+        let directory = osb_core::io::temp_dir_guard("osbtk-adobe-cache").unwrap();
         let frame_name = write_cache_file(
             &directory,
             "frame.ADBE ICV.F128659.AAAAAOABVgMA.aecache",
@@ -653,6 +650,5 @@ mod tests {
         };
         let _ = AdobeCacheResolver::new(&AeProject::default(), &options, &mut notes);
         assert!(missing.is_dir());
-        let _ = std::fs::remove_dir_all(&directory);
     }
 }

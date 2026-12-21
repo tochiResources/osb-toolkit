@@ -325,25 +325,34 @@ class OsbTKSdkRuntimeTest {
 
     @Test
     void rendersShapes() throws Exception {
-        ImageInfo info =
-                osb.ImageGen.renderShapes(
-                        new RenderShapesRequest()
-                                .width(32)
-                                .height(32)
-                                .shapes(
-                                        List.of(
-                                                new Shape()
-                                                        .kind(ShapeKind.RECT)
-                                                        .center(new Vector2().x(16.0).y(16.0))
-                                                        .size(new Vector2().x(20.0).y(20.0))
-                                                        .fill(
-                                                                new RgbaColor()
-                                                                        .r(10)
-                                                                        .g(20)
-                                                                        .b(30)
-                                                                        .a(255))))
-                                .output("osbtk-java-render.png"));
-        assertEquals(32, info.getWidth());
+        String output =
+                System.getProperty("java.io.tmpdir")
+                        + "/osbtk-java-render-"
+                        + System.nanoTime()
+                        + ".png";
+        try {
+            ImageInfo info =
+                    osb.ImageGen.renderShapes(
+                            new RenderShapesRequest()
+                                    .width(32)
+                                    .height(32)
+                                    .shapes(
+                                            List.of(
+                                                    new Shape()
+                                                            .kind(ShapeKind.RECT)
+                                                            .center(new Vector2().x(16.0).y(16.0))
+                                                            .size(new Vector2().x(20.0).y(20.0))
+                                                            .fill(
+                                                                    new RgbaColor()
+                                                                            .r(10)
+                                                                            .g(20)
+                                                                            .b(30)
+                                                                            .a(255))))
+                                    .output(output));
+            assertEquals(32, info.getWidth());
+        } finally {
+            new java.io.File(output).delete();
+        }
     }
 
     @Test

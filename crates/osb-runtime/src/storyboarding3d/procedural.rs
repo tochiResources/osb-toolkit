@@ -160,10 +160,9 @@ mod tests {
 
     #[test]
     fn generates_and_then_hits_the_cache() {
-        let dir = osb_core::io::temp_dir().join(format!("osb_gen_{}", std::process::id()));
-        let _ = osb_core::io::remove_dir_all(&dir);
+        let dir = osb_core::io::temp_dir_guard("osb_gen").unwrap();
         let context = context();
-        let options = options(dir.clone());
+        let options = options(dir.path().to_path_buf());
 
         let (first, hit1) = generate(&context, "sb/dot.png", &options).unwrap();
         assert!(!hit1);
@@ -173,8 +172,6 @@ mod tests {
         let (second, hit2) = generate(&context, "sb/dot.png", &options).unwrap();
         assert!(hit2, "second call should hit the cache");
         assert_eq!(second.cache_key, first.cache_key);
-
-        let _ = osb_core::io::remove_dir_all(&dir);
     }
 
     #[test]

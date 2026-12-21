@@ -410,9 +410,8 @@ mod tests {
 
     #[test]
     fn shared_store_and_clear_roundtrip() {
-        let directory =
-            std::env::temp_dir().join(format!("osbtk-shared-cache-{}/cache", std::process::id()));
-        let _ = std::fs::remove_dir_all(directory.parent().unwrap());
+        let root = osb_core::io::temp_dir_guard("osbtk-shared-cache").unwrap();
+        let directory = root.join("cache");
         let dirs = vec![directory.to_string_lossy().to_string()];
         let mut cache = CacheStore::new(true, &dirs).unwrap();
         cache.store("apply-generate-test.json", b"{}").unwrap();
@@ -424,6 +423,5 @@ mod tests {
         clear_shared().unwrap();
         assert!(!directory.join("apply-generate-test.json").exists());
         assert!(shared_load("apply-generate-test.json", &dirs).is_none());
-        let _ = std::fs::remove_dir_all(directory.parent().unwrap());
     }
 }

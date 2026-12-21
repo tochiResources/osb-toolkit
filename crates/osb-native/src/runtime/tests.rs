@@ -83,7 +83,7 @@ fn builds_and_samples_a_sprite() {
 
 #[test]
 fn creates_text_groups_and_switches_textures() {
-    let mapset = std::env::temp_dir().join(format!("osbtk-text-runtime-{}", std::process::id()));
+    let mapset = osb_core::io::temp_dir_guard("osbtk-text-runtime").unwrap();
     let mut runtime = OsbTKRuntime::new(640.0, 480.0);
     runtime
         .context
@@ -133,12 +133,11 @@ fn creates_text_groups_and_switches_textures() {
         }),
     );
     assert_eq!(switched["layer"], sprite["layer"]);
-    let _ = std::fs::remove_dir_all(mapset);
 }
 
 #[test]
 fn generates_objects_in_layer_sprite_start_time_order_with_options() {
-    let mapset = std::env::temp_dir().join(format!("osbtk-generate-{}", std::process::id()));
+    let mapset = osb_core::io::temp_dir_guard("osbtk-generate").unwrap();
     let mut runtime = OsbTKRuntime::new(640.0, 480.0);
     runtime
         .context
@@ -326,7 +325,7 @@ fn apply_generate_processes_the_stored_layer_objects() {
 
 #[test]
 fn writes_layer_objects_and_applies_their_commands() {
-    let mapset = std::env::temp_dir().join(format!("osbtk-layer-objects-{}", std::process::id()));
+    let mapset = osb_core::io::temp_dir_guard("osbtk-layer-objects").unwrap();
     let mut runtime = OsbTKRuntime::new(640.0, 480.0);
     runtime
         .context
@@ -459,12 +458,11 @@ fn writes_layer_objects_and_applies_their_commands() {
     );
     assert_eq!(count["spriteCount"], 4, "{count}");
     assert_eq!(runtime.storyboard.sprite_count(), 1);
-    let _ = std::fs::remove_dir_all(mapset);
 }
 
 #[test]
 fn creates_axis_texts_with_unit_children() {
-    let mapset = std::env::temp_dir().join(format!("osbtk-text-axis-{}", std::process::id()));
+    let mapset = osb_core::io::temp_dir_guard("osbtk-text-axis").unwrap();
     let mut runtime = OsbTKRuntime::new(640.0, 480.0);
     runtime
         .context
@@ -530,7 +528,6 @@ fn creates_axis_texts_with_unit_children() {
         unit["position"][0]["value"][0].as_f64().unwrap() > 0.0,
         "{unit}"
     );
-    let _ = std::fs::remove_dir_all(mapset);
 }
 
 #[test]
@@ -887,7 +884,8 @@ fn accepts_string_and_legacy_numeric_origins() {
 #[test]
 fn imports_an_osb() {
     let mut runtime = OsbTKRuntime::new(640.0, 480.0);
-    let osb_path = std::env::temp_dir().join("osbtk_import_osb_test.osb");
+    let directory = osb_core::io::temp_dir_guard("osbtk_import_osb_test").unwrap();
+    let osb_path = directory.join("import.osb");
     std::fs::write(
         &osb_path,
         "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n",
@@ -1481,9 +1479,7 @@ fn apply_generate_uses_shared_cache_and_releases_it_on_clear_and_drop() {
     let _guard = CACHE_TEST_LOCK
         .lock()
         .unwrap_or_else(|error| error.into_inner());
-    let directory =
-        std::env::temp_dir().join(format!("osbtk-apply-generate-cache-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&directory);
+    let directory = osb_core::io::temp_dir_guard("osbtk-apply-generate-cache").unwrap();
     let options = serde_json::json!({
         "offsets": [{ "offset": 1000 }],
         "diskCache": true,
@@ -1561,7 +1557,6 @@ fn apply_generate_uses_shared_cache_and_releases_it_on_clear_and_drop() {
     assert_eq!(applied["ok"], true, "{applied}");
     assert_eq!(uncached.cache.writes(), 0);
     assert_eq!(cache_files(&directory), 0);
-    let _ = std::fs::remove_dir_all(&directory);
 }
 
 #[test]
@@ -1569,9 +1564,7 @@ fn after_effects_clear_cache_clears_shared_cache_artifacts() {
     let _guard = CACHE_TEST_LOCK
         .lock()
         .unwrap_or_else(|error| error.into_inner());
-    let directory =
-        std::env::temp_dir().join(format!("osbtk-ae-clear-cache-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&directory);
+    let directory = osb_core::io::temp_dir_guard("osbtk-ae-clear-cache").unwrap();
     let options = serde_json::json!({
         "offsets": [{ "offset": 500 }],
         "diskCache": true,
@@ -1588,5 +1581,4 @@ fn after_effects_clear_cache_clears_shared_cache_artifacts() {
         serde_json::from_str(&crate::exec::exec(r#"{"op":"AfterEffects.clearCache"}"#)).unwrap();
     assert_eq!(response["ok"], true, "{response}");
     assert_eq!(cache_files(&directory), 0);
-    let _ = std::fs::remove_dir_all(&directory);
 }

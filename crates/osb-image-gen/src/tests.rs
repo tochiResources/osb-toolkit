@@ -2,10 +2,8 @@ use super::*;
 use image::GenericImageView;
 use osb_api::{GradientFill, GradientKind, GradientStop, StrokeTaper};
 
-fn output_path(name: &str) -> std::path::PathBuf {
-    let directory = osb_core::io::temp_dir().join("osbtk-image-gen-tests");
-    osb_core::io::create_dir_all(&directory).unwrap();
-    directory.join(name)
+fn test_dir() -> osb_core::io::TempDir {
+    osb_core::io::temp_dir_guard("osbtk-image-gen-tests").unwrap()
 }
 
 fn color(r: u8, g: u8, b: u8, a: u8) -> RgbaColor {
@@ -40,7 +38,8 @@ fn shape(kind: ShapeKind) -> Shape {
 
 #[test]
 fn renders_a_filled_circle() {
-    let output = output_path("circle.png");
+    let dir = test_dir();
+    let output = dir.join("circle.png");
     let mut circle = shape(ShapeKind::Circle);
     circle.fill = Some(color(255, 0, 0, 255));
     let request = RenderShapesRequest {
@@ -62,7 +61,8 @@ fn renders_a_filled_circle() {
 
 #[test]
 fn renders_gradients_patterns_and_dashed_strokes() {
-    let output = output_path("effects.png");
+    let dir = test_dir();
+    let output = dir.join("effects.png");
     let mut rect = shape(ShapeKind::Rect);
     rect.fill_gradient = Some(osb_api::LinearGradient {
         from: color(255, 0, 0, 255),
@@ -105,7 +105,8 @@ fn renders_gradients_patterns_and_dashed_strokes() {
 
 #[test]
 fn renders_paths_text_and_boolean_shapes() {
-    let output = output_path("path-text-boolean.png");
+    let dir = test_dir();
+    let output = dir.join("path-text-boolean.png");
     let mut path = shape(ShapeKind::Path);
     path.points = Some(vec![
         Vector2 { x: 4.0, y: 40.0 },
@@ -154,15 +155,16 @@ fn renders_paths_text_and_boolean_shapes() {
 
 #[test]
 fn packs_frames_into_an_atlas() {
-    let first = output_path("frame-a.png");
-    let second = output_path("frame-b.png");
+    let dir = test_dir();
+    let first = dir.join("frame-a.png");
+    let second = dir.join("frame-b.png");
     RgbaImage::from_pixel(8, 8, Rgba([255, 0, 0, 255]))
         .save(&first)
         .unwrap();
     RgbaImage::from_pixel(4, 4, Rgba([0, 255, 0, 255]))
         .save(&second)
         .unwrap();
-    let output = output_path("atlas.png");
+    let output = dir.join("atlas.png");
     let result = pack_atlas(&AtlasRequest {
         paths: vec![
             first.to_str().unwrap().to_string(),
@@ -186,7 +188,8 @@ fn packs_frames_into_an_atlas() {
 
 #[test]
 fn renders_multi_stop_gradients_fill_rules_tapers_and_dash_offsets() {
-    let output = output_path("phase4-shapes.png");
+    let dir = test_dir();
+    let output = dir.join("phase4-shapes.png");
     let mut linear = shape(ShapeKind::Rect);
     linear.center = Vector2 { x: 32.0, y: 20.0 };
     linear.size = Vector2 { x: 40.0, y: 20.0 };

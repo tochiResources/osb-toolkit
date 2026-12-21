@@ -199,8 +199,7 @@ fn mapset_hitsounds_override_the_skin_unless_requested() {
     let source = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\n\n[TimingPoints]\n0,500,4,1,0,80,1,0\n\n[HitObjects]\n256,192,1000,1,0,0:0:0:0:\n";
     let map = parse_osu(source).unwrap();
     let skin = Skin::bundled();
-    let directory = osb_core::io::temp_path("osbtk-hitsound-mapset");
-    osb_core::io::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-hitsound-mapset").unwrap();
     let sample = skin.sample(&["normal-hitnormal".to_string()]).unwrap();
     osb_core::io::write(directory.join("normal-hitnormal.wav"), &sample.1).unwrap();
     let mapset = directory.to_string_lossy().into_owned();
@@ -217,7 +216,6 @@ fn mapset_hitsounds_override_the_skin_unless_requested() {
     };
     let mix = crate::hitsounds::collect_hitsounds(&map, &skin, &skin_only).unwrap();
     assert!(mix.samples[0].name.starts_with("skin:"));
-    let _ = osb_core::io::remove_dir_all(&directory);
 }
 
 #[test]

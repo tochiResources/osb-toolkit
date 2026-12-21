@@ -47,8 +47,12 @@ describe('@tochii/osb-sdk-wasm browser IO', () => {
     expect(chunks).toEqual([1, 2, 3]);
 
     const dir = await io.createTempDir('osbtk-browser-temp-');
-    expect(dir.startsWith('/tmp/')).toBe(true);
-    expect(await io.exists(dir)).toBe(true);
-    await io.removeDirAll('/virtual');
+    try {
+      expect(dir.startsWith('/tmp/')).toBe(true);
+      expect(await io.exists(dir)).toBe(true);
+    } finally {
+      await io.removeDirAll(dir);
+      await io.removeDirAll('/virtual');
+    }
   });
 });

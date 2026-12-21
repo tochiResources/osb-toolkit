@@ -1,6 +1,15 @@
 #!/usr/bin/env -S tsx
 import { spawn } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
@@ -19,6 +28,11 @@ import { fileURLToPath } from 'node:url';
 //
 //   OSBTK_RUST_PRUNE=0            disable the prune (plain cargo passthrough)
 //   OSBTK_RUST_LIVE_BUILDS=<n>    how many recent builds to keep (default 8)
+//   OSBTK_KEEP_TEST_TEMP=1        keep the isolated test temp directory
+//
+// `cargo test` runs inside a disposable temp root (TEMP/TMP/TMPDIR) that is
+// removed after success, failure, or interruption, so test caches, generated
+// sprites and other artifacts never pile up in the system temp directory.
 //
 // Usage: tsx scripts/cargo.ts <cargo args...>
 
@@ -41,8 +55,42 @@ const cargoArgs =
         '--message-format=json-render-diagnostics',
         ...args.slice(separator),
       ];
+const testTempRoot =
+  args[0] === 'test' && process.env.OSBTK_KEEP_TEST_TEMP !== '1'
+    ? mkdtempSync(join(tmpdir(), 'osbtk-test-run-'))
+    : undefined;
+const env = { ...process.env };
+if (testTempRoot) {
+  env.TEMP = testTempRoot;
+  env.TMP = testTempRoot;
+  env.TMPDIR = testTempRoot;
+}
+let tempCleaned = false;
+const cleanupTestTemp = (): void => {
+  if (!testTempRoot || tempCleaned) return;
+  tempCleaned = true;
+  try {
+    rmSync(testTempRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  } catch (error) {
+    console.error(
+      `rust: test temp cleanup skipped (${error instanceof Error ? error.message : error})`
+    );
+  }
+};
+process.once('exit', cleanupTestTemp);
+process.once('SIGINT', () => {
+  child.kill();
+  cleanupTestTemp();
+  process.exit(130);
+});
+process.once('SIGTERM', () => {
+  child.kill();
+  cleanupTestTemp();
+  process.exit(143);
+});
 const child = spawn(cargo, cargoArgs, {
   cwd: root,
+  env,
   stdio: ['inherit', 'pipe', 'inherit'],
 });
 
@@ -80,6 +128,7 @@ createInterface({ input: child.stdout }).on('line', line => {
 });
 
 child.on('close', code => {
+  cleanupTestTemp();
   if (pruneEnabled && code === 0) {
     try {
       prune();

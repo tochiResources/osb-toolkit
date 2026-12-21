@@ -413,9 +413,7 @@ fn renders_lumetri_and_reports_gpu_only_effects_in_cpu_mode() {
 
 #[test]
 fn loads_exr_layers_through_the_image_pipeline() {
-    let directory = std::env::temp_dir().join(format!("osbtk-exr-test-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&directory);
-    std::fs::create_dir_all(&directory).unwrap();
+    let directory = osb_core::io::temp_dir_guard("osbtk-exr-test").unwrap();
     let path = directory.join("plate.exr");
     let mut pixels = Vec::new();
     for _ in 0..16 {
@@ -445,7 +443,6 @@ fn loads_exr_layers_through_the_image_pipeline() {
         center[0] > 200 && center[1] < 100 && center[3] > 200,
         "{center:?}"
     );
-    let _ = std::fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -510,12 +507,9 @@ fn renders_extended_transition_plate_and_color_effects() {
     assert!(pixel[0] > 50, "{pixel:?}");
 }
 
-fn synthetic_aux_exr() -> std::path::PathBuf {
+fn synthetic_aux_exr(directory: &std::path::Path) -> std::path::PathBuf {
     use super::aux_channels::{crypto_float, crypto_hash};
     use exr::prelude::*;
-    let directory = std::env::temp_dir().join(format!("osbtk-aux-exr-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&directory);
-    std::fs::create_dir_all(&directory).unwrap();
     let path = directory.join("channels.exr");
     let (w, h) = (4usize, 4usize);
     let n = w * h;
@@ -567,7 +561,8 @@ fn synthetic_aux_exr() -> std::path::PathBuf {
 
 #[test]
 fn renders_3d_channel_effects_from_exr_auxiliary_channels() {
-    let path = synthetic_aux_exr();
+    let directory = osb_core::io::temp_dir_guard("osbtk-aux-exr").unwrap();
+    let path = synthetic_aux_exr(directory.path());
     let comp = AeItem {
         width: 640,
         height: 480,
@@ -654,7 +649,6 @@ fn renders_3d_channel_effects_from_exr_auxiliary_channels() {
     assert_eq!(crypto.get_pixel(0, 0)[3], 255);
     assert_eq!(crypto.get_pixel(3, 0)[0], 0);
     assert_eq!(crypto.get_pixel(3, 0)[3], 255);
-    let _ = std::fs::remove_dir_all(path.parent().unwrap());
 }
 
 #[test]

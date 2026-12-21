@@ -171,7 +171,7 @@ mod tests {
         assert_eq!(plan[0].source, "C:/projects/demo/assets/bg.png");
         assert_eq!(plan[0].target, "C:/osu/Songs/map/sb/bg.png");
 
-        let root = std::env::temp_dir().join(format!("osbtk-assets-{}", std::process::id()));
+        let root = osb_core::io::temp_dir_guard("osbtk-assets").unwrap();
         let project = root.join("project");
         std::fs::create_dir_all(project.join("assets")).unwrap();
         std::fs::write(project.join("assets/bg.png"), b"png").unwrap();
@@ -182,6 +182,5 @@ mod tests {
         );
         assert_eq!(copy(&plan).unwrap(), 1);
         assert_eq!(std::fs::read(root.join("map/sb/bg.png")).unwrap(), b"png");
-        std::fs::remove_dir_all(root).unwrap();
     }
 }

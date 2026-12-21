@@ -382,6 +382,13 @@ mod tests {
         let track = render_track(&mix, 500.0, 200.0, 0.6, None)
             .unwrap()
             .unwrap();
+        struct TempFileGuard(std::path::PathBuf);
+        impl Drop for TempFileGuard {
+            fn drop(&mut self) {
+                let _ = osb_core::io::remove_file(&self.0);
+            }
+        }
+        let _cleanup = TempFileGuard(track.temp_path.clone());
         let bytes = osb_core::io::read(&track.path).unwrap();
         let wav = decode_wav(&bytes).unwrap();
         assert_eq!(wav.channels, 2);
@@ -390,6 +397,5 @@ mod tests {
         assert!(wav.samples[frame * 2].abs() > 0.05);
         assert!(wav.samples[frame * 2 + 1].abs() > 0.05);
         assert!(wav.samples[0].abs() < 1e-6);
-        let _ = osb_core::io::remove_file(&track.temp_path);
     }
 }
