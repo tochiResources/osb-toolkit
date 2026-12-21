@@ -47,6 +47,9 @@ pub struct BakePlanOptions {
     /// Include hidden layers.
     #[serde(rename = "includeInvisible", skip_serializing_if = "Option::is_none")]
     pub include_invisible: Option<bool>,
+    /// Processing backend, resource and cache settings.
+    #[serde(rename = "processing", skip_serializing_if = "Option::is_none")]
+    pub processing: Option<Box<models::ProcessingSettings>>,
     /// The storyboard folder the frames are referenced from (`sb`).
     #[serde(
         rename = "sbPrefix",
@@ -67,6 +70,7 @@ impl BakePlanOptions {
             format: None,
             frame_rate: None,
             include_invisible: None,
+            processing: None,
             sb_prefix: None,
         }
     }

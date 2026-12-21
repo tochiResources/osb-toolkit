@@ -23,15 +23,29 @@ pub struct BakePlan {
     /// Every considered layer, in composition then layer order.
     #[serde(rename = "layers")]
     pub layers: Vec<models::BakePlanLayer>,
+    /// Layers/effects skipped by the active backend (e.g. GPU-only effects in CPU mode).
+    #[serde(rename = "skipped")]
+    pub skipped: Vec<String>,
+    /// How many layers were skipped for backend/resource reasons.
+    #[serde(rename = "skippedCount")]
+    pub skipped_count: i32,
 }
 
 impl BakePlan {
     /// The bake plan of a project.
-    pub fn new(bake_count: i32, frame_count: i32, layers: Vec<models::BakePlanLayer>) -> BakePlan {
+    pub fn new(
+        bake_count: i32,
+        frame_count: i32,
+        layers: Vec<models::BakePlanLayer>,
+        skipped: Vec<String>,
+        skipped_count: i32,
+    ) -> BakePlan {
         BakePlan {
             bake_count,
             frame_count,
             layers,
+            skipped,
+            skipped_count,
         }
     }
 }

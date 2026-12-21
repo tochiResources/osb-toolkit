@@ -5113,6 +5113,21 @@ pub struct GenerateOptionsCreateOptions {
     /// The sample step in milliseconds for baked objects.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub time_step: Option<f64>,
+    /// Render resolution multiplier for generated animation frames.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animation_scale: Option<f64>,
+    /// Processing backend preference (`auto`/`cpu`/`gpu`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub backend: Option<models::ProcessingBackend>,
+    /// Cache folder paths.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cache_directories: Option<Vec<String>>,
+    /// Explicit logical CPU core indices.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cpu_cores: Option<Vec<i32>>,
+    /// Store generated artifacts in a disk cache.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub disk_cache: Option<bool>,
     /// Converts selected easings into sampled linear commands (disabled by default).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub easing_bake: Option<models::EasingBake>,
@@ -5122,18 +5137,39 @@ pub struct GenerateOptionsCreateOptions {
     /// What to drop, from `Generator.createGenerateFilter`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<models::GenerateFilter>,
+    /// Preferred GPU adapter name substring.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gpu_adapter: Option<String>,
+    /// Explicit GPU adapter index.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gpu_index: Option<i32>,
     /// What to keep, from `Generator.createGenerateFilter`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub include: Option<models::GenerateFilter>,
     /// Loop groups, from `Generator.createCommandLoop`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub loops: Option<Vec<models::CommandLoop>>,
+    /// Maximum CPU worker threads.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_cpu_cores: Option<i32>,
+    /// Maximum GPU frames allowed in flight.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_gpu_frames: Option<i32>,
+    /// Maximum GPU VRAM budget in MiB.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_gpu_vram_mb: Option<i32>,
+    /// Maximum CPU memory budget in MiB.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_memory_mb: Option<i32>,
     /// Generate concurrently with multiple threads (default `true`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub multithreaded: Option<bool>,
     /// Time offsets, from `Generator.createCommandOffset`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub offsets: Option<Vec<models::CommandOffset>>,
+    /// Render resolution multiplier for generated sprites.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sprite_scale: Option<f64>,
 }
 
 impl GenerateOptionsCreateOptions {

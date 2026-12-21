@@ -34,30 +34,89 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "GenerateOptionsCreateRequest")]
     public partial class GenerateOptionsCreateRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;).
+        /// </summary>
+        /// <value>Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;).</value>
+        [DataMember(Name = "backend", EmitDefaultValue = false)]
+        public ProcessingBackend? Backend { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="GenerateOptionsCreateRequest" /> class.
         /// </summary>
+        /// <param name="animationScale">Render resolution multiplier for generated animation frames..</param>
+        /// <param name="backend">Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;)..</param>
+        /// <param name="cacheDirectories">Cache folder paths..</param>
+        /// <param name="cpuCores">Explicit logical CPU core indices..</param>
+        /// <param name="diskCache">Store generated artifacts in a disk cache..</param>
         /// <param name="easingBake">Converts selected easings into sampled linear commands (disabled by default)..</param>
         /// <param name="easingIntensities">Easing intensities, from &#x60;Generator.createEasingIntensity&#x60;..</param>
         /// <param name="exclude">What to drop, from &#x60;Generator.createGenerateFilter&#x60;..</param>
+        /// <param name="gpuAdapter">Preferred GPU adapter name substring..</param>
+        /// <param name="gpuIndex">Explicit GPU adapter index..</param>
         /// <param name="include">What to keep, from &#x60;Generator.createGenerateFilter&#x60;..</param>
         /// <param name="loops">Loop groups, from &#x60;Generator.createCommandLoop&#x60;..</param>
+        /// <param name="maxCpuCores">Maximum CPU worker threads..</param>
+        /// <param name="maxGpuFrames">Maximum GPU frames allowed in flight..</param>
+        /// <param name="maxGpuVramMb">Maximum GPU VRAM budget in MiB..</param>
+        /// <param name="maxMemoryMb">Maximum CPU memory budget in MiB..</param>
         /// <param name="multithreaded">Generate concurrently with multiple threads (default &#x60;true&#x60;). (default to true).</param>
         /// <param name="offsets">Time offsets, from &#x60;Generator.createCommandOffset&#x60;..</param>
         /// <param name="sampling">The command sampling, from &#x60;Generator.createSampling&#x60;..</param>
+        /// <param name="spriteScale">Render resolution multiplier for generated sprites..</param>
         /// <param name="timeStep">The sample step in milliseconds for baked objects..</param>
-        public GenerateOptionsCreateRequest(EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, GenerateFilter include = default, List<CommandLoop> loops = default, bool multithreaded = true, List<CommandOffset> offsets = default, CommandSampling sampling = default, double? timeStep = default)
+        public GenerateOptionsCreateRequest(double? animationScale = default, ProcessingBackend? backend = default, List<string> cacheDirectories = default, List<int> cpuCores = default, bool diskCache = default, EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, string gpuAdapter = default, int? gpuIndex = default, GenerateFilter include = default, List<CommandLoop> loops = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool multithreaded = true, List<CommandOffset> offsets = default, CommandSampling sampling = default, double? spriteScale = default, double? timeStep = default)
         {
+            this.AnimationScale = animationScale;
+            this.Backend = backend;
+            this.CacheDirectories = cacheDirectories;
+            this.CpuCores = cpuCores;
+            this.DiskCache = diskCache;
             this.EasingBake = easingBake;
             this.EasingIntensities = easingIntensities;
             this.Exclude = exclude;
+            this.GpuAdapter = gpuAdapter;
+            this.GpuIndex = gpuIndex;
             this.Include = include;
             this.Loops = loops;
+            this.MaxCpuCores = maxCpuCores;
+            this.MaxGpuFrames = maxGpuFrames;
+            this.MaxGpuVramMb = maxGpuVramMb;
+            this.MaxMemoryMb = maxMemoryMb;
             this.Multithreaded = multithreaded;
             this.Offsets = offsets;
             this.Sampling = sampling;
+            this.SpriteScale = spriteScale;
             this.TimeStep = timeStep;
         }
+
+        /// <summary>
+        /// Render resolution multiplier for generated animation frames.
+        /// </summary>
+        /// <value>Render resolution multiplier for generated animation frames.</value>
+        [DataMember(Name = "animationScale", EmitDefaultValue = true)]
+        public double? AnimationScale { get; set; }
+
+        /// <summary>
+        /// Cache folder paths.
+        /// </summary>
+        /// <value>Cache folder paths.</value>
+        [DataMember(Name = "cacheDirectories", EmitDefaultValue = false)]
+        public List<string> CacheDirectories { get; set; }
+
+        /// <summary>
+        /// Explicit logical CPU core indices.
+        /// </summary>
+        /// <value>Explicit logical CPU core indices.</value>
+        [DataMember(Name = "cpuCores", EmitDefaultValue = false)]
+        public List<int> CpuCores { get; set; }
+
+        /// <summary>
+        /// Store generated artifacts in a disk cache.
+        /// </summary>
+        /// <value>Store generated artifacts in a disk cache.</value>
+        [DataMember(Name = "diskCache", EmitDefaultValue = true)]
+        public bool DiskCache { get; set; }
 
         /// <summary>
         /// Converts selected easings into sampled linear commands (disabled by default).
@@ -81,6 +140,20 @@ namespace tochiRes.osbTK.Model
         public GenerateFilter Exclude { get; set; }
 
         /// <summary>
+        /// Preferred GPU adapter name substring.
+        /// </summary>
+        /// <value>Preferred GPU adapter name substring.</value>
+        [DataMember(Name = "gpuAdapter", EmitDefaultValue = true)]
+        public string GpuAdapter { get; set; }
+
+        /// <summary>
+        /// Explicit GPU adapter index.
+        /// </summary>
+        /// <value>Explicit GPU adapter index.</value>
+        [DataMember(Name = "gpuIndex", EmitDefaultValue = true)]
+        public int? GpuIndex { get; set; }
+
+        /// <summary>
         /// What to keep, from &#x60;Generator.createGenerateFilter&#x60;.
         /// </summary>
         /// <value>What to keep, from &#x60;Generator.createGenerateFilter&#x60;.</value>
@@ -93,6 +166,34 @@ namespace tochiRes.osbTK.Model
         /// <value>Loop groups, from &#x60;Generator.createCommandLoop&#x60;.</value>
         [DataMember(Name = "loops", EmitDefaultValue = false)]
         public List<CommandLoop> Loops { get; set; }
+
+        /// <summary>
+        /// Maximum CPU worker threads.
+        /// </summary>
+        /// <value>Maximum CPU worker threads.</value>
+        [DataMember(Name = "maxCpuCores", EmitDefaultValue = true)]
+        public int? MaxCpuCores { get; set; }
+
+        /// <summary>
+        /// Maximum GPU frames allowed in flight.
+        /// </summary>
+        /// <value>Maximum GPU frames allowed in flight.</value>
+        [DataMember(Name = "maxGpuFrames", EmitDefaultValue = true)]
+        public int? MaxGpuFrames { get; set; }
+
+        /// <summary>
+        /// Maximum GPU VRAM budget in MiB.
+        /// </summary>
+        /// <value>Maximum GPU VRAM budget in MiB.</value>
+        [DataMember(Name = "maxGpuVramMb", EmitDefaultValue = true)]
+        public int? MaxGpuVramMb { get; set; }
+
+        /// <summary>
+        /// Maximum CPU memory budget in MiB.
+        /// </summary>
+        /// <value>Maximum CPU memory budget in MiB.</value>
+        [DataMember(Name = "maxMemoryMb", EmitDefaultValue = true)]
+        public int? MaxMemoryMb { get; set; }
 
         /// <summary>
         /// Generate concurrently with multiple threads (default &#x60;true&#x60;).
@@ -116,6 +217,13 @@ namespace tochiRes.osbTK.Model
         public CommandSampling Sampling { get; set; }
 
         /// <summary>
+        /// Render resolution multiplier for generated sprites.
+        /// </summary>
+        /// <value>Render resolution multiplier for generated sprites.</value>
+        [DataMember(Name = "spriteScale", EmitDefaultValue = true)]
+        public double? SpriteScale { get; set; }
+
+        /// <summary>
         /// The sample step in milliseconds for baked objects.
         /// </summary>
         /// <value>The sample step in milliseconds for baked objects.</value>
@@ -130,14 +238,26 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class GenerateOptionsCreateRequest {\n");
+            sb.Append("  AnimationScale: ").Append(AnimationScale).Append("\n");
+            sb.Append("  Backend: ").Append(Backend).Append("\n");
+            sb.Append("  CacheDirectories: ").Append(CacheDirectories).Append("\n");
+            sb.Append("  CpuCores: ").Append(CpuCores).Append("\n");
+            sb.Append("  DiskCache: ").Append(DiskCache).Append("\n");
             sb.Append("  EasingBake: ").Append(EasingBake).Append("\n");
             sb.Append("  EasingIntensities: ").Append(EasingIntensities).Append("\n");
             sb.Append("  Exclude: ").Append(Exclude).Append("\n");
+            sb.Append("  GpuAdapter: ").Append(GpuAdapter).Append("\n");
+            sb.Append("  GpuIndex: ").Append(GpuIndex).Append("\n");
             sb.Append("  Include: ").Append(Include).Append("\n");
             sb.Append("  Loops: ").Append(Loops).Append("\n");
+            sb.Append("  MaxCpuCores: ").Append(MaxCpuCores).Append("\n");
+            sb.Append("  MaxGpuFrames: ").Append(MaxGpuFrames).Append("\n");
+            sb.Append("  MaxGpuVramMb: ").Append(MaxGpuVramMb).Append("\n");
+            sb.Append("  MaxMemoryMb: ").Append(MaxMemoryMb).Append("\n");
             sb.Append("  Multithreaded: ").Append(Multithreaded).Append("\n");
             sb.Append("  Offsets: ").Append(Offsets).Append("\n");
             sb.Append("  Sampling: ").Append(Sampling).Append("\n");
+            sb.Append("  SpriteScale: ").Append(SpriteScale).Append("\n");
             sb.Append("  TimeStep: ").Append(TimeStep).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -159,6 +279,36 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // GpuIndex (int?) minimum
+            if (this.GpuIndex < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for GpuIndex, must be a value greater than or equal to 0.", new [] { "GpuIndex" });
+            }
+
+            // MaxCpuCores (int?) minimum
+            if (this.MaxCpuCores < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxCpuCores, must be a value greater than or equal to 0.", new [] { "MaxCpuCores" });
+            }
+
+            // MaxGpuFrames (int?) minimum
+            if (this.MaxGpuFrames < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxGpuFrames, must be a value greater than or equal to 0.", new [] { "MaxGpuFrames" });
+            }
+
+            // MaxGpuVramMb (int?) minimum
+            if (this.MaxGpuVramMb < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxGpuVramMb, must be a value greater than or equal to 0.", new [] { "MaxGpuVramMb" });
+            }
+
+            // MaxMemoryMb (int?) minimum
+            if (this.MaxMemoryMb < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxMemoryMb, must be a value greater than or equal to 0.", new [] { "MaxMemoryMb" });
+            }
+
             yield break;
         }
     }

@@ -169,6 +169,7 @@ inline std::string json(const ProjectComposition& value);
 inline std::string json(const ProjectTargets& value);
 inline std::string json(const ProjectManifest& value);
 inline std::string json(const ArchiveEntry& value);
+inline std::string json(const ProcessingSettings& value);
 inline std::string json(const BakePlanOptions& value);
 inline std::string json(const RgbaColor& value);
 inline std::string json(const LinearGradient& value);

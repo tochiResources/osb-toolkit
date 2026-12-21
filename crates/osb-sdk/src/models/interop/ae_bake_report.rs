@@ -20,9 +20,18 @@ pub struct AeBakeReport {
     /// Number of generated automatic animation frame images.
     #[serde(rename = "bakedFrames", skip_serializing_if = "Option::is_none")]
     pub baked_frames: Option<i32>,
+    /// Textures/frames served from the disk or memory cache.
+    #[serde(rename = "cacheHits", skip_serializing_if = "Option::is_none")]
+    pub cache_hits: Option<i32>,
+    /// Textures/frames written to the cache.
+    #[serde(rename = "cacheWrites", skip_serializing_if = "Option::is_none")]
+    pub cache_writes: Option<i32>,
     /// Layer markers mapped to loop/trigger groups.
     #[serde(rename = "markers", skip_serializing_if = "Option::is_none")]
     pub markers: Option<Vec<String>>,
+    /// Resolved backend, adapter and resource notes.
+    #[serde(rename = "notes", skip_serializing_if = "Option::is_none")]
+    pub notes: Option<Vec<String>>,
     /// Parenting cycles that were broken during flattening.
     #[serde(rename = "parentLoops", skip_serializing_if = "Option::is_none")]
     pub parent_loops: Option<Vec<String>>,
@@ -32,6 +41,9 @@ pub struct AeBakeReport {
         skip_serializing_if = "Option::is_none"
     )]
     pub precomposition_loops: Option<Vec<String>>,
+    /// Features skipped by the active backend or options (e.g. GPU-only effects in CPU mode).
+    #[serde(rename = "skipped", skip_serializing_if = "Option::is_none")]
+    pub skipped: Option<Vec<String>>,
     /// Generated texture storyboard paths (unique).
     #[serde(rename = "textures", skip_serializing_if = "Option::is_none")]
     pub textures: Option<Vec<String>>,
@@ -49,9 +61,13 @@ impl AeBakeReport {
         AeBakeReport {
             animations: None,
             baked_frames: None,
+            cache_hits: None,
+            cache_writes: None,
             markers: None,
+            notes: None,
             parent_loops: None,
             precomposition_loops: None,
+            skipped: None,
             textures: None,
             time_remaps: None,
             unsupported: None,

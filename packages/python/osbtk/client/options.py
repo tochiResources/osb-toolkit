@@ -101,6 +101,7 @@ from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.command.parameter_type import ParameterType
 from osbtk.models.command.parameter_value import ParameterValue
 from osbtk.models.media.pixel_format import PixelFormat
+from osbtk.models.interop.processing_backend import ProcessingBackend
 from osbtk.models.project.project_manifest import ProjectManifest
 from osbtk.models.orientation.projection_context import ProjectionContext
 from osbtk.models.core.quaternion import Quaternion
@@ -1716,20 +1717,44 @@ class GenerateOptionsCreateOptions:
     sampling: Optional[CommandSampling] = None
     # The sample step in milliseconds for baked objects.
     timeStep: Optional[float] = None
+    # Render resolution multiplier for generated animation frames.
+    animationScale: Optional[float] = None
+    # Processing backend preference (`auto`/`cpu`/`gpu`).
+    backend: Optional[ProcessingBackend] = None
+    # Cache folder paths.
+    cacheDirectories: Optional[List[str]] = None
+    # Explicit logical CPU core indices.
+    cpuCores: Optional[List[int]] = None
+    # Store generated artifacts in a disk cache.
+    diskCache: Optional[bool] = None
     # Converts selected easings into sampled linear commands (disabled by default).
     easingBake: Optional[EasingBake] = None
     # Easing intensities, from `Generator.createEasingIntensity`.
     easingIntensities: Optional[List[EasingIntensity]] = None
     # What to drop, from `Generator.createGenerateFilter`.
     exclude: Optional[GenerateFilter] = None
+    # Preferred GPU adapter name substring.
+    gpuAdapter: Optional[str] = None
+    # Explicit GPU adapter index.
+    gpuIndex: Optional[int] = None
     # What to keep, from `Generator.createGenerateFilter`.
     include: Optional[GenerateFilter] = None
     # Loop groups, from `Generator.createCommandLoop`.
     loops: Optional[List[CommandLoop]] = None
+    # Maximum CPU worker threads.
+    maxCpuCores: Optional[int] = None
+    # Maximum GPU frames allowed in flight.
+    maxGpuFrames: Optional[int] = None
+    # Maximum GPU VRAM budget in MiB.
+    maxGpuVramMb: Optional[int] = None
+    # Maximum CPU memory budget in MiB.
+    maxMemoryMb: Optional[int] = None
     # Generate concurrently with multiple threads (default `true`).
     multithreaded: Optional[bool] = None
     # Time offsets, from `Generator.createCommandOffset`.
     offsets: Optional[List[CommandOffset]] = None
+    # Render resolution multiplier for generated sprites.
+    spriteScale: Optional[float] = None
 
 @dataclass
 class GeneratorAssignDifficultyOptions:

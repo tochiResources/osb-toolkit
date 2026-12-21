@@ -89,6 +89,8 @@ _EXPORTS = {
     "ImportPlanOptions": "import_plan_options",
     "ImportStructure": "import_structure",
     "LayerTreatment": "layer_treatment",
+    "ProcessingBackend": "processing_backend",
+    "ProcessingSettings": "processing_settings",
     "SdkLanguage": "sdk_language",
     "StorybrewScriptOptions": "storybrew_script_options",
     "VisibilityWindow": "visibility_window",

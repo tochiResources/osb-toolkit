@@ -698,22 +698,36 @@ inline std::string json(const AeStoryboardOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.animation_frame_rate) add("animationFrameRate", sdk::detail::number(*value.animation_frame_rate));
+    if (value.animation_scale) add("animationScale", sdk::detail::number(*value.animation_scale));
     if (value.asset_prefix) add("assetPrefix", sdk::detail::quote(*value.asset_prefix));
     if (value.asset_strip_prefix) add("assetStripPrefix", sdk::detail::quote(*value.asset_strip_prefix));
     if (value.auto_bake_frames) add("autoBakeFrames", (*value.auto_bake_frames ? "true" : "false"));
+    if (value.backend) add("backend", sdk::detail::quote(*value.backend));
     if (value.bake_filter) add("bakeFilter", json(*value.bake_filter));
     if (value.bake_textures) add("bakeTextures", (*value.bake_textures ? "true" : "false"));
+    if (value.cache_directories) add("cacheDirectories", json(*value.cache_directories));
     if (value.clip_to_layer) add("clipToLayer", (*value.clip_to_layer ? "true" : "false"));
     if (value.composition) add("composition", sdk::detail::quote(*value.composition));
+    if (value.cpu_cores) add("cpuCores", json(*value.cpu_cores));
     if (value.default_layer) add("defaultLayer", sdk::detail::quote(sdk::to_string(*value.default_layer)));
+    if (value.disk_cache) add("diskCache", (*value.disk_cache ? "true" : "false"));
     if (value.expand_precompositions) add("expandPrecompositions", (*value.expand_precompositions ? "true" : "false"));
     if (value.expression_enabled) add("expressionEnabled", (*value.expression_enabled ? "true" : "false"));
     if (value.expression_errors) add("expressionErrors", sdk::detail::quote(*value.expression_errors));
     if (value.expression_max_steps) add("expressionMaxSteps", std::to_string(*value.expression_max_steps));
     if (value.expression_sample_step_ms) add("expressionSampleStepMs", sdk::detail::number(*value.expression_sample_step_ms));
+    if (value.gpu_adapter) add("gpuAdapter", sdk::detail::quote(*value.gpu_adapter));
+    if (value.gpu_index) add("gpuIndex", std::to_string(*value.gpu_index));
     if (value.include_invisible) add("includeInvisible", (*value.include_invisible ? "true" : "false"));
     if (value.max_baked_frames) add("maxBakedFrames", std::to_string(*value.max_baked_frames));
+    if (value.max_cpu_cores) add("maxCpuCores", std::to_string(*value.max_cpu_cores));
+    if (value.max_gpu_frames) add("maxGpuFrames", std::to_string(*value.max_gpu_frames));
+    if (value.max_gpu_vram_mb) add("maxGpuVramMb", std::to_string(*value.max_gpu_vram_mb));
+    if (value.max_memory_mb) add("maxMemoryMb", std::to_string(*value.max_memory_mb));
     if (value.per_glyph_text) add("perGlyphText", (*value.per_glyph_text ? "true" : "false"));
+    if (value.segment_bleed_ms) add("segmentBleedMs", sdk::detail::number(*value.segment_bleed_ms));
+    if (value.segment_overlap_ms) add("segmentOverlapMs", sdk::detail::number(*value.segment_overlap_ms));
+    if (value.sprite_scale) add("spriteScale", sdk::detail::number(*value.sprite_scale));
     if (value.texture_directory) add("textureDirectory", sdk::detail::quote(*value.texture_directory));
     if (value.texture_prefix) add("texturePrefix", sdk::detail::quote(*value.texture_prefix));
     if (value.texture_supersample) add("textureSupersample", std::to_string(*value.texture_supersample));
@@ -1496,6 +1510,28 @@ inline std::string json(const AeProject& value) {
     return body;
 }
 
+inline std::string json(const ProcessingSettings& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.backend) add("backend", sdk::detail::quote(*value.backend));
+    if (value.cache_directories) add("cacheDirectories", json(*value.cache_directories));
+    if (value.cpu_cores) add("cpuCores", json(*value.cpu_cores));
+    if (value.disk_cache) add("diskCache", (*value.disk_cache ? "true" : "false"));
+    if (value.gpu_adapter) add("gpuAdapter", sdk::detail::quote(*value.gpu_adapter));
+    if (value.gpu_index) add("gpuIndex", std::to_string(*value.gpu_index));
+    if (value.max_cpu_cores) add("maxCpuCores", std::to_string(*value.max_cpu_cores));
+    if (value.max_gpu_frames) add("maxGpuFrames", std::to_string(*value.max_gpu_frames));
+    if (value.max_gpu_vram_mb) add("maxGpuVramMb", std::to_string(*value.max_gpu_vram_mb));
+    if (value.max_memory_mb) add("maxMemoryMb", std::to_string(*value.max_memory_mb));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const BakePlanOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -1510,6 +1546,7 @@ inline std::string json(const BakePlanOptions& value) {
     if (value.format) add("format", sdk::detail::quote(*value.format));
     if (value.frame_rate) add("frameRate", sdk::detail::number(*value.frame_rate));
     if (value.include_invisible) add("includeInvisible", (*value.include_invisible ? "true" : "false"));
+    if (value.processing) add("processing", json(*value.processing));
     if (value.sb_prefix) add("sbPrefix", sdk::detail::quote(*value.sb_prefix));
     body += "}";
     return body;

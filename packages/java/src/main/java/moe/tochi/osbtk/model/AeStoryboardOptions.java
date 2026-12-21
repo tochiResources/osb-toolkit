@@ -20,10 +20,13 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import moe.tochi.osbtk.model.AeBakeFilter;
 import moe.tochi.osbtk.model.AeExpressionErrorMode;
 import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.ProcessingBackend;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -60,6 +63,11 @@ public class AeStoryboardOptions {
   @javax.annotation.Nullable
   private Double animationFrameRate;
 
+  public static final String SERIALIZED_NAME_ANIMATION_SCALE = "animationScale";
+  @SerializedName(SERIALIZED_NAME_ANIMATION_SCALE)
+  @javax.annotation.Nullable
+  private Double animationScale;
+
   public static final String SERIALIZED_NAME_ASSET_PREFIX = "assetPrefix";
   @SerializedName(SERIALIZED_NAME_ASSET_PREFIX)
   @javax.annotation.Nullable
@@ -75,6 +83,11 @@ public class AeStoryboardOptions {
   @javax.annotation.Nullable
   private Boolean autoBakeFrames = true;
 
+  public static final String SERIALIZED_NAME_BACKEND = "backend";
+  @SerializedName(SERIALIZED_NAME_BACKEND)
+  @javax.annotation.Nullable
+  private ProcessingBackend backend = ProcessingBackend.AUTO;
+
   public static final String SERIALIZED_NAME_BAKE_FILTER = "bakeFilter";
   @SerializedName(SERIALIZED_NAME_BAKE_FILTER)
   @javax.annotation.Nullable
@@ -84,6 +97,11 @@ public class AeStoryboardOptions {
   @SerializedName(SERIALIZED_NAME_BAKE_TEXTURES)
   @javax.annotation.Nullable
   private Boolean bakeTextures = true;
+
+  public static final String SERIALIZED_NAME_CACHE_DIRECTORIES = "cacheDirectories";
+  @SerializedName(SERIALIZED_NAME_CACHE_DIRECTORIES)
+  @javax.annotation.Nullable
+  private List<String> cacheDirectories = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_CLIP_TO_LAYER = "clipToLayer";
   @SerializedName(SERIALIZED_NAME_CLIP_TO_LAYER)
@@ -95,10 +113,20 @@ public class AeStoryboardOptions {
   @javax.annotation.Nullable
   private String composition;
 
+  public static final String SERIALIZED_NAME_CPU_CORES = "cpuCores";
+  @SerializedName(SERIALIZED_NAME_CPU_CORES)
+  @javax.annotation.Nullable
+  private List<Integer> cpuCores = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_DEFAULT_LAYER = "defaultLayer";
   @SerializedName(SERIALIZED_NAME_DEFAULT_LAYER)
   @javax.annotation.Nullable
   private OsbLayer defaultLayer;
+
+  public static final String SERIALIZED_NAME_DISK_CACHE = "diskCache";
+  @SerializedName(SERIALIZED_NAME_DISK_CACHE)
+  @javax.annotation.Nullable
+  private Boolean diskCache = false;
 
   public static final String SERIALIZED_NAME_EXPAND_PRECOMPOSITIONS = "expandPrecompositions";
   @SerializedName(SERIALIZED_NAME_EXPAND_PRECOMPOSITIONS)
@@ -125,6 +153,16 @@ public class AeStoryboardOptions {
   @javax.annotation.Nullable
   private Double expressionSampleStepMs;
 
+  public static final String SERIALIZED_NAME_GPU_ADAPTER = "gpuAdapter";
+  @SerializedName(SERIALIZED_NAME_GPU_ADAPTER)
+  @javax.annotation.Nullable
+  private String gpuAdapter;
+
+  public static final String SERIALIZED_NAME_GPU_INDEX = "gpuIndex";
+  @SerializedName(SERIALIZED_NAME_GPU_INDEX)
+  @javax.annotation.Nullable
+  private Integer gpuIndex;
+
   public static final String SERIALIZED_NAME_INCLUDE_INVISIBLE = "includeInvisible";
   @SerializedName(SERIALIZED_NAME_INCLUDE_INVISIBLE)
   @javax.annotation.Nullable
@@ -135,10 +173,45 @@ public class AeStoryboardOptions {
   @javax.annotation.Nullable
   private Integer maxBakedFrames;
 
+  public static final String SERIALIZED_NAME_MAX_CPU_CORES = "maxCpuCores";
+  @SerializedName(SERIALIZED_NAME_MAX_CPU_CORES)
+  @javax.annotation.Nullable
+  private Integer maxCpuCores;
+
+  public static final String SERIALIZED_NAME_MAX_GPU_FRAMES = "maxGpuFrames";
+  @SerializedName(SERIALIZED_NAME_MAX_GPU_FRAMES)
+  @javax.annotation.Nullable
+  private Integer maxGpuFrames;
+
+  public static final String SERIALIZED_NAME_MAX_GPU_VRAM_MB = "maxGpuVramMb";
+  @SerializedName(SERIALIZED_NAME_MAX_GPU_VRAM_MB)
+  @javax.annotation.Nullable
+  private Integer maxGpuVramMb;
+
+  public static final String SERIALIZED_NAME_MAX_MEMORY_MB = "maxMemoryMb";
+  @SerializedName(SERIALIZED_NAME_MAX_MEMORY_MB)
+  @javax.annotation.Nullable
+  private Integer maxMemoryMb;
+
   public static final String SERIALIZED_NAME_PER_GLYPH_TEXT = "perGlyphText";
   @SerializedName(SERIALIZED_NAME_PER_GLYPH_TEXT)
   @javax.annotation.Nullable
   private Boolean perGlyphText = false;
+
+  public static final String SERIALIZED_NAME_SEGMENT_BLEED_MS = "segmentBleedMs";
+  @SerializedName(SERIALIZED_NAME_SEGMENT_BLEED_MS)
+  @javax.annotation.Nullable
+  private Double segmentBleedMs = 0d;
+
+  public static final String SERIALIZED_NAME_SEGMENT_OVERLAP_MS = "segmentOverlapMs";
+  @SerializedName(SERIALIZED_NAME_SEGMENT_OVERLAP_MS)
+  @javax.annotation.Nullable
+  private Double segmentOverlapMs = 0d;
+
+  public static final String SERIALIZED_NAME_SPRITE_SCALE = "spriteScale";
+  @SerializedName(SERIALIZED_NAME_SPRITE_SCALE)
+  @javax.annotation.Nullable
+  private Double spriteScale;
 
   public static final String SERIALIZED_NAME_TEXTURE_DIRECTORY = "textureDirectory";
   @SerializedName(SERIALIZED_NAME_TEXTURE_DIRECTORY)
@@ -174,6 +247,25 @@ public class AeStoryboardOptions {
 
   public void setAnimationFrameRate(@javax.annotation.Nullable Double animationFrameRate) {
     this.animationFrameRate = animationFrameRate;
+  }
+
+
+  public AeStoryboardOptions animationScale(@javax.annotation.Nullable Double animationScale) {
+    this.animationScale = animationScale;
+    return this;
+  }
+
+  /**
+   * Render resolution multiplier for animation frame sequences (default: &#x60;spriteScale&#x60;, then 1.0). Scale commands are compensated as well.
+   * @return animationScale
+   */
+  @javax.annotation.Nullable
+  public Double getAnimationScale() {
+    return animationScale;
+  }
+
+  public void setAnimationScale(@javax.annotation.Nullable Double animationScale) {
+    this.animationScale = animationScale;
   }
 
 
@@ -234,6 +326,25 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions backend(@javax.annotation.Nullable ProcessingBackend backend) {
+    this.backend = backend;
+    return this;
+  }
+
+  /**
+   * Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;; &#x60;auto&#x60; by default).
+   * @return backend
+   */
+  @javax.annotation.Nullable
+  public ProcessingBackend getBackend() {
+    return backend;
+  }
+
+  public void setBackend(@javax.annotation.Nullable ProcessingBackend backend) {
+    this.backend = backend;
+  }
+
+
   public AeStoryboardOptions bakeFilter(@javax.annotation.Nullable AeBakeFilter bakeFilter) {
     this.bakeFilter = bakeFilter;
     return this;
@@ -269,6 +380,33 @@ public class AeStoryboardOptions {
 
   public void setBakeTextures(@javax.annotation.Nullable Boolean bakeTextures) {
     this.bakeTextures = bakeTextures;
+  }
+
+
+  public AeStoryboardOptions cacheDirectories(@javax.annotation.Nullable List<String> cacheDirectories) {
+    this.cacheDirectories = cacheDirectories;
+    return this;
+  }
+
+  public AeStoryboardOptions addCacheDirectoriesItem(String cacheDirectoriesItem) {
+    if (this.cacheDirectories == null) {
+      this.cacheDirectories = new ArrayList<>();
+    }
+    this.cacheDirectories.add(cacheDirectoriesItem);
+    return this;
+  }
+
+  /**
+   * Cache folder paths (all created when missing; writes go to the first).
+   * @return cacheDirectories
+   */
+  @javax.annotation.Nullable
+  public List<String> getCacheDirectories() {
+    return cacheDirectories;
+  }
+
+  public void setCacheDirectories(@javax.annotation.Nullable List<String> cacheDirectories) {
+    this.cacheDirectories = cacheDirectories;
   }
 
 
@@ -310,6 +448,33 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions cpuCores(@javax.annotation.Nullable List<Integer> cpuCores) {
+    this.cpuCores = cpuCores;
+    return this;
+  }
+
+  public AeStoryboardOptions addCpuCoresItem(Integer cpuCoresItem) {
+    if (this.cpuCores == null) {
+      this.cpuCores = new ArrayList<>();
+    }
+    this.cpuCores.add(cpuCoresItem);
+    return this;
+  }
+
+  /**
+   * Explicit logical CPU core indices to use.
+   * @return cpuCores
+   */
+  @javax.annotation.Nullable
+  public List<Integer> getCpuCores() {
+    return cpuCores;
+  }
+
+  public void setCpuCores(@javax.annotation.Nullable List<Integer> cpuCores) {
+    this.cpuCores = cpuCores;
+  }
+
+
   public AeStoryboardOptions defaultLayer(@javax.annotation.Nullable OsbLayer defaultLayer) {
     this.defaultLayer = defaultLayer;
     return this;
@@ -326,6 +491,25 @@ public class AeStoryboardOptions {
 
   public void setDefaultLayer(@javax.annotation.Nullable OsbLayer defaultLayer) {
     this.defaultLayer = defaultLayer;
+  }
+
+
+  public AeStoryboardOptions diskCache(@javax.annotation.Nullable Boolean diskCache) {
+    this.diskCache = diskCache;
+    return this;
+  }
+
+  /**
+   * Store generated textures and frames on disk instead of only in memory.
+   * @return diskCache
+   */
+  @javax.annotation.Nullable
+  public Boolean getDiskCache() {
+    return diskCache;
+  }
+
+  public void setDiskCache(@javax.annotation.Nullable Boolean diskCache) {
+    this.diskCache = diskCache;
   }
 
 
@@ -425,6 +609,45 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions gpuAdapter(@javax.annotation.Nullable String gpuAdapter) {
+    this.gpuAdapter = gpuAdapter;
+    return this;
+  }
+
+  /**
+   * Preferred GPU adapter name substring.
+   * @return gpuAdapter
+   */
+  @javax.annotation.Nullable
+  public String getGpuAdapter() {
+    return gpuAdapter;
+  }
+
+  public void setGpuAdapter(@javax.annotation.Nullable String gpuAdapter) {
+    this.gpuAdapter = gpuAdapter;
+  }
+
+
+  public AeStoryboardOptions gpuIndex(@javax.annotation.Nullable Integer gpuIndex) {
+    this.gpuIndex = gpuIndex;
+    return this;
+  }
+
+  /**
+   * Explicit GPU adapter index.
+   * minimum: 0
+   * @return gpuIndex
+   */
+  @javax.annotation.Nullable
+  public Integer getGpuIndex() {
+    return gpuIndex;
+  }
+
+  public void setGpuIndex(@javax.annotation.Nullable Integer gpuIndex) {
+    this.gpuIndex = gpuIndex;
+  }
+
+
   public AeStoryboardOptions includeInvisible(@javax.annotation.Nullable Boolean includeInvisible) {
     this.includeInvisible = includeInvisible;
     return this;
@@ -464,6 +687,86 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions maxCpuCores(@javax.annotation.Nullable Integer maxCpuCores) {
+    this.maxCpuCores = maxCpuCores;
+    return this;
+  }
+
+  /**
+   * Maximum CPU worker threads.
+   * minimum: 0
+   * @return maxCpuCores
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxCpuCores() {
+    return maxCpuCores;
+  }
+
+  public void setMaxCpuCores(@javax.annotation.Nullable Integer maxCpuCores) {
+    this.maxCpuCores = maxCpuCores;
+  }
+
+
+  public AeStoryboardOptions maxGpuFrames(@javax.annotation.Nullable Integer maxGpuFrames) {
+    this.maxGpuFrames = maxGpuFrames;
+    return this;
+  }
+
+  /**
+   * Maximum GPU frames allowed in flight.
+   * minimum: 0
+   * @return maxGpuFrames
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxGpuFrames() {
+    return maxGpuFrames;
+  }
+
+  public void setMaxGpuFrames(@javax.annotation.Nullable Integer maxGpuFrames) {
+    this.maxGpuFrames = maxGpuFrames;
+  }
+
+
+  public AeStoryboardOptions maxGpuVramMb(@javax.annotation.Nullable Integer maxGpuVramMb) {
+    this.maxGpuVramMb = maxGpuVramMb;
+    return this;
+  }
+
+  /**
+   * Maximum GPU VRAM budget in MiB.
+   * minimum: 0
+   * @return maxGpuVramMb
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxGpuVramMb() {
+    return maxGpuVramMb;
+  }
+
+  public void setMaxGpuVramMb(@javax.annotation.Nullable Integer maxGpuVramMb) {
+    this.maxGpuVramMb = maxGpuVramMb;
+  }
+
+
+  public AeStoryboardOptions maxMemoryMb(@javax.annotation.Nullable Integer maxMemoryMb) {
+    this.maxMemoryMb = maxMemoryMb;
+    return this;
+  }
+
+  /**
+   * Maximum CPU memory budget in MiB.
+   * minimum: 0
+   * @return maxMemoryMb
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxMemoryMb() {
+    return maxMemoryMb;
+  }
+
+  public void setMaxMemoryMb(@javax.annotation.Nullable Integer maxMemoryMb) {
+    this.maxMemoryMb = maxMemoryMb;
+  }
+
+
   public AeStoryboardOptions perGlyphText(@javax.annotation.Nullable Boolean perGlyphText) {
     this.perGlyphText = perGlyphText;
     return this;
@@ -480,6 +783,63 @@ public class AeStoryboardOptions {
 
   public void setPerGlyphText(@javax.annotation.Nullable Boolean perGlyphText) {
     this.perGlyphText = perGlyphText;
+  }
+
+
+  public AeStoryboardOptions segmentBleedMs(@javax.annotation.Nullable Double segmentBleedMs) {
+    this.segmentBleedMs = segmentBleedMs;
+    return this;
+  }
+
+  /**
+   * Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.
+   * @return segmentBleedMs
+   */
+  @javax.annotation.Nullable
+  public Double getSegmentBleedMs() {
+    return segmentBleedMs;
+  }
+
+  public void setSegmentBleedMs(@javax.annotation.Nullable Double segmentBleedMs) {
+    this.segmentBleedMs = segmentBleedMs;
+  }
+
+
+  public AeStoryboardOptions segmentOverlapMs(@javax.annotation.Nullable Double segmentOverlapMs) {
+    this.segmentOverlapMs = segmentOverlapMs;
+    return this;
+  }
+
+  /**
+   * Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.
+   * @return segmentOverlapMs
+   */
+  @javax.annotation.Nullable
+  public Double getSegmentOverlapMs() {
+    return segmentOverlapMs;
+  }
+
+  public void setSegmentOverlapMs(@javax.annotation.Nullable Double segmentOverlapMs) {
+    this.segmentOverlapMs = segmentOverlapMs;
+  }
+
+
+  public AeStoryboardOptions spriteScale(@javax.annotation.Nullable Double spriteScale) {
+    this.spriteScale = spriteScale;
+    return this;
+  }
+
+  /**
+   * Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged.
+   * @return spriteScale
+   */
+  @javax.annotation.Nullable
+  public Double getSpriteScale() {
+    return spriteScale;
+  }
+
+  public void setSpriteScale(@javax.annotation.Nullable Double spriteScale) {
+    this.spriteScale = spriteScale;
   }
 
 
@@ -552,22 +912,36 @@ public class AeStoryboardOptions {
     }
     AeStoryboardOptions aeStoryboardOptions = (AeStoryboardOptions) o;
     return Objects.equals(this.animationFrameRate, aeStoryboardOptions.animationFrameRate) &&
+        Objects.equals(this.animationScale, aeStoryboardOptions.animationScale) &&
         Objects.equals(this.assetPrefix, aeStoryboardOptions.assetPrefix) &&
         Objects.equals(this.assetStripPrefix, aeStoryboardOptions.assetStripPrefix) &&
         Objects.equals(this.autoBakeFrames, aeStoryboardOptions.autoBakeFrames) &&
+        Objects.equals(this.backend, aeStoryboardOptions.backend) &&
         Objects.equals(this.bakeFilter, aeStoryboardOptions.bakeFilter) &&
         Objects.equals(this.bakeTextures, aeStoryboardOptions.bakeTextures) &&
+        Objects.equals(this.cacheDirectories, aeStoryboardOptions.cacheDirectories) &&
         Objects.equals(this.clipToLayer, aeStoryboardOptions.clipToLayer) &&
         Objects.equals(this.composition, aeStoryboardOptions.composition) &&
+        Objects.equals(this.cpuCores, aeStoryboardOptions.cpuCores) &&
         Objects.equals(this.defaultLayer, aeStoryboardOptions.defaultLayer) &&
+        Objects.equals(this.diskCache, aeStoryboardOptions.diskCache) &&
         Objects.equals(this.expandPrecompositions, aeStoryboardOptions.expandPrecompositions) &&
         Objects.equals(this.expressionEnabled, aeStoryboardOptions.expressionEnabled) &&
         Objects.equals(this.expressionErrors, aeStoryboardOptions.expressionErrors) &&
         Objects.equals(this.expressionMaxSteps, aeStoryboardOptions.expressionMaxSteps) &&
         Objects.equals(this.expressionSampleStepMs, aeStoryboardOptions.expressionSampleStepMs) &&
+        Objects.equals(this.gpuAdapter, aeStoryboardOptions.gpuAdapter) &&
+        Objects.equals(this.gpuIndex, aeStoryboardOptions.gpuIndex) &&
         Objects.equals(this.includeInvisible, aeStoryboardOptions.includeInvisible) &&
         Objects.equals(this.maxBakedFrames, aeStoryboardOptions.maxBakedFrames) &&
+        Objects.equals(this.maxCpuCores, aeStoryboardOptions.maxCpuCores) &&
+        Objects.equals(this.maxGpuFrames, aeStoryboardOptions.maxGpuFrames) &&
+        Objects.equals(this.maxGpuVramMb, aeStoryboardOptions.maxGpuVramMb) &&
+        Objects.equals(this.maxMemoryMb, aeStoryboardOptions.maxMemoryMb) &&
         Objects.equals(this.perGlyphText, aeStoryboardOptions.perGlyphText) &&
+        Objects.equals(this.segmentBleedMs, aeStoryboardOptions.segmentBleedMs) &&
+        Objects.equals(this.segmentOverlapMs, aeStoryboardOptions.segmentOverlapMs) &&
+        Objects.equals(this.spriteScale, aeStoryboardOptions.spriteScale) &&
         Objects.equals(this.textureDirectory, aeStoryboardOptions.textureDirectory) &&
         Objects.equals(this.texturePrefix, aeStoryboardOptions.texturePrefix) &&
         Objects.equals(this.textureSupersample, aeStoryboardOptions.textureSupersample);
@@ -579,7 +953,7 @@ public class AeStoryboardOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(animationFrameRate, assetPrefix, assetStripPrefix, autoBakeFrames, bakeFilter, bakeTextures, clipToLayer, composition, defaultLayer, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, includeInvisible, maxBakedFrames, perGlyphText, textureDirectory, texturePrefix, textureSupersample);
+    return Objects.hash(animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, perGlyphText, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -594,22 +968,36 @@ public class AeStoryboardOptions {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeStoryboardOptions {\n");
     sb.append("    animationFrameRate: ").append(toIndentedString(animationFrameRate)).append("\n");
+    sb.append("    animationScale: ").append(toIndentedString(animationScale)).append("\n");
     sb.append("    assetPrefix: ").append(toIndentedString(assetPrefix)).append("\n");
     sb.append("    assetStripPrefix: ").append(toIndentedString(assetStripPrefix)).append("\n");
     sb.append("    autoBakeFrames: ").append(toIndentedString(autoBakeFrames)).append("\n");
+    sb.append("    backend: ").append(toIndentedString(backend)).append("\n");
     sb.append("    bakeFilter: ").append(toIndentedString(bakeFilter)).append("\n");
     sb.append("    bakeTextures: ").append(toIndentedString(bakeTextures)).append("\n");
+    sb.append("    cacheDirectories: ").append(toIndentedString(cacheDirectories)).append("\n");
     sb.append("    clipToLayer: ").append(toIndentedString(clipToLayer)).append("\n");
     sb.append("    composition: ").append(toIndentedString(composition)).append("\n");
+    sb.append("    cpuCores: ").append(toIndentedString(cpuCores)).append("\n");
     sb.append("    defaultLayer: ").append(toIndentedString(defaultLayer)).append("\n");
+    sb.append("    diskCache: ").append(toIndentedString(diskCache)).append("\n");
     sb.append("    expandPrecompositions: ").append(toIndentedString(expandPrecompositions)).append("\n");
     sb.append("    expressionEnabled: ").append(toIndentedString(expressionEnabled)).append("\n");
     sb.append("    expressionErrors: ").append(toIndentedString(expressionErrors)).append("\n");
     sb.append("    expressionMaxSteps: ").append(toIndentedString(expressionMaxSteps)).append("\n");
     sb.append("    expressionSampleStepMs: ").append(toIndentedString(expressionSampleStepMs)).append("\n");
+    sb.append("    gpuAdapter: ").append(toIndentedString(gpuAdapter)).append("\n");
+    sb.append("    gpuIndex: ").append(toIndentedString(gpuIndex)).append("\n");
     sb.append("    includeInvisible: ").append(toIndentedString(includeInvisible)).append("\n");
     sb.append("    maxBakedFrames: ").append(toIndentedString(maxBakedFrames)).append("\n");
+    sb.append("    maxCpuCores: ").append(toIndentedString(maxCpuCores)).append("\n");
+    sb.append("    maxGpuFrames: ").append(toIndentedString(maxGpuFrames)).append("\n");
+    sb.append("    maxGpuVramMb: ").append(toIndentedString(maxGpuVramMb)).append("\n");
+    sb.append("    maxMemoryMb: ").append(toIndentedString(maxMemoryMb)).append("\n");
     sb.append("    perGlyphText: ").append(toIndentedString(perGlyphText)).append("\n");
+    sb.append("    segmentBleedMs: ").append(toIndentedString(segmentBleedMs)).append("\n");
+    sb.append("    segmentOverlapMs: ").append(toIndentedString(segmentOverlapMs)).append("\n");
+    sb.append("    spriteScale: ").append(toIndentedString(spriteScale)).append("\n");
     sb.append("    textureDirectory: ").append(toIndentedString(textureDirectory)).append("\n");
     sb.append("    texturePrefix: ").append(toIndentedString(texturePrefix)).append("\n");
     sb.append("    textureSupersample: ").append(toIndentedString(textureSupersample)).append("\n");
@@ -631,7 +1019,7 @@ public class AeStoryboardOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("animationFrameRate", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "bakeFilter", "bakeTextures", "clipToLayer", "composition", "defaultLayer", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible", "maxBakedFrames", "perGlyphText", "textureDirectory", "texturePrefix", "textureSupersample"));
+    openapiFields = new HashSet<String>(Arrays.asList("animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -664,12 +1052,24 @@ public class AeStoryboardOptions {
       if ((jsonObj.get("assetStripPrefix") != null && !jsonObj.get("assetStripPrefix").isJsonNull()) && !jsonObj.get("assetStripPrefix").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `assetStripPrefix` to be a primitive type in the JSON string but got `%s`", jsonObj.get("assetStripPrefix").toString()));
       }
+      // validate the optional field `backend`
+      if (jsonObj.get("backend") != null && !jsonObj.get("backend").isJsonNull()) {
+        ProcessingBackend.validateJsonElement(jsonObj.get("backend"));
+      }
       // validate the optional field `bakeFilter`
       if (jsonObj.get("bakeFilter") != null && !jsonObj.get("bakeFilter").isJsonNull()) {
         AeBakeFilter.validateJsonElement(jsonObj.get("bakeFilter"));
       }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("cacheDirectories") != null && !jsonObj.get("cacheDirectories").isJsonNull() && !jsonObj.get("cacheDirectories").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cacheDirectories` to be an array in the JSON string but got `%s`", jsonObj.get("cacheDirectories").toString()));
+      }
       if ((jsonObj.get("composition") != null && !jsonObj.get("composition").isJsonNull()) && !jsonObj.get("composition").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `composition` to be a primitive type in the JSON string but got `%s`", jsonObj.get("composition").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("cpuCores") != null && !jsonObj.get("cpuCores").isJsonNull() && !jsonObj.get("cpuCores").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cpuCores` to be an array in the JSON string but got `%s`", jsonObj.get("cpuCores").toString()));
       }
       // validate the optional field `defaultLayer`
       if (jsonObj.get("defaultLayer") != null && !jsonObj.get("defaultLayer").isJsonNull()) {
@@ -678,6 +1078,9 @@ public class AeStoryboardOptions {
       // validate the optional field `expressionErrors`
       if (jsonObj.get("expressionErrors") != null && !jsonObj.get("expressionErrors").isJsonNull()) {
         AeExpressionErrorMode.validateJsonElement(jsonObj.get("expressionErrors"));
+      }
+      if ((jsonObj.get("gpuAdapter") != null && !jsonObj.get("gpuAdapter").isJsonNull()) && !jsonObj.get("gpuAdapter").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gpuAdapter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gpuAdapter").toString()));
       }
       if ((jsonObj.get("textureDirectory") != null && !jsonObj.get("textureDirectory").isJsonNull()) && !jsonObj.get("textureDirectory").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `textureDirectory` to be a primitive type in the JSON string but got `%s`", jsonObj.get("textureDirectory").toString()));

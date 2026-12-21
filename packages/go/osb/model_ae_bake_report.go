@@ -23,12 +23,20 @@ type AeBakeReport struct {
 	Animations []string `json:"animations,omitempty"`
 	// Number of generated automatic animation frame images.
 	BakedFrames *int32 `json:"bakedFrames,omitempty"`
+	// Textures/frames served from the disk or memory cache.
+	CacheHits *int32 `json:"cacheHits,omitempty"`
+	// Textures/frames written to the cache.
+	CacheWrites *int32 `json:"cacheWrites,omitempty"`
 	// Layer markers mapped to loop/trigger groups.
 	Markers []string `json:"markers,omitempty"`
+	// Resolved backend, adapter and resource notes.
+	Notes []string `json:"notes,omitempty"`
 	// Parenting cycles that were broken during flattening.
 	ParentLoops []string `json:"parentLoops,omitempty"`
 	// Precomposition cycles that were skipped.
 	PrecompositionLoops []string `json:"precompositionLoops,omitempty"`
+	// Features skipped by the active backend or options (e.g. GPU-only effects in CPU mode).
+	Skipped []string `json:"skipped,omitempty"`
 	// Generated texture storyboard paths (unique).
 	Textures []string `json:"textures,omitempty"`
 	// Time remaps that were resampled.
@@ -45,6 +53,10 @@ func NewAeBakeReport() *AeBakeReport {
 	this := AeBakeReport{}
 	var bakedFrames int32 = 0
 	this.BakedFrames = &bakedFrames
+	var cacheHits int32 = 0
+	this.CacheHits = &cacheHits
+	var cacheWrites int32 = 0
+	this.CacheWrites = &cacheWrites
 	return &this
 }
 
@@ -55,6 +67,10 @@ func NewAeBakeReportWithDefaults() *AeBakeReport {
 	this := AeBakeReport{}
 	var bakedFrames int32 = 0
 	this.BakedFrames = &bakedFrames
+	var cacheHits int32 = 0
+	this.CacheHits = &cacheHits
+	var cacheWrites int32 = 0
+	this.CacheWrites = &cacheWrites
 	return &this
 }
 
@@ -122,6 +138,70 @@ func (o *AeBakeReport) SetBakedFrames(v int32) {
 	o.BakedFrames = &v
 }
 
+// GetCacheHits returns the CacheHits field value if set, zero value otherwise.
+func (o *AeBakeReport) GetCacheHits() int32 {
+	if o == nil || IsNil(o.CacheHits) {
+		var ret int32
+		return ret
+	}
+	return *o.CacheHits
+}
+
+// GetCacheHitsOk returns a tuple with the CacheHits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeBakeReport) GetCacheHitsOk() (*int32, bool) {
+	if o == nil || IsNil(o.CacheHits) {
+		return nil, false
+	}
+	return o.CacheHits, true
+}
+
+// HasCacheHits returns a boolean if a field has been set.
+func (o *AeBakeReport) HasCacheHits() bool {
+	if o != nil && !IsNil(o.CacheHits) {
+		return true
+	}
+
+	return false
+}
+
+// SetCacheHits gets a reference to the given int32 and assigns it to the CacheHits field.
+func (o *AeBakeReport) SetCacheHits(v int32) {
+	o.CacheHits = &v
+}
+
+// GetCacheWrites returns the CacheWrites field value if set, zero value otherwise.
+func (o *AeBakeReport) GetCacheWrites() int32 {
+	if o == nil || IsNil(o.CacheWrites) {
+		var ret int32
+		return ret
+	}
+	return *o.CacheWrites
+}
+
+// GetCacheWritesOk returns a tuple with the CacheWrites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeBakeReport) GetCacheWritesOk() (*int32, bool) {
+	if o == nil || IsNil(o.CacheWrites) {
+		return nil, false
+	}
+	return o.CacheWrites, true
+}
+
+// HasCacheWrites returns a boolean if a field has been set.
+func (o *AeBakeReport) HasCacheWrites() bool {
+	if o != nil && !IsNil(o.CacheWrites) {
+		return true
+	}
+
+	return false
+}
+
+// SetCacheWrites gets a reference to the given int32 and assigns it to the CacheWrites field.
+func (o *AeBakeReport) SetCacheWrites(v int32) {
+	o.CacheWrites = &v
+}
+
 // GetMarkers returns the Markers field value if set, zero value otherwise.
 func (o *AeBakeReport) GetMarkers() []string {
 	if o == nil || IsNil(o.Markers) {
@@ -152,6 +232,38 @@ func (o *AeBakeReport) HasMarkers() bool {
 // SetMarkers gets a reference to the given []string and assigns it to the Markers field.
 func (o *AeBakeReport) SetMarkers(v []string) {
 	o.Markers = v
+}
+
+// GetNotes returns the Notes field value if set, zero value otherwise.
+func (o *AeBakeReport) GetNotes() []string {
+	if o == nil || IsNil(o.Notes) {
+		var ret []string
+		return ret
+	}
+	return o.Notes
+}
+
+// GetNotesOk returns a tuple with the Notes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeBakeReport) GetNotesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Notes) {
+		return nil, false
+	}
+	return o.Notes, true
+}
+
+// HasNotes returns a boolean if a field has been set.
+func (o *AeBakeReport) HasNotes() bool {
+	if o != nil && !IsNil(o.Notes) {
+		return true
+	}
+
+	return false
+}
+
+// SetNotes gets a reference to the given []string and assigns it to the Notes field.
+func (o *AeBakeReport) SetNotes(v []string) {
+	o.Notes = v
 }
 
 // GetParentLoops returns the ParentLoops field value if set, zero value otherwise.
@@ -216,6 +328,38 @@ func (o *AeBakeReport) HasPrecompositionLoops() bool {
 // SetPrecompositionLoops gets a reference to the given []string and assigns it to the PrecompositionLoops field.
 func (o *AeBakeReport) SetPrecompositionLoops(v []string) {
 	o.PrecompositionLoops = v
+}
+
+// GetSkipped returns the Skipped field value if set, zero value otherwise.
+func (o *AeBakeReport) GetSkipped() []string {
+	if o == nil || IsNil(o.Skipped) {
+		var ret []string
+		return ret
+	}
+	return o.Skipped
+}
+
+// GetSkippedOk returns a tuple with the Skipped field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeBakeReport) GetSkippedOk() ([]string, bool) {
+	if o == nil || IsNil(o.Skipped) {
+		return nil, false
+	}
+	return o.Skipped, true
+}
+
+// HasSkipped returns a boolean if a field has been set.
+func (o *AeBakeReport) HasSkipped() bool {
+	if o != nil && !IsNil(o.Skipped) {
+		return true
+	}
+
+	return false
+}
+
+// SetSkipped gets a reference to the given []string and assigns it to the Skipped field.
+func (o *AeBakeReport) SetSkipped(v []string) {
+	o.Skipped = v
 }
 
 // GetTextures returns the Textures field value if set, zero value otherwise.
@@ -330,14 +474,26 @@ func (o AeBakeReport) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BakedFrames) {
 		toSerialize["bakedFrames"] = o.BakedFrames
 	}
+	if !IsNil(o.CacheHits) {
+		toSerialize["cacheHits"] = o.CacheHits
+	}
+	if !IsNil(o.CacheWrites) {
+		toSerialize["cacheWrites"] = o.CacheWrites
+	}
 	if !IsNil(o.Markers) {
 		toSerialize["markers"] = o.Markers
+	}
+	if !IsNil(o.Notes) {
+		toSerialize["notes"] = o.Notes
 	}
 	if !IsNil(o.ParentLoops) {
 		toSerialize["parentLoops"] = o.ParentLoops
 	}
 	if !IsNil(o.PrecompositionLoops) {
 		toSerialize["precompositionLoops"] = o.PrecompositionLoops
+	}
+	if !IsNil(o.Skipped) {
+		toSerialize["skipped"] = o.Skipped
 	}
 	if !IsNil(o.Textures) {
 		toSerialize["textures"] = o.Textures

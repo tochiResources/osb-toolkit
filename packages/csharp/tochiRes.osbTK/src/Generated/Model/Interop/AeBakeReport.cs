@@ -39,19 +39,27 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="animations">Automatically baked animation base storyboard paths (unique)..</param>
         /// <param name="bakedFrames">Number of generated automatic animation frame images. (default to 0).</param>
+        /// <param name="cacheHits">Textures/frames served from the disk or memory cache. (default to 0).</param>
+        /// <param name="cacheWrites">Textures/frames written to the cache. (default to 0).</param>
         /// <param name="markers">Layer markers mapped to loop/trigger groups..</param>
+        /// <param name="notes">Resolved backend, adapter and resource notes..</param>
         /// <param name="parentLoops">Parenting cycles that were broken during flattening..</param>
         /// <param name="precompositionLoops">Precomposition cycles that were skipped..</param>
+        /// <param name="skipped">Features skipped by the active backend or options (e.g. GPU-only effects in CPU mode)..</param>
         /// <param name="textures">Generated texture storyboard paths (unique)..</param>
         /// <param name="timeRemaps">Time remaps that were resampled..</param>
         /// <param name="unsupported">Unsupported features or renderer errors (reported, not fatal)..</param>
-        public AeBakeReport(List<string> animations = default, int bakedFrames = 0, List<string> markers = default, List<string> parentLoops = default, List<string> precompositionLoops = default, List<string> textures = default, List<string> timeRemaps = default, List<string> unsupported = default)
+        public AeBakeReport(List<string> animations = default, int bakedFrames = 0, int cacheHits = 0, int cacheWrites = 0, List<string> markers = default, List<string> notes = default, List<string> parentLoops = default, List<string> precompositionLoops = default, List<string> skipped = default, List<string> textures = default, List<string> timeRemaps = default, List<string> unsupported = default)
         {
             this.Animations = animations;
             this.BakedFrames = bakedFrames;
+            this.CacheHits = cacheHits;
+            this.CacheWrites = cacheWrites;
             this.Markers = markers;
+            this.Notes = notes;
             this.ParentLoops = parentLoops;
             this.PrecompositionLoops = precompositionLoops;
+            this.Skipped = skipped;
             this.Textures = textures;
             this.TimeRemaps = timeRemaps;
             this.Unsupported = unsupported;
@@ -72,11 +80,32 @@ namespace tochiRes.osbTK.Model
         public int BakedFrames { get; set; }
 
         /// <summary>
+        /// Textures/frames served from the disk or memory cache.
+        /// </summary>
+        /// <value>Textures/frames served from the disk or memory cache.</value>
+        [DataMember(Name = "cacheHits", EmitDefaultValue = false)]
+        public int CacheHits { get; set; }
+
+        /// <summary>
+        /// Textures/frames written to the cache.
+        /// </summary>
+        /// <value>Textures/frames written to the cache.</value>
+        [DataMember(Name = "cacheWrites", EmitDefaultValue = false)]
+        public int CacheWrites { get; set; }
+
+        /// <summary>
         /// Layer markers mapped to loop/trigger groups.
         /// </summary>
         /// <value>Layer markers mapped to loop/trigger groups.</value>
         [DataMember(Name = "markers", EmitDefaultValue = false)]
         public List<string> Markers { get; set; }
+
+        /// <summary>
+        /// Resolved backend, adapter and resource notes.
+        /// </summary>
+        /// <value>Resolved backend, adapter and resource notes.</value>
+        [DataMember(Name = "notes", EmitDefaultValue = false)]
+        public List<string> Notes { get; set; }
 
         /// <summary>
         /// Parenting cycles that were broken during flattening.
@@ -91,6 +120,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Precomposition cycles that were skipped.</value>
         [DataMember(Name = "precompositionLoops", EmitDefaultValue = false)]
         public List<string> PrecompositionLoops { get; set; }
+
+        /// <summary>
+        /// Features skipped by the active backend or options (e.g. GPU-only effects in CPU mode).
+        /// </summary>
+        /// <value>Features skipped by the active backend or options (e.g. GPU-only effects in CPU mode).</value>
+        [DataMember(Name = "skipped", EmitDefaultValue = false)]
+        public List<string> Skipped { get; set; }
 
         /// <summary>
         /// Generated texture storyboard paths (unique).
@@ -123,9 +159,13 @@ namespace tochiRes.osbTK.Model
             sb.Append("class AeBakeReport {\n");
             sb.Append("  Animations: ").Append(Animations).Append("\n");
             sb.Append("  BakedFrames: ").Append(BakedFrames).Append("\n");
+            sb.Append("  CacheHits: ").Append(CacheHits).Append("\n");
+            sb.Append("  CacheWrites: ").Append(CacheWrites).Append("\n");
             sb.Append("  Markers: ").Append(Markers).Append("\n");
+            sb.Append("  Notes: ").Append(Notes).Append("\n");
             sb.Append("  ParentLoops: ").Append(ParentLoops).Append("\n");
             sb.Append("  PrecompositionLoops: ").Append(PrecompositionLoops).Append("\n");
+            sb.Append("  Skipped: ").Append(Skipped).Append("\n");
             sb.Append("  Textures: ").Append(Textures).Append("\n");
             sb.Append("  TimeRemaps: ").Append(TimeRemaps).Append("\n");
             sb.Append("  Unsupported: ").Append(Unsupported).Append("\n");
@@ -153,6 +193,18 @@ namespace tochiRes.osbTK.Model
             if (this.BakedFrames < (int)0)
             {
                 yield return new ValidationResult("Invalid value for BakedFrames, must be a value greater than or equal to 0.", new [] { "BakedFrames" });
+            }
+
+            // CacheHits (int) minimum
+            if (this.CacheHits < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for CacheHits, must be a value greater than or equal to 0.", new [] { "CacheHits" });
+            }
+
+            // CacheWrites (int) minimum
+            if (this.CacheWrites < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for CacheWrites, must be a value greater than or equal to 0.", new [] { "CacheWrites" });
             }
 
             yield break;

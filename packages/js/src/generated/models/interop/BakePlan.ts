@@ -39,6 +39,15 @@ export interface BakePlan {
      * Every considered layer, in composition then layer order.
      */
     layers: Array<BakePlanLayer>;
+    /**
+     * Layers/effects skipped by the active backend (e.g. GPU-only effects in
+     * CPU mode).
+     */
+    skipped: Array<string>;
+    /**
+     * How many layers were skipped for backend/resource reasons.
+     */
+    skippedCount: number;
 }
 
 /**
@@ -48,6 +57,8 @@ export function instanceOfBakePlan(value: object): value is BakePlan {
     if (!('bakeCount' in value) || value['bakeCount'] === undefined) return false;
     if (!('frameCount' in value) || value['frameCount'] === undefined) return false;
     if (!('layers' in value) || value['layers'] === undefined) return false;
+    if (!('skipped' in value) || value['skipped'] === undefined) return false;
+    if (!('skippedCount' in value) || value['skippedCount'] === undefined) return false;
     return true;
 }
 
@@ -70,6 +81,8 @@ export function BakePlanFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'bakeCount': json['bakeCount'],
         'frameCount': json['frameCount'],
         'layers': ((json['layers'] as Array<any>).map(BakePlanLayerFromJSON)),
+        'skipped': json['skipped'],
+        'skippedCount': json['skippedCount'],
     };
 }
 
@@ -93,6 +106,8 @@ export function BakePlanToJSONTyped(value?: BakePlan | null, ignoreDiscriminator
         'bakeCount': value['bakeCount'],
         'frameCount': value['frameCount'],
         'layers': ((value['layers'] as Array<any>).map(BakePlanLayerToJSON)),
+        'skipped': value['skipped'],
+        'skippedCount': value['skippedCount'],
     };
 }
 

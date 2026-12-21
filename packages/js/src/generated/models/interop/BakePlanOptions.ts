@@ -20,6 +20,13 @@ import {
     BakeFormatToJSON,
     BakeFormatToJSONTyped,
 } from './BakeFormat';
+import type { ProcessingSettings } from './ProcessingSettings';
+import {
+    ProcessingSettingsFromJSON,
+    ProcessingSettingsFromJSONTyped,
+    ProcessingSettingsToJSON,
+    ProcessingSettingsToJSONTyped,
+} from './ProcessingSettings';
 
 /**
  * Options for [`plan_bakes`].
@@ -51,6 +58,10 @@ export interface BakePlanOptions {
      * Include hidden layers.
      */
     includeInvisible?: boolean;
+    /**
+     * Processing backend, resource and cache settings.
+     */
+    processing?: ProcessingSettings;
     /**
      * The storyboard folder the frames are referenced from (`sb`).
      */
@@ -88,6 +99,7 @@ export function BakePlanOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
         'format': json['format'] == null ? undefined : BakeFormatFromJSON(json['format']),
         'frameRate': json['frameRate'] === undefined ? undefined : json['frameRate'] === null ? null : json['frameRate'],
         'includeInvisible': json['includeInvisible'] == null ? undefined : json['includeInvisible'],
+        'processing': json['processing'] == null ? undefined : ProcessingSettingsFromJSON(json['processing']),
         'sbPrefix': json['sbPrefix'] === undefined ? undefined : json['sbPrefix'] === null ? null : json['sbPrefix'],
     };
 }
@@ -115,6 +127,7 @@ export function BakePlanOptionsToJSONTyped(value?: BakePlanOptions | null, ignor
         'format': BakeFormatToJSON(value['format']),
         'frameRate': value['frameRate'],
         'includeInvisible': value['includeInvisible'],
+        'processing': ProcessingSettingsToJSON(value['processing']),
         'sbPrefix': value['sbPrefix'],
     };
 }

@@ -2198,22 +2198,46 @@ type GenerateFilterCreateOptions struct {
 
 // `Generator.createGenerateOptions`: build generate options.
 type GenerateOptionsCreateOptions struct {
+	// Render resolution multiplier for generated animation frames.
+	AnimationScale *float64
+	// Processing backend preference (`auto`/`cpu`/`gpu`).
+	Backend *osb.ProcessingBackend
+	// Cache folder paths.
+	CacheDirectories []string
+	// Explicit logical CPU core indices.
+	CpuCores []int32
+	// Store generated artifacts in a disk cache.
+	DiskCache *bool
 	// Converts selected easings into sampled linear commands (disabled by default).
 	EasingBake *osb.EasingBake
 	// Easing intensities, from `Generator.createEasingIntensity`.
 	EasingIntensities []osb.EasingIntensity
 	// What to drop, from `Generator.createGenerateFilter`.
 	Exclude *osb.GenerateFilter
+	// Preferred GPU adapter name substring.
+	GpuAdapter *string
+	// Explicit GPU adapter index.
+	GpuIndex *int32
 	// What to keep, from `Generator.createGenerateFilter`.
 	Include *osb.GenerateFilter
 	// Loop groups, from `Generator.createCommandLoop`.
 	Loops []osb.CommandLoop
+	// Maximum CPU worker threads.
+	MaxCpuCores *int32
+	// Maximum GPU frames allowed in flight.
+	MaxGpuFrames *int32
+	// Maximum GPU VRAM budget in MiB.
+	MaxGpuVramMb *int32
+	// Maximum CPU memory budget in MiB.
+	MaxMemoryMb *int32
 	// Generate concurrently with multiple threads (default `true`).
 	Multithreaded *bool
 	// Time offsets, from `Generator.createCommandOffset`.
 	Offsets []osb.CommandOffset
 	// The command sampling, from `Generator.createSampling`.
 	Sampling *osb.CommandSampling
+	// Render resolution multiplier for generated sprites.
+	SpriteScale *float64
 	// The sample step in milliseconds for baked objects.
 	TimeStep *float64
 }

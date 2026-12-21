@@ -14,6 +14,26 @@ use serde::{Deserialize, Serialize};
 /// GenerateOptions : Options for `Generator.generate` and `Generator.generateScene`.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GenerateOptions {
+    /// Render resolution multiplier for generated animation frames.
+    #[serde(
+        rename = "animationScale",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub animation_scale: Option<Option<f64>>,
+    /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
+    #[serde(rename = "backend", skip_serializing_if = "Option::is_none")]
+    pub backend: Option<models::ProcessingBackend>,
+    /// Cache folder paths (created when missing; writes go to the first).
+    #[serde(rename = "cacheDirectories", skip_serializing_if = "Option::is_none")]
+    pub cache_directories: Option<Vec<String>>,
+    /// Explicit logical CPU core indices to use.
+    #[serde(rename = "cpuCores", skip_serializing_if = "Option::is_none")]
+    pub cpu_cores: Option<Vec<i32>>,
+    /// Store generated artifacts in a disk cache instead of only memory.
+    #[serde(rename = "diskCache", skip_serializing_if = "Option::is_none")]
+    pub disk_cache: Option<bool>,
     /// Converts selected easings into sampled linear commands (disabled by default).
     #[serde(
         rename = "easingBake",
@@ -33,6 +53,22 @@ pub struct GenerateOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub exclude: Option<Option<Box<models::GenerateFilter>>>,
+    /// Preferred GPU adapter name substring.
+    #[serde(
+        rename = "gpuAdapter",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gpu_adapter: Option<Option<String>>,
+    /// Explicit GPU adapter index.
+    #[serde(
+        rename = "gpuIndex",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gpu_index: Option<Option<i32>>,
     /// What to keep (everything when absent).
     #[serde(
         rename = "include",
@@ -44,6 +80,38 @@ pub struct GenerateOptions {
     /// Loop groups wrapping the generated commands.
     #[serde(rename = "loops", skip_serializing_if = "Option::is_none")]
     pub loops: Option<Vec<models::CommandLoop>>,
+    /// Maximum CPU worker threads.
+    #[serde(
+        rename = "maxCpuCores",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_cpu_cores: Option<Option<i32>>,
+    /// Maximum GPU frames allowed in flight.
+    #[serde(
+        rename = "maxGpuFrames",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_gpu_frames: Option<Option<i32>>,
+    /// Maximum GPU VRAM budget in MiB.
+    #[serde(
+        rename = "maxGpuVramMb",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_gpu_vram_mb: Option<Option<i32>>,
+    /// Maximum CPU memory budget in MiB.
+    #[serde(
+        rename = "maxMemoryMb",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_memory_mb: Option<Option<i32>>,
     /// Generate concurrently with multiple threads (default `true`).
     #[serde(rename = "multithreaded", skip_serializing_if = "Option::is_none")]
     pub multithreaded: Option<bool>,
@@ -58,6 +126,14 @@ pub struct GenerateOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub sampling: Option<Option<Box<models::CommandSampling>>>,
+    /// Render resolution multiplier for generated sprite textures.
+    #[serde(
+        rename = "spriteScale",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sprite_scale: Option<Option<f64>>,
     /// The sample step in milliseconds for baked objects (default `16`).
     #[serde(
         rename = "timeStep",
@@ -72,14 +148,26 @@ impl GenerateOptions {
     /// Options for `Generator.generate` and `Generator.generateScene`.
     pub fn new() -> GenerateOptions {
         GenerateOptions {
+            animation_scale: None,
+            backend: None,
+            cache_directories: None,
+            cpu_cores: None,
+            disk_cache: None,
             easing_bake: None,
             easing_intensities: None,
             exclude: None,
+            gpu_adapter: None,
+            gpu_index: None,
             include: None,
             loops: None,
+            max_cpu_cores: None,
+            max_gpu_frames: None,
+            max_gpu_vram_mb: None,
+            max_memory_mb: None,
             multithreaded: None,
             offsets: None,
             sampling: None,
+            sprite_scale: None,
             time_step: None,
         }
     }

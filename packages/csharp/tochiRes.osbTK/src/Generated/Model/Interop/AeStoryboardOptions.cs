@@ -36,6 +36,13 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
+        /// Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;; &#x60;auto&#x60; by default).
+        /// </summary>
+        /// <value>Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;; &#x60;auto&#x60; by default).</value>
+        [DataMember(Name = "backend", EmitDefaultValue = false)]
+        public ProcessingBackend? Backend { get; set; }
+
+        /// <summary>
         /// The osu! layer for layers without an assigned one (&#x60;Background&#x60;).
         /// </summary>
         /// <value>The osu! layer for layers without an assigned one (&#x60;Background&#x60;).</value>
@@ -52,46 +59,74 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="AeStoryboardOptions" /> class.
         /// </summary>
         /// <param name="animationFrameRate">Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps)..</param>
+        /// <param name="animationScale">Render resolution multiplier for animation frame sequences (default: &#x60;spriteScale&#x60;, then 1.0). Scale commands are compensated as well..</param>
         /// <param name="assetPrefix">Prepended to each asset path (e.g. &#x60;sb/&#x60;). (default to &quot;&quot;).</param>
         /// <param name="assetStripPrefix">Removed from the start of each asset path when present (e.g. &#x60;assets/&#x60;). (default to &quot;&quot;).</param>
         /// <param name="autoBakeFrames">Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied). (default to true).</param>
+        /// <param name="backend">Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;; &#x60;auto&#x60; by default)..</param>
         /// <param name="bakeFilter">Fine-grained composition/layer/type/effect/channel/dimension selection..</param>
         /// <param name="bakeTextures">Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true). (default to true).</param>
+        /// <param name="cacheDirectories">Cache folder paths (all created when missing; writes go to the first)..</param>
         /// <param name="clipToLayer">Clip each sprite&#39;s commands to its layer&#39;s in/out points. (default to false).</param>
         /// <param name="composition">Bake only the composition with this name (every composition when unset)..</param>
+        /// <param name="cpuCores">Explicit logical CPU core indices to use..</param>
         /// <param name="defaultLayer">The osu! layer for layers without an assigned one (&#x60;Background&#x60;)..</param>
+        /// <param name="diskCache">Store generated textures and frames on disk instead of only in memory. (default to false).</param>
         /// <param name="expandPrecompositions">Expand precomposition layers into their child layers (default true). (default to true).</param>
         /// <param name="expressionEnabled">Evaluate enabled property expressions into sampled channels (default true). (default to true).</param>
         /// <param name="expressionErrors">Expression error policy (&#x60;fallback&#x60; by default)..</param>
         /// <param name="expressionMaxSteps">Maximum expression samples per channel (default 10000)..</param>
         /// <param name="expressionSampleStepMs">Expression sampling step in milliseconds (default 1000 / 60)..</param>
+        /// <param name="gpuAdapter">Preferred GPU adapter name substring..</param>
+        /// <param name="gpuIndex">Explicit GPU adapter index..</param>
         /// <param name="includeInvisible">Include layers that are not visible. (default to false).</param>
         /// <param name="maxBakedFrames">Maximum number of frames generated for one layer (default 600)..</param>
+        /// <param name="maxCpuCores">Maximum CPU worker threads..</param>
+        /// <param name="maxGpuFrames">Maximum GPU frames allowed in flight..</param>
+        /// <param name="maxGpuVramMb">Maximum GPU VRAM budget in MiB..</param>
+        /// <param name="maxMemoryMb">Maximum CPU memory budget in MiB..</param>
         /// <param name="perGlyphText">Bake text layers as per-glyph sprites with M/S/R/F/C commands. (default to false).</param>
+        /// <param name="segmentBleedMs">Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments. (default to 0D).</param>
+        /// <param name="segmentOverlapMs">Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment. (default to 0D).</param>
+        /// <param name="spriteScale">Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged..</param>
         /// <param name="textureDirectory">Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files..</param>
         /// <param name="texturePrefix">Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;)..</param>
         /// <param name="textureSupersample">Supersampling factor used for generated shape/solid textures. (default to 1).</param>
-        public AeStoryboardOptions(double? animationFrameRate = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool clipToLayer = false, string composition = default, OsbLayer? defaultLayer = default, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, bool includeInvisible = false, int? maxBakedFrames = default, bool perGlyphText = false, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
+        public AeStoryboardOptions(double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool perGlyphText = false, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
         {
             this.AnimationFrameRate = animationFrameRate;
+            this.AnimationScale = animationScale;
             // use default value if no "assetPrefix" provided
             this.AssetPrefix = assetPrefix ?? @"";
             // use default value if no "assetStripPrefix" provided
             this.AssetStripPrefix = assetStripPrefix ?? @"";
             this.AutoBakeFrames = autoBakeFrames;
+            this.Backend = backend;
             this.BakeFilter = bakeFilter;
             this.BakeTextures = bakeTextures;
+            this.CacheDirectories = cacheDirectories;
             this.ClipToLayer = clipToLayer;
             this.Composition = composition;
+            this.CpuCores = cpuCores;
             this.DefaultLayer = defaultLayer;
+            this.DiskCache = diskCache;
             this.ExpandPrecompositions = expandPrecompositions;
             this.ExpressionEnabled = expressionEnabled;
             this.ExpressionErrors = expressionErrors;
             this.ExpressionMaxSteps = expressionMaxSteps;
             this.ExpressionSampleStepMs = expressionSampleStepMs;
+            this.GpuAdapter = gpuAdapter;
+            this.GpuIndex = gpuIndex;
             this.IncludeInvisible = includeInvisible;
             this.MaxBakedFrames = maxBakedFrames;
+            this.MaxCpuCores = maxCpuCores;
+            this.MaxGpuFrames = maxGpuFrames;
+            this.MaxGpuVramMb = maxGpuVramMb;
+            this.MaxMemoryMb = maxMemoryMb;
             this.PerGlyphText = perGlyphText;
+            this.SegmentBleedMs = segmentBleedMs;
+            this.SegmentOverlapMs = segmentOverlapMs;
+            this.SpriteScale = spriteScale;
             this.TextureDirectory = textureDirectory;
             this.TexturePrefix = texturePrefix;
             this.TextureSupersample = textureSupersample;
@@ -103,6 +138,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).</value>
         [DataMember(Name = "animationFrameRate", EmitDefaultValue = true)]
         public double? AnimationFrameRate { get; set; }
+
+        /// <summary>
+        /// Render resolution multiplier for animation frame sequences (default: &#x60;spriteScale&#x60;, then 1.0). Scale commands are compensated as well.
+        /// </summary>
+        /// <value>Render resolution multiplier for animation frame sequences (default: &#x60;spriteScale&#x60;, then 1.0). Scale commands are compensated as well.</value>
+        [DataMember(Name = "animationScale", EmitDefaultValue = true)]
+        public double? AnimationScale { get; set; }
 
         /// <summary>
         /// Prepended to each asset path (e.g. &#x60;sb/&#x60;).
@@ -140,6 +182,13 @@ namespace tochiRes.osbTK.Model
         public bool BakeTextures { get; set; }
 
         /// <summary>
+        /// Cache folder paths (all created when missing; writes go to the first).
+        /// </summary>
+        /// <value>Cache folder paths (all created when missing; writes go to the first).</value>
+        [DataMember(Name = "cacheDirectories", EmitDefaultValue = false)]
+        public List<string> CacheDirectories { get; set; }
+
+        /// <summary>
         /// Clip each sprite&#39;s commands to its layer&#39;s in/out points.
         /// </summary>
         /// <value>Clip each sprite&#39;s commands to its layer&#39;s in/out points.</value>
@@ -152,6 +201,20 @@ namespace tochiRes.osbTK.Model
         /// <value>Bake only the composition with this name (every composition when unset).</value>
         [DataMember(Name = "composition", EmitDefaultValue = true)]
         public string Composition { get; set; }
+
+        /// <summary>
+        /// Explicit logical CPU core indices to use.
+        /// </summary>
+        /// <value>Explicit logical CPU core indices to use.</value>
+        [DataMember(Name = "cpuCores", EmitDefaultValue = false)]
+        public List<int> CpuCores { get; set; }
+
+        /// <summary>
+        /// Store generated textures and frames on disk instead of only in memory.
+        /// </summary>
+        /// <value>Store generated textures and frames on disk instead of only in memory.</value>
+        [DataMember(Name = "diskCache", EmitDefaultValue = true)]
+        public bool DiskCache { get; set; }
 
         /// <summary>
         /// Expand precomposition layers into their child layers (default true).
@@ -182,6 +245,20 @@ namespace tochiRes.osbTK.Model
         public double? ExpressionSampleStepMs { get; set; }
 
         /// <summary>
+        /// Preferred GPU adapter name substring.
+        /// </summary>
+        /// <value>Preferred GPU adapter name substring.</value>
+        [DataMember(Name = "gpuAdapter", EmitDefaultValue = true)]
+        public string GpuAdapter { get; set; }
+
+        /// <summary>
+        /// Explicit GPU adapter index.
+        /// </summary>
+        /// <value>Explicit GPU adapter index.</value>
+        [DataMember(Name = "gpuIndex", EmitDefaultValue = true)]
+        public int? GpuIndex { get; set; }
+
+        /// <summary>
         /// Include layers that are not visible.
         /// </summary>
         /// <value>Include layers that are not visible.</value>
@@ -196,11 +273,60 @@ namespace tochiRes.osbTK.Model
         public int? MaxBakedFrames { get; set; }
 
         /// <summary>
+        /// Maximum CPU worker threads.
+        /// </summary>
+        /// <value>Maximum CPU worker threads.</value>
+        [DataMember(Name = "maxCpuCores", EmitDefaultValue = true)]
+        public int? MaxCpuCores { get; set; }
+
+        /// <summary>
+        /// Maximum GPU frames allowed in flight.
+        /// </summary>
+        /// <value>Maximum GPU frames allowed in flight.</value>
+        [DataMember(Name = "maxGpuFrames", EmitDefaultValue = true)]
+        public int? MaxGpuFrames { get; set; }
+
+        /// <summary>
+        /// Maximum GPU VRAM budget in MiB.
+        /// </summary>
+        /// <value>Maximum GPU VRAM budget in MiB.</value>
+        [DataMember(Name = "maxGpuVramMb", EmitDefaultValue = true)]
+        public int? MaxGpuVramMb { get; set; }
+
+        /// <summary>
+        /// Maximum CPU memory budget in MiB.
+        /// </summary>
+        /// <value>Maximum CPU memory budget in MiB.</value>
+        [DataMember(Name = "maxMemoryMb", EmitDefaultValue = true)]
+        public int? MaxMemoryMb { get; set; }
+
+        /// <summary>
         /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
         /// </summary>
         /// <value>Bake text layers as per-glyph sprites with M/S/R/F/C commands.</value>
         [DataMember(Name = "perGlyphText", EmitDefaultValue = true)]
         public bool PerGlyphText { get; set; }
+
+        /// <summary>
+        /// Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.
+        /// </summary>
+        /// <value>Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.</value>
+        [DataMember(Name = "segmentBleedMs", EmitDefaultValue = false)]
+        public double SegmentBleedMs { get; set; }
+
+        /// <summary>
+        /// Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.
+        /// </summary>
+        /// <value>Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.</value>
+        [DataMember(Name = "segmentOverlapMs", EmitDefaultValue = false)]
+        public double SegmentOverlapMs { get; set; }
+
+        /// <summary>
+        /// Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged.
+        /// </summary>
+        /// <value>Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged.</value>
+        [DataMember(Name = "spriteScale", EmitDefaultValue = true)]
+        public double? SpriteScale { get; set; }
 
         /// <summary>
         /// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
@@ -232,22 +358,36 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeStoryboardOptions {\n");
             sb.Append("  AnimationFrameRate: ").Append(AnimationFrameRate).Append("\n");
+            sb.Append("  AnimationScale: ").Append(AnimationScale).Append("\n");
             sb.Append("  AssetPrefix: ").Append(AssetPrefix).Append("\n");
             sb.Append("  AssetStripPrefix: ").Append(AssetStripPrefix).Append("\n");
             sb.Append("  AutoBakeFrames: ").Append(AutoBakeFrames).Append("\n");
+            sb.Append("  Backend: ").Append(Backend).Append("\n");
             sb.Append("  BakeFilter: ").Append(BakeFilter).Append("\n");
             sb.Append("  BakeTextures: ").Append(BakeTextures).Append("\n");
+            sb.Append("  CacheDirectories: ").Append(CacheDirectories).Append("\n");
             sb.Append("  ClipToLayer: ").Append(ClipToLayer).Append("\n");
             sb.Append("  Composition: ").Append(Composition).Append("\n");
+            sb.Append("  CpuCores: ").Append(CpuCores).Append("\n");
             sb.Append("  DefaultLayer: ").Append(DefaultLayer).Append("\n");
+            sb.Append("  DiskCache: ").Append(DiskCache).Append("\n");
             sb.Append("  ExpandPrecompositions: ").Append(ExpandPrecompositions).Append("\n");
             sb.Append("  ExpressionEnabled: ").Append(ExpressionEnabled).Append("\n");
             sb.Append("  ExpressionErrors: ").Append(ExpressionErrors).Append("\n");
             sb.Append("  ExpressionMaxSteps: ").Append(ExpressionMaxSteps).Append("\n");
             sb.Append("  ExpressionSampleStepMs: ").Append(ExpressionSampleStepMs).Append("\n");
+            sb.Append("  GpuAdapter: ").Append(GpuAdapter).Append("\n");
+            sb.Append("  GpuIndex: ").Append(GpuIndex).Append("\n");
             sb.Append("  IncludeInvisible: ").Append(IncludeInvisible).Append("\n");
             sb.Append("  MaxBakedFrames: ").Append(MaxBakedFrames).Append("\n");
+            sb.Append("  MaxCpuCores: ").Append(MaxCpuCores).Append("\n");
+            sb.Append("  MaxGpuFrames: ").Append(MaxGpuFrames).Append("\n");
+            sb.Append("  MaxGpuVramMb: ").Append(MaxGpuVramMb).Append("\n");
+            sb.Append("  MaxMemoryMb: ").Append(MaxMemoryMb).Append("\n");
             sb.Append("  PerGlyphText: ").Append(PerGlyphText).Append("\n");
+            sb.Append("  SegmentBleedMs: ").Append(SegmentBleedMs).Append("\n");
+            sb.Append("  SegmentOverlapMs: ").Append(SegmentOverlapMs).Append("\n");
+            sb.Append("  SpriteScale: ").Append(SpriteScale).Append("\n");
             sb.Append("  TextureDirectory: ").Append(TextureDirectory).Append("\n");
             sb.Append("  TexturePrefix: ").Append(TexturePrefix).Append("\n");
             sb.Append("  TextureSupersample: ").Append(TextureSupersample).Append("\n");
@@ -277,10 +417,40 @@ namespace tochiRes.osbTK.Model
                 yield return new ValidationResult("Invalid value for ExpressionMaxSteps, must be a value greater than or equal to 0.", new [] { "ExpressionMaxSteps" });
             }
 
+            // GpuIndex (int?) minimum
+            if (this.GpuIndex < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for GpuIndex, must be a value greater than or equal to 0.", new [] { "GpuIndex" });
+            }
+
             // MaxBakedFrames (int?) minimum
             if (this.MaxBakedFrames < (int?)0)
             {
                 yield return new ValidationResult("Invalid value for MaxBakedFrames, must be a value greater than or equal to 0.", new [] { "MaxBakedFrames" });
+            }
+
+            // MaxCpuCores (int?) minimum
+            if (this.MaxCpuCores < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxCpuCores, must be a value greater than or equal to 0.", new [] { "MaxCpuCores" });
+            }
+
+            // MaxGpuFrames (int?) minimum
+            if (this.MaxGpuFrames < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxGpuFrames, must be a value greater than or equal to 0.", new [] { "MaxGpuFrames" });
+            }
+
+            // MaxGpuVramMb (int?) minimum
+            if (this.MaxGpuVramMb < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxGpuVramMb, must be a value greater than or equal to 0.", new [] { "MaxGpuVramMb" });
+            }
+
+            // MaxMemoryMb (int?) minimum
+            if (this.MaxMemoryMb < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxMemoryMb, must be a value greater than or equal to 0.", new [] { "MaxMemoryMb" });
             }
 
             // TextureSupersample (int) minimum

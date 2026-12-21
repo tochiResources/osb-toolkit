@@ -8417,6 +8417,31 @@ public sealed class GenerateFilterCreateOptions
 public sealed class GenerateOptionsCreateOptions
 {
     /// <summary>
+    /// Render resolution multiplier for generated animation frames.
+    /// </summary>
+    public double? AnimationScale { get; set; }
+
+    /// <summary>
+    /// Processing backend preference (`auto`/`cpu`/`gpu`).
+    /// </summary>
+    public ProcessingBackend? Backend { get; set; }
+
+    /// <summary>
+    /// Cache folder paths.
+    /// </summary>
+    public List<string> CacheDirectories { get; set; }
+
+    /// <summary>
+    /// Explicit logical CPU core indices.
+    /// </summary>
+    public List<int> CpuCores { get; set; }
+
+    /// <summary>
+    /// Store generated artifacts in a disk cache.
+    /// </summary>
+    public bool DiskCache { get; set; }
+
+    /// <summary>
     /// Converts selected easings into sampled linear commands (disabled by default).
     /// </summary>
     public EasingBake EasingBake { get; set; }
@@ -8432,6 +8457,16 @@ public sealed class GenerateOptionsCreateOptions
     public GenerateFilter Exclude { get; set; }
 
     /// <summary>
+    /// Preferred GPU adapter name substring.
+    /// </summary>
+    public string GpuAdapter { get; set; }
+
+    /// <summary>
+    /// Explicit GPU adapter index.
+    /// </summary>
+    public int? GpuIndex { get; set; }
+
+    /// <summary>
     /// What to keep, from `Generator.createGenerateFilter`.
     /// </summary>
     public GenerateFilter Include { get; set; }
@@ -8440,6 +8475,26 @@ public sealed class GenerateOptionsCreateOptions
     /// Loop groups, from `Generator.createCommandLoop`.
     /// </summary>
     public List<CommandLoop> Loops { get; set; }
+
+    /// <summary>
+    /// Maximum CPU worker threads.
+    /// </summary>
+    public int? MaxCpuCores { get; set; }
+
+    /// <summary>
+    /// Maximum GPU frames allowed in flight.
+    /// </summary>
+    public int? MaxGpuFrames { get; set; }
+
+    /// <summary>
+    /// Maximum GPU VRAM budget in MiB.
+    /// </summary>
+    public int? MaxGpuVramMb { get; set; }
+
+    /// <summary>
+    /// Maximum CPU memory budget in MiB.
+    /// </summary>
+    public int? MaxMemoryMb { get; set; }
 
     /// <summary>
     /// Generate concurrently with multiple threads (default `true`).
@@ -8455,6 +8510,11 @@ public sealed class GenerateOptionsCreateOptions
     /// The command sampling, from `Generator.createSampling`.
     /// </summary>
     public CommandSampling Sampling { get; set; }
+
+    /// <summary>
+    /// Render resolution multiplier for generated sprites.
+    /// </summary>
+    public double? SpriteScale { get; set; }
 
     /// <summary>
     /// The sample step in milliseconds for baked objects.
@@ -8486,20 +8546,90 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
         this.EasingBake = EasingBake;
     }
 
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
         this.EasingBake = EasingBake;
         this.EasingIntensities = EasingIntensities;
     }
@@ -8507,10 +8637,15 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
         this.EasingBake = EasingBake;
         this.EasingIntensities = EasingIntensities;
         this.Exclude = Exclude;
@@ -8519,26 +8654,77 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
         this.EasingBake = EasingBake;
         this.EasingIntensities = EasingIntensities;
         this.Exclude = Exclude;
+        this.GpuAdapter = GpuAdapter;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
+        this.EasingBake = EasingBake;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, GenerateFilter Include)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
+        this.EasingBake = EasingBake;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
         this.Include = Include;
     }
 
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, GenerateFilter Include, List<CommandLoop> Loops)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
         this.EasingBake = EasingBake;
         this.EasingIntensities = EasingIntensities;
         this.Exclude = Exclude;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
         this.Include = Include;
         this.Loops = Loops;
     }
@@ -8546,32 +8732,176 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops, bool Multithreaded)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
         this.EasingBake = EasingBake;
         this.EasingIntensities = EasingIntensities;
         this.Exclude = Exclude;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
         this.Include = Include;
         this.Loops = Loops;
+        this.MaxCpuCores = MaxCpuCores;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
+        this.EasingBake = EasingBake;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
+        this.Include = Include;
+        this.Loops = Loops;
+        this.MaxCpuCores = MaxCpuCores;
+        this.MaxGpuFrames = MaxGpuFrames;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
+        this.EasingBake = EasingBake;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
+        this.Include = Include;
+        this.Loops = Loops;
+        this.MaxCpuCores = MaxCpuCores;
+        this.MaxGpuFrames = MaxGpuFrames;
+        this.MaxGpuVramMb = MaxGpuVramMb;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
+        this.EasingBake = EasingBake;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
+        this.Include = Include;
+        this.Loops = Loops;
+        this.MaxCpuCores = MaxCpuCores;
+        this.MaxGpuFrames = MaxGpuFrames;
+        this.MaxGpuVramMb = MaxGpuVramMb;
+        this.MaxMemoryMb = MaxMemoryMb;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
+        this.EasingBake = EasingBake;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
+        this.Include = Include;
+        this.Loops = Loops;
+        this.MaxCpuCores = MaxCpuCores;
+        this.MaxGpuFrames = MaxGpuFrames;
+        this.MaxGpuVramMb = MaxGpuVramMb;
+        this.MaxMemoryMb = MaxMemoryMb;
         this.Multithreaded = Multithreaded;
     }
 
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops, bool Multithreaded, List<CommandOffset> Offsets)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
         this.EasingBake = EasingBake;
         this.EasingIntensities = EasingIntensities;
         this.Exclude = Exclude;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
         this.Include = Include;
         this.Loops = Loops;
+        this.MaxCpuCores = MaxCpuCores;
+        this.MaxGpuFrames = MaxGpuFrames;
+        this.MaxGpuVramMb = MaxGpuVramMb;
+        this.MaxMemoryMb = MaxMemoryMb;
         this.Multithreaded = Multithreaded;
         this.Offsets = Offsets;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets, double? SpriteScale)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AnimationScale = AnimationScale;
+        this.Backend = Backend;
+        this.CacheDirectories = CacheDirectories;
+        this.CpuCores = CpuCores;
+        this.DiskCache = DiskCache;
+        this.EasingBake = EasingBake;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
+        this.Include = Include;
+        this.Loops = Loops;
+        this.MaxCpuCores = MaxCpuCores;
+        this.MaxGpuFrames = MaxGpuFrames;
+        this.MaxGpuVramMb = MaxGpuVramMb;
+        this.MaxMemoryMb = MaxMemoryMb;
+        this.Multithreaded = Multithreaded;
+        this.Offsets = Offsets;
+        this.SpriteScale = SpriteScale;
     }
 }
 

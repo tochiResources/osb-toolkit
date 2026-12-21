@@ -31,6 +31,8 @@ type BakePlanOptions struct {
 	FrameRate NullableFloat64 `json:"frameRate,omitempty"`
 	// Include hidden layers.
 	IncludeInvisible *bool `json:"includeInvisible,omitempty"`
+	// Processing backend, resource and cache settings.
+	Processing *ProcessingSettings `json:"processing,omitempty"`
 	// The storyboard folder the frames are referenced from (`sb`).
 	SbPrefix NullableString `json:"sbPrefix,omitempty"`
 }
@@ -289,6 +291,38 @@ func (o *BakePlanOptions) SetIncludeInvisible(v bool) {
 	o.IncludeInvisible = &v
 }
 
+// GetProcessing returns the Processing field value if set, zero value otherwise.
+func (o *BakePlanOptions) GetProcessing() ProcessingSettings {
+	if o == nil || IsNil(o.Processing) {
+		var ret ProcessingSettings
+		return ret
+	}
+	return *o.Processing
+}
+
+// GetProcessingOk returns a tuple with the Processing field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BakePlanOptions) GetProcessingOk() (*ProcessingSettings, bool) {
+	if o == nil || IsNil(o.Processing) {
+		return nil, false
+	}
+	return o.Processing, true
+}
+
+// HasProcessing returns a boolean if a field has been set.
+func (o *BakePlanOptions) HasProcessing() bool {
+	if o != nil && !IsNil(o.Processing) {
+		return true
+	}
+
+	return false
+}
+
+// SetProcessing gets a reference to the given ProcessingSettings and assigns it to the Processing field.
+func (o *BakePlanOptions) SetProcessing(v ProcessingSettings) {
+	o.Processing = &v
+}
+
 // GetSbPrefix returns the SbPrefix field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *BakePlanOptions) GetSbPrefix() string {
 	if o == nil || IsNil(o.SbPrefix.Get()) {
@@ -359,6 +393,9 @@ func (o BakePlanOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IncludeInvisible) {
 		toSerialize["includeInvisible"] = o.IncludeInvisible
+	}
+	if !IsNil(o.Processing) {
+		toSerialize["processing"] = o.Processing
 	}
 	if o.SbPrefix.IsSet() {
 		toSerialize["sbPrefix"] = o.SbPrefix.Get()

@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.BakeFormat;
+import moe.tochi.osbtk.model.ProcessingSettings;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -82,6 +83,11 @@ public class BakePlanOptions {
   @SerializedName(SERIALIZED_NAME_INCLUDE_INVISIBLE)
   @javax.annotation.Nullable
   private Boolean includeInvisible = false;
+
+  public static final String SERIALIZED_NAME_PROCESSING = "processing";
+  @SerializedName(SERIALIZED_NAME_PROCESSING)
+  @javax.annotation.Nullable
+  private ProcessingSettings processing = new ProcessingSettings().diskCache(false);
 
   public static final String SERIALIZED_NAME_SB_PREFIX = "sbPrefix";
   @SerializedName(SERIALIZED_NAME_SB_PREFIX)
@@ -205,6 +211,25 @@ public class BakePlanOptions {
   }
 
 
+  public BakePlanOptions processing(@javax.annotation.Nullable ProcessingSettings processing) {
+    this.processing = processing;
+    return this;
+  }
+
+  /**
+   * Processing backend, resource and cache settings.
+   * @return processing
+   */
+  @javax.annotation.Nullable
+  public ProcessingSettings getProcessing() {
+    return processing;
+  }
+
+  public void setProcessing(@javax.annotation.Nullable ProcessingSettings processing) {
+    this.processing = processing;
+  }
+
+
   public BakePlanOptions sbPrefix(@javax.annotation.Nullable String sbPrefix) {
     this.sbPrefix = sbPrefix;
     return this;
@@ -240,6 +265,7 @@ public class BakePlanOptions {
         Objects.equals(this.format, bakePlanOptions.format) &&
         Objects.equals(this.frameRate, bakePlanOptions.frameRate) &&
         Objects.equals(this.includeInvisible, bakePlanOptions.includeInvisible) &&
+        Objects.equals(this.processing, bakePlanOptions.processing) &&
         Objects.equals(this.sbPrefix, bakePlanOptions.sbPrefix);
   }
 
@@ -249,7 +275,7 @@ public class BakePlanOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(assetRoot, bake3dModels, composition, format, frameRate, includeInvisible, sbPrefix);
+    return Objects.hash(assetRoot, bake3dModels, composition, format, frameRate, includeInvisible, processing, sbPrefix);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -269,6 +295,7 @@ public class BakePlanOptions {
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    frameRate: ").append(toIndentedString(frameRate)).append("\n");
     sb.append("    includeInvisible: ").append(toIndentedString(includeInvisible)).append("\n");
+    sb.append("    processing: ").append(toIndentedString(processing)).append("\n");
     sb.append("    sbPrefix: ").append(toIndentedString(sbPrefix)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -288,7 +315,7 @@ public class BakePlanOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("assetRoot", "bake3dModels", "composition", "format", "frameRate", "includeInvisible", "sbPrefix"));
+    openapiFields = new HashSet<String>(Arrays.asList("assetRoot", "bake3dModels", "composition", "format", "frameRate", "includeInvisible", "processing", "sbPrefix"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -324,6 +351,10 @@ public class BakePlanOptions {
       // validate the optional field `format`
       if (jsonObj.get("format") != null && !jsonObj.get("format").isJsonNull()) {
         BakeFormat.validateJsonElement(jsonObj.get("format"));
+      }
+      // validate the optional field `processing`
+      if (jsonObj.get("processing") != null && !jsonObj.get("processing").isJsonNull()) {
+        ProcessingSettings.validateJsonElement(jsonObj.get("processing"));
       }
       if ((jsonObj.get("sbPrefix") != null && !jsonObj.get("sbPrefix").isJsonNull()) && !jsonObj.get("sbPrefix").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sbPrefix` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sbPrefix").toString()));

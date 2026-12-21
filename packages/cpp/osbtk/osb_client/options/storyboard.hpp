@@ -264,22 +264,46 @@ struct GenerateFilterCreateOptions {
 
 /// `Generator.createGenerateOptions`: build generate options.
 struct GenerateOptionsCreateOptions {
+    /// Render resolution multiplier for generated animation frames.
+    std::optional<double> animation_scale;
+    /// Processing backend preference (`auto`/`cpu`/`gpu`).
+    std::optional<std::string> backend;
+    /// Cache folder paths.
+    std::optional<std::vector<std::string>> cache_directories;
+    /// Explicit logical CPU core indices.
+    std::optional<std::vector<int>> cpu_cores;
+    /// Store generated artifacts in a disk cache.
+    std::optional<bool> disk_cache;
     /// Converts selected easings into sampled linear commands (disabled by default).
     std::optional<EasingBake> easing_bake;
     /// Easing intensities, from `Generator.createEasingIntensity`.
     std::optional<std::vector<EasingIntensity>> easing_intensities;
     /// What to drop, from `Generator.createGenerateFilter`.
     std::optional<GenerateFilter> exclude;
+    /// Preferred GPU adapter name substring.
+    std::optional<std::string> gpu_adapter;
+    /// Explicit GPU adapter index.
+    std::optional<int> gpu_index;
     /// What to keep, from `Generator.createGenerateFilter`.
     std::optional<GenerateFilter> include;
     /// Loop groups, from `Generator.createCommandLoop`.
     std::optional<std::vector<CommandLoop>> loops;
+    /// Maximum CPU worker threads.
+    std::optional<int> max_cpu_cores;
+    /// Maximum GPU frames allowed in flight.
+    std::optional<int> max_gpu_frames;
+    /// Maximum GPU VRAM budget in MiB.
+    std::optional<int> max_gpu_vram_mb;
+    /// Maximum CPU memory budget in MiB.
+    std::optional<int> max_memory_mb;
     /// Generate concurrently with multiple threads (default `true`).
     std::optional<bool> multithreaded;
     /// Time offsets, from `Generator.createCommandOffset`.
     std::optional<std::vector<CommandOffset>> offsets;
     /// The command sampling, from `Generator.createSampling`.
     std::optional<CommandSampling> sampling;
+    /// Render resolution multiplier for generated sprites.
+    std::optional<double> sprite_scale;
     /// The sample step in milliseconds for baked objects.
     std::optional<double> time_step;
 };

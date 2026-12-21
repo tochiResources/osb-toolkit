@@ -27,6 +27,10 @@ type BakePlan struct {
 	FrameCount int32 `json:"frameCount"`
 	// Every considered layer, in composition then layer order.
 	Layers []BakePlanLayer `json:"layers"`
+	// Layers/effects skipped by the active backend (e.g. GPU-only effects in CPU mode).
+	Skipped []string `json:"skipped"`
+	// How many layers were skipped for backend/resource reasons.
+	SkippedCount int32 `json:"skippedCount"`
 }
 
 type _BakePlan BakePlan
@@ -35,11 +39,13 @@ type _BakePlan BakePlan
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBakePlan(bakeCount int32, frameCount int32, layers []BakePlanLayer) *BakePlan {
+func NewBakePlan(bakeCount int32, frameCount int32, layers []BakePlanLayer, skipped []string, skippedCount int32) *BakePlan {
 	this := BakePlan{}
 	this.BakeCount = bakeCount
 	this.FrameCount = frameCount
 	this.Layers = layers
+	this.Skipped = skipped
+	this.SkippedCount = skippedCount
 	return &this
 }
 
@@ -123,6 +129,54 @@ func (o *BakePlan) SetLayers(v []BakePlanLayer) {
 	o.Layers = v
 }
 
+// GetSkipped returns the Skipped field value
+func (o *BakePlan) GetSkipped() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Skipped
+}
+
+// GetSkippedOk returns a tuple with the Skipped field value
+// and a boolean to check if the value has been set.
+func (o *BakePlan) GetSkippedOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Skipped, true
+}
+
+// SetSkipped sets field value
+func (o *BakePlan) SetSkipped(v []string) {
+	o.Skipped = v
+}
+
+// GetSkippedCount returns the SkippedCount field value
+func (o *BakePlan) GetSkippedCount() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.SkippedCount
+}
+
+// GetSkippedCountOk returns a tuple with the SkippedCount field value
+// and a boolean to check if the value has been set.
+func (o *BakePlan) GetSkippedCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.SkippedCount, true
+}
+
+// SetSkippedCount sets field value
+func (o *BakePlan) SetSkippedCount(v int32) {
+	o.SkippedCount = v
+}
+
 func (o BakePlan) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -136,6 +190,8 @@ func (o BakePlan) ToMap() (map[string]interface{}, error) {
 	toSerialize["bakeCount"] = o.BakeCount
 	toSerialize["frameCount"] = o.FrameCount
 	toSerialize["layers"] = o.Layers
+	toSerialize["skipped"] = o.Skipped
+	toSerialize["skippedCount"] = o.SkippedCount
 	return toSerialize, nil
 }
 
@@ -147,6 +203,8 @@ func (o *BakePlan) UnmarshalJSON(data []byte) (err error) {
 		"bakeCount",
 		"frameCount",
 		"layers",
+		"skipped",
+		"skippedCount",
 	}
 
 	allProperties := make(map[string]interface{})

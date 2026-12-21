@@ -822,6 +822,8 @@ from osbtk.models.interop.import_plan_layer import ImportPlanLayer
 from osbtk.models.interop.import_plan_options import ImportPlanOptions
 from osbtk.models.interop.import_structure import ImportStructure
 from osbtk.models.interop.layer_treatment import LayerTreatment
+from osbtk.models.interop.processing_backend import ProcessingBackend
+from osbtk.models.interop.processing_settings import ProcessingSettings
 from osbtk.models.interop.sdk_language import SdkLanguage
 from osbtk.models.interop.storybrew_script_options import StorybrewScriptOptions
 from osbtk.models.interop.visibility_window import VisibilityWindow

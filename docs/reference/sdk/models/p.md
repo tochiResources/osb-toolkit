@@ -99,6 +99,29 @@ A list of points.
 | ------------------------------------------------------------------ | -------------------------------------------- | -------- | ----------- |
 | `points` (TypeScript, Java, Python, Rust, C++) · `Points` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2)[] | yes      | The points. |
 
+## ProcessingBackend {#ProcessingBackend}
+
+Which processing backend to prefer.
+
+One of `"auto"`, `"cpu"`, `"gpu"`.
+
+## ProcessingSettings {#ProcessingSettings}
+
+The resource fields common to AE baking and generator options.
+
+| Name                                                                                                          | Type                                                           | Required | Description                                                                                           |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `backend` (TypeScript, Java, Python, Rust, C++) · `Backend` (C#, Go)                                          | [ProcessingBackend](/reference/sdk/models/p#ProcessingBackend) |          | Backend preference (`auto`, `cpu` or `gpu`).                                                          |
+| `cacheDirectories` (TypeScript, Java, Python) · `CacheDirectories` (C#, Go) · `cache_directories` (Rust, C++) | `string`[]                                                     |          | Cache folder paths. All are created when missing and searched on read; writes go to the first folder. |
+| `cpuCores` (TypeScript, Java, Python) · `CpuCores` (C#, Go) · `cpu_cores` (Rust, C++)                         | `integer`[]                                                    |          | Explicit logical core/worker slot indices to use (`[]` = all detected).                               |
+| `diskCache` (TypeScript, Java, Python) · `DiskCache` (C#, Go) · `disk_cache` (Rust, C++)                      | `boolean`                                                      |          | Store generated textures/frames on disk instead of only in memory.                                    |
+| `gpuAdapter` (TypeScript, Java, Python) · `GpuAdapter` (C#, Go) · `gpu_adapter` (Rust, C++)                   | `string` \| `null`                                             |          | Preferred GPU adapter name substring.                                                                 |
+| `gpuIndex` (TypeScript, Java, Python) · `GpuIndex` (C#, Go) · `gpu_index` (Rust, C++)                         | `integer` \| `null`                                            |          | Explicit GPU adapter index.                                                                           |
+| `maxCpuCores` (TypeScript, Java, Python) · `MaxCpuCores` (C#, Go) · `max_cpu_cores` (Rust, C++)               | `integer` \| `null`                                            |          | Maximum CPU worker threads (clamped to the detected core count).                                      |
+| `maxGpuFrames` (TypeScript, Java, Python) · `MaxGpuFrames` (C#, Go) · `max_gpu_frames` (Rust, C++)            | `integer` \| `null`                                            |          | Maximum number of GPU frames allowed in flight.                                                       |
+| `maxGpuVramMb` (TypeScript, Java, Python) · `MaxGpuVramMb` (C#, Go) · `max_gpu_vram_mb` (Rust, C++)           | `integer` \| `null`                                            |          | Maximum GPU VRAM budget in MiB for working textures.                                                  |
+| `maxMemoryMb` (TypeScript, Java, Python) · `MaxMemoryMb` (C#, Go) · `max_memory_mb` (Rust, C++)               | `integer` \| `null`                                            |          | Maximum CPU memory budget in MiB (advisory; used for cache/worker caps).                              |
+
 ## ProjectArchive {#ProjectArchive}
 
 An archive's bytes, or the file it was written to.

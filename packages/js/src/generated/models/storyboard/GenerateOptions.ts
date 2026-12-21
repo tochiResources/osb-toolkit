@@ -34,6 +34,13 @@ import {
     EasingIntensityToJSON,
     EasingIntensityToJSONTyped,
 } from './EasingIntensity';
+import type { ProcessingBackend } from '../interop/ProcessingBackend';
+import {
+    ProcessingBackendFromJSON,
+    ProcessingBackendFromJSONTyped,
+    ProcessingBackendToJSON,
+    ProcessingBackendToJSONTyped,
+} from '../interop/ProcessingBackend';
 import type { EasingBake } from '../easing/EasingBake';
 import {
     EasingBakeFromJSON,
@@ -63,6 +70,26 @@ import {
  */
 export interface GenerateOptions {
     /**
+     * Render resolution multiplier for generated animation frames.
+     */
+    animationScale?: number | null;
+    /**
+     * Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
+     */
+    backend?: ProcessingBackend;
+    /**
+     * Cache folder paths (created when missing; writes go to the first).
+     */
+    cacheDirectories?: Array<string>;
+    /**
+     * Explicit logical CPU core indices to use.
+     */
+    cpuCores?: Array<number>;
+    /**
+     * Store generated artifacts in a disk cache instead of only memory.
+     */
+    diskCache?: boolean;
+    /**
      * Converts selected easings into sampled linear commands (disabled by default).
      */
     easingBake?: EasingBake | null;
@@ -75,6 +102,14 @@ export interface GenerateOptions {
      */
     exclude?: GenerateFilter | null;
     /**
+     * Preferred GPU adapter name substring.
+     */
+    gpuAdapter?: string | null;
+    /**
+     * Explicit GPU adapter index.
+     */
+    gpuIndex?: number | null;
+    /**
      * What to keep (everything when absent).
      */
     include?: GenerateFilter | null;
@@ -82,6 +117,22 @@ export interface GenerateOptions {
      * Loop groups wrapping the generated commands.
      */
     loops?: Array<CommandLoop>;
+    /**
+     * Maximum CPU worker threads.
+     */
+    maxCpuCores?: number | null;
+    /**
+     * Maximum GPU frames allowed in flight.
+     */
+    maxGpuFrames?: number | null;
+    /**
+     * Maximum GPU VRAM budget in MiB.
+     */
+    maxGpuVramMb?: number | null;
+    /**
+     * Maximum CPU memory budget in MiB.
+     */
+    maxMemoryMb?: number | null;
     /**
      * Generate concurrently with multiple threads (default `true`).
      */
@@ -95,10 +146,16 @@ export interface GenerateOptions {
      */
     sampling?: CommandSampling | null;
     /**
+     * Render resolution multiplier for generated sprite textures.
+     */
+    spriteScale?: number | null;
+    /**
      * The sample step in milliseconds for baked objects (default `16`).
      */
     timeStep?: number | null;
 }
+
+
 
 /**
  * Check if a given object implements the GenerateOptions interface.
@@ -123,14 +180,26 @@ export function GenerateOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
+        'animationScale': json['animationScale'] === undefined ? undefined : json['animationScale'] === null ? null : json['animationScale'],
+        'backend': json['backend'] == null ? undefined : ProcessingBackendFromJSON(json['backend']),
+        'cacheDirectories': json['cacheDirectories'] == null ? undefined : json['cacheDirectories'],
+        'cpuCores': json['cpuCores'] == null ? undefined : json['cpuCores'],
+        'diskCache': json['diskCache'] == null ? undefined : json['diskCache'],
         'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
         'easingIntensities': json['easingIntensities'] == null ? undefined : ((json['easingIntensities'] as Array<any>).map(EasingIntensityFromJSON)),
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : GenerateFilterFromJSON(json['exclude']),
+        'gpuAdapter': json['gpuAdapter'] === undefined ? undefined : json['gpuAdapter'] === null ? null : json['gpuAdapter'],
+        'gpuIndex': json['gpuIndex'] === undefined ? undefined : json['gpuIndex'] === null ? null : json['gpuIndex'],
         'include': json['include'] === undefined ? undefined : json['include'] === null ? null : GenerateFilterFromJSON(json['include']),
         'loops': json['loops'] == null ? undefined : ((json['loops'] as Array<any>).map(CommandLoopFromJSON)),
+        'maxCpuCores': json['maxCpuCores'] === undefined ? undefined : json['maxCpuCores'] === null ? null : json['maxCpuCores'],
+        'maxGpuFrames': json['maxGpuFrames'] === undefined ? undefined : json['maxGpuFrames'] === null ? null : json['maxGpuFrames'],
+        'maxGpuVramMb': json['maxGpuVramMb'] === undefined ? undefined : json['maxGpuVramMb'] === null ? null : json['maxGpuVramMb'],
+        'maxMemoryMb': json['maxMemoryMb'] === undefined ? undefined : json['maxMemoryMb'] === null ? null : json['maxMemoryMb'],
         'multithreaded': json['multithreaded'] == null ? undefined : json['multithreaded'],
         'offsets': json['offsets'] == null ? undefined : ((json['offsets'] as Array<any>).map(CommandOffsetFromJSON)),
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : CommandSamplingFromJSON(json['sampling']),
+        'spriteScale': json['spriteScale'] === undefined ? undefined : json['spriteScale'] === null ? null : json['spriteScale'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
     };
 }
@@ -152,14 +221,26 @@ export function GenerateOptionsToJSONTyped(value?: GenerateOptions | null, ignor
 
     return {
         
+        'animationScale': value['animationScale'],
+        'backend': ProcessingBackendToJSON(value['backend']),
+        'cacheDirectories': value['cacheDirectories'],
+        'cpuCores': value['cpuCores'],
+        'diskCache': value['diskCache'],
         'easingBake': EasingBakeToJSON(value['easingBake']),
         'easingIntensities': value['easingIntensities'] == null ? undefined : ((value['easingIntensities'] as Array<any>).map(EasingIntensityToJSON)),
         'exclude': GenerateFilterToJSON(value['exclude']),
+        'gpuAdapter': value['gpuAdapter'],
+        'gpuIndex': value['gpuIndex'],
         'include': GenerateFilterToJSON(value['include']),
         'loops': value['loops'] == null ? undefined : ((value['loops'] as Array<any>).map(CommandLoopToJSON)),
+        'maxCpuCores': value['maxCpuCores'],
+        'maxGpuFrames': value['maxGpuFrames'],
+        'maxGpuVramMb': value['maxGpuVramMb'],
+        'maxMemoryMb': value['maxMemoryMb'],
         'multithreaded': value['multithreaded'],
         'offsets': value['offsets'] == null ? undefined : ((value['offsets'] as Array<any>).map(CommandOffsetToJSON)),
         'sampling': CommandSamplingToJSON(value['sampling']),
+        'spriteScale': value['spriteScale'],
         'timeStep': value['timeStep'],
     };
 }

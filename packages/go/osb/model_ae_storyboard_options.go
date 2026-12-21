@@ -21,22 +21,32 @@ var _ MappedNullable = &AeStoryboardOptions{}
 type AeStoryboardOptions struct {
 	// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
 	AnimationFrameRate NullableFloat64 `json:"animationFrameRate,omitempty"`
+	// Render resolution multiplier for animation frame sequences (default: `spriteScale`, then 1.0). Scale commands are compensated as well.
+	AnimationScale NullableFloat64 `json:"animationScale,omitempty"`
 	// Prepended to each asset path (e.g. `sb/`).
 	AssetPrefix *string `json:"assetPrefix,omitempty"`
 	// Removed from the start of each asset path when present (e.g. `assets/`).
 	AssetStripPrefix *string `json:"assetStripPrefix,omitempty"`
 	// Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).
 	AutoBakeFrames *bool `json:"autoBakeFrames,omitempty"`
+	// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
+	Backend *ProcessingBackend `json:"backend,omitempty"`
 	// Fine-grained composition/layer/type/effect/channel/dimension selection.
 	BakeFilter NullableAeBakeFilter `json:"bakeFilter,omitempty"`
 	// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
 	BakeTextures *bool `json:"bakeTextures,omitempty"`
+	// Cache folder paths (all created when missing; writes go to the first).
+	CacheDirectories []string `json:"cacheDirectories,omitempty"`
 	// Clip each sprite's commands to its layer's in/out points.
 	ClipToLayer *bool `json:"clipToLayer,omitempty"`
 	// Bake only the composition with this name (every composition when unset).
 	Composition NullableString `json:"composition,omitempty"`
+	// Explicit logical CPU core indices to use.
+	CpuCores []int32 `json:"cpuCores,omitempty"`
 	// The osu! layer for layers without an assigned one (`Background`).
 	DefaultLayer NullableOsbLayer `json:"defaultLayer,omitempty"`
+	// Store generated textures and frames on disk instead of only in memory.
+	DiskCache *bool `json:"diskCache,omitempty"`
 	// Expand precomposition layers into their child layers (default true).
 	ExpandPrecompositions *bool `json:"expandPrecompositions,omitempty"`
 	// Evaluate enabled property expressions into sampled channels (default true).
@@ -47,12 +57,30 @@ type AeStoryboardOptions struct {
 	ExpressionMaxSteps NullableInt32 `json:"expressionMaxSteps,omitempty"`
 	// Expression sampling step in milliseconds (default 1000 / 60).
 	ExpressionSampleStepMs NullableFloat64 `json:"expressionSampleStepMs,omitempty"`
+	// Preferred GPU adapter name substring.
+	GpuAdapter NullableString `json:"gpuAdapter,omitempty"`
+	// Explicit GPU adapter index.
+	GpuIndex NullableInt32 `json:"gpuIndex,omitempty"`
 	// Include layers that are not visible.
 	IncludeInvisible *bool `json:"includeInvisible,omitempty"`
 	// Maximum number of frames generated for one layer (default 600).
 	MaxBakedFrames NullableInt32 `json:"maxBakedFrames,omitempty"`
+	// Maximum CPU worker threads.
+	MaxCpuCores NullableInt32 `json:"maxCpuCores,omitempty"`
+	// Maximum GPU frames allowed in flight.
+	MaxGpuFrames NullableInt32 `json:"maxGpuFrames,omitempty"`
+	// Maximum GPU VRAM budget in MiB.
+	MaxGpuVramMb NullableInt32 `json:"maxGpuVramMb,omitempty"`
+	// Maximum CPU memory budget in MiB.
+	MaxMemoryMb NullableInt32 `json:"maxMemoryMb,omitempty"`
 	// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
 	PerGlyphText *bool `json:"perGlyphText,omitempty"`
+	// Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.
+	SegmentBleedMs *float64 `json:"segmentBleedMs,omitempty"`
+	// Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.
+	SegmentOverlapMs *float64 `json:"segmentOverlapMs,omitempty"`
+	// Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged.
+	SpriteScale NullableFloat64 `json:"spriteScale,omitempty"`
 	// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
 	TextureDirectory NullableString `json:"textureDirectory,omitempty"`
 	// Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).
@@ -73,10 +101,14 @@ func NewAeStoryboardOptions() *AeStoryboardOptions {
 	this.AssetStripPrefix = &assetStripPrefix
 	var autoBakeFrames bool = true
 	this.AutoBakeFrames = &autoBakeFrames
+	var backend ProcessingBackend = PROCESSINGBACKEND_AUTO
+	this.Backend = &backend
 	var bakeTextures bool = true
 	this.BakeTextures = &bakeTextures
 	var clipToLayer bool = false
 	this.ClipToLayer = &clipToLayer
+	var diskCache bool = false
+	this.DiskCache = &diskCache
 	var expandPrecompositions bool = true
 	this.ExpandPrecompositions = &expandPrecompositions
 	var expressionEnabled bool = true
@@ -85,6 +117,10 @@ func NewAeStoryboardOptions() *AeStoryboardOptions {
 	this.IncludeInvisible = &includeInvisible
 	var perGlyphText bool = false
 	this.PerGlyphText = &perGlyphText
+	var segmentBleedMs float64 = 0
+	this.SegmentBleedMs = &segmentBleedMs
+	var segmentOverlapMs float64 = 0
+	this.SegmentOverlapMs = &segmentOverlapMs
 	var textureSupersample int32 = 1
 	this.TextureSupersample = &textureSupersample
 	return &this
@@ -101,10 +137,14 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	this.AssetStripPrefix = &assetStripPrefix
 	var autoBakeFrames bool = true
 	this.AutoBakeFrames = &autoBakeFrames
+	var backend ProcessingBackend = PROCESSINGBACKEND_AUTO
+	this.Backend = &backend
 	var bakeTextures bool = true
 	this.BakeTextures = &bakeTextures
 	var clipToLayer bool = false
 	this.ClipToLayer = &clipToLayer
+	var diskCache bool = false
+	this.DiskCache = &diskCache
 	var expandPrecompositions bool = true
 	this.ExpandPrecompositions = &expandPrecompositions
 	var expressionEnabled bool = true
@@ -113,6 +153,10 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	this.IncludeInvisible = &includeInvisible
 	var perGlyphText bool = false
 	this.PerGlyphText = &perGlyphText
+	var segmentBleedMs float64 = 0
+	this.SegmentBleedMs = &segmentBleedMs
+	var segmentOverlapMs float64 = 0
+	this.SegmentOverlapMs = &segmentOverlapMs
 	var textureSupersample int32 = 1
 	this.TextureSupersample = &textureSupersample
 	return &this
@@ -159,6 +203,49 @@ func (o *AeStoryboardOptions) SetAnimationFrameRateNil() {
 // UnsetAnimationFrameRate ensures that no value is present for AnimationFrameRate, not even an explicit nil
 func (o *AeStoryboardOptions) UnsetAnimationFrameRate() {
 	o.AnimationFrameRate.Unset()
+}
+
+// GetAnimationScale returns the AnimationScale field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetAnimationScale() float64 {
+	if o == nil || IsNil(o.AnimationScale.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.AnimationScale.Get()
+}
+
+// GetAnimationScaleOk returns a tuple with the AnimationScale field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetAnimationScaleOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AnimationScale.Get(), o.AnimationScale.IsSet()
+}
+
+// HasAnimationScale returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasAnimationScale() bool {
+	if o != nil && o.AnimationScale.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAnimationScale gets a reference to the given NullableFloat64 and assigns it to the AnimationScale field.
+func (o *AeStoryboardOptions) SetAnimationScale(v float64) {
+	o.AnimationScale.Set(&v)
+}
+
+// SetAnimationScaleNil sets the value for AnimationScale to be an explicit nil
+func (o *AeStoryboardOptions) SetAnimationScaleNil() {
+	o.AnimationScale.Set(nil)
+}
+
+// UnsetAnimationScale ensures that no value is present for AnimationScale, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetAnimationScale() {
+	o.AnimationScale.Unset()
 }
 
 // GetAssetPrefix returns the AssetPrefix field value if set, zero value otherwise.
@@ -257,6 +344,38 @@ func (o *AeStoryboardOptions) SetAutoBakeFrames(v bool) {
 	o.AutoBakeFrames = &v
 }
 
+// GetBackend returns the Backend field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetBackend() ProcessingBackend {
+	if o == nil || IsNil(o.Backend) {
+		var ret ProcessingBackend
+		return ret
+	}
+	return *o.Backend
+}
+
+// GetBackendOk returns a tuple with the Backend field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetBackendOk() (*ProcessingBackend, bool) {
+	if o == nil || IsNil(o.Backend) {
+		return nil, false
+	}
+	return o.Backend, true
+}
+
+// HasBackend returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasBackend() bool {
+	if o != nil && !IsNil(o.Backend) {
+		return true
+	}
+
+	return false
+}
+
+// SetBackend gets a reference to the given ProcessingBackend and assigns it to the Backend field.
+func (o *AeStoryboardOptions) SetBackend(v ProcessingBackend) {
+	o.Backend = &v
+}
+
 // GetBakeFilter returns the BakeFilter field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeStoryboardOptions) GetBakeFilter() AeBakeFilter {
 	if o == nil || IsNil(o.BakeFilter.Get()) {
@@ -330,6 +449,38 @@ func (o *AeStoryboardOptions) HasBakeTextures() bool {
 // SetBakeTextures gets a reference to the given bool and assigns it to the BakeTextures field.
 func (o *AeStoryboardOptions) SetBakeTextures(v bool) {
 	o.BakeTextures = &v
+}
+
+// GetCacheDirectories returns the CacheDirectories field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetCacheDirectories() []string {
+	if o == nil || IsNil(o.CacheDirectories) {
+		var ret []string
+		return ret
+	}
+	return o.CacheDirectories
+}
+
+// GetCacheDirectoriesOk returns a tuple with the CacheDirectories field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetCacheDirectoriesOk() ([]string, bool) {
+	if o == nil || IsNil(o.CacheDirectories) {
+		return nil, false
+	}
+	return o.CacheDirectories, true
+}
+
+// HasCacheDirectories returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasCacheDirectories() bool {
+	if o != nil && !IsNil(o.CacheDirectories) {
+		return true
+	}
+
+	return false
+}
+
+// SetCacheDirectories gets a reference to the given []string and assigns it to the CacheDirectories field.
+func (o *AeStoryboardOptions) SetCacheDirectories(v []string) {
+	o.CacheDirectories = v
 }
 
 // GetClipToLayer returns the ClipToLayer field value if set, zero value otherwise.
@@ -407,6 +558,38 @@ func (o *AeStoryboardOptions) UnsetComposition() {
 	o.Composition.Unset()
 }
 
+// GetCpuCores returns the CpuCores field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetCpuCores() []int32 {
+	if o == nil || IsNil(o.CpuCores) {
+		var ret []int32
+		return ret
+	}
+	return o.CpuCores
+}
+
+// GetCpuCoresOk returns a tuple with the CpuCores field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetCpuCoresOk() ([]int32, bool) {
+	if o == nil || IsNil(o.CpuCores) {
+		return nil, false
+	}
+	return o.CpuCores, true
+}
+
+// HasCpuCores returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasCpuCores() bool {
+	if o != nil && !IsNil(o.CpuCores) {
+		return true
+	}
+
+	return false
+}
+
+// SetCpuCores gets a reference to the given []int32 and assigns it to the CpuCores field.
+func (o *AeStoryboardOptions) SetCpuCores(v []int32) {
+	o.CpuCores = v
+}
+
 // GetDefaultLayer returns the DefaultLayer field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeStoryboardOptions) GetDefaultLayer() OsbLayer {
 	if o == nil || IsNil(o.DefaultLayer.Get()) {
@@ -448,6 +631,38 @@ func (o *AeStoryboardOptions) SetDefaultLayerNil() {
 // UnsetDefaultLayer ensures that no value is present for DefaultLayer, not even an explicit nil
 func (o *AeStoryboardOptions) UnsetDefaultLayer() {
 	o.DefaultLayer.Unset()
+}
+
+// GetDiskCache returns the DiskCache field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetDiskCache() bool {
+	if o == nil || IsNil(o.DiskCache) {
+		var ret bool
+		return ret
+	}
+	return *o.DiskCache
+}
+
+// GetDiskCacheOk returns a tuple with the DiskCache field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetDiskCacheOk() (*bool, bool) {
+	if o == nil || IsNil(o.DiskCache) {
+		return nil, false
+	}
+	return o.DiskCache, true
+}
+
+// HasDiskCache returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasDiskCache() bool {
+	if o != nil && !IsNil(o.DiskCache) {
+		return true
+	}
+
+	return false
+}
+
+// SetDiskCache gets a reference to the given bool and assigns it to the DiskCache field.
+func (o *AeStoryboardOptions) SetDiskCache(v bool) {
+	o.DiskCache = &v
 }
 
 // GetExpandPrecompositions returns the ExpandPrecompositions field value if set, zero value otherwise.
@@ -643,6 +858,92 @@ func (o *AeStoryboardOptions) UnsetExpressionSampleStepMs() {
 	o.ExpressionSampleStepMs.Unset()
 }
 
+// GetGpuAdapter returns the GpuAdapter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetGpuAdapter() string {
+	if o == nil || IsNil(o.GpuAdapter.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.GpuAdapter.Get()
+}
+
+// GetGpuAdapterOk returns a tuple with the GpuAdapter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetGpuAdapterOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GpuAdapter.Get(), o.GpuAdapter.IsSet()
+}
+
+// HasGpuAdapter returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasGpuAdapter() bool {
+	if o != nil && o.GpuAdapter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGpuAdapter gets a reference to the given NullableString and assigns it to the GpuAdapter field.
+func (o *AeStoryboardOptions) SetGpuAdapter(v string) {
+	o.GpuAdapter.Set(&v)
+}
+
+// SetGpuAdapterNil sets the value for GpuAdapter to be an explicit nil
+func (o *AeStoryboardOptions) SetGpuAdapterNil() {
+	o.GpuAdapter.Set(nil)
+}
+
+// UnsetGpuAdapter ensures that no value is present for GpuAdapter, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetGpuAdapter() {
+	o.GpuAdapter.Unset()
+}
+
+// GetGpuIndex returns the GpuIndex field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetGpuIndex() int32 {
+	if o == nil || IsNil(o.GpuIndex.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.GpuIndex.Get()
+}
+
+// GetGpuIndexOk returns a tuple with the GpuIndex field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetGpuIndexOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GpuIndex.Get(), o.GpuIndex.IsSet()
+}
+
+// HasGpuIndex returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasGpuIndex() bool {
+	if o != nil && o.GpuIndex.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGpuIndex gets a reference to the given NullableInt32 and assigns it to the GpuIndex field.
+func (o *AeStoryboardOptions) SetGpuIndex(v int32) {
+	o.GpuIndex.Set(&v)
+}
+
+// SetGpuIndexNil sets the value for GpuIndex to be an explicit nil
+func (o *AeStoryboardOptions) SetGpuIndexNil() {
+	o.GpuIndex.Set(nil)
+}
+
+// UnsetGpuIndex ensures that no value is present for GpuIndex, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetGpuIndex() {
+	o.GpuIndex.Unset()
+}
+
 // GetIncludeInvisible returns the IncludeInvisible field value if set, zero value otherwise.
 func (o *AeStoryboardOptions) GetIncludeInvisible() bool {
 	if o == nil || IsNil(o.IncludeInvisible) {
@@ -718,6 +1019,178 @@ func (o *AeStoryboardOptions) UnsetMaxBakedFrames() {
 	o.MaxBakedFrames.Unset()
 }
 
+// GetMaxCpuCores returns the MaxCpuCores field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetMaxCpuCores() int32 {
+	if o == nil || IsNil(o.MaxCpuCores.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxCpuCores.Get()
+}
+
+// GetMaxCpuCoresOk returns a tuple with the MaxCpuCores field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetMaxCpuCoresOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxCpuCores.Get(), o.MaxCpuCores.IsSet()
+}
+
+// HasMaxCpuCores returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasMaxCpuCores() bool {
+	if o != nil && o.MaxCpuCores.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxCpuCores gets a reference to the given NullableInt32 and assigns it to the MaxCpuCores field.
+func (o *AeStoryboardOptions) SetMaxCpuCores(v int32) {
+	o.MaxCpuCores.Set(&v)
+}
+
+// SetMaxCpuCoresNil sets the value for MaxCpuCores to be an explicit nil
+func (o *AeStoryboardOptions) SetMaxCpuCoresNil() {
+	o.MaxCpuCores.Set(nil)
+}
+
+// UnsetMaxCpuCores ensures that no value is present for MaxCpuCores, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetMaxCpuCores() {
+	o.MaxCpuCores.Unset()
+}
+
+// GetMaxGpuFrames returns the MaxGpuFrames field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetMaxGpuFrames() int32 {
+	if o == nil || IsNil(o.MaxGpuFrames.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxGpuFrames.Get()
+}
+
+// GetMaxGpuFramesOk returns a tuple with the MaxGpuFrames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetMaxGpuFramesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxGpuFrames.Get(), o.MaxGpuFrames.IsSet()
+}
+
+// HasMaxGpuFrames returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasMaxGpuFrames() bool {
+	if o != nil && o.MaxGpuFrames.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxGpuFrames gets a reference to the given NullableInt32 and assigns it to the MaxGpuFrames field.
+func (o *AeStoryboardOptions) SetMaxGpuFrames(v int32) {
+	o.MaxGpuFrames.Set(&v)
+}
+
+// SetMaxGpuFramesNil sets the value for MaxGpuFrames to be an explicit nil
+func (o *AeStoryboardOptions) SetMaxGpuFramesNil() {
+	o.MaxGpuFrames.Set(nil)
+}
+
+// UnsetMaxGpuFrames ensures that no value is present for MaxGpuFrames, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetMaxGpuFrames() {
+	o.MaxGpuFrames.Unset()
+}
+
+// GetMaxGpuVramMb returns the MaxGpuVramMb field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetMaxGpuVramMb() int32 {
+	if o == nil || IsNil(o.MaxGpuVramMb.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxGpuVramMb.Get()
+}
+
+// GetMaxGpuVramMbOk returns a tuple with the MaxGpuVramMb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetMaxGpuVramMbOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxGpuVramMb.Get(), o.MaxGpuVramMb.IsSet()
+}
+
+// HasMaxGpuVramMb returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasMaxGpuVramMb() bool {
+	if o != nil && o.MaxGpuVramMb.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxGpuVramMb gets a reference to the given NullableInt32 and assigns it to the MaxGpuVramMb field.
+func (o *AeStoryboardOptions) SetMaxGpuVramMb(v int32) {
+	o.MaxGpuVramMb.Set(&v)
+}
+
+// SetMaxGpuVramMbNil sets the value for MaxGpuVramMb to be an explicit nil
+func (o *AeStoryboardOptions) SetMaxGpuVramMbNil() {
+	o.MaxGpuVramMb.Set(nil)
+}
+
+// UnsetMaxGpuVramMb ensures that no value is present for MaxGpuVramMb, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetMaxGpuVramMb() {
+	o.MaxGpuVramMb.Unset()
+}
+
+// GetMaxMemoryMb returns the MaxMemoryMb field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetMaxMemoryMb() int32 {
+	if o == nil || IsNil(o.MaxMemoryMb.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxMemoryMb.Get()
+}
+
+// GetMaxMemoryMbOk returns a tuple with the MaxMemoryMb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetMaxMemoryMbOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxMemoryMb.Get(), o.MaxMemoryMb.IsSet()
+}
+
+// HasMaxMemoryMb returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasMaxMemoryMb() bool {
+	if o != nil && o.MaxMemoryMb.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxMemoryMb gets a reference to the given NullableInt32 and assigns it to the MaxMemoryMb field.
+func (o *AeStoryboardOptions) SetMaxMemoryMb(v int32) {
+	o.MaxMemoryMb.Set(&v)
+}
+
+// SetMaxMemoryMbNil sets the value for MaxMemoryMb to be an explicit nil
+func (o *AeStoryboardOptions) SetMaxMemoryMbNil() {
+	o.MaxMemoryMb.Set(nil)
+}
+
+// UnsetMaxMemoryMb ensures that no value is present for MaxMemoryMb, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetMaxMemoryMb() {
+	o.MaxMemoryMb.Unset()
+}
+
 // GetPerGlyphText returns the PerGlyphText field value if set, zero value otherwise.
 func (o *AeStoryboardOptions) GetPerGlyphText() bool {
 	if o == nil || IsNil(o.PerGlyphText) {
@@ -748,6 +1221,113 @@ func (o *AeStoryboardOptions) HasPerGlyphText() bool {
 // SetPerGlyphText gets a reference to the given bool and assigns it to the PerGlyphText field.
 func (o *AeStoryboardOptions) SetPerGlyphText(v bool) {
 	o.PerGlyphText = &v
+}
+
+// GetSegmentBleedMs returns the SegmentBleedMs field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetSegmentBleedMs() float64 {
+	if o == nil || IsNil(o.SegmentBleedMs) {
+		var ret float64
+		return ret
+	}
+	return *o.SegmentBleedMs
+}
+
+// GetSegmentBleedMsOk returns a tuple with the SegmentBleedMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetSegmentBleedMsOk() (*float64, bool) {
+	if o == nil || IsNil(o.SegmentBleedMs) {
+		return nil, false
+	}
+	return o.SegmentBleedMs, true
+}
+
+// HasSegmentBleedMs returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasSegmentBleedMs() bool {
+	if o != nil && !IsNil(o.SegmentBleedMs) {
+		return true
+	}
+
+	return false
+}
+
+// SetSegmentBleedMs gets a reference to the given float64 and assigns it to the SegmentBleedMs field.
+func (o *AeStoryboardOptions) SetSegmentBleedMs(v float64) {
+	o.SegmentBleedMs = &v
+}
+
+// GetSegmentOverlapMs returns the SegmentOverlapMs field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetSegmentOverlapMs() float64 {
+	if o == nil || IsNil(o.SegmentOverlapMs) {
+		var ret float64
+		return ret
+	}
+	return *o.SegmentOverlapMs
+}
+
+// GetSegmentOverlapMsOk returns a tuple with the SegmentOverlapMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetSegmentOverlapMsOk() (*float64, bool) {
+	if o == nil || IsNil(o.SegmentOverlapMs) {
+		return nil, false
+	}
+	return o.SegmentOverlapMs, true
+}
+
+// HasSegmentOverlapMs returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasSegmentOverlapMs() bool {
+	if o != nil && !IsNil(o.SegmentOverlapMs) {
+		return true
+	}
+
+	return false
+}
+
+// SetSegmentOverlapMs gets a reference to the given float64 and assigns it to the SegmentOverlapMs field.
+func (o *AeStoryboardOptions) SetSegmentOverlapMs(v float64) {
+	o.SegmentOverlapMs = &v
+}
+
+// GetSpriteScale returns the SpriteScale field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetSpriteScale() float64 {
+	if o == nil || IsNil(o.SpriteScale.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.SpriteScale.Get()
+}
+
+// GetSpriteScaleOk returns a tuple with the SpriteScale field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetSpriteScaleOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SpriteScale.Get(), o.SpriteScale.IsSet()
+}
+
+// HasSpriteScale returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasSpriteScale() bool {
+	if o != nil && o.SpriteScale.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSpriteScale gets a reference to the given NullableFloat64 and assigns it to the SpriteScale field.
+func (o *AeStoryboardOptions) SetSpriteScale(v float64) {
+	o.SpriteScale.Set(&v)
+}
+
+// SetSpriteScaleNil sets the value for SpriteScale to be an explicit nil
+func (o *AeStoryboardOptions) SetSpriteScaleNil() {
+	o.SpriteScale.Set(nil)
+}
+
+// UnsetSpriteScale ensures that no value is present for SpriteScale, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetSpriteScale() {
+	o.SpriteScale.Unset()
 }
 
 // GetTextureDirectory returns the TextureDirectory field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -881,6 +1461,9 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	if o.AnimationFrameRate.IsSet() {
 		toSerialize["animationFrameRate"] = o.AnimationFrameRate.Get()
 	}
+	if o.AnimationScale.IsSet() {
+		toSerialize["animationScale"] = o.AnimationScale.Get()
+	}
 	if !IsNil(o.AssetPrefix) {
 		toSerialize["assetPrefix"] = o.AssetPrefix
 	}
@@ -890,11 +1473,17 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AutoBakeFrames) {
 		toSerialize["autoBakeFrames"] = o.AutoBakeFrames
 	}
+	if !IsNil(o.Backend) {
+		toSerialize["backend"] = o.Backend
+	}
 	if o.BakeFilter.IsSet() {
 		toSerialize["bakeFilter"] = o.BakeFilter.Get()
 	}
 	if !IsNil(o.BakeTextures) {
 		toSerialize["bakeTextures"] = o.BakeTextures
+	}
+	if !IsNil(o.CacheDirectories) {
+		toSerialize["cacheDirectories"] = o.CacheDirectories
 	}
 	if !IsNil(o.ClipToLayer) {
 		toSerialize["clipToLayer"] = o.ClipToLayer
@@ -902,8 +1491,14 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	if o.Composition.IsSet() {
 		toSerialize["composition"] = o.Composition.Get()
 	}
+	if !IsNil(o.CpuCores) {
+		toSerialize["cpuCores"] = o.CpuCores
+	}
 	if o.DefaultLayer.IsSet() {
 		toSerialize["defaultLayer"] = o.DefaultLayer.Get()
+	}
+	if !IsNil(o.DiskCache) {
+		toSerialize["diskCache"] = o.DiskCache
 	}
 	if !IsNil(o.ExpandPrecompositions) {
 		toSerialize["expandPrecompositions"] = o.ExpandPrecompositions
@@ -920,14 +1515,41 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	if o.ExpressionSampleStepMs.IsSet() {
 		toSerialize["expressionSampleStepMs"] = o.ExpressionSampleStepMs.Get()
 	}
+	if o.GpuAdapter.IsSet() {
+		toSerialize["gpuAdapter"] = o.GpuAdapter.Get()
+	}
+	if o.GpuIndex.IsSet() {
+		toSerialize["gpuIndex"] = o.GpuIndex.Get()
+	}
 	if !IsNil(o.IncludeInvisible) {
 		toSerialize["includeInvisible"] = o.IncludeInvisible
 	}
 	if o.MaxBakedFrames.IsSet() {
 		toSerialize["maxBakedFrames"] = o.MaxBakedFrames.Get()
 	}
+	if o.MaxCpuCores.IsSet() {
+		toSerialize["maxCpuCores"] = o.MaxCpuCores.Get()
+	}
+	if o.MaxGpuFrames.IsSet() {
+		toSerialize["maxGpuFrames"] = o.MaxGpuFrames.Get()
+	}
+	if o.MaxGpuVramMb.IsSet() {
+		toSerialize["maxGpuVramMb"] = o.MaxGpuVramMb.Get()
+	}
+	if o.MaxMemoryMb.IsSet() {
+		toSerialize["maxMemoryMb"] = o.MaxMemoryMb.Get()
+	}
 	if !IsNil(o.PerGlyphText) {
 		toSerialize["perGlyphText"] = o.PerGlyphText
+	}
+	if !IsNil(o.SegmentBleedMs) {
+		toSerialize["segmentBleedMs"] = o.SegmentBleedMs
+	}
+	if !IsNil(o.SegmentOverlapMs) {
+		toSerialize["segmentOverlapMs"] = o.SegmentOverlapMs
+	}
+	if o.SpriteScale.IsSet() {
+		toSerialize["spriteScale"] = o.SpriteScale.Get()
 	}
 	if o.TextureDirectory.IsSet() {
 		toSerialize["textureDirectory"] = o.TextureDirectory.Get()

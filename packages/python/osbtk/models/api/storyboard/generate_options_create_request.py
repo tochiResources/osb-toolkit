@@ -17,14 +17,16 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from osbtk.models.storyboard.command_loop import CommandLoop
 from osbtk.models.storyboard.command_offset import CommandOffset
 from osbtk.models.storyboard.command_sampling import CommandSampling
 from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.storyboard.easing_intensity import EasingIntensity
 from osbtk.models.storyboard.generate_filter import GenerateFilter
+from osbtk.models.interop.processing_backend import ProcessingBackend
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,16 +35,28 @@ class GenerateOptionsCreateRequest(BaseModel):
     """
     `Generator.createGenerateOptions`: build generate options.
     """ # noqa: E501
+    animation_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for generated animation frames.", alias="animationScale")
+    backend: Optional[ProcessingBackend] = Field(default=None, description="Processing backend preference (`auto`/`cpu`/`gpu`).")
+    cache_directories: Optional[List[StrictStr]] = Field(default=None, description="Cache folder paths.", alias="cacheDirectories")
+    cpu_cores: Optional[List[Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Explicit logical CPU core indices.", alias="cpuCores")
+    disk_cache: Optional[StrictBool] = Field(default=None, description="Store generated artifacts in a disk cache.", alias="diskCache")
     easing_bake: Optional[EasingBake] = Field(default=None, description="Converts selected easings into sampled linear commands (disabled by default).", alias="easingBake")
     easing_intensities: Optional[List[EasingIntensity]] = Field(default=None, description="Easing intensities, from `Generator.createEasingIntensity`.", alias="easingIntensities")
     exclude: Optional[GenerateFilter] = Field(default=None, description="What to drop, from `Generator.createGenerateFilter`.")
+    gpu_adapter: Optional[StrictStr] = Field(default=None, description="Preferred GPU adapter name substring.", alias="gpuAdapter")
+    gpu_index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Explicit GPU adapter index.", alias="gpuIndex")
     include: Optional[GenerateFilter] = Field(default=None, description="What to keep, from `Generator.createGenerateFilter`.")
     loops: Optional[List[CommandLoop]] = Field(default=None, description="Loop groups, from `Generator.createCommandLoop`.")
+    max_cpu_cores: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU worker threads.", alias="maxCpuCores")
+    max_gpu_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU frames allowed in flight.", alias="maxGpuFrames")
+    max_gpu_vram_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU VRAM budget in MiB.", alias="maxGpuVramMb")
+    max_memory_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU memory budget in MiB.", alias="maxMemoryMb")
     multithreaded: Optional[StrictBool] = Field(default=True, description="Generate concurrently with multiple threads (default `true`).")
     offsets: Optional[List[CommandOffset]] = Field(default=None, description="Time offsets, from `Generator.createCommandOffset`.")
     sampling: Optional[CommandSampling] = Field(default=None, description="The command sampling, from `Generator.createSampling`.")
+    sprite_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for generated sprites.", alias="spriteScale")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample step in milliseconds for baked objects.", alias="timeStep")
-    __properties: ClassVar[List[str]] = ["easingBake", "easingIntensities", "exclude", "include", "loops", "multithreaded", "offsets", "sampling", "timeStep"]
+    __properties: ClassVar[List[str]] = ["animationScale", "backend", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "sampling", "spriteScale", "timeStep"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -113,6 +127,11 @@ class GenerateOptionsCreateRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of sampling
         if self.sampling:
             _dict['sampling'] = self.sampling.to_dict()
+        # set to None if animation_scale (nullable) is None
+        # and model_fields_set contains the field
+        if self.animation_scale is None and "animation_scale" in self.model_fields_set:
+            _dict['animationScale'] = None
+
         # set to None if easing_bake (nullable) is None
         # and model_fields_set contains the field
         if self.easing_bake is None and "easing_bake" in self.model_fields_set:
@@ -123,15 +142,50 @@ class GenerateOptionsCreateRequest(BaseModel):
         if self.exclude is None and "exclude" in self.model_fields_set:
             _dict['exclude'] = None
 
+        # set to None if gpu_adapter (nullable) is None
+        # and model_fields_set contains the field
+        if self.gpu_adapter is None and "gpu_adapter" in self.model_fields_set:
+            _dict['gpuAdapter'] = None
+
+        # set to None if gpu_index (nullable) is None
+        # and model_fields_set contains the field
+        if self.gpu_index is None and "gpu_index" in self.model_fields_set:
+            _dict['gpuIndex'] = None
+
         # set to None if include (nullable) is None
         # and model_fields_set contains the field
         if self.include is None and "include" in self.model_fields_set:
             _dict['include'] = None
 
+        # set to None if max_cpu_cores (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_cpu_cores is None and "max_cpu_cores" in self.model_fields_set:
+            _dict['maxCpuCores'] = None
+
+        # set to None if max_gpu_frames (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_gpu_frames is None and "max_gpu_frames" in self.model_fields_set:
+            _dict['maxGpuFrames'] = None
+
+        # set to None if max_gpu_vram_mb (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_gpu_vram_mb is None and "max_gpu_vram_mb" in self.model_fields_set:
+            _dict['maxGpuVramMb'] = None
+
+        # set to None if max_memory_mb (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_memory_mb is None and "max_memory_mb" in self.model_fields_set:
+            _dict['maxMemoryMb'] = None
+
         # set to None if sampling (nullable) is None
         # and model_fields_set contains the field
         if self.sampling is None and "sampling" in self.model_fields_set:
             _dict['sampling'] = None
+
+        # set to None if sprite_scale (nullable) is None
+        # and model_fields_set contains the field
+        if self.sprite_scale is None and "sprite_scale" in self.model_fields_set:
+            _dict['spriteScale'] = None
 
         # set to None if time_step (nullable) is None
         # and model_fields_set contains the field
@@ -150,14 +204,26 @@ class GenerateOptionsCreateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "animationScale": obj.get("animationScale"),
+            "backend": obj.get("backend"),
+            "cacheDirectories": obj.get("cacheDirectories"),
+            "cpuCores": obj.get("cpuCores"),
+            "diskCache": obj.get("diskCache"),
             "easingBake": EasingBake.from_dict(obj["easingBake"]) if obj.get("easingBake") is not None else None,
             "easingIntensities": [EasingIntensity.from_dict(_item) for _item in obj["easingIntensities"]] if obj.get("easingIntensities") is not None else None,
             "exclude": GenerateFilter.from_dict(obj["exclude"]) if obj.get("exclude") is not None else None,
+            "gpuAdapter": obj.get("gpuAdapter"),
+            "gpuIndex": obj.get("gpuIndex"),
             "include": GenerateFilter.from_dict(obj["include"]) if obj.get("include") is not None else None,
             "loops": [CommandLoop.from_dict(_item) for _item in obj["loops"]] if obj.get("loops") is not None else None,
+            "maxCpuCores": obj.get("maxCpuCores"),
+            "maxGpuFrames": obj.get("maxGpuFrames"),
+            "maxGpuVramMb": obj.get("maxGpuVramMb"),
+            "maxMemoryMb": obj.get("maxMemoryMb"),
             "multithreaded": obj.get("multithreaded") if obj.get("multithreaded") is not None else True,
             "offsets": [CommandOffset.from_dict(_item) for _item in obj["offsets"]] if obj.get("offsets") is not None else None,
             "sampling": CommandSampling.from_dict(obj["sampling"]) if obj.get("sampling") is not None else None,
+            "spriteScale": obj.get("spriteScale"),
             "timeStep": obj.get("timeStep")
         })
         return _obj

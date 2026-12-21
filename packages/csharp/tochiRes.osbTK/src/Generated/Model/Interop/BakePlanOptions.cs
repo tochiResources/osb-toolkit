@@ -50,8 +50,9 @@ namespace tochiRes.osbTK.Model
         /// <param name="format">The frame format..</param>
         /// <param name="frameRate">Render at this frame rate instead of the composition&#39;s..</param>
         /// <param name="includeInvisible">Include hidden layers. (default to false).</param>
+        /// <param name="processing">Processing backend, resource and cache settings..</param>
         /// <param name="sbPrefix">The storyboard folder the frames are referenced from (&#x60;sb&#x60;)..</param>
-        public BakePlanOptions(string assetRoot = default, bool bake3dModels = false, string composition = default, BakeFormat? format = default, double? frameRate = default, bool includeInvisible = false, string sbPrefix = default)
+        public BakePlanOptions(string assetRoot = default, bool bake3dModels = false, string composition = default, BakeFormat? format = default, double? frameRate = default, bool includeInvisible = false, ProcessingSettings processing = default, string sbPrefix = default)
         {
             this.AssetRoot = assetRoot;
             this.Bake3dModels = bake3dModels;
@@ -59,6 +60,7 @@ namespace tochiRes.osbTK.Model
             this.Format = format;
             this.FrameRate = frameRate;
             this.IncludeInvisible = includeInvisible;
+            this.Processing = processing;
             this.SbPrefix = sbPrefix;
         }
 
@@ -98,6 +100,13 @@ namespace tochiRes.osbTK.Model
         public bool IncludeInvisible { get; set; }
 
         /// <summary>
+        /// Processing backend, resource and cache settings.
+        /// </summary>
+        /// <value>Processing backend, resource and cache settings.</value>
+        [DataMember(Name = "processing", EmitDefaultValue = false)]
+        public ProcessingSettings Processing { get; set; }
+
+        /// <summary>
         /// The storyboard folder the frames are referenced from (&#x60;sb&#x60;).
         /// </summary>
         /// <value>The storyboard folder the frames are referenced from (&#x60;sb&#x60;).</value>
@@ -118,6 +127,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Format: ").Append(Format).Append("\n");
             sb.Append("  FrameRate: ").Append(FrameRate).Append("\n");
             sb.Append("  IncludeInvisible: ").Append(IncludeInvisible).Append("\n");
+            sb.Append("  Processing: ").Append(Processing).Append("\n");
             sb.Append("  SbPrefix: ").Append(SbPrefix).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

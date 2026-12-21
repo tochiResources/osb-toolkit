@@ -66,6 +66,7 @@ from osbtk.models.api.scene.optional_world_result import OptionalWorldResult
 from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.api.curve.path_request import PathRequest
+from osbtk.models.interop.processing_backend import ProcessingBackend
 from osbtk.models.api.core.random_int_request import RandomIntRequest
 from osbtk.models.api.core.random_request import RandomRequest
 from osbtk.models.api.core.random_seed_request import RandomSeedRequest
@@ -1858,7 +1859,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float], *, easingBake: Optional[EasingBake] = None, easingIntensities: Optional[List[EasingIntensity]] = None, exclude: Optional[GenerateFilter] = None, include: Optional[GenerateFilter] = None, loops: Optional[List[CommandLoop]] = None, multithreaded: Optional[bool] = None, offsets: Optional[List[CommandOffset]] = None) -> GenerateOptions:
+    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float], *, animationScale: Optional[float] = None, backend: Optional[ProcessingBackend] = None, cacheDirectories: Optional[List[str]] = None, cpuCores: Optional[List[int]] = None, diskCache: Optional[bool] = None, easingBake: Optional[EasingBake] = None, easingIntensities: Optional[List[EasingIntensity]] = None, exclude: Optional[GenerateFilter] = None, gpuAdapter: Optional[str] = None, gpuIndex: Optional[int] = None, include: Optional[GenerateFilter] = None, loops: Optional[List[CommandLoop]] = None, maxCpuCores: Optional[int] = None, maxGpuFrames: Optional[int] = None, maxGpuVramMb: Optional[int] = None, maxMemoryMb: Optional[int] = None, multithreaded: Optional[bool] = None, offsets: Optional[List[CommandOffset]] = None, spriteScale: Optional[float] = None) -> GenerateOptions:
         """Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
 
         Args:

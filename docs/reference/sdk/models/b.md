@@ -86,11 +86,13 @@ The storyboard object a bake becomes.
 
 The bake plan of a project.
 
-| Name                                                                                        | Type                                                     | Required | Description                                              |
-| ------------------------------------------------------------------------------------------- | -------------------------------------------------------- | -------- | -------------------------------------------------------- |
-| `bakeCount` (TypeScript, Java, Python) · `BakeCount` (C#, Go) · `bake_count` (Rust, C++)    | `integer`                                                | yes      | How many layers are baked.                               |
-| `frameCount` (TypeScript, Java, Python) · `FrameCount` (C#, Go) · `frame_count` (Rust, C++) | `integer`                                                | yes      | How many frames are rendered in total.                   |
-| `layers` (TypeScript, Java, Python, Rust, C++) · `Layers` (C#, Go)                          | [BakePlanLayer](/reference/sdk/models/b#BakePlanLayer)[] | yes      | Every considered layer, in composition then layer order. |
+| Name                                                                                              | Type                                                     | Required | Description                                                                       |
+| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | -------- | --------------------------------------------------------------------------------- |
+| `bakeCount` (TypeScript, Java, Python) · `BakeCount` (C#, Go) · `bake_count` (Rust, C++)          | `integer`                                                | yes      | How many layers are baked.                                                        |
+| `frameCount` (TypeScript, Java, Python) · `FrameCount` (C#, Go) · `frame_count` (Rust, C++)       | `integer`                                                | yes      | How many frames are rendered in total.                                            |
+| `layers` (TypeScript, Java, Python, Rust, C++) · `Layers` (C#, Go)                                | [BakePlanLayer](/reference/sdk/models/b#BakePlanLayer)[] | yes      | Every considered layer, in composition then layer order.                          |
+| `skipped` (TypeScript, Java, Python, Rust, C++) · `Skipped` (C#, Go)                              | `string`[]                                               | yes      | Layers/effects skipped by the active backend (e.g. GPU-only effects in CPU mode). |
+| `skippedCount` (TypeScript, Java, Python) · `SkippedCount` (C#, Go) · `skipped_count` (Rust, C++) | `integer`                                                | yes      | How many layers were skipped for backend/resource reasons.                        |
 
 ## BakePlanLayer {#BakePlanLayer}
 
@@ -114,15 +116,16 @@ One classified layer.
 
 Options for [`plan_bakes`].
 
-| Name                                                                                                          | Type                                             | Required | Description                                                  |
-| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ------------------------------------------------------------ |
-| `assetRoot` (TypeScript, Java, Python) · `AssetRoot` (C#, Go) · `asset_root` (Rust, C++)                      | `string` \| `null`                               |          | The project asset folder the frames go to (`assets`).        |
-| `bake3dModels` (TypeScript, Java, Python) · `Bake3dModels` (C#, Go) · `bake3d_models` (Rust, C++)             | `boolean`                                        |          | Bake 3D model layers instead of synthesizing them.           |
-| `composition` (TypeScript, Java, Python, Rust, C++) · `Composition` (C#, Go)                                  | `string` \| `null`                               |          | Only plan this composition (every composition when omitted). |
-| `format` (TypeScript, Java, Python, Rust, C++) · `Format` (C#, Go)                                            | [BakeFormat](/reference/sdk/models/b#BakeFormat) |          | The frame format.                                            |
-| `frameRate` (TypeScript, Java, Python) · `FrameRate` (C#, Go) · `frame_rate` (Rust, C++)                      | `number` \| `null`                               |          | Render at this frame rate instead of the composition's.      |
-| `includeInvisible` (TypeScript, Java, Python) · `IncludeInvisible` (C#, Go) · `include_invisible` (Rust, C++) | `boolean`                                        |          | Include hidden layers.                                       |
-| `sbPrefix` (TypeScript, Java, Python) · `SbPrefix` (C#, Go) · `sb_prefix` (Rust, C++)                         | `string` \| `null`                               |          | The storyboard folder the frames are referenced from (`sb`). |
+| Name                                                                                                          | Type                                                             | Required | Description                                                  |
+| ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------------------------------------------------ |
+| `assetRoot` (TypeScript, Java, Python) · `AssetRoot` (C#, Go) · `asset_root` (Rust, C++)                      | `string` \| `null`                                               |          | The project asset folder the frames go to (`assets`).        |
+| `bake3dModels` (TypeScript, Java, Python) · `Bake3dModels` (C#, Go) · `bake3d_models` (Rust, C++)             | `boolean`                                                        |          | Bake 3D model layers instead of synthesizing them.           |
+| `composition` (TypeScript, Java, Python, Rust, C++) · `Composition` (C#, Go)                                  | `string` \| `null`                                               |          | Only plan this composition (every composition when omitted). |
+| `format` (TypeScript, Java, Python, Rust, C++) · `Format` (C#, Go)                                            | [BakeFormat](/reference/sdk/models/b#BakeFormat)                 |          | The frame format.                                            |
+| `frameRate` (TypeScript, Java, Python) · `FrameRate` (C#, Go) · `frame_rate` (Rust, C++)                      | `number` \| `null`                                               |          | Render at this frame rate instead of the composition's.      |
+| `includeInvisible` (TypeScript, Java, Python) · `IncludeInvisible` (C#, Go) · `include_invisible` (Rust, C++) | `boolean`                                                        |          | Include hidden layers.                                       |
+| `processing` (TypeScript, Java, Python, Rust, C++) · `Processing` (C#, Go)                                    | [ProcessingSettings](/reference/sdk/models/p#ProcessingSettings) |          | Processing backend, resource and cache settings.             |
+| `sbPrefix` (TypeScript, Java, Python) · `SbPrefix` (C#, Go) · `sb_prefix` (Rust, C++)                         | `string` \| `null`                                               |          | The storyboard folder the frames are referenced from (`sb`). |
 
 ## Beatmap {#Beatmap}
 

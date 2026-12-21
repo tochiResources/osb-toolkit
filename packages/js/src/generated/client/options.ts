@@ -91,6 +91,7 @@ import type { OsbLoopType } from '../models/core/OsbLoopType';
 import type { OsbOrigin } from '../models/core/OsbOrigin';
 import type { ParameterType } from '../models/command/ParameterType';
 import type { PixelFormat } from '../models/media/PixelFormat';
+import type { ProcessingBackend } from '../models/interop/ProcessingBackend';
 import type { ProjectManifest } from '../models/project/ProjectManifest';
 import type { ProjectionContext } from '../models/orientation/ProjectionContext';
 import type { Quaternion } from '../models/core/Quaternion';
@@ -3671,6 +3672,26 @@ export function isGenerateFilterCreateOptions(value: unknown): value is Generate
  */
 export interface GenerateOptionsCreateOptions {
     /**
+     * Render resolution multiplier for generated animation frames.
+     */
+    animationScale?: number | null;
+    /**
+     * Processing backend preference (`auto`/`cpu`/`gpu`).
+     */
+    backend?: ProcessingBackend;
+    /**
+     * Cache folder paths.
+     */
+    cacheDirectories?: string[];
+    /**
+     * Explicit logical CPU core indices.
+     */
+    cpuCores?: number[];
+    /**
+     * Store generated artifacts in a disk cache.
+     */
+    diskCache?: boolean;
+    /**
      * Converts selected easings into sampled linear commands (disabled by default).
      */
     easingBake?: EasingBake | null;
@@ -3683,6 +3704,14 @@ export interface GenerateOptionsCreateOptions {
      */
     exclude?: GenerateFilter | null;
     /**
+     * Preferred GPU adapter name substring.
+     */
+    gpuAdapter?: string | null;
+    /**
+     * Explicit GPU adapter index.
+     */
+    gpuIndex?: number | null;
+    /**
      * What to keep, from `Generator.createGenerateFilter`.
      */
     include?: GenerateFilter | null;
@@ -3690,6 +3719,22 @@ export interface GenerateOptionsCreateOptions {
      * Loop groups, from `Generator.createCommandLoop`.
      */
     loops?: CommandLoop[];
+    /**
+     * Maximum CPU worker threads.
+     */
+    maxCpuCores?: number | null;
+    /**
+     * Maximum GPU frames allowed in flight.
+     */
+    maxGpuFrames?: number | null;
+    /**
+     * Maximum GPU VRAM budget in MiB.
+     */
+    maxGpuVramMb?: number | null;
+    /**
+     * Maximum CPU memory budget in MiB.
+     */
+    maxMemoryMb?: number | null;
     /**
      * Generate concurrently with multiple threads (default `true`).
      */
@@ -3703,6 +3748,10 @@ export interface GenerateOptionsCreateOptions {
      */
     sampling?: CommandSampling | null;
     /**
+     * Render resolution multiplier for generated sprites.
+     */
+    spriteScale?: number | null;
+    /**
      * The sample step in milliseconds for baked objects.
      */
     timeStep?: number | null;
@@ -3710,7 +3759,7 @@ export interface GenerateOptionsCreateOptions {
 
 /** Type guard for {@link GenerateOptionsCreateOptions}. */
 export function isGenerateOptionsCreateOptions(value: unknown): value is GenerateOptionsCreateOptions {
-    return typeof value === 'object' && value !== null && ('easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'include' in value || 'loops' in value || 'multithreaded' in value || 'offsets' in value || 'sampling' in value || 'timeStep' in value);
+    return typeof value === 'object' && value !== null && ('animationScale' in value || 'backend' in value || 'cacheDirectories' in value || 'cpuCores' in value || 'diskCache' in value || 'easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'gpuAdapter' in value || 'gpuIndex' in value || 'include' in value || 'loops' in value || 'maxCpuCores' in value || 'maxGpuFrames' in value || 'maxGpuVramMb' in value || 'maxMemoryMb' in value || 'multithreaded' in value || 'offsets' in value || 'sampling' in value || 'spriteScale' in value || 'timeStep' in value);
 }
 
 /**

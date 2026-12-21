@@ -153,7 +153,7 @@ export function tagCategory(tag: string): Category {
 const modelRules: [RegExp, Category][] = [
   // After Effects projects, import plans, render bakes, script generation and adapters.
   [
-    /^(?:Ae[A-Z]|Import(?:Plan|Layer|Audio|Structure|Estimate|Visibility)|VisibilityWindow|Bake(?:Plan|Format|Output)|LayerTreatment|RenderPlanBakes|Scriptgen|GeneratedFiles?$|StorybrewScriptOptions|SdkLanguage|Adapter)/,
+    /^(?:Ae[A-Z]|Import(?:Plan|Layer|Audio|Structure|Estimate|Visibility)|VisibilityWindow|Bake(?:Plan|Format|Output)|LayerTreatment|RenderPlanBakes|Scriptgen|GeneratedFiles?$|StorybrewScriptOptions|SdkLanguage|Adapter|Processing(?:Backend|Settings))/,
     'interop',
   ],
   // Project packages, archives and asset manifests.

@@ -69,6 +69,16 @@ public class BakePlan {
   @javax.annotation.Nonnull
   private List<BakePlanLayer> layers = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_SKIPPED = "skipped";
+  @SerializedName(SERIALIZED_NAME_SKIPPED)
+  @javax.annotation.Nonnull
+  private List<String> skipped = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_SKIPPED_COUNT = "skippedCount";
+  @SerializedName(SERIALIZED_NAME_SKIPPED_COUNT)
+  @javax.annotation.Nonnull
+  private Integer skippedCount;
+
   public BakePlan() {
   }
 
@@ -78,11 +88,15 @@ public class BakePlan {
    * @param bakeCount the bakeCount value
    * @param frameCount the frameCount value
    * @param layers the layers value
+   * @param skipped the skipped value
+   * @param skippedCount the skippedCount value
    */
-  public BakePlan(Integer bakeCount, Integer frameCount, List<BakePlanLayer> layers) {
+  public BakePlan(Integer bakeCount, Integer frameCount, List<BakePlanLayer> layers, List<String> skipped, Integer skippedCount) {
     this.bakeCount = java.util.Objects.requireNonNull(bakeCount, "bakeCount");
     this.frameCount = java.util.Objects.requireNonNull(frameCount, "frameCount");
     this.layers = java.util.Objects.requireNonNull(layers, "layers");
+    this.skipped = java.util.Objects.requireNonNull(skipped, "skipped");
+    this.skippedCount = java.util.Objects.requireNonNull(skippedCount, "skippedCount");
   }
 
   public BakePlan bakeCount(@javax.annotation.Nonnull Integer bakeCount) {
@@ -152,6 +166,53 @@ public class BakePlan {
   }
 
 
+  public BakePlan skipped(@javax.annotation.Nonnull List<String> skipped) {
+    this.skipped = skipped;
+    return this;
+  }
+
+  public BakePlan addSkippedItem(String skippedItem) {
+    if (this.skipped == null) {
+      this.skipped = new ArrayList<>();
+    }
+    this.skipped.add(skippedItem);
+    return this;
+  }
+
+  /**
+   * Layers/effects skipped by the active backend (e.g. GPU-only effects in CPU mode).
+   * @return skipped
+   */
+  @javax.annotation.Nonnull
+  public List<String> getSkipped() {
+    return skipped;
+  }
+
+  public void setSkipped(@javax.annotation.Nonnull List<String> skipped) {
+    this.skipped = skipped;
+  }
+
+
+  public BakePlan skippedCount(@javax.annotation.Nonnull Integer skippedCount) {
+    this.skippedCount = skippedCount;
+    return this;
+  }
+
+  /**
+   * How many layers were skipped for backend/resource reasons.
+   * minimum: 0
+   * @return skippedCount
+   */
+  @javax.annotation.Nonnull
+  public Integer getSkippedCount() {
+    return skippedCount;
+  }
+
+  public void setSkippedCount(@javax.annotation.Nonnull Integer skippedCount) {
+    this.skippedCount = skippedCount;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -164,12 +225,14 @@ public class BakePlan {
     BakePlan bakePlan = (BakePlan) o;
     return Objects.equals(this.bakeCount, bakePlan.bakeCount) &&
         Objects.equals(this.frameCount, bakePlan.frameCount) &&
-        Objects.equals(this.layers, bakePlan.layers);
+        Objects.equals(this.layers, bakePlan.layers) &&
+        Objects.equals(this.skipped, bakePlan.skipped) &&
+        Objects.equals(this.skippedCount, bakePlan.skippedCount);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bakeCount, frameCount, layers);
+    return Objects.hash(bakeCount, frameCount, layers, skipped, skippedCount);
   }
 
   @Override
@@ -179,6 +242,8 @@ public class BakePlan {
     sb.append("    bakeCount: ").append(toIndentedString(bakeCount)).append("\n");
     sb.append("    frameCount: ").append(toIndentedString(frameCount)).append("\n");
     sb.append("    layers: ").append(toIndentedString(layers)).append("\n");
+    sb.append("    skipped: ").append(toIndentedString(skipped)).append("\n");
+    sb.append("    skippedCount: ").append(toIndentedString(skippedCount)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -197,10 +262,10 @@ public class BakePlan {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("bakeCount", "frameCount", "layers"));
+    openapiFields = new HashSet<String>(Arrays.asList("bakeCount", "frameCount", "layers", "skipped", "skippedCount"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("bakeCount", "frameCount", "layers"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("bakeCount", "frameCount", "layers", "skipped", "skippedCount"));
   }
 
   /**
@@ -240,6 +305,12 @@ public class BakePlan {
         for (int i = 0; i < jsonArraylayers.size(); i++) {
           BakePlanLayer.validateJsonElement(jsonArraylayers.get(i));
         }
+      }
+      // ensure the required json array is present
+      if (jsonObj.get("skipped") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("skipped").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `skipped` to be an array in the JSON string but got `%s`", jsonObj.get("skipped").toString()));
       }
   }
 

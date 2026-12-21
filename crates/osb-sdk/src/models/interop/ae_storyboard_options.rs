@@ -22,6 +22,14 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub animation_frame_rate: Option<Option<f64>>,
+    /// Render resolution multiplier for animation frame sequences (default: `spriteScale`, then 1.0). Scale commands are compensated as well.
+    #[serde(
+        rename = "animationScale",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub animation_scale: Option<Option<f64>>,
     /// Prepended to each asset path (e.g. `sb/`).
     #[serde(rename = "assetPrefix", skip_serializing_if = "Option::is_none")]
     pub asset_prefix: Option<String>,
@@ -31,6 +39,9 @@ pub struct AeStoryboardOptions {
     /// Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).
     #[serde(rename = "autoBakeFrames", skip_serializing_if = "Option::is_none")]
     pub auto_bake_frames: Option<bool>,
+    /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
+    #[serde(rename = "backend", skip_serializing_if = "Option::is_none")]
+    pub backend: Option<models::ProcessingBackend>,
     /// Fine-grained composition/layer/type/effect/channel/dimension selection.
     #[serde(
         rename = "bakeFilter",
@@ -42,6 +53,9 @@ pub struct AeStoryboardOptions {
     /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
     #[serde(rename = "bakeTextures", skip_serializing_if = "Option::is_none")]
     pub bake_textures: Option<bool>,
+    /// Cache folder paths (all created when missing; writes go to the first).
+    #[serde(rename = "cacheDirectories", skip_serializing_if = "Option::is_none")]
+    pub cache_directories: Option<Vec<String>>,
     /// Clip each sprite's commands to its layer's in/out points.
     #[serde(rename = "clipToLayer", skip_serializing_if = "Option::is_none")]
     pub clip_to_layer: Option<bool>,
@@ -53,6 +67,9 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub composition: Option<Option<String>>,
+    /// Explicit logical CPU core indices to use.
+    #[serde(rename = "cpuCores", skip_serializing_if = "Option::is_none")]
+    pub cpu_cores: Option<Vec<i32>>,
     /// The osu! layer for layers without an assigned one (`Background`).
     #[serde(
         rename = "defaultLayer",
@@ -61,6 +78,9 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub default_layer: Option<Option<models::OsbLayer>>,
+    /// Store generated textures and frames on disk instead of only in memory.
+    #[serde(rename = "diskCache", skip_serializing_if = "Option::is_none")]
+    pub disk_cache: Option<bool>,
     /// Expand precomposition layers into their child layers (default true).
     #[serde(
         rename = "expandPrecompositions",
@@ -94,6 +114,22 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub expression_sample_step_ms: Option<Option<f64>>,
+    /// Preferred GPU adapter name substring.
+    #[serde(
+        rename = "gpuAdapter",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gpu_adapter: Option<Option<String>>,
+    /// Explicit GPU adapter index.
+    #[serde(
+        rename = "gpuIndex",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gpu_index: Option<Option<i32>>,
     /// Include layers that are not visible.
     #[serde(rename = "includeInvisible", skip_serializing_if = "Option::is_none")]
     pub include_invisible: Option<bool>,
@@ -105,9 +141,55 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub max_baked_frames: Option<Option<i32>>,
+    /// Maximum CPU worker threads.
+    #[serde(
+        rename = "maxCpuCores",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_cpu_cores: Option<Option<i32>>,
+    /// Maximum GPU frames allowed in flight.
+    #[serde(
+        rename = "maxGpuFrames",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_gpu_frames: Option<Option<i32>>,
+    /// Maximum GPU VRAM budget in MiB.
+    #[serde(
+        rename = "maxGpuVramMb",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_gpu_vram_mb: Option<Option<i32>>,
+    /// Maximum CPU memory budget in MiB.
+    #[serde(
+        rename = "maxMemoryMb",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_memory_mb: Option<Option<i32>>,
     /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
     #[serde(rename = "perGlyphText", skip_serializing_if = "Option::is_none")]
     pub per_glyph_text: Option<bool>,
+    /// Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.
+    #[serde(rename = "segmentBleedMs", skip_serializing_if = "Option::is_none")]
+    pub segment_bleed_ms: Option<f64>,
+    /// Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.
+    #[serde(rename = "segmentOverlapMs", skip_serializing_if = "Option::is_none")]
+    pub segment_overlap_ms: Option<f64>,
+    /// Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged.
+    #[serde(
+        rename = "spriteScale",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sprite_scale: Option<Option<f64>>,
     /// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
     #[serde(
         rename = "textureDirectory",
@@ -134,22 +216,36 @@ impl AeStoryboardOptions {
     pub fn new() -> AeStoryboardOptions {
         AeStoryboardOptions {
             animation_frame_rate: None,
+            animation_scale: None,
             asset_prefix: None,
             asset_strip_prefix: None,
             auto_bake_frames: None,
+            backend: None,
             bake_filter: None,
             bake_textures: None,
+            cache_directories: None,
             clip_to_layer: None,
             composition: None,
+            cpu_cores: None,
             default_layer: None,
+            disk_cache: None,
             expand_precompositions: None,
             expression_enabled: None,
             expression_errors: None,
             expression_max_steps: None,
             expression_sample_step_ms: None,
+            gpu_adapter: None,
+            gpu_index: None,
             include_invisible: None,
             max_baked_frames: None,
+            max_cpu_cores: None,
+            max_gpu_frames: None,
+            max_gpu_vram_mb: None,
+            max_memory_mb: None,
             per_glyph_text: None,
+            segment_bleed_ms: None,
+            segment_overlap_ms: None,
+            sprite_scale: None,
             texture_directory: None,
             texture_prefix: None,
             texture_supersample: None,

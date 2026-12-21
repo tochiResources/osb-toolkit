@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.interop.bake_format import BakeFormat
+from osbtk.models.interop.processing_settings import ProcessingSettings
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,8 +35,9 @@ class BakePlanOptions(BaseModel):
     format: Optional[BakeFormat] = Field(default=None, description="The frame format.")
     frame_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render at this frame rate instead of the composition's.", alias="frameRate")
     include_invisible: Optional[StrictBool] = Field(default=False, description="Include hidden layers.", alias="includeInvisible")
+    processing: Optional[ProcessingSettings] = Field(default=None, description="Processing backend, resource and cache settings.")
     sb_prefix: Optional[StrictStr] = Field(default=None, description="The storyboard folder the frames are referenced from (`sb`).", alias="sbPrefix")
-    __properties: ClassVar[List[str]] = ["assetRoot", "bake3dModels", "composition", "format", "frameRate", "includeInvisible", "sbPrefix"]
+    __properties: ClassVar[List[str]] = ["assetRoot", "bake3dModels", "composition", "format", "frameRate", "includeInvisible", "processing", "sbPrefix"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -76,6 +78,9 @@ class BakePlanOptions(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of processing
+        if self.processing:
+            _dict['processing'] = self.processing.to_dict()
         # set to None if asset_root (nullable) is None
         # and model_fields_set contains the field
         if self.asset_root is None and "asset_root" in self.model_fields_set:
@@ -114,6 +119,7 @@ class BakePlanOptions(BaseModel):
             "format": obj.get("format"),
             "frameRate": obj.get("frameRate"),
             "includeInvisible": obj.get("includeInvisible") if obj.get("includeInvisible") is not None else False,
+            "processing": ProcessingSettings.from_dict(obj["processing"]) if obj.get("processing") is not None else None,
             "sbPrefix": obj.get("sbPrefix")
         })
         return _obj

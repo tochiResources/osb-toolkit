@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
 from osbtk.models.interop.bake_plan_layer import BakePlanLayer
@@ -35,7 +35,9 @@ class BakePlan(BaseModel):
     bake_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="How many layers are baked.", alias="bakeCount")
     frame_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="How many frames are rendered in total.", alias="frameCount")
     layers: List[BakePlanLayer] = Field(description="Every considered layer, in composition then layer order.")
-    __properties: ClassVar[List[str]] = ["bakeCount", "frameCount", "layers"]
+    skipped: List[StrictStr] = Field(description="Layers/effects skipped by the active backend (e.g. GPU-only effects in CPU mode).")
+    skipped_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="How many layers were skipped for backend/resource reasons.", alias="skippedCount")
+    __properties: ClassVar[List[str]] = ["bakeCount", "frameCount", "layers", "skipped", "skippedCount"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -50,6 +52,8 @@ class BakePlan(BaseModel):
         bake_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
         frame_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
         layers: List[BakePlanLayer] = _MODEL_FIELD_UNSET,
+        skipped: List[StrictStr] = _MODEL_FIELD_UNSET,
+        skipped_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -59,6 +63,10 @@ class BakePlan(BaseModel):
             data["frame_count"] = frame_count
         if layers is not _MODEL_FIELD_UNSET:
             data["layers"] = layers
+        if skipped is not _MODEL_FIELD_UNSET:
+            data["skipped"] = skipped
+        if skipped_count is not _MODEL_FIELD_UNSET:
+            data["skipped_count"] = skipped_count
         super().__init__(**data)
 
     def to_str(self) -> str:
@@ -112,7 +120,9 @@ class BakePlan(BaseModel):
         _obj = cls.model_validate({
             "bakeCount": obj.get("bakeCount"),
             "frameCount": obj.get("frameCount"),
-            "layers": [BakePlanLayer.from_dict(_item) for _item in obj["layers"]] if obj.get("layers") is not None else None
+            "layers": [BakePlanLayer.from_dict(_item) for _item in obj["layers"]] if obj.get("layers") is not None else None,
+            "skipped": obj.get("skipped"),
+            "skippedCount": obj.get("skippedCount")
         })
         return _obj
 

@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from osbtk.models.interop.ae_bake_filter import AeBakeFilter
 from osbtk.models.interop.ae_expression_error_mode import AeExpressionErrorMode
 from osbtk.models.core.osb_layer import OsbLayer
+from osbtk.models.interop.processing_backend import ProcessingBackend
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,26 +33,40 @@ class AeStoryboardOptions(BaseModel):
     Options for [`from_ae_project`].
     """ # noqa: E501
     animation_frame_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).", alias="animationFrameRate")
+    animation_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for animation frame sequences (default: `spriteScale`, then 1.0). Scale commands are compensated as well.", alias="animationScale")
     asset_prefix: Optional[StrictStr] = Field(default='', description="Prepended to each asset path (e.g. `sb/`).", alias="assetPrefix")
     asset_strip_prefix: Optional[StrictStr] = Field(default='', description="Removed from the start of each asset path when present (e.g. `assets/`).", alias="assetStripPrefix")
     auto_bake_frames: Optional[StrictBool] = Field(default=True, description="Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).", alias="autoBakeFrames")
+    backend: Optional[ProcessingBackend] = Field(default=None, description="Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).")
     bake_filter: Optional[AeBakeFilter] = Field(default=None, description="Fine-grained composition/layer/type/effect/channel/dimension selection.", alias="bakeFilter")
     bake_textures: Optional[StrictBool] = Field(default=True, description="Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).", alias="bakeTextures")
+    cache_directories: Optional[List[StrictStr]] = Field(default=None, description="Cache folder paths (all created when missing; writes go to the first).", alias="cacheDirectories")
     clip_to_layer: Optional[StrictBool] = Field(default=False, description="Clip each sprite's commands to its layer's in/out points.", alias="clipToLayer")
     composition: Optional[StrictStr] = Field(default=None, description="Bake only the composition with this name (every composition when unset).")
+    cpu_cores: Optional[List[Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Explicit logical CPU core indices to use.", alias="cpuCores")
     default_layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer for layers without an assigned one (`Background`).", alias="defaultLayer")
+    disk_cache: Optional[StrictBool] = Field(default=False, description="Store generated textures and frames on disk instead of only in memory.", alias="diskCache")
     expand_precompositions: Optional[StrictBool] = Field(default=True, description="Expand precomposition layers into their child layers (default true).", alias="expandPrecompositions")
     expression_enabled: Optional[StrictBool] = Field(default=True, description="Evaluate enabled property expressions into sampled channels (default true).", alias="expressionEnabled")
     expression_errors: Optional[AeExpressionErrorMode] = Field(default=None, description="Expression error policy (`fallback` by default).", alias="expressionErrors")
     expression_max_steps: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum expression samples per channel (default 10000).", alias="expressionMaxSteps")
     expression_sample_step_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Expression sampling step in milliseconds (default 1000 / 60).", alias="expressionSampleStepMs")
+    gpu_adapter: Optional[StrictStr] = Field(default=None, description="Preferred GPU adapter name substring.", alias="gpuAdapter")
+    gpu_index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Explicit GPU adapter index.", alias="gpuIndex")
     include_invisible: Optional[StrictBool] = Field(default=False, description="Include layers that are not visible.", alias="includeInvisible")
     max_baked_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum number of frames generated for one layer (default 600).", alias="maxBakedFrames")
+    max_cpu_cores: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU worker threads.", alias="maxCpuCores")
+    max_gpu_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU frames allowed in flight.", alias="maxGpuFrames")
+    max_gpu_vram_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU VRAM budget in MiB.", alias="maxGpuVramMb")
+    max_memory_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU memory budget in MiB.", alias="maxMemoryMb")
     per_glyph_text: Optional[StrictBool] = Field(default=False, description="Bake text layers as per-glyph sprites with M/S/R/F/C commands.", alias="perGlyphText")
+    segment_bleed_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.", alias="segmentBleedMs")
+    segment_overlap_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.", alias="segmentOverlapMs")
+    sprite_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged.", alias="spriteScale")
     texture_directory: Optional[StrictStr] = Field(default=None, description="Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.", alias="textureDirectory")
     texture_prefix: Optional[StrictStr] = Field(default=None, description="Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).", alias="texturePrefix")
     texture_supersample: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=1, description="Supersampling factor used for generated shape/solid textures.", alias="textureSupersample")
-    __properties: ClassVar[List[str]] = ["animationFrameRate", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "bakeFilter", "bakeTextures", "clipToLayer", "composition", "defaultLayer", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible", "maxBakedFrames", "perGlyphText", "textureDirectory", "texturePrefix", "textureSupersample"]
+    __properties: ClassVar[List[str]] = ["animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -100,6 +115,11 @@ class AeStoryboardOptions(BaseModel):
         if self.animation_frame_rate is None and "animation_frame_rate" in self.model_fields_set:
             _dict['animationFrameRate'] = None
 
+        # set to None if animation_scale (nullable) is None
+        # and model_fields_set contains the field
+        if self.animation_scale is None and "animation_scale" in self.model_fields_set:
+            _dict['animationScale'] = None
+
         # set to None if bake_filter (nullable) is None
         # and model_fields_set contains the field
         if self.bake_filter is None and "bake_filter" in self.model_fields_set:
@@ -130,10 +150,45 @@ class AeStoryboardOptions(BaseModel):
         if self.expression_sample_step_ms is None and "expression_sample_step_ms" in self.model_fields_set:
             _dict['expressionSampleStepMs'] = None
 
+        # set to None if gpu_adapter (nullable) is None
+        # and model_fields_set contains the field
+        if self.gpu_adapter is None and "gpu_adapter" in self.model_fields_set:
+            _dict['gpuAdapter'] = None
+
+        # set to None if gpu_index (nullable) is None
+        # and model_fields_set contains the field
+        if self.gpu_index is None and "gpu_index" in self.model_fields_set:
+            _dict['gpuIndex'] = None
+
         # set to None if max_baked_frames (nullable) is None
         # and model_fields_set contains the field
         if self.max_baked_frames is None and "max_baked_frames" in self.model_fields_set:
             _dict['maxBakedFrames'] = None
+
+        # set to None if max_cpu_cores (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_cpu_cores is None and "max_cpu_cores" in self.model_fields_set:
+            _dict['maxCpuCores'] = None
+
+        # set to None if max_gpu_frames (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_gpu_frames is None and "max_gpu_frames" in self.model_fields_set:
+            _dict['maxGpuFrames'] = None
+
+        # set to None if max_gpu_vram_mb (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_gpu_vram_mb is None and "max_gpu_vram_mb" in self.model_fields_set:
+            _dict['maxGpuVramMb'] = None
+
+        # set to None if max_memory_mb (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_memory_mb is None and "max_memory_mb" in self.model_fields_set:
+            _dict['maxMemoryMb'] = None
+
+        # set to None if sprite_scale (nullable) is None
+        # and model_fields_set contains the field
+        if self.sprite_scale is None and "sprite_scale" in self.model_fields_set:
+            _dict['spriteScale'] = None
 
         # set to None if texture_directory (nullable) is None
         # and model_fields_set contains the field
@@ -158,22 +213,36 @@ class AeStoryboardOptions(BaseModel):
 
         _obj = cls.model_validate({
             "animationFrameRate": obj.get("animationFrameRate"),
+            "animationScale": obj.get("animationScale"),
             "assetPrefix": obj.get("assetPrefix") if obj.get("assetPrefix") is not None else '',
             "assetStripPrefix": obj.get("assetStripPrefix") if obj.get("assetStripPrefix") is not None else '',
             "autoBakeFrames": obj.get("autoBakeFrames") if obj.get("autoBakeFrames") is not None else True,
+            "backend": obj.get("backend"),
             "bakeFilter": AeBakeFilter.from_dict(obj["bakeFilter"]) if obj.get("bakeFilter") is not None else None,
             "bakeTextures": obj.get("bakeTextures") if obj.get("bakeTextures") is not None else True,
+            "cacheDirectories": obj.get("cacheDirectories"),
             "clipToLayer": obj.get("clipToLayer") if obj.get("clipToLayer") is not None else False,
             "composition": obj.get("composition"),
+            "cpuCores": obj.get("cpuCores"),
             "defaultLayer": obj.get("defaultLayer"),
+            "diskCache": obj.get("diskCache") if obj.get("diskCache") is not None else False,
             "expandPrecompositions": obj.get("expandPrecompositions") if obj.get("expandPrecompositions") is not None else True,
             "expressionEnabled": obj.get("expressionEnabled") if obj.get("expressionEnabled") is not None else True,
             "expressionErrors": obj.get("expressionErrors"),
             "expressionMaxSteps": obj.get("expressionMaxSteps"),
             "expressionSampleStepMs": obj.get("expressionSampleStepMs"),
+            "gpuAdapter": obj.get("gpuAdapter"),
+            "gpuIndex": obj.get("gpuIndex"),
             "includeInvisible": obj.get("includeInvisible") if obj.get("includeInvisible") is not None else False,
             "maxBakedFrames": obj.get("maxBakedFrames"),
+            "maxCpuCores": obj.get("maxCpuCores"),
+            "maxGpuFrames": obj.get("maxGpuFrames"),
+            "maxGpuVramMb": obj.get("maxGpuVramMb"),
+            "maxMemoryMb": obj.get("maxMemoryMb"),
             "perGlyphText": obj.get("perGlyphText") if obj.get("perGlyphText") is not None else False,
+            "segmentBleedMs": obj.get("segmentBleedMs") if obj.get("segmentBleedMs") is not None else 0,
+            "segmentOverlapMs": obj.get("segmentOverlapMs") if obj.get("segmentOverlapMs") is not None else 0,
+            "spriteScale": obj.get("spriteScale"),
             "textureDirectory": obj.get("textureDirectory"),
             "texturePrefix": obj.get("texturePrefix"),
             "textureSupersample": obj.get("textureSupersample") if obj.get("textureSupersample") is not None else 1

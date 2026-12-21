@@ -45,7 +45,9 @@ namespace tochiRes.osbTK.Model
         /// <param name="bakeCount">How many layers are baked. (required).</param>
         /// <param name="frameCount">How many frames are rendered in total. (required).</param>
         /// <param name="layers">Every considered layer, in composition then layer order. (required).</param>
-        public BakePlan(int bakeCount = default, int frameCount = default, List<BakePlanLayer> layers = default)
+        /// <param name="skipped">Layers/effects skipped by the active backend (e.g. GPU-only effects in CPU mode). (required).</param>
+        /// <param name="skippedCount">How many layers were skipped for backend/resource reasons. (required).</param>
+        public BakePlan(int bakeCount = default, int frameCount = default, List<BakePlanLayer> layers = default, List<string> skipped = default, int skippedCount = default)
         {
             this.BakeCount = bakeCount;
             this.FrameCount = frameCount;
@@ -55,6 +57,13 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("layers is a required property for BakePlan and cannot be null");
             }
             this.Layers = layers;
+            // to ensure "skipped" is required (not null)
+            if (skipped == null)
+            {
+                throw new ArgumentNullException("skipped is a required property for BakePlan and cannot be null");
+            }
+            this.Skipped = skipped;
+            this.SkippedCount = skippedCount;
         }
 
         /// <summary>
@@ -79,6 +88,20 @@ namespace tochiRes.osbTK.Model
         public List<BakePlanLayer> Layers { get; set; }
 
         /// <summary>
+        /// Layers/effects skipped by the active backend (e.g. GPU-only effects in CPU mode).
+        /// </summary>
+        /// <value>Layers/effects skipped by the active backend (e.g. GPU-only effects in CPU mode).</value>
+        [DataMember(Name = "skipped", IsRequired = true, EmitDefaultValue = true)]
+        public List<string> Skipped { get; set; }
+
+        /// <summary>
+        /// How many layers were skipped for backend/resource reasons.
+        /// </summary>
+        /// <value>How many layers were skipped for backend/resource reasons.</value>
+        [DataMember(Name = "skippedCount", IsRequired = true, EmitDefaultValue = true)]
+        public int SkippedCount { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -89,6 +112,8 @@ namespace tochiRes.osbTK.Model
             sb.Append("  BakeCount: ").Append(BakeCount).Append("\n");
             sb.Append("  FrameCount: ").Append(FrameCount).Append("\n");
             sb.Append("  Layers: ").Append(Layers).Append("\n");
+            sb.Append("  Skipped: ").Append(Skipped).Append("\n");
+            sb.Append("  SkippedCount: ").Append(SkippedCount).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -119,6 +144,12 @@ namespace tochiRes.osbTK.Model
             if (this.FrameCount < (int)0)
             {
                 yield return new ValidationResult("Invalid value for FrameCount, must be a value greater than or equal to 0.", new [] { "FrameCount" });
+            }
+
+            // SkippedCount (int) minimum
+            if (this.SkippedCount < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for SkippedCount, must be a value greater than or equal to 0.", new [] { "SkippedCount" });
             }
 
             yield break;

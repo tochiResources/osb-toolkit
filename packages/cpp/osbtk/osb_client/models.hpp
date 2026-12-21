@@ -1684,22 +1684,46 @@ struct Mapset {
 
 /// Options for `Generator.generate` and `Generator.generateScene`.
 struct GenerateOptions {
+    /// Render resolution multiplier for generated animation frames.
+    std::optional<double> animation_scale;
+    /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
+    std::optional<std::string> backend;
+    /// Cache folder paths (created when missing; writes go to the first).
+    std::optional<std::vector<std::string>> cache_directories;
+    /// Explicit logical CPU core indices to use.
+    std::optional<std::vector<int>> cpu_cores;
+    /// Store generated artifacts in a disk cache instead of only memory.
+    std::optional<bool> disk_cache;
     /// Converts selected easings into sampled linear commands (disabled by default).
     std::optional<EasingBake> easing_bake;
     /// Easing intensities applied to the generated commands.
     std::optional<std::vector<EasingIntensity>> easing_intensities;
     /// What to drop (nothing when absent).
     std::optional<GenerateFilter> exclude;
+    /// Preferred GPU adapter name substring.
+    std::optional<std::string> gpu_adapter;
+    /// Explicit GPU adapter index.
+    std::optional<int> gpu_index;
     /// What to keep (everything when absent).
     std::optional<GenerateFilter> include;
     /// Loop groups wrapping the generated commands.
     std::optional<std::vector<CommandLoop>> loops;
+    /// Maximum CPU worker threads.
+    std::optional<int> max_cpu_cores;
+    /// Maximum GPU frames allowed in flight.
+    std::optional<int> max_gpu_frames;
+    /// Maximum GPU VRAM budget in MiB.
+    std::optional<int> max_gpu_vram_mb;
+    /// Maximum CPU memory budget in MiB.
+    std::optional<int> max_memory_mb;
     /// Generate concurrently with multiple threads (default `true`).
     std::optional<bool> multithreaded;
     /// Time offsets applied to the generated commands.
     std::optional<std::vector<CommandOffset>> offsets;
     /// The command sampling, layered over the generator's configured sampling.
     std::optional<CommandSampling> sampling;
+    /// Render resolution multiplier for generated sprite textures.
+    std::optional<double> sprite_scale;
     /// The sample step in milliseconds for baked objects (default `16`).
     std::optional<double> time_step;
 };
@@ -1976,22 +2000,32 @@ struct AeBakeFilter {
 struct AeStoryboardOptions {
     /// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
     std::optional<double> animation_frame_rate;
+    /// Render resolution multiplier for animation frame sequences (default: `spriteScale`, then 1.0). Scale commands are compensated as well.
+    std::optional<double> animation_scale;
     /// Prepended to each asset path (e.g. `sb/`).
     std::optional<std::string> asset_prefix;
     /// Removed from the start of each asset path when present (e.g. `assets/`).
     std::optional<std::string> asset_strip_prefix;
     /// Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).
     std::optional<bool> auto_bake_frames;
+    /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
+    std::optional<std::string> backend;
     /// Fine-grained composition/layer/type/effect/channel/dimension selection.
     std::optional<AeBakeFilter> bake_filter;
     /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
     std::optional<bool> bake_textures;
+    /// Cache folder paths (all created when missing; writes go to the first).
+    std::optional<std::vector<std::string>> cache_directories;
     /// Clip each sprite's commands to its layer's in/out points.
     std::optional<bool> clip_to_layer;
     /// Bake only the composition with this name (every composition when unset).
     std::optional<std::string> composition;
+    /// Explicit logical CPU core indices to use.
+    std::optional<std::vector<int>> cpu_cores;
     /// The osu! layer for layers without an assigned one (`Background`).
     std::optional<sdk::OsbLayer> default_layer;
+    /// Store generated textures and frames on disk instead of only in memory.
+    std::optional<bool> disk_cache;
     /// Expand precomposition layers into their child layers (default true).
     std::optional<bool> expand_precompositions;
     /// Evaluate enabled property expressions into sampled channels (default true).
@@ -2002,12 +2036,30 @@ struct AeStoryboardOptions {
     std::optional<int> expression_max_steps;
     /// Expression sampling step in milliseconds (default 1000 / 60).
     std::optional<double> expression_sample_step_ms;
+    /// Preferred GPU adapter name substring.
+    std::optional<std::string> gpu_adapter;
+    /// Explicit GPU adapter index.
+    std::optional<int> gpu_index;
     /// Include layers that are not visible.
     std::optional<bool> include_invisible;
     /// Maximum number of frames generated for one layer (default 600).
     std::optional<int> max_baked_frames;
+    /// Maximum CPU worker threads.
+    std::optional<int> max_cpu_cores;
+    /// Maximum GPU frames allowed in flight.
+    std::optional<int> max_gpu_frames;
+    /// Maximum GPU VRAM budget in MiB.
+    std::optional<int> max_gpu_vram_mb;
+    /// Maximum CPU memory budget in MiB.
+    std::optional<int> max_memory_mb;
     /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
     std::optional<bool> per_glyph_text;
+    /// Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.
+    std::optional<double> segment_bleed_ms;
+    /// Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.
+    std::optional<double> segment_overlap_ms;
+    /// Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged.
+    std::optional<double> sprite_scale;
     /// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
     std::optional<std::string> texture_directory;
     /// Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).
@@ -3740,6 +3792,30 @@ struct ArchiveEntry {
     std::string path = "";
 };
 
+/// The resource fields common to AE baking and generator options.
+struct ProcessingSettings {
+    /// Backend preference (`auto`, `cpu` or `gpu`).
+    std::optional<std::string> backend;
+    /// Cache folder paths. All are created when missing and searched on read; writes go to the first folder.
+    std::optional<std::vector<std::string>> cache_directories;
+    /// Explicit logical core/worker slot indices to use (`[]` = all detected).
+    std::optional<std::vector<int>> cpu_cores;
+    /// Store generated textures/frames on disk instead of only in memory.
+    std::optional<bool> disk_cache;
+    /// Preferred GPU adapter name substring.
+    std::optional<std::string> gpu_adapter;
+    /// Explicit GPU adapter index.
+    std::optional<int> gpu_index;
+    /// Maximum CPU worker threads (clamped to the detected core count).
+    std::optional<int> max_cpu_cores;
+    /// Maximum number of GPU frames allowed in flight.
+    std::optional<int> max_gpu_frames;
+    /// Maximum GPU VRAM budget in MiB for working textures.
+    std::optional<int> max_gpu_vram_mb;
+    /// Maximum CPU memory budget in MiB (advisory; used for cache/worker caps).
+    std::optional<int> max_memory_mb;
+};
+
 /// Options for [`plan_bakes`].
 struct BakePlanOptions {
     /// The project asset folder the frames go to (`assets`).
@@ -3754,6 +3830,8 @@ struct BakePlanOptions {
     std::optional<double> frame_rate;
     /// Include hidden layers.
     std::optional<bool> include_invisible;
+    /// Processing backend, resource and cache settings.
+    std::optional<ProcessingSettings> processing;
     /// The storyboard folder the frames are referenced from (`sb`).
     std::optional<std::string> sb_prefix;
 };

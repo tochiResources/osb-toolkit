@@ -347,9 +347,33 @@
             "type": "integer",
             "x-osbtk-sdk-name": "baked_frames"
           },
+          "cacheHits": {
+            "default": 0,
+            "description": "Textures/frames served from the disk or memory cache.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "cache_hits"
+          },
+          "cacheWrites": {
+            "default": 0,
+            "description": "Textures/frames written to the cache.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "cache_writes"
+          },
           "markers": {
             "default": [],
             "description": "Layer markers mapped to loop/trigger groups.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "notes": {
+            "default": [],
+            "description": "Resolved backend, adapter and resource notes.",
             "items": {
               "type": "string"
             },
@@ -372,6 +396,14 @@
             },
             "type": "array",
             "x-osbtk-sdk-name": "precomposition_loops"
+          },
+          "skipped": {
+            "default": [],
+            "description": "Features skipped by the active backend or options (e.g. GPU-only\neffects in CPU mode).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           },
           "textures": {
             "default": [],
@@ -5045,6 +5077,16 @@
             ],
             "x-osbtk-sdk-name": "animation_frame_rate"
           },
+          "animationScale": {
+            "default": null,
+            "description": "Render resolution multiplier for animation frame sequences (default:\n`spriteScale`, then 1.0). Scale commands are compensated as well.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "animation_scale"
+          },
           "assetPrefix": {
             "default": "",
             "description": "Prepended to each asset path (e.g. `sb/`).",
@@ -5062,6 +5104,11 @@
             "description": "Rasterize per-frame texture animations (CPU, no aerender) for layers\nwhose effects or animated content cannot be represented by commands\n(default true when a rasterizer is supplied).",
             "type": "boolean",
             "x-osbtk-sdk-name": "auto_bake_frames"
+          },
+          "backend": {
+            "$ref": "#/components/schemas/ProcessingBackend",
+            "default": "auto",
+            "description": "Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default)."
           },
           "bakeFilter": {
             "default": null,
@@ -5083,6 +5130,15 @@
             "type": "boolean",
             "x-osbtk-sdk-name": "bake_textures"
           },
+          "cacheDirectories": {
+            "default": [],
+            "description": "Cache folder paths (all created when missing; writes go to the first).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "cache_directories"
+          },
           "clipToLayer": {
             "default": false,
             "description": "Clip each sprite's commands to its layer's in/out points.",
@@ -5097,6 +5153,17 @@
               "null"
             ]
           },
+          "cpuCores": {
+            "default": [],
+            "description": "Explicit logical CPU core indices to use.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "cpu_cores"
+          },
           "defaultLayer": {
             "default": null,
             "oneOf": [
@@ -5110,6 +5177,12 @@
             ],
             "description": "The osu! layer for layers without an assigned one (`Background`).",
             "x-osbtk-sdk-name": "default_layer"
+          },
+          "diskCache": {
+            "default": false,
+            "description": "Store generated textures and frames on disk instead of only in memory.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "disk_cache"
           },
           "expandPrecompositions": {
             "default": true,
@@ -5158,6 +5231,26 @@
             ],
             "x-osbtk-sdk-name": "expression_sample_step_ms"
           },
+          "gpuAdapter": {
+            "default": null,
+            "description": "Preferred GPU adapter name substring.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "gpu_adapter"
+          },
+          "gpuIndex": {
+            "default": null,
+            "description": "Explicit GPU adapter index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "gpu_index"
+          },
           "includeInvisible": {
             "default": false,
             "description": "Include layers that are not visible.",
@@ -5175,11 +5268,79 @@
             ],
             "x-osbtk-sdk-name": "max_baked_frames"
           },
+          "maxCpuCores": {
+            "default": null,
+            "description": "Maximum CPU worker threads.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_cpu_cores"
+          },
+          "maxGpuFrames": {
+            "default": null,
+            "description": "Maximum GPU frames allowed in flight.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_gpu_frames"
+          },
+          "maxGpuVramMb": {
+            "default": null,
+            "description": "Maximum GPU VRAM budget in MiB.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_gpu_vram_mb"
+          },
+          "maxMemoryMb": {
+            "default": null,
+            "description": "Maximum CPU memory budget in MiB.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_memory_mb"
+          },
           "perGlyphText": {
             "default": false,
             "description": "Bake text layers as per-glyph sprites with M/S/R/F/C commands.",
             "type": "boolean",
             "x-osbtk-sdk-name": "per_glyph_text"
+          },
+          "segmentBleedMs": {
+            "default": 0,
+            "description": "Extra milliseconds rendered on each side of an unsupported-property\nspan when splitting a layer into baked and supported segments.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "segment_bleed_ms"
+          },
+          "segmentOverlapMs": {
+            "default": 0,
+            "description": "Overlap in milliseconds between baked segments and supported rest\nsegments; gaps smaller than this merge into one baked segment.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "segment_overlap_ms"
+          },
+          "spriteScale": {
+            "default": null,
+            "description": "Render resolution multiplier for single (static) sprite textures\n(default 1.0). The sprite scale commands are compensated so on-screen\nsize is unchanged.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "sprite_scale"
           },
           "textureDirectory": {
             "default": null,
@@ -7145,12 +7306,28 @@
               "$ref": "#/components/schemas/BakePlanLayer"
             },
             "type": "array"
+          },
+          "skipped": {
+            "description": "Layers/effects skipped by the active backend (e.g. GPU-only effects in\nCPU mode).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "skippedCount": {
+            "description": "How many layers were skipped for backend/resource reasons.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "skipped_count"
           }
         },
         "required": [
           "layers",
           "bakeCount",
-          "frameCount"
+          "frameCount",
+          "skipped",
+          "skippedCount"
         ],
         "type": "object"
       },
@@ -7295,6 +7472,14 @@
             "description": "Include hidden layers.",
             "type": "boolean",
             "x-osbtk-sdk-name": "include_invisible"
+          },
+          "processing": {
+            "$ref": "#/components/schemas/ProcessingSettings",
+            "default": {
+              "backend": "auto",
+              "diskCache": false
+            },
+            "description": "Processing backend, resource and cache settings."
           },
           "sbPrefix": {
             "default": null,
@@ -14508,6 +14693,42 @@
       "GenerateOptions": {
         "description": "Options for `Generator.generate` and `Generator.generateScene`.",
         "properties": {
+          "animationScale": {
+            "description": "Render resolution multiplier for generated animation frames.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "animation_scale"
+          },
+          "backend": {
+            "$ref": "#/components/schemas/ProcessingBackend",
+            "description": "Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default)."
+          },
+          "cacheDirectories": {
+            "description": "Cache folder paths (created when missing; writes go to the first).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "cache_directories"
+          },
+          "cpuCores": {
+            "description": "Explicit logical CPU core indices to use.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "cpu_cores"
+          },
+          "diskCache": {
+            "description": "Store generated artifacts in a disk cache instead of only memory.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "disk_cache"
+          },
           "easingBake": {
             "oneOf": [
               {
@@ -14541,6 +14762,24 @@
             ],
             "description": "What to drop (nothing when absent)."
           },
+          "gpuAdapter": {
+            "description": "Preferred GPU adapter name substring.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "gpu_adapter"
+          },
+          "gpuIndex": {
+            "description": "Explicit GPU adapter index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "gpu_index"
+          },
           "include": {
             "oneOf": [
               {
@@ -14559,6 +14798,46 @@
               "$ref": "#/components/schemas/CommandLoop"
             },
             "type": "array"
+          },
+          "maxCpuCores": {
+            "description": "Maximum CPU worker threads.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_cpu_cores"
+          },
+          "maxGpuFrames": {
+            "description": "Maximum GPU frames allowed in flight.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_gpu_frames"
+          },
+          "maxGpuVramMb": {
+            "description": "Maximum GPU VRAM budget in MiB.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_gpu_vram_mb"
+          },
+          "maxMemoryMb": {
+            "description": "Maximum CPU memory budget in MiB.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_memory_mb"
           },
           "multithreaded": {
             "default": true,
@@ -14584,6 +14863,15 @@
             ],
             "description": "The command sampling, layered over the generator's configured sampling."
           },
+          "spriteScale": {
+            "description": "Render resolution multiplier for generated sprite textures.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "sprite_scale"
+          },
           "timeStep": {
             "description": "The sample step in milliseconds for baked objects (default `16`).",
             "format": "double",
@@ -14599,6 +14887,42 @@
       "GenerateOptionsCreateRequest": {
         "description": "`Generator.createGenerateOptions`: build generate options.",
         "properties": {
+          "animationScale": {
+            "description": "Render resolution multiplier for generated animation frames.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "animation_scale"
+          },
+          "backend": {
+            "$ref": "#/components/schemas/ProcessingBackend",
+            "description": "Processing backend preference (`auto`/`cpu`/`gpu`)."
+          },
+          "cacheDirectories": {
+            "description": "Cache folder paths.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "cache_directories"
+          },
+          "cpuCores": {
+            "description": "Explicit logical CPU core indices.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "cpu_cores"
+          },
+          "diskCache": {
+            "description": "Store generated artifacts in a disk cache.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "disk_cache"
+          },
           "easingBake": {
             "oneOf": [
               {
@@ -14632,6 +14956,24 @@
             ],
             "description": "What to drop, from `Generator.createGenerateFilter`."
           },
+          "gpuAdapter": {
+            "description": "Preferred GPU adapter name substring.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "gpu_adapter"
+          },
+          "gpuIndex": {
+            "description": "Explicit GPU adapter index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "gpu_index"
+          },
           "include": {
             "oneOf": [
               {
@@ -14650,6 +14992,46 @@
               "$ref": "#/components/schemas/CommandLoop"
             },
             "type": "array"
+          },
+          "maxCpuCores": {
+            "description": "Maximum CPU worker threads.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_cpu_cores"
+          },
+          "maxGpuFrames": {
+            "description": "Maximum GPU frames allowed in flight.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_gpu_frames"
+          },
+          "maxGpuVramMb": {
+            "description": "Maximum GPU VRAM budget in MiB.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_gpu_vram_mb"
+          },
+          "maxMemoryMb": {
+            "description": "Maximum CPU memory budget in MiB.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_memory_mb"
           },
           "multithreaded": {
             "default": true,
@@ -14674,6 +15056,15 @@
               }
             ],
             "description": "The command sampling, from `Generator.createSampling`."
+          },
+          "spriteScale": {
+            "description": "Render resolution multiplier for generated sprites.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "sprite_scale"
           },
           "timeStep": {
             "description": "The sample step in milliseconds for baked objects.",
@@ -28012,6 +28403,116 @@
         "required": [
           "points"
         ],
+        "type": "object"
+      },
+      "ProcessingBackend": {
+        "description": "Which processing backend to prefer.",
+        "enum": [
+          "auto",
+          "cpu",
+          "gpu"
+        ],
+        "type": "string"
+      },
+      "ProcessingSettings": {
+        "description": "The resource fields common to AE baking and generator options.",
+        "properties": {
+          "backend": {
+            "$ref": "#/components/schemas/ProcessingBackend",
+            "default": "auto",
+            "description": "Backend preference (`auto`, `cpu` or `gpu`)."
+          },
+          "cacheDirectories": {
+            "default": [],
+            "description": "Cache folder paths. All are created when missing and searched on read;\nwrites go to the first folder.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "cache_directories"
+          },
+          "cpuCores": {
+            "default": [],
+            "description": "Explicit logical core/worker slot indices to use (`[]` = all detected).",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "cpu_cores"
+          },
+          "diskCache": {
+            "default": false,
+            "description": "Store generated textures/frames on disk instead of only in memory.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "disk_cache"
+          },
+          "gpuAdapter": {
+            "default": null,
+            "description": "Preferred GPU adapter name substring.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "gpu_adapter"
+          },
+          "gpuIndex": {
+            "default": null,
+            "description": "Explicit GPU adapter index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "gpu_index"
+          },
+          "maxCpuCores": {
+            "default": null,
+            "description": "Maximum CPU worker threads (clamped to the detected core count).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_cpu_cores"
+          },
+          "maxGpuFrames": {
+            "default": null,
+            "description": "Maximum number of GPU frames allowed in flight.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_gpu_frames"
+          },
+          "maxGpuVramMb": {
+            "default": null,
+            "description": "Maximum GPU VRAM budget in MiB for working textures.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_gpu_vram_mb"
+          },
+          "maxMemoryMb": {
+            "default": null,
+            "description": "Maximum CPU memory budget in MiB (advisory; used for cache/worker caps).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "max_memory_mb"
+          }
+        },
         "type": "object"
       },
       "ProjectArchive": {

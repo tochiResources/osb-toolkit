@@ -729,6 +729,8 @@ export * from './image/PatternFill';
 export * from './media/PixelFormat';
 export * from './text/PlacedGlyphOutput';
 export * from './api/curve/PointListResult';
+export * from './interop/ProcessingBackend';
+export * from './interop/ProcessingSettings';
 export * from './project/ProjectArchive';
 export * from './project/ProjectArchiveEntries';
 export * from './project/ProjectArchiveListing';

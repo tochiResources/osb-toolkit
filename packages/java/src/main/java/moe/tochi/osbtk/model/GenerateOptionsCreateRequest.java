@@ -29,6 +29,7 @@ import moe.tochi.osbtk.model.CommandSampling;
 import moe.tochi.osbtk.model.EasingBake;
 import moe.tochi.osbtk.model.EasingIntensity;
 import moe.tochi.osbtk.model.GenerateFilter;
+import moe.tochi.osbtk.model.ProcessingBackend;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -60,6 +61,31 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class GenerateOptionsCreateRequest {
+  public static final String SERIALIZED_NAME_ANIMATION_SCALE = "animationScale";
+  @SerializedName(SERIALIZED_NAME_ANIMATION_SCALE)
+  @javax.annotation.Nullable
+  private Double animationScale;
+
+  public static final String SERIALIZED_NAME_BACKEND = "backend";
+  @SerializedName(SERIALIZED_NAME_BACKEND)
+  @javax.annotation.Nullable
+  private ProcessingBackend backend;
+
+  public static final String SERIALIZED_NAME_CACHE_DIRECTORIES = "cacheDirectories";
+  @SerializedName(SERIALIZED_NAME_CACHE_DIRECTORIES)
+  @javax.annotation.Nullable
+  private List<String> cacheDirectories = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_CPU_CORES = "cpuCores";
+  @SerializedName(SERIALIZED_NAME_CPU_CORES)
+  @javax.annotation.Nullable
+  private List<Integer> cpuCores = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_DISK_CACHE = "diskCache";
+  @SerializedName(SERIALIZED_NAME_DISK_CACHE)
+  @javax.annotation.Nullable
+  private Boolean diskCache;
+
   public static final String SERIALIZED_NAME_EASING_BAKE = "easingBake";
   @SerializedName(SERIALIZED_NAME_EASING_BAKE)
   @javax.annotation.Nullable
@@ -75,6 +101,16 @@ public class GenerateOptionsCreateRequest {
   @javax.annotation.Nullable
   private GenerateFilter exclude;
 
+  public static final String SERIALIZED_NAME_GPU_ADAPTER = "gpuAdapter";
+  @SerializedName(SERIALIZED_NAME_GPU_ADAPTER)
+  @javax.annotation.Nullable
+  private String gpuAdapter;
+
+  public static final String SERIALIZED_NAME_GPU_INDEX = "gpuIndex";
+  @SerializedName(SERIALIZED_NAME_GPU_INDEX)
+  @javax.annotation.Nullable
+  private Integer gpuIndex;
+
   public static final String SERIALIZED_NAME_INCLUDE = "include";
   @SerializedName(SERIALIZED_NAME_INCLUDE)
   @javax.annotation.Nullable
@@ -84,6 +120,26 @@ public class GenerateOptionsCreateRequest {
   @SerializedName(SERIALIZED_NAME_LOOPS)
   @javax.annotation.Nullable
   private List<CommandLoop> loops = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_MAX_CPU_CORES = "maxCpuCores";
+  @SerializedName(SERIALIZED_NAME_MAX_CPU_CORES)
+  @javax.annotation.Nullable
+  private Integer maxCpuCores;
+
+  public static final String SERIALIZED_NAME_MAX_GPU_FRAMES = "maxGpuFrames";
+  @SerializedName(SERIALIZED_NAME_MAX_GPU_FRAMES)
+  @javax.annotation.Nullable
+  private Integer maxGpuFrames;
+
+  public static final String SERIALIZED_NAME_MAX_GPU_VRAM_MB = "maxGpuVramMb";
+  @SerializedName(SERIALIZED_NAME_MAX_GPU_VRAM_MB)
+  @javax.annotation.Nullable
+  private Integer maxGpuVramMb;
+
+  public static final String SERIALIZED_NAME_MAX_MEMORY_MB = "maxMemoryMb";
+  @SerializedName(SERIALIZED_NAME_MAX_MEMORY_MB)
+  @javax.annotation.Nullable
+  private Integer maxMemoryMb;
 
   public static final String SERIALIZED_NAME_MULTITHREADED = "multithreaded";
   @SerializedName(SERIALIZED_NAME_MULTITHREADED)
@@ -100,6 +156,11 @@ public class GenerateOptionsCreateRequest {
   @javax.annotation.Nullable
   private CommandSampling sampling;
 
+  public static final String SERIALIZED_NAME_SPRITE_SCALE = "spriteScale";
+  @SerializedName(SERIALIZED_NAME_SPRITE_SCALE)
+  @javax.annotation.Nullable
+  private Double spriteScale;
+
   public static final String SERIALIZED_NAME_TIME_STEP = "timeStep";
   @SerializedName(SERIALIZED_NAME_TIME_STEP)
   @javax.annotation.Nullable
@@ -107,6 +168,117 @@ public class GenerateOptionsCreateRequest {
 
   public GenerateOptionsCreateRequest() {
   }
+
+  public GenerateOptionsCreateRequest animationScale(@javax.annotation.Nullable Double animationScale) {
+    this.animationScale = animationScale;
+    return this;
+  }
+
+  /**
+   * Render resolution multiplier for generated animation frames.
+   * @return animationScale
+   */
+  @javax.annotation.Nullable
+  public Double getAnimationScale() {
+    return animationScale;
+  }
+
+  public void setAnimationScale(@javax.annotation.Nullable Double animationScale) {
+    this.animationScale = animationScale;
+  }
+
+
+  public GenerateOptionsCreateRequest backend(@javax.annotation.Nullable ProcessingBackend backend) {
+    this.backend = backend;
+    return this;
+  }
+
+  /**
+   * Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;).
+   * @return backend
+   */
+  @javax.annotation.Nullable
+  public ProcessingBackend getBackend() {
+    return backend;
+  }
+
+  public void setBackend(@javax.annotation.Nullable ProcessingBackend backend) {
+    this.backend = backend;
+  }
+
+
+  public GenerateOptionsCreateRequest cacheDirectories(@javax.annotation.Nullable List<String> cacheDirectories) {
+    this.cacheDirectories = cacheDirectories;
+    return this;
+  }
+
+  public GenerateOptionsCreateRequest addCacheDirectoriesItem(String cacheDirectoriesItem) {
+    if (this.cacheDirectories == null) {
+      this.cacheDirectories = new ArrayList<>();
+    }
+    this.cacheDirectories.add(cacheDirectoriesItem);
+    return this;
+  }
+
+  /**
+   * Cache folder paths.
+   * @return cacheDirectories
+   */
+  @javax.annotation.Nullable
+  public List<String> getCacheDirectories() {
+    return cacheDirectories;
+  }
+
+  public void setCacheDirectories(@javax.annotation.Nullable List<String> cacheDirectories) {
+    this.cacheDirectories = cacheDirectories;
+  }
+
+
+  public GenerateOptionsCreateRequest cpuCores(@javax.annotation.Nullable List<Integer> cpuCores) {
+    this.cpuCores = cpuCores;
+    return this;
+  }
+
+  public GenerateOptionsCreateRequest addCpuCoresItem(Integer cpuCoresItem) {
+    if (this.cpuCores == null) {
+      this.cpuCores = new ArrayList<>();
+    }
+    this.cpuCores.add(cpuCoresItem);
+    return this;
+  }
+
+  /**
+   * Explicit logical CPU core indices.
+   * @return cpuCores
+   */
+  @javax.annotation.Nullable
+  public List<Integer> getCpuCores() {
+    return cpuCores;
+  }
+
+  public void setCpuCores(@javax.annotation.Nullable List<Integer> cpuCores) {
+    this.cpuCores = cpuCores;
+  }
+
+
+  public GenerateOptionsCreateRequest diskCache(@javax.annotation.Nullable Boolean diskCache) {
+    this.diskCache = diskCache;
+    return this;
+  }
+
+  /**
+   * Store generated artifacts in a disk cache.
+   * @return diskCache
+   */
+  @javax.annotation.Nullable
+  public Boolean getDiskCache() {
+    return diskCache;
+  }
+
+  public void setDiskCache(@javax.annotation.Nullable Boolean diskCache) {
+    this.diskCache = diskCache;
+  }
+
 
   public GenerateOptionsCreateRequest easingBake(@javax.annotation.Nullable EasingBake easingBake) {
     this.easingBake = easingBake;
@@ -173,6 +345,45 @@ public class GenerateOptionsCreateRequest {
   }
 
 
+  public GenerateOptionsCreateRequest gpuAdapter(@javax.annotation.Nullable String gpuAdapter) {
+    this.gpuAdapter = gpuAdapter;
+    return this;
+  }
+
+  /**
+   * Preferred GPU adapter name substring.
+   * @return gpuAdapter
+   */
+  @javax.annotation.Nullable
+  public String getGpuAdapter() {
+    return gpuAdapter;
+  }
+
+  public void setGpuAdapter(@javax.annotation.Nullable String gpuAdapter) {
+    this.gpuAdapter = gpuAdapter;
+  }
+
+
+  public GenerateOptionsCreateRequest gpuIndex(@javax.annotation.Nullable Integer gpuIndex) {
+    this.gpuIndex = gpuIndex;
+    return this;
+  }
+
+  /**
+   * Explicit GPU adapter index.
+   * minimum: 0
+   * @return gpuIndex
+   */
+  @javax.annotation.Nullable
+  public Integer getGpuIndex() {
+    return gpuIndex;
+  }
+
+  public void setGpuIndex(@javax.annotation.Nullable Integer gpuIndex) {
+    this.gpuIndex = gpuIndex;
+  }
+
+
   public GenerateOptionsCreateRequest include(@javax.annotation.Nullable GenerateFilter include) {
     this.include = include;
     return this;
@@ -216,6 +427,86 @@ public class GenerateOptionsCreateRequest {
 
   public void setLoops(@javax.annotation.Nullable List<CommandLoop> loops) {
     this.loops = loops;
+  }
+
+
+  public GenerateOptionsCreateRequest maxCpuCores(@javax.annotation.Nullable Integer maxCpuCores) {
+    this.maxCpuCores = maxCpuCores;
+    return this;
+  }
+
+  /**
+   * Maximum CPU worker threads.
+   * minimum: 0
+   * @return maxCpuCores
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxCpuCores() {
+    return maxCpuCores;
+  }
+
+  public void setMaxCpuCores(@javax.annotation.Nullable Integer maxCpuCores) {
+    this.maxCpuCores = maxCpuCores;
+  }
+
+
+  public GenerateOptionsCreateRequest maxGpuFrames(@javax.annotation.Nullable Integer maxGpuFrames) {
+    this.maxGpuFrames = maxGpuFrames;
+    return this;
+  }
+
+  /**
+   * Maximum GPU frames allowed in flight.
+   * minimum: 0
+   * @return maxGpuFrames
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxGpuFrames() {
+    return maxGpuFrames;
+  }
+
+  public void setMaxGpuFrames(@javax.annotation.Nullable Integer maxGpuFrames) {
+    this.maxGpuFrames = maxGpuFrames;
+  }
+
+
+  public GenerateOptionsCreateRequest maxGpuVramMb(@javax.annotation.Nullable Integer maxGpuVramMb) {
+    this.maxGpuVramMb = maxGpuVramMb;
+    return this;
+  }
+
+  /**
+   * Maximum GPU VRAM budget in MiB.
+   * minimum: 0
+   * @return maxGpuVramMb
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxGpuVramMb() {
+    return maxGpuVramMb;
+  }
+
+  public void setMaxGpuVramMb(@javax.annotation.Nullable Integer maxGpuVramMb) {
+    this.maxGpuVramMb = maxGpuVramMb;
+  }
+
+
+  public GenerateOptionsCreateRequest maxMemoryMb(@javax.annotation.Nullable Integer maxMemoryMb) {
+    this.maxMemoryMb = maxMemoryMb;
+    return this;
+  }
+
+  /**
+   * Maximum CPU memory budget in MiB.
+   * minimum: 0
+   * @return maxMemoryMb
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxMemoryMb() {
+    return maxMemoryMb;
+  }
+
+  public void setMaxMemoryMb(@javax.annotation.Nullable Integer maxMemoryMb) {
+    this.maxMemoryMb = maxMemoryMb;
   }
 
 
@@ -284,6 +575,25 @@ public class GenerateOptionsCreateRequest {
   }
 
 
+  public GenerateOptionsCreateRequest spriteScale(@javax.annotation.Nullable Double spriteScale) {
+    this.spriteScale = spriteScale;
+    return this;
+  }
+
+  /**
+   * Render resolution multiplier for generated sprites.
+   * @return spriteScale
+   */
+  @javax.annotation.Nullable
+  public Double getSpriteScale() {
+    return spriteScale;
+  }
+
+  public void setSpriteScale(@javax.annotation.Nullable Double spriteScale) {
+    this.spriteScale = spriteScale;
+  }
+
+
   public GenerateOptionsCreateRequest timeStep(@javax.annotation.Nullable Double timeStep) {
     this.timeStep = timeStep;
     return this;
@@ -313,14 +623,26 @@ public class GenerateOptionsCreateRequest {
       return false;
     }
     GenerateOptionsCreateRequest generateOptionsCreateRequest = (GenerateOptionsCreateRequest) o;
-    return Objects.equals(this.easingBake, generateOptionsCreateRequest.easingBake) &&
+    return Objects.equals(this.animationScale, generateOptionsCreateRequest.animationScale) &&
+        Objects.equals(this.backend, generateOptionsCreateRequest.backend) &&
+        Objects.equals(this.cacheDirectories, generateOptionsCreateRequest.cacheDirectories) &&
+        Objects.equals(this.cpuCores, generateOptionsCreateRequest.cpuCores) &&
+        Objects.equals(this.diskCache, generateOptionsCreateRequest.diskCache) &&
+        Objects.equals(this.easingBake, generateOptionsCreateRequest.easingBake) &&
         Objects.equals(this.easingIntensities, generateOptionsCreateRequest.easingIntensities) &&
         Objects.equals(this.exclude, generateOptionsCreateRequest.exclude) &&
+        Objects.equals(this.gpuAdapter, generateOptionsCreateRequest.gpuAdapter) &&
+        Objects.equals(this.gpuIndex, generateOptionsCreateRequest.gpuIndex) &&
         Objects.equals(this.include, generateOptionsCreateRequest.include) &&
         Objects.equals(this.loops, generateOptionsCreateRequest.loops) &&
+        Objects.equals(this.maxCpuCores, generateOptionsCreateRequest.maxCpuCores) &&
+        Objects.equals(this.maxGpuFrames, generateOptionsCreateRequest.maxGpuFrames) &&
+        Objects.equals(this.maxGpuVramMb, generateOptionsCreateRequest.maxGpuVramMb) &&
+        Objects.equals(this.maxMemoryMb, generateOptionsCreateRequest.maxMemoryMb) &&
         Objects.equals(this.multithreaded, generateOptionsCreateRequest.multithreaded) &&
         Objects.equals(this.offsets, generateOptionsCreateRequest.offsets) &&
         Objects.equals(this.sampling, generateOptionsCreateRequest.sampling) &&
+        Objects.equals(this.spriteScale, generateOptionsCreateRequest.spriteScale) &&
         Objects.equals(this.timeStep, generateOptionsCreateRequest.timeStep);
   }
 
@@ -330,7 +652,7 @@ public class GenerateOptionsCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(easingBake, easingIntensities, exclude, include, loops, multithreaded, offsets, sampling, timeStep);
+    return Objects.hash(animationScale, backend, cacheDirectories, cpuCores, diskCache, easingBake, easingIntensities, exclude, gpuAdapter, gpuIndex, include, loops, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, multithreaded, offsets, sampling, spriteScale, timeStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -344,14 +666,26 @@ public class GenerateOptionsCreateRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GenerateOptionsCreateRequest {\n");
+    sb.append("    animationScale: ").append(toIndentedString(animationScale)).append("\n");
+    sb.append("    backend: ").append(toIndentedString(backend)).append("\n");
+    sb.append("    cacheDirectories: ").append(toIndentedString(cacheDirectories)).append("\n");
+    sb.append("    cpuCores: ").append(toIndentedString(cpuCores)).append("\n");
+    sb.append("    diskCache: ").append(toIndentedString(diskCache)).append("\n");
     sb.append("    easingBake: ").append(toIndentedString(easingBake)).append("\n");
     sb.append("    easingIntensities: ").append(toIndentedString(easingIntensities)).append("\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
+    sb.append("    gpuAdapter: ").append(toIndentedString(gpuAdapter)).append("\n");
+    sb.append("    gpuIndex: ").append(toIndentedString(gpuIndex)).append("\n");
     sb.append("    include: ").append(toIndentedString(include)).append("\n");
     sb.append("    loops: ").append(toIndentedString(loops)).append("\n");
+    sb.append("    maxCpuCores: ").append(toIndentedString(maxCpuCores)).append("\n");
+    sb.append("    maxGpuFrames: ").append(toIndentedString(maxGpuFrames)).append("\n");
+    sb.append("    maxGpuVramMb: ").append(toIndentedString(maxGpuVramMb)).append("\n");
+    sb.append("    maxMemoryMb: ").append(toIndentedString(maxMemoryMb)).append("\n");
     sb.append("    multithreaded: ").append(toIndentedString(multithreaded)).append("\n");
     sb.append("    offsets: ").append(toIndentedString(offsets)).append("\n");
     sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
+    sb.append("    spriteScale: ").append(toIndentedString(spriteScale)).append("\n");
     sb.append("    timeStep: ").append(toIndentedString(timeStep)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -371,7 +705,7 @@ public class GenerateOptionsCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("easingBake", "easingIntensities", "exclude", "include", "loops", "multithreaded", "offsets", "sampling", "timeStep"));
+    openapiFields = new HashSet<String>(Arrays.asList("animationScale", "backend", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "sampling", "spriteScale", "timeStep"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -398,6 +732,18 @@ public class GenerateOptionsCreateRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `backend`
+      if (jsonObj.get("backend") != null && !jsonObj.get("backend").isJsonNull()) {
+        ProcessingBackend.validateJsonElement(jsonObj.get("backend"));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("cacheDirectories") != null && !jsonObj.get("cacheDirectories").isJsonNull() && !jsonObj.get("cacheDirectories").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cacheDirectories` to be an array in the JSON string but got `%s`", jsonObj.get("cacheDirectories").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("cpuCores") != null && !jsonObj.get("cpuCores").isJsonNull() && !jsonObj.get("cpuCores").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cpuCores` to be an array in the JSON string but got `%s`", jsonObj.get("cpuCores").toString()));
+      }
       // validate the optional field `easingBake`
       if (jsonObj.get("easingBake") != null && !jsonObj.get("easingBake").isJsonNull()) {
         EasingBake.validateJsonElement(jsonObj.get("easingBake"));
@@ -419,6 +765,9 @@ public class GenerateOptionsCreateRequest {
       // validate the optional field `exclude`
       if (jsonObj.get("exclude") != null && !jsonObj.get("exclude").isJsonNull()) {
         GenerateFilter.validateJsonElement(jsonObj.get("exclude"));
+      }
+      if ((jsonObj.get("gpuAdapter") != null && !jsonObj.get("gpuAdapter").isJsonNull()) && !jsonObj.get("gpuAdapter").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gpuAdapter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gpuAdapter").toString()));
       }
       // validate the optional field `include`
       if (jsonObj.get("include") != null && !jsonObj.get("include").isJsonNull()) {

@@ -27,6 +27,13 @@ import {
     AeExpressionErrorModeToJSON,
     AeExpressionErrorModeToJSONTyped,
 } from './AeExpressionErrorMode';
+import type { ProcessingBackend } from './ProcessingBackend';
+import {
+    ProcessingBackendFromJSON,
+    ProcessingBackendFromJSONTyped,
+    ProcessingBackendToJSON,
+    ProcessingBackendToJSONTyped,
+} from './ProcessingBackend';
 import type { AeBakeFilter } from './AeBakeFilter';
 import {
     AeBakeFilterFromJSON,
@@ -47,6 +54,11 @@ export interface AeStoryboardOptions {
      */
     animationFrameRate?: number | null;
     /**
+     * Render resolution multiplier for animation frame sequences (default:
+     * `spriteScale`, then 1.0). Scale commands are compensated as well.
+     */
+    animationScale?: number | null;
+    /**
      * Prepended to each asset path (e.g. `sb/`).
      */
     assetPrefix?: string;
@@ -61,6 +73,10 @@ export interface AeStoryboardOptions {
      */
     autoBakeFrames?: boolean;
     /**
+     * Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
+     */
+    backend?: ProcessingBackend;
+    /**
      * Fine-grained composition/layer/type/effect/channel/dimension selection.
      */
     bakeFilter?: AeBakeFilter | null;
@@ -70,6 +86,10 @@ export interface AeStoryboardOptions {
      */
     bakeTextures?: boolean;
     /**
+     * Cache folder paths (all created when missing; writes go to the first).
+     */
+    cacheDirectories?: Array<string>;
+    /**
      * Clip each sprite's commands to its layer's in/out points.
      */
     clipToLayer?: boolean;
@@ -78,9 +98,17 @@ export interface AeStoryboardOptions {
      */
     composition?: string | null;
     /**
+     * Explicit logical CPU core indices to use.
+     */
+    cpuCores?: Array<number>;
+    /**
      * The osu! layer for layers without an assigned one (`Background`).
      */
     defaultLayer?: OsbLayer | null;
+    /**
+     * Store generated textures and frames on disk instead of only in memory.
+     */
+    diskCache?: boolean;
     /**
      * Expand precomposition layers into their child layers (default true).
      */
@@ -102,6 +130,14 @@ export interface AeStoryboardOptions {
      */
     expressionSampleStepMs?: number | null;
     /**
+     * Preferred GPU adapter name substring.
+     */
+    gpuAdapter?: string | null;
+    /**
+     * Explicit GPU adapter index.
+     */
+    gpuIndex?: number | null;
+    /**
      * Include layers that are not visible.
      */
     includeInvisible?: boolean;
@@ -110,9 +146,41 @@ export interface AeStoryboardOptions {
      */
     maxBakedFrames?: number | null;
     /**
+     * Maximum CPU worker threads.
+     */
+    maxCpuCores?: number | null;
+    /**
+     * Maximum GPU frames allowed in flight.
+     */
+    maxGpuFrames?: number | null;
+    /**
+     * Maximum GPU VRAM budget in MiB.
+     */
+    maxGpuVramMb?: number | null;
+    /**
+     * Maximum CPU memory budget in MiB.
+     */
+    maxMemoryMb?: number | null;
+    /**
      * Bake text layers as per-glyph sprites with M/S/R/F/C commands.
      */
     perGlyphText?: boolean;
+    /**
+     * Extra milliseconds rendered on each side of an unsupported-property
+     * span when splitting a layer into baked and supported segments.
+     */
+    segmentBleedMs?: number;
+    /**
+     * Overlap in milliseconds between baked segments and supported rest
+     * segments; gaps smaller than this merge into one baked segment.
+     */
+    segmentOverlapMs?: number;
+    /**
+     * Render resolution multiplier for single (static) sprite textures
+     * (default 1.0). The sprite scale commands are compensated so on-screen
+     * size is unchanged.
+     */
+    spriteScale?: number | null;
     /**
      * Output folder for generated texture PNGs. When unset the storyboard
      * paths are produced without writing files.
@@ -154,22 +222,36 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
     return {
         
         'animationFrameRate': json['animationFrameRate'] === undefined ? undefined : json['animationFrameRate'] === null ? null : json['animationFrameRate'],
+        'animationScale': json['animationScale'] === undefined ? undefined : json['animationScale'] === null ? null : json['animationScale'],
         'assetPrefix': json['assetPrefix'] == null ? undefined : json['assetPrefix'],
         'assetStripPrefix': json['assetStripPrefix'] == null ? undefined : json['assetStripPrefix'],
         'autoBakeFrames': json['autoBakeFrames'] == null ? undefined : json['autoBakeFrames'],
+        'backend': json['backend'] == null ? undefined : ProcessingBackendFromJSON(json['backend']),
         'bakeFilter': json['bakeFilter'] === undefined ? undefined : json['bakeFilter'] === null ? null : AeBakeFilterFromJSON(json['bakeFilter']),
         'bakeTextures': json['bakeTextures'] == null ? undefined : json['bakeTextures'],
+        'cacheDirectories': json['cacheDirectories'] == null ? undefined : json['cacheDirectories'],
         'clipToLayer': json['clipToLayer'] == null ? undefined : json['clipToLayer'],
         'composition': json['composition'] === undefined ? undefined : json['composition'] === null ? null : json['composition'],
+        'cpuCores': json['cpuCores'] == null ? undefined : json['cpuCores'],
         'defaultLayer': json['defaultLayer'] === undefined ? undefined : json['defaultLayer'] === null ? null : OsbLayerFromJSON(json['defaultLayer']),
+        'diskCache': json['diskCache'] == null ? undefined : json['diskCache'],
         'expandPrecompositions': json['expandPrecompositions'] == null ? undefined : json['expandPrecompositions'],
         'expressionEnabled': json['expressionEnabled'] == null ? undefined : json['expressionEnabled'],
         'expressionErrors': json['expressionErrors'] === undefined ? undefined : json['expressionErrors'] === null ? null : AeExpressionErrorModeFromJSON(json['expressionErrors']),
         'expressionMaxSteps': json['expressionMaxSteps'] === undefined ? undefined : json['expressionMaxSteps'] === null ? null : json['expressionMaxSteps'],
         'expressionSampleStepMs': json['expressionSampleStepMs'] === undefined ? undefined : json['expressionSampleStepMs'] === null ? null : json['expressionSampleStepMs'],
+        'gpuAdapter': json['gpuAdapter'] === undefined ? undefined : json['gpuAdapter'] === null ? null : json['gpuAdapter'],
+        'gpuIndex': json['gpuIndex'] === undefined ? undefined : json['gpuIndex'] === null ? null : json['gpuIndex'],
         'includeInvisible': json['includeInvisible'] == null ? undefined : json['includeInvisible'],
         'maxBakedFrames': json['maxBakedFrames'] === undefined ? undefined : json['maxBakedFrames'] === null ? null : json['maxBakedFrames'],
+        'maxCpuCores': json['maxCpuCores'] === undefined ? undefined : json['maxCpuCores'] === null ? null : json['maxCpuCores'],
+        'maxGpuFrames': json['maxGpuFrames'] === undefined ? undefined : json['maxGpuFrames'] === null ? null : json['maxGpuFrames'],
+        'maxGpuVramMb': json['maxGpuVramMb'] === undefined ? undefined : json['maxGpuVramMb'] === null ? null : json['maxGpuVramMb'],
+        'maxMemoryMb': json['maxMemoryMb'] === undefined ? undefined : json['maxMemoryMb'] === null ? null : json['maxMemoryMb'],
         'perGlyphText': json['perGlyphText'] == null ? undefined : json['perGlyphText'],
+        'segmentBleedMs': json['segmentBleedMs'] == null ? undefined : json['segmentBleedMs'],
+        'segmentOverlapMs': json['segmentOverlapMs'] == null ? undefined : json['segmentOverlapMs'],
+        'spriteScale': json['spriteScale'] === undefined ? undefined : json['spriteScale'] === null ? null : json['spriteScale'],
         'textureDirectory': json['textureDirectory'] === undefined ? undefined : json['textureDirectory'] === null ? null : json['textureDirectory'],
         'texturePrefix': json['texturePrefix'] === undefined ? undefined : json['texturePrefix'] === null ? null : json['texturePrefix'],
         'textureSupersample': json['textureSupersample'] == null ? undefined : json['textureSupersample'],
@@ -194,22 +276,36 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
     return {
         
         'animationFrameRate': value['animationFrameRate'],
+        'animationScale': value['animationScale'],
         'assetPrefix': value['assetPrefix'],
         'assetStripPrefix': value['assetStripPrefix'],
         'autoBakeFrames': value['autoBakeFrames'],
+        'backend': ProcessingBackendToJSON(value['backend']),
         'bakeFilter': AeBakeFilterToJSON(value['bakeFilter']),
         'bakeTextures': value['bakeTextures'],
+        'cacheDirectories': value['cacheDirectories'],
         'clipToLayer': value['clipToLayer'],
         'composition': value['composition'],
+        'cpuCores': value['cpuCores'],
         'defaultLayer': OsbLayerToJSON(value['defaultLayer']),
+        'diskCache': value['diskCache'],
         'expandPrecompositions': value['expandPrecompositions'],
         'expressionEnabled': value['expressionEnabled'],
         'expressionErrors': AeExpressionErrorModeToJSON(value['expressionErrors']),
         'expressionMaxSteps': value['expressionMaxSteps'],
         'expressionSampleStepMs': value['expressionSampleStepMs'],
+        'gpuAdapter': value['gpuAdapter'],
+        'gpuIndex': value['gpuIndex'],
         'includeInvisible': value['includeInvisible'],
         'maxBakedFrames': value['maxBakedFrames'],
+        'maxCpuCores': value['maxCpuCores'],
+        'maxGpuFrames': value['maxGpuFrames'],
+        'maxGpuVramMb': value['maxGpuVramMb'],
+        'maxMemoryMb': value['maxMemoryMb'],
         'perGlyphText': value['perGlyphText'],
+        'segmentBleedMs': value['segmentBleedMs'],
+        'segmentOverlapMs': value['segmentOverlapMs'],
+        'spriteScale': value['spriteScale'],
         'textureDirectory': value['textureDirectory'],
         'texturePrefix': value['texturePrefix'],
         'textureSupersample': value['textureSupersample'],

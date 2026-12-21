@@ -983,6 +983,21 @@ func (c *generatorBase) CreateGenerateFilter(ctx context.Context, options osbCli
 // returns: The generate options
 func (c *generatorBase) CreateGenerateOptions(ctx context.Context, options osbClient.GenerateOptionsCreateOptions) (*osb.GenerateOptions, *http.Response, error) {
 	body := osb.NewGenerateOptionsCreateRequest()
+	if options.AnimationScale != nil {
+		body.SetAnimationScale(*options.AnimationScale)
+	}
+	if options.Backend != nil {
+		body.SetBackend(*options.Backend)
+	}
+	if options.CacheDirectories != nil {
+		body.SetCacheDirectories(options.CacheDirectories)
+	}
+	if options.CpuCores != nil {
+		body.SetCpuCores(options.CpuCores)
+	}
+	if options.DiskCache != nil {
+		body.SetDiskCache(*options.DiskCache)
+	}
 	if options.EasingBake != nil {
 		body.SetEasingBake(*options.EasingBake)
 	}
@@ -992,11 +1007,29 @@ func (c *generatorBase) CreateGenerateOptions(ctx context.Context, options osbCl
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
+	if options.GpuAdapter != nil {
+		body.SetGpuAdapter(*options.GpuAdapter)
+	}
+	if options.GpuIndex != nil {
+		body.SetGpuIndex(*options.GpuIndex)
+	}
 	if options.Include != nil {
 		body.SetInclude(*options.Include)
 	}
 	if options.Loops != nil {
 		body.SetLoops(options.Loops)
+	}
+	if options.MaxCpuCores != nil {
+		body.SetMaxCpuCores(*options.MaxCpuCores)
+	}
+	if options.MaxGpuFrames != nil {
+		body.SetMaxGpuFrames(*options.MaxGpuFrames)
+	}
+	if options.MaxGpuVramMb != nil {
+		body.SetMaxGpuVramMb(*options.MaxGpuVramMb)
+	}
+	if options.MaxMemoryMb != nil {
+		body.SetMaxMemoryMb(*options.MaxMemoryMb)
 	}
 	if options.Multithreaded != nil {
 		body.SetMultithreaded(*options.Multithreaded)
@@ -1006,6 +1039,9 @@ func (c *generatorBase) CreateGenerateOptions(ctx context.Context, options osbCl
 	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
+	}
+	if options.SpriteScale != nil {
+		body.SetSpriteScale(*options.SpriteScale)
 	}
 	if options.TimeStep != nil {
 		body.SetTimeStep(*options.TimeStep)

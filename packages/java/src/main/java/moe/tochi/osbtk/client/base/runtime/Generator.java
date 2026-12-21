@@ -69,6 +69,7 @@ import moe.tochi.osbtk.model.OptionalWorldResult;
 import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.PathRequest;
+import moe.tochi.osbtk.model.ProcessingBackend;
 import moe.tochi.osbtk.model.RandomIntRequest;
 import moe.tochi.osbtk.model.RandomRequest;
 import moe.tochi.osbtk.model.RandomSeedRequest;
@@ -1814,14 +1815,26 @@ public abstract class Generator implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.GenerateOptions createGenerateOptions(GenerateOptionsCreateOptions options) throws ApiException {
         return api.createGenerateOptions(new GenerateOptionsCreateRequest()
+            .animationScale(options.animationScale)
+            .backend(options.backend)
+            .cacheDirectories(options.cacheDirectories)
+            .cpuCores(options.cpuCores)
+            .diskCache(options.diskCache)
             .easingBake(options.easingBake)
             .easingIntensities(options.easingIntensities)
             .exclude(options.exclude)
+            .gpuAdapter(options.gpuAdapter)
+            .gpuIndex(options.gpuIndex)
             .include(options.include)
             .loops(options.loops)
+            .maxCpuCores(options.maxCpuCores)
+            .maxGpuFrames(options.maxGpuFrames)
+            .maxGpuVramMb(options.maxGpuVramMb)
+            .maxMemoryMb(options.maxMemoryMb)
             .multithreaded(options.multithreaded)
             .offsets(options.offsets)
             .sampling(options.sampling)
+            .spriteScale(options.spriteScale)
             .timeStep(options.timeStep));
     }
 

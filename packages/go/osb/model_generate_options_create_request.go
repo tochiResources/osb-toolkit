@@ -19,22 +19,46 @@ var _ MappedNullable = &GenerateOptionsCreateRequest{}
 
 // GenerateOptionsCreateRequest `Generator.createGenerateOptions`: build generate options.
 type GenerateOptionsCreateRequest struct {
+	// Render resolution multiplier for generated animation frames.
+	AnimationScale NullableFloat64 `json:"animationScale,omitempty"`
+	// Processing backend preference (`auto`/`cpu`/`gpu`).
+	Backend *ProcessingBackend `json:"backend,omitempty"`
+	// Cache folder paths.
+	CacheDirectories []string `json:"cacheDirectories,omitempty"`
+	// Explicit logical CPU core indices.
+	CpuCores []int32 `json:"cpuCores,omitempty"`
+	// Store generated artifacts in a disk cache.
+	DiskCache *bool `json:"diskCache,omitempty"`
 	// Converts selected easings into sampled linear commands (disabled by default).
 	EasingBake NullableEasingBake `json:"easingBake,omitempty"`
 	// Easing intensities, from `Generator.createEasingIntensity`.
 	EasingIntensities []EasingIntensity `json:"easingIntensities,omitempty"`
 	// What to drop, from `Generator.createGenerateFilter`.
 	Exclude NullableGenerateFilter `json:"exclude,omitempty"`
+	// Preferred GPU adapter name substring.
+	GpuAdapter NullableString `json:"gpuAdapter,omitempty"`
+	// Explicit GPU adapter index.
+	GpuIndex NullableInt32 `json:"gpuIndex,omitempty"`
 	// What to keep, from `Generator.createGenerateFilter`.
 	Include NullableGenerateFilter `json:"include,omitempty"`
 	// Loop groups, from `Generator.createCommandLoop`.
 	Loops []CommandLoop `json:"loops,omitempty"`
+	// Maximum CPU worker threads.
+	MaxCpuCores NullableInt32 `json:"maxCpuCores,omitempty"`
+	// Maximum GPU frames allowed in flight.
+	MaxGpuFrames NullableInt32 `json:"maxGpuFrames,omitempty"`
+	// Maximum GPU VRAM budget in MiB.
+	MaxGpuVramMb NullableInt32 `json:"maxGpuVramMb,omitempty"`
+	// Maximum CPU memory budget in MiB.
+	MaxMemoryMb NullableInt32 `json:"maxMemoryMb,omitempty"`
 	// Generate concurrently with multiple threads (default `true`).
 	Multithreaded *bool `json:"multithreaded,omitempty"`
 	// Time offsets, from `Generator.createCommandOffset`.
 	Offsets []CommandOffset `json:"offsets,omitempty"`
 	// The command sampling, from `Generator.createSampling`.
 	Sampling NullableCommandSampling `json:"sampling,omitempty"`
+	// Render resolution multiplier for generated sprites.
+	SpriteScale NullableFloat64 `json:"spriteScale,omitempty"`
 	// The sample step in milliseconds for baked objects.
 	TimeStep NullableFloat64 `json:"timeStep,omitempty"`
 }
@@ -58,6 +82,177 @@ func NewGenerateOptionsCreateRequestWithDefaults() *GenerateOptionsCreateRequest
 	var multithreaded bool = true
 	this.Multithreaded = &multithreaded
 	return &this
+}
+
+// GetAnimationScale returns the AnimationScale field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GenerateOptionsCreateRequest) GetAnimationScale() float64 {
+	if o == nil || IsNil(o.AnimationScale.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.AnimationScale.Get()
+}
+
+// GetAnimationScaleOk returns a tuple with the AnimationScale field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GenerateOptionsCreateRequest) GetAnimationScaleOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AnimationScale.Get(), o.AnimationScale.IsSet()
+}
+
+// HasAnimationScale returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasAnimationScale() bool {
+	if o != nil && o.AnimationScale.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAnimationScale gets a reference to the given NullableFloat64 and assigns it to the AnimationScale field.
+func (o *GenerateOptionsCreateRequest) SetAnimationScale(v float64) {
+	o.AnimationScale.Set(&v)
+}
+
+// SetAnimationScaleNil sets the value for AnimationScale to be an explicit nil
+func (o *GenerateOptionsCreateRequest) SetAnimationScaleNil() {
+	o.AnimationScale.Set(nil)
+}
+
+// UnsetAnimationScale ensures that no value is present for AnimationScale, not even an explicit nil
+func (o *GenerateOptionsCreateRequest) UnsetAnimationScale() {
+	o.AnimationScale.Unset()
+}
+
+// GetBackend returns the Backend field value if set, zero value otherwise.
+func (o *GenerateOptionsCreateRequest) GetBackend() ProcessingBackend {
+	if o == nil || IsNil(o.Backend) {
+		var ret ProcessingBackend
+		return ret
+	}
+	return *o.Backend
+}
+
+// GetBackendOk returns a tuple with the Backend field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptionsCreateRequest) GetBackendOk() (*ProcessingBackend, bool) {
+	if o == nil || IsNil(o.Backend) {
+		return nil, false
+	}
+	return o.Backend, true
+}
+
+// HasBackend returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasBackend() bool {
+	if o != nil && !IsNil(o.Backend) {
+		return true
+	}
+
+	return false
+}
+
+// SetBackend gets a reference to the given ProcessingBackend and assigns it to the Backend field.
+func (o *GenerateOptionsCreateRequest) SetBackend(v ProcessingBackend) {
+	o.Backend = &v
+}
+
+// GetCacheDirectories returns the CacheDirectories field value if set, zero value otherwise.
+func (o *GenerateOptionsCreateRequest) GetCacheDirectories() []string {
+	if o == nil || IsNil(o.CacheDirectories) {
+		var ret []string
+		return ret
+	}
+	return o.CacheDirectories
+}
+
+// GetCacheDirectoriesOk returns a tuple with the CacheDirectories field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptionsCreateRequest) GetCacheDirectoriesOk() ([]string, bool) {
+	if o == nil || IsNil(o.CacheDirectories) {
+		return nil, false
+	}
+	return o.CacheDirectories, true
+}
+
+// HasCacheDirectories returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasCacheDirectories() bool {
+	if o != nil && !IsNil(o.CacheDirectories) {
+		return true
+	}
+
+	return false
+}
+
+// SetCacheDirectories gets a reference to the given []string and assigns it to the CacheDirectories field.
+func (o *GenerateOptionsCreateRequest) SetCacheDirectories(v []string) {
+	o.CacheDirectories = v
+}
+
+// GetCpuCores returns the CpuCores field value if set, zero value otherwise.
+func (o *GenerateOptionsCreateRequest) GetCpuCores() []int32 {
+	if o == nil || IsNil(o.CpuCores) {
+		var ret []int32
+		return ret
+	}
+	return o.CpuCores
+}
+
+// GetCpuCoresOk returns a tuple with the CpuCores field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptionsCreateRequest) GetCpuCoresOk() ([]int32, bool) {
+	if o == nil || IsNil(o.CpuCores) {
+		return nil, false
+	}
+	return o.CpuCores, true
+}
+
+// HasCpuCores returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasCpuCores() bool {
+	if o != nil && !IsNil(o.CpuCores) {
+		return true
+	}
+
+	return false
+}
+
+// SetCpuCores gets a reference to the given []int32 and assigns it to the CpuCores field.
+func (o *GenerateOptionsCreateRequest) SetCpuCores(v []int32) {
+	o.CpuCores = v
+}
+
+// GetDiskCache returns the DiskCache field value if set, zero value otherwise.
+func (o *GenerateOptionsCreateRequest) GetDiskCache() bool {
+	if o == nil || IsNil(o.DiskCache) {
+		var ret bool
+		return ret
+	}
+	return *o.DiskCache
+}
+
+// GetDiskCacheOk returns a tuple with the DiskCache field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptionsCreateRequest) GetDiskCacheOk() (*bool, bool) {
+	if o == nil || IsNil(o.DiskCache) {
+		return nil, false
+	}
+	return o.DiskCache, true
+}
+
+// HasDiskCache returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasDiskCache() bool {
+	if o != nil && !IsNil(o.DiskCache) {
+		return true
+	}
+
+	return false
+}
+
+// SetDiskCache gets a reference to the given bool and assigns it to the DiskCache field.
+func (o *GenerateOptionsCreateRequest) SetDiskCache(v bool) {
+	o.DiskCache = &v
 }
 
 // GetEasingBake returns the EasingBake field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -178,6 +373,92 @@ func (o *GenerateOptionsCreateRequest) UnsetExclude() {
 	o.Exclude.Unset()
 }
 
+// GetGpuAdapter returns the GpuAdapter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GenerateOptionsCreateRequest) GetGpuAdapter() string {
+	if o == nil || IsNil(o.GpuAdapter.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.GpuAdapter.Get()
+}
+
+// GetGpuAdapterOk returns a tuple with the GpuAdapter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GenerateOptionsCreateRequest) GetGpuAdapterOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GpuAdapter.Get(), o.GpuAdapter.IsSet()
+}
+
+// HasGpuAdapter returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasGpuAdapter() bool {
+	if o != nil && o.GpuAdapter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGpuAdapter gets a reference to the given NullableString and assigns it to the GpuAdapter field.
+func (o *GenerateOptionsCreateRequest) SetGpuAdapter(v string) {
+	o.GpuAdapter.Set(&v)
+}
+
+// SetGpuAdapterNil sets the value for GpuAdapter to be an explicit nil
+func (o *GenerateOptionsCreateRequest) SetGpuAdapterNil() {
+	o.GpuAdapter.Set(nil)
+}
+
+// UnsetGpuAdapter ensures that no value is present for GpuAdapter, not even an explicit nil
+func (o *GenerateOptionsCreateRequest) UnsetGpuAdapter() {
+	o.GpuAdapter.Unset()
+}
+
+// GetGpuIndex returns the GpuIndex field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GenerateOptionsCreateRequest) GetGpuIndex() int32 {
+	if o == nil || IsNil(o.GpuIndex.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.GpuIndex.Get()
+}
+
+// GetGpuIndexOk returns a tuple with the GpuIndex field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GenerateOptionsCreateRequest) GetGpuIndexOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GpuIndex.Get(), o.GpuIndex.IsSet()
+}
+
+// HasGpuIndex returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasGpuIndex() bool {
+	if o != nil && o.GpuIndex.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGpuIndex gets a reference to the given NullableInt32 and assigns it to the GpuIndex field.
+func (o *GenerateOptionsCreateRequest) SetGpuIndex(v int32) {
+	o.GpuIndex.Set(&v)
+}
+
+// SetGpuIndexNil sets the value for GpuIndex to be an explicit nil
+func (o *GenerateOptionsCreateRequest) SetGpuIndexNil() {
+	o.GpuIndex.Set(nil)
+}
+
+// UnsetGpuIndex ensures that no value is present for GpuIndex, not even an explicit nil
+func (o *GenerateOptionsCreateRequest) UnsetGpuIndex() {
+	o.GpuIndex.Unset()
+}
+
 // GetInclude returns the Include field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GenerateOptionsCreateRequest) GetInclude() GenerateFilter {
 	if o == nil || IsNil(o.Include.Get()) {
@@ -251,6 +532,178 @@ func (o *GenerateOptionsCreateRequest) HasLoops() bool {
 // SetLoops gets a reference to the given []CommandLoop and assigns it to the Loops field.
 func (o *GenerateOptionsCreateRequest) SetLoops(v []CommandLoop) {
 	o.Loops = v
+}
+
+// GetMaxCpuCores returns the MaxCpuCores field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GenerateOptionsCreateRequest) GetMaxCpuCores() int32 {
+	if o == nil || IsNil(o.MaxCpuCores.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxCpuCores.Get()
+}
+
+// GetMaxCpuCoresOk returns a tuple with the MaxCpuCores field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GenerateOptionsCreateRequest) GetMaxCpuCoresOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxCpuCores.Get(), o.MaxCpuCores.IsSet()
+}
+
+// HasMaxCpuCores returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasMaxCpuCores() bool {
+	if o != nil && o.MaxCpuCores.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxCpuCores gets a reference to the given NullableInt32 and assigns it to the MaxCpuCores field.
+func (o *GenerateOptionsCreateRequest) SetMaxCpuCores(v int32) {
+	o.MaxCpuCores.Set(&v)
+}
+
+// SetMaxCpuCoresNil sets the value for MaxCpuCores to be an explicit nil
+func (o *GenerateOptionsCreateRequest) SetMaxCpuCoresNil() {
+	o.MaxCpuCores.Set(nil)
+}
+
+// UnsetMaxCpuCores ensures that no value is present for MaxCpuCores, not even an explicit nil
+func (o *GenerateOptionsCreateRequest) UnsetMaxCpuCores() {
+	o.MaxCpuCores.Unset()
+}
+
+// GetMaxGpuFrames returns the MaxGpuFrames field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GenerateOptionsCreateRequest) GetMaxGpuFrames() int32 {
+	if o == nil || IsNil(o.MaxGpuFrames.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxGpuFrames.Get()
+}
+
+// GetMaxGpuFramesOk returns a tuple with the MaxGpuFrames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GenerateOptionsCreateRequest) GetMaxGpuFramesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxGpuFrames.Get(), o.MaxGpuFrames.IsSet()
+}
+
+// HasMaxGpuFrames returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasMaxGpuFrames() bool {
+	if o != nil && o.MaxGpuFrames.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxGpuFrames gets a reference to the given NullableInt32 and assigns it to the MaxGpuFrames field.
+func (o *GenerateOptionsCreateRequest) SetMaxGpuFrames(v int32) {
+	o.MaxGpuFrames.Set(&v)
+}
+
+// SetMaxGpuFramesNil sets the value for MaxGpuFrames to be an explicit nil
+func (o *GenerateOptionsCreateRequest) SetMaxGpuFramesNil() {
+	o.MaxGpuFrames.Set(nil)
+}
+
+// UnsetMaxGpuFrames ensures that no value is present for MaxGpuFrames, not even an explicit nil
+func (o *GenerateOptionsCreateRequest) UnsetMaxGpuFrames() {
+	o.MaxGpuFrames.Unset()
+}
+
+// GetMaxGpuVramMb returns the MaxGpuVramMb field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GenerateOptionsCreateRequest) GetMaxGpuVramMb() int32 {
+	if o == nil || IsNil(o.MaxGpuVramMb.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxGpuVramMb.Get()
+}
+
+// GetMaxGpuVramMbOk returns a tuple with the MaxGpuVramMb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GenerateOptionsCreateRequest) GetMaxGpuVramMbOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxGpuVramMb.Get(), o.MaxGpuVramMb.IsSet()
+}
+
+// HasMaxGpuVramMb returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasMaxGpuVramMb() bool {
+	if o != nil && o.MaxGpuVramMb.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxGpuVramMb gets a reference to the given NullableInt32 and assigns it to the MaxGpuVramMb field.
+func (o *GenerateOptionsCreateRequest) SetMaxGpuVramMb(v int32) {
+	o.MaxGpuVramMb.Set(&v)
+}
+
+// SetMaxGpuVramMbNil sets the value for MaxGpuVramMb to be an explicit nil
+func (o *GenerateOptionsCreateRequest) SetMaxGpuVramMbNil() {
+	o.MaxGpuVramMb.Set(nil)
+}
+
+// UnsetMaxGpuVramMb ensures that no value is present for MaxGpuVramMb, not even an explicit nil
+func (o *GenerateOptionsCreateRequest) UnsetMaxGpuVramMb() {
+	o.MaxGpuVramMb.Unset()
+}
+
+// GetMaxMemoryMb returns the MaxMemoryMb field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GenerateOptionsCreateRequest) GetMaxMemoryMb() int32 {
+	if o == nil || IsNil(o.MaxMemoryMb.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxMemoryMb.Get()
+}
+
+// GetMaxMemoryMbOk returns a tuple with the MaxMemoryMb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GenerateOptionsCreateRequest) GetMaxMemoryMbOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxMemoryMb.Get(), o.MaxMemoryMb.IsSet()
+}
+
+// HasMaxMemoryMb returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasMaxMemoryMb() bool {
+	if o != nil && o.MaxMemoryMb.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxMemoryMb gets a reference to the given NullableInt32 and assigns it to the MaxMemoryMb field.
+func (o *GenerateOptionsCreateRequest) SetMaxMemoryMb(v int32) {
+	o.MaxMemoryMb.Set(&v)
+}
+
+// SetMaxMemoryMbNil sets the value for MaxMemoryMb to be an explicit nil
+func (o *GenerateOptionsCreateRequest) SetMaxMemoryMbNil() {
+	o.MaxMemoryMb.Set(nil)
+}
+
+// UnsetMaxMemoryMb ensures that no value is present for MaxMemoryMb, not even an explicit nil
+func (o *GenerateOptionsCreateRequest) UnsetMaxMemoryMb() {
+	o.MaxMemoryMb.Unset()
 }
 
 // GetMultithreaded returns the Multithreaded field value if set, zero value otherwise.
@@ -360,6 +813,49 @@ func (o *GenerateOptionsCreateRequest) UnsetSampling() {
 	o.Sampling.Unset()
 }
 
+// GetSpriteScale returns the SpriteScale field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GenerateOptionsCreateRequest) GetSpriteScale() float64 {
+	if o == nil || IsNil(o.SpriteScale.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.SpriteScale.Get()
+}
+
+// GetSpriteScaleOk returns a tuple with the SpriteScale field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GenerateOptionsCreateRequest) GetSpriteScaleOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SpriteScale.Get(), o.SpriteScale.IsSet()
+}
+
+// HasSpriteScale returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasSpriteScale() bool {
+	if o != nil && o.SpriteScale.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSpriteScale gets a reference to the given NullableFloat64 and assigns it to the SpriteScale field.
+func (o *GenerateOptionsCreateRequest) SetSpriteScale(v float64) {
+	o.SpriteScale.Set(&v)
+}
+
+// SetSpriteScaleNil sets the value for SpriteScale to be an explicit nil
+func (o *GenerateOptionsCreateRequest) SetSpriteScaleNil() {
+	o.SpriteScale.Set(nil)
+}
+
+// UnsetSpriteScale ensures that no value is present for SpriteScale, not even an explicit nil
+func (o *GenerateOptionsCreateRequest) UnsetSpriteScale() {
+	o.SpriteScale.Unset()
+}
+
 // GetTimeStep returns the TimeStep field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GenerateOptionsCreateRequest) GetTimeStep() float64 {
 	if o == nil || IsNil(o.TimeStep.Get()) {
@@ -413,6 +909,21 @@ func (o GenerateOptionsCreateRequest) MarshalJSON() ([]byte, error) {
 
 func (o GenerateOptionsCreateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.AnimationScale.IsSet() {
+		toSerialize["animationScale"] = o.AnimationScale.Get()
+	}
+	if !IsNil(o.Backend) {
+		toSerialize["backend"] = o.Backend
+	}
+	if !IsNil(o.CacheDirectories) {
+		toSerialize["cacheDirectories"] = o.CacheDirectories
+	}
+	if !IsNil(o.CpuCores) {
+		toSerialize["cpuCores"] = o.CpuCores
+	}
+	if !IsNil(o.DiskCache) {
+		toSerialize["diskCache"] = o.DiskCache
+	}
 	if o.EasingBake.IsSet() {
 		toSerialize["easingBake"] = o.EasingBake.Get()
 	}
@@ -422,11 +933,29 @@ func (o GenerateOptionsCreateRequest) ToMap() (map[string]interface{}, error) {
 	if o.Exclude.IsSet() {
 		toSerialize["exclude"] = o.Exclude.Get()
 	}
+	if o.GpuAdapter.IsSet() {
+		toSerialize["gpuAdapter"] = o.GpuAdapter.Get()
+	}
+	if o.GpuIndex.IsSet() {
+		toSerialize["gpuIndex"] = o.GpuIndex.Get()
+	}
 	if o.Include.IsSet() {
 		toSerialize["include"] = o.Include.Get()
 	}
 	if !IsNil(o.Loops) {
 		toSerialize["loops"] = o.Loops
+	}
+	if o.MaxCpuCores.IsSet() {
+		toSerialize["maxCpuCores"] = o.MaxCpuCores.Get()
+	}
+	if o.MaxGpuFrames.IsSet() {
+		toSerialize["maxGpuFrames"] = o.MaxGpuFrames.Get()
+	}
+	if o.MaxGpuVramMb.IsSet() {
+		toSerialize["maxGpuVramMb"] = o.MaxGpuVramMb.Get()
+	}
+	if o.MaxMemoryMb.IsSet() {
+		toSerialize["maxMemoryMb"] = o.MaxMemoryMb.Get()
 	}
 	if !IsNil(o.Multithreaded) {
 		toSerialize["multithreaded"] = o.Multithreaded
@@ -436,6 +965,9 @@ func (o GenerateOptionsCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Sampling.IsSet() {
 		toSerialize["sampling"] = o.Sampling.Get()
+	}
+	if o.SpriteScale.IsSet() {
+		toSerialize["spriteScale"] = o.SpriteScale.Get()
 	}
 	if o.TimeStep.IsSet() {
 		toSerialize["timeStep"] = o.TimeStep.Get()

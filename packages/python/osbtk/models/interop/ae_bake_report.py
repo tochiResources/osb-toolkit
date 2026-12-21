@@ -30,13 +30,17 @@ class AeBakeReport(BaseModel):
     """ # noqa: E501
     animations: Optional[List[StrictStr]] = Field(default=None, description="Automatically baked animation base storyboard paths (unique).")
     baked_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="Number of generated automatic animation frame images.", alias="bakedFrames")
+    cache_hits: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="Textures/frames served from the disk or memory cache.", alias="cacheHits")
+    cache_writes: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="Textures/frames written to the cache.", alias="cacheWrites")
     markers: Optional[List[StrictStr]] = Field(default=None, description="Layer markers mapped to loop/trigger groups.")
+    notes: Optional[List[StrictStr]] = Field(default=None, description="Resolved backend, adapter and resource notes.")
     parent_loops: Optional[List[StrictStr]] = Field(default=None, description="Parenting cycles that were broken during flattening.", alias="parentLoops")
     precomposition_loops: Optional[List[StrictStr]] = Field(default=None, description="Precomposition cycles that were skipped.", alias="precompositionLoops")
+    skipped: Optional[List[StrictStr]] = Field(default=None, description="Features skipped by the active backend or options (e.g. GPU-only effects in CPU mode).")
     textures: Optional[List[StrictStr]] = Field(default=None, description="Generated texture storyboard paths (unique).")
     time_remaps: Optional[List[StrictStr]] = Field(default=None, description="Time remaps that were resampled.", alias="timeRemaps")
     unsupported: Optional[List[StrictStr]] = Field(default=None, description="Unsupported features or renderer errors (reported, not fatal).")
-    __properties: ClassVar[List[str]] = ["animations", "bakedFrames", "markers", "parentLoops", "precompositionLoops", "textures", "timeRemaps", "unsupported"]
+    __properties: ClassVar[List[str]] = ["animations", "bakedFrames", "cacheHits", "cacheWrites", "markers", "notes", "parentLoops", "precompositionLoops", "skipped", "textures", "timeRemaps", "unsupported"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,9 +95,13 @@ class AeBakeReport(BaseModel):
         _obj = cls.model_validate({
             "animations": obj.get("animations"),
             "bakedFrames": obj.get("bakedFrames") if obj.get("bakedFrames") is not None else 0,
+            "cacheHits": obj.get("cacheHits") if obj.get("cacheHits") is not None else 0,
+            "cacheWrites": obj.get("cacheWrites") if obj.get("cacheWrites") is not None else 0,
             "markers": obj.get("markers"),
+            "notes": obj.get("notes"),
             "parentLoops": obj.get("parentLoops"),
             "precompositionLoops": obj.get("precompositionLoops"),
+            "skipped": obj.get("skipped"),
             "textures": obj.get("textures"),
             "timeRemaps": obj.get("timeRemaps"),
             "unsupported": obj.get("unsupported")

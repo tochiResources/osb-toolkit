@@ -63,10 +63,25 @@ public class AeBakeReport {
   @javax.annotation.Nullable
   private Integer bakedFrames = 0;
 
+  public static final String SERIALIZED_NAME_CACHE_HITS = "cacheHits";
+  @SerializedName(SERIALIZED_NAME_CACHE_HITS)
+  @javax.annotation.Nullable
+  private Integer cacheHits = 0;
+
+  public static final String SERIALIZED_NAME_CACHE_WRITES = "cacheWrites";
+  @SerializedName(SERIALIZED_NAME_CACHE_WRITES)
+  @javax.annotation.Nullable
+  private Integer cacheWrites = 0;
+
   public static final String SERIALIZED_NAME_MARKERS = "markers";
   @SerializedName(SERIALIZED_NAME_MARKERS)
   @javax.annotation.Nullable
   private List<String> markers = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_NOTES = "notes";
+  @SerializedName(SERIALIZED_NAME_NOTES)
+  @javax.annotation.Nullable
+  private List<String> notes = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_PARENT_LOOPS = "parentLoops";
   @SerializedName(SERIALIZED_NAME_PARENT_LOOPS)
@@ -77,6 +92,11 @@ public class AeBakeReport {
   @SerializedName(SERIALIZED_NAME_PRECOMPOSITION_LOOPS)
   @javax.annotation.Nullable
   private List<String> precompositionLoops = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_SKIPPED = "skipped";
+  @SerializedName(SERIALIZED_NAME_SKIPPED)
+  @javax.annotation.Nullable
+  private List<String> skipped = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_TEXTURES = "textures";
   @SerializedName(SERIALIZED_NAME_TEXTURES)
@@ -143,6 +163,46 @@ public class AeBakeReport {
   }
 
 
+  public AeBakeReport cacheHits(@javax.annotation.Nullable Integer cacheHits) {
+    this.cacheHits = cacheHits;
+    return this;
+  }
+
+  /**
+   * Textures/frames served from the disk or memory cache.
+   * minimum: 0
+   * @return cacheHits
+   */
+  @javax.annotation.Nullable
+  public Integer getCacheHits() {
+    return cacheHits;
+  }
+
+  public void setCacheHits(@javax.annotation.Nullable Integer cacheHits) {
+    this.cacheHits = cacheHits;
+  }
+
+
+  public AeBakeReport cacheWrites(@javax.annotation.Nullable Integer cacheWrites) {
+    this.cacheWrites = cacheWrites;
+    return this;
+  }
+
+  /**
+   * Textures/frames written to the cache.
+   * minimum: 0
+   * @return cacheWrites
+   */
+  @javax.annotation.Nullable
+  public Integer getCacheWrites() {
+    return cacheWrites;
+  }
+
+  public void setCacheWrites(@javax.annotation.Nullable Integer cacheWrites) {
+    this.cacheWrites = cacheWrites;
+  }
+
+
   public AeBakeReport markers(@javax.annotation.Nullable List<String> markers) {
     this.markers = markers;
     return this;
@@ -167,6 +227,33 @@ public class AeBakeReport {
 
   public void setMarkers(@javax.annotation.Nullable List<String> markers) {
     this.markers = markers;
+  }
+
+
+  public AeBakeReport notes(@javax.annotation.Nullable List<String> notes) {
+    this.notes = notes;
+    return this;
+  }
+
+  public AeBakeReport addNotesItem(String notesItem) {
+    if (this.notes == null) {
+      this.notes = new ArrayList<>();
+    }
+    this.notes.add(notesItem);
+    return this;
+  }
+
+  /**
+   * Resolved backend, adapter and resource notes.
+   * @return notes
+   */
+  @javax.annotation.Nullable
+  public List<String> getNotes() {
+    return notes;
+  }
+
+  public void setNotes(@javax.annotation.Nullable List<String> notes) {
+    this.notes = notes;
   }
 
 
@@ -221,6 +308,33 @@ public class AeBakeReport {
 
   public void setPrecompositionLoops(@javax.annotation.Nullable List<String> precompositionLoops) {
     this.precompositionLoops = precompositionLoops;
+  }
+
+
+  public AeBakeReport skipped(@javax.annotation.Nullable List<String> skipped) {
+    this.skipped = skipped;
+    return this;
+  }
+
+  public AeBakeReport addSkippedItem(String skippedItem) {
+    if (this.skipped == null) {
+      this.skipped = new ArrayList<>();
+    }
+    this.skipped.add(skippedItem);
+    return this;
+  }
+
+  /**
+   * Features skipped by the active backend or options (e.g. GPU-only effects in CPU mode).
+   * @return skipped
+   */
+  @javax.annotation.Nullable
+  public List<String> getSkipped() {
+    return skipped;
+  }
+
+  public void setSkipped(@javax.annotation.Nullable List<String> skipped) {
+    this.skipped = skipped;
   }
 
 
@@ -317,9 +431,13 @@ public class AeBakeReport {
     AeBakeReport aeBakeReport = (AeBakeReport) o;
     return Objects.equals(this.animations, aeBakeReport.animations) &&
         Objects.equals(this.bakedFrames, aeBakeReport.bakedFrames) &&
+        Objects.equals(this.cacheHits, aeBakeReport.cacheHits) &&
+        Objects.equals(this.cacheWrites, aeBakeReport.cacheWrites) &&
         Objects.equals(this.markers, aeBakeReport.markers) &&
+        Objects.equals(this.notes, aeBakeReport.notes) &&
         Objects.equals(this.parentLoops, aeBakeReport.parentLoops) &&
         Objects.equals(this.precompositionLoops, aeBakeReport.precompositionLoops) &&
+        Objects.equals(this.skipped, aeBakeReport.skipped) &&
         Objects.equals(this.textures, aeBakeReport.textures) &&
         Objects.equals(this.timeRemaps, aeBakeReport.timeRemaps) &&
         Objects.equals(this.unsupported, aeBakeReport.unsupported);
@@ -327,7 +445,7 @@ public class AeBakeReport {
 
   @Override
   public int hashCode() {
-    return Objects.hash(animations, bakedFrames, markers, parentLoops, precompositionLoops, textures, timeRemaps, unsupported);
+    return Objects.hash(animations, bakedFrames, cacheHits, cacheWrites, markers, notes, parentLoops, precompositionLoops, skipped, textures, timeRemaps, unsupported);
   }
 
   @Override
@@ -336,9 +454,13 @@ public class AeBakeReport {
     sb.append("class AeBakeReport {\n");
     sb.append("    animations: ").append(toIndentedString(animations)).append("\n");
     sb.append("    bakedFrames: ").append(toIndentedString(bakedFrames)).append("\n");
+    sb.append("    cacheHits: ").append(toIndentedString(cacheHits)).append("\n");
+    sb.append("    cacheWrites: ").append(toIndentedString(cacheWrites)).append("\n");
     sb.append("    markers: ").append(toIndentedString(markers)).append("\n");
+    sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
     sb.append("    parentLoops: ").append(toIndentedString(parentLoops)).append("\n");
     sb.append("    precompositionLoops: ").append(toIndentedString(precompositionLoops)).append("\n");
+    sb.append("    skipped: ").append(toIndentedString(skipped)).append("\n");
     sb.append("    textures: ").append(toIndentedString(textures)).append("\n");
     sb.append("    timeRemaps: ").append(toIndentedString(timeRemaps)).append("\n");
     sb.append("    unsupported: ").append(toIndentedString(unsupported)).append("\n");
@@ -360,7 +482,7 @@ public class AeBakeReport {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("animations", "bakedFrames", "markers", "parentLoops", "precompositionLoops", "textures", "timeRemaps", "unsupported"));
+    openapiFields = new HashSet<String>(Arrays.asList("animations", "bakedFrames", "cacheHits", "cacheWrites", "markers", "notes", "parentLoops", "precompositionLoops", "skipped", "textures", "timeRemaps", "unsupported"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -396,12 +518,20 @@ public class AeBakeReport {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `markers` to be an array in the JSON string but got `%s`", jsonObj.get("markers").toString()));
       }
       // ensure the optional json data is an array if present
+      if (jsonObj.get("notes") != null && !jsonObj.get("notes").isJsonNull() && !jsonObj.get("notes").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `notes` to be an array in the JSON string but got `%s`", jsonObj.get("notes").toString()));
+      }
+      // ensure the optional json data is an array if present
       if (jsonObj.get("parentLoops") != null && !jsonObj.get("parentLoops").isJsonNull() && !jsonObj.get("parentLoops").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `parentLoops` to be an array in the JSON string but got `%s`", jsonObj.get("parentLoops").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("precompositionLoops") != null && !jsonObj.get("precompositionLoops").isJsonNull() && !jsonObj.get("precompositionLoops").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `precompositionLoops` to be an array in the JSON string but got `%s`", jsonObj.get("precompositionLoops").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("skipped") != null && !jsonObj.get("skipped").isJsonNull() && !jsonObj.get("skipped").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `skipped` to be an array in the JSON string but got `%s`", jsonObj.get("skipped").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("textures") != null && !jsonObj.get("textures").isJsonNull() && !jsonObj.get("textures").isJsonArray()) {

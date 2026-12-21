@@ -28,9 +28,21 @@ export interface AeBakeReport {
      */
     bakedFrames?: number;
     /**
+     * Textures/frames served from the disk or memory cache.
+     */
+    cacheHits?: number;
+    /**
+     * Textures/frames written to the cache.
+     */
+    cacheWrites?: number;
+    /**
      * Layer markers mapped to loop/trigger groups.
      */
     markers?: Array<string>;
+    /**
+     * Resolved backend, adapter and resource notes.
+     */
+    notes?: Array<string>;
     /**
      * Parenting cycles that were broken during flattening.
      */
@@ -39,6 +51,11 @@ export interface AeBakeReport {
      * Precomposition cycles that were skipped.
      */
     precompositionLoops?: Array<string>;
+    /**
+     * Features skipped by the active backend or options (e.g. GPU-only
+     * effects in CPU mode).
+     */
+    skipped?: Array<string>;
     /**
      * Generated texture storyboard paths (unique).
      */
@@ -78,9 +95,13 @@ export function AeBakeReportFromJSONTyped(json: any, ignoreDiscriminator: boolea
         
         'animations': json['animations'] == null ? undefined : json['animations'],
         'bakedFrames': json['bakedFrames'] == null ? undefined : json['bakedFrames'],
+        'cacheHits': json['cacheHits'] == null ? undefined : json['cacheHits'],
+        'cacheWrites': json['cacheWrites'] == null ? undefined : json['cacheWrites'],
         'markers': json['markers'] == null ? undefined : json['markers'],
+        'notes': json['notes'] == null ? undefined : json['notes'],
         'parentLoops': json['parentLoops'] == null ? undefined : json['parentLoops'],
         'precompositionLoops': json['precompositionLoops'] == null ? undefined : json['precompositionLoops'],
+        'skipped': json['skipped'] == null ? undefined : json['skipped'],
         'textures': json['textures'] == null ? undefined : json['textures'],
         'timeRemaps': json['timeRemaps'] == null ? undefined : json['timeRemaps'],
         'unsupported': json['unsupported'] == null ? undefined : json['unsupported'],
@@ -106,9 +127,13 @@ export function AeBakeReportToJSONTyped(value?: AeBakeReport | null, ignoreDiscr
         
         'animations': value['animations'],
         'bakedFrames': value['bakedFrames'],
+        'cacheHits': value['cacheHits'],
+        'cacheWrites': value['cacheWrites'],
         'markers': value['markers'],
+        'notes': value['notes'],
         'parentLoops': value['parentLoops'],
         'precompositionLoops': value['precompositionLoops'],
+        'skipped': value['skipped'],
         'textures': value['textures'],
         'timeRemaps': value['timeRemaps'],
         'unsupported': value['unsupported'],
