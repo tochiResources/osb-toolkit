@@ -2383,13 +2383,13 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/AePrimitive3d",
-                "description": "A parametric 3D primitive rendered with 2D CPU projection."
+                "description": "A parametric 3D primitive rendered with CPU 3D projection."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "A parametric 3D primitive rendered with 2D CPU projection.",
+            "description": "A parametric 3D primitive rendered with CPU 3D projection.",
             "x-osbtk-sdk-name": "Primitive"
           },
           "puppet": {
@@ -4014,7 +4014,7 @@
         "type": "object"
       },
       "AePrimitive3d": {
-        "description": "A native parametric 3D primitive layer rendered with a 2D CPU projection.",
+        "description": "A native parametric 3D primitive layer rendered with CPU 3D projection.",
         "properties": {
           "color": {
             "default": "#cccccc",
@@ -4134,6 +4134,16 @@
           "items"
         ],
         "type": "object"
+      },
+      "AeProjectionMode": {
+        "description": "How 3D layers and cameras are projected into storyboard sprites.",
+        "enum": [
+          "auto",
+          "flat2d",
+          "orthographic",
+          "perspective"
+        ],
+        "type": "string"
       },
       "AePuppet": {
         "description": "Puppet pin data on a layer.",
@@ -5563,6 +5573,12 @@
             "type": "boolean",
             "x-osbtk-sdk-name": "BakeTextures"
           },
+          "cache": {
+            "default": true,
+            "description": "Cache generated results and textures in the shared memory/disk cache\n(true by default; false disables cache reads and writes).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Cache"
+          },
           "cacheDirectories": {
             "default": [],
             "description": "Cache folder paths (all created when missing; writes go to the first).",
@@ -5751,6 +5767,24 @@
             "description": "Bake text layers as per-glyph sprites with M/S/R/F/C commands.",
             "type": "boolean",
             "x-osbtk-sdk-name": "PerGlyphText"
+          },
+          "projection": {
+            "$ref": "#/components/schemas/AeProjectionMode",
+            "default": "auto",
+            "description": "How 3D layers and cameras are projected (`auto` uses perspective 3D for\n3D layers/cameras and the flat 2D transform otherwise).",
+            "x-osbtk-sdk-name": "Projection"
+          },
+          "projectionDepthFade": {
+            "default": true,
+            "description": "Fade/clip layers near or behind the camera (default true).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "ProjectionDepthFade"
+          },
+          "projectionWarp": {
+            "default": true,
+            "description": "Perspective-correctly warp baked 3D textures into screen space (default\ntrue). When false, 3D perspective is approximated by sprite channels.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "ProjectionWarp"
           },
           "segmentBleedMs": {
             "default": 0,
@@ -15788,6 +15822,12 @@
             "description": "Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).",
             "x-osbtk-sdk-name": "Backend"
           },
+          "cache": {
+            "default": true,
+            "description": "Cache generated results in the shared memory/disk cache (true by\ndefault; false disables cache reads and writes).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Cache"
+          },
           "cacheDirectories": {
             "description": "Cache folder paths (created when missing; writes go to the first).",
             "items": {
@@ -15938,6 +15978,23 @@
             "type": "array",
             "x-osbtk-sdk-name": "Offsets"
           },
+          "projection": {
+            "$ref": "#/components/schemas/AeProjectionMode",
+            "description": "How 3D layers and cameras are projected (`auto`/`flat2d`/\n`orthographic`/`perspective`).",
+            "x-osbtk-sdk-name": "Projection"
+          },
+          "projectionDepthFade": {
+            "default": true,
+            "description": "Fade/clip layers near or behind the camera (default true).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "ProjectionDepthFade"
+          },
+          "projectionWarp": {
+            "default": true,
+            "description": "Perspective-correctly warp baked 3D textures into screen space (default\ntrue).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "ProjectionWarp"
+          },
           "sampling": {
             "oneOf": [
               {
@@ -15988,6 +16045,12 @@
             "$ref": "#/components/schemas/ProcessingBackend",
             "description": "Processing backend preference (`auto`/`cpu`/`gpu`).",
             "x-osbtk-sdk-name": "Backend"
+          },
+          "cache": {
+            "default": true,
+            "description": "Cache generated results in the shared memory/disk cache (true by\ndefault; false disables cache reads and writes).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Cache"
           },
           "cacheDirectories": {
             "description": "Cache folder paths.",
@@ -16138,6 +16201,23 @@
             },
             "type": "array",
             "x-osbtk-sdk-name": "Offsets"
+          },
+          "projection": {
+            "$ref": "#/components/schemas/AeProjectionMode",
+            "description": "How 3D layers and cameras are projected (`auto`/`flat2d`/\n`orthographic`/`perspective`).",
+            "x-osbtk-sdk-name": "Projection"
+          },
+          "projectionDepthFade": {
+            "default": true,
+            "description": "Fade/clip layers near or behind the camera (default true).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "ProjectionDepthFade"
+          },
+          "projectionWarp": {
+            "default": true,
+            "description": "Perspective-correctly warp baked 3D textures into screen space (default\ntrue).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "ProjectionWarp"
           },
           "sampling": {
             "oneOf": [
@@ -41769,6 +41849,34 @@
         }
       }
     },
+    "/bridge/AfterEffects.clearCache": {
+      "post": {
+        "description": "Clear the shared memory and disk cache used by After Effects baking and generator caching.",
+        "operationId": "AfterEffects.clearCache",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The cache was cleared"
+          }
+        },
+        "tags": [
+          "AfterEffects"
+        ],
+        "summary": "Clear the shared memory and disk cache used by After Effects baking and generator caching.",
+        "x-osbtk-sdk-method": {
+          "class": "AfterEffects",
+          "method": "ClearCache",
+          "static": true,
+          "runtime": false
+        }
+      }
+    },
     "/bridge/AfterEffects.parseAep": {
       "post": {
         "description": "Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.",
@@ -66934,6 +67042,35 @@
             ],
             "defaults": {}
           }
+        }
+      }
+    },
+    "/runtime/Generator.clearCache": {
+      "post": {
+        "description": "Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.",
+        "operationId": "Generator.clearCache",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The cache was cleared"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "ClearCache",
+          "static": false,
+          "runtime": true
         }
       }
     },

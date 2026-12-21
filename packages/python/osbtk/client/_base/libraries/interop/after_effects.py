@@ -34,6 +34,15 @@ class AfterEffects(ABC):
         """Returns the generated `AfterEffects` API bound to the stateless native bridge."""
         return AfterEffectsAPI(cls._configuration())
 
+    @classmethod
+    def clear_cache(cls) -> None:
+        """Clear the shared memory and disk cache used by After Effects baking and generator caching.
+
+        Returns:
+            The cache was cleared
+        """
+        AfterEffectsAPI(cls._configuration()).clear_cache()
+
     @overload
     @classmethod
     def parse_aep(cls) -> AeProject:

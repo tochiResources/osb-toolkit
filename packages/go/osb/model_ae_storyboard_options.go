@@ -35,6 +35,8 @@ type AeStoryboardOptions struct {
 	BakeFilter NullableAeBakeFilter `json:"bakeFilter,omitempty"`
 	// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
 	BakeTextures *bool `json:"bakeTextures,omitempty"`
+	// Cache generated results and textures in the shared memory/disk cache (true by default; false disables cache reads and writes).
+	Cache *bool `json:"cache,omitempty"`
 	// Cache folder paths (all created when missing; writes go to the first).
 	CacheDirectories []string `json:"cacheDirectories,omitempty"`
 	// Clip each sprite's commands to its layer's in/out points.
@@ -75,6 +77,12 @@ type AeStoryboardOptions struct {
 	MaxMemoryMb NullableInt32 `json:"maxMemoryMb,omitempty"`
 	// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
 	PerGlyphText *bool `json:"perGlyphText,omitempty"`
+	// How 3D layers and cameras are projected (`auto` uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).
+	Projection *AeProjectionMode `json:"projection,omitempty"`
+	// Fade/clip layers near or behind the camera (default true).
+	ProjectionDepthFade *bool `json:"projectionDepthFade,omitempty"`
+	// Perspective-correctly warp baked 3D textures into screen space (default true). When false, 3D perspective is approximated by sprite channels.
+	ProjectionWarp *bool `json:"projectionWarp,omitempty"`
 	// Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.
 	SegmentBleedMs *float64 `json:"segmentBleedMs,omitempty"`
 	// Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.
@@ -105,6 +113,8 @@ func NewAeStoryboardOptions() *AeStoryboardOptions {
 	this.Backend = &backend
 	var bakeTextures bool = true
 	this.BakeTextures = &bakeTextures
+	var cache bool = true
+	this.Cache = &cache
 	var clipToLayer bool = false
 	this.ClipToLayer = &clipToLayer
 	var diskCache bool = false
@@ -117,6 +127,12 @@ func NewAeStoryboardOptions() *AeStoryboardOptions {
 	this.IncludeInvisible = &includeInvisible
 	var perGlyphText bool = false
 	this.PerGlyphText = &perGlyphText
+	var projection AeProjectionMode = AEPROJECTIONMODE_AUTO
+	this.Projection = &projection
+	var projectionDepthFade bool = true
+	this.ProjectionDepthFade = &projectionDepthFade
+	var projectionWarp bool = true
+	this.ProjectionWarp = &projectionWarp
 	var segmentBleedMs float64 = 0
 	this.SegmentBleedMs = &segmentBleedMs
 	var segmentOverlapMs float64 = 0
@@ -141,6 +157,8 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	this.Backend = &backend
 	var bakeTextures bool = true
 	this.BakeTextures = &bakeTextures
+	var cache bool = true
+	this.Cache = &cache
 	var clipToLayer bool = false
 	this.ClipToLayer = &clipToLayer
 	var diskCache bool = false
@@ -153,6 +171,12 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	this.IncludeInvisible = &includeInvisible
 	var perGlyphText bool = false
 	this.PerGlyphText = &perGlyphText
+	var projection AeProjectionMode = AEPROJECTIONMODE_AUTO
+	this.Projection = &projection
+	var projectionDepthFade bool = true
+	this.ProjectionDepthFade = &projectionDepthFade
+	var projectionWarp bool = true
+	this.ProjectionWarp = &projectionWarp
 	var segmentBleedMs float64 = 0
 	this.SegmentBleedMs = &segmentBleedMs
 	var segmentOverlapMs float64 = 0
@@ -449,6 +473,38 @@ func (o *AeStoryboardOptions) HasBakeTextures() bool {
 // SetBakeTextures gets a reference to the given bool and assigns it to the BakeTextures field.
 func (o *AeStoryboardOptions) SetBakeTextures(v bool) {
 	o.BakeTextures = &v
+}
+
+// GetCache returns the Cache field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetCache() bool {
+	if o == nil || IsNil(o.Cache) {
+		var ret bool
+		return ret
+	}
+	return *o.Cache
+}
+
+// GetCacheOk returns a tuple with the Cache field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetCacheOk() (*bool, bool) {
+	if o == nil || IsNil(o.Cache) {
+		return nil, false
+	}
+	return o.Cache, true
+}
+
+// HasCache returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasCache() bool {
+	if o != nil && !IsNil(o.Cache) {
+		return true
+	}
+
+	return false
+}
+
+// SetCache gets a reference to the given bool and assigns it to the Cache field.
+func (o *AeStoryboardOptions) SetCache(v bool) {
+	o.Cache = &v
 }
 
 // GetCacheDirectories returns the CacheDirectories field value if set, zero value otherwise.
@@ -1223,6 +1279,102 @@ func (o *AeStoryboardOptions) SetPerGlyphText(v bool) {
 	o.PerGlyphText = &v
 }
 
+// GetProjection returns the Projection field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetProjection() AeProjectionMode {
+	if o == nil || IsNil(o.Projection) {
+		var ret AeProjectionMode
+		return ret
+	}
+	return *o.Projection
+}
+
+// GetProjectionOk returns a tuple with the Projection field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetProjectionOk() (*AeProjectionMode, bool) {
+	if o == nil || IsNil(o.Projection) {
+		return nil, false
+	}
+	return o.Projection, true
+}
+
+// HasProjection returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasProjection() bool {
+	if o != nil && !IsNil(o.Projection) {
+		return true
+	}
+
+	return false
+}
+
+// SetProjection gets a reference to the given AeProjectionMode and assigns it to the Projection field.
+func (o *AeStoryboardOptions) SetProjection(v AeProjectionMode) {
+	o.Projection = &v
+}
+
+// GetProjectionDepthFade returns the ProjectionDepthFade field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetProjectionDepthFade() bool {
+	if o == nil || IsNil(o.ProjectionDepthFade) {
+		var ret bool
+		return ret
+	}
+	return *o.ProjectionDepthFade
+}
+
+// GetProjectionDepthFadeOk returns a tuple with the ProjectionDepthFade field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetProjectionDepthFadeOk() (*bool, bool) {
+	if o == nil || IsNil(o.ProjectionDepthFade) {
+		return nil, false
+	}
+	return o.ProjectionDepthFade, true
+}
+
+// HasProjectionDepthFade returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasProjectionDepthFade() bool {
+	if o != nil && !IsNil(o.ProjectionDepthFade) {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectionDepthFade gets a reference to the given bool and assigns it to the ProjectionDepthFade field.
+func (o *AeStoryboardOptions) SetProjectionDepthFade(v bool) {
+	o.ProjectionDepthFade = &v
+}
+
+// GetProjectionWarp returns the ProjectionWarp field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetProjectionWarp() bool {
+	if o == nil || IsNil(o.ProjectionWarp) {
+		var ret bool
+		return ret
+	}
+	return *o.ProjectionWarp
+}
+
+// GetProjectionWarpOk returns a tuple with the ProjectionWarp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetProjectionWarpOk() (*bool, bool) {
+	if o == nil || IsNil(o.ProjectionWarp) {
+		return nil, false
+	}
+	return o.ProjectionWarp, true
+}
+
+// HasProjectionWarp returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasProjectionWarp() bool {
+	if o != nil && !IsNil(o.ProjectionWarp) {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectionWarp gets a reference to the given bool and assigns it to the ProjectionWarp field.
+func (o *AeStoryboardOptions) SetProjectionWarp(v bool) {
+	o.ProjectionWarp = &v
+}
+
 // GetSegmentBleedMs returns the SegmentBleedMs field value if set, zero value otherwise.
 func (o *AeStoryboardOptions) GetSegmentBleedMs() float64 {
 	if o == nil || IsNil(o.SegmentBleedMs) {
@@ -1482,6 +1634,9 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BakeTextures) {
 		toSerialize["bakeTextures"] = o.BakeTextures
 	}
+	if !IsNil(o.Cache) {
+		toSerialize["cache"] = o.Cache
+	}
 	if !IsNil(o.CacheDirectories) {
 		toSerialize["cacheDirectories"] = o.CacheDirectories
 	}
@@ -1541,6 +1696,15 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PerGlyphText) {
 		toSerialize["perGlyphText"] = o.PerGlyphText
+	}
+	if !IsNil(o.Projection) {
+		toSerialize["projection"] = o.Projection
+	}
+	if !IsNil(o.ProjectionDepthFade) {
+		toSerialize["projectionDepthFade"] = o.ProjectionDepthFade
+	}
+	if !IsNil(o.ProjectionWarp) {
+		toSerialize["projectionWarp"] = o.ProjectionWarp
 	}
 	if !IsNil(o.SegmentBleedMs) {
 		toSerialize["segmentBleedMs"] = o.SegmentBleedMs

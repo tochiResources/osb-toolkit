@@ -268,6 +268,8 @@ struct GenerateOptionsCreateOptions {
     std::optional<double> animation_scale;
     /// Processing backend preference (`auto`/`cpu`/`gpu`).
     std::optional<std::string> backend;
+    /// Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).
+    std::optional<bool> cache;
     /// Cache folder paths.
     std::optional<std::vector<std::string>> cache_directories;
     /// Explicit logical CPU core indices.
@@ -300,6 +302,12 @@ struct GenerateOptionsCreateOptions {
     std::optional<bool> multithreaded;
     /// Time offsets, from `Generator.createCommandOffset`.
     std::optional<std::vector<CommandOffset>> offsets;
+    /// How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).
+    std::optional<std::string> projection;
+    /// Fade/clip layers near or behind the camera (default true).
+    std::optional<bool> projection_depth_fade;
+    /// Perspective-correctly warp baked 3D textures into screen space (default true).
+    std::optional<bool> projection_warp;
     /// The command sampling, from `Generator.createSampling`.
     std::optional<CommandSampling> sampling;
     /// Render resolution multiplier for generated sprites.

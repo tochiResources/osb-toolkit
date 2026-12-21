@@ -17,7 +17,7 @@ import (
 // checks if the AePrimitive3d type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AePrimitive3d{}
 
-// AePrimitive3d A native parametric 3D primitive layer rendered with a 2D CPU projection.
+// AePrimitive3d A native parametric 3D primitive layer rendered with CPU 3D projection.
 type AePrimitive3d struct {
 	// Base color (`#rrggbb`).
 	Color NullableString `json:"color,omitempty"`

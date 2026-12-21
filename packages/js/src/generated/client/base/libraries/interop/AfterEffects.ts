@@ -23,6 +23,15 @@ export abstract class AfterEffects {
     }
 
     /**
+     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
+     *
+     * @returns The cache was cleared
+     */
+    static async clearCache(): Promise<void> {
+        await new AfterEffectsAPI(this.configuration).clearCache();
+    }
+
+    /**
      * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
      *
      * @returns The project

@@ -55,6 +55,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Expression error policy (&#x60;fallback&#x60; by default).</value>
         [DataMember(Name = "expressionErrors", EmitDefaultValue = true)]
         public AeExpressionErrorMode? ExpressionErrors { get; set; }
+
+        /// <summary>
+        /// How 3D layers and cameras are projected (&#x60;auto&#x60; uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).
+        /// </summary>
+        /// <value>How 3D layers and cameras are projected (&#x60;auto&#x60; uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).</value>
+        [DataMember(Name = "projection", EmitDefaultValue = false)]
+        public AeProjectionMode? Projection { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="AeStoryboardOptions" /> class.
         /// </summary>
@@ -66,6 +73,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="backend">Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;; &#x60;auto&#x60; by default)..</param>
         /// <param name="bakeFilter">Fine-grained composition/layer/type/effect/channel/dimension selection..</param>
         /// <param name="bakeTextures">Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true). (default to true).</param>
+        /// <param name="cache">Cache generated results and textures in the shared memory/disk cache (true by default; false disables cache reads and writes). (default to true).</param>
         /// <param name="cacheDirectories">Cache folder paths (all created when missing; writes go to the first)..</param>
         /// <param name="clipToLayer">Clip each sprite&#39;s commands to its layer&#39;s in/out points. (default to false).</param>
         /// <param name="composition">Bake only the composition with this name (every composition when unset)..</param>
@@ -86,13 +94,16 @@ namespace tochiRes.osbTK.Model
         /// <param name="maxGpuVramMb">Maximum GPU VRAM budget in MiB..</param>
         /// <param name="maxMemoryMb">Maximum CPU memory budget in MiB..</param>
         /// <param name="perGlyphText">Bake text layers as per-glyph sprites with M/S/R/F/C commands. (default to false).</param>
+        /// <param name="projection">How 3D layers and cameras are projected (&#x60;auto&#x60; uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise)..</param>
+        /// <param name="projectionDepthFade">Fade/clip layers near or behind the camera (default true). (default to true).</param>
+        /// <param name="projectionWarp">Perspective-correctly warp baked 3D textures into screen space (default true). When false, 3D perspective is approximated by sprite channels. (default to true).</param>
         /// <param name="segmentBleedMs">Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments. (default to 0D).</param>
         /// <param name="segmentOverlapMs">Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment. (default to 0D).</param>
         /// <param name="spriteScale">Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged..</param>
         /// <param name="textureDirectory">Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files..</param>
         /// <param name="texturePrefix">Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;)..</param>
         /// <param name="textureSupersample">Supersampling factor used for generated shape/solid textures. (default to 1).</param>
-        public AeStoryboardOptions(double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool perGlyphText = false, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
+        public AeStoryboardOptions(double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
         {
             this.AnimationFrameRate = animationFrameRate;
             this.AnimationScale = animationScale;
@@ -104,6 +115,7 @@ namespace tochiRes.osbTK.Model
             this.Backend = backend;
             this.BakeFilter = bakeFilter;
             this.BakeTextures = bakeTextures;
+            this.Cache = cache;
             this.CacheDirectories = cacheDirectories;
             this.ClipToLayer = clipToLayer;
             this.Composition = composition;
@@ -124,6 +136,9 @@ namespace tochiRes.osbTK.Model
             this.MaxGpuVramMb = maxGpuVramMb;
             this.MaxMemoryMb = maxMemoryMb;
             this.PerGlyphText = perGlyphText;
+            this.Projection = projection;
+            this.ProjectionDepthFade = projectionDepthFade;
+            this.ProjectionWarp = projectionWarp;
             this.SegmentBleedMs = segmentBleedMs;
             this.SegmentOverlapMs = segmentOverlapMs;
             this.SpriteScale = spriteScale;
@@ -180,6 +195,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).</value>
         [DataMember(Name = "bakeTextures", EmitDefaultValue = true)]
         public bool BakeTextures { get; set; }
+
+        /// <summary>
+        /// Cache generated results and textures in the shared memory/disk cache (true by default; false disables cache reads and writes).
+        /// </summary>
+        /// <value>Cache generated results and textures in the shared memory/disk cache (true by default; false disables cache reads and writes).</value>
+        [DataMember(Name = "cache", EmitDefaultValue = true)]
+        public bool Cache { get; set; }
 
         /// <summary>
         /// Cache folder paths (all created when missing; writes go to the first).
@@ -308,6 +330,20 @@ namespace tochiRes.osbTK.Model
         public bool PerGlyphText { get; set; }
 
         /// <summary>
+        /// Fade/clip layers near or behind the camera (default true).
+        /// </summary>
+        /// <value>Fade/clip layers near or behind the camera (default true).</value>
+        [DataMember(Name = "projectionDepthFade", EmitDefaultValue = true)]
+        public bool ProjectionDepthFade { get; set; }
+
+        /// <summary>
+        /// Perspective-correctly warp baked 3D textures into screen space (default true). When false, 3D perspective is approximated by sprite channels.
+        /// </summary>
+        /// <value>Perspective-correctly warp baked 3D textures into screen space (default true). When false, 3D perspective is approximated by sprite channels.</value>
+        [DataMember(Name = "projectionWarp", EmitDefaultValue = true)]
+        public bool ProjectionWarp { get; set; }
+
+        /// <summary>
         /// Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.
         /// </summary>
         /// <value>Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.</value>
@@ -365,6 +401,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Backend: ").Append(Backend).Append("\n");
             sb.Append("  BakeFilter: ").Append(BakeFilter).Append("\n");
             sb.Append("  BakeTextures: ").Append(BakeTextures).Append("\n");
+            sb.Append("  Cache: ").Append(Cache).Append("\n");
             sb.Append("  CacheDirectories: ").Append(CacheDirectories).Append("\n");
             sb.Append("  ClipToLayer: ").Append(ClipToLayer).Append("\n");
             sb.Append("  Composition: ").Append(Composition).Append("\n");
@@ -385,6 +422,9 @@ namespace tochiRes.osbTK.Model
             sb.Append("  MaxGpuVramMb: ").Append(MaxGpuVramMb).Append("\n");
             sb.Append("  MaxMemoryMb: ").Append(MaxMemoryMb).Append("\n");
             sb.Append("  PerGlyphText: ").Append(PerGlyphText).Append("\n");
+            sb.Append("  Projection: ").Append(Projection).Append("\n");
+            sb.Append("  ProjectionDepthFade: ").Append(ProjectionDepthFade).Append("\n");
+            sb.Append("  ProjectionWarp: ").Append(ProjectionWarp).Append("\n");
             sb.Append("  SegmentBleedMs: ").Append(SegmentBleedMs).Append("\n");
             sb.Append("  SegmentOverlapMs: ").Append(SegmentOverlapMs).Append("\n");
             sb.Append("  SpriteScale: ").Append(SpriteScale).Append("\n");

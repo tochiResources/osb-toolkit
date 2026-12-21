@@ -280,6 +280,24 @@ namespace tochiRes.osbTK.Api
         /// <param name="timeRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </summary>
+        /// <remarks>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>OkResult</returns>
+        OkResult ClearCache();
+
+        /// <summary>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </summary>
+        /// <remarks>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
         /// Accept the most recent transaction snapshot and keep its changes.
         /// </summary>
         /// <remarks>
@@ -2456,6 +2474,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="timeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </summary>
+        /// <remarks>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> ClearCacheAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </summary>
+        /// <remarks>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
         /// Accept the most recent transaction snapshot and keep its changes.
         /// </summary>
@@ -6188,6 +6226,107 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("BpmAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures. Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>OkResult</returns>
+        public OkResult ClearCache()
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _ClearCacheWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures. Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _ClearCacheWithHttpInfo()
+        {
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Generator.clearCache", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ClearCache", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures. Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> ClearCacheAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _ClearCacheWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures. Clear the shared generator memory and disk cache, including cached &#x60;Generator.applyGenerate&#x60; results and cached textures.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _ClearCacheWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Generator.clearCache", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ClearCache", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

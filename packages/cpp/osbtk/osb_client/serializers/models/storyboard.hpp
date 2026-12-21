@@ -523,6 +523,7 @@ inline std::string json(const GenerateOptions& value) {
     };
     if (value.animation_scale) add("animationScale", sdk::detail::number(*value.animation_scale));
     if (value.backend) add("backend", sdk::detail::quote(*value.backend));
+    if (value.cache) add("cache", (*value.cache ? "true" : "false"));
     if (value.cache_directories) add("cacheDirectories", json(*value.cache_directories));
     if (value.cpu_cores) add("cpuCores", json(*value.cpu_cores));
     if (value.disk_cache) add("diskCache", (*value.disk_cache ? "true" : "false"));
@@ -539,6 +540,9 @@ inline std::string json(const GenerateOptions& value) {
     if (value.max_memory_mb) add("maxMemoryMb", std::to_string(*value.max_memory_mb));
     if (value.multithreaded) add("multithreaded", (*value.multithreaded ? "true" : "false"));
     if (value.offsets) add("offsets", json(*value.offsets));
+    if (value.projection) add("projection", sdk::detail::quote(*value.projection));
+    if (value.projection_depth_fade) add("projectionDepthFade", (*value.projection_depth_fade ? "true" : "false"));
+    if (value.projection_warp) add("projectionWarp", (*value.projection_warp ? "true" : "false"));
     if (value.sampling) add("sampling", json(*value.sampling));
     if (value.sprite_scale) add("spriteScale", sdk::detail::number(*value.sprite_scale));
     if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));

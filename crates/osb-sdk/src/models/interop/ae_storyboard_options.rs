@@ -53,6 +53,9 @@ pub struct AeStoryboardOptions {
     /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
     #[serde(rename = "bakeTextures", skip_serializing_if = "Option::is_none")]
     pub bake_textures: Option<bool>,
+    /// Cache generated results and textures in the shared memory/disk cache (true by default; false disables cache reads and writes).
+    #[serde(rename = "cache", skip_serializing_if = "Option::is_none")]
+    pub cache: Option<bool>,
     /// Cache folder paths (all created when missing; writes go to the first).
     #[serde(rename = "cacheDirectories", skip_serializing_if = "Option::is_none")]
     pub cache_directories: Option<Vec<String>>,
@@ -176,6 +179,18 @@ pub struct AeStoryboardOptions {
     /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
     #[serde(rename = "perGlyphText", skip_serializing_if = "Option::is_none")]
     pub per_glyph_text: Option<bool>,
+    /// How 3D layers and cameras are projected (`auto` uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).
+    #[serde(rename = "projection", skip_serializing_if = "Option::is_none")]
+    pub projection: Option<models::AeProjectionMode>,
+    /// Fade/clip layers near or behind the camera (default true).
+    #[serde(
+        rename = "projectionDepthFade",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub projection_depth_fade: Option<bool>,
+    /// Perspective-correctly warp baked 3D textures into screen space (default true). When false, 3D perspective is approximated by sprite channels.
+    #[serde(rename = "projectionWarp", skip_serializing_if = "Option::is_none")]
+    pub projection_warp: Option<bool>,
     /// Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.
     #[serde(rename = "segmentBleedMs", skip_serializing_if = "Option::is_none")]
     pub segment_bleed_ms: Option<f64>,
@@ -223,6 +238,7 @@ impl AeStoryboardOptions {
             backend: None,
             bake_filter: None,
             bake_textures: None,
+            cache: None,
             cache_directories: None,
             clip_to_layer: None,
             composition: None,
@@ -243,6 +259,9 @@ impl AeStoryboardOptions {
             max_gpu_vram_mb: None,
             max_memory_mb: None,
             per_glyph_text: None,
+            projection: None,
+            projection_depth_fade: None,
+            projection_warp: None,
             segment_bleed_ms: None,
             segment_overlap_ms: None,
             sprite_scale: None,

@@ -1688,6 +1688,8 @@ struct GenerateOptions {
     std::optional<double> animation_scale;
     /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
     std::optional<std::string> backend;
+    /// Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).
+    std::optional<bool> cache;
     /// Cache folder paths (created when missing; writes go to the first).
     std::optional<std::vector<std::string>> cache_directories;
     /// Explicit logical CPU core indices to use.
@@ -1720,6 +1722,12 @@ struct GenerateOptions {
     std::optional<bool> multithreaded;
     /// Time offsets applied to the generated commands.
     std::optional<std::vector<CommandOffset>> offsets;
+    /// How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).
+    std::optional<std::string> projection;
+    /// Fade/clip layers near or behind the camera (default true).
+    std::optional<bool> projection_depth_fade;
+    /// Perspective-correctly warp baked 3D textures into screen space (default true).
+    std::optional<bool> projection_warp;
     /// The command sampling, layered over the generator's configured sampling.
     std::optional<CommandSampling> sampling;
     /// Render resolution multiplier for generated sprite textures.
@@ -2014,6 +2022,8 @@ struct AeStoryboardOptions {
     std::optional<AeBakeFilter> bake_filter;
     /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
     std::optional<bool> bake_textures;
+    /// Cache generated results and textures in the shared memory/disk cache (true by default; false disables cache reads and writes).
+    std::optional<bool> cache;
     /// Cache folder paths (all created when missing; writes go to the first).
     std::optional<std::vector<std::string>> cache_directories;
     /// Clip each sprite's commands to its layer's in/out points.
@@ -2054,6 +2064,12 @@ struct AeStoryboardOptions {
     std::optional<int> max_memory_mb;
     /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
     std::optional<bool> per_glyph_text;
+    /// How 3D layers and cameras are projected (`auto` uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).
+    std::optional<std::string> projection;
+    /// Fade/clip layers near or behind the camera (default true).
+    std::optional<bool> projection_depth_fade;
+    /// Perspective-correctly warp baked 3D textures into screen space (default true). When false, 3D perspective is approximated by sprite channels.
+    std::optional<bool> projection_warp;
     /// Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.
     std::optional<double> segment_bleed_ms;
     /// Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.
@@ -2346,7 +2362,7 @@ struct AeTrackMatte {
     std::optional<std::string> mode;
 };
 
-/// A native parametric 3D primitive layer rendered with a 2D CPU projection.
+/// A native parametric 3D primitive layer rendered with CPU 3D projection.
 struct AePrimitive3d {
     /// Base color (`#rrggbb`).
     std::optional<std::string> color;
@@ -2838,7 +2854,7 @@ struct AeLayer {
     std::optional<int> parent_id;
     /// The source asset path (relative to the project), when known.
     std::optional<std::string> path;
-    /// A parametric 3D primitive rendered with 2D CPU projection.
+    /// A parametric 3D primitive rendered with CPU 3D projection.
     std::optional<AePrimitive3d> primitive;
     /// Puppet pin deformation data.
     std::optional<AePuppet> puppet;

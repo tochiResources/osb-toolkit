@@ -6,6 +6,7 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.GeneratorAPI;
 import moe.tochi.osbtk.model.ActiveItemResult;
+import moe.tochi.osbtk.model.AeProjectionMode;
 import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.BeatmapBreak;
 import moe.tochi.osbtk.model.BeatmapCreateRequest;
@@ -547,6 +548,13 @@ public abstract class Generator implements AutoCloseable {
     public double bpmAt(TimeOptions options) throws ApiException {
         return api.bpmAt(new TimeRequest()
             .time(options.time)).getValue();
+    }
+
+    /**
+     * Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
+     */
+    public void clearCache() throws ApiException {
+        api.clearCache();
     }
 
     /**
@@ -1817,6 +1825,7 @@ public abstract class Generator implements AutoCloseable {
         return api.createGenerateOptions(new GenerateOptionsCreateRequest()
             .animationScale(options.animationScale)
             .backend(options.backend)
+            .cache(options.cache)
             .cacheDirectories(options.cacheDirectories)
             .cpuCores(options.cpuCores)
             .diskCache(options.diskCache)
@@ -1833,6 +1842,9 @@ public abstract class Generator implements AutoCloseable {
             .maxMemoryMb(options.maxMemoryMb)
             .multithreaded(options.multithreaded)
             .offsets(options.offsets)
+            .projection(options.projection)
+            .projectionDepthFade(options.projectionDepthFade)
+            .projectionWarp(options.projectionWarp)
             .sampling(options.sampling)
             .spriteScale(options.spriteScale)
             .timeStep(options.timeStep));

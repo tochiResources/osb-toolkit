@@ -2202,6 +2202,9 @@ type GenerateOptionsCreateOptions struct {
 	AnimationScale *float64
 	// Processing backend preference (`auto`/`cpu`/`gpu`).
 	Backend *osb.ProcessingBackend
+	// Cache generated results in the shared memory/disk cache (true by
+	// default; false disables cache reads and writes).
+	Cache *bool
 	// Cache folder paths.
 	CacheDirectories []string
 	// Explicit logical CPU core indices.
@@ -2234,6 +2237,14 @@ type GenerateOptionsCreateOptions struct {
 	Multithreaded *bool
 	// Time offsets, from `Generator.createCommandOffset`.
 	Offsets []osb.CommandOffset
+	// How 3D layers and cameras are projected (`auto`/`flat2d`/
+	// `orthographic`/`perspective`).
+	Projection *osb.AeProjectionMode
+	// Fade/clip layers near or behind the camera (default true).
+	ProjectionDepthFade *bool
+	// Perspective-correctly warp baked 3D textures into screen space (default
+	// true).
+	ProjectionWarp *bool
 	// The command sampling, from `Generator.createSampling`.
 	Sampling *osb.CommandSampling
 	// Render resolution multiplier for generated sprites.

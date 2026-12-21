@@ -226,6 +226,16 @@ func (c *generatorBase) BpmAt(ctx context.Context, options osbClient.TimeOptions
 	return value.Value, resp, nil
 }
 
+// ClearCache: Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
+//
+// ctx: The request context.
+//
+// returns: The cache was cleared
+func (c *generatorBase) ClearCache(ctx context.Context) (*http.Response, error) {
+	_, resp, err := c.api.ClearCache(ctx).Execute()
+	return resp, err
+}
+
 // CommitTransaction: Accept the most recent transaction snapshot and keep its changes.
 //
 // ctx: The request context.
@@ -989,6 +999,9 @@ func (c *generatorBase) CreateGenerateOptions(ctx context.Context, options osbCl
 	if options.Backend != nil {
 		body.SetBackend(*options.Backend)
 	}
+	if options.Cache != nil {
+		body.SetCache(*options.Cache)
+	}
 	if options.CacheDirectories != nil {
 		body.SetCacheDirectories(options.CacheDirectories)
 	}
@@ -1036,6 +1049,15 @@ func (c *generatorBase) CreateGenerateOptions(ctx context.Context, options osbCl
 	}
 	if options.Offsets != nil {
 		body.SetOffsets(options.Offsets)
+	}
+	if options.Projection != nil {
+		body.SetProjection(*options.Projection)
+	}
+	if options.ProjectionDepthFade != nil {
+		body.SetProjectionDepthFade(*options.ProjectionDepthFade)
+	}
+	if options.ProjectionWarp != nil {
+		body.SetProjectionWarp(*options.ProjectionWarp)
 	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)

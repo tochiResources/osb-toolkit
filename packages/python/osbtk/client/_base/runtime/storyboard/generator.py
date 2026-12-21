@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.generator_api import GeneratorAPI
 from osbtk.models.api.timeline.active_item_result import ActiveItemResult
+from osbtk.models.interop.ae_projection_mode import AeProjectionMode
 from osbtk.models.beatmap.beatmap import Beatmap
 from osbtk.models.beatmap.beatmap_break import BeatmapBreak
 from osbtk.models.api.beatmap.beatmap_create_request import BeatmapCreateRequest
@@ -549,6 +550,14 @@ class Generator(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], TimeOptions) else TimeOptions(*args, **kwargs)
         return self._api.bpm_at(TimeRequest(**to_kwargs(options))).value
+
+    def clear_cache(self) -> None:
+        """Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
+
+        Returns:
+            The cache was cleared
+        """
+        self._api.clear_cache()
 
     def commit_transaction(self) -> bool:
         """Accept the most recent transaction snapshot and keep its changes.
@@ -1859,7 +1868,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float], *, animationScale: Optional[float] = None, backend: Optional[ProcessingBackend] = None, cacheDirectories: Optional[List[str]] = None, cpuCores: Optional[List[int]] = None, diskCache: Optional[bool] = None, easingBake: Optional[EasingBake] = None, easingIntensities: Optional[List[EasingIntensity]] = None, exclude: Optional[GenerateFilter] = None, gpuAdapter: Optional[str] = None, gpuIndex: Optional[int] = None, include: Optional[GenerateFilter] = None, loops: Optional[List[CommandLoop]] = None, maxCpuCores: Optional[int] = None, maxGpuFrames: Optional[int] = None, maxGpuVramMb: Optional[int] = None, maxMemoryMb: Optional[int] = None, multithreaded: Optional[bool] = None, offsets: Optional[List[CommandOffset]] = None, spriteScale: Optional[float] = None) -> GenerateOptions:
+    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float], *, animationScale: Optional[float] = None, backend: Optional[ProcessingBackend] = None, cache: Optional[bool] = None, cacheDirectories: Optional[List[str]] = None, cpuCores: Optional[List[int]] = None, diskCache: Optional[bool] = None, easingBake: Optional[EasingBake] = None, easingIntensities: Optional[List[EasingIntensity]] = None, exclude: Optional[GenerateFilter] = None, gpuAdapter: Optional[str] = None, gpuIndex: Optional[int] = None, include: Optional[GenerateFilter] = None, loops: Optional[List[CommandLoop]] = None, maxCpuCores: Optional[int] = None, maxGpuFrames: Optional[int] = None, maxGpuVramMb: Optional[int] = None, maxMemoryMb: Optional[int] = None, multithreaded: Optional[bool] = None, offsets: Optional[List[CommandOffset]] = None, projection: Optional[AeProjectionMode] = None, projectionDepthFade: Optional[bool] = None, projectionWarp: Optional[bool] = None, spriteScale: Optional[float] = None) -> GenerateOptions:
         """Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
 
         Args:

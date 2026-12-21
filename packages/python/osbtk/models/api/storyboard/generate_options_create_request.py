@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.interop.ae_projection_mode import AeProjectionMode
 from osbtk.models.storyboard.command_loop import CommandLoop
 from osbtk.models.storyboard.command_offset import CommandOffset
 from osbtk.models.storyboard.command_sampling import CommandSampling
@@ -37,6 +38,7 @@ class GenerateOptionsCreateRequest(BaseModel):
     """ # noqa: E501
     animation_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for generated animation frames.", alias="animationScale")
     backend: Optional[ProcessingBackend] = Field(default=None, description="Processing backend preference (`auto`/`cpu`/`gpu`).")
+    cache: Optional[StrictBool] = Field(default=True, description="Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).")
     cache_directories: Optional[List[StrictStr]] = Field(default=None, description="Cache folder paths.", alias="cacheDirectories")
     cpu_cores: Optional[List[Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Explicit logical CPU core indices.", alias="cpuCores")
     disk_cache: Optional[StrictBool] = Field(default=None, description="Store generated artifacts in a disk cache.", alias="diskCache")
@@ -53,10 +55,13 @@ class GenerateOptionsCreateRequest(BaseModel):
     max_memory_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU memory budget in MiB.", alias="maxMemoryMb")
     multithreaded: Optional[StrictBool] = Field(default=True, description="Generate concurrently with multiple threads (default `true`).")
     offsets: Optional[List[CommandOffset]] = Field(default=None, description="Time offsets, from `Generator.createCommandOffset`.")
+    projection: Optional[AeProjectionMode] = Field(default=None, description="How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).")
+    projection_depth_fade: Optional[StrictBool] = Field(default=True, description="Fade/clip layers near or behind the camera (default true).", alias="projectionDepthFade")
+    projection_warp: Optional[StrictBool] = Field(default=True, description="Perspective-correctly warp baked 3D textures into screen space (default true).", alias="projectionWarp")
     sampling: Optional[CommandSampling] = Field(default=None, description="The command sampling, from `Generator.createSampling`.")
     sprite_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for generated sprites.", alias="spriteScale")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample step in milliseconds for baked objects.", alias="timeStep")
-    __properties: ClassVar[List[str]] = ["animationScale", "backend", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "sampling", "spriteScale", "timeStep"]
+    __properties: ClassVar[List[str]] = ["animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -206,6 +211,7 @@ class GenerateOptionsCreateRequest(BaseModel):
         _obj = cls.model_validate({
             "animationScale": obj.get("animationScale"),
             "backend": obj.get("backend"),
+            "cache": obj.get("cache") if obj.get("cache") is not None else True,
             "cacheDirectories": obj.get("cacheDirectories"),
             "cpuCores": obj.get("cpuCores"),
             "diskCache": obj.get("diskCache"),
@@ -222,6 +228,9 @@ class GenerateOptionsCreateRequest(BaseModel):
             "maxMemoryMb": obj.get("maxMemoryMb"),
             "multithreaded": obj.get("multithreaded") if obj.get("multithreaded") is not None else True,
             "offsets": [CommandOffset.from_dict(_item) for _item in obj["offsets"]] if obj.get("offsets") is not None else None,
+            "projection": obj.get("projection"),
+            "projectionDepthFade": obj.get("projectionDepthFade") if obj.get("projectionDepthFade") is not None else True,
+            "projectionWarp": obj.get("projectionWarp") if obj.get("projectionWarp") is not None else True,
             "sampling": CommandSampling.from_dict(obj["sampling"]) if obj.get("sampling") is not None else None,
             "spriteScale": obj.get("spriteScale"),
             "timeStep": obj.get("timeStep")

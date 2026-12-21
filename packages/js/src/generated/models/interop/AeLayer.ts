@@ -288,7 +288,7 @@ export interface AeLayer {
      */
     path?: string | null;
     /**
-     * A parametric 3D primitive rendered with 2D CPU projection.
+     * A parametric 3D primitive rendered with CPU 3D projection.
      */
     primitive?: AePrimitive3d | null;
     /**

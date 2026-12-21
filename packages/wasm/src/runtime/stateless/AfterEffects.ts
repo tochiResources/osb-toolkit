@@ -8,6 +8,13 @@ import { invoke } from '../wasm.js';
  */
 export class AfterEffects {
     /**
+     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
+     */
+    static clearCache(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.clearCache' });
+    }
+
+    /**
      * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
      */
     static parseAep(request: StatelessRequest = {}): Json {

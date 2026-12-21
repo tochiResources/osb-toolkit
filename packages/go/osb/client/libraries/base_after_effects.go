@@ -15,6 +15,16 @@ func (c afterEffectsBase) api() *osb.AfterEffectsService {
 	return osb.StatelessAPI().AfterEffectsAPI
 }
 
+// ClearCache: Clear the shared memory and disk cache used by After Effects baking and generator caching.
+//
+// ctx: The request context.
+//
+// returns: The cache was cleared
+func (c afterEffectsBase) ClearCache(ctx context.Context) (*http.Response, error) {
+	_, resp, err := c.api().ClearCache(ctx).Execute()
+	return resp, err
+}
+
 // ParseAep: Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
 //
 // ctx: The request context.

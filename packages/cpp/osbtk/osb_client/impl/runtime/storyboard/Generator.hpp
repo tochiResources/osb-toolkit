@@ -126,6 +126,10 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     return GeneratorBase::bpm_at(positional_options);
 }
 
+inline void GeneratorBase::clear_cache() {
+    sb_->exec("Generator.clearCache", "{}");
+}
+
 inline bool GeneratorBase::commit_transaction() {
     return sb_->exec("Generator.commitTransaction", "{}").at("value").boolean();
 }

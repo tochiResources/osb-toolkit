@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A native parametric 3D primitive layer rendered with a 2D CPU projection.
+ * A native parametric 3D primitive layer rendered with CPU 3D projection.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AePrimitive3d {

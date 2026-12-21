@@ -21,6 +21,14 @@ public abstract class AfterEffects
         new AfterEffectsAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>
+    /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
+    /// </summary>
+    public static void ClearCache()
+    {
+        Api.ClearCache();
+    }
+
+    /// <summary>
     /// Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
     /// </summary>
     /// <returns>The project</returns>

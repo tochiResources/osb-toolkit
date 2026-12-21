@@ -198,7 +198,7 @@ pub struct AeLayer {
         skip_serializing_if = "Option::is_none"
     )]
     pub path: Option<Option<String>>,
-    /// A parametric 3D primitive rendered with 2D CPU projection.
+    /// A parametric 3D primitive rendered with CPU 3D projection.
     #[serde(
         rename = "primitive",
         default,

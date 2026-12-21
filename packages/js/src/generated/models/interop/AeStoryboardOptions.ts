@@ -41,6 +41,13 @@ import {
     AeBakeFilterToJSON,
     AeBakeFilterToJSONTyped,
 } from './AeBakeFilter';
+import type { AeProjectionMode } from './AeProjectionMode';
+import {
+    AeProjectionModeFromJSON,
+    AeProjectionModeFromJSONTyped,
+    AeProjectionModeToJSON,
+    AeProjectionModeToJSONTyped,
+} from './AeProjectionMode';
 
 /**
  * Options for [`from_ae_project`].
@@ -85,6 +92,11 @@ export interface AeStoryboardOptions {
      * supplied (default true).
      */
     bakeTextures?: boolean;
+    /**
+     * Cache generated results and textures in the shared memory/disk cache
+     * (true by default; false disables cache reads and writes).
+     */
+    cache?: boolean;
     /**
      * Cache folder paths (all created when missing; writes go to the first).
      */
@@ -166,6 +178,20 @@ export interface AeStoryboardOptions {
      */
     perGlyphText?: boolean;
     /**
+     * How 3D layers and cameras are projected (`auto` uses perspective 3D for
+     * 3D layers/cameras and the flat 2D transform otherwise).
+     */
+    projection?: AeProjectionMode;
+    /**
+     * Fade/clip layers near or behind the camera (default true).
+     */
+    projectionDepthFade?: boolean;
+    /**
+     * Perspective-correctly warp baked 3D textures into screen space (default
+     * true). When false, 3D perspective is approximated by sprite channels.
+     */
+    projectionWarp?: boolean;
+    /**
      * Extra milliseconds rendered on each side of an unsupported-property
      * span when splitting a layer into baked and supported segments.
      */
@@ -229,6 +255,7 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
         'backend': json['backend'] == null ? undefined : ProcessingBackendFromJSON(json['backend']),
         'bakeFilter': json['bakeFilter'] === undefined ? undefined : json['bakeFilter'] === null ? null : AeBakeFilterFromJSON(json['bakeFilter']),
         'bakeTextures': json['bakeTextures'] == null ? undefined : json['bakeTextures'],
+        'cache': json['cache'] == null ? undefined : json['cache'],
         'cacheDirectories': json['cacheDirectories'] == null ? undefined : json['cacheDirectories'],
         'clipToLayer': json['clipToLayer'] == null ? undefined : json['clipToLayer'],
         'composition': json['composition'] === undefined ? undefined : json['composition'] === null ? null : json['composition'],
@@ -249,6 +276,9 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
         'maxGpuVramMb': json['maxGpuVramMb'] === undefined ? undefined : json['maxGpuVramMb'] === null ? null : json['maxGpuVramMb'],
         'maxMemoryMb': json['maxMemoryMb'] === undefined ? undefined : json['maxMemoryMb'] === null ? null : json['maxMemoryMb'],
         'perGlyphText': json['perGlyphText'] == null ? undefined : json['perGlyphText'],
+        'projection': json['projection'] == null ? undefined : AeProjectionModeFromJSON(json['projection']),
+        'projectionDepthFade': json['projectionDepthFade'] == null ? undefined : json['projectionDepthFade'],
+        'projectionWarp': json['projectionWarp'] == null ? undefined : json['projectionWarp'],
         'segmentBleedMs': json['segmentBleedMs'] == null ? undefined : json['segmentBleedMs'],
         'segmentOverlapMs': json['segmentOverlapMs'] == null ? undefined : json['segmentOverlapMs'],
         'spriteScale': json['spriteScale'] === undefined ? undefined : json['spriteScale'] === null ? null : json['spriteScale'],
@@ -283,6 +313,7 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
         'backend': ProcessingBackendToJSON(value['backend']),
         'bakeFilter': AeBakeFilterToJSON(value['bakeFilter']),
         'bakeTextures': value['bakeTextures'],
+        'cache': value['cache'],
         'cacheDirectories': value['cacheDirectories'],
         'clipToLayer': value['clipToLayer'],
         'composition': value['composition'],
@@ -303,6 +334,9 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
         'maxGpuVramMb': value['maxGpuVramMb'],
         'maxMemoryMb': value['maxMemoryMb'],
         'perGlyphText': value['perGlyphText'],
+        'projection': AeProjectionModeToJSON(value['projection']),
+        'projectionDepthFade': value['projectionDepthFade'],
+        'projectionWarp': value['projectionWarp'],
         'segmentBleedMs': value['segmentBleedMs'],
         'segmentOverlapMs': value['segmentOverlapMs'],
         'spriteScale': value['spriteScale'],

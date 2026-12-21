@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A native parametric 3D primitive layer rendered with a 2D CPU projection.
+    /// A native parametric 3D primitive layer rendered with CPU 3D projection.
     /// </summary>
     [DataContract(Name = "AePrimitive3d")]
     public partial class AePrimitive3d : IValidatableObject

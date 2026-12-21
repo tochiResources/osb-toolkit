@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.AeProjectionMode;
 import moe.tochi.osbtk.model.CommandLoop;
 import moe.tochi.osbtk.model.CommandOffset;
 import moe.tochi.osbtk.model.CommandSampling;
@@ -70,6 +71,11 @@ public class GenerateOptions {
   @SerializedName(SERIALIZED_NAME_BACKEND)
   @javax.annotation.Nullable
   private ProcessingBackend backend;
+
+  public static final String SERIALIZED_NAME_CACHE = "cache";
+  @SerializedName(SERIALIZED_NAME_CACHE)
+  @javax.annotation.Nullable
+  private Boolean cache = true;
 
   public static final String SERIALIZED_NAME_CACHE_DIRECTORIES = "cacheDirectories";
   @SerializedName(SERIALIZED_NAME_CACHE_DIRECTORIES)
@@ -151,6 +157,21 @@ public class GenerateOptions {
   @javax.annotation.Nullable
   private List<CommandOffset> offsets = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_PROJECTION = "projection";
+  @SerializedName(SERIALIZED_NAME_PROJECTION)
+  @javax.annotation.Nullable
+  private AeProjectionMode projection;
+
+  public static final String SERIALIZED_NAME_PROJECTION_DEPTH_FADE = "projectionDepthFade";
+  @SerializedName(SERIALIZED_NAME_PROJECTION_DEPTH_FADE)
+  @javax.annotation.Nullable
+  private Boolean projectionDepthFade = true;
+
+  public static final String SERIALIZED_NAME_PROJECTION_WARP = "projectionWarp";
+  @SerializedName(SERIALIZED_NAME_PROJECTION_WARP)
+  @javax.annotation.Nullable
+  private Boolean projectionWarp = true;
+
   public static final String SERIALIZED_NAME_SAMPLING = "sampling";
   @SerializedName(SERIALIZED_NAME_SAMPLING)
   @javax.annotation.Nullable
@@ -204,6 +225,25 @@ public class GenerateOptions {
 
   public void setBackend(@javax.annotation.Nullable ProcessingBackend backend) {
     this.backend = backend;
+  }
+
+
+  public GenerateOptions cache(@javax.annotation.Nullable Boolean cache) {
+    this.cache = cache;
+    return this;
+  }
+
+  /**
+   * Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).
+   * @return cache
+   */
+  @javax.annotation.Nullable
+  public Boolean getCache() {
+    return cache;
+  }
+
+  public void setCache(@javax.annotation.Nullable Boolean cache) {
+    this.cache = cache;
   }
 
 
@@ -556,6 +596,63 @@ public class GenerateOptions {
   }
 
 
+  public GenerateOptions projection(@javax.annotation.Nullable AeProjectionMode projection) {
+    this.projection = projection;
+    return this;
+  }
+
+  /**
+   * How 3D layers and cameras are projected (&#x60;auto&#x60;/&#x60;flat2d&#x60;/ &#x60;orthographic&#x60;/&#x60;perspective&#x60;).
+   * @return projection
+   */
+  @javax.annotation.Nullable
+  public AeProjectionMode getProjection() {
+    return projection;
+  }
+
+  public void setProjection(@javax.annotation.Nullable AeProjectionMode projection) {
+    this.projection = projection;
+  }
+
+
+  public GenerateOptions projectionDepthFade(@javax.annotation.Nullable Boolean projectionDepthFade) {
+    this.projectionDepthFade = projectionDepthFade;
+    return this;
+  }
+
+  /**
+   * Fade/clip layers near or behind the camera (default true).
+   * @return projectionDepthFade
+   */
+  @javax.annotation.Nullable
+  public Boolean getProjectionDepthFade() {
+    return projectionDepthFade;
+  }
+
+  public void setProjectionDepthFade(@javax.annotation.Nullable Boolean projectionDepthFade) {
+    this.projectionDepthFade = projectionDepthFade;
+  }
+
+
+  public GenerateOptions projectionWarp(@javax.annotation.Nullable Boolean projectionWarp) {
+    this.projectionWarp = projectionWarp;
+    return this;
+  }
+
+  /**
+   * Perspective-correctly warp baked 3D textures into screen space (default true).
+   * @return projectionWarp
+   */
+  @javax.annotation.Nullable
+  public Boolean getProjectionWarp() {
+    return projectionWarp;
+  }
+
+  public void setProjectionWarp(@javax.annotation.Nullable Boolean projectionWarp) {
+    this.projectionWarp = projectionWarp;
+  }
+
+
   public GenerateOptions sampling(@javax.annotation.Nullable CommandSampling sampling) {
     this.sampling = sampling;
     return this;
@@ -625,6 +722,7 @@ public class GenerateOptions {
     GenerateOptions generateOptions = (GenerateOptions) o;
     return Objects.equals(this.animationScale, generateOptions.animationScale) &&
         Objects.equals(this.backend, generateOptions.backend) &&
+        Objects.equals(this.cache, generateOptions.cache) &&
         Objects.equals(this.cacheDirectories, generateOptions.cacheDirectories) &&
         Objects.equals(this.cpuCores, generateOptions.cpuCores) &&
         Objects.equals(this.diskCache, generateOptions.diskCache) &&
@@ -641,6 +739,9 @@ public class GenerateOptions {
         Objects.equals(this.maxMemoryMb, generateOptions.maxMemoryMb) &&
         Objects.equals(this.multithreaded, generateOptions.multithreaded) &&
         Objects.equals(this.offsets, generateOptions.offsets) &&
+        Objects.equals(this.projection, generateOptions.projection) &&
+        Objects.equals(this.projectionDepthFade, generateOptions.projectionDepthFade) &&
+        Objects.equals(this.projectionWarp, generateOptions.projectionWarp) &&
         Objects.equals(this.sampling, generateOptions.sampling) &&
         Objects.equals(this.spriteScale, generateOptions.spriteScale) &&
         Objects.equals(this.timeStep, generateOptions.timeStep);
@@ -652,7 +753,7 @@ public class GenerateOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(animationScale, backend, cacheDirectories, cpuCores, diskCache, easingBake, easingIntensities, exclude, gpuAdapter, gpuIndex, include, loops, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, multithreaded, offsets, sampling, spriteScale, timeStep);
+    return Objects.hash(animationScale, backend, cache, cacheDirectories, cpuCores, diskCache, easingBake, easingIntensities, exclude, gpuAdapter, gpuIndex, include, loops, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, multithreaded, offsets, projection, projectionDepthFade, projectionWarp, sampling, spriteScale, timeStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -668,6 +769,7 @@ public class GenerateOptions {
     sb.append("class GenerateOptions {\n");
     sb.append("    animationScale: ").append(toIndentedString(animationScale)).append("\n");
     sb.append("    backend: ").append(toIndentedString(backend)).append("\n");
+    sb.append("    cache: ").append(toIndentedString(cache)).append("\n");
     sb.append("    cacheDirectories: ").append(toIndentedString(cacheDirectories)).append("\n");
     sb.append("    cpuCores: ").append(toIndentedString(cpuCores)).append("\n");
     sb.append("    diskCache: ").append(toIndentedString(diskCache)).append("\n");
@@ -684,6 +786,9 @@ public class GenerateOptions {
     sb.append("    maxMemoryMb: ").append(toIndentedString(maxMemoryMb)).append("\n");
     sb.append("    multithreaded: ").append(toIndentedString(multithreaded)).append("\n");
     sb.append("    offsets: ").append(toIndentedString(offsets)).append("\n");
+    sb.append("    projection: ").append(toIndentedString(projection)).append("\n");
+    sb.append("    projectionDepthFade: ").append(toIndentedString(projectionDepthFade)).append("\n");
+    sb.append("    projectionWarp: ").append(toIndentedString(projectionWarp)).append("\n");
     sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
     sb.append("    spriteScale: ").append(toIndentedString(spriteScale)).append("\n");
     sb.append("    timeStep: ").append(toIndentedString(timeStep)).append("\n");
@@ -705,7 +810,7 @@ public class GenerateOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("animationScale", "backend", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "sampling", "spriteScale", "timeStep"));
+    openapiFields = new HashSet<String>(Arrays.asList("animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -800,6 +905,10 @@ public class GenerateOptions {
             CommandOffset.validateJsonElement(jsonArrayoffsets.get(i));
           };
         }
+      }
+      // validate the optional field `projection`
+      if (jsonObj.get("projection") != null && !jsonObj.get("projection").isJsonNull()) {
+        AeProjectionMode.validateJsonElement(jsonObj.get("projection"));
       }
       // validate the optional field `sampling`
       if (jsonObj.get("sampling") != null && !jsonObj.get("sampling").isJsonNull()) {

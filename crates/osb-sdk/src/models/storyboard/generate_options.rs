@@ -25,6 +25,9 @@ pub struct GenerateOptions {
     /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
     #[serde(rename = "backend", skip_serializing_if = "Option::is_none")]
     pub backend: Option<models::ProcessingBackend>,
+    /// Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).
+    #[serde(rename = "cache", skip_serializing_if = "Option::is_none")]
+    pub cache: Option<bool>,
     /// Cache folder paths (created when missing; writes go to the first).
     #[serde(rename = "cacheDirectories", skip_serializing_if = "Option::is_none")]
     pub cache_directories: Option<Vec<String>>,
@@ -118,6 +121,18 @@ pub struct GenerateOptions {
     /// Time offsets applied to the generated commands.
     #[serde(rename = "offsets", skip_serializing_if = "Option::is_none")]
     pub offsets: Option<Vec<models::CommandOffset>>,
+    /// How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).
+    #[serde(rename = "projection", skip_serializing_if = "Option::is_none")]
+    pub projection: Option<models::AeProjectionMode>,
+    /// Fade/clip layers near or behind the camera (default true).
+    #[serde(
+        rename = "projectionDepthFade",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub projection_depth_fade: Option<bool>,
+    /// Perspective-correctly warp baked 3D textures into screen space (default true).
+    #[serde(rename = "projectionWarp", skip_serializing_if = "Option::is_none")]
+    pub projection_warp: Option<bool>,
     /// The command sampling, layered over the generator's configured sampling.
     #[serde(
         rename = "sampling",
@@ -150,6 +165,7 @@ impl GenerateOptions {
         GenerateOptions {
             animation_scale: None,
             backend: None,
+            cache: None,
             cache_directories: None,
             cpu_cores: None,
             disk_cache: None,
@@ -166,6 +182,9 @@ impl GenerateOptions {
             max_memory_mb: None,
             multithreaded: None,
             offsets: None,
+            projection: None,
+            projection_depth_fade: None,
+            projection_warp: None,
             sampling: None,
             sprite_scale: None,
             time_step: None,

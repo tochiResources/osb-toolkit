@@ -6,6 +6,10 @@
 
 namespace osbtk::osb_client::detail {
 
+inline void AfterEffectsBase::clear_cache() {
+    detail::call(configuration(), "AfterEffects.clearCache", "{}");
+}
+
 inline Json AfterEffectsBase::parse_aep(const AeParseAepOptions& options) {
     return detail::call(configuration(), "AfterEffects.parseAep", request_json(options));
 }

@@ -41,6 +41,13 @@ import {
     ProcessingBackendToJSON,
     ProcessingBackendToJSONTyped,
 } from '../interop/ProcessingBackend';
+import type { AeProjectionMode } from '../interop/AeProjectionMode';
+import {
+    AeProjectionModeFromJSON,
+    AeProjectionModeFromJSONTyped,
+    AeProjectionModeToJSON,
+    AeProjectionModeToJSONTyped,
+} from '../interop/AeProjectionMode';
 import type { EasingBake } from '../easing/EasingBake';
 import {
     EasingBakeFromJSON,
@@ -77,6 +84,11 @@ export interface GenerateOptions {
      * Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
      */
     backend?: ProcessingBackend;
+    /**
+     * Cache generated results in the shared memory/disk cache (true by
+     * default; false disables cache reads and writes).
+     */
+    cache?: boolean;
     /**
      * Cache folder paths (created when missing; writes go to the first).
      */
@@ -142,6 +154,20 @@ export interface GenerateOptions {
      */
     offsets?: Array<CommandOffset>;
     /**
+     * How 3D layers and cameras are projected (`auto`/`flat2d`/
+     * `orthographic`/`perspective`).
+     */
+    projection?: AeProjectionMode;
+    /**
+     * Fade/clip layers near or behind the camera (default true).
+     */
+    projectionDepthFade?: boolean;
+    /**
+     * Perspective-correctly warp baked 3D textures into screen space (default
+     * true).
+     */
+    projectionWarp?: boolean;
+    /**
      * The command sampling, layered over the generator's configured sampling.
      */
     sampling?: CommandSampling | null;
@@ -182,6 +208,7 @@ export function GenerateOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
         
         'animationScale': json['animationScale'] === undefined ? undefined : json['animationScale'] === null ? null : json['animationScale'],
         'backend': json['backend'] == null ? undefined : ProcessingBackendFromJSON(json['backend']),
+        'cache': json['cache'] == null ? undefined : json['cache'],
         'cacheDirectories': json['cacheDirectories'] == null ? undefined : json['cacheDirectories'],
         'cpuCores': json['cpuCores'] == null ? undefined : json['cpuCores'],
         'diskCache': json['diskCache'] == null ? undefined : json['diskCache'],
@@ -198,6 +225,9 @@ export function GenerateOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
         'maxMemoryMb': json['maxMemoryMb'] === undefined ? undefined : json['maxMemoryMb'] === null ? null : json['maxMemoryMb'],
         'multithreaded': json['multithreaded'] == null ? undefined : json['multithreaded'],
         'offsets': json['offsets'] == null ? undefined : ((json['offsets'] as Array<any>).map(CommandOffsetFromJSON)),
+        'projection': json['projection'] == null ? undefined : AeProjectionModeFromJSON(json['projection']),
+        'projectionDepthFade': json['projectionDepthFade'] == null ? undefined : json['projectionDepthFade'],
+        'projectionWarp': json['projectionWarp'] == null ? undefined : json['projectionWarp'],
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : CommandSamplingFromJSON(json['sampling']),
         'spriteScale': json['spriteScale'] === undefined ? undefined : json['spriteScale'] === null ? null : json['spriteScale'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
@@ -223,6 +253,7 @@ export function GenerateOptionsToJSONTyped(value?: GenerateOptions | null, ignor
         
         'animationScale': value['animationScale'],
         'backend': ProcessingBackendToJSON(value['backend']),
+        'cache': value['cache'],
         'cacheDirectories': value['cacheDirectories'],
         'cpuCores': value['cpuCores'],
         'diskCache': value['diskCache'],
@@ -239,6 +270,9 @@ export function GenerateOptionsToJSONTyped(value?: GenerateOptions | null, ignor
         'maxMemoryMb': value['maxMemoryMb'],
         'multithreaded': value['multithreaded'],
         'offsets': value['offsets'] == null ? undefined : ((value['offsets'] as Array<any>).map(CommandOffsetToJSON)),
+        'projection': AeProjectionModeToJSON(value['projection']),
+        'projectionDepthFade': value['projectionDepthFade'],
+        'projectionWarp': value['projectionWarp'],
         'sampling': CommandSamplingToJSON(value['sampling']),
         'spriteScale': value['spriteScale'],
         'timeStep': value['timeStep'],

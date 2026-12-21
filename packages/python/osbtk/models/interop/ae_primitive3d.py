@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class AePrimitive3d(BaseModel):
     """
-    A native parametric 3D primitive layer rendered with a 2D CPU projection.
+    A native parametric 3D primitive layer rendered with CPU 3D projection.
     """ # noqa: E501
     color: Optional[StrictStr] = Field(default='#cccccc', description="Base color (`#rrggbb`).")
     kind: Optional[StrictStr] = Field(default='cube', description="`cube`, `sphere`, `plane`, `torus`, `cone` or `cylinder`.")

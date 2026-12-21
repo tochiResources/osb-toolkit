@@ -41,11 +41,19 @@ namespace tochiRes.osbTK.Model
         /// <value>Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;; &#x60;auto&#x60; by default).</value>
         [DataMember(Name = "backend", EmitDefaultValue = false)]
         public ProcessingBackend? Backend { get; set; }
+
+        /// <summary>
+        /// How 3D layers and cameras are projected (&#x60;auto&#x60;/&#x60;flat2d&#x60;/ &#x60;orthographic&#x60;/&#x60;perspective&#x60;).
+        /// </summary>
+        /// <value>How 3D layers and cameras are projected (&#x60;auto&#x60;/&#x60;flat2d&#x60;/ &#x60;orthographic&#x60;/&#x60;perspective&#x60;).</value>
+        [DataMember(Name = "projection", EmitDefaultValue = false)]
+        public AeProjectionMode? Projection { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="GenerateOptions" /> class.
         /// </summary>
         /// <param name="animationScale">Render resolution multiplier for generated animation frames..</param>
         /// <param name="backend">Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;; &#x60;auto&#x60; by default)..</param>
+        /// <param name="cache">Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes). (default to true).</param>
         /// <param name="cacheDirectories">Cache folder paths (created when missing; writes go to the first)..</param>
         /// <param name="cpuCores">Explicit logical CPU core indices to use..</param>
         /// <param name="diskCache">Store generated artifacts in a disk cache instead of only memory..</param>
@@ -62,13 +70,17 @@ namespace tochiRes.osbTK.Model
         /// <param name="maxMemoryMb">Maximum CPU memory budget in MiB..</param>
         /// <param name="multithreaded">Generate concurrently with multiple threads (default &#x60;true&#x60;). (default to true).</param>
         /// <param name="offsets">Time offsets applied to the generated commands..</param>
+        /// <param name="projection">How 3D layers and cameras are projected (&#x60;auto&#x60;/&#x60;flat2d&#x60;/ &#x60;orthographic&#x60;/&#x60;perspective&#x60;)..</param>
+        /// <param name="projectionDepthFade">Fade/clip layers near or behind the camera (default true). (default to true).</param>
+        /// <param name="projectionWarp">Perspective-correctly warp baked 3D textures into screen space (default true). (default to true).</param>
         /// <param name="sampling">The command sampling, layered over the generator&#39;s configured sampling..</param>
         /// <param name="spriteScale">Render resolution multiplier for generated sprite textures..</param>
         /// <param name="timeStep">The sample step in milliseconds for baked objects (default &#x60;16&#x60;)..</param>
-        public GenerateOptions(double? animationScale = default, ProcessingBackend? backend = default, List<string> cacheDirectories = default, List<int> cpuCores = default, bool diskCache = default, EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, string gpuAdapter = default, int? gpuIndex = default, GenerateFilter include = default, List<CommandLoop> loops = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool multithreaded = true, List<CommandOffset> offsets = default, CommandSampling sampling = default, double? spriteScale = default, double? timeStep = default)
+        public GenerateOptions(double? animationScale = default, ProcessingBackend? backend = default, bool cache = true, List<string> cacheDirectories = default, List<int> cpuCores = default, bool diskCache = default, EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, string gpuAdapter = default, int? gpuIndex = default, GenerateFilter include = default, List<CommandLoop> loops = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool multithreaded = true, List<CommandOffset> offsets = default, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, CommandSampling sampling = default, double? spriteScale = default, double? timeStep = default)
         {
             this.AnimationScale = animationScale;
             this.Backend = backend;
+            this.Cache = cache;
             this.CacheDirectories = cacheDirectories;
             this.CpuCores = cpuCores;
             this.DiskCache = diskCache;
@@ -85,6 +97,9 @@ namespace tochiRes.osbTK.Model
             this.MaxMemoryMb = maxMemoryMb;
             this.Multithreaded = multithreaded;
             this.Offsets = offsets;
+            this.Projection = projection;
+            this.ProjectionDepthFade = projectionDepthFade;
+            this.ProjectionWarp = projectionWarp;
             this.Sampling = sampling;
             this.SpriteScale = spriteScale;
             this.TimeStep = timeStep;
@@ -96,6 +111,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Render resolution multiplier for generated animation frames.</value>
         [DataMember(Name = "animationScale", EmitDefaultValue = true)]
         public double? AnimationScale { get; set; }
+
+        /// <summary>
+        /// Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).
+        /// </summary>
+        /// <value>Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).</value>
+        [DataMember(Name = "cache", EmitDefaultValue = true)]
+        public bool Cache { get; set; }
 
         /// <summary>
         /// Cache folder paths (created when missing; writes go to the first).
@@ -210,6 +232,20 @@ namespace tochiRes.osbTK.Model
         public List<CommandOffset> Offsets { get; set; }
 
         /// <summary>
+        /// Fade/clip layers near or behind the camera (default true).
+        /// </summary>
+        /// <value>Fade/clip layers near or behind the camera (default true).</value>
+        [DataMember(Name = "projectionDepthFade", EmitDefaultValue = true)]
+        public bool ProjectionDepthFade { get; set; }
+
+        /// <summary>
+        /// Perspective-correctly warp baked 3D textures into screen space (default true).
+        /// </summary>
+        /// <value>Perspective-correctly warp baked 3D textures into screen space (default true).</value>
+        [DataMember(Name = "projectionWarp", EmitDefaultValue = true)]
+        public bool ProjectionWarp { get; set; }
+
+        /// <summary>
         /// The command sampling, layered over the generator&#39;s configured sampling.
         /// </summary>
         /// <value>The command sampling, layered over the generator&#39;s configured sampling.</value>
@@ -240,6 +276,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("class GenerateOptions {\n");
             sb.Append("  AnimationScale: ").Append(AnimationScale).Append("\n");
             sb.Append("  Backend: ").Append(Backend).Append("\n");
+            sb.Append("  Cache: ").Append(Cache).Append("\n");
             sb.Append("  CacheDirectories: ").Append(CacheDirectories).Append("\n");
             sb.Append("  CpuCores: ").Append(CpuCores).Append("\n");
             sb.Append("  DiskCache: ").Append(DiskCache).Append("\n");
@@ -256,6 +293,9 @@ namespace tochiRes.osbTK.Model
             sb.Append("  MaxMemoryMb: ").Append(MaxMemoryMb).Append("\n");
             sb.Append("  Multithreaded: ").Append(Multithreaded).Append("\n");
             sb.Append("  Offsets: ").Append(Offsets).Append("\n");
+            sb.Append("  Projection: ").Append(Projection).Append("\n");
+            sb.Append("  ProjectionDepthFade: ").Append(ProjectionDepthFade).Append("\n");
+            sb.Append("  ProjectionWarp: ").Append(ProjectionWarp).Append("\n");
             sb.Append("  Sampling: ").Append(Sampling).Append("\n");
             sb.Append("  SpriteScale: ").Append(SpriteScale).Append("\n");
             sb.Append("  TimeStep: ").Append(TimeStep).Append("\n");

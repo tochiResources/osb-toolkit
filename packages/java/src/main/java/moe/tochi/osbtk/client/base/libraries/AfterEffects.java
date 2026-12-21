@@ -39,6 +39,13 @@ public abstract class AfterEffects {
     }
 
     /**
+     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
+     */
+    public static void clearCache() throws ApiException {
+        new AfterEffectsAPI(configuration()).clearCache();
+    }
+
+    /**
      * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
      *
      * @return The project

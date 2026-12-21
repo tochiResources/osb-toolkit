@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// AePrimitive3d : A native parametric 3D primitive layer rendered with a 2D CPU projection.
+/// AePrimitive3d : A native parametric 3D primitive layer rendered with CPU 3D projection.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AePrimitive3d {
     /// Base color (`#rrggbb`).
@@ -55,7 +55,7 @@ pub struct AePrimitive3d {
 }
 
 impl AePrimitive3d {
-    /// A native parametric 3D primitive layer rendered with a 2D CPU projection.
+    /// A native parametric 3D primitive layer rendered with CPU 3D projection.
     pub fn new() -> AePrimitive3d {
         AePrimitive3d {
             color: None,

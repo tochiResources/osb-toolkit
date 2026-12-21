@@ -100,7 +100,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="osbLayer">The storyboard layer assigned to this layer, when one was assigned..</param>
         /// <param name="parentId">The parent layer id..</param>
         /// <param name="path">The source asset path (relative to the project), when known..</param>
-        /// <param name="primitive">A parametric 3D primitive rendered with 2D CPU projection..</param>
+        /// <param name="primitive">A parametric 3D primitive rendered with CPU 3D projection..</param>
         /// <param name="puppet">Puppet pin deformation data..</param>
         /// <param name="quality">The render quality (&#x60;best&#x60;, &#x60;draft&#x60;, &#x60;wireframe&#x60;)..</param>
         /// <param name="sampling">The sampling mode (&#x60;bilinear&#x60;, &#x60;bicubic&#x60;)..</param>
@@ -436,9 +436,9 @@ namespace tochiRes.osbTK.Model
         public string Path { get; set; }
 
         /// <summary>
-        /// A parametric 3D primitive rendered with 2D CPU projection.
+        /// A parametric 3D primitive rendered with CPU 3D projection.
         /// </summary>
-        /// <value>A parametric 3D primitive rendered with 2D CPU projection.</value>
+        /// <value>A parametric 3D primitive rendered with CPU 3D projection.</value>
         [DataMember(Name = "primitive", EmitDefaultValue = true)]
         public AePrimitive3d Primitive { get; set; }
 

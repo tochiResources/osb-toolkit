@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.interop.ae_bake_filter import AeBakeFilter
 from osbtk.models.interop.ae_expression_error_mode import AeExpressionErrorMode
+from osbtk.models.interop.ae_projection_mode import AeProjectionMode
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.interop.processing_backend import ProcessingBackend
 from typing import Optional, Set
@@ -40,6 +41,7 @@ class AeStoryboardOptions(BaseModel):
     backend: Optional[ProcessingBackend] = Field(default=None, description="Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).")
     bake_filter: Optional[AeBakeFilter] = Field(default=None, description="Fine-grained composition/layer/type/effect/channel/dimension selection.", alias="bakeFilter")
     bake_textures: Optional[StrictBool] = Field(default=True, description="Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).", alias="bakeTextures")
+    cache: Optional[StrictBool] = Field(default=True, description="Cache generated results and textures in the shared memory/disk cache (true by default; false disables cache reads and writes).")
     cache_directories: Optional[List[StrictStr]] = Field(default=None, description="Cache folder paths (all created when missing; writes go to the first).", alias="cacheDirectories")
     clip_to_layer: Optional[StrictBool] = Field(default=False, description="Clip each sprite's commands to its layer's in/out points.", alias="clipToLayer")
     composition: Optional[StrictStr] = Field(default=None, description="Bake only the composition with this name (every composition when unset).")
@@ -60,13 +62,16 @@ class AeStoryboardOptions(BaseModel):
     max_gpu_vram_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU VRAM budget in MiB.", alias="maxGpuVramMb")
     max_memory_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU memory budget in MiB.", alias="maxMemoryMb")
     per_glyph_text: Optional[StrictBool] = Field(default=False, description="Bake text layers as per-glyph sprites with M/S/R/F/C commands.", alias="perGlyphText")
+    projection: Optional[AeProjectionMode] = Field(default=None, description="How 3D layers and cameras are projected (`auto` uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).")
+    projection_depth_fade: Optional[StrictBool] = Field(default=True, description="Fade/clip layers near or behind the camera (default true).", alias="projectionDepthFade")
+    projection_warp: Optional[StrictBool] = Field(default=True, description="Perspective-correctly warp baked 3D textures into screen space (default true). When false, 3D perspective is approximated by sprite channels.", alias="projectionWarp")
     segment_bleed_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="Extra milliseconds rendered on each side of an unsupported-property span when splitting a layer into baked and supported segments.", alias="segmentBleedMs")
     segment_overlap_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="Overlap in milliseconds between baked segments and supported rest segments; gaps smaller than this merge into one baked segment.", alias="segmentOverlapMs")
     sprite_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for single (static) sprite textures (default 1.0). The sprite scale commands are compensated so on-screen size is unchanged.", alias="spriteScale")
     texture_directory: Optional[StrictStr] = Field(default=None, description="Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.", alias="textureDirectory")
     texture_prefix: Optional[StrictStr] = Field(default=None, description="Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).", alias="texturePrefix")
     texture_supersample: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=1, description="Supersampling factor used for generated shape/solid textures.", alias="textureSupersample")
-    __properties: ClassVar[List[str]] = ["animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
+    __properties: ClassVar[List[str]] = ["animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -220,6 +225,7 @@ class AeStoryboardOptions(BaseModel):
             "backend": obj.get("backend"),
             "bakeFilter": AeBakeFilter.from_dict(obj["bakeFilter"]) if obj.get("bakeFilter") is not None else None,
             "bakeTextures": obj.get("bakeTextures") if obj.get("bakeTextures") is not None else True,
+            "cache": obj.get("cache") if obj.get("cache") is not None else True,
             "cacheDirectories": obj.get("cacheDirectories"),
             "clipToLayer": obj.get("clipToLayer") if obj.get("clipToLayer") is not None else False,
             "composition": obj.get("composition"),
@@ -240,6 +246,9 @@ class AeStoryboardOptions(BaseModel):
             "maxGpuVramMb": obj.get("maxGpuVramMb"),
             "maxMemoryMb": obj.get("maxMemoryMb"),
             "perGlyphText": obj.get("perGlyphText") if obj.get("perGlyphText") is not None else False,
+            "projection": obj.get("projection"),
+            "projectionDepthFade": obj.get("projectionDepthFade") if obj.get("projectionDepthFade") is not None else True,
+            "projectionWarp": obj.get("projectionWarp") if obj.get("projectionWarp") is not None else True,
             "segmentBleedMs": obj.get("segmentBleedMs") if obj.get("segmentBleedMs") is not None else 0,
             "segmentOverlapMs": obj.get("segmentOverlapMs") if obj.get("segmentOverlapMs") is not None else 0,
             "spriteScale": obj.get("spriteScale"),

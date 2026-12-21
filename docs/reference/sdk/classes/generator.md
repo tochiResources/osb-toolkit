@@ -22,6 +22,7 @@ A runtime object: its methods are called on an instance, which holds its state i
 | [beatmaps](#beatmaps)                                   | Return every beatmap loaded into the generator context.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | [beginTransaction](#beginTransaction)                   | Snapshot the current storyboard so later changes can be rolled back.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | [bpmAt](#bpmAt)                                         | Return the active beatmap's BPM at a time, preferring the active timeline difficulty.                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| [clearCache](#clearCache)                               | Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | [commitTransaction](#commitTransaction)                 | Accept the most recent transaction snapshot and keep its changes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | [configureContext](#configureContext)                   | Update the generator context paths, name, storyboard folder and RNG seed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | [configureSampling](#configureSampling)                 | Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.                                                                                                                                                                                                                                                                                                                                                        |
@@ -702,6 +703,44 @@ auto result = generator.bpm_at(time);
 | `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number` | yes      | The time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The active beatmap BPM at the queried time
+
+## clearCache {#clearCache}
+
+Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await generator.clearCache();
+```
+
+```csharp [C#]
+var result = generator.ClearCache();
+```
+
+```java [Java]
+var result = generator.clearCache();
+```
+
+```python [Python]
+result = generator.clear_cache()
+```
+
+```go [Go]
+result, _, err := generator.ClearCache(ctx)
+```
+
+```rust [Rust]
+let result = generator.clear_cache()?;
+```
+
+```cpp [C++]
+auto result = generator.clear_cache();
+```
+
+:::
+
+**Returns** [OkResult](/reference/sdk/models/o#OkResult): The cache was cleared
 
 ## commitTransaction {#commitTransaction}
 
@@ -2144,29 +2183,33 @@ auto result = generator.create_generate_options(sampling, time_step, options);
 
 **Parameters** (the fields of `GenerateOptionsCreateOptions`)
 
-| Name                                                                                                             | Type                                                                 | Required | Description                                                                   |
-| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------- |
-| `animationScale` (TypeScript, Java, Python) · `AnimationScale` (C#, Go) · `animation_scale` (Rust, C++)          | `number` \| `null`                                                   |          | Render resolution multiplier for generated animation frames.                  |
-| `backend` (TypeScript, Java, Python, Rust, C++) · `Backend` (C#, Go)                                             | [ProcessingBackend](/reference/sdk/models/p#ProcessingBackend)       |          | Processing backend preference (`auto`/`cpu`/`gpu`).                           |
-| `cacheDirectories` (TypeScript, Java, Python) · `CacheDirectories` (C#, Go) · `cache_directories` (Rust, C++)    | `string`[]                                                           |          | Cache folder paths.                                                           |
-| `cpuCores` (TypeScript, Java, Python) · `CpuCores` (C#, Go) · `cpu_cores` (Rust, C++)                            | `integer`[]                                                          |          | Explicit logical CPU core indices.                                            |
-| `diskCache` (TypeScript, Java, Python) · `DiskCache` (C#, Go) · `disk_cache` (Rust, C++)                         | `boolean`                                                            |          | Store generated artifacts in a disk cache.                                    |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)                      | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`           |          | Converts selected easings into sampled linear commands (disabled by default). |
-| `easingIntensities` (TypeScript, Java, Python) · `EasingIntensities` (C#, Go) · `easing_intensities` (Rust, C++) | [EasingIntensity](/reference/sdk/models/e#EasingIntensity)[]         |          | Easing intensities, from `Generator.createEasingIntensity`.                   |
-| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                             | [GenerateFilter](/reference/sdk/models/g#GenerateFilter) \| `null`   |          | What to drop, from `Generator.createGenerateFilter`.                          |
-| `gpuAdapter` (TypeScript, Java, Python) · `GpuAdapter` (C#, Go) · `gpu_adapter` (Rust, C++)                      | `string` \| `null`                                                   |          | Preferred GPU adapter name substring.                                         |
-| `gpuIndex` (TypeScript, Java, Python) · `GpuIndex` (C#, Go) · `gpu_index` (Rust, C++)                            | `integer` \| `null`                                                  |          | Explicit GPU adapter index.                                                   |
-| `include` (TypeScript, Java, Python, Rust, C++) · `Include` (C#, Go)                                             | [GenerateFilter](/reference/sdk/models/g#GenerateFilter) \| `null`   |          | What to keep, from `Generator.createGenerateFilter`.                          |
-| `loops` (TypeScript, Java, Python, Rust, C++) · `Loops` (C#, Go)                                                 | [CommandLoop](/reference/sdk/models/c#CommandLoop)[]                 |          | Loop groups, from `Generator.createCommandLoop`.                              |
-| `maxCpuCores` (TypeScript, Java, Python) · `MaxCpuCores` (C#, Go) · `max_cpu_cores` (Rust, C++)                  | `integer` \| `null`                                                  |          | Maximum CPU worker threads.                                                   |
-| `maxGpuFrames` (TypeScript, Java, Python) · `MaxGpuFrames` (C#, Go) · `max_gpu_frames` (Rust, C++)               | `integer` \| `null`                                                  |          | Maximum GPU frames allowed in flight.                                         |
-| `maxGpuVramMb` (TypeScript, Java, Python) · `MaxGpuVramMb` (C#, Go) · `max_gpu_vram_mb` (Rust, C++)              | `integer` \| `null`                                                  |          | Maximum GPU VRAM budget in MiB.                                               |
-| `maxMemoryMb` (TypeScript, Java, Python) · `MaxMemoryMb` (C#, Go) · `max_memory_mb` (Rust, C++)                  | `integer` \| `null`                                                  |          | Maximum CPU memory budget in MiB.                                             |
-| `multithreaded` (TypeScript, Java, Python, Rust, C++) · `Multithreaded` (C#, Go)                                 | `boolean`                                                            |          | Generate concurrently with multiple threads (default `true`).                 |
-| `offsets` (TypeScript, Java, Python, Rust, C++) · `Offsets` (C#, Go)                                             | [CommandOffset](/reference/sdk/models/c#CommandOffset)[]             |          | Time offsets, from `Generator.createCommandOffset`.                           |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                           | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null` |          | The command sampling, from `Generator.createSampling`.                        |
-| `spriteScale` (TypeScript, Java, Python) · `SpriteScale` (C#, Go) · `sprite_scale` (Rust, C++)                   | `number` \| `null`                                                   |          | Render resolution multiplier for generated sprites.                           |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                            | `number` \| `null`                                                   |          | The sample step in milliseconds for baked objects.                            |
+| Name                                                                                                                    | Type                                                                 | Required | Description                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
+| `animationScale` (TypeScript, Java, Python) · `AnimationScale` (C#, Go) · `animation_scale` (Rust, C++)                 | `number` \| `null`                                                   |          | Render resolution multiplier for generated animation frames.                                                      |
+| `backend` (TypeScript, Java, Python, Rust, C++) · `Backend` (C#, Go)                                                    | [ProcessingBackend](/reference/sdk/models/p#ProcessingBackend)       |          | Processing backend preference (`auto`/`cpu`/`gpu`).                                                               |
+| `cache` (TypeScript, Java, Python, Rust, C++) · `Cache` (C#, Go)                                                        | `boolean`                                                            |          | Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes). |
+| `cacheDirectories` (TypeScript, Java, Python) · `CacheDirectories` (C#, Go) · `cache_directories` (Rust, C++)           | `string`[]                                                           |          | Cache folder paths.                                                                                               |
+| `cpuCores` (TypeScript, Java, Python) · `CpuCores` (C#, Go) · `cpu_cores` (Rust, C++)                                   | `integer`[]                                                          |          | Explicit logical CPU core indices.                                                                                |
+| `diskCache` (TypeScript, Java, Python) · `DiskCache` (C#, Go) · `disk_cache` (Rust, C++)                                | `boolean`                                                            |          | Store generated artifacts in a disk cache.                                                                        |
+| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)                             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`           |          | Converts selected easings into sampled linear commands (disabled by default).                                     |
+| `easingIntensities` (TypeScript, Java, Python) · `EasingIntensities` (C#, Go) · `easing_intensities` (Rust, C++)        | [EasingIntensity](/reference/sdk/models/e#EasingIntensity)[]         |          | Easing intensities, from `Generator.createEasingIntensity`.                                                       |
+| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                    | [GenerateFilter](/reference/sdk/models/g#GenerateFilter) \| `null`   |          | What to drop, from `Generator.createGenerateFilter`.                                                              |
+| `gpuAdapter` (TypeScript, Java, Python) · `GpuAdapter` (C#, Go) · `gpu_adapter` (Rust, C++)                             | `string` \| `null`                                                   |          | Preferred GPU adapter name substring.                                                                             |
+| `gpuIndex` (TypeScript, Java, Python) · `GpuIndex` (C#, Go) · `gpu_index` (Rust, C++)                                   | `integer` \| `null`                                                  |          | Explicit GPU adapter index.                                                                                       |
+| `include` (TypeScript, Java, Python, Rust, C++) · `Include` (C#, Go)                                                    | [GenerateFilter](/reference/sdk/models/g#GenerateFilter) \| `null`   |          | What to keep, from `Generator.createGenerateFilter`.                                                              |
+| `loops` (TypeScript, Java, Python, Rust, C++) · `Loops` (C#, Go)                                                        | [CommandLoop](/reference/sdk/models/c#CommandLoop)[]                 |          | Loop groups, from `Generator.createCommandLoop`.                                                                  |
+| `maxCpuCores` (TypeScript, Java, Python) · `MaxCpuCores` (C#, Go) · `max_cpu_cores` (Rust, C++)                         | `integer` \| `null`                                                  |          | Maximum CPU worker threads.                                                                                       |
+| `maxGpuFrames` (TypeScript, Java, Python) · `MaxGpuFrames` (C#, Go) · `max_gpu_frames` (Rust, C++)                      | `integer` \| `null`                                                  |          | Maximum GPU frames allowed in flight.                                                                             |
+| `maxGpuVramMb` (TypeScript, Java, Python) · `MaxGpuVramMb` (C#, Go) · `max_gpu_vram_mb` (Rust, C++)                     | `integer` \| `null`                                                  |          | Maximum GPU VRAM budget in MiB.                                                                                   |
+| `maxMemoryMb` (TypeScript, Java, Python) · `MaxMemoryMb` (C#, Go) · `max_memory_mb` (Rust, C++)                         | `integer` \| `null`                                                  |          | Maximum CPU memory budget in MiB.                                                                                 |
+| `multithreaded` (TypeScript, Java, Python, Rust, C++) · `Multithreaded` (C#, Go)                                        | `boolean`                                                            |          | Generate concurrently with multiple threads (default `true`).                                                     |
+| `offsets` (TypeScript, Java, Python, Rust, C++) · `Offsets` (C#, Go)                                                    | [CommandOffset](/reference/sdk/models/c#CommandOffset)[]             |          | Time offsets, from `Generator.createCommandOffset`.                                                               |
+| `projection` (TypeScript, Java, Python, Rust, C++) · `Projection` (C#, Go)                                              | [AeProjectionMode](/reference/sdk/models/a#AeProjectionMode)         |          | How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).                          |
+| `projectionDepthFade` (TypeScript, Java, Python) · `ProjectionDepthFade` (C#, Go) · `projection_depth_fade` (Rust, C++) | `boolean`                                                            |          | Fade/clip layers near or behind the camera (default true).                                                        |
+| `projectionWarp` (TypeScript, Java, Python) · `ProjectionWarp` (C#, Go) · `projection_warp` (Rust, C++)                 | `boolean`                                                            |          | Perspective-correctly warp baked 3D textures into screen space (default true).                                    |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                                  | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null` |          | The command sampling, from `Generator.createSampling`.                                                            |
+| `spriteScale` (TypeScript, Java, Python) · `SpriteScale` (C#, Go) · `sprite_scale` (Rust, C++)                          | `number` \| `null`                                                   |          | Render resolution multiplier for generated sprites.                                                               |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                                   | `number` \| `null`                                                   |          | The sample step in milliseconds for baked objects.                                                                |
 
 **Returns** [GenerateOptions](/reference/sdk/models/g#GenerateOptions): The generate options
 

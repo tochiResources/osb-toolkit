@@ -85,7 +85,7 @@ class AeLayer(BaseModel):
     osb_layer: Optional[OsbLayer] = Field(default=None, description="The storyboard layer assigned to this layer, when one was assigned.", alias="osbLayer")
     parent_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The parent layer id.", alias="parentId")
     path: Optional[StrictStr] = Field(default=None, description="The source asset path (relative to the project), when known.")
-    primitive: Optional[AePrimitive3d] = Field(default=None, description="A parametric 3D primitive rendered with 2D CPU projection.")
+    primitive: Optional[AePrimitive3d] = Field(default=None, description="A parametric 3D primitive rendered with CPU 3D projection.")
     puppet: Optional[AePuppet] = Field(default=None, description="Puppet pin deformation data.")
     quality: Optional[StrictStr] = Field(default=None, description="The render quality (`best`, `draft`, `wireframe`).")
     sampling: Optional[StrictStr] = Field(default=None, description="The sampling mode (`bilinear`, `bicubic`).")

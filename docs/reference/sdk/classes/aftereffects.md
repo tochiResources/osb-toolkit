@@ -9,12 +9,51 @@ A library class: its methods are called on the class itself.
 
 | Method                          | Summary                                                                                                                                                                          |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [clearCache](#clearCache)       | Clear the shared memory and disk cache used by After Effects baking and generator caching.                                                                                       |
 | [parseAep](#parseAep)           | Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.  |
 | [parseAepx](#parseAepx)         | Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.                                                                                            |
 | [parseDocument](#parseDocument) | Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing. |
 | [parseLive](#parseLive)         | Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).                                  |
 | [writeAep](#writeAep)           | Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.                                                                         |
 | [writeAepx](#writeAepx)         | Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.                         |
+
+## clearCache {#clearCache}
+
+Clear the shared memory and disk cache used by After Effects baking and generator caching.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await AfterEffects.clearCache();
+```
+
+```csharp [C#]
+var result = AfterEffects.ClearCache();
+```
+
+```java [Java]
+var result = AfterEffects.clearCache();
+```
+
+```python [Python]
+result = AfterEffects.clear_cache()
+```
+
+```go [Go]
+result, _, err := client.AfterEffects.ClearCache(ctx)
+```
+
+```rust [Rust]
+let result = AfterEffects::clear_cache()?;
+```
+
+```cpp [C++]
+auto result = AfterEffects::clear_cache();
+```
+
+:::
+
+**Returns** [OkResult](/reference/sdk/models/o#OkResult): The cache was cleared
 
 ## parseAep {#parseAep}
 

@@ -23,6 +23,8 @@ type GenerateOptionsCreateRequest struct {
 	AnimationScale NullableFloat64 `json:"animationScale,omitempty"`
 	// Processing backend preference (`auto`/`cpu`/`gpu`).
 	Backend *ProcessingBackend `json:"backend,omitempty"`
+	// Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).
+	Cache *bool `json:"cache,omitempty"`
 	// Cache folder paths.
 	CacheDirectories []string `json:"cacheDirectories,omitempty"`
 	// Explicit logical CPU core indices.
@@ -55,6 +57,12 @@ type GenerateOptionsCreateRequest struct {
 	Multithreaded *bool `json:"multithreaded,omitempty"`
 	// Time offsets, from `Generator.createCommandOffset`.
 	Offsets []CommandOffset `json:"offsets,omitempty"`
+	// How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).
+	Projection *AeProjectionMode `json:"projection,omitempty"`
+	// Fade/clip layers near or behind the camera (default true).
+	ProjectionDepthFade *bool `json:"projectionDepthFade,omitempty"`
+	// Perspective-correctly warp baked 3D textures into screen space (default true).
+	ProjectionWarp *bool `json:"projectionWarp,omitempty"`
 	// The command sampling, from `Generator.createSampling`.
 	Sampling NullableCommandSampling `json:"sampling,omitempty"`
 	// Render resolution multiplier for generated sprites.
@@ -69,8 +77,14 @@ type GenerateOptionsCreateRequest struct {
 // will change when the set of required properties is changed
 func NewGenerateOptionsCreateRequest() *GenerateOptionsCreateRequest {
 	this := GenerateOptionsCreateRequest{}
+	var cache bool = true
+	this.Cache = &cache
 	var multithreaded bool = true
 	this.Multithreaded = &multithreaded
+	var projectionDepthFade bool = true
+	this.ProjectionDepthFade = &projectionDepthFade
+	var projectionWarp bool = true
+	this.ProjectionWarp = &projectionWarp
 	return &this
 }
 
@@ -79,8 +93,14 @@ func NewGenerateOptionsCreateRequest() *GenerateOptionsCreateRequest {
 // but it doesn't guarantee that properties required by API are set
 func NewGenerateOptionsCreateRequestWithDefaults() *GenerateOptionsCreateRequest {
 	this := GenerateOptionsCreateRequest{}
+	var cache bool = true
+	this.Cache = &cache
 	var multithreaded bool = true
 	this.Multithreaded = &multithreaded
+	var projectionDepthFade bool = true
+	this.ProjectionDepthFade = &projectionDepthFade
+	var projectionWarp bool = true
+	this.ProjectionWarp = &projectionWarp
 	return &this
 }
 
@@ -157,6 +177,38 @@ func (o *GenerateOptionsCreateRequest) HasBackend() bool {
 // SetBackend gets a reference to the given ProcessingBackend and assigns it to the Backend field.
 func (o *GenerateOptionsCreateRequest) SetBackend(v ProcessingBackend) {
 	o.Backend = &v
+}
+
+// GetCache returns the Cache field value if set, zero value otherwise.
+func (o *GenerateOptionsCreateRequest) GetCache() bool {
+	if o == nil || IsNil(o.Cache) {
+		var ret bool
+		return ret
+	}
+	return *o.Cache
+}
+
+// GetCacheOk returns a tuple with the Cache field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptionsCreateRequest) GetCacheOk() (*bool, bool) {
+	if o == nil || IsNil(o.Cache) {
+		return nil, false
+	}
+	return o.Cache, true
+}
+
+// HasCache returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasCache() bool {
+	if o != nil && !IsNil(o.Cache) {
+		return true
+	}
+
+	return false
+}
+
+// SetCache gets a reference to the given bool and assigns it to the Cache field.
+func (o *GenerateOptionsCreateRequest) SetCache(v bool) {
+	o.Cache = &v
 }
 
 // GetCacheDirectories returns the CacheDirectories field value if set, zero value otherwise.
@@ -770,6 +822,102 @@ func (o *GenerateOptionsCreateRequest) SetOffsets(v []CommandOffset) {
 	o.Offsets = v
 }
 
+// GetProjection returns the Projection field value if set, zero value otherwise.
+func (o *GenerateOptionsCreateRequest) GetProjection() AeProjectionMode {
+	if o == nil || IsNil(o.Projection) {
+		var ret AeProjectionMode
+		return ret
+	}
+	return *o.Projection
+}
+
+// GetProjectionOk returns a tuple with the Projection field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptionsCreateRequest) GetProjectionOk() (*AeProjectionMode, bool) {
+	if o == nil || IsNil(o.Projection) {
+		return nil, false
+	}
+	return o.Projection, true
+}
+
+// HasProjection returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasProjection() bool {
+	if o != nil && !IsNil(o.Projection) {
+		return true
+	}
+
+	return false
+}
+
+// SetProjection gets a reference to the given AeProjectionMode and assigns it to the Projection field.
+func (o *GenerateOptionsCreateRequest) SetProjection(v AeProjectionMode) {
+	o.Projection = &v
+}
+
+// GetProjectionDepthFade returns the ProjectionDepthFade field value if set, zero value otherwise.
+func (o *GenerateOptionsCreateRequest) GetProjectionDepthFade() bool {
+	if o == nil || IsNil(o.ProjectionDepthFade) {
+		var ret bool
+		return ret
+	}
+	return *o.ProjectionDepthFade
+}
+
+// GetProjectionDepthFadeOk returns a tuple with the ProjectionDepthFade field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptionsCreateRequest) GetProjectionDepthFadeOk() (*bool, bool) {
+	if o == nil || IsNil(o.ProjectionDepthFade) {
+		return nil, false
+	}
+	return o.ProjectionDepthFade, true
+}
+
+// HasProjectionDepthFade returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasProjectionDepthFade() bool {
+	if o != nil && !IsNil(o.ProjectionDepthFade) {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectionDepthFade gets a reference to the given bool and assigns it to the ProjectionDepthFade field.
+func (o *GenerateOptionsCreateRequest) SetProjectionDepthFade(v bool) {
+	o.ProjectionDepthFade = &v
+}
+
+// GetProjectionWarp returns the ProjectionWarp field value if set, zero value otherwise.
+func (o *GenerateOptionsCreateRequest) GetProjectionWarp() bool {
+	if o == nil || IsNil(o.ProjectionWarp) {
+		var ret bool
+		return ret
+	}
+	return *o.ProjectionWarp
+}
+
+// GetProjectionWarpOk returns a tuple with the ProjectionWarp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptionsCreateRequest) GetProjectionWarpOk() (*bool, bool) {
+	if o == nil || IsNil(o.ProjectionWarp) {
+		return nil, false
+	}
+	return o.ProjectionWarp, true
+}
+
+// HasProjectionWarp returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasProjectionWarp() bool {
+	if o != nil && !IsNil(o.ProjectionWarp) {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectionWarp gets a reference to the given bool and assigns it to the ProjectionWarp field.
+func (o *GenerateOptionsCreateRequest) SetProjectionWarp(v bool) {
+	o.ProjectionWarp = &v
+}
+
 // GetSampling returns the Sampling field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GenerateOptionsCreateRequest) GetSampling() CommandSampling {
 	if o == nil || IsNil(o.Sampling.Get()) {
@@ -915,6 +1063,9 @@ func (o GenerateOptionsCreateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Backend) {
 		toSerialize["backend"] = o.Backend
 	}
+	if !IsNil(o.Cache) {
+		toSerialize["cache"] = o.Cache
+	}
 	if !IsNil(o.CacheDirectories) {
 		toSerialize["cacheDirectories"] = o.CacheDirectories
 	}
@@ -962,6 +1113,15 @@ func (o GenerateOptionsCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Offsets) {
 		toSerialize["offsets"] = o.Offsets
+	}
+	if !IsNil(o.Projection) {
+		toSerialize["projection"] = o.Projection
+	}
+	if !IsNil(o.ProjectionDepthFade) {
+		toSerialize["projectionDepthFade"] = o.ProjectionDepthFade
+	}
+	if !IsNil(o.ProjectionWarp) {
+		toSerialize["projectionWarp"] = o.ProjectionWarp
 	}
 	if o.Sampling.IsSet() {
 		toSerialize["sampling"] = o.Sampling.Get()

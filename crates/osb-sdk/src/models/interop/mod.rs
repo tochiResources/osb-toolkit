@@ -98,6 +98,8 @@ mod ae_primitive3d;
 pub use self::ae_primitive3d::AePrimitive3d;
 mod ae_project;
 pub use self::ae_project::AeProject;
+mod ae_projection_mode;
+pub use self::ae_projection_mode::AeProjectionMode;
 mod ae_puppet;
 pub use self::ae_puppet::AePuppet;
 mod ae_puppet_pin;

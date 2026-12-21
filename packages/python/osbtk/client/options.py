@@ -13,6 +13,7 @@ from osbtk.models.interop.ae_live_enrichment import AeLiveEnrichment
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
 from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_project import AeProject
+from osbtk.models.interop.ae_projection_mode import AeProjectionMode
 from osbtk.models.interop.ae_storyboard_options import AeStoryboardOptions
 from osbtk.models.project.archive_entry import ArchiveEntry
 from osbtk.models.project.asset_copy_entry import AssetCopyEntry
@@ -1721,6 +1722,9 @@ class GenerateOptionsCreateOptions:
     animationScale: Optional[float] = None
     # Processing backend preference (`auto`/`cpu`/`gpu`).
     backend: Optional[ProcessingBackend] = None
+    # Cache generated results in the shared memory/disk cache (true by
+    # default; false disables cache reads and writes).
+    cache: Optional[bool] = None
     # Cache folder paths.
     cacheDirectories: Optional[List[str]] = None
     # Explicit logical CPU core indices.
@@ -1753,6 +1757,14 @@ class GenerateOptionsCreateOptions:
     multithreaded: Optional[bool] = None
     # Time offsets, from `Generator.createCommandOffset`.
     offsets: Optional[List[CommandOffset]] = None
+    # How 3D layers and cameras are projected (`auto`/`flat2d`/
+    # `orthographic`/`perspective`).
+    projection: Optional[AeProjectionMode] = None
+    # Fade/clip layers near or behind the camera (default true).
+    projectionDepthFade: Optional[bool] = None
+    # Perspective-correctly warp baked 3D textures into screen space (default
+    # true).
+    projectionWarp: Optional[bool] = None
     # Render resolution multiplier for generated sprites.
     spriteScale: Optional[float] = None
 

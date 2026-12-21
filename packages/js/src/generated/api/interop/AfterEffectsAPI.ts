@@ -53,6 +53,11 @@ import {
     AeWriteResultFromJSON,
     AeWriteResultToJSON,
 } from '../../models/api/interop/AeWriteResult';
+import {
+    type OkResult,
+    OkResultFromJSON,
+    OkResultToJSON,
+} from '../../models/api/core/OkResult';
 
 export interface ApiAfterEffectsAPIParseAepRequest {
     /**
@@ -100,6 +105,45 @@ export interface ApiAfterEffectsAPIWriteAepxRequest {
  * 
  */
 export class AfterEffectsAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for clearCache without sending the request
+     */
+    protected async _clearCacheRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/bridge/AfterEffects.clearCache`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
+     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
+     */
+    protected async _clearCacheRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._clearCacheRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
+     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
+     */
+    async clearCache(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._clearCacheRaw(initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for parseAep without sending the request

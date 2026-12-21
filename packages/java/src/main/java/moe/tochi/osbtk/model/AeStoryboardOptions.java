@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.AeBakeFilter;
 import moe.tochi.osbtk.model.AeExpressionErrorMode;
+import moe.tochi.osbtk.model.AeProjectionMode;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.ProcessingBackend;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -97,6 +98,11 @@ public class AeStoryboardOptions {
   @SerializedName(SERIALIZED_NAME_BAKE_TEXTURES)
   @javax.annotation.Nullable
   private Boolean bakeTextures = true;
+
+  public static final String SERIALIZED_NAME_CACHE = "cache";
+  @SerializedName(SERIALIZED_NAME_CACHE)
+  @javax.annotation.Nullable
+  private Boolean cache = true;
 
   public static final String SERIALIZED_NAME_CACHE_DIRECTORIES = "cacheDirectories";
   @SerializedName(SERIALIZED_NAME_CACHE_DIRECTORIES)
@@ -197,6 +203,21 @@ public class AeStoryboardOptions {
   @SerializedName(SERIALIZED_NAME_PER_GLYPH_TEXT)
   @javax.annotation.Nullable
   private Boolean perGlyphText = false;
+
+  public static final String SERIALIZED_NAME_PROJECTION = "projection";
+  @SerializedName(SERIALIZED_NAME_PROJECTION)
+  @javax.annotation.Nullable
+  private AeProjectionMode projection = AeProjectionMode.AUTO;
+
+  public static final String SERIALIZED_NAME_PROJECTION_DEPTH_FADE = "projectionDepthFade";
+  @SerializedName(SERIALIZED_NAME_PROJECTION_DEPTH_FADE)
+  @javax.annotation.Nullable
+  private Boolean projectionDepthFade = true;
+
+  public static final String SERIALIZED_NAME_PROJECTION_WARP = "projectionWarp";
+  @SerializedName(SERIALIZED_NAME_PROJECTION_WARP)
+  @javax.annotation.Nullable
+  private Boolean projectionWarp = true;
 
   public static final String SERIALIZED_NAME_SEGMENT_BLEED_MS = "segmentBleedMs";
   @SerializedName(SERIALIZED_NAME_SEGMENT_BLEED_MS)
@@ -380,6 +401,25 @@ public class AeStoryboardOptions {
 
   public void setBakeTextures(@javax.annotation.Nullable Boolean bakeTextures) {
     this.bakeTextures = bakeTextures;
+  }
+
+
+  public AeStoryboardOptions cache(@javax.annotation.Nullable Boolean cache) {
+    this.cache = cache;
+    return this;
+  }
+
+  /**
+   * Cache generated results and textures in the shared memory/disk cache (true by default; false disables cache reads and writes).
+   * @return cache
+   */
+  @javax.annotation.Nullable
+  public Boolean getCache() {
+    return cache;
+  }
+
+  public void setCache(@javax.annotation.Nullable Boolean cache) {
+    this.cache = cache;
   }
 
 
@@ -786,6 +826,63 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions projection(@javax.annotation.Nullable AeProjectionMode projection) {
+    this.projection = projection;
+    return this;
+  }
+
+  /**
+   * How 3D layers and cameras are projected (&#x60;auto&#x60; uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).
+   * @return projection
+   */
+  @javax.annotation.Nullable
+  public AeProjectionMode getProjection() {
+    return projection;
+  }
+
+  public void setProjection(@javax.annotation.Nullable AeProjectionMode projection) {
+    this.projection = projection;
+  }
+
+
+  public AeStoryboardOptions projectionDepthFade(@javax.annotation.Nullable Boolean projectionDepthFade) {
+    this.projectionDepthFade = projectionDepthFade;
+    return this;
+  }
+
+  /**
+   * Fade/clip layers near or behind the camera (default true).
+   * @return projectionDepthFade
+   */
+  @javax.annotation.Nullable
+  public Boolean getProjectionDepthFade() {
+    return projectionDepthFade;
+  }
+
+  public void setProjectionDepthFade(@javax.annotation.Nullable Boolean projectionDepthFade) {
+    this.projectionDepthFade = projectionDepthFade;
+  }
+
+
+  public AeStoryboardOptions projectionWarp(@javax.annotation.Nullable Boolean projectionWarp) {
+    this.projectionWarp = projectionWarp;
+    return this;
+  }
+
+  /**
+   * Perspective-correctly warp baked 3D textures into screen space (default true). When false, 3D perspective is approximated by sprite channels.
+   * @return projectionWarp
+   */
+  @javax.annotation.Nullable
+  public Boolean getProjectionWarp() {
+    return projectionWarp;
+  }
+
+  public void setProjectionWarp(@javax.annotation.Nullable Boolean projectionWarp) {
+    this.projectionWarp = projectionWarp;
+  }
+
+
   public AeStoryboardOptions segmentBleedMs(@javax.annotation.Nullable Double segmentBleedMs) {
     this.segmentBleedMs = segmentBleedMs;
     return this;
@@ -919,6 +1016,7 @@ public class AeStoryboardOptions {
         Objects.equals(this.backend, aeStoryboardOptions.backend) &&
         Objects.equals(this.bakeFilter, aeStoryboardOptions.bakeFilter) &&
         Objects.equals(this.bakeTextures, aeStoryboardOptions.bakeTextures) &&
+        Objects.equals(this.cache, aeStoryboardOptions.cache) &&
         Objects.equals(this.cacheDirectories, aeStoryboardOptions.cacheDirectories) &&
         Objects.equals(this.clipToLayer, aeStoryboardOptions.clipToLayer) &&
         Objects.equals(this.composition, aeStoryboardOptions.composition) &&
@@ -939,6 +1037,9 @@ public class AeStoryboardOptions {
         Objects.equals(this.maxGpuVramMb, aeStoryboardOptions.maxGpuVramMb) &&
         Objects.equals(this.maxMemoryMb, aeStoryboardOptions.maxMemoryMb) &&
         Objects.equals(this.perGlyphText, aeStoryboardOptions.perGlyphText) &&
+        Objects.equals(this.projection, aeStoryboardOptions.projection) &&
+        Objects.equals(this.projectionDepthFade, aeStoryboardOptions.projectionDepthFade) &&
+        Objects.equals(this.projectionWarp, aeStoryboardOptions.projectionWarp) &&
         Objects.equals(this.segmentBleedMs, aeStoryboardOptions.segmentBleedMs) &&
         Objects.equals(this.segmentOverlapMs, aeStoryboardOptions.segmentOverlapMs) &&
         Objects.equals(this.spriteScale, aeStoryboardOptions.spriteScale) &&
@@ -953,7 +1054,7 @@ public class AeStoryboardOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, perGlyphText, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
+    return Objects.hash(animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -975,6 +1076,7 @@ public class AeStoryboardOptions {
     sb.append("    backend: ").append(toIndentedString(backend)).append("\n");
     sb.append("    bakeFilter: ").append(toIndentedString(bakeFilter)).append("\n");
     sb.append("    bakeTextures: ").append(toIndentedString(bakeTextures)).append("\n");
+    sb.append("    cache: ").append(toIndentedString(cache)).append("\n");
     sb.append("    cacheDirectories: ").append(toIndentedString(cacheDirectories)).append("\n");
     sb.append("    clipToLayer: ").append(toIndentedString(clipToLayer)).append("\n");
     sb.append("    composition: ").append(toIndentedString(composition)).append("\n");
@@ -995,6 +1097,9 @@ public class AeStoryboardOptions {
     sb.append("    maxGpuVramMb: ").append(toIndentedString(maxGpuVramMb)).append("\n");
     sb.append("    maxMemoryMb: ").append(toIndentedString(maxMemoryMb)).append("\n");
     sb.append("    perGlyphText: ").append(toIndentedString(perGlyphText)).append("\n");
+    sb.append("    projection: ").append(toIndentedString(projection)).append("\n");
+    sb.append("    projectionDepthFade: ").append(toIndentedString(projectionDepthFade)).append("\n");
+    sb.append("    projectionWarp: ").append(toIndentedString(projectionWarp)).append("\n");
     sb.append("    segmentBleedMs: ").append(toIndentedString(segmentBleedMs)).append("\n");
     sb.append("    segmentOverlapMs: ").append(toIndentedString(segmentOverlapMs)).append("\n");
     sb.append("    spriteScale: ").append(toIndentedString(spriteScale)).append("\n");
@@ -1019,7 +1124,7 @@ public class AeStoryboardOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
+    openapiFields = new HashSet<String>(Arrays.asList("animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1081,6 +1186,10 @@ public class AeStoryboardOptions {
       }
       if ((jsonObj.get("gpuAdapter") != null && !jsonObj.get("gpuAdapter").isJsonNull()) && !jsonObj.get("gpuAdapter").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gpuAdapter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gpuAdapter").toString()));
+      }
+      // validate the optional field `projection`
+      if (jsonObj.get("projection") != null && !jsonObj.get("projection").isJsonNull()) {
+        AeProjectionMode.validateJsonElement(jsonObj.get("projection"));
       }
       if ((jsonObj.get("textureDirectory") != null && !jsonObj.get("textureDirectory").isJsonNull()) && !jsonObj.get("textureDirectory").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `textureDirectory` to be a primitive type in the JSON string but got `%s`", jsonObj.get("textureDirectory").toString()));

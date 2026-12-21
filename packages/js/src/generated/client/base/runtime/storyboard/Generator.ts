@@ -494,6 +494,15 @@ export abstract class Generator implements Disposable {
     }
 
     /**
+     * Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
+     *
+     * @returns The cache was cleared
+     */
+    async clearCache(): Promise<void> {
+        await this.api.clearCache();
+    }
+
+    /**
      * Accept the most recent transaction snapshot and keep its changes.
      *
      * @returns Whether a transaction was committed
@@ -1769,7 +1778,7 @@ export abstract class Generator implements Disposable {
      *
      * @param sampling The command sampling, from `Generator.createSampling`.
      * @param timeStep The sample step in milliseconds for baked objects.
-     * @param options The remaining options (`animationScale`, `backend`, `cacheDirectories`, `cpuCores`, `diskCache`, `easingBake`, `easingIntensities`, `exclude`, `gpuAdapter`, `gpuIndex`, `include`, `loops`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `multithreaded`, `offsets`, `spriteScale`).
+     * @param options The remaining options (`animationScale`, `backend`, `cache`, `cacheDirectories`, `cpuCores`, `diskCache`, `easingBake`, `easingIntensities`, `exclude`, `gpuAdapter`, `gpuIndex`, `include`, `loops`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `multithreaded`, `offsets`, `projection`, `projectionDepthFade`, `projectionWarp`, `spriteScale`).
      *
      * @returns The generate options
      */

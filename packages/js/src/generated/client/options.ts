@@ -10,6 +10,7 @@ import type { AeLiveEnrichment } from '../models/interop/AeLiveEnrichment';
 import type { AeLiveSnapshot } from '../models/interop/AeLiveSnapshot';
 import type { AeParseOptions } from '../models/interop/AeParseOptions';
 import type { AeProject } from '../models/interop/AeProject';
+import type { AeProjectionMode } from '../models/interop/AeProjectionMode';
 import type { AeStoryboardOptions } from '../models/interop/AeStoryboardOptions';
 import type { ArchiveEntry } from '../models/project/ArchiveEntry';
 import type { AssetCopyEntry } from '../models/project/AssetCopyEntry';
@@ -3680,6 +3681,11 @@ export interface GenerateOptionsCreateOptions {
      */
     backend?: ProcessingBackend;
     /**
+     * Cache generated results in the shared memory/disk cache (true by
+     * default; false disables cache reads and writes).
+     */
+    cache?: boolean;
+    /**
      * Cache folder paths.
      */
     cacheDirectories?: string[];
@@ -3744,6 +3750,20 @@ export interface GenerateOptionsCreateOptions {
      */
     offsets?: CommandOffset[];
     /**
+     * How 3D layers and cameras are projected (`auto`/`flat2d`/
+     * `orthographic`/`perspective`).
+     */
+    projection?: AeProjectionMode;
+    /**
+     * Fade/clip layers near or behind the camera (default true).
+     */
+    projectionDepthFade?: boolean;
+    /**
+     * Perspective-correctly warp baked 3D textures into screen space (default
+     * true).
+     */
+    projectionWarp?: boolean;
+    /**
      * The command sampling, from `Generator.createSampling`.
      */
     sampling?: CommandSampling | null;
@@ -3759,7 +3779,7 @@ export interface GenerateOptionsCreateOptions {
 
 /** Type guard for {@link GenerateOptionsCreateOptions}. */
 export function isGenerateOptionsCreateOptions(value: unknown): value is GenerateOptionsCreateOptions {
-    return typeof value === 'object' && value !== null && ('animationScale' in value || 'backend' in value || 'cacheDirectories' in value || 'cpuCores' in value || 'diskCache' in value || 'easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'gpuAdapter' in value || 'gpuIndex' in value || 'include' in value || 'loops' in value || 'maxCpuCores' in value || 'maxGpuFrames' in value || 'maxGpuVramMb' in value || 'maxMemoryMb' in value || 'multithreaded' in value || 'offsets' in value || 'sampling' in value || 'spriteScale' in value || 'timeStep' in value);
+    return typeof value === 'object' && value !== null && ('animationScale' in value || 'backend' in value || 'cache' in value || 'cacheDirectories' in value || 'cpuCores' in value || 'diskCache' in value || 'easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'gpuAdapter' in value || 'gpuIndex' in value || 'include' in value || 'loops' in value || 'maxCpuCores' in value || 'maxGpuFrames' in value || 'maxGpuVramMb' in value || 'maxMemoryMb' in value || 'multithreaded' in value || 'offsets' in value || 'projection' in value || 'projectionDepthFade' in value || 'projectionWarp' in value || 'sampling' in value || 'spriteScale' in value || 'timeStep' in value);
 }
 
 /**

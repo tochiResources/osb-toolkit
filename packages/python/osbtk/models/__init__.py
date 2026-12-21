@@ -787,6 +787,7 @@ from osbtk.models.interop.ae_mesh_warp import AeMeshWarp
 from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_primitive3d import AePrimitive3d
 from osbtk.models.interop.ae_project import AeProject
+from osbtk.models.interop.ae_projection_mode import AeProjectionMode
 from osbtk.models.interop.ae_puppet import AePuppet
 from osbtk.models.interop.ae_puppet_pin import AePuppetPin
 from osbtk.models.interop.ae_report import AeReport

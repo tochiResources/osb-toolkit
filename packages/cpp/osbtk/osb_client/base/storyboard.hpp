@@ -3390,6 +3390,9 @@ public:
     /// Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double bpm_at(T&& value);
 
+    /// Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
+    void clear_cache();
+
     /// Accept the most recent transaction snapshot and keep its changes.
     bool commit_transaction();
 

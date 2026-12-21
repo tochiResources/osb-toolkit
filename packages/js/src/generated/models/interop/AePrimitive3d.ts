@@ -14,7 +14,7 @@
 
 import { mapValues } from '../../runtime';
 /**
- * A native parametric 3D primitive layer rendered with a 2D CPU projection.
+ * A native parametric 3D primitive layer rendered with CPU 3D projection.
  * @export
  * @interface AePrimitive3d
  */

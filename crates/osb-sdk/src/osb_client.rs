@@ -5119,6 +5119,9 @@ pub struct GenerateOptionsCreateOptions {
     /// Processing backend preference (`auto`/`cpu`/`gpu`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub backend: Option<models::ProcessingBackend>,
+    /// Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cache: Option<bool>,
     /// Cache folder paths.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cache_directories: Option<Vec<String>>,
@@ -5167,6 +5170,15 @@ pub struct GenerateOptionsCreateOptions {
     /// Time offsets, from `Generator.createCommandOffset`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub offsets: Option<Vec<models::CommandOffset>>,
+    /// How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub projection: Option<models::AeProjectionMode>,
+    /// Fade/clip layers near or behind the camera (default true).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub projection_depth_fade: Option<bool>,
+    /// Perspective-correctly warp baked 3D textures into screen space (default true).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub projection_warp: Option<bool>,
     /// Render resolution multiplier for generated sprites.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sprite_scale: Option<f64>,
@@ -36264,6 +36276,13 @@ impl Adapter {
 pub struct AfterEffects;
 
 impl AfterEffects {
+    /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
+    pub fn clear_cache() -> Result<(), Error> {
+        let request = json!({ "op": "AfterEffects.clearCache" });
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
     /// Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
     pub fn parse_aep(options: impl Into<AeParseAepOptions>) -> Result<models::AeProject, Error> {
         let options: AeParseAepOptions = options.into();
@@ -43026,6 +43045,15 @@ impl Generator {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
+    pub fn clear_cache(&mut self) -> Result<(), Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.clearCache"));
+        let request = serde_json::Value::Object(request);
+        let _ = self.sb.exec::<serde_json::Value>(request)?;
+        Ok(())
     }
 
     /// Accept the most recent transaction snapshot and keep its changes.

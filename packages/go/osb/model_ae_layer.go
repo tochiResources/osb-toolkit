@@ -95,7 +95,7 @@ type AeLayer struct {
 	ParentId NullableInt32 `json:"parentId,omitempty"`
 	// The source asset path (relative to the project), when known.
 	Path NullableString `json:"path,omitempty"`
-	// A parametric 3D primitive rendered with 2D CPU projection.
+	// A parametric 3D primitive rendered with CPU 3D projection.
 	Primitive NullableAePrimitive3d `json:"primitive,omitempty"`
 	// Puppet pin deformation data.
 	Puppet NullableAePuppet `json:"puppet,omitempty"`

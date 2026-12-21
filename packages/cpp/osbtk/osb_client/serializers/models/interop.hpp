@@ -705,6 +705,7 @@ inline std::string json(const AeStoryboardOptions& value) {
     if (value.backend) add("backend", sdk::detail::quote(*value.backend));
     if (value.bake_filter) add("bakeFilter", json(*value.bake_filter));
     if (value.bake_textures) add("bakeTextures", (*value.bake_textures ? "true" : "false"));
+    if (value.cache) add("cache", (*value.cache ? "true" : "false"));
     if (value.cache_directories) add("cacheDirectories", json(*value.cache_directories));
     if (value.clip_to_layer) add("clipToLayer", (*value.clip_to_layer ? "true" : "false"));
     if (value.composition) add("composition", sdk::detail::quote(*value.composition));
@@ -725,6 +726,9 @@ inline std::string json(const AeStoryboardOptions& value) {
     if (value.max_gpu_vram_mb) add("maxGpuVramMb", std::to_string(*value.max_gpu_vram_mb));
     if (value.max_memory_mb) add("maxMemoryMb", std::to_string(*value.max_memory_mb));
     if (value.per_glyph_text) add("perGlyphText", (*value.per_glyph_text ? "true" : "false"));
+    if (value.projection) add("projection", sdk::detail::quote(*value.projection));
+    if (value.projection_depth_fade) add("projectionDepthFade", (*value.projection_depth_fade ? "true" : "false"));
+    if (value.projection_warp) add("projectionWarp", (*value.projection_warp ? "true" : "false"));
     if (value.segment_bleed_ms) add("segmentBleedMs", sdk::detail::number(*value.segment_bleed_ms));
     if (value.segment_overlap_ms) add("segmentOverlapMs", sdk::detail::number(*value.segment_overlap_ms));
     if (value.sprite_scale) add("spriteScale", sdk::detail::number(*value.sprite_scale));

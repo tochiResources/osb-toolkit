@@ -20,6 +20,9 @@ class AfterEffectsBase {
 public:
     /// Pure virtual destructor so the stateless base client cannot be instantiated.
     virtual ~AfterEffectsBase() = 0;
+    /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
+    static void clear_cache();
+
     /// Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
     static Json parse_aep(const AeParseAepOptions& options);
 

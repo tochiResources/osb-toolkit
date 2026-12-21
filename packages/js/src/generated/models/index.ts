@@ -57,6 +57,7 @@ export * from './api/interop/AeParseLiveRequest';
 export * from './interop/AeParseOptions';
 export * from './interop/AePrimitive3d';
 export * from './interop/AeProject';
+export * from './interop/AeProjectionMode';
 export * from './interop/AePuppet';
 export * from './interop/AePuppetPin';
 export * from './interop/AeReport';

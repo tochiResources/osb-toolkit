@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.AeProjectionMode;
 import moe.tochi.osbtk.model.CommandLoop;
 import moe.tochi.osbtk.model.CommandOffset;
 import moe.tochi.osbtk.model.CommandSampling;
@@ -22,6 +23,11 @@ public final class GenerateOptionsCreateOptions {
      * Processing backend preference (`auto`/`cpu`/`gpu`).
      */
     public final ProcessingBackend backend;
+    /**
+     * Cache generated results in the shared memory/disk cache (true by
+     * default; false disables cache reads and writes).
+     */
+    public final Boolean cache;
     /**
      * Cache folder paths.
      */
@@ -87,6 +93,20 @@ public final class GenerateOptionsCreateOptions {
      */
     public final List<CommandOffset> offsets;
     /**
+     * How 3D layers and cameras are projected (`auto`/`flat2d`/
+     * `orthographic`/`perspective`).
+     */
+    public final AeProjectionMode projection;
+    /**
+     * Fade/clip layers near or behind the camera (default true).
+     */
+    public final Boolean projectionDepthFade;
+    /**
+     * Perspective-correctly warp baked 3D textures into screen space (default
+     * true).
+     */
+    public final Boolean projectionWarp;
+    /**
      * The command sampling, from `Generator.createSampling`.
      */
     public final CommandSampling sampling;
@@ -102,6 +122,7 @@ public final class GenerateOptionsCreateOptions {
     private GenerateOptionsCreateOptions(Builder builder) {
         this.animationScale = builder.animationScale;
         this.backend = builder.backend;
+        this.cache = builder.cache;
         this.cacheDirectories = builder.cacheDirectories;
         this.cpuCores = builder.cpuCores;
         this.diskCache = builder.diskCache;
@@ -118,6 +139,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = builder.maxMemoryMb;
         this.multithreaded = builder.multithreaded;
         this.offsets = builder.offsets;
+        this.projection = builder.projection;
+        this.projectionDepthFade = builder.projectionDepthFade;
+        this.projectionWarp = builder.projectionWarp;
         this.sampling = builder.sampling;
         this.spriteScale = builder.spriteScale;
         this.timeStep = builder.timeStep;
@@ -129,6 +153,7 @@ public final class GenerateOptionsCreateOptions {
     public GenerateOptionsCreateOptions() {
         this.animationScale = null;
         this.backend = null;
+        this.cache = null;
         this.cacheDirectories = null;
         this.cpuCores = null;
         this.diskCache = null;
@@ -145,6 +170,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = null;
         this.spriteScale = null;
         this.timeStep = null;
@@ -156,6 +184,7 @@ public final class GenerateOptionsCreateOptions {
     public GenerateOptionsCreateOptions(CommandSampling sampling) {
         this.animationScale = null;
         this.backend = null;
+        this.cache = null;
         this.cacheDirectories = null;
         this.cpuCores = null;
         this.diskCache = null;
@@ -172,6 +201,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = null;
@@ -183,6 +215,7 @@ public final class GenerateOptionsCreateOptions {
     public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep) {
         this.animationScale = null;
         this.backend = null;
+        this.cache = null;
         this.cacheDirectories = null;
         this.cpuCores = null;
         this.diskCache = null;
@@ -199,6 +232,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -210,6 +246,7 @@ public final class GenerateOptionsCreateOptions {
     public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale) {
         this.animationScale = animationScale;
         this.backend = null;
+        this.cache = null;
         this.cacheDirectories = null;
         this.cpuCores = null;
         this.diskCache = null;
@@ -226,6 +263,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -237,6 +277,7 @@ public final class GenerateOptionsCreateOptions {
     public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = null;
         this.cacheDirectories = null;
         this.cpuCores = null;
         this.diskCache = null;
@@ -253,6 +294,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -261,9 +305,41 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
+        this.cacheDirectories = null;
+        this.cpuCores = null;
+        this.diskCache = null;
+        this.easingBake = null;
+        this.easingIntensities = null;
+        this.exclude = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.include = null;
+        this.loops = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
+        this.multithreaded = null;
+        this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
+        this.sampling = sampling;
+        this.spriteScale = null;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `GenerateOptionsCreateOptions` with positional values.
+     */
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories) {
+        this.animationScale = animationScale;
+        this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = null;
         this.diskCache = null;
@@ -280,6 +356,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -288,9 +367,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = null;
@@ -307,6 +387,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -315,9 +398,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -334,6 +418,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -342,9 +429,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -361,6 +449,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -369,9 +460,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -388,6 +480,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -396,9 +491,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -415,6 +511,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -423,9 +522,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -442,6 +542,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -450,9 +553,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -469,6 +573,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -477,9 +584,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -496,6 +604,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -504,9 +615,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -523,6 +635,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -531,9 +646,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -550,6 +666,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -558,9 +677,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -577,6 +697,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -585,9 +708,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -604,6 +728,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = null;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -612,9 +739,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -631,6 +759,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = maxMemoryMb;
         this.multithreaded = null;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -639,9 +770,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -658,6 +790,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = maxMemoryMb;
         this.multithreaded = multithreaded;
         this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -666,9 +801,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -685,6 +821,9 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = maxMemoryMb;
         this.multithreaded = multithreaded;
         this.offsets = offsets;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
         this.sampling = sampling;
         this.spriteScale = null;
         this.timeStep = timeStep;
@@ -693,9 +832,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, Double spriteScale) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection) {
         this.animationScale = animationScale;
         this.backend = backend;
+        this.cache = cache;
         this.cacheDirectories = cacheDirectories;
         this.cpuCores = cpuCores;
         this.diskCache = diskCache;
@@ -712,6 +852,102 @@ public final class GenerateOptionsCreateOptions {
         this.maxMemoryMb = maxMemoryMb;
         this.multithreaded = multithreaded;
         this.offsets = offsets;
+        this.projection = projection;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
+        this.sampling = sampling;
+        this.spriteScale = null;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `GenerateOptionsCreateOptions` with positional values.
+     */
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade) {
+        this.animationScale = animationScale;
+        this.backend = backend;
+        this.cache = cache;
+        this.cacheDirectories = cacheDirectories;
+        this.cpuCores = cpuCores;
+        this.diskCache = diskCache;
+        this.easingBake = easingBake;
+        this.easingIntensities = easingIntensities;
+        this.exclude = exclude;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.include = include;
+        this.loops = loops;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
+        this.multithreaded = multithreaded;
+        this.offsets = offsets;
+        this.projection = projection;
+        this.projectionDepthFade = projectionDepthFade;
+        this.projectionWarp = null;
+        this.sampling = sampling;
+        this.spriteScale = null;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `GenerateOptionsCreateOptions` with positional values.
+     */
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade, Boolean projectionWarp) {
+        this.animationScale = animationScale;
+        this.backend = backend;
+        this.cache = cache;
+        this.cacheDirectories = cacheDirectories;
+        this.cpuCores = cpuCores;
+        this.diskCache = diskCache;
+        this.easingBake = easingBake;
+        this.easingIntensities = easingIntensities;
+        this.exclude = exclude;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.include = include;
+        this.loops = loops;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
+        this.multithreaded = multithreaded;
+        this.offsets = offsets;
+        this.projection = projection;
+        this.projectionDepthFade = projectionDepthFade;
+        this.projectionWarp = projectionWarp;
+        this.sampling = sampling;
+        this.spriteScale = null;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `GenerateOptionsCreateOptions` with positional values.
+     */
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade, Boolean projectionWarp, Double spriteScale) {
+        this.animationScale = animationScale;
+        this.backend = backend;
+        this.cache = cache;
+        this.cacheDirectories = cacheDirectories;
+        this.cpuCores = cpuCores;
+        this.diskCache = diskCache;
+        this.easingBake = easingBake;
+        this.easingIntensities = easingIntensities;
+        this.exclude = exclude;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.include = include;
+        this.loops = loops;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
+        this.multithreaded = multithreaded;
+        this.offsets = offsets;
+        this.projection = projection;
+        this.projectionDepthFade = projectionDepthFade;
+        this.projectionWarp = projectionWarp;
         this.sampling = sampling;
         this.spriteScale = spriteScale;
         this.timeStep = timeStep;
@@ -732,6 +968,7 @@ public final class GenerateOptionsCreateOptions {
     public static final class Builder {
         private Double animationScale;
         private ProcessingBackend backend;
+        private Boolean cache;
         private List<String> cacheDirectories;
         private List<Integer> cpuCores;
         private Boolean diskCache;
@@ -748,6 +985,9 @@ public final class GenerateOptionsCreateOptions {
         private Integer maxMemoryMb;
         private Boolean multithreaded;
         private List<CommandOffset> offsets;
+        private AeProjectionMode projection;
+        private Boolean projectionDepthFade;
+        private Boolean projectionWarp;
         private CommandSampling sampling;
         private Double spriteScale;
         private Double timeStep;
@@ -765,6 +1005,15 @@ public final class GenerateOptionsCreateOptions {
          */
         public Builder backend(ProcessingBackend value) {
             this.backend = value;
+            return this;
+        }
+
+        /**
+         * Cache generated results in the shared memory/disk cache (true by
+         * default; false disables cache reads and writes).
+         */
+        public Builder cache(Boolean value) {
+            this.cache = value;
             return this;
         }
 
@@ -893,6 +1142,32 @@ public final class GenerateOptionsCreateOptions {
          */
         public Builder offsets(List<CommandOffset> value) {
             this.offsets = value;
+            return this;
+        }
+
+        /**
+         * How 3D layers and cameras are projected (`auto`/`flat2d`/
+         * `orthographic`/`perspective`).
+         */
+        public Builder projection(AeProjectionMode value) {
+            this.projection = value;
+            return this;
+        }
+
+        /**
+         * Fade/clip layers near or behind the camera (default true).
+         */
+        public Builder projectionDepthFade(Boolean value) {
+            this.projectionDepthFade = value;
+            return this;
+        }
+
+        /**
+         * Perspective-correctly warp baked 3D textures into screen space (default
+         * true).
+         */
+        public Builder projectionWarp(Boolean value) {
+            this.projectionWarp = value;
             return this;
         }
 

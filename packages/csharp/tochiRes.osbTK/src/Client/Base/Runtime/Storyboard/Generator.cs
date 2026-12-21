@@ -316,6 +316,14 @@ public abstract class Generator : IDisposable
     public double BpmAt(TimeOptions options) => api.BpmAt(new Model.TimeRequest(time: options.Time)).Value;
 
     /// <summary>
+    /// Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
+    /// </summary>
+    public void ClearCache()
+    {
+        api.ClearCache();
+    }
+
+    /// <summary>
     /// Accept the most recent transaction snapshot and keep its changes.
     /// </summary>
     /// <returns>Whether a transaction was committed</returns>
@@ -1188,7 +1196,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">`Generator.createGenerateOptions`: build generate options.</param>
     /// <returns>The generate options</returns>
-    public Model.GenerateOptions CreateGenerateOptions(GenerateOptionsCreateOptions options) => api.CreateGenerateOptions(new Model.GenerateOptionsCreateRequest(animationScale: options.AnimationScale, backend: options.Backend, cacheDirectories: options.CacheDirectories, cpuCores: options.CpuCores, diskCache: options.DiskCache, easingBake: options.EasingBake, easingIntensities: options.EasingIntensities, exclude: options.Exclude, gpuAdapter: options.GpuAdapter, gpuIndex: options.GpuIndex, include: options.Include, loops: options.Loops, maxCpuCores: options.MaxCpuCores, maxGpuFrames: options.MaxGpuFrames, maxGpuVramMb: options.MaxGpuVramMb, maxMemoryMb: options.MaxMemoryMb, multithreaded: options.Multithreaded, offsets: options.Offsets, sampling: options.Sampling, spriteScale: options.SpriteScale, timeStep: options.TimeStep));
+    public Model.GenerateOptions CreateGenerateOptions(GenerateOptionsCreateOptions options) => api.CreateGenerateOptions(new Model.GenerateOptionsCreateRequest(animationScale: options.AnimationScale, backend: options.Backend, cache: options.Cache, cacheDirectories: options.CacheDirectories, cpuCores: options.CpuCores, diskCache: options.DiskCache, easingBake: options.EasingBake, easingIntensities: options.EasingIntensities, exclude: options.Exclude, gpuAdapter: options.GpuAdapter, gpuIndex: options.GpuIndex, include: options.Include, loops: options.Loops, maxCpuCores: options.MaxCpuCores, maxGpuFrames: options.MaxGpuFrames, maxGpuVramMb: options.MaxGpuVramMb, maxMemoryMb: options.MaxMemoryMb, multithreaded: options.Multithreaded, offsets: options.Offsets, projection: options.Projection, projectionDepthFade: options.ProjectionDepthFade, projectionWarp: options.ProjectionWarp, sampling: options.Sampling, spriteScale: options.SpriteScale, timeStep: options.TimeStep));
 
     /// <summary>
     /// Create an anonymous nested child group beneath a layer selected like getLayer.

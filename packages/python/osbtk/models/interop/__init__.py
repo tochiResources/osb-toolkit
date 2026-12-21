@@ -54,6 +54,7 @@ _EXPORTS = {
     "AeParseOptions": "ae_parse_options",
     "AePrimitive3d": "ae_primitive3d",
     "AeProject": "ae_project",
+    "AeProjectionMode": "ae_projection_mode",
     "AePuppet": "ae_puppet",
     "AePuppetPin": "ae_puppet_pin",
     "AeReport": "ae_report",
