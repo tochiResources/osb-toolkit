@@ -47,6 +47,13 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
+    operation: 'AfterEffects.clearCache',
+    tag: 'AfterEffects',
+    client: 'client',
+    method: 'clearCache',
+    call: 'await client.method(options)',
+  },
+  {
     operation: 'AfterEffects.parseAep',
     tag: 'AfterEffects',
     client: 'client',
@@ -1493,6 +1500,13 @@ export const OPERATIONS: OperationCoverage[] = [
     tag: 'Generator',
     client: 'client',
     method: 'bpmAt',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Generator.clearCache',
+    tag: 'Generator',
+    client: 'client',
+    method: 'clearCache',
     call: 'await client.method(options)',
   },
   {
