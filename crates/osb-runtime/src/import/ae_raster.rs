@@ -13,6 +13,13 @@ pub struct AeLayerRenderRequest<'a> {
     /// Composition time in milliseconds for animated masks, effects, shape
     /// operators and text animators.
     pub time_ms: f64,
+    /// Resolution multiplier for generated textures (display size is preserved
+    /// by compensating sprite scale commands).
+    pub render_scale: f64,
+    /// Resolved processing backend and resource budgets.
+    pub processing: crate::processing::ResolvedProcessing,
+    /// GPU adapter/VRAM selection used when processing uses the GPU.
+    pub gpu_options: osb_gpu::GpuOptions,
     pub per_glyph_text: bool,
     pub supersample: u32,
     /// Per-animator expression-selector weights (one vector per animator; an
@@ -43,6 +50,8 @@ pub struct AeLayerTexture {
     pub glyphs: Vec<AeGlyphTexture>,
     /// Non-fatal raster warnings (e.g. effects that could not be rendered).
     pub warnings: Vec<String>,
+    /// GPU-only effects or features skipped by the active backend.
+    pub skipped: Vec<String>,
 }
 
 /// Host renderer used when baking shape, text and solid layers.

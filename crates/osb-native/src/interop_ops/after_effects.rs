@@ -96,6 +96,40 @@ pub(super) fn bake_ae(
     let mut options = options.unwrap_or_default();
     let mut project = project;
     if let Some(generate) = generate {
+        if options.backend == osb_api::import_plan::ProcessingBackend::Auto {
+            options.backend = generate.backend;
+        }
+        if options.max_cpu_cores.is_none() {
+            options.max_cpu_cores = generate.max_cpu_cores;
+        }
+        if options.cpu_cores.is_empty() {
+            options.cpu_cores = generate.cpu_cores.clone();
+        }
+        if options.max_gpu_vram_mb.is_none() {
+            options.max_gpu_vram_mb = generate.max_gpu_vram_mb;
+        }
+        if options.gpu_index.is_none() {
+            options.gpu_index = generate.gpu_index;
+        }
+        if options.gpu_adapter.is_none() {
+            options.gpu_adapter = generate.gpu_adapter.clone();
+        }
+        if options.max_gpu_frames.is_none() {
+            options.max_gpu_frames = generate.max_gpu_frames;
+        }
+        if options.max_memory_mb.is_none() {
+            options.max_memory_mb = generate.max_memory_mb;
+        }
+        if options.cache_directories.is_empty() {
+            options.cache_directories = generate.cache_directories.clone();
+        }
+        options.disk_cache |= generate.disk_cache;
+        if options.sprite_scale.is_none() {
+            options.sprite_scale = generate.sprite_scale;
+        }
+        if options.animation_scale.is_none() {
+            options.animation_scale = generate.animation_scale;
+        }
         let mut merge = |filter: &osb_api::GenerateFilter, include: bool| {
             if filter.names.is_empty() && filter.layers.is_empty() {
                 return;

@@ -11,6 +11,7 @@ pub mod after_effects;
 pub mod animations;
 pub mod assets;
 pub mod audio;
+pub mod cache;
 pub mod command_reduce;
 pub mod common;
 pub mod context;
@@ -22,6 +23,7 @@ pub mod instance;
 pub mod mapset;
 pub mod optimize;
 pub mod params;
+pub mod processing;
 
 pub mod preview;
 pub mod render;

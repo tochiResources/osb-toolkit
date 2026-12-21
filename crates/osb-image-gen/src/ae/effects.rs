@@ -2,12 +2,12 @@
 //! Mesh Warp and Puppet pins, all deterministic and time-sampled.
 
 use image::{Rgba, RgbaImage};
-use osb_api::after_effects::{AeEffect, AeItem, AeLayer, AeLayerType, AeMeshWarp, AePuppet};
+use osb_api::after_effects::{AeEffect, AeMeshWarp, AePuppet};
 use osb_api::RgbaColor;
 
 use crate::compose::{apply_drop_shadow, DropShadow};
 
-fn lower(value: &str) -> String {
+pub(crate) fn lower(value: &str) -> String {
     value.to_ascii_lowercase()
 }
 
@@ -194,7 +194,7 @@ pub(crate) fn find_param(
     None
 }
 
-fn param_number(
+pub(crate) fn param_number(
     effect: &AeEffect,
     hints: &[&str],
     index: Option<usize>,
@@ -207,14 +207,19 @@ fn param_number(
         .unwrap_or(default)
 }
 
-fn param_bool(effect: &AeEffect, hints: &[&str], time_ms: f64, default: bool) -> bool {
+pub(crate) fn param_bool(effect: &AeEffect, hints: &[&str], time_ms: f64, default: bool) -> bool {
     find_param(effect, hints, None, time_ms).map_or(default, |value| match value {
         serde_json::Value::Bool(flag) => flag,
         other => number_of(&other).is_some_and(|number| number != 0.0),
     })
 }
 
-fn param_color(effect: &AeEffect, hints: &[&str], time_ms: f64, default: [f64; 4]) -> [f64; 4] {
+pub(crate) fn param_color(
+    effect: &AeEffect,
+    hints: &[&str],
+    time_ms: f64,
+    default: [f64; 4],
+) -> [f64; 4] {
     let Some(value) = find_param(effect, hints, None, time_ms) else {
         return default;
     };
@@ -906,129 +911,58 @@ fn apply_mesh_warp(image: &mut RgbaImage, mesh: &AeMeshWarp) -> Option<()> {
     Some(())
 }
 
-/// Apply a layer's own effects in order, returning warnings for effects that
-/// are not recognized/parsed.
-fn apply_effect_list(
+/// Apply one of the original CPU effect families. Returns `false` when the
+/// label is not handled here (newer effects live in `more_effects`).
+pub(crate) fn apply_known_cpu_effect(
     image: &mut RgbaImage,
-    effects: &[AeEffect],
-    layer_name: &str,
+    effect: &AeEffect,
     time_ms: f64,
     scale: f64,
-    warnings: &mut Vec<String>,
 ) -> bool {
-    let mut applied_any = false;
-    for effect in effects {
-        if !effect.enabled {
-            continue;
-        }
-        let label = lower(&format!(
-            "{} {} {}",
-            effect.match_name,
-            effect.effect_type,
-            effect.display_name.clone().unwrap_or_default()
-        ));
-        let mut applied = false;
-        if let Some(mesh) = &effect.mesh_warp {
-            applied |= apply_mesh_warp(image, mesh).is_some();
-        }
-        if label.contains("mesh") && applied {
-            applied_any |= true;
-            continue;
-        }
-        if label.contains("fill") {
-            apply_fill(image, effect, time_ms);
-            applied = true;
-        } else if label.contains("tint") {
-            apply_tint(image, effect, time_ms);
-            applied = true;
-        } else if label.contains("invert") {
-            apply_invert(image, effect, time_ms);
-            applied = true;
-        } else if label.contains("brightness") || label.contains("contrast") {
-            apply_brightness_contrast(image, effect, time_ms);
-            applied = true;
-        } else if label.contains("levels") {
-            apply_levels(image, effect, time_ms);
-            applied = true;
-        } else if label.contains("curves") || effect.curves.is_some() {
-            apply_curves(image, effect);
-            applied = true;
-        } else if label.contains("hue")
-            || label.contains("saturation")
-            || effect.hue_saturation.is_some()
-        {
-            apply_hue_saturation(image, effect, time_ms);
-            applied = true;
-        } else if label.contains("exposure") {
-            apply_exposure(image, effect, time_ms);
-            applied = true;
-        } else if label.contains("drop shadow") {
-            apply_drop_shadow_effect(image, effect, time_ms, scale);
-            applied = true;
-        } else if label.contains("glo") || label.contains("glow") {
-            apply_glow(image, effect, time_ms, scale);
-            applied = true;
-        } else if label.contains("blur") {
-            apply_blur(image, effect, time_ms, scale);
-            applied = true;
-        } else if label.contains("fractal noise") || label.contains("turbulent noise") {
-            apply_noise(image, effect, time_ms, true);
-            applied = true;
-        } else if label.contains("noise") || label.contains("grain") {
-            apply_noise(image, effect, time_ms, false);
-            applied = true;
-        }
-        if applied {
-            applied_any = true;
-        } else if !warnings
-            .iter()
-            .any(|warning| warning.contains(&effect.match_name))
-        {
-            let _ = layer_name;
-            warnings.push(format!(
-                "effect: `{}` not rendered by the CPU effect pipeline",
-                effect.match_name
-            ));
+    let label = lower(&format!(
+        "{} {} {}",
+        effect.match_name,
+        effect.effect_type,
+        effect.display_name.clone().unwrap_or_default()
+    ));
+    if let Some(mesh) = &effect.mesh_warp {
+        if apply_mesh_warp(image, mesh).is_some() && label.contains("mesh") {
+            return true;
         }
     }
-    applied_any
-}
-
-/// Apply adjustment layers above `layer`, the layer's own effects, and Puppet.
-pub fn apply_adjustments_and_effects(
-    image: &mut RgbaImage,
-    layer: &AeLayer,
-    comp: &AeItem,
-    time_ms: f64,
-    scale: f64,
-    warnings: &mut Vec<String>,
-) {
-    let (_width, _height) = image.dimensions();
-    let mut adjustments: Vec<&AeLayer> = comp
-        .layers
-        .iter()
-        .filter(|candidate| {
-            candidate.id != layer.id
-                && candidate.visible
-                && !candidate.ignore
-                && (candidate.layer_type == AeLayerType::Adjustment || candidate.adjustment)
-                && candidate.index < layer.index
-                && time_ms >= candidate.start_time
-                && time_ms <= candidate.end_time
-        })
-        .collect();
-    adjustments.sort_by_key(|candidate| candidate.index);
-    for adjustment in adjustments {
-        let effects = adjustment.effects.clone();
-        apply_effect_list(image, &effects, &adjustment.name, time_ms, scale, warnings);
+    if label.contains("fill") {
+        apply_fill(image, effect, time_ms);
+    } else if label.contains("tint") && !label.contains("tritone") {
+        apply_tint(image, effect, time_ms);
+    } else if label.contains("invert") {
+        apply_invert(image, effect, time_ms);
+    } else if label.contains("brightness") || label.contains("contrast") {
+        apply_brightness_contrast(image, effect, time_ms);
+    } else if label.contains("levels") {
+        apply_levels(image, effect, time_ms);
+    } else if label.contains("curves") || effect.curves.is_some() {
+        apply_curves(image, effect);
+    } else if label.contains("hue")
+        || label.contains("saturation")
+        || effect.hue_saturation.is_some()
+    {
+        apply_hue_saturation(image, effect, time_ms);
+    } else if label.contains("exposure") {
+        apply_exposure(image, effect, time_ms);
+    } else if label.contains("drop shadow") {
+        apply_drop_shadow_effect(image, effect, time_ms, scale);
+    } else if label.contains("glo") || label.contains("glow") {
+        apply_glow(image, effect, time_ms, scale);
+    } else if label.contains("blur") {
+        apply_blur(image, effect, time_ms, scale);
+    } else if label.contains("fractal noise") || label.contains("turbulent noise") {
+        apply_noise(image, effect, time_ms, true);
+    } else if label.contains("noise") || label.contains("grain") {
+        apply_noise(image, effect, time_ms, false);
+    } else {
+        return false;
     }
-    if layer.effects_enabled && !layer.effects.is_empty() {
-        let effects = layer.effects.clone();
-        apply_effect_list(image, &effects, &layer.name, time_ms, scale, warnings);
-    }
-    if let Some(puppet) = &layer.puppet {
-        apply_puppet(image, puppet, scale);
-    }
+    true
 }
 
 /// Apply Puppet pin displacement/starch/bend approximations to an image.

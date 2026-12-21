@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::after_effects::{AeLayer, AeLayerType, AeProject};
+use crate::processing::{ProcessingSettings, ResolvedProcessing};
 use crate::storyboarding::{OsbLayer, OsbLoopType, OsbOrigin};
 
 /// How a layer reaches the storyboard.
@@ -70,6 +71,9 @@ pub struct BakePlanOptions {
     pub bake_3d_models: bool,
     /// Include hidden layers.
     pub include_invisible: bool,
+    /// Processing backend, resource and cache settings.
+    #[serde(default)]
+    pub processing: ProcessingSettings,
 }
 
 /// The storyboard object a bake becomes.
@@ -132,6 +136,11 @@ pub struct BakePlan {
     pub bake_count: u32,
     /// How many frames are rendered in total.
     pub frame_count: u32,
+    /// Layers/effects skipped by the active backend (e.g. GPU-only effects in
+    /// CPU mode).
+    pub skipped: Vec<String>,
+    /// How many layers were skipped for backend/resource reasons.
+    pub skipped_count: u32,
 }
 
 /// Properties commands can animate; keyframes on anything else change the
@@ -147,29 +156,124 @@ const COMMAND_PROPERTIES: &[&str] = &[
     "color",
 ];
 
-fn classify(layer: &AeLayer, options: &BakePlanOptions) -> (LayerTreatment, Vec<String>) {
+fn gpu_only_effects(comp: &crate::after_effects::AeItem, layer: &AeLayer) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut collect = |effects: &[crate::after_effects::AeEffect], enabled: bool| {
+        if !enabled {
+            return;
+        }
+        for effect in effects {
+            if !effect.enabled {
+                continue;
+            }
+            let label = format!(
+                "{} {} {}",
+                effect.match_name,
+                effect.effect_type,
+                effect.display_name.clone().unwrap_or_default()
+            )
+            .to_ascii_lowercase();
+            if osb_gpu::passes::is_gpu_only(&label) {
+                out.push(effect.match_name.clone());
+            }
+        }
+    };
+    collect(&layer.effects, layer.effects_enabled);
+    for candidate in &comp.layers {
+        if candidate.id != layer.id
+            && candidate.visible
+            && !candidate.ignore
+            && (candidate.layer_type == AeLayerType::Adjustment || candidate.adjustment)
+            && candidate.index < layer.index
+        {
+            collect(&candidate.effects, candidate.effects_enabled);
+        }
+    }
+    out
+}
+
+fn classify(
+    layer: &AeLayer,
+    comp: &crate::after_effects::AeItem,
+    options: &BakePlanOptions,
+    processing: &ResolvedProcessing,
+) -> (LayerTreatment, Vec<String>) {
     use AeLayerType as T;
     let reason = |text: &str| vec![text.to_string()];
-    match layer.layer_type {
-        T::Image | T::Sequence | T::Audio => (LayerTreatment::Native, Vec::new()),
-        T::ThreeD if !options.bake_3d_models => (
-            LayerTreatment::Synthesize,
-            reason("3D model: parse it and build `Layer3d` meshes"),
-        ),
-        T::ThreeD => (LayerTreatment::Bake, reason("3D model")),
-        T::Text => (LayerTreatment::Bake, reason("text layer")),
-        T::Shape | T::Vector => (LayerTreatment::Bake, reason("shape layer")),
-        T::Solid => (LayerTreatment::Bake, reason("solid: no source texture")),
-        T::Composition => (LayerTreatment::Bake, reason("precomposition")),
-        T::Video => (LayerTreatment::Bake, reason("video footage")),
-        T::NullLayer => (LayerTreatment::Skip, reason("null layer")),
-        T::Camera | T::Light => (LayerTreatment::Skip, reason("camera or light")),
-        T::Adjustment => (
-            LayerTreatment::Skip,
-            reason("adjustment layer: bake the layers below it"),
-        ),
-        _ => (LayerTreatment::Skip, reason("data or placeholder layer")),
+    let has_effects = layer.effects_enabled && layer.effects.iter().any(|effect| effect.enabled);
+    let gpu_only = gpu_only_effects(comp, layer);
+    let treatment = match layer.layer_type {
+        T::Image | T::Sequence | T::Audio if has_effects => LayerTreatment::Bake,
+        T::Image | T::Sequence | T::Audio => LayerTreatment::Native,
+        T::ThreeD if !options.bake_3d_models => LayerTreatment::Synthesize,
+        T::ThreeD | T::Text | T::Shape | T::Vector | T::Solid | T::Composition | T::Video => {
+            LayerTreatment::Bake
+        }
+        T::NullLayer | T::Camera | T::Light | T::Adjustment | T::Environment => {
+            LayerTreatment::Skip
+        }
+        _ => LayerTreatment::Skip,
+    };
+    if treatment == LayerTreatment::Skip {
+        return match layer.layer_type {
+            T::NullLayer => (LayerTreatment::Skip, reason("null layer")),
+            T::Camera | T::Light => (LayerTreatment::Skip, reason("camera or light")),
+            T::Adjustment => (
+                LayerTreatment::Skip,
+                reason("adjustment layer: bake the layers below it"),
+            ),
+            T::Environment => (LayerTreatment::Skip, reason("environment layer")),
+            _ => (LayerTreatment::Skip, reason("data or placeholder layer")),
+        };
     }
+    if !gpu_only.is_empty() && !processing.use_gpu {
+        let enabled_effects = if layer.effects_enabled {
+            layer.effects.iter().filter(|effect| effect.enabled).count()
+        } else {
+            0
+        };
+        if treatment == LayerTreatment::Bake
+            && gpu_only.len() == enabled_effects
+            && layer.layer_type != T::Text
+            && layer.layer_type != T::Shape
+            && layer.layer_type != T::Solid
+        {
+            return (
+                LayerTreatment::Skip,
+                vec![format!("GPU-only effects skipped: {}", gpu_only.join(", "))],
+            );
+        }
+        let mut reasons = match layer.layer_type {
+            T::ThreeD if !options.bake_3d_models => {
+                reason("3D model: parse it and build `Layer3d` meshes")
+            }
+            T::ThreeD => reason("3D model"),
+            T::Text => reason("text layer"),
+            T::Shape | T::Vector => reason("shape layer"),
+            T::Solid => reason("solid: no source texture"),
+            T::Composition => reason("precomposition"),
+            T::Video => reason("video footage"),
+            _ => reason("layer effects"),
+        };
+        for effect in gpu_only {
+            reasons.push(format!("GPU-only effect `{effect}` skipped in CPU mode"));
+        }
+        return (treatment, reasons);
+    }
+    let reasons = match layer.layer_type {
+        T::ThreeD if !options.bake_3d_models => {
+            reason("3D model: parse it and build `Layer3d` meshes")
+        }
+        T::ThreeD => reason("3D model"),
+        T::Text => reason("text layer"),
+        T::Shape | T::Vector => reason("shape layer"),
+        T::Solid => reason("solid: no source texture"),
+        T::Composition => reason("precomposition"),
+        T::Video => reason("video footage"),
+        _ if has_effects => reason("layer effects"),
+        _ => Vec::new(),
+    };
+    (treatment, reasons)
 }
 
 fn is_animated(layer: &AeLayer) -> bool {
@@ -212,6 +316,21 @@ pub fn plan_bakes(project: &AeProject, options: &BakePlanOptions) -> BakePlan {
         .trim_end_matches('/');
     let extension = options.format.extension();
     let mut plan = BakePlan::default();
+    let mut resolved = ResolvedProcessing::resolve(&options.processing);
+    if !options.processing.cache_directories.is_empty() || options.processing.disk_cache {
+        match crate::cache::CacheStore::new(
+            options.processing.disk_cache,
+            &options.processing.cache_directories,
+        ) {
+            Ok(_) => {}
+            Err(error) => {
+                plan.skipped.push(error);
+                resolved
+                    .notes
+                    .push("cache directories could not be created".to_string());
+            }
+        }
+    }
     for composition in project.compositions() {
         if options
             .composition
@@ -235,7 +354,7 @@ pub fn plan_bakes(project: &AeProject, options: &BakePlanOptions) -> BakePlan {
             let (treatment, reasons) = if layer.ignore {
                 (LayerTreatment::Skip, vec!["ignored layer".to_string()])
             } else {
-                classify(layer, options)
+                classify(layer, composition, options, &resolved)
             };
             let mut entry = BakePlanLayer {
                 composition: composition.name.clone(),
@@ -243,9 +362,29 @@ pub fn plan_bakes(project: &AeProject, options: &BakePlanOptions) -> BakePlan {
                 layer_name: layer.name.clone(),
                 layer_type: layer.layer_type,
                 treatment,
-                reasons,
+                reasons: reasons.clone(),
                 ..BakePlanLayer::default()
             };
+            if treatment == LayerTreatment::Skip && !layer.ignore {
+                if let Some(reason) = reasons
+                    .iter()
+                    .find(|reason| reason.to_ascii_lowercase().contains("gpu-only"))
+                {
+                    plan.skipped
+                        .push(format!("{} / {}: {reason}", composition.name, layer.name));
+                    plan.skipped_count += 1;
+                }
+            }
+            if treatment == LayerTreatment::Bake && !layer.ignore {
+                for effect in gpu_only_effects(composition, layer) {
+                    if !resolved.use_gpu {
+                        plan.skipped.push(format!(
+                            "{} / {}: GPU-only effect `{effect}` skipped in CPU mode",
+                            composition.name, layer.name
+                        ));
+                    }
+                }
+            }
             if treatment == LayerTreatment::Bake {
                 let frame_ms = 1000.0 / frame_rate;
                 let start_frame = (layer.start_time.max(0.0) / frame_ms).floor() as u32;

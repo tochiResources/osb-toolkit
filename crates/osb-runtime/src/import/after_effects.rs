@@ -118,6 +118,53 @@ pub struct AeStoryboardOptions {
     /// Maximum number of frames generated for one layer (default 600).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max_baked_frames: Option<u32>,
+    /// Render resolution multiplier for single (static) sprite textures
+    /// (default 1.0). The sprite scale commands are compensated so on-screen
+    /// size is unchanged.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sprite_scale: Option<f64>,
+    /// Render resolution multiplier for animation frame sequences (default:
+    /// `spriteScale`, then 1.0). Scale commands are compensated as well.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub animation_scale: Option<f64>,
+    /// Extra milliseconds rendered on each side of an unsupported-property
+    /// span when splitting a layer into baked and supported segments.
+    #[serde(default)]
+    pub segment_bleed_ms: f64,
+    /// Overlap in milliseconds between baked segments and supported rest
+    /// segments; gaps smaller than this merge into one baked segment.
+    #[serde(default)]
+    pub segment_overlap_ms: f64,
+    /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
+    #[serde(default)]
+    pub backend: crate::processing::ProcessingBackend,
+    /// Maximum CPU worker threads.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_cpu_cores: Option<u32>,
+    /// Explicit logical CPU core indices to use.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cpu_cores: Vec<u32>,
+    /// Maximum GPU VRAM budget in MiB.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_gpu_vram_mb: Option<u32>,
+    /// Explicit GPU adapter index.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gpu_index: Option<u32>,
+    /// Preferred GPU adapter name substring.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gpu_adapter: Option<String>,
+    /// Maximum GPU frames allowed in flight.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_gpu_frames: Option<u32>,
+    /// Maximum CPU memory budget in MiB.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_memory_mb: Option<u32>,
+    /// Store generated textures and frames on disk instead of only in memory.
+    #[serde(default)]
+    pub disk_cache: bool,
+    /// Cache folder paths (all created when missing; writes go to the first).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cache_directories: Vec<String>,
 }
 
 impl Default for AeStoryboardOptions {
@@ -143,11 +190,56 @@ impl Default for AeStoryboardOptions {
             auto_bake_frames: true,
             animation_frame_rate: None,
             max_baked_frames: None,
+            sprite_scale: None,
+            animation_scale: None,
+            segment_bleed_ms: 0.0,
+            segment_overlap_ms: 0.0,
+            backend: crate::processing::ProcessingBackend::Auto,
+            max_cpu_cores: None,
+            cpu_cores: Vec::new(),
+            max_gpu_vram_mb: None,
+            gpu_index: None,
+            gpu_adapter: None,
+            max_gpu_frames: None,
+            max_memory_mb: None,
+            disk_cache: false,
+            cache_directories: Vec::new(),
         }
     }
 }
 
 impl AeStoryboardOptions {
+    /// Shared processing/resource/cache settings.
+    pub fn processing_settings(&self) -> crate::processing::ProcessingSettings {
+        crate::processing::ProcessingSettings {
+            backend: self.backend,
+            max_cpu_cores: self.max_cpu_cores,
+            cpu_cores: self.cpu_cores.clone(),
+            max_gpu_vram_mb: self.max_gpu_vram_mb,
+            gpu_index: self.gpu_index,
+            gpu_adapter: self.gpu_adapter.clone(),
+            max_gpu_frames: self.max_gpu_frames,
+            max_memory_mb: self.max_memory_mb,
+            disk_cache: self.disk_cache,
+            cache_directories: self.cache_directories.clone(),
+        }
+    }
+
+    /// Render resolution multiplier for the given artifact kind.
+    pub fn render_scale(&self, animation: bool) -> f64 {
+        let fallback = self.sprite_scale.unwrap_or(1.0);
+        let scale = if animation {
+            self.animation_scale.unwrap_or(fallback)
+        } else {
+            fallback
+        };
+        if scale.is_finite() {
+            scale.clamp(0.05, 16.0)
+        } else {
+            1.0
+        }
+    }
+
     /// The runtime expression sampling options derived from these options.
     pub fn expression_options(&self) -> crate::after_effects::ExpressionOptions {
         let defaults = crate::after_effects::ExpressionOptions::default();

@@ -218,3 +218,254 @@ pub(super) fn frame_timing(
     }
     (frame_count, frame_delay)
 }
+
+fn collect_keyed_times(value: &serde_json::Value, out: &mut Vec<f64>) {
+    match value {
+        serde_json::Value::Array(items) => {
+            let keyed = items.len() > 1
+                && items.iter().all(|item| {
+                    item.as_object()
+                        .is_some_and(|map| map.contains_key("time") && map.contains_key("value"))
+                });
+            if keyed {
+                for item in items {
+                    if let Some(time) = item.get("time").and_then(serde_json::Value::as_f64) {
+                        out.push(time);
+                    }
+                }
+                return;
+            }
+            for item in items {
+                collect_keyed_times(item, out);
+            }
+        }
+        serde_json::Value::Object(map) => {
+            for value in map.values() {
+                collect_keyed_times(value, out);
+            }
+        }
+        _ => {}
+    }
+}
+
+fn effect_times(effect: &AeEffect, out: &mut Vec<f64>) -> bool {
+    let mut times = Vec::new();
+    for value in [
+        effect.params.as_ref(),
+        effect.defaults.as_ref(),
+        effect.param_definitions.as_ref(),
+    ]
+    .into_iter()
+    .flatten()
+    {
+        collect_keyed_times(value, &mut times);
+    }
+    if times.len() > 1 {
+        out.extend(times.iter().copied());
+        return false;
+    }
+    // Animated flags and enabled parameter expressions affect the whole layer.
+    effect_animated(effect)
+        || effect
+            .expressions
+            .iter()
+            .any(|expr| expr.enabled && !expr.disabled && !expr.source.trim().is_empty())
+}
+
+fn mask_times(layer: &AeLayer, out: &mut Vec<f64>) {
+    for mask in &layer.masks {
+        if mask.path_keys.len() > 1 {
+            out.push(mask.path_keys[0].time);
+            out.push(mask.path_keys[mask.path_keys.len() - 1].time);
+        }
+    }
+}
+
+fn shape_operator_times(layer: &AeLayer, out: &mut Vec<f64>) {
+    for shape in &layer.shapes {
+        if let Some(operators) = &shape.operators {
+            collect_keyed_times(operators, out);
+        }
+    }
+}
+
+fn text_animator_full_span(layer: &AeLayer) -> bool {
+    layer.text.as_ref().is_some_and(|text| {
+        text.animators.iter().any(|animator| {
+            animator
+                .selectors
+                .iter()
+                .any(|selector| selector.expression.is_some())
+        })
+    })
+}
+
+fn text_animator_times(layer: &AeLayer, out: &mut Vec<f64>) {
+    if let Some(text) = &layer.text {
+        for animator in &text.animators {
+            if let Some(properties) = &animator.properties {
+                collect_keyed_times(properties, out);
+            }
+            for selector in &animator.selectors {
+                if let Some(properties) = &selector.properties {
+                    collect_keyed_times(properties, out);
+                }
+            }
+        }
+    }
+}
+
+fn puppet_times(layer: &AeLayer, out: &mut Vec<f64>, full_span: &mut bool) {
+    let Some(puppet) = &layer.puppet else {
+        return;
+    };
+    if let Some(mesh) = &puppet.mesh {
+        collect_keyed_times(mesh, out);
+    }
+    for pin in &puppet.pins {
+        if let Some(value) = &pin.advanced {
+            collect_keyed_times(value, out);
+        }
+        if let Some(value) = &pin.overlap {
+            collect_keyed_times(value, out);
+        }
+    }
+    if !puppet.pins.is_empty() && out.is_empty() {
+        *full_span = true;
+    }
+}
+
+/// The spans where animated unsupported properties or parameters are active.
+/// Returns an empty list when no unsupported animation exists (callers then
+/// fall back to the whole layer span for expression-driven animation).
+pub(super) fn unsupported_spans(comp: &AeItem, layer: &AeLayer) -> Vec<(f64, f64)> {
+    let start = layer.start_time.min(layer.end_time);
+    let end = layer.start_time.max(layer.end_time);
+    let mut spans = Vec::new();
+    let mut full_span = text_animator_full_span(layer);
+    let mut times = Vec::new();
+    if layer.effects_enabled {
+        for effect in &layer.effects {
+            if effect.enabled && effect_times(effect, &mut times) {
+                full_span = true;
+            }
+        }
+    }
+    for adjustment in adjustment_layers(comp, layer) {
+        if !adjustment.effects_enabled {
+            continue;
+        }
+        for effect in &adjustment.effects {
+            if effect.enabled && effect_times(effect, &mut times) {
+                full_span = true;
+            }
+        }
+    }
+    mask_times(layer, &mut times);
+    shape_operator_times(layer, &mut times);
+    text_animator_times(layer, &mut times);
+    puppet_times(layer, &mut times, &mut full_span);
+    for channel in &layer.channels {
+        if !matches!(
+            channel.property.as_str(),
+            "position"
+                | "anchorPoint"
+                | "scale"
+                | "rotation"
+                | "opacity"
+                | "fillColor"
+                | "strokeColor"
+        ) && channel.keyframes.len() > 1
+        {
+            times.push(channel.keyframes[0].time);
+            times.push(channel.keyframes[channel.keyframes.len() - 1].time);
+        }
+    }
+    if times.len() >= 2 {
+        let min = times
+            .iter()
+            .copied()
+            .fold(f64::INFINITY, f64::min)
+            .max(start);
+        let max = times
+            .iter()
+            .copied()
+            .fold(f64::NEG_INFINITY, f64::max)
+            .min(end);
+        if max > min {
+            spans.push((min, max));
+        }
+    }
+    if full_span {
+        spans.push((start, end));
+    }
+    spans
+}
+
+/// Merge and expand unsupported spans using the configured bleed/overlap
+/// thresholds. When every animated source covers the full layer this returns
+/// one full-span segment.
+pub(super) fn frame_segments(
+    comp: &AeItem,
+    layer: &AeLayer,
+    options: &AeStoryboardOptions,
+) -> Vec<(f64, f64)> {
+    let start = layer.start_time.min(layer.end_time);
+    let end = layer.start_time.max(layer.end_time);
+    if end <= start {
+        return vec![(start, end)];
+    }
+    let bleed = options.segment_bleed_ms.max(0.0);
+    let overlap = options.segment_overlap_ms.max(0.0);
+    let mut spans: Vec<(f64, f64)> = unsupported_spans(comp, layer)
+        .into_iter()
+        .map(|(s, e)| ((s - bleed).max(start), (e + bleed).min(end)))
+        .collect();
+    if spans.is_empty() {
+        return vec![(start, end)];
+    }
+    spans.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let mut merged: Vec<(f64, f64)> = Vec::new();
+    for (s, e) in spans {
+        if let Some(last) = merged.last_mut() {
+            if s <= last.1 + overlap {
+                last.1 = last.1.max(e);
+                continue;
+            }
+        }
+        merged.push((s, e));
+    }
+    if merged.len() == 1 && merged[0].0 <= start + 1e-9 && merged[0].1 >= end - 1e-9 {
+        return vec![(start, end)];
+    }
+    merged
+}
+
+/// Complement of the baked segments inside the layer span, extended by the
+/// overlap threshold into the adjacent baked segments.
+pub(super) fn supported_segments(
+    segments: &[(f64, f64)],
+    start: f64,
+    end: f64,
+    overlap: f64,
+) -> Vec<(f64, f64)> {
+    let mut out = Vec::new();
+    let mut cursor = start;
+    for &(seg_start, seg_end) in segments {
+        if seg_start > cursor + 1e-9 {
+            let rest_start = (cursor - overlap).max(start);
+            let rest_end = (seg_start + overlap).min(end);
+            if rest_end > rest_start {
+                out.push((rest_start, rest_end));
+            }
+        }
+        cursor = cursor.max(seg_end);
+    }
+    if cursor < end - 1e-9 {
+        let rest_start = (cursor - overlap).max(start);
+        if end > rest_start {
+            out.push((rest_start, end));
+        }
+    }
+    out
+}

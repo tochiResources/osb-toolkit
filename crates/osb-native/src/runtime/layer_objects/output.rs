@@ -87,6 +87,19 @@ pub(crate) fn output_storyboard<'a>(
     {
         return Ok(Cow::Borrowed(&runtime.storyboard));
     }
+    // Validate/configure processing resources and make sure disk cache folders exist.
+    let processing =
+        osb_runtime::processing::ResolvedProcessing::resolve(&options.processing_settings());
+    let _cache =
+        osb_runtime::cache::CacheStore::new(options.disk_cache, &options.cache_directories)?;
+    let pool = (options.multithreaded && processing.use_cpu && processing.cpu_workers > 1)
+        .then(|| {
+            rayon::ThreadPoolBuilder::new()
+                .num_threads(processing.cpu_workers as usize)
+                .build()
+                .ok()
+        })
+        .flatten();
     let mut effective_options;
     let options = if options.multithreaded && !runtime.context.is_multithreaded() {
         effective_options = options.clone();
@@ -130,25 +143,37 @@ pub(crate) fn output_storyboard<'a>(
         bake_pending_3d(*object, node, options, &sampling)
     };
     let mut pending: Vec<PendingObject> = Vec::new();
-    let results2d: Vec<Result<Option<PendingObject>, String>> =
-        if options.multithreaded && jobs2d.len() > 1 {
-            use rayon::prelude::*;
-            jobs2d.par_iter().map(bake2d).collect()
-        } else {
-            jobs2d.iter().map(bake2d).collect()
-        };
+    let results2d: Vec<Result<Option<PendingObject>, String>> = if options.multithreaded
+        && processing.use_cpu
+        && processing.cpu_workers > 1
+        && jobs2d.len() > 1
+    {
+        use rayon::prelude::*;
+        match &pool {
+            Some(pool) => pool.install(|| jobs2d.par_iter().map(bake2d).collect()),
+            None => jobs2d.par_iter().map(bake2d).collect(),
+        }
+    } else {
+        jobs2d.iter().map(bake2d).collect()
+    };
     for result in results2d {
         if let Some(pending_object) = result? {
             pending.push(pending_object);
         }
     }
-    let results3d: Vec<Result<Option<PendingObject>, String>> =
-        if options.multithreaded && jobs3d.len() > 1 {
-            use rayon::prelude::*;
-            jobs3d.par_iter().map(bake3d).collect()
-        } else {
-            jobs3d.iter().map(bake3d).collect()
-        };
+    let results3d: Vec<Result<Option<PendingObject>, String>> = if options.multithreaded
+        && processing.use_cpu
+        && processing.cpu_workers > 1
+        && jobs3d.len() > 1
+    {
+        use rayon::prelude::*;
+        match &pool {
+            Some(pool) => pool.install(|| jobs3d.par_iter().map(bake3d).collect()),
+            None => jobs3d.par_iter().map(bake3d).collect(),
+        }
+    } else {
+        jobs3d.iter().map(bake3d).collect()
+    };
     for result in results3d {
         if let Some(pending_object) = result? {
             pending.push(pending_object);
@@ -240,8 +265,20 @@ pub(crate) fn apply_generate(
     } else {
         options
     };
+    let processing =
+        osb_runtime::processing::ResolvedProcessing::resolve(&options.processing_settings());
+    let _cache =
+        osb_runtime::cache::CacheStore::new(options.disk_cache, &options.cache_directories)?;
     let context = crate::apply::ApplyContext::new(&runtime.sampling, options);
-    let parallel = options.multithreaded;
+    let parallel = options.multithreaded && processing.use_cpu && processing.cpu_workers > 1;
+    let pool = parallel
+        .then(|| {
+            rayon::ThreadPoolBuilder::new()
+                .num_threads(processing.cpu_workers as usize)
+                .build()
+                .ok()
+        })
+        .flatten();
     // Keyframed 2D objects.
     let objects2d = std::mem::take(&mut runtime.layer_nodes2d);
     let mut prepared2d: Vec<PreparedLayer<'_, Node2d>> = Vec::with_capacity(objects2d.len());
@@ -288,7 +325,10 @@ pub(crate) fn apply_generate(
     };
     let results2d: Vec<ProcessedLayer<Node2d>> = if parallel && work2d > 1 {
         use rayon::prelude::*;
-        prepared2d.par_iter().map(process2d).collect()
+        match &pool {
+            Some(pool) => pool.install(|| prepared2d.par_iter().map(process2d).collect()),
+            None => prepared2d.par_iter().map(process2d).collect(),
+        }
     } else {
         prepared2d.iter().map(process2d).collect()
     };
@@ -347,7 +387,10 @@ pub(crate) fn apply_generate(
     };
     let results3d: Vec<ProcessedLayer<Node3d>> = if parallel && work3d > 1 {
         use rayon::prelude::*;
-        prepared3d.par_iter().map(process3d).collect()
+        match &pool {
+            Some(pool) => pool.install(|| prepared3d.par_iter().map(process3d).collect()),
+            None => prepared3d.par_iter().map(process3d).collect(),
+        }
     } else {
         prepared3d.iter().map(process3d).collect()
     };

@@ -12,7 +12,8 @@ pub use osb_runtime::import::{
 use crate::after_effects::AeProject;
 use crate::sampling::GenerateOptions;
 use crate::storyboard::{Storyboard, StoryboardSample, StoryboardSprite};
-use crate::OsbLayer;
+pub use crate::OsbLayer;
+pub use osb_runtime::processing::ProcessingBackend;
 
 /// One planned host layer.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]

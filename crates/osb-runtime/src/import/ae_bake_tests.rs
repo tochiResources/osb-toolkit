@@ -12,6 +12,7 @@ use crate::storyboarding::{CommandType, CommandValue, OsbOrigin};
 struct MockRasterizer {
     pub calls: usize,
     pub times: Vec<f64>,
+    pub scales: Vec<f64>,
     pub effects: Vec<Vec<String>>,
     per_glyph: bool,
 }
@@ -21,6 +22,7 @@ impl Default for MockRasterizer {
         MockRasterizer {
             calls: 0,
             times: Vec::new(),
+            scales: Vec::new(),
             effects: Vec::new(),
             per_glyph: true,
         }
@@ -34,6 +36,7 @@ impl AeRasterizer for MockRasterizer {
     ) -> Result<AeLayerTexture, String> {
         self.calls += 1;
         self.times.push(request.time_ms);
+        self.scales.push(request.render_scale);
         self.effects.push(
             request
                 .layer
@@ -76,12 +79,41 @@ impl AeRasterizer for MockRasterizer {
                 image,
                 glyphs,
                 warnings: Vec::new(),
+                skipped: Vec::new(),
             });
         }
+        let skipped = if request.processing.use_gpu {
+            Vec::new()
+        } else {
+            request
+                .layer
+                .effects
+                .iter()
+                .filter(|effect| {
+                    effect.enabled
+                        && format!(
+                            "{} {} {}",
+                            effect.match_name,
+                            effect.effect_type,
+                            effect.display_name.clone().unwrap_or_default()
+                        )
+                        .to_ascii_lowercase()
+                        .contains("lens flare")
+                })
+                .map(|effect| {
+                    format!(
+                        "effect: `{}` skipped ({})",
+                        effect.match_name,
+                        request.processing.gpu_only_skip_reason()
+                    )
+                })
+                .collect()
+        };
         Ok(AeLayerTexture {
             image,
             glyphs: Vec::new(),
             warnings: Vec::new(),
+            skipped,
         })
     }
 }
@@ -873,4 +905,184 @@ fn normalizes_3d_primitives_and_puppet_pins_and_bakes_them() {
     let puppet = layers[1].puppet.as_ref().expect("puppet");
     assert_eq!(puppet.pins.len(), 1);
     assert_eq!(puppet.pins[0].name.as_deref(), Some("tail"));
+}
+
+#[test]
+fn splits_frame_baking_to_unsupported_spans_with_bleed_and_overlap() {
+    let directory = temp_dir("segments");
+    let mut shape = shape_layer(10, "pulse");
+    shape.effects_enabled = true;
+    shape.channels.push(AeChannel {
+        property: "position".to_string(),
+        axis: "x".to_string(),
+        keyframes: vec![
+            AeKeyframe {
+                time: 0.0,
+                value: 0.0,
+                ..Default::default()
+            },
+            AeKeyframe {
+                time: 1000.0,
+                value: 100.0,
+                ..Default::default()
+            },
+        ],
+    });
+    shape.channels.push(AeChannel {
+        property: "position".to_string(),
+        axis: "y".to_string(),
+        keyframes: vec![
+            AeKeyframe {
+                time: 0.0,
+                value: 0.0,
+                ..Default::default()
+            },
+            AeKeyframe {
+                time: 1000.0,
+                value: 50.0,
+                ..Default::default()
+            },
+        ],
+    });
+    shape.effects.push(crate::after_effects::AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Exposure2".to_string(),
+        effect_type: "exposure".to_string(),
+        params: Some(serde_json::json!({
+            "exposure": [
+                { "time": 200.0, "value": 0.0 },
+                { "time": 400.0, "value": 2.0 }
+            ]
+        })),
+        enabled: true,
+        ..Default::default()
+    });
+    let project = make_project("Main", vec![shape]);
+    let options = AeStoryboardOptions {
+        disk_cache: true,
+        cache_directories: vec![directory.to_string_lossy().to_string()],
+        animation_frame_rate: Some(10.0),
+        segment_overlap_ms: 50.0,
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert_eq!(raster.times, vec![0.0, 200.0, 300.0, 350.0]);
+    let baked = sprites(baked);
+    assert_eq!(
+        baked.len(),
+        3,
+        "{:?}",
+        baked.iter().map(|l| &l.name).collect::<Vec<_>>()
+    );
+    let first = sprite_of(&baked[0]);
+    let middle = sprite_of(&baked[1]);
+    let last = sprite_of(&baked[2]);
+    assert!(first.animation.is_none());
+    assert_eq!(middle.animation.unwrap().frame_count, 2);
+    assert!(last.animation.is_none());
+    // Supported rest spans overlap into the baked segment by 50 ms.
+    let first_span = first.command_time_span().unwrap();
+    let last_span = last.command_time_span().unwrap();
+    assert!(
+        first_span.0 <= 0.0 && (first_span.1 - 250.0).abs() < 1e-6,
+        "{first_span:?}"
+    );
+    assert!(
+        (last_span.0 - 350.0).abs() < 1e-6 && last_span.1 >= 1000.0,
+        "{last_span:?}"
+    );
+    assert_eq!(report.animations.len(), 1);
+    assert_eq!(report.baked_frames, 2);
+    assert!(directory.exists());
+    assert!(report.cache_writes >= 3);
+    // A second independent bake finds the cached textures on disk.
+    let mut raster = MockRasterizer::default();
+    let (_, second) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert!(second.cache_hits >= 3, "{second:?}");
+    assert_eq!(second.cache_writes, 0);
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
+fn applies_sprite_and_animation_scale_without_changing_screen_size() {
+    let directory = temp_dir("scales");
+    let mut shape = shape_layer(10, "scaled");
+    shape.channels.push(static_channel("position", "x", 100.0));
+    shape.channels.push(static_channel("position", "y", 50.0));
+    let project = make_project("Main", vec![shape]);
+    let options = AeStoryboardOptions {
+        disk_cache: true,
+        cache_directories: vec![directory.to_string_lossy().to_string()],
+        sprite_scale: Some(2.0),
+        animation_scale: Some(0.5),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, _) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert_eq!(raster.scales, vec![2.0]);
+    let baked = sprites(baked);
+    let sprite = sprite_of(&baked[0]);
+    assert!((sprite.initial_scale.x - 0.5).abs() < 1e-9);
+    assert!((sprite.initial_scale.y - 0.5).abs() < 1e-9);
+    assert!((sprite.initial_position.x - 100.0).abs() < 1e-9);
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
+fn animation_frames_use_their_own_scale_and_skip_report_lists_gpu_only_effects() {
+    let directory = temp_dir("anim-scale-skip");
+    let mut shape = shape_layer(10, "animated");
+    shape.effects_enabled = true;
+    shape.effects.push(crate::after_effects::AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Exposure2".to_string(),
+        effect_type: "exposure".to_string(),
+        params: Some(serde_json::json!({
+            "exposure": [
+                { "time": 200.0, "value": 0.0 },
+                { "time": 400.0, "value": 2.0 }
+            ]
+        })),
+        enabled: true,
+        ..Default::default()
+    });
+    shape.effects.push(crate::after_effects::AeEffect {
+        effect_index: 2,
+        match_name: "ADBE Lens Flare".to_string(),
+        effect_type: "lens flare".to_string(),
+        enabled: true,
+        ..Default::default()
+    });
+    let project = make_project("Main", vec![shape]);
+    let options = AeStoryboardOptions {
+        disk_cache: true,
+        cache_directories: vec![directory.to_string_lossy().to_string()],
+        animation_frame_rate: Some(10.0),
+        sprite_scale: Some(2.0),
+        animation_scale: Some(0.5),
+        backend: crate::processing::ProcessingBackend::Cpu,
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert!(raster.scales.contains(&2.0));
+    assert!(raster.scales.contains(&0.5));
+    let baked = sprites(baked);
+    let animation = baked
+        .iter()
+        .find(|layer| sprite_of(layer).animation.is_some())
+        .unwrap();
+    let sprite = sprite_of(animation);
+    assert!((sprite.initial_scale.x - 2.0).abs() < 1e-9);
+    assert!((sprite.initial_scale.y - 2.0).abs() < 1e-9);
+    assert!(report
+        .skipped
+        .iter()
+        .any(|reason| reason.contains("ADBE Lens Flare")));
+    assert!(report
+        .notes
+        .iter()
+        .any(|note| note.contains("cpu=true, gpu=false")));
+    let _ = std::fs::remove_dir_all(directory);
 }

@@ -1,9 +1,14 @@
 //! After Effects layer rasterization: shapes, text, solids, masks and
 //! layer-style approximations rendered into centered RGBA textures.
 
+pub mod effect_bridge;
 pub mod effects;
+pub mod extended_effects;
 pub mod extras;
+pub mod lumetri;
 pub mod masks;
+pub mod more_effects;
+pub mod plate_effects;
 pub mod primitives;
 pub mod shapes;
 pub mod text;
@@ -39,19 +44,44 @@ pub struct AeLayerImage {
     pub glyphs: Vec<AeGlyphImage>,
     /// Non-fatal warnings from effects or adjustments that were not rendered.
     pub warnings: Vec<String>,
+    /// GPU-only effects or features skipped by the active backend.
+    pub skipped: Vec<String>,
 }
 
 /// Rendering settings supplied by the runtime orchestration layer.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct AeRenderSettings<'a> {
     /// Composition time in milliseconds (animated masks, effects, operators
     /// and text animators are sampled at this time).
     pub time_ms: f64,
+    /// Resolution multiplier applied to the rendered texture.
+    pub render_scale: f64,
+    /// Whether to use GPU kernels when available.
+    pub use_gpu: bool,
+    /// GPU adapter/VRAM selection.
+    pub gpu_options: osb_gpu::GpuOptions,
+    /// Why GPU-only effects should be skipped (`None` when the GPU is active).
+    pub gpu_only_skip_reason: Option<String>,
     pub per_glyph_text: bool,
     pub supersample: u32,
     /// Per-animator expression-selector weights (empty when not an expression
     /// selector or expressions are disabled).
     pub animator_expression_weights: &'a [Vec<f64>],
+}
+
+impl Default for AeRenderSettings<'_> {
+    fn default() -> Self {
+        AeRenderSettings {
+            time_ms: 0.0,
+            render_scale: 1.0,
+            use_gpu: false,
+            gpu_options: osb_gpu::GpuOptions::default(),
+            gpu_only_skip_reason: None,
+            per_glyph_text: false,
+            supersample: 1,
+            animator_expression_weights: &[],
+        }
+    }
 }
 
 /// The composition-pixel to storyboard-unit scale used by normalized channels.
@@ -88,6 +118,7 @@ fn solid_image(layer: &AeLayer, scale: f64) -> Result<AeLayerImage, String> {
         image,
         glyphs: Vec::new(),
         warnings: Vec::new(),
+        skipped: Vec::new(),
     })
 }
 
@@ -98,12 +129,18 @@ pub fn render_layer(
     comp: &AeItem,
     settings: &AeRenderSettings<'_>,
 ) -> Result<AeLayerImage, String> {
-    let scale = field_scale(comp);
+    let render_scale = if settings.render_scale.is_finite() {
+        settings.render_scale.clamp(0.05, 16.0)
+    } else {
+        1.0
+    };
+    let scale = field_scale(comp) * render_scale;
     let mut rendered = if let Some(primitive) = &layer.primitive {
         AeLayerImage {
             image: primitives::render_primitive(primitive, scale)?,
             glyphs: Vec::new(),
             warnings: Vec::new(),
+            skipped: Vec::new(),
         }
     } else {
         match layer.layer_type {
@@ -132,6 +169,7 @@ pub fn render_layer(
                         image,
                         glyphs: Vec::new(),
                         warnings: Vec::new(),
+                        skipped: Vec::new(),
                     }
                 } else {
                     solid_image(layer, scale)?
@@ -144,13 +182,14 @@ pub fn render_layer(
     }
     masks::apply_masks_at(&mut rendered.image, layer, scale, settings.time_ms)?;
     extras::apply_layer_styles(&mut rendered.image, layer, scale);
-    effects::apply_adjustments_and_effects(
+    effect_bridge::apply_adjustments_and_effects_with_settings(
         &mut rendered.image,
         layer,
         comp,
-        settings.time_ms,
+        settings,
         scale,
         &mut rendered.warnings,
+        &mut rendered.skipped,
     );
     Ok(rendered)
 }
@@ -203,6 +242,7 @@ fn render_shape_layer(
             image: RgbaImage::from_pixel(1, 1, image::Rgba([0, 0, 0, 0])),
             glyphs: Vec::new(),
             warnings: Vec::new(),
+            skipped: Vec::new(),
         });
     }
     if let Some(mask_extent) = masks::mask_extent(layer, scale) {
@@ -251,5 +291,6 @@ fn render_shape_layer(
         image: rendered,
         glyphs: Vec::new(),
         warnings: Vec::new(),
+        skipped: Vec::new(),
     })
 }

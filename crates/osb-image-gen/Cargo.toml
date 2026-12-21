@@ -10,11 +10,12 @@ authors = ["T0chi"]
 [dependencies]
 osb-core = { version = "0.17.0", path = "../osb-core" }
 osb-api = { version = "0.17.0", path = "../osb-api" }
-image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif", "exr"] }
 font8x8 = "0.3"
 ab_glyph = "0.2"
 ttf-parser = "0.25"
 osb-image = { version = "0.17.0", path = "../osb-image" }
+osb-gpu = { version = "0.17.0", path = "../osb-gpu" }
 serde_json = "1"
 
 [lints]

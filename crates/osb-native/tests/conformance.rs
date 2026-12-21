@@ -607,3 +607,103 @@ fn auto_bakes_animated_effects_to_numbered_cpu_frames() {
     );
     let _ = std::fs::remove_dir_all(&directory);
 }
+
+#[test]
+fn generate_options_propagate_cache_resources_scales_and_skip_reports() {
+    let root = std::env::temp_dir().join(format!("osbtk-ae-native-options-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let cache = root.join("nested/cache");
+    let project = json!({
+        "items": [{
+            "id": 1,
+            "name": "Main",
+            "kind": "composition",
+            "width": 640,
+            "height": 480,
+            "frameRate": 10,
+            "duration": 400,
+            "layers": [{
+                "id": 10,
+                "index": 1,
+                "name": "animated",
+                "layerType": "Shape",
+                "visible": true,
+                "osbLayer": "Foreground",
+                "startTime": 0,
+                "endTime": 400,
+                "effectsEnabled": true,
+                "shapes": [{
+                    "shapeType": "rect",
+                    "shapeSizeX": 40,
+                    "shapeSizeY": 40,
+                    "hasFill": true,
+                    "fillColor": "#ff0000",
+                    "fillOpacity": 100
+                }],
+                "effects": [
+                    {
+                        "effectIndex": 1,
+                        "matchName": "ADBE Invert",
+                        "effectType": "invert",
+                        "enabled": true,
+                        "params": { "blend": [
+                            { "time": 0, "value": 0 },
+                            { "time": 400, "value": 100 }
+                        ] }
+                    },
+                    {
+                        "effectIndex": 2,
+                        "matchName": "ADBE Lens Flare",
+                        "effectType": "lens flare",
+                        "enabled": true
+                    }
+                ]
+            }]
+        }]
+    });
+    let result = call(json!({
+        "op": "ImportPlan.bakeAeProject",
+        "project": project,
+        "options": { "animationFrameRate": 10 },
+        "generate": {
+            "backend": "cpu",
+            "diskCache": true,
+            "cacheDirectories": [cache.to_string_lossy()],
+            "spriteScale": 2.0,
+            "animationScale": 0.5,
+            "maxCpuCores": 1,
+            "maxMemoryMb": 512
+        }
+    }));
+    assert!(result["error"].is_null(), "{result}");
+    assert!(cache.exists(), "cache folder was not created");
+    let report = &result["report"];
+    assert!(
+        report["notes"].as_array().unwrap().iter().any(|note| note
+            .as_str()
+            .is_some_and(|text| text.contains("cpu=true, gpu=false"))),
+        "{report}"
+    );
+    assert!(
+        report["skipped"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|entry| entry
+                .as_str()
+                .is_some_and(|text| text.contains("ADBE Lens Flare"))),
+        "{report}"
+    );
+    assert!(report["cacheWrites"].as_u64().unwrap_or(0) >= 4, "{report}");
+    let sprite = result["storyboard"]["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|layer| layer["sprites"].as_array().unwrap())
+        .find(|sprite| !sprite["animation"].is_null())
+        .expect("animated sprite");
+    assert_eq!(sprite["animation"]["frames"], 4, "{sprite}");
+    assert_eq!(sprite["scale"]["x"], 2.0, "{sprite}");
+    assert_eq!(sprite["scale"]["y"], 2.0, "{sprite}");
+    let _ = std::fs::remove_dir_all(&root);
+}

@@ -400,6 +400,7 @@ pub fn render_text_layer(
                 image: image::RgbaImage::from_pixel(1, 1, image::Rgba([0, 0, 0, 0])),
                 glyphs,
                 warnings: Vec::new(),
+                skipped: Vec::new(),
             });
         }
     }
@@ -408,5 +409,6 @@ pub fn render_text_layer(
         image,
         glyphs: Vec::new(),
         warnings: Vec::new(),
+        skipped: Vec::new(),
     })
 }

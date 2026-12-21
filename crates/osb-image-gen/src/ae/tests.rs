@@ -121,6 +121,7 @@ fn renders_whole_and_per_glyph_text_with_animators() {
             per_glyph_text: true,
             supersample: 1,
             animator_expression_weights: &[],
+            ..AeRenderSettings::default()
         },
     )
     .unwrap();
@@ -314,4 +315,197 @@ fn renders_parametric_3d_primitives_and_animated_masks() {
     .unwrap();
     let opaque = |image: &image::RgbaImage| image.pixels().filter(|pixel| pixel[3] > 128).count();
     assert!(opaque(&start.image) > opaque(&end.image));
+}
+
+#[test]
+fn renders_lumetri_and_reports_gpu_only_effects_in_cpu_mode() {
+    let comp = AeItem {
+        width: 640,
+        height: 480,
+        ..AeItem::default()
+    };
+    let mut layer = AeLayer {
+        layer_type: AeLayerType::Shape,
+        effects_enabled: true,
+        shapes: vec![rect_shape("#ff0000")],
+        ..AeLayer::default()
+    };
+    layer.effects.push(AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Lumetri".to_string(),
+        effect_type: "lumetri".to_string(),
+        params: Some(serde_json::json!({
+            "ADBE Lumetri-0020": 0.0,
+            "ADBE Lumetri-0011": 1.0,
+        })),
+        enabled: true,
+        ..Default::default()
+    });
+    let rendered = render_layer(&layer, &comp, &AeRenderSettings::default()).unwrap();
+    let (width, height) = rendered.image.dimensions();
+    let center = rendered.image.get_pixel(width / 2, height / 2);
+    // Saturation 0 + one stop exposure turns red into a brighter neutral grey.
+    assert!(
+        (center[0] as i32 - center[1] as i32).abs() <= 2
+            && center[0] > 100
+            && center[0] == center[2],
+        "{center:?}"
+    );
+
+    let mut flare = AeLayer {
+        layer_type: AeLayerType::Shape,
+        effects_enabled: true,
+        shapes: vec![rect_shape("#00ff00")],
+        ..AeLayer::default()
+    };
+    flare.effects.push(AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Lens Flare".to_string(),
+        effect_type: "lens flare".to_string(),
+        enabled: true,
+        ..Default::default()
+    });
+    let cpu_settings = AeRenderSettings {
+        gpu_only_skip_reason: Some("GPU-only effect skipped in CPU mode".to_string()),
+        ..AeRenderSettings::default()
+    };
+    let skipped = render_layer(&flare, &comp, &cpu_settings).unwrap();
+    assert!(skipped.warnings.is_empty(), "{:?}", skipped.warnings);
+    assert!(skipped
+        .skipped
+        .iter()
+        .any(|reason| reason.contains("ADBE Lens Flare")));
+    assert!(skipped
+        .image
+        .pixels()
+        .any(|pixel| pixel[3] > 200 && pixel[1] > 180));
+
+    // If a hardware adapter is present, GPU mode renders the same invert effect.
+    if osb_gpu::probe(&osb_gpu::GpuOptions::default()).is_some() {
+        let mut gpu_layer = AeLayer {
+            layer_type: AeLayerType::Shape,
+            effects_enabled: true,
+            shapes: vec![rect_shape("#ff0000")],
+            ..AeLayer::default()
+        };
+        gpu_layer.effects.push(AeEffect {
+            effect_index: 1,
+            match_name: "ADBE Invert".to_string(),
+            effect_type: "invert".to_string(),
+            params: Some(serde_json::json!({ "blend": 100.0 })),
+            enabled: true,
+            ..Default::default()
+        });
+        let gpu_settings = AeRenderSettings {
+            use_gpu: true,
+            ..AeRenderSettings::default()
+        };
+        let gpu = render_layer(&gpu_layer, &comp, &gpu_settings).unwrap();
+        let (w, h) = gpu.image.dimensions();
+        let pixel = gpu.image.get_pixel(w / 2, h / 2);
+        assert!(
+            pixel[0] < 40 && pixel[1] > 200 && pixel[2] > 200,
+            "{pixel:?}"
+        );
+        assert!(gpu.warnings.is_empty(), "{:?}", gpu.warnings);
+    }
+}
+
+#[test]
+fn loads_exr_layers_through_the_image_pipeline() {
+    let directory = std::env::temp_dir().join(format!("osbtk-exr-test-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&directory);
+    std::fs::create_dir_all(&directory).unwrap();
+    let path = directory.join("plate.exr");
+    let mut pixels = Vec::new();
+    for _ in 0..16 {
+        pixels.extend_from_slice(&[1.0f32, 0.25, 0.0, 1.0]);
+    }
+    let buffer = image::Rgba32FImage::from_raw(4, 4, pixels).unwrap();
+    let dynamic = image::DynamicImage::ImageRgba32F(buffer);
+    let mut bytes = std::io::Cursor::new(Vec::new());
+    dynamic
+        .write_to(&mut bytes, image::ImageFormat::OpenExr)
+        .unwrap();
+    std::fs::write(&path, bytes.into_inner()).unwrap();
+    let comp = AeItem {
+        width: 640,
+        height: 480,
+        ..AeItem::default()
+    };
+    let layer = AeLayer {
+        layer_type: AeLayerType::Image,
+        path: Some(path.to_string_lossy().to_string()),
+        ..AeLayer::default()
+    };
+    let rendered = render_layer(&layer, &comp, &AeRenderSettings::default()).unwrap();
+    let (w, h) = rendered.image.dimensions();
+    let center = rendered.image.get_pixel(w / 2, h / 2);
+    assert!(
+        center[0] > 200 && center[1] < 100 && center[3] > 200,
+        "{center:?}"
+    );
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
+fn renders_extended_transition_plate_and_color_effects() {
+    let wipe = AeEffect {
+        match_name: "ADBE Linear Wipe".to_string(),
+        effect_type: "linear wipe".to_string(),
+        params: Some(serde_json::json!({ "transition completion": 50.0 })),
+        enabled: true,
+        ..Default::default()
+    };
+    let mut image = RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]));
+    assert!(extended_effects::apply_extended_cpu(
+        &mut image,
+        &wipe,
+        "adbe linear wipe linear wipe",
+        0.0
+    ));
+    assert_eq!(image.get_pixel(1, 4)[3], 255);
+    assert_eq!(image.get_pixel(7, 4)[3], 0);
+
+    let vignette = AeEffect {
+        match_name: "ADBE Vignette".to_string(),
+        effect_type: "vignette".to_string(),
+        params: Some(serde_json::json!({
+            "amount": 100.0,
+            "midpoint": 20.0,
+            "feather": 80.0
+        })),
+        enabled: true,
+        ..Default::default()
+    };
+    let mut plate = RgbaImage::from_pixel(9, 9, image::Rgba([255, 255, 255, 255]));
+    assert!(plate_effects::apply_plate_cpu(
+        &mut plate,
+        &vignette,
+        "adbe vignette vignette",
+        0.0
+    ));
+    let center = plate.get_pixel(4, 4)[0];
+    let corner = plate.get_pixel(0, 0)[0];
+    assert!(center > corner && corner < 200, "{center} {corner}");
+
+    let balance = AeEffect {
+        match_name: "ADBE Color Balance".to_string(),
+        effect_type: "color balance".to_string(),
+        params: Some(serde_json::json!({
+            "shadow red balance": 50.0,
+            "highlight blue balance": -40.0
+        })),
+        enabled: true,
+        ..Default::default()
+    };
+    let mut neutral = RgbaImage::from_pixel(2, 2, image::Rgba([0, 0, 0, 255]));
+    assert!(plate_effects::apply_plate_cpu(
+        &mut neutral,
+        &balance,
+        "adbe color balance color balance",
+        0.0
+    ));
+    let pixel = neutral.get_pixel(0, 0);
+    assert!(pixel[0] > 50, "{pixel:?}");
 }

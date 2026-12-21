@@ -38,6 +38,15 @@ pub struct AeBakeReport {
     pub animations: Vec<String>,
     /// Number of generated automatic animation frame images.
     pub baked_frames: u32,
+    /// Features skipped by the active backend or options (e.g. GPU-only
+    /// effects in CPU mode).
+    pub skipped: Vec<String>,
+    /// Textures/frames served from the disk or memory cache.
+    pub cache_hits: u32,
+    /// Textures/frames written to the cache.
+    pub cache_writes: u32,
+    /// Resolved backend, adapter and resource notes.
+    pub notes: Vec<String>,
 }
 
 impl AeBakeReport {
@@ -52,6 +61,8 @@ impl AeBakeReport {
         unique(&mut self.time_remaps);
         unique(&mut self.markers);
         unique(&mut self.animations);
+        unique(&mut self.skipped);
+        unique(&mut self.notes);
     }
 }
 
@@ -63,6 +74,9 @@ pub(super) struct BakeContext<'a> {
     pub(super) texture_prefix: String,
     pub(super) seen_audio: HashSet<(String, i64)>,
     pub(super) comp_stack: HashSet<u32>,
+    pub(super) cache: crate::cache::CacheStore,
+    pub(super) processing: crate::processing::ResolvedProcessing,
+    pub(super) gpu_options: osb_gpu::GpuOptions,
 }
 
 pub fn bake_ae_layers_with<'a>(
@@ -72,14 +86,49 @@ pub fn bake_ae_layers_with<'a>(
 ) -> Result<(Vec<BakedLayer>, AeBakeReport), String> {
     let prepared = super::after_effects::filtered_project(project, options);
     let project = prepared.as_ref();
+    let processing = crate::processing::ResolvedProcessing::resolve(&options.processing_settings());
+    let gpu_options = options.processing_settings().gpu_options();
+    let mut directories = options.cache_directories.clone();
+    if directories.is_empty() {
+        if let Some(directory) = &options.texture_directory {
+            directories.push(directory.clone());
+        }
+    }
+    let disk_cache = options.disk_cache || !directories.is_empty();
+    let cache = crate::cache::CacheStore::new(disk_cache, &directories)?;
+    let mut report = AeBakeReport::default();
+    report.notes.extend(processing.notes.clone());
+    report.notes.push(format!(
+        "processing: {} (cpu={}, gpu={})",
+        match processing.requested {
+            crate::processing::ProcessingBackend::Auto => "auto",
+            crate::processing::ProcessingBackend::Cpu => "cpu",
+            crate::processing::ProcessingBackend::Gpu => "gpu",
+        },
+        processing.use_cpu,
+        processing.use_gpu
+    ));
+    if let Some(info) = &processing.gpu_info {
+        report.notes.push(format!("gpu-adapter: {info}"));
+    }
+    if cache.is_disk() {
+        report
+            .notes
+            .push(format!("cache: disk ({})", cache.directories().join(", ")));
+    } else {
+        report.notes.push("cache: memory".to_string());
+    }
     let mut context = BakeContext {
         options,
         rasterizer,
-        report: AeBakeReport::default(),
+        report,
         written: HashSet::new(),
         texture_prefix: texture_story_prefix(options),
         seen_audio: HashSet::new(),
         comp_stack: HashSet::new(),
+        cache,
+        processing,
+        gpu_options,
     };
     let mut out = Vec::new();
     let compositions: Vec<&AeItem> = project.compositions().collect();
@@ -181,6 +230,7 @@ impl BakeContext<'_> {
         per_glyph: bool,
         weights: &[Vec<f64>],
         time_ms: f64,
+        render_scale: f64,
     ) -> Option<super::ae_raster::AeLayerTexture> {
         let supersample = self.options.texture_supersample.max(1);
         let mut sampled = layer.clone();
@@ -206,6 +256,9 @@ impl BakeContext<'_> {
             layer: &sampled,
             comp,
             time_ms,
+            render_scale,
+            processing: self.processing.clone(),
+            gpu_options: self.gpu_options.clone(),
             per_glyph_text: per_glyph,
             supersample,
             animator_expression_weights: weights.to_vec(),
@@ -217,6 +270,11 @@ impl BakeContext<'_> {
                     self.report
                         .unsupported
                         .push(format!("{warning} (on `{}`)", layer.name));
+                }
+                for skipped in &texture.skipped {
+                    self.report
+                        .skipped
+                        .push(format!("{skipped} (on `{}`)", layer.name));
                 }
                 Some(texture)
             }
@@ -233,23 +291,14 @@ impl BakeContext<'_> {
         let file_name = format!("{hash:016x}.png");
         let story_path = format!("{}{}", self.texture_prefix, file_name);
         if self.written.insert(story_path.clone()) {
-            if let Some(directory) = &self.options.texture_directory {
-                let directory = directory.trim_end_matches(['/', '\\']);
-                let disk_path = if directory.is_empty() {
-                    file_name.clone()
-                } else {
-                    format!("{directory}/{file_name}")
-                };
-                if !osb_core::io::exists(&disk_path) {
-                    if let Some(parent) = std::path::Path::new(&disk_path).parent() {
-                        if !parent.as_os_str().is_empty() {
-                            osb_core::io::create_dir_all(parent)
-                                .map_err(|error| error.to_string())?;
-                        }
-                    }
-                    osb_core::io::write(&disk_path, encode_png(image)?)
-                        .map_err(|error| error.to_string())?;
-                }
+            if self.cache.load(&file_name).is_some() {
+                self.report.cache_hits = self.report.cache_hits.saturating_add(1);
+            } else {
+                let bytes = encode_png(image)?;
+                self.cache
+                    .store(&file_name, &bytes)
+                    .map_err(|error| error.to_string())?;
+                self.report.cache_writes = self.report.cache_writes.saturating_add(1);
             }
             self.report.textures.push(story_path.clone());
         }
@@ -358,12 +407,38 @@ impl BakeContext<'_> {
         }
         let can_texture = self.rasterizer.is_some() && self.options.bake_textures;
         if !can_texture && !layer.effects.is_empty() && layer.effects_enabled {
+            let skip_reason = if self.processing.use_gpu {
+                None
+            } else {
+                Some(self.processing.gpu_only_skip_reason())
+            };
             for effect in &layer.effects {
                 if effect.enabled {
-                    self.report.unsupported.push(format!(
-                        "effect: `{}` on `{}`",
-                        effect.match_name, layer.name
-                    ));
+                    let label = format!(
+                        "{} {} {}",
+                        effect.match_name,
+                        effect.effect_type,
+                        effect.display_name.clone().unwrap_or_default()
+                    )
+                    .to_ascii_lowercase();
+                    if osb_gpu::passes::is_gpu_only(&label) {
+                        if let Some(reason) = &skip_reason {
+                            self.report.skipped.push(format!(
+                                "effect: `{}` on `{}` skipped ({reason})",
+                                effect.match_name, layer.name
+                            ));
+                        } else {
+                            self.report.unsupported.push(format!(
+                                "effect: `{}` on `{}` requires rasterized GPU output",
+                                effect.match_name, layer.name
+                            ));
+                        }
+                    } else {
+                        self.report.unsupported.push(format!(
+                            "effect: `{}` on `{}`",
+                            effect.match_name, layer.name
+                        ));
+                    }
                 }
             }
             for adjustment in super::ae_frames::adjustment_layers(comp, layer) {
@@ -372,10 +447,27 @@ impl BakeContext<'_> {
                 }
                 for effect in &adjustment.effects {
                     if effect.enabled {
-                        self.report.unsupported.push(format!(
-                            "adjustment-effect: `{}` on `{}` via `{}`",
-                            effect.match_name, layer.name, adjustment.name
-                        ));
+                        let label = format!(
+                            "{} {} {}",
+                            effect.match_name,
+                            effect.effect_type,
+                            effect.display_name.clone().unwrap_or_default()
+                        )
+                        .to_ascii_lowercase();
+                        if osb_gpu::passes::is_gpu_only(&label) && skip_reason.is_some() {
+                            self.report.skipped.push(format!(
+                                "effect: `{}` on `{}` via `{}` skipped ({})",
+                                effect.match_name,
+                                layer.name,
+                                adjustment.name,
+                                skip_reason.as_deref().unwrap_or_default()
+                            ));
+                        } else {
+                            self.report.unsupported.push(format!(
+                                "adjustment-effect: `{}` on `{}` via `{}`",
+                                effect.match_name, layer.name, adjustment.name
+                            ));
+                        }
                     }
                 }
             }

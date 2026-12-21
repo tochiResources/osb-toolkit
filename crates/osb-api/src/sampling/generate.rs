@@ -107,6 +107,60 @@ pub struct GenerateOptions {
     /// Easing intensities applied to the generated commands.
     #[serde(default)]
     pub easing_intensities: Vec<EasingIntensity>,
+    /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
+    #[serde(default)]
+    pub backend: osb_runtime::processing::ProcessingBackend,
+    /// Maximum CPU worker threads.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_cpu_cores: Option<u32>,
+    /// Explicit logical CPU core indices to use.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cpu_cores: Vec<u32>,
+    /// Maximum GPU VRAM budget in MiB.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_gpu_vram_mb: Option<u32>,
+    /// Explicit GPU adapter index.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gpu_index: Option<u32>,
+    /// Preferred GPU adapter name substring.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gpu_adapter: Option<String>,
+    /// Maximum GPU frames allowed in flight.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_gpu_frames: Option<u32>,
+    /// Maximum CPU memory budget in MiB.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_memory_mb: Option<u32>,
+    /// Store generated artifacts in a disk cache instead of only memory.
+    #[serde(default)]
+    pub disk_cache: bool,
+    /// Cache folder paths (created when missing; writes go to the first).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cache_directories: Vec<String>,
+    /// Render resolution multiplier for generated sprite textures.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sprite_scale: Option<f64>,
+    /// Render resolution multiplier for generated animation frames.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub animation_scale: Option<f64>,
+}
+
+impl GenerateOptions {
+    /// Shared processing/resource/cache settings.
+    pub fn processing_settings(&self) -> osb_runtime::processing::ProcessingSettings {
+        osb_runtime::processing::ProcessingSettings {
+            backend: self.backend,
+            max_cpu_cores: self.max_cpu_cores,
+            cpu_cores: self.cpu_cores.clone(),
+            max_gpu_vram_mb: self.max_gpu_vram_mb,
+            gpu_index: self.gpu_index,
+            gpu_adapter: self.gpu_adapter.clone(),
+            max_gpu_frames: self.max_gpu_frames,
+            max_memory_mb: self.max_memory_mb,
+            disk_cache: self.disk_cache,
+            cache_directories: self.cache_directories.clone(),
+        }
+    }
 }
 
 impl Default for GenerateOptions {
@@ -121,6 +175,18 @@ impl Default for GenerateOptions {
             include: None,
             exclude: None,
             easing_intensities: Vec::new(),
+            backend: osb_runtime::processing::ProcessingBackend::Auto,
+            max_cpu_cores: None,
+            cpu_cores: Vec::new(),
+            max_gpu_vram_mb: None,
+            gpu_index: None,
+            gpu_adapter: None,
+            max_gpu_frames: None,
+            max_memory_mb: None,
+            disk_cache: false,
+            cache_directories: Vec::new(),
+            sprite_scale: None,
+            animation_scale: None,
         }
     }
 }
@@ -180,6 +246,42 @@ pub struct GenerateOptionsCreateRequest {
     /// Easing intensities, from `Generator.createEasingIntensity`.
     #[serde(default)]
     pub easing_intensities: Vec<EasingIntensity>,
+    /// Processing backend preference (`auto`/`cpu`/`gpu`).
+    #[serde(default)]
+    pub backend: osb_runtime::processing::ProcessingBackend,
+    /// Maximum CPU worker threads.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_cpu_cores: Option<u32>,
+    /// Explicit logical CPU core indices.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cpu_cores: Vec<u32>,
+    /// Maximum GPU VRAM budget in MiB.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_gpu_vram_mb: Option<u32>,
+    /// Explicit GPU adapter index.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gpu_index: Option<u32>,
+    /// Preferred GPU adapter name substring.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gpu_adapter: Option<String>,
+    /// Maximum GPU frames allowed in flight.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_gpu_frames: Option<u32>,
+    /// Maximum CPU memory budget in MiB.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_memory_mb: Option<u32>,
+    /// Store generated artifacts in a disk cache.
+    #[serde(default)]
+    pub disk_cache: bool,
+    /// Cache folder paths.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cache_directories: Vec<String>,
+    /// Render resolution multiplier for generated sprites.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sprite_scale: Option<f64>,
+    /// Render resolution multiplier for generated animation frames.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub animation_scale: Option<f64>,
 }
 
 impl Default for GenerateOptionsCreateRequest {
@@ -194,6 +296,18 @@ impl Default for GenerateOptionsCreateRequest {
             include: None,
             exclude: None,
             easing_intensities: Vec::new(),
+            backend: osb_runtime::processing::ProcessingBackend::Auto,
+            max_cpu_cores: None,
+            cpu_cores: Vec::new(),
+            max_gpu_vram_mb: None,
+            gpu_index: None,
+            gpu_adapter: None,
+            max_gpu_frames: None,
+            max_memory_mb: None,
+            disk_cache: false,
+            cache_directories: Vec::new(),
+            sprite_scale: None,
+            animation_scale: None,
         }
     }
 }
@@ -210,6 +324,18 @@ impl From<GenerateOptionsCreateRequest> for GenerateOptions {
             include: request.include,
             exclude: request.exclude,
             easing_intensities: request.easing_intensities,
+            backend: request.backend,
+            max_cpu_cores: request.max_cpu_cores,
+            cpu_cores: request.cpu_cores,
+            max_gpu_vram_mb: request.max_gpu_vram_mb,
+            gpu_index: request.gpu_index,
+            gpu_adapter: request.gpu_adapter,
+            max_gpu_frames: request.max_gpu_frames,
+            max_memory_mb: request.max_memory_mb,
+            disk_cache: request.disk_cache,
+            cache_directories: request.cache_directories,
+            sprite_scale: request.sprite_scale,
+            animation_scale: request.animation_scale,
         }
     }
 }

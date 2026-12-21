@@ -73,6 +73,7 @@ pub use image_gen::{
     LineCap, LineJoin, LinearGradient, PatternFill, RenderShapesRequest, RgbaColor, Shape,
     ShapeKind, ShapePatternKind, StrokeTaper,
 };
+pub use import_plan::ProcessingBackend;
 pub use io::{
     IoBlob, IoBuffer, IoCreateTempDirRequest, IoEntry, IoListEntriesRequest, IoListEntriesResult,
     IoListResult, IoReadResult, IoReadStreamChunkRequest, IoSetModifiedRequest, IoStat,
