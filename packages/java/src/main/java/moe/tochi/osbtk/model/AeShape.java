@@ -107,10 +107,50 @@ public class AeShape {
   @javax.annotation.Nullable
   private String gradientType;
 
+  public static final String SERIALIZED_NAME_GROUP_ANCHOR_X = "groupAnchorX";
+  @SerializedName(SERIALIZED_NAME_GROUP_ANCHOR_X)
+  @javax.annotation.Nullable
+  private Double groupAnchorX;
+
+  public static final String SERIALIZED_NAME_GROUP_ANCHOR_Y = "groupAnchorY";
+  @SerializedName(SERIALIZED_NAME_GROUP_ANCHOR_Y)
+  @javax.annotation.Nullable
+  private Double groupAnchorY;
+
+  public static final String SERIALIZED_NAME_GROUP_OPACITY = "groupOpacity";
+  @SerializedName(SERIALIZED_NAME_GROUP_OPACITY)
+  @javax.annotation.Nullable
+  private Double groupOpacity;
+
   public static final String SERIALIZED_NAME_GROUP_PATH = "groupPath";
   @SerializedName(SERIALIZED_NAME_GROUP_PATH)
   @javax.annotation.Nullable
   private String groupPath;
+
+  public static final String SERIALIZED_NAME_GROUP_POSITION_X = "groupPositionX";
+  @SerializedName(SERIALIZED_NAME_GROUP_POSITION_X)
+  @javax.annotation.Nullable
+  private Double groupPositionX;
+
+  public static final String SERIALIZED_NAME_GROUP_POSITION_Y = "groupPositionY";
+  @SerializedName(SERIALIZED_NAME_GROUP_POSITION_Y)
+  @javax.annotation.Nullable
+  private Double groupPositionY;
+
+  public static final String SERIALIZED_NAME_GROUP_ROTATION = "groupRotation";
+  @SerializedName(SERIALIZED_NAME_GROUP_ROTATION)
+  @javax.annotation.Nullable
+  private Double groupRotation;
+
+  public static final String SERIALIZED_NAME_GROUP_SCALE_X = "groupScaleX";
+  @SerializedName(SERIALIZED_NAME_GROUP_SCALE_X)
+  @javax.annotation.Nullable
+  private Double groupScaleX;
+
+  public static final String SERIALIZED_NAME_GROUP_SCALE_Y = "groupScaleY";
+  @SerializedName(SERIALIZED_NAME_GROUP_SCALE_Y)
+  @javax.annotation.Nullable
+  private Double groupScaleY;
 
   public static final String SERIALIZED_NAME_HAS_DASH = "hasDash";
   @SerializedName(SERIALIZED_NAME_HAS_DASH)
@@ -534,6 +574,63 @@ public class AeShape {
   }
 
 
+  public AeShape groupAnchorX(@javax.annotation.Nullable Double groupAnchorX) {
+    this.groupAnchorX = groupAnchorX;
+    return this;
+  }
+
+  /**
+   * Shape group transform anchor x.
+   * @return groupAnchorX
+   */
+  @javax.annotation.Nullable
+  public Double getGroupAnchorX() {
+    return groupAnchorX;
+  }
+
+  public void setGroupAnchorX(@javax.annotation.Nullable Double groupAnchorX) {
+    this.groupAnchorX = groupAnchorX;
+  }
+
+
+  public AeShape groupAnchorY(@javax.annotation.Nullable Double groupAnchorY) {
+    this.groupAnchorY = groupAnchorY;
+    return this;
+  }
+
+  /**
+   * Shape group transform anchor y.
+   * @return groupAnchorY
+   */
+  @javax.annotation.Nullable
+  public Double getGroupAnchorY() {
+    return groupAnchorY;
+  }
+
+  public void setGroupAnchorY(@javax.annotation.Nullable Double groupAnchorY) {
+    this.groupAnchorY = groupAnchorY;
+  }
+
+
+  public AeShape groupOpacity(@javax.annotation.Nullable Double groupOpacity) {
+    this.groupOpacity = groupOpacity;
+    return this;
+  }
+
+  /**
+   * Shape group opacity in percent.
+   * @return groupOpacity
+   */
+  @javax.annotation.Nullable
+  public Double getGroupOpacity() {
+    return groupOpacity;
+  }
+
+  public void setGroupOpacity(@javax.annotation.Nullable Double groupOpacity) {
+    this.groupOpacity = groupOpacity;
+  }
+
+
   public AeShape groupPath(@javax.annotation.Nullable String groupPath) {
     this.groupPath = groupPath;
     return this;
@@ -550,6 +647,101 @@ public class AeShape {
 
   public void setGroupPath(@javax.annotation.Nullable String groupPath) {
     this.groupPath = groupPath;
+  }
+
+
+  public AeShape groupPositionX(@javax.annotation.Nullable Double groupPositionX) {
+    this.groupPositionX = groupPositionX;
+    return this;
+  }
+
+  /**
+   * Shape group transform position x.
+   * @return groupPositionX
+   */
+  @javax.annotation.Nullable
+  public Double getGroupPositionX() {
+    return groupPositionX;
+  }
+
+  public void setGroupPositionX(@javax.annotation.Nullable Double groupPositionX) {
+    this.groupPositionX = groupPositionX;
+  }
+
+
+  public AeShape groupPositionY(@javax.annotation.Nullable Double groupPositionY) {
+    this.groupPositionY = groupPositionY;
+    return this;
+  }
+
+  /**
+   * Shape group transform position y.
+   * @return groupPositionY
+   */
+  @javax.annotation.Nullable
+  public Double getGroupPositionY() {
+    return groupPositionY;
+  }
+
+  public void setGroupPositionY(@javax.annotation.Nullable Double groupPositionY) {
+    this.groupPositionY = groupPositionY;
+  }
+
+
+  public AeShape groupRotation(@javax.annotation.Nullable Double groupRotation) {
+    this.groupRotation = groupRotation;
+    return this;
+  }
+
+  /**
+   * Shape group transform rotation in degrees.
+   * @return groupRotation
+   */
+  @javax.annotation.Nullable
+  public Double getGroupRotation() {
+    return groupRotation;
+  }
+
+  public void setGroupRotation(@javax.annotation.Nullable Double groupRotation) {
+    this.groupRotation = groupRotation;
+  }
+
+
+  public AeShape groupScaleX(@javax.annotation.Nullable Double groupScaleX) {
+    this.groupScaleX = groupScaleX;
+    return this;
+  }
+
+  /**
+   * Shape group transform scale x (percent).
+   * @return groupScaleX
+   */
+  @javax.annotation.Nullable
+  public Double getGroupScaleX() {
+    return groupScaleX;
+  }
+
+  public void setGroupScaleX(@javax.annotation.Nullable Double groupScaleX) {
+    this.groupScaleX = groupScaleX;
+  }
+
+
+  public AeShape groupScaleY(@javax.annotation.Nullable Double groupScaleY) {
+    this.groupScaleY = groupScaleY;
+    return this;
+  }
+
+  /**
+   * Shape group transform scale y (percent).
+   * @return groupScaleY
+   */
+  @javax.annotation.Nullable
+  public Double getGroupScaleY() {
+    return groupScaleY;
+  }
+
+  public void setGroupScaleY(@javax.annotation.Nullable Double groupScaleY) {
+    this.groupScaleY = groupScaleY;
   }
 
 
@@ -1372,7 +1564,15 @@ public class AeShape {
         Objects.equals(this.gradientStartX, aeShape.gradientStartX) &&
         Objects.equals(this.gradientStartY, aeShape.gradientStartY) &&
         Objects.equals(this.gradientType, aeShape.gradientType) &&
+        Objects.equals(this.groupAnchorX, aeShape.groupAnchorX) &&
+        Objects.equals(this.groupAnchorY, aeShape.groupAnchorY) &&
+        Objects.equals(this.groupOpacity, aeShape.groupOpacity) &&
         Objects.equals(this.groupPath, aeShape.groupPath) &&
+        Objects.equals(this.groupPositionX, aeShape.groupPositionX) &&
+        Objects.equals(this.groupPositionY, aeShape.groupPositionY) &&
+        Objects.equals(this.groupRotation, aeShape.groupRotation) &&
+        Objects.equals(this.groupScaleX, aeShape.groupScaleX) &&
+        Objects.equals(this.groupScaleY, aeShape.groupScaleY) &&
         Objects.equals(this.hasDash, aeShape.hasDash) &&
         Objects.equals(this.hasFill, aeShape.hasFill) &&
         Objects.equals(this.hasStroke, aeShape.hasStroke) &&
@@ -1423,7 +1623,7 @@ public class AeShape {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dashGap, dashOffset, dashSpacing, fillColor, fillComposite, fillOpacity, gradientEndX, gradientEndY, gradientStartX, gradientStartY, gradientType, groupPath, hasDash, hasFill, hasStroke, innerRadius, innerRoundness, lineCap, lineJoin, lineMiterLimit, mergeMode, offsetAmount, operators, outerRadius, outerRoundness, polyPoints, posOffsetX, posOffsetY, puckerAmount, rectRoundness, repeaterCopies, repeaterOffsetX, repeaterOffsetY, repeaterRotation, repeaterScale, rotation, roundRadius, shapeSizeX, shapeSizeY, shapeType, skew, skewAxis, strokeColor, strokeOpacity, strokeWidth, trimEnd, trimOffset, trimStart, twistAngle, verticesJson, wiggleAmount, wiggleFrequency, zigzagRidges, zigzagSize);
+    return Objects.hash(dashGap, dashOffset, dashSpacing, fillColor, fillComposite, fillOpacity, gradientEndX, gradientEndY, gradientStartX, gradientStartY, gradientType, groupAnchorX, groupAnchorY, groupOpacity, groupPath, groupPositionX, groupPositionY, groupRotation, groupScaleX, groupScaleY, hasDash, hasFill, hasStroke, innerRadius, innerRoundness, lineCap, lineJoin, lineMiterLimit, mergeMode, offsetAmount, operators, outerRadius, outerRoundness, polyPoints, posOffsetX, posOffsetY, puckerAmount, rectRoundness, repeaterCopies, repeaterOffsetX, repeaterOffsetY, repeaterRotation, repeaterScale, rotation, roundRadius, shapeSizeX, shapeSizeY, shapeType, skew, skewAxis, strokeColor, strokeOpacity, strokeWidth, trimEnd, trimOffset, trimStart, twistAngle, verticesJson, wiggleAmount, wiggleFrequency, zigzagRidges, zigzagSize);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1448,7 +1648,15 @@ public class AeShape {
     sb.append("    gradientStartX: ").append(toIndentedString(gradientStartX)).append("\n");
     sb.append("    gradientStartY: ").append(toIndentedString(gradientStartY)).append("\n");
     sb.append("    gradientType: ").append(toIndentedString(gradientType)).append("\n");
+    sb.append("    groupAnchorX: ").append(toIndentedString(groupAnchorX)).append("\n");
+    sb.append("    groupAnchorY: ").append(toIndentedString(groupAnchorY)).append("\n");
+    sb.append("    groupOpacity: ").append(toIndentedString(groupOpacity)).append("\n");
     sb.append("    groupPath: ").append(toIndentedString(groupPath)).append("\n");
+    sb.append("    groupPositionX: ").append(toIndentedString(groupPositionX)).append("\n");
+    sb.append("    groupPositionY: ").append(toIndentedString(groupPositionY)).append("\n");
+    sb.append("    groupRotation: ").append(toIndentedString(groupRotation)).append("\n");
+    sb.append("    groupScaleX: ").append(toIndentedString(groupScaleX)).append("\n");
+    sb.append("    groupScaleY: ").append(toIndentedString(groupScaleY)).append("\n");
     sb.append("    hasDash: ").append(toIndentedString(hasDash)).append("\n");
     sb.append("    hasFill: ").append(toIndentedString(hasFill)).append("\n");
     sb.append("    hasStroke: ").append(toIndentedString(hasStroke)).append("\n");
@@ -1509,7 +1717,7 @@ public class AeShape {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("dashGap", "dashOffset", "dashSpacing", "fillColor", "fillComposite", "fillOpacity", "gradientEndX", "gradientEndY", "gradientStartX", "gradientStartY", "gradientType", "groupPath", "hasDash", "hasFill", "hasStroke", "innerRadius", "innerRoundness", "lineCap", "lineJoin", "lineMiterLimit", "mergeMode", "offsetAmount", "operators", "outerRadius", "outerRoundness", "polyPoints", "posOffsetX", "posOffsetY", "puckerAmount", "rectRoundness", "repeaterCopies", "repeaterOffsetX", "repeaterOffsetY", "repeaterRotation", "repeaterScale", "rotation", "roundRadius", "shapeSizeX", "shapeSizeY", "shapeType", "skew", "skewAxis", "strokeColor", "strokeOpacity", "strokeWidth", "trimEnd", "trimOffset", "trimStart", "twistAngle", "verticesJson", "wiggleAmount", "wiggleFrequency", "zigzagRidges", "zigzagSize"));
+    openapiFields = new HashSet<String>(Arrays.asList("dashGap", "dashOffset", "dashSpacing", "fillColor", "fillComposite", "fillOpacity", "gradientEndX", "gradientEndY", "gradientStartX", "gradientStartY", "gradientType", "groupAnchorX", "groupAnchorY", "groupOpacity", "groupPath", "groupPositionX", "groupPositionY", "groupRotation", "groupScaleX", "groupScaleY", "hasDash", "hasFill", "hasStroke", "innerRadius", "innerRoundness", "lineCap", "lineJoin", "lineMiterLimit", "mergeMode", "offsetAmount", "operators", "outerRadius", "outerRoundness", "polyPoints", "posOffsetX", "posOffsetY", "puckerAmount", "rectRoundness", "repeaterCopies", "repeaterOffsetX", "repeaterOffsetY", "repeaterRotation", "repeaterScale", "rotation", "roundRadius", "shapeSizeX", "shapeSizeY", "shapeType", "skew", "skewAxis", "strokeColor", "strokeOpacity", "strokeWidth", "trimEnd", "trimOffset", "trimStart", "twistAngle", "verticesJson", "wiggleAmount", "wiggleFrequency", "zigzagRidges", "zigzagSize"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

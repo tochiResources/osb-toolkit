@@ -107,6 +107,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AdapterIdRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AdapterList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AdapterRegisterRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeBakeReport.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeBakeResult.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeBrewComposition.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeBrewScriptOptions.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeCamera.CustomTypeAdapterFactory());
@@ -131,6 +133,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeKeyframeRow.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeLayer.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeLayerRow.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeLayerStyle.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeLevels.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeLight.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeLightRow.CustomTypeAdapterFactory());
@@ -157,9 +160,11 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeSolidRow.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeStoryboardOptions.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeText.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeTextAnimator.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeTextBox.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeTextParagraphRun.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeTextRow.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeTextSelector.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeTextStyleRun.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeTrackMatte.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.AeWriteDocumentRequest.CustomTypeAdapterFactory());
@@ -415,6 +420,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.GetOriginVectorRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Glyph.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.GlyphAtlas.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.GradientFill.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.GradientStop.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.GroupAddIndexRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.GroupBoundsRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.GroupChangePositionRequest.CustomTypeAdapterFactory());
@@ -941,12 +948,14 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.StorybrewScriptOptions.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.StringResult.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.StrokeRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.StrokeTaper.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.SubSpriteOutput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.SubdivisionRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.SubdivisionResult.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextFont.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextGlyph.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextImage.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextKernRun.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextLayoutRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextLayoutResult.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextLine.CustomTypeAdapterFactory());
@@ -957,6 +966,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextStyle.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextStyleCreateRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextStyleRun.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextUnitImage.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextUnitsRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.TextUnitsResult.CustomTypeAdapterFactory());

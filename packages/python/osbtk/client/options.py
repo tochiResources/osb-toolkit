@@ -131,8 +131,11 @@ from osbtk.models.interop.storybrew_script_options import StorybrewScriptOptions
 from osbtk.models.text.text_align import TextAlign
 from osbtk.models.text.text_direction import TextDirection
 from osbtk.models.text.text_font import TextFont
+from osbtk.models.text.text_justify import TextJustify
+from osbtk.models.text.text_kern_run import TextKernRun
 from osbtk.models.text.text_options import TextOptions
 from osbtk.models.text.text_style import TextStyle
+from osbtk.models.text.text_style_run import TextStyleRun
 from osbtk.models.text.text_unit import TextUnit
 from osbtk.models.timeline.timeline_context import TimelineContext
 from osbtk.models.timeline.timeline_tree import TimelineTree
@@ -5676,10 +5679,18 @@ class TextStyleCreateOptions:
     font: Optional[TextFont] = None
     # How lines align inside the block.
     align: Optional[TextAlign] = None
+    # Paragraph box height; glyphs outside are clipped when rendered.
+    boxHeight: Optional[float] = None
+    # Paragraph box width used for wrapping and alignment.
+    boxWidth: Optional[float] = None
     # The reading direction.
     direction: Optional[TextDirection] = None
     # Image effects (glow, shadow, outline, gradient, pattern, ...) applied to each rendered image.
     effects: Optional[ImageOptions] = None
+    # Paragraph justification; overrides `align` when set.
+    justify: Optional[TextJustify] = None
+    # Per-character manual kerning runs.
+    kerning: Optional[List[TextKernRun]] = None
     # Extra space between characters in pixels (tracking).
     letterSpacing: Optional[float] = None
     # The line height as a multiple of the font's natural line height.
@@ -5688,6 +5699,8 @@ class TextStyleCreateOptions:
     maxWidth: Optional[float] = None
     # Transparent pixels around each rendered image, leaving room for effects.
     padding: Optional[int] = None
+    # Per-character style runs.
+    runs: Optional[List[TextStyleRun]] = None
     # Extra space added to whitespace characters in pixels.
     wordSpacing: Optional[float] = None
 

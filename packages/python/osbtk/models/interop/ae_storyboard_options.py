@@ -32,15 +32,21 @@ class AeStoryboardOptions(BaseModel):
     """ # noqa: E501
     asset_prefix: Optional[StrictStr] = Field(default='', description="Prepended to each asset path (e.g. `sb/`).", alias="assetPrefix")
     asset_strip_prefix: Optional[StrictStr] = Field(default='', description="Removed from the start of each asset path when present (e.g. `assets/`).", alias="assetStripPrefix")
+    bake_textures: Optional[StrictBool] = Field(default=True, description="Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).", alias="bakeTextures")
     clip_to_layer: Optional[StrictBool] = Field(default=False, description="Clip each sprite's commands to its layer's in/out points.", alias="clipToLayer")
     composition: Optional[StrictStr] = Field(default=None, description="Bake only the composition with this name (every composition when unset).")
     default_layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer for layers without an assigned one (`Background`).", alias="defaultLayer")
+    expand_precompositions: Optional[StrictBool] = Field(default=True, description="Expand precomposition layers into their child layers (default true).", alias="expandPrecompositions")
     expression_enabled: Optional[StrictBool] = Field(default=True, description="Evaluate enabled property expressions into sampled channels (default true).", alias="expressionEnabled")
     expression_errors: Optional[AeExpressionErrorMode] = Field(default=None, description="Expression error policy (`fallback` by default).", alias="expressionErrors")
     expression_max_steps: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum expression samples per channel (default 10000).", alias="expressionMaxSteps")
     expression_sample_step_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Expression sampling step in milliseconds (default 1000 / 60).", alias="expressionSampleStepMs")
     include_invisible: Optional[StrictBool] = Field(default=False, description="Include layers that are not visible.", alias="includeInvisible")
-    __properties: ClassVar[List[str]] = ["assetPrefix", "assetStripPrefix", "clipToLayer", "composition", "defaultLayer", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible"]
+    per_glyph_text: Optional[StrictBool] = Field(default=False, description="Bake text layers as per-glyph sprites with M/S/R/F/C commands.", alias="perGlyphText")
+    texture_directory: Optional[StrictStr] = Field(default=None, description="Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.", alias="textureDirectory")
+    texture_prefix: Optional[StrictStr] = Field(default=None, description="Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).", alias="texturePrefix")
+    texture_supersample: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=1, description="Supersampling factor used for generated shape/solid textures.", alias="textureSupersample")
+    __properties: ClassVar[List[str]] = ["assetPrefix", "assetStripPrefix", "bakeTextures", "clipToLayer", "composition", "defaultLayer", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible", "perGlyphText", "textureDirectory", "texturePrefix", "textureSupersample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -106,6 +112,16 @@ class AeStoryboardOptions(BaseModel):
         if self.expression_sample_step_ms is None and "expression_sample_step_ms" in self.model_fields_set:
             _dict['expressionSampleStepMs'] = None
 
+        # set to None if texture_directory (nullable) is None
+        # and model_fields_set contains the field
+        if self.texture_directory is None and "texture_directory" in self.model_fields_set:
+            _dict['textureDirectory'] = None
+
+        # set to None if texture_prefix (nullable) is None
+        # and model_fields_set contains the field
+        if self.texture_prefix is None and "texture_prefix" in self.model_fields_set:
+            _dict['texturePrefix'] = None
+
         return _dict
 
     @classmethod
@@ -120,14 +136,20 @@ class AeStoryboardOptions(BaseModel):
         _obj = cls.model_validate({
             "assetPrefix": obj.get("assetPrefix") if obj.get("assetPrefix") is not None else '',
             "assetStripPrefix": obj.get("assetStripPrefix") if obj.get("assetStripPrefix") is not None else '',
+            "bakeTextures": obj.get("bakeTextures") if obj.get("bakeTextures") is not None else True,
             "clipToLayer": obj.get("clipToLayer") if obj.get("clipToLayer") is not None else False,
             "composition": obj.get("composition"),
             "defaultLayer": obj.get("defaultLayer"),
+            "expandPrecompositions": obj.get("expandPrecompositions") if obj.get("expandPrecompositions") is not None else True,
             "expressionEnabled": obj.get("expressionEnabled") if obj.get("expressionEnabled") is not None else True,
             "expressionErrors": obj.get("expressionErrors"),
             "expressionMaxSteps": obj.get("expressionMaxSteps"),
             "expressionSampleStepMs": obj.get("expressionSampleStepMs"),
-            "includeInvisible": obj.get("includeInvisible") if obj.get("includeInvisible") is not None else False
+            "includeInvisible": obj.get("includeInvisible") if obj.get("includeInvisible") is not None else False,
+            "perGlyphText": obj.get("perGlyphText") if obj.get("perGlyphText") is not None else False,
+            "textureDirectory": obj.get("textureDirectory"),
+            "texturePrefix": obj.get("texturePrefix"),
+            "textureSupersample": obj.get("textureSupersample") if obj.get("textureSupersample") is not None else 1
         })
         return _obj
 

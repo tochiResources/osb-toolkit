@@ -21,6 +21,40 @@ public abstract class ImportPlan
         new ImportPlanAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>
+    /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+    /// </summary>
+    /// <param name="project">The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).</param>
+    /// <returns>The storyboard and bake report</returns>
+    public static Model.AeBakeResult BakeAeProject(Model.AeProject project) =>
+        BakeAeProject(new ImportPlanFromAeProjectOptions { Project = project });
+
+    /// <summary>
+    /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+    /// </summary>
+    /// <param name="project">The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).</param>
+    /// <param name="options">The baking options.</param>
+    /// <returns>The storyboard and bake report</returns>
+    public static Model.AeBakeResult BakeAeProject(Model.AeProject project, Model.AeStoryboardOptions options) =>
+        BakeAeProject(new ImportPlanFromAeProjectOptions { Project = project, Options = options });
+
+    /// <summary>
+    /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+    /// </summary>
+    /// <param name="project">The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).</param>
+    /// <param name="options">The baking options.</param>
+    /// <param name="generate">Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.</param>
+    /// <returns>The storyboard and bake report</returns>
+    public static Model.AeBakeResult BakeAeProject(Model.AeProject project, Model.AeStoryboardOptions options, Model.GenerateOptions generate) =>
+        BakeAeProject(new ImportPlanFromAeProjectOptions { Project = project, Options = options, Generate = generate });
+
+    /// <summary>
+    /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+    /// </summary>
+    /// <param name="options">`ImportPlan.fromAeProject`.</param>
+    /// <returns>The storyboard and bake report</returns>
+    public static Model.AeBakeResult BakeAeProject(ImportPlanFromAeProjectOptions options) => Api.BakeAeProject(new Model.ImportPlanFromAeProjectRequest(generate: options.Generate, options: options.Options, project: options.Project));
+
+    /// <summary>
     /// The storyboard base name for a mapset folder and optional beatmap metadata: `&lt;mapsetId&gt; &lt;artist&gt; - &lt;title&gt;`.
     /// </summary>
     /// <param name="mapset">The mapset folder name (e.g. `37292 Chata - Remind`).</param>

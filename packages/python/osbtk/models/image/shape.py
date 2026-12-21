@@ -21,12 +21,15 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.curve.boolean_operation import BooleanOperation
 from osbtk.models.curve.curve_kind import CurveKind
+from osbtk.models.image.fill_rule import FillRule
+from osbtk.models.image.gradient_fill import GradientFill
 from osbtk.models.image.line_cap import LineCap
 from osbtk.models.image.line_join import LineJoin
 from osbtk.models.color.linear_gradient import LinearGradient
 from osbtk.models.image.pattern_fill import PatternFill
 from osbtk.models.color.rgba_color import RgbaColor
 from osbtk.models.image.shape_kind import ShapeKind
+from osbtk.models.curve.stroke_taper import StrokeTaper
 from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
@@ -46,17 +49,21 @@ class Shape(BaseModel):
     corner_radius: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The corner radius for a rounded rectangle.", alias="cornerRadius")
     curve_kind: Optional[CurveKind] = Field(default=None, description="How a `Path`'s points are joined (default `catmullRom`).", alias="curveKind")
     dash: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="A dash pattern as `[dash, gap]` lengths.")
+    dash_offset: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Dash pattern offset in pixels (default `0`).", alias="dashOffset")
     fill: Optional[RgbaColor] = Field(default=None, description="The fill colour.")
     fill_gradient: Optional[LinearGradient] = Field(default=None, description="A linear-gradient fill; overrides `fill`.", alias="fillGradient")
+    fill_multi_gradient: Optional[GradientFill] = Field(default=None, description="A multi-stop linear/radial gradient fill; highest fill priority.", alias="fillMultiGradient")
     fill_pattern: Optional[PatternFill] = Field(default=None, description="A pattern fill; overrides `fill`.", alias="fillPattern")
+    fill_rule: Optional[FillRule] = Field(default=None, description="How multiple contours are filled (default `nonZero`).", alias="fillRule")
     join: Optional[LineJoin] = Field(default=None, description="The stroke corner join (default `miter`).")
     kind: ShapeKind = Field(description="The shape kind.")
     points: Optional[List[Vector2]] = Field(default=None, description="Explicit points (line endpoints, polygon/path vertices).")
     size: Vector2 = Field(description="The size (width and height; a circle's diameter is `size.x`).")
     stroke: Optional[RgbaColor] = Field(default=None, description="The stroke colour.")
+    stroke_taper: Optional[StrokeTaper] = Field(default=None, description="A variable stroke taper/wave profile.", alias="strokeTaper")
     stroke_width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The stroke width in pixels (default `1`).", alias="strokeWidth")
     text: Optional[StrictStr] = Field(default=None, description="The text payload for a `Text` shape.")
-    __properties: ClassVar[List[str]] = ["booleanOperation", "cap", "center", "clip", "cornerRadius", "curveKind", "dash", "fill", "fillGradient", "fillPattern", "join", "kind", "points", "size", "stroke", "strokeWidth", "text"]
+    __properties: ClassVar[List[str]] = ["booleanOperation", "cap", "center", "clip", "cornerRadius", "curveKind", "dash", "dashOffset", "fill", "fillGradient", "fillMultiGradient", "fillPattern", "fillRule", "join", "kind", "points", "size", "stroke", "strokeTaper", "strokeWidth", "text"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -128,6 +135,9 @@ class Shape(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of fill_gradient
         if self.fill_gradient:
             _dict['fillGradient'] = self.fill_gradient.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of fill_multi_gradient
+        if self.fill_multi_gradient:
+            _dict['fillMultiGradient'] = self.fill_multi_gradient.to_dict()
         # override the default output from pydantic by calling `to_dict()` of fill_pattern
         if self.fill_pattern:
             _dict['fillPattern'] = self.fill_pattern.to_dict()
@@ -143,6 +153,9 @@ class Shape(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of stroke
         if self.stroke:
             _dict['stroke'] = self.stroke.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of stroke_taper
+        if self.stroke_taper:
+            _dict['strokeTaper'] = self.stroke_taper.to_dict()
         # set to None if boolean_operation (nullable) is None
         # and model_fields_set contains the field
         if self.boolean_operation is None and "boolean_operation" in self.model_fields_set:
@@ -173,6 +186,11 @@ class Shape(BaseModel):
         if self.dash is None and "dash" in self.model_fields_set:
             _dict['dash'] = None
 
+        # set to None if dash_offset (nullable) is None
+        # and model_fields_set contains the field
+        if self.dash_offset is None and "dash_offset" in self.model_fields_set:
+            _dict['dashOffset'] = None
+
         # set to None if fill (nullable) is None
         # and model_fields_set contains the field
         if self.fill is None and "fill" in self.model_fields_set:
@@ -183,10 +201,20 @@ class Shape(BaseModel):
         if self.fill_gradient is None and "fill_gradient" in self.model_fields_set:
             _dict['fillGradient'] = None
 
+        # set to None if fill_multi_gradient (nullable) is None
+        # and model_fields_set contains the field
+        if self.fill_multi_gradient is None and "fill_multi_gradient" in self.model_fields_set:
+            _dict['fillMultiGradient'] = None
+
         # set to None if fill_pattern (nullable) is None
         # and model_fields_set contains the field
         if self.fill_pattern is None and "fill_pattern" in self.model_fields_set:
             _dict['fillPattern'] = None
+
+        # set to None if fill_rule (nullable) is None
+        # and model_fields_set contains the field
+        if self.fill_rule is None and "fill_rule" in self.model_fields_set:
+            _dict['fillRule'] = None
 
         # set to None if join (nullable) is None
         # and model_fields_set contains the field
@@ -202,6 +230,11 @@ class Shape(BaseModel):
         # and model_fields_set contains the field
         if self.stroke is None and "stroke" in self.model_fields_set:
             _dict['stroke'] = None
+
+        # set to None if stroke_taper (nullable) is None
+        # and model_fields_set contains the field
+        if self.stroke_taper is None and "stroke_taper" in self.model_fields_set:
+            _dict['strokeTaper'] = None
 
         # set to None if stroke_width (nullable) is None
         # and model_fields_set contains the field
@@ -232,14 +265,18 @@ class Shape(BaseModel):
             "cornerRadius": obj.get("cornerRadius"),
             "curveKind": obj.get("curveKind"),
             "dash": obj.get("dash"),
+            "dashOffset": obj.get("dashOffset"),
             "fill": RgbaColor.from_dict(obj["fill"]) if obj.get("fill") is not None else None,
             "fillGradient": LinearGradient.from_dict(obj["fillGradient"]) if obj.get("fillGradient") is not None else None,
+            "fillMultiGradient": GradientFill.from_dict(obj["fillMultiGradient"]) if obj.get("fillMultiGradient") is not None else None,
             "fillPattern": PatternFill.from_dict(obj["fillPattern"]) if obj.get("fillPattern") is not None else None,
+            "fillRule": obj.get("fillRule"),
             "join": obj.get("join"),
             "kind": obj.get("kind"),
             "points": [Vector2.from_dict(_item) for _item in obj["points"]] if obj.get("points") is not None else None,
             "size": Vector2.from_dict(obj["size"]) if obj.get("size") is not None else None,
             "stroke": RgbaColor.from_dict(obj["stroke"]) if obj.get("stroke") is not None else None,
+            "strokeTaper": StrokeTaper.from_dict(obj["strokeTaper"]) if obj.get("strokeTaper") is not None else None,
             "strokeWidth": obj.get("strokeWidth"),
             "text": obj.get("text")
         })

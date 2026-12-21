@@ -8,6 +8,13 @@ import { invoke } from '../wasm.js';
  */
 export class ImportPlan {
     /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     */
+    static bakeAeProject(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ImportPlan.bakeAeProject' });
+    }
+
+    /**
      * The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
      */
     static baseName(request: StatelessRequest = {}): Json {

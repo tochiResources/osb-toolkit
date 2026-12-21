@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { AeTextAnimator } from './AeTextAnimator';
+import {
+    AeTextAnimatorFromJSON,
+    AeTextAnimatorFromJSONTyped,
+    AeTextAnimatorToJSON,
+    AeTextAnimatorToJSONTyped,
+} from './AeTextAnimator';
 import type { AeTextBox } from './AeTextBox';
 import {
     AeTextBoxFromJSON,
@@ -52,6 +59,10 @@ export interface AeText {
      * The allCaps field of AeText.
      */
     allCaps?: boolean;
+    /**
+     * Text animators (per-character properties and selectors).
+     */
+    animators?: Array<AeTextAnimator>;
     /**
      * Whether fill is applied.
      */
@@ -210,6 +221,7 @@ export function AeTextFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ae
     return {
         
         'allCaps': json['allCaps'] == null ? undefined : json['allCaps'],
+        'animators': json['animators'] == null ? undefined : ((json['animators'] as Array<any>).map(AeTextAnimatorFromJSON)),
         'applyFill': json['applyFill'] == null ? undefined : json['applyFill'],
         'applyStroke': json['applyStroke'] == null ? undefined : json['applyStroke'],
         'baselineLocs': json['baselineLocs'] === undefined ? undefined : json['baselineLocs'] === null ? null : json['baselineLocs'],
@@ -264,6 +276,7 @@ export function AeTextToJSONTyped(value?: AeText | null, ignoreDiscriminator: bo
     return {
         
         'allCaps': value['allCaps'],
+        'animators': value['animators'] == null ? undefined : ((value['animators'] as Array<any>).map(AeTextAnimatorToJSON)),
         'applyFill': value['applyFill'],
         'applyStroke': value['applyStroke'],
         'baselineLocs': value['baselineLocs'],

@@ -635,25 +635,29 @@ A deterministic RNG seed value.
 
 A shape to draw.
 
-| Name                                                                                                          | Type                                                                   | Required | Description                                                   |
-| ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ------------------------------------------------------------- |
-| `booleanOperation` (TypeScript, Java, Python) · `BooleanOperation` (C#, Go) · `boolean_operation` (Rust, C++) | [BooleanOperation](/reference/sdk/models/b#BooleanOperation) \| `null` |          | The operation used to combine `points` with `clip`.           |
-| `cap` (TypeScript, Java, Python, Rust, C++) · `Cap` (C#, Go)                                                  | [LineCap](/reference/sdk/models/l#LineCap) \| `null`                   |          | The stroke end cap (default `butt`).                          |
-| `center` (TypeScript, Java, Python, Rust, C++) · `Center` (C#, Go)                                            | [Vector2](/reference/sdk/models/v#Vector2)                             | yes      | The centre (rect/rounded-rect/ellipse/circle/text).           |
-| `clip` (TypeScript, Java, Python, Rust, C++) · `Clip` (C#, Go)                                                | [Vector2](/reference/sdk/models/v#Vector2)[] \| `null`                 |          | A polygon to combine with `points` before drawing.            |
-| `cornerRadius` (TypeScript, Java, Python) · `CornerRadius` (C#, Go) · `corner_radius` (Rust, C++)             | `number` \| `null`                                                     |          | The corner radius for a rounded rectangle.                    |
-| `curveKind` (TypeScript, Java, Python) · `CurveKind` (C#, Go) · `curve_kind` (Rust, C++)                      | [CurveKind](/reference/sdk/models/c#CurveKind) \| `null`               |          | How a `Path`'s points are joined (default `catmullRom`).      |
-| `dash` (TypeScript, Java, Python, Rust, C++) · `Dash` (C#, Go)                                                | `number`[] \| `null`                                                   |          | A dash pattern as `[dash, gap]` lengths.                      |
-| `fill` (TypeScript, Java, Python, Rust, C++) · `Fill` (C#, Go)                                                | [RgbaColor](/reference/sdk/models/r#RgbaColor) \| `null`               |          | The fill colour.                                              |
-| `fillGradient` (TypeScript, Java, Python) · `FillGradient` (C#, Go) · `fill_gradient` (Rust, C++)             | [LinearGradient](/reference/sdk/models/l#LinearGradient) \| `null`     |          | A linear-gradient fill; overrides `fill`.                     |
-| `fillPattern` (TypeScript, Java, Python) · `FillPattern` (C#, Go) · `fill_pattern` (Rust, C++)                | [PatternFill](/reference/sdk/models/p#PatternFill) \| `null`           |          | A pattern fill; overrides `fill`.                             |
-| `join` (TypeScript, Java, Python, Rust, C++) · `Join` (C#, Go)                                                | [LineJoin](/reference/sdk/models/l#LineJoin) \| `null`                 |          | The stroke corner join (default `miter`).                     |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                                                | [ShapeKind](/reference/sdk/models/s#ShapeKind)                         | yes      | The shape kind.                                               |
-| `points` (TypeScript, Java, Python, Rust, C++) · `Points` (C#, Go)                                            | [Vector2](/reference/sdk/models/v#Vector2)[] \| `null`                 |          | Explicit points (line endpoints, polygon/path vertices).      |
-| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                                | [Vector2](/reference/sdk/models/v#Vector2)                             | yes      | The size (width and height; a circle's diameter is `size.x`). |
-| `stroke` (TypeScript, Java, Python, Rust, C++) · `Stroke` (C#, Go)                                            | [RgbaColor](/reference/sdk/models/r#RgbaColor) \| `null`               |          | The stroke colour.                                            |
-| `strokeWidth` (TypeScript, Java, Python) · `StrokeWidth` (C#, Go) · `stroke_width` (Rust, C++)                | `number` \| `null`                                                     |          | The stroke width in pixels (default `1`).                     |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)                                                | `string` \| `null`                                                     |          | The text payload for a `Text` shape.                          |
+| Name                                                                                                              | Type                                                                   | Required | Description                                                      |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ---------------------------------------------------------------- |
+| `booleanOperation` (TypeScript, Java, Python) · `BooleanOperation` (C#, Go) · `boolean_operation` (Rust, C++)     | [BooleanOperation](/reference/sdk/models/b#BooleanOperation) \| `null` |          | The operation used to combine `points` with `clip`.              |
+| `cap` (TypeScript, Java, Python, Rust, C++) · `Cap` (C#, Go)                                                      | [LineCap](/reference/sdk/models/l#LineCap) \| `null`                   |          | The stroke end cap (default `butt`).                             |
+| `center` (TypeScript, Java, Python, Rust, C++) · `Center` (C#, Go)                                                | [Vector2](/reference/sdk/models/v#Vector2)                             | yes      | The centre (rect/rounded-rect/ellipse/circle/text).              |
+| `clip` (TypeScript, Java, Python, Rust, C++) · `Clip` (C#, Go)                                                    | [Vector2](/reference/sdk/models/v#Vector2)[] \| `null`                 |          | A polygon to combine with `points` before drawing.               |
+| `cornerRadius` (TypeScript, Java, Python) · `CornerRadius` (C#, Go) · `corner_radius` (Rust, C++)                 | `number` \| `null`                                                     |          | The corner radius for a rounded rectangle.                       |
+| `curveKind` (TypeScript, Java, Python) · `CurveKind` (C#, Go) · `curve_kind` (Rust, C++)                          | [CurveKind](/reference/sdk/models/c#CurveKind) \| `null`               |          | How a `Path`'s points are joined (default `catmullRom`).         |
+| `dash` (TypeScript, Java, Python, Rust, C++) · `Dash` (C#, Go)                                                    | `number`[] \| `null`                                                   |          | A dash pattern as `[dash, gap]` lengths.                         |
+| `dashOffset` (TypeScript, Java, Python) · `DashOffset` (C#, Go) · `dash_offset` (Rust, C++)                       | `number` \| `null`                                                     |          | Dash pattern offset in pixels (default `0`).                     |
+| `fill` (TypeScript, Java, Python, Rust, C++) · `Fill` (C#, Go)                                                    | [RgbaColor](/reference/sdk/models/r#RgbaColor) \| `null`               |          | The fill colour.                                                 |
+| `fillGradient` (TypeScript, Java, Python) · `FillGradient` (C#, Go) · `fill_gradient` (Rust, C++)                 | [LinearGradient](/reference/sdk/models/l#LinearGradient) \| `null`     |          | A linear-gradient fill; overrides `fill`.                        |
+| `fillMultiGradient` (TypeScript, Java, Python) · `FillMultiGradient` (C#, Go) · `fill_multi_gradient` (Rust, C++) | [GradientFill](/reference/sdk/models/g#GradientFill) \| `null`         |          | A multi-stop linear/radial gradient fill; highest fill priority. |
+| `fillPattern` (TypeScript, Java, Python) · `FillPattern` (C#, Go) · `fill_pattern` (Rust, C++)                    | [PatternFill](/reference/sdk/models/p#PatternFill) \| `null`           |          | A pattern fill; overrides `fill`.                                |
+| `fillRule` (TypeScript, Java, Python) · `FillRule` (C#, Go) · `fill_rule` (Rust, C++)                             | [FillRule](/reference/sdk/models/f#FillRule) \| `null`                 |          | How multiple contours are filled (default `nonZero`).            |
+| `join` (TypeScript, Java, Python, Rust, C++) · `Join` (C#, Go)                                                    | [LineJoin](/reference/sdk/models/l#LineJoin) \| `null`                 |          | The stroke corner join (default `miter`).                        |
+| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                                                    | [ShapeKind](/reference/sdk/models/s#ShapeKind)                         | yes      | The shape kind.                                                  |
+| `points` (TypeScript, Java, Python, Rust, C++) · `Points` (C#, Go)                                                | [Vector2](/reference/sdk/models/v#Vector2)[] \| `null`                 |          | Explicit points (line endpoints, polygon/path vertices).         |
+| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                                    | [Vector2](/reference/sdk/models/v#Vector2)                             | yes      | The size (width and height; a circle's diameter is `size.x`).    |
+| `stroke` (TypeScript, Java, Python, Rust, C++) · `Stroke` (C#, Go)                                                | [RgbaColor](/reference/sdk/models/r#RgbaColor) \| `null`               |          | The stroke colour.                                               |
+| `strokeTaper` (TypeScript, Java, Python) · `StrokeTaper` (C#, Go) · `stroke_taper` (Rust, C++)                    | [StrokeTaper](/reference/sdk/models/s#StrokeTaper) \| `null`           |          | A variable stroke taper/wave profile.                            |
+| `strokeWidth` (TypeScript, Java, Python) · `StrokeWidth` (C#, Go) · `stroke_width` (Rust, C++)                    | `number` \| `null`                                                     |          | The stroke width in pixels (default `1`).                        |
+| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)                                                    | `string` \| `null`                                                     |          | The text payload for a `Text` shape.                             |
 
 ## ShapeKind {#ShapeKind}
 
@@ -1367,6 +1371,18 @@ A polyline stroking request.
 | `closed` (TypeScript, Java, Python, Rust, C++) · `Closed` (C#, Go) | `boolean` \| `null`                          |          | Whether the centreline is closed (default `false`). |
 | `points` (TypeScript, Java, Python, Rust, C++) · `Points` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2)[] | yes      | The centreline points.                              |
 | `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                     | yes      | The total stroke width.                             |
+
+## StrokeTaper {#StrokeTaper}
+
+A variable stroke width profile: linear taper from `start` to `end` times a
+sine wave of `wave` amplitude at `wave_frequency` cycles over the path.
+
+| Name                                                                                                 | Type     | Required | Description                                                  |
+| ---------------------------------------------------------------------------------------------------- | -------- | -------- | ------------------------------------------------------------ |
+| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                                         | `number` | yes      | Width multiplier at the end of the stroke (1 = unchanged).   |
+| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                                     | `number` | yes      | Width multiplier at the start of the stroke (1 = unchanged). |
+| `wave` (TypeScript, Java, Python, Rust, C++) · `Wave` (C#, Go)                                       | `number` |          | Wave amplitude as a fraction of the width (0 = no wave).     |
+| `waveFrequency` (TypeScript, Java, Python) · `WaveFrequency` (C#, Go) · `wave_frequency` (Rust, C++) | `number` |          | Wave frequency in cycles over the whole stroke.              |
 
 ## SubdivisionRequest {#SubdivisionRequest}
 

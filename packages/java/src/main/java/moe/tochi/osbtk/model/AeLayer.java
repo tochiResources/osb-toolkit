@@ -27,6 +27,7 @@ import moe.tochi.osbtk.model.AeCamera;
 import moe.tochi.osbtk.model.AeChannel;
 import moe.tochi.osbtk.model.AeEffect;
 import moe.tochi.osbtk.model.AeExpression;
+import moe.tochi.osbtk.model.AeLayerStyle;
 import moe.tochi.osbtk.model.AeLayerType;
 import moe.tochi.osbtk.model.AeLight;
 import moe.tochi.osbtk.model.AeMarker;
@@ -187,6 +188,11 @@ public class AeLayer {
   @SerializedName(SERIALIZED_NAME_LAYER_GROUP)
   @javax.annotation.Nullable
   private String layerGroup;
+
+  public static final String SERIALIZED_NAME_LAYER_STYLES = "layerStyles";
+  @SerializedName(SERIALIZED_NAME_LAYER_STYLES)
+  @javax.annotation.Nullable
+  private List<AeLayerStyle> layerStyles = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_LAYER_TYPE = "layerType";
   @SerializedName(SERIALIZED_NAME_LAYER_TYPE)
@@ -823,6 +829,33 @@ public class AeLayer {
   }
 
 
+  public AeLayer layerStyles(@javax.annotation.Nullable List<AeLayerStyle> layerStyles) {
+    this.layerStyles = layerStyles;
+    return this;
+  }
+
+  public AeLayer addLayerStylesItem(AeLayerStyle layerStylesItem) {
+    if (this.layerStyles == null) {
+      this.layerStyles = new ArrayList<>();
+    }
+    this.layerStyles.add(layerStylesItem);
+    return this;
+  }
+
+  /**
+   * Layer styles (drop shadow, stroke, glows, bevel, overlays).
+   * @return layerStyles
+   */
+  @javax.annotation.Nullable
+  public List<AeLayerStyle> getLayerStyles() {
+    return layerStyles;
+  }
+
+  public void setLayerStyles(@javax.annotation.Nullable List<AeLayerStyle> layerStyles) {
+    this.layerStyles = layerStyles;
+  }
+
+
   public AeLayer layerType(@javax.annotation.Nonnull AeLayerType layerType) {
     this.layerType = layerType;
     return this;
@@ -1377,6 +1410,7 @@ public class AeLayer {
         Objects.equals(this.index, aeLayer.index) &&
         Objects.equals(this.label, aeLayer.label) &&
         Objects.equals(this.layerGroup, aeLayer.layerGroup) &&
+        Objects.equals(this.layerStyles, aeLayer.layerStyles) &&
         Objects.equals(this.layerType, aeLayer.layerType) &&
         Objects.equals(this.light, aeLayer.light) &&
         Objects.equals(this.locked, aeLayer.locked) &&
@@ -1411,7 +1445,7 @@ public class AeLayer {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, adjustment, aeLayerId, audioEnabled, audioLevelLeft, audioLevelRight, autoGen, blendingMode, camera, channels, collapseTransformations, comment, effects, effectsEnabled, endTime, expressions, frameBlending, frameRate, guide, id, ignore, index, label, layerGroup, layerType, light, locked, markers, masks, matte, motionBlur, name, origin, osbLayer, parentId, path, quality, sampling, shapes, shy, solid, solo, sourceAeItemId, sourceId, startTime, stretch, text, threeD, timeRemap, visible);
+    return Objects.hash(additive, adjustment, aeLayerId, audioEnabled, audioLevelLeft, audioLevelRight, autoGen, blendingMode, camera, channels, collapseTransformations, comment, effects, effectsEnabled, endTime, expressions, frameBlending, frameRate, guide, id, ignore, index, label, layerGroup, layerStyles, layerType, light, locked, markers, masks, matte, motionBlur, name, origin, osbLayer, parentId, path, quality, sampling, shapes, shy, solid, solo, sourceAeItemId, sourceId, startTime, stretch, text, threeD, timeRemap, visible);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1449,6 +1483,7 @@ public class AeLayer {
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    label: ").append(toIndentedString(label)).append("\n");
     sb.append("    layerGroup: ").append(toIndentedString(layerGroup)).append("\n");
+    sb.append("    layerStyles: ").append(toIndentedString(layerStyles)).append("\n");
     sb.append("    layerType: ").append(toIndentedString(layerType)).append("\n");
     sb.append("    light: ").append(toIndentedString(light)).append("\n");
     sb.append("    locked: ").append(toIndentedString(locked)).append("\n");
@@ -1493,7 +1528,7 @@ public class AeLayer {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "adjustment", "aeLayerId", "audioEnabled", "audioLevelLeft", "audioLevelRight", "autoGen", "blendingMode", "camera", "channels", "collapseTransformations", "comment", "effects", "effectsEnabled", "endTime", "expressions", "frameBlending", "frameRate", "guide", "id", "ignore", "index", "label", "layerGroup", "layerType", "light", "locked", "markers", "masks", "matte", "motionBlur", "name", "origin", "osbLayer", "parentId", "path", "quality", "sampling", "shapes", "shy", "solid", "solo", "sourceAeItemId", "sourceId", "startTime", "stretch", "text", "threeD", "timeRemap", "visible"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "adjustment", "aeLayerId", "audioEnabled", "audioLevelLeft", "audioLevelRight", "autoGen", "blendingMode", "camera", "channels", "collapseTransformations", "comment", "effects", "effectsEnabled", "endTime", "expressions", "frameBlending", "frameRate", "guide", "id", "ignore", "index", "label", "layerGroup", "layerStyles", "layerType", "light", "locked", "markers", "masks", "matte", "motionBlur", "name", "origin", "osbLayer", "parentId", "path", "quality", "sampling", "shapes", "shy", "solid", "solo", "sourceAeItemId", "sourceId", "startTime", "stretch", "text", "threeD", "timeRemap", "visible"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("endTime", "id", "index", "layerType", "name", "startTime"));
@@ -1584,6 +1619,20 @@ public class AeLayer {
       }
       if ((jsonObj.get("layerGroup") != null && !jsonObj.get("layerGroup").isJsonNull()) && !jsonObj.get("layerGroup").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `layerGroup` to be a primitive type in the JSON string but got `%s`", jsonObj.get("layerGroup").toString()));
+      }
+      if (jsonObj.get("layerStyles") != null && !jsonObj.get("layerStyles").isJsonNull()) {
+        JsonArray jsonArraylayerStyles = jsonObj.getAsJsonArray("layerStyles");
+        if (jsonArraylayerStyles != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("layerStyles").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `layerStyles` to be an array in the JSON string but got `%s`", jsonObj.get("layerStyles").toString()));
+          }
+
+          // validate the optional field `layerStyles` (array)
+          for (int i = 0; i < jsonArraylayerStyles.size(); i++) {
+            AeLayerStyle.validateJsonElement(jsonArraylayerStyles.get(i));
+          };
+        }
       }
       // validate the required field `layerType`
       AeLayerType.validateJsonElement(jsonObj.get("layerType"));

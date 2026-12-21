@@ -167,6 +167,36 @@ inline std::string json(const ImageOptions& value) {
     return body;
 }
 
+inline std::string json(const GradientStop& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("offset", sdk::detail::number(value.offset));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const GradientFill& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("from", detail::vec(value.from));
+    add("kind", sdk::detail::quote(value.kind));
+    add("stops", json(value.stops));
+    add("to", detail::vec(value.to));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const PatternFill& value) {
     std::string body = "{";
     bool first = true;
@@ -198,14 +228,18 @@ inline std::string json(const Shape& value) {
     if (value.corner_radius) add("cornerRadius", sdk::detail::number(*value.corner_radius));
     if (value.curve_kind) add("curveKind", sdk::detail::quote(sdk::to_string(*value.curve_kind)));
     if (value.dash) add("dash", json(*value.dash));
+    if (value.dash_offset) add("dashOffset", sdk::detail::number(*value.dash_offset));
     if (value.fill) add("fill", json(*value.fill));
     if (value.fill_gradient) add("fillGradient", json(*value.fill_gradient));
+    if (value.fill_multi_gradient) add("fillMultiGradient", json(*value.fill_multi_gradient));
     if (value.fill_pattern) add("fillPattern", json(*value.fill_pattern));
+    if (value.fill_rule) add("fillRule", sdk::detail::quote(*value.fill_rule));
     if (value.join) add("join", sdk::detail::quote(*value.join));
     add("kind", sdk::detail::quote(value.kind));
     if (value.points) add("points", json(*value.points));
     add("size", detail::vec(value.size));
     if (value.stroke) add("stroke", json(*value.stroke));
+    if (value.stroke_taper) add("strokeTaper", json(*value.stroke_taper));
     if (value.stroke_width) add("strokeWidth", sdk::detail::number(*value.stroke_width));
     if (value.text) add("text", sdk::detail::quote(*value.text));
     body += "}";

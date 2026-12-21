@@ -7319,6 +7319,10 @@ func NewTextRequestOptions(text string) TextRequestOptions {
 type TextStyleCreateOptions struct {
 	// How lines align inside the block.
 	Align *osb.TextAlign
+	// Paragraph box height; glyphs outside are clipped when rendered.
+	BoxHeight *float64
+	// Paragraph box width used for wrapping and alignment.
+	BoxWidth *float64
 	// The fill color.
 	Color *osb.Color4
 	// The reading direction.
@@ -7327,6 +7331,10 @@ type TextStyleCreateOptions struct {
 	Effects *osb.ImageOptions
 	// The font.
 	Font *osb.TextFont
+	// Paragraph justification; overrides `align` when set.
+	Justify *osb.TextJustify
+	// Per-character manual kerning runs.
+	Kerning []osb.TextKernRun
 	// Extra space between characters in pixels (tracking).
 	LetterSpacing *float64
 	// The line height as a multiple of the font's natural line height.
@@ -7335,6 +7343,8 @@ type TextStyleCreateOptions struct {
 	MaxWidth *float64
 	// Transparent pixels around each rendered image, leaving room for effects.
 	Padding *int32
+	// Per-character style runs.
+	Runs []osb.TextStyleRun
 	// The font size in pixels (the em height).
 	Size *float64
 	// Extra space added to whitespace characters in pixels.

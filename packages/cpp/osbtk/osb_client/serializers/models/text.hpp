@@ -22,6 +22,40 @@ inline std::string json(const TextFont& value) {
     return body;
 }
 
+inline std::string json(const TextKernRun& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("amount", sdk::detail::number(value.amount));
+    add("length", std::to_string(value.length));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TextStyleRun& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.baseline_shift) add("baselineShift", sdk::detail::number(*value.baseline_shift));
+    if (value.caps) add("caps", sdk::detail::quote(*value.caps));
+    if (value.color) add("color", json(*value.color));
+    if (value.faux_bold) add("fauxBold", (*value.faux_bold ? "true" : "false"));
+    if (value.faux_italic) add("fauxItalic", (*value.faux_italic ? "true" : "false"));
+    add("length", std::to_string(value.length));
+    if (value.size) add("size", sdk::detail::number(*value.size));
+    if (value.tracking) add("tracking", sdk::detail::number(*value.tracking));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const TextStyle& value) {
     std::string body = "{";
     bool first = true;
@@ -31,14 +65,19 @@ inline std::string json(const TextStyle& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.align) add("align", sdk::detail::quote(*value.align));
+    if (value.box_height) add("boxHeight", sdk::detail::number(*value.box_height));
+    if (value.box_width) add("boxWidth", sdk::detail::number(*value.box_width));
     if (value.color) add("color", json(*value.color));
     if (value.direction) add("direction", sdk::detail::quote(*value.direction));
     if (value.effects) add("effects", json(*value.effects));
     if (value.font) add("font", json(*value.font));
+    if (value.justify) add("justify", sdk::detail::quote(*value.justify));
+    if (value.kerning) add("kerning", json(*value.kerning));
     if (value.letter_spacing) add("letterSpacing", sdk::detail::number(*value.letter_spacing));
     if (value.line_height) add("lineHeight", sdk::detail::number(*value.line_height));
     if (value.max_width) add("maxWidth", sdk::detail::number(*value.max_width));
     if (value.padding) add("padding", std::to_string(*value.padding));
+    if (value.runs) add("runs", json(*value.runs));
     if (value.size) add("size", sdk::detail::number(*value.size));
     if (value.word_spacing) add("wordSpacing", sdk::detail::number(*value.word_spacing));
     body += "}";

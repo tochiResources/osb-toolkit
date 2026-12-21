@@ -266,6 +266,7 @@ from osbtk.models.api.image.image_resize_request import ImageResizeRequest
 from osbtk.models.api.image.render_shapes_request import RenderShapesRequest
 from osbtk.models.api.interop.adapter_id_request import AdapterIdRequest
 from osbtk.models.api.interop.adapter_register_request import AdapterRegisterRequest
+from osbtk.models.api.interop.ae_bake_result import AeBakeResult
 from osbtk.models.api.interop.ae_document_parse_request import AeDocumentParseRequest
 from osbtk.models.api.interop.ae_parse_aep_request import AeParseAepRequest
 from osbtk.models.api.interop.ae_parse_aepx_request import AeParseAepxRequest
@@ -698,6 +699,7 @@ from osbtk.models.core.vector4 import Vector4
 from osbtk.models.curve.boolean_operation import BooleanOperation
 from osbtk.models.curve.curve_kind import CurveKind
 from osbtk.models.curve.curve_spec import CurveSpec
+from osbtk.models.curve.stroke_taper import StrokeTaper
 from osbtk.models.diagnostics.diagnostic import Diagnostic
 from osbtk.models.diagnostics.diagnostic_code import DiagnosticCode
 from osbtk.models.diagnostics.diagnostic_report import DiagnosticReport
@@ -714,6 +716,10 @@ from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.models.image.atlas_frame import AtlasFrame
 from osbtk.models.image.bitmap_info import BitmapInfo
+from osbtk.models.image.fill_rule import FillRule
+from osbtk.models.image.gradient_fill import GradientFill
+from osbtk.models.image.gradient_kind import GradientKind
+from osbtk.models.image.gradient_stop import GradientStop
 from osbtk.models.image.image_bevel import ImageBevel
 from osbtk.models.image.image_color import ImageColor
 from osbtk.models.image.image_crop import ImageCrop
@@ -735,6 +741,7 @@ from osbtk.models.interop.adapter_capability import AdapterCapability
 from osbtk.models.interop.adapter_descriptor import AdapterDescriptor
 from osbtk.models.interop.adapter_direction import AdapterDirection
 from osbtk.models.interop.adapter_list import AdapterList
+from osbtk.models.interop.ae_bake_report import AeBakeReport
 from osbtk.models.interop.ae_brew_composition import AeBrewComposition
 from osbtk.models.interop.ae_brew_script_options import AeBrewScriptOptions
 from osbtk.models.interop.ae_camera import AeCamera
@@ -761,6 +768,7 @@ from osbtk.models.interop.ae_keyframe import AeKeyframe
 from osbtk.models.interop.ae_keyframe_row import AeKeyframeRow
 from osbtk.models.interop.ae_layer import AeLayer
 from osbtk.models.interop.ae_layer_row import AeLayerRow
+from osbtk.models.interop.ae_layer_style import AeLayerStyle
 from osbtk.models.interop.ae_layer_type import AeLayerType
 from osbtk.models.interop.ae_levels import AeLevels
 from osbtk.models.interop.ae_light import AeLight
@@ -786,9 +794,11 @@ from osbtk.models.interop.ae_solid_row import AeSolidRow
 from osbtk.models.interop.ae_static_format import AeStaticFormat
 from osbtk.models.interop.ae_storyboard_options import AeStoryboardOptions
 from osbtk.models.interop.ae_text import AeText
+from osbtk.models.interop.ae_text_animator import AeTextAnimator
 from osbtk.models.interop.ae_text_box import AeTextBox
 from osbtk.models.interop.ae_text_paragraph_run import AeTextParagraphRun
 from osbtk.models.interop.ae_text_row import AeTextRow
+from osbtk.models.interop.ae_text_selector import AeTextSelector
 from osbtk.models.interop.ae_text_style_run import AeTextStyleRun
 from osbtk.models.interop.ae_track_matte import AeTrackMatte
 from osbtk.models.interop.bake_format import BakeFormat
@@ -1006,14 +1016,18 @@ from osbtk.models.text.glyph import Glyph
 from osbtk.models.text.glyph_atlas import GlyphAtlas
 from osbtk.models.text.placed_glyph_output import PlacedGlyphOutput
 from osbtk.models.text.text_align import TextAlign
+from osbtk.models.text.text_caps import TextCaps
 from osbtk.models.text.text_direction import TextDirection
 from osbtk.models.text.text_font import TextFont
 from osbtk.models.text.text_glyph import TextGlyph
 from osbtk.models.text.text_image import TextImage
+from osbtk.models.text.text_justify import TextJustify
+from osbtk.models.text.text_kern_run import TextKernRun
 from osbtk.models.text.text_line import TextLine
 from osbtk.models.text.text_metrics import TextMetrics
 from osbtk.models.text.text_options import TextOptions
 from osbtk.models.text.text_style import TextStyle
+from osbtk.models.text.text_style_run import TextStyleRun
 from osbtk.models.text.text_unit import TextUnit
 from osbtk.models.text.text_unit_image import TextUnitImage
 from osbtk.models.timeline.mapset import Mapset

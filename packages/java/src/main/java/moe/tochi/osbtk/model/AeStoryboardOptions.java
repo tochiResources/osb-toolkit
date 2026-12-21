@@ -64,6 +64,11 @@ public class AeStoryboardOptions {
   @javax.annotation.Nullable
   private String assetStripPrefix = "";
 
+  public static final String SERIALIZED_NAME_BAKE_TEXTURES = "bakeTextures";
+  @SerializedName(SERIALIZED_NAME_BAKE_TEXTURES)
+  @javax.annotation.Nullable
+  private Boolean bakeTextures = true;
+
   public static final String SERIALIZED_NAME_CLIP_TO_LAYER = "clipToLayer";
   @SerializedName(SERIALIZED_NAME_CLIP_TO_LAYER)
   @javax.annotation.Nullable
@@ -78,6 +83,11 @@ public class AeStoryboardOptions {
   @SerializedName(SERIALIZED_NAME_DEFAULT_LAYER)
   @javax.annotation.Nullable
   private OsbLayer defaultLayer;
+
+  public static final String SERIALIZED_NAME_EXPAND_PRECOMPOSITIONS = "expandPrecompositions";
+  @SerializedName(SERIALIZED_NAME_EXPAND_PRECOMPOSITIONS)
+  @javax.annotation.Nullable
+  private Boolean expandPrecompositions = true;
 
   public static final String SERIALIZED_NAME_EXPRESSION_ENABLED = "expressionEnabled";
   @SerializedName(SERIALIZED_NAME_EXPRESSION_ENABLED)
@@ -103,6 +113,26 @@ public class AeStoryboardOptions {
   @SerializedName(SERIALIZED_NAME_INCLUDE_INVISIBLE)
   @javax.annotation.Nullable
   private Boolean includeInvisible = false;
+
+  public static final String SERIALIZED_NAME_PER_GLYPH_TEXT = "perGlyphText";
+  @SerializedName(SERIALIZED_NAME_PER_GLYPH_TEXT)
+  @javax.annotation.Nullable
+  private Boolean perGlyphText = false;
+
+  public static final String SERIALIZED_NAME_TEXTURE_DIRECTORY = "textureDirectory";
+  @SerializedName(SERIALIZED_NAME_TEXTURE_DIRECTORY)
+  @javax.annotation.Nullable
+  private String textureDirectory;
+
+  public static final String SERIALIZED_NAME_TEXTURE_PREFIX = "texturePrefix";
+  @SerializedName(SERIALIZED_NAME_TEXTURE_PREFIX)
+  @javax.annotation.Nullable
+  private String texturePrefix;
+
+  public static final String SERIALIZED_NAME_TEXTURE_SUPERSAMPLE = "textureSupersample";
+  @SerializedName(SERIALIZED_NAME_TEXTURE_SUPERSAMPLE)
+  @javax.annotation.Nullable
+  private Integer textureSupersample = 1;
 
   public AeStoryboardOptions() {
   }
@@ -142,6 +172,25 @@ public class AeStoryboardOptions {
 
   public void setAssetStripPrefix(@javax.annotation.Nullable String assetStripPrefix) {
     this.assetStripPrefix = assetStripPrefix;
+  }
+
+
+  public AeStoryboardOptions bakeTextures(@javax.annotation.Nullable Boolean bakeTextures) {
+    this.bakeTextures = bakeTextures;
+    return this;
+  }
+
+  /**
+   * Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
+   * @return bakeTextures
+   */
+  @javax.annotation.Nullable
+  public Boolean getBakeTextures() {
+    return bakeTextures;
+  }
+
+  public void setBakeTextures(@javax.annotation.Nullable Boolean bakeTextures) {
+    this.bakeTextures = bakeTextures;
   }
 
 
@@ -199,6 +248,25 @@ public class AeStoryboardOptions {
 
   public void setDefaultLayer(@javax.annotation.Nullable OsbLayer defaultLayer) {
     this.defaultLayer = defaultLayer;
+  }
+
+
+  public AeStoryboardOptions expandPrecompositions(@javax.annotation.Nullable Boolean expandPrecompositions) {
+    this.expandPrecompositions = expandPrecompositions;
+    return this;
+  }
+
+  /**
+   * Expand precomposition layers into their child layers (default true).
+   * @return expandPrecompositions
+   */
+  @javax.annotation.Nullable
+  public Boolean getExpandPrecompositions() {
+    return expandPrecompositions;
+  }
+
+  public void setExpandPrecompositions(@javax.annotation.Nullable Boolean expandPrecompositions) {
+    this.expandPrecompositions = expandPrecompositions;
   }
 
 
@@ -298,6 +366,83 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions perGlyphText(@javax.annotation.Nullable Boolean perGlyphText) {
+    this.perGlyphText = perGlyphText;
+    return this;
+  }
+
+  /**
+   * Bake text layers as per-glyph sprites with M/S/R/F/C commands.
+   * @return perGlyphText
+   */
+  @javax.annotation.Nullable
+  public Boolean getPerGlyphText() {
+    return perGlyphText;
+  }
+
+  public void setPerGlyphText(@javax.annotation.Nullable Boolean perGlyphText) {
+    this.perGlyphText = perGlyphText;
+  }
+
+
+  public AeStoryboardOptions textureDirectory(@javax.annotation.Nullable String textureDirectory) {
+    this.textureDirectory = textureDirectory;
+    return this;
+  }
+
+  /**
+   * Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
+   * @return textureDirectory
+   */
+  @javax.annotation.Nullable
+  public String getTextureDirectory() {
+    return textureDirectory;
+  }
+
+  public void setTextureDirectory(@javax.annotation.Nullable String textureDirectory) {
+    this.textureDirectory = textureDirectory;
+  }
+
+
+  public AeStoryboardOptions texturePrefix(@javax.annotation.Nullable String texturePrefix) {
+    this.texturePrefix = texturePrefix;
+    return this;
+  }
+
+  /**
+   * Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;).
+   * @return texturePrefix
+   */
+  @javax.annotation.Nullable
+  public String getTexturePrefix() {
+    return texturePrefix;
+  }
+
+  public void setTexturePrefix(@javax.annotation.Nullable String texturePrefix) {
+    this.texturePrefix = texturePrefix;
+  }
+
+
+  public AeStoryboardOptions textureSupersample(@javax.annotation.Nullable Integer textureSupersample) {
+    this.textureSupersample = textureSupersample;
+    return this;
+  }
+
+  /**
+   * Supersampling factor used for generated shape/solid textures.
+   * minimum: 0
+   * @return textureSupersample
+   */
+  @javax.annotation.Nullable
+  public Integer getTextureSupersample() {
+    return textureSupersample;
+  }
+
+  public void setTextureSupersample(@javax.annotation.Nullable Integer textureSupersample) {
+    this.textureSupersample = textureSupersample;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -310,14 +455,20 @@ public class AeStoryboardOptions {
     AeStoryboardOptions aeStoryboardOptions = (AeStoryboardOptions) o;
     return Objects.equals(this.assetPrefix, aeStoryboardOptions.assetPrefix) &&
         Objects.equals(this.assetStripPrefix, aeStoryboardOptions.assetStripPrefix) &&
+        Objects.equals(this.bakeTextures, aeStoryboardOptions.bakeTextures) &&
         Objects.equals(this.clipToLayer, aeStoryboardOptions.clipToLayer) &&
         Objects.equals(this.composition, aeStoryboardOptions.composition) &&
         Objects.equals(this.defaultLayer, aeStoryboardOptions.defaultLayer) &&
+        Objects.equals(this.expandPrecompositions, aeStoryboardOptions.expandPrecompositions) &&
         Objects.equals(this.expressionEnabled, aeStoryboardOptions.expressionEnabled) &&
         Objects.equals(this.expressionErrors, aeStoryboardOptions.expressionErrors) &&
         Objects.equals(this.expressionMaxSteps, aeStoryboardOptions.expressionMaxSteps) &&
         Objects.equals(this.expressionSampleStepMs, aeStoryboardOptions.expressionSampleStepMs) &&
-        Objects.equals(this.includeInvisible, aeStoryboardOptions.includeInvisible);
+        Objects.equals(this.includeInvisible, aeStoryboardOptions.includeInvisible) &&
+        Objects.equals(this.perGlyphText, aeStoryboardOptions.perGlyphText) &&
+        Objects.equals(this.textureDirectory, aeStoryboardOptions.textureDirectory) &&
+        Objects.equals(this.texturePrefix, aeStoryboardOptions.texturePrefix) &&
+        Objects.equals(this.textureSupersample, aeStoryboardOptions.textureSupersample);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -326,7 +477,7 @@ public class AeStoryboardOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(assetPrefix, assetStripPrefix, clipToLayer, composition, defaultLayer, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, includeInvisible);
+    return Objects.hash(assetPrefix, assetStripPrefix, bakeTextures, clipToLayer, composition, defaultLayer, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, includeInvisible, perGlyphText, textureDirectory, texturePrefix, textureSupersample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -342,14 +493,20 @@ public class AeStoryboardOptions {
     sb.append("class AeStoryboardOptions {\n");
     sb.append("    assetPrefix: ").append(toIndentedString(assetPrefix)).append("\n");
     sb.append("    assetStripPrefix: ").append(toIndentedString(assetStripPrefix)).append("\n");
+    sb.append("    bakeTextures: ").append(toIndentedString(bakeTextures)).append("\n");
     sb.append("    clipToLayer: ").append(toIndentedString(clipToLayer)).append("\n");
     sb.append("    composition: ").append(toIndentedString(composition)).append("\n");
     sb.append("    defaultLayer: ").append(toIndentedString(defaultLayer)).append("\n");
+    sb.append("    expandPrecompositions: ").append(toIndentedString(expandPrecompositions)).append("\n");
     sb.append("    expressionEnabled: ").append(toIndentedString(expressionEnabled)).append("\n");
     sb.append("    expressionErrors: ").append(toIndentedString(expressionErrors)).append("\n");
     sb.append("    expressionMaxSteps: ").append(toIndentedString(expressionMaxSteps)).append("\n");
     sb.append("    expressionSampleStepMs: ").append(toIndentedString(expressionSampleStepMs)).append("\n");
     sb.append("    includeInvisible: ").append(toIndentedString(includeInvisible)).append("\n");
+    sb.append("    perGlyphText: ").append(toIndentedString(perGlyphText)).append("\n");
+    sb.append("    textureDirectory: ").append(toIndentedString(textureDirectory)).append("\n");
+    sb.append("    texturePrefix: ").append(toIndentedString(texturePrefix)).append("\n");
+    sb.append("    textureSupersample: ").append(toIndentedString(textureSupersample)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -368,7 +525,7 @@ public class AeStoryboardOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("assetPrefix", "assetStripPrefix", "clipToLayer", "composition", "defaultLayer", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible"));
+    openapiFields = new HashSet<String>(Arrays.asList("assetPrefix", "assetStripPrefix", "bakeTextures", "clipToLayer", "composition", "defaultLayer", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible", "perGlyphText", "textureDirectory", "texturePrefix", "textureSupersample"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -411,6 +568,12 @@ public class AeStoryboardOptions {
       // validate the optional field `expressionErrors`
       if (jsonObj.get("expressionErrors") != null && !jsonObj.get("expressionErrors").isJsonNull()) {
         AeExpressionErrorMode.validateJsonElement(jsonObj.get("expressionErrors"));
+      }
+      if ((jsonObj.get("textureDirectory") != null && !jsonObj.get("textureDirectory").isJsonNull()) && !jsonObj.get("textureDirectory").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `textureDirectory` to be a primitive type in the JSON string but got `%s`", jsonObj.get("textureDirectory").toString()));
+      }
+      if ((jsonObj.get("texturePrefix") != null && !jsonObj.get("texturePrefix").isJsonNull()) && !jsonObj.get("texturePrefix").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `texturePrefix` to be a primitive type in the JSON string but got `%s`", jsonObj.get("texturePrefix").toString()));
       }
   }
 

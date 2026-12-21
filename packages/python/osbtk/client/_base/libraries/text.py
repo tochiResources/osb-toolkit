@@ -11,6 +11,8 @@ from osbtk.models.text.text_align import TextAlign
 from osbtk.models.text.text_direction import TextDirection
 from osbtk.models.text.text_font import TextFont
 from osbtk.models.text.text_image import TextImage
+from osbtk.models.text.text_justify import TextJustify
+from osbtk.models.text.text_kern_run import TextKernRun
 from osbtk.models.api.text.text_layout_request import TextLayoutRequest
 from osbtk.models.api.text.text_layout_result import TextLayoutResult
 from osbtk.models.api.text.text_measure_request import TextMeasureRequest
@@ -19,6 +21,7 @@ from osbtk.models.text.text_options import TextOptions
 from osbtk.models.api.text.text_render_request import TextRenderRequest
 from osbtk.models.text.text_style import TextStyle
 from osbtk.models.api.text.text_style_create_request import TextStyleCreateRequest
+from osbtk.models.text.text_style_run import TextStyleRun
 from osbtk.models.text.text_unit import TextUnit
 from osbtk.models.api.text.text_units_request import TextUnitsRequest
 from osbtk.models.api.text.text_units_result import TextUnitsResult
@@ -95,7 +98,7 @@ class Text(ABC):
 
     @overload
     @classmethod
-    def create_style(cls, size: Optional[float], color: Optional[Color4], font: Optional[TextFont], *, align: Optional[TextAlign] = None, direction: Optional[TextDirection] = None, effects: Optional[ImageOptions] = None, letterSpacing: Optional[float] = None, lineHeight: Optional[float] = None, maxWidth: Optional[float] = None, padding: Optional[int] = None, wordSpacing: Optional[float] = None) -> TextStyle:
+    def create_style(cls, size: Optional[float], color: Optional[Color4], font: Optional[TextFont], *, align: Optional[TextAlign] = None, boxHeight: Optional[float] = None, boxWidth: Optional[float] = None, direction: Optional[TextDirection] = None, effects: Optional[ImageOptions] = None, justify: Optional[TextJustify] = None, kerning: Optional[List[TextKernRun]] = None, letterSpacing: Optional[float] = None, lineHeight: Optional[float] = None, maxWidth: Optional[float] = None, padding: Optional[int] = None, runs: Optional[List[TextStyleRun]] = None, wordSpacing: Optional[float] = None) -> TextStyle:
         """Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
 
         Args:

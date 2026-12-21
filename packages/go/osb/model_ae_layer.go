@@ -69,6 +69,8 @@ type AeLayer struct {
 	Label NullableInt32 `json:"label,omitempty"`
 	// AeToOsb's `group;<name>;` marker comment, when present.
 	LayerGroup NullableString `json:"layerGroup,omitempty"`
+	// Layer styles (drop shadow, stroke, glows, bevel, overlays).
+	LayerStyles []AeLayerStyle `json:"layerStyles,omitempty"`
 	// The layer type.
 	LayerType AeLayerType `json:"layerType"`
 	// Light properties, for light layers.
@@ -989,6 +991,38 @@ func (o *AeLayer) SetLayerGroupNil() {
 // UnsetLayerGroup ensures that no value is present for LayerGroup, not even an explicit nil
 func (o *AeLayer) UnsetLayerGroup() {
 	o.LayerGroup.Unset()
+}
+
+// GetLayerStyles returns the LayerStyles field value if set, zero value otherwise.
+func (o *AeLayer) GetLayerStyles() []AeLayerStyle {
+	if o == nil || IsNil(o.LayerStyles) {
+		var ret []AeLayerStyle
+		return ret
+	}
+	return o.LayerStyles
+}
+
+// GetLayerStylesOk returns a tuple with the LayerStyles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLayer) GetLayerStylesOk() ([]AeLayerStyle, bool) {
+	if o == nil || IsNil(o.LayerStyles) {
+		return nil, false
+	}
+	return o.LayerStyles, true
+}
+
+// HasLayerStyles returns a boolean if a field has been set.
+func (o *AeLayer) HasLayerStyles() bool {
+	if o != nil && !IsNil(o.LayerStyles) {
+		return true
+	}
+
+	return false
+}
+
+// SetLayerStyles gets a reference to the given []AeLayerStyle and assigns it to the LayerStyles field.
+func (o *AeLayer) SetLayerStyles(v []AeLayerStyle) {
+	o.LayerStyles = v
 }
 
 // GetLayerType returns the LayerType field value
@@ -2007,6 +2041,9 @@ func (o AeLayer) ToMap() (map[string]interface{}, error) {
 	}
 	if o.LayerGroup.IsSet() {
 		toSerialize["layerGroup"] = o.LayerGroup.Get()
+	}
+	if !IsNil(o.LayerStyles) {
+		toSerialize["layerStyles"] = o.LayerStyles
 	}
 	toSerialize["layerType"] = o.LayerType
 	if o.Light.IsSet() {

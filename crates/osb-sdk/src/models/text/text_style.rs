@@ -17,6 +17,22 @@ pub struct TextStyle {
     /// How lines align inside the block.
     #[serde(rename = "align", skip_serializing_if = "Option::is_none")]
     pub align: Option<models::TextAlign>,
+    /// Paragraph box height; glyphs outside are clipped when rendered.
+    #[serde(
+        rename = "boxHeight",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub box_height: Option<Option<f64>>,
+    /// Paragraph box width used for wrapping and alignment.
+    #[serde(
+        rename = "boxWidth",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub box_width: Option<Option<f64>>,
     /// The fill color.
     #[serde(rename = "color", skip_serializing_if = "Option::is_none")]
     pub color: Option<Box<models::Color4>>,
@@ -34,6 +50,17 @@ pub struct TextStyle {
     /// The font.
     #[serde(rename = "font", skip_serializing_if = "Option::is_none")]
     pub font: Option<Box<models::TextFont>>,
+    /// Paragraph justification; overrides `align` when set.
+    #[serde(
+        rename = "justify",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub justify: Option<Option<models::TextJustify>>,
+    /// Per-character manual kerning runs.
+    #[serde(rename = "kerning", skip_serializing_if = "Option::is_none")]
+    pub kerning: Option<Vec<models::TextKernRun>>,
     /// Extra space between characters in pixels (tracking).
     #[serde(rename = "letterSpacing", skip_serializing_if = "Option::is_none")]
     pub letter_spacing: Option<f64>,
@@ -51,6 +78,9 @@ pub struct TextStyle {
     /// Transparent pixels around each rendered image, leaving room for effects.
     #[serde(rename = "padding", skip_serializing_if = "Option::is_none")]
     pub padding: Option<i32>,
+    /// Per-character style runs.
+    #[serde(rename = "runs", skip_serializing_if = "Option::is_none")]
+    pub runs: Option<Vec<models::TextStyleRun>>,
     /// The font size in pixels (the em height).
     #[serde(rename = "size", skip_serializing_if = "Option::is_none")]
     pub size: Option<f64>,
@@ -64,14 +94,19 @@ impl TextStyle {
     pub fn new() -> TextStyle {
         TextStyle {
             align: None,
+            box_height: None,
+            box_width: None,
             color: None,
             direction: None,
             effects: None,
             font: None,
+            justify: None,
+            kerning: None,
             letter_spacing: None,
             line_height: None,
             max_width: None,
             padding: None,
+            runs: None,
             size: None,
             word_spacing: None,
         }

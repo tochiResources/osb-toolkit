@@ -102,6 +102,30 @@ pub struct AeShape {
         skip_serializing_if = "Option::is_none"
     )]
     pub gradient_type: Option<Option<String>>,
+    /// Shape group transform anchor x.
+    #[serde(
+        rename = "groupAnchorX",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_anchor_x: Option<Option<f64>>,
+    /// Shape group transform anchor y.
+    #[serde(
+        rename = "groupAnchorY",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_anchor_y: Option<Option<f64>>,
+    /// Shape group opacity in percent.
+    #[serde(
+        rename = "groupOpacity",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_opacity: Option<Option<f64>>,
     /// The shape group path (`name/name`), when nested.
     #[serde(
         rename = "groupPath",
@@ -110,6 +134,46 @@ pub struct AeShape {
         skip_serializing_if = "Option::is_none"
     )]
     pub group_path: Option<Option<String>>,
+    /// Shape group transform position x.
+    #[serde(
+        rename = "groupPositionX",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_position_x: Option<Option<f64>>,
+    /// Shape group transform position y.
+    #[serde(
+        rename = "groupPositionY",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_position_y: Option<Option<f64>>,
+    /// Shape group transform rotation in degrees.
+    #[serde(
+        rename = "groupRotation",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_rotation: Option<Option<f64>>,
+    /// Shape group transform scale x (percent).
+    #[serde(
+        rename = "groupScaleX",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_scale_x: Option<Option<f64>>,
+    /// Shape group transform scale y (percent).
+    #[serde(
+        rename = "groupScaleY",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_scale_y: Option<Option<f64>>,
     /// The hasDash field of AeShape.
     #[serde(rename = "hasDash", skip_serializing_if = "Option::is_none")]
     pub has_dash: Option<bool>,
@@ -443,7 +507,15 @@ impl AeShape {
             gradient_start_x: None,
             gradient_start_y: None,
             gradient_type: None,
+            group_anchor_x: None,
+            group_anchor_y: None,
+            group_opacity: None,
             group_path: None,
+            group_position_x: None,
+            group_position_y: None,
+            group_rotation: None,
+            group_scale_x: None,
+            group_scale_y: None,
             has_dash: None,
             has_fill: None,
             has_stroke: None,

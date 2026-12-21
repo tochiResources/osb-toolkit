@@ -9,6 +9,7 @@
 #include "models/color.hpp"
 #include "models/command.hpp"
 #include "models/core.hpp"
+#include "models/curve.hpp"
 #include "models/diagnostics.hpp"
 #include "models/easing.hpp"
 #include "models/image.hpp"

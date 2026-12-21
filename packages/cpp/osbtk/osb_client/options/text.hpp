@@ -42,6 +42,10 @@ struct TextRenderOptions {
 struct TextStyleCreateOptions {
     /// How lines align inside the block.
     std::optional<std::string> align;
+    /// Paragraph box height; glyphs outside are clipped when rendered.
+    std::optional<double> box_height;
+    /// Paragraph box width used for wrapping and alignment.
+    std::optional<double> box_width;
     /// The fill color.
     std::optional<sdk::Color4> color;
     /// The reading direction.
@@ -50,6 +54,10 @@ struct TextStyleCreateOptions {
     std::optional<ImageOptions> effects;
     /// The font.
     std::optional<TextFont> font;
+    /// Paragraph justification; overrides `align` when set.
+    std::optional<std::string> justify;
+    /// Per-character manual kerning runs.
+    std::optional<std::vector<TextKernRun>> kerning;
     /// Extra space between characters in pixels (tracking).
     std::optional<double> letter_spacing;
     /// The line height as a multiple of the font's natural line height.
@@ -58,6 +66,8 @@ struct TextStyleCreateOptions {
     std::optional<double> max_width;
     /// Transparent pixels around each rendered image, leaving room for effects.
     std::optional<int> padding;
+    /// Per-character style runs.
+    std::optional<std::vector<TextStyleRun>> runs;
     /// The font size in pixels (the em height).
     std::optional<double> size;
     /// Extra space added to whitespace characters in pixels.

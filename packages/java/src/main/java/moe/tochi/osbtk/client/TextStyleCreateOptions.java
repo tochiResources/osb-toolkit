@@ -5,6 +5,9 @@ import moe.tochi.osbtk.model.ImageOptions;
 import moe.tochi.osbtk.model.TextAlign;
 import moe.tochi.osbtk.model.TextDirection;
 import moe.tochi.osbtk.model.TextFont;
+import moe.tochi.osbtk.model.TextJustify;
+import moe.tochi.osbtk.model.TextKernRun;
+import moe.tochi.osbtk.model.TextStyleRun;
 import java.util.List;
 import java.util.Map;
 
@@ -16,6 +19,14 @@ public final class TextStyleCreateOptions {
      * How lines align inside the block.
      */
     public final TextAlign align;
+    /**
+     * Paragraph box height; glyphs outside are clipped when rendered.
+     */
+    public final Double boxHeight;
+    /**
+     * Paragraph box width used for wrapping and alignment.
+     */
+    public final Double boxWidth;
     /**
      * The fill color.
      */
@@ -33,6 +44,14 @@ public final class TextStyleCreateOptions {
      */
     public final TextFont font;
     /**
+     * Paragraph justification; overrides `align` when set.
+     */
+    public final TextJustify justify;
+    /**
+     * Per-character manual kerning runs.
+     */
+    public final List<TextKernRun> kerning;
+    /**
      * Extra space between characters in pixels (tracking).
      */
     public final Double letterSpacing;
@@ -49,6 +68,10 @@ public final class TextStyleCreateOptions {
      */
     public final Integer padding;
     /**
+     * Per-character style runs.
+     */
+    public final List<TextStyleRun> runs;
+    /**
      * The font size in pixels (the em height).
      */
     public final Double size;
@@ -59,14 +82,19 @@ public final class TextStyleCreateOptions {
 
     private TextStyleCreateOptions(Builder builder) {
         this.align = builder.align;
+        this.boxHeight = builder.boxHeight;
+        this.boxWidth = builder.boxWidth;
         this.color = builder.color;
         this.direction = builder.direction;
         this.effects = builder.effects;
         this.font = builder.font;
+        this.justify = builder.justify;
+        this.kerning = builder.kerning;
         this.letterSpacing = builder.letterSpacing;
         this.lineHeight = builder.lineHeight;
         this.maxWidth = builder.maxWidth;
         this.padding = builder.padding;
+        this.runs = builder.runs;
         this.size = builder.size;
         this.wordSpacing = builder.wordSpacing;
     }
@@ -76,14 +104,19 @@ public final class TextStyleCreateOptions {
      */
     public TextStyleCreateOptions() {
         this.align = null;
+        this.boxHeight = null;
+        this.boxWidth = null;
         this.color = null;
         this.direction = null;
         this.effects = null;
         this.font = null;
+        this.justify = null;
+        this.kerning = null;
         this.letterSpacing = null;
         this.lineHeight = null;
         this.maxWidth = null;
         this.padding = null;
+        this.runs = null;
         this.size = null;
         this.wordSpacing = null;
     }
@@ -93,14 +126,19 @@ public final class TextStyleCreateOptions {
      */
     public TextStyleCreateOptions(Double size) {
         this.align = null;
+        this.boxHeight = null;
+        this.boxWidth = null;
         this.color = null;
         this.direction = null;
         this.effects = null;
         this.font = null;
+        this.justify = null;
+        this.kerning = null;
         this.letterSpacing = null;
         this.lineHeight = null;
         this.maxWidth = null;
         this.padding = null;
+        this.runs = null;
         this.size = size;
         this.wordSpacing = null;
     }
@@ -110,14 +148,19 @@ public final class TextStyleCreateOptions {
      */
     public TextStyleCreateOptions(Double size, Color4 color) {
         this.align = null;
+        this.boxHeight = null;
+        this.boxWidth = null;
         this.color = color;
         this.direction = null;
         this.effects = null;
         this.font = null;
+        this.justify = null;
+        this.kerning = null;
         this.letterSpacing = null;
         this.lineHeight = null;
         this.maxWidth = null;
         this.padding = null;
+        this.runs = null;
         this.size = size;
         this.wordSpacing = null;
     }
@@ -127,14 +170,19 @@ public final class TextStyleCreateOptions {
      */
     public TextStyleCreateOptions(Double size, Color4 color, TextFont font) {
         this.align = null;
+        this.boxHeight = null;
+        this.boxWidth = null;
         this.color = color;
         this.direction = null;
         this.effects = null;
         this.font = font;
+        this.justify = null;
+        this.kerning = null;
         this.letterSpacing = null;
         this.lineHeight = null;
         this.maxWidth = null;
         this.padding = null;
+        this.runs = null;
         this.size = size;
         this.wordSpacing = null;
     }
@@ -144,14 +192,19 @@ public final class TextStyleCreateOptions {
      */
     public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align) {
         this.align = align;
+        this.boxHeight = null;
+        this.boxWidth = null;
         this.color = color;
         this.direction = null;
         this.effects = null;
         this.font = font;
+        this.justify = null;
+        this.kerning = null;
         this.letterSpacing = null;
         this.lineHeight = null;
         this.maxWidth = null;
         this.padding = null;
+        this.runs = null;
         this.size = size;
         this.wordSpacing = null;
     }
@@ -159,16 +212,65 @@ public final class TextStyleCreateOptions {
     /**
      * Creates options for `TextStyleCreateOptions` with positional values.
      */
-    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, TextDirection direction) {
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight) {
         this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = null;
+        this.color = color;
+        this.direction = null;
+        this.effects = null;
+        this.font = font;
+        this.justify = null;
+        this.kerning = null;
+        this.letterSpacing = null;
+        this.lineHeight = null;
+        this.maxWidth = null;
+        this.padding = null;
+        this.runs = null;
+        this.size = size;
+        this.wordSpacing = null;
+    }
+
+    /**
+     * Creates options for `TextStyleCreateOptions` with positional values.
+     */
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight, Double boxWidth) {
+        this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = boxWidth;
+        this.color = color;
+        this.direction = null;
+        this.effects = null;
+        this.font = font;
+        this.justify = null;
+        this.kerning = null;
+        this.letterSpacing = null;
+        this.lineHeight = null;
+        this.maxWidth = null;
+        this.padding = null;
+        this.runs = null;
+        this.size = size;
+        this.wordSpacing = null;
+    }
+
+    /**
+     * Creates options for `TextStyleCreateOptions` with positional values.
+     */
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight, Double boxWidth, TextDirection direction) {
+        this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = boxWidth;
         this.color = color;
         this.direction = direction;
         this.effects = null;
         this.font = font;
+        this.justify = null;
+        this.kerning = null;
         this.letterSpacing = null;
         this.lineHeight = null;
         this.maxWidth = null;
         this.padding = null;
+        this.runs = null;
         this.size = size;
         this.wordSpacing = null;
     }
@@ -176,16 +278,21 @@ public final class TextStyleCreateOptions {
     /**
      * Creates options for `TextStyleCreateOptions` with positional values.
      */
-    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, TextDirection direction, ImageOptions effects) {
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight, Double boxWidth, TextDirection direction, ImageOptions effects) {
         this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = boxWidth;
         this.color = color;
         this.direction = direction;
         this.effects = effects;
         this.font = font;
+        this.justify = null;
+        this.kerning = null;
         this.letterSpacing = null;
         this.lineHeight = null;
         this.maxWidth = null;
         this.padding = null;
+        this.runs = null;
         this.size = size;
         this.wordSpacing = null;
     }
@@ -193,16 +300,65 @@ public final class TextStyleCreateOptions {
     /**
      * Creates options for `TextStyleCreateOptions` with positional values.
      */
-    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, TextDirection direction, ImageOptions effects, Double letterSpacing) {
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight, Double boxWidth, TextDirection direction, ImageOptions effects, TextJustify justify) {
         this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = boxWidth;
         this.color = color;
         this.direction = direction;
         this.effects = effects;
         this.font = font;
+        this.justify = justify;
+        this.kerning = null;
+        this.letterSpacing = null;
+        this.lineHeight = null;
+        this.maxWidth = null;
+        this.padding = null;
+        this.runs = null;
+        this.size = size;
+        this.wordSpacing = null;
+    }
+
+    /**
+     * Creates options for `TextStyleCreateOptions` with positional values.
+     */
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight, Double boxWidth, TextDirection direction, ImageOptions effects, TextJustify justify, List<TextKernRun> kerning) {
+        this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = boxWidth;
+        this.color = color;
+        this.direction = direction;
+        this.effects = effects;
+        this.font = font;
+        this.justify = justify;
+        this.kerning = kerning;
+        this.letterSpacing = null;
+        this.lineHeight = null;
+        this.maxWidth = null;
+        this.padding = null;
+        this.runs = null;
+        this.size = size;
+        this.wordSpacing = null;
+    }
+
+    /**
+     * Creates options for `TextStyleCreateOptions` with positional values.
+     */
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight, Double boxWidth, TextDirection direction, ImageOptions effects, TextJustify justify, List<TextKernRun> kerning, Double letterSpacing) {
+        this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = boxWidth;
+        this.color = color;
+        this.direction = direction;
+        this.effects = effects;
+        this.font = font;
+        this.justify = justify;
+        this.kerning = kerning;
         this.letterSpacing = letterSpacing;
         this.lineHeight = null;
         this.maxWidth = null;
         this.padding = null;
+        this.runs = null;
         this.size = size;
         this.wordSpacing = null;
     }
@@ -210,16 +366,21 @@ public final class TextStyleCreateOptions {
     /**
      * Creates options for `TextStyleCreateOptions` with positional values.
      */
-    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, TextDirection direction, ImageOptions effects, Double letterSpacing, Double lineHeight) {
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight, Double boxWidth, TextDirection direction, ImageOptions effects, TextJustify justify, List<TextKernRun> kerning, Double letterSpacing, Double lineHeight) {
         this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = boxWidth;
         this.color = color;
         this.direction = direction;
         this.effects = effects;
         this.font = font;
+        this.justify = justify;
+        this.kerning = kerning;
         this.letterSpacing = letterSpacing;
         this.lineHeight = lineHeight;
         this.maxWidth = null;
         this.padding = null;
+        this.runs = null;
         this.size = size;
         this.wordSpacing = null;
     }
@@ -227,16 +388,21 @@ public final class TextStyleCreateOptions {
     /**
      * Creates options for `TextStyleCreateOptions` with positional values.
      */
-    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, TextDirection direction, ImageOptions effects, Double letterSpacing, Double lineHeight, Double maxWidth) {
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight, Double boxWidth, TextDirection direction, ImageOptions effects, TextJustify justify, List<TextKernRun> kerning, Double letterSpacing, Double lineHeight, Double maxWidth) {
         this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = boxWidth;
         this.color = color;
         this.direction = direction;
         this.effects = effects;
         this.font = font;
+        this.justify = justify;
+        this.kerning = kerning;
         this.letterSpacing = letterSpacing;
         this.lineHeight = lineHeight;
         this.maxWidth = maxWidth;
         this.padding = null;
+        this.runs = null;
         this.size = size;
         this.wordSpacing = null;
     }
@@ -244,16 +410,21 @@ public final class TextStyleCreateOptions {
     /**
      * Creates options for `TextStyleCreateOptions` with positional values.
      */
-    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, TextDirection direction, ImageOptions effects, Double letterSpacing, Double lineHeight, Double maxWidth, Integer padding) {
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight, Double boxWidth, TextDirection direction, ImageOptions effects, TextJustify justify, List<TextKernRun> kerning, Double letterSpacing, Double lineHeight, Double maxWidth, Integer padding) {
         this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = boxWidth;
         this.color = color;
         this.direction = direction;
         this.effects = effects;
         this.font = font;
+        this.justify = justify;
+        this.kerning = kerning;
         this.letterSpacing = letterSpacing;
         this.lineHeight = lineHeight;
         this.maxWidth = maxWidth;
         this.padding = padding;
+        this.runs = null;
         this.size = size;
         this.wordSpacing = null;
     }
@@ -261,16 +432,43 @@ public final class TextStyleCreateOptions {
     /**
      * Creates options for `TextStyleCreateOptions` with positional values.
      */
-    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, TextDirection direction, ImageOptions effects, Double letterSpacing, Double lineHeight, Double maxWidth, Integer padding, Double wordSpacing) {
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight, Double boxWidth, TextDirection direction, ImageOptions effects, TextJustify justify, List<TextKernRun> kerning, Double letterSpacing, Double lineHeight, Double maxWidth, Integer padding, List<TextStyleRun> runs) {
         this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = boxWidth;
         this.color = color;
         this.direction = direction;
         this.effects = effects;
         this.font = font;
+        this.justify = justify;
+        this.kerning = kerning;
         this.letterSpacing = letterSpacing;
         this.lineHeight = lineHeight;
         this.maxWidth = maxWidth;
         this.padding = padding;
+        this.runs = runs;
+        this.size = size;
+        this.wordSpacing = null;
+    }
+
+    /**
+     * Creates options for `TextStyleCreateOptions` with positional values.
+     */
+    public TextStyleCreateOptions(Double size, Color4 color, TextFont font, TextAlign align, Double boxHeight, Double boxWidth, TextDirection direction, ImageOptions effects, TextJustify justify, List<TextKernRun> kerning, Double letterSpacing, Double lineHeight, Double maxWidth, Integer padding, List<TextStyleRun> runs, Double wordSpacing) {
+        this.align = align;
+        this.boxHeight = boxHeight;
+        this.boxWidth = boxWidth;
+        this.color = color;
+        this.direction = direction;
+        this.effects = effects;
+        this.font = font;
+        this.justify = justify;
+        this.kerning = kerning;
+        this.letterSpacing = letterSpacing;
+        this.lineHeight = lineHeight;
+        this.maxWidth = maxWidth;
+        this.padding = padding;
+        this.runs = runs;
         this.size = size;
         this.wordSpacing = wordSpacing;
     }
@@ -289,14 +487,19 @@ public final class TextStyleCreateOptions {
      */
     public static final class Builder {
         private TextAlign align;
+        private Double boxHeight;
+        private Double boxWidth;
         private Color4 color;
         private TextDirection direction;
         private ImageOptions effects;
         private TextFont font;
+        private TextJustify justify;
+        private List<TextKernRun> kerning;
         private Double letterSpacing;
         private Double lineHeight;
         private Double maxWidth;
         private Integer padding;
+        private List<TextStyleRun> runs;
         private Double size;
         private Double wordSpacing;
 
@@ -305,6 +508,22 @@ public final class TextStyleCreateOptions {
          */
         public Builder align(TextAlign value) {
             this.align = value;
+            return this;
+        }
+
+        /**
+         * Paragraph box height; glyphs outside are clipped when rendered.
+         */
+        public Builder boxHeight(Double value) {
+            this.boxHeight = value;
+            return this;
+        }
+
+        /**
+         * Paragraph box width used for wrapping and alignment.
+         */
+        public Builder boxWidth(Double value) {
+            this.boxWidth = value;
             return this;
         }
 
@@ -341,6 +560,22 @@ public final class TextStyleCreateOptions {
         }
 
         /**
+         * Paragraph justification; overrides `align` when set.
+         */
+        public Builder justify(TextJustify value) {
+            this.justify = value;
+            return this;
+        }
+
+        /**
+         * Per-character manual kerning runs.
+         */
+        public Builder kerning(List<TextKernRun> value) {
+            this.kerning = value;
+            return this;
+        }
+
+        /**
          * Extra space between characters in pixels (tracking).
          */
         public Builder letterSpacing(Double value) {
@@ -369,6 +604,14 @@ public final class TextStyleCreateOptions {
          */
         public Builder padding(Integer value) {
             this.padding = value;
+            return this;
+        }
+
+        /**
+         * Per-character style runs.
+         */
+        public Builder runs(List<TextStyleRun> value) {
+            this.runs = value;
             return this;
         }
 

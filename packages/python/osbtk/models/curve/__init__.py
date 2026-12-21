@@ -7,6 +7,7 @@ _EXPORTS = {
     "BooleanOperation": "boolean_operation",
     "CurveKind": "curve_kind",
     "CurveSpec": "curve_spec",
+    "StrokeTaper": "stroke_taper",
 }
 
 

@@ -1,5 +1,6 @@
 import type { Configuration } from '../../../../runtime';
 import { ImportPlanAPI } from '../../../../api/interop/ImportPlanAPI';
+import type { AeBakeResult } from '../../../../models/api/interop/AeBakeResult';
 import type { AeProject } from '../../../../models/interop/AeProject';
 import type { AeStoryboardOptions } from '../../../../models/interop/AeStoryboardOptions';
 import type { GenerateOptions } from '../../../../models/storyboard/GenerateOptions';
@@ -21,6 +22,64 @@ export abstract class ImportPlan {
     /** The generated `ImportPlan` API client bound to the stateless native bridge. */
     protected static get api(): object {
         throw new Error('osbClient `ImportPlan` must be bound to a stateless native bridge.');
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     *
+     * @returns The storyboard and bake report
+     */
+    static async bakeAeProject(project: AeProject): Promise<AeBakeResult>;
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param options The baking options.
+     *
+     * @returns The storyboard and bake report
+     */
+    static async bakeAeProject(project: AeProject, options: AeStoryboardOptions | null): Promise<AeBakeResult>;
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param options The baking options.
+     * @param generate Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
+     *
+     * @returns The storyboard and bake report
+     */
+    static async bakeAeProject(project: AeProject, options: AeStoryboardOptions | null, generate: GenerateOptions | null): Promise<AeBakeResult>;
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param options `ImportPlan.fromAeProject`.
+     *
+     * @returns The storyboard and bake report
+     */
+    static async bakeAeProject(options: ImportPlanFromAeProjectOptions): Promise<AeBakeResult>;
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param options `ImportPlan.fromAeProject`.
+     *
+     * @returns The storyboard and bake report
+     */
+    static async bakeAeProject(...args: unknown[]): Promise<AeBakeResult> {
+        const options: ImportPlanFromAeProjectOptions =
+            args.length === 1 && isImportPlanFromAeProjectOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ project: args[0] } as ImportPlanFromAeProjectOptions)
+            : args.length === 2
+            ? ({ project: args[0], options: args[1] } as ImportPlanFromAeProjectOptions)
+            : args.length === 3
+            ? ({ project: args[0], options: args[1], generate: args[2] } as ImportPlanFromAeProjectOptions)
+            : (() => {
+                  throw new TypeError(`bakeAeProject: unsupported arguments`);
+              })();
+        return new ImportPlanAPI(this.configuration).bakeAeProject(options);
     }
 
     /**

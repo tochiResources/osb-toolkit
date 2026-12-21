@@ -13,6 +13,8 @@ import moe.tochi.osbtk.model.TextAlign;
 import moe.tochi.osbtk.model.TextDirection;
 import moe.tochi.osbtk.model.TextFont;
 import moe.tochi.osbtk.model.TextImage;
+import moe.tochi.osbtk.model.TextJustify;
+import moe.tochi.osbtk.model.TextKernRun;
 import moe.tochi.osbtk.model.TextLayoutRequest;
 import moe.tochi.osbtk.model.TextLayoutResult;
 import moe.tochi.osbtk.model.TextMeasureRequest;
@@ -21,6 +23,7 @@ import moe.tochi.osbtk.model.TextOptions;
 import moe.tochi.osbtk.model.TextRenderRequest;
 import moe.tochi.osbtk.model.TextStyle;
 import moe.tochi.osbtk.model.TextStyleCreateRequest;
+import moe.tochi.osbtk.model.TextStyleRun;
 import moe.tochi.osbtk.model.TextUnit;
 import moe.tochi.osbtk.model.TextUnitsRequest;
 import moe.tochi.osbtk.model.TextUnitsResult;
@@ -114,14 +117,19 @@ public abstract class Text {
     public static moe.tochi.osbtk.model.TextStyle createStyle(TextStyleCreateOptions options) throws ApiException {
         return new TextAPI(configuration()).createStyle(new TextStyleCreateRequest()
             .align(options.align)
+            .boxHeight(options.boxHeight)
+            .boxWidth(options.boxWidth)
             .color(options.color)
             .direction(options.direction)
             .effects(options.effects)
             .font(options.font)
+            .justify(options.justify)
+            .kerning(options.kerning)
             .letterSpacing(options.letterSpacing)
             .lineHeight(options.lineHeight)
             .maxWidth(options.maxWidth)
             .padding(options.padding)
+            .runs(options.runs)
             .size(options.size)
             .wordSpacing(options.wordSpacing));
     }

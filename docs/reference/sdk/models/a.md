@@ -84,6 +84,28 @@ The registered adapters.
 | -------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ------------------------ |
 | `adapter` (TypeScript, Java, Python, Rust, C++) · `Adapter` (C#, Go) | [AdapterDescriptor](/reference/sdk/models/a#AdapterDescriptor) | yes      | The adapter to register. |
 
+## AeBakeReport {#AeBakeReport}
+
+Details collected while baking an AE project into a storyboard.
+
+| Name                                                                                                                   | Type       | Required | Description                                                    |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------- | -------- | -------------------------------------------------------------- |
+| `markers` (TypeScript, Java, Python, Rust, C++) · `Markers` (C#, Go)                                                   | `string`[] |          | Layer markers mapped to loop/trigger groups.                   |
+| `parentLoops` (TypeScript, Java, Python) · `ParentLoops` (C#, Go) · `parent_loops` (Rust, C++)                         | `string`[] |          | Parenting cycles that were broken during flattening.           |
+| `precompositionLoops` (TypeScript, Java, Python) · `PrecompositionLoops` (C#, Go) · `precomposition_loops` (Rust, C++) | `string`[] |          | Precomposition cycles that were skipped.                       |
+| `textures` (TypeScript, Java, Python, Rust, C++) · `Textures` (C#, Go)                                                 | `string`[] |          | Generated texture storyboard paths (unique).                   |
+| `timeRemaps` (TypeScript, Java, Python) · `TimeRemaps` (C#, Go) · `time_remaps` (Rust, C++)                            | `string`[] |          | Time remaps that were resampled.                               |
+| `unsupported` (TypeScript, Java, Python, Rust, C++) · `Unsupported` (C#, Go)                                           | `string`[] |          | Unsupported features or renderer errors (reported, not fatal). |
+
+## AeBakeResult {#AeBakeResult}
+
+The result of `ImportPlan.bakeAeProject`: the storyboard plus the bake report.
+
+| Name                                                                       | Type                                                 | Required | Description                                                         |
+| -------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------------------------------------------------------- |
+| `report` (TypeScript, Java, Python, Rust, C++) · `Report` (C#, Go)         | [AeBakeReport](/reference/sdk/models/a#AeBakeReport) | yes      | Generated textures, unsupported features, loops and mapped markers. |
+| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard)     | yes      | The baked storyboard.                                               |
+
 ## AeBrewComposition {#AeBrewComposition}
 
 A composition the AeBrew entry selects through AeBrew's composition data API.
@@ -462,6 +484,7 @@ A composition layer.
 | `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)                                                                   | `integer`                                                      | yes      | The 1-based layer index in its composition.                                |
 | `label` (TypeScript, Java, Python, Rust, C++) · `Label` (C#, Go)                                                                   | `integer` \| `null`                                            |          | The layer label color index.                                               |
 | `layerGroup` (TypeScript, Java, Python) · `LayerGroup` (C#, Go) · `layer_group` (Rust, C++)                                        | `string` \| `null`                                             |          | AeToOsb's `group;<name>;` marker comment, when present.                    |
+| `layerStyles` (TypeScript, Java, Python) · `LayerStyles` (C#, Go) · `layer_styles` (Rust, C++)                                     | [AeLayerStyle](/reference/sdk/models/a#AeLayerStyle)[]         |          | Layer styles (drop shadow, stroke, glows, bevel, overlays).                |
 | `layerType` (TypeScript, Java, Python) · `LayerType` (C#, Go) · `layer_type` (Rust, C++)                                           | [AeLayerType](/reference/sdk/models/a#AeLayerType)             | yes      | The layer type.                                                            |
 | `light` (TypeScript, Java, Python, Rust, C++) · `Light` (C#, Go)                                                                   | [AeLight](/reference/sdk/models/a#AeLight) \| `null`           |          | Light properties, for light layers.                                        |
 | `locked` (TypeScript, Java, Python, Rust, C++) · `Locked` (C#, Go)                                                                 | `boolean`                                                      |          | Whether the layer is locked.                                               |
@@ -543,6 +566,15 @@ A `layers` row of a live After Effects extraction.
 | `time_remap_json` (TypeScript, Java, Python, Rust, C++) · `Time_remap_json` (C#, Go)                   | `string` \| `null`                                     |          | The time remap property as JSON.                      |
 | `visible` (TypeScript, Java, Python, Rust, C++) · `Visible` (C#, Go)                                   | `boolean`                                              |          | Whether the layer is visible.                         |
 | `was_three_d` (TypeScript, Java, Python, Rust, C++) · `Was_three_d` (C#, Go)                           | `boolean`                                              |          | Whether the layer was 3D (before conversion).         |
+
+## AeLayerStyle {#AeLayerStyle}
+
+One layer style (Drop Shadow, Outer Glow, Bevel and Emboss, ...).
+
+| Name                                                                       | Type               | Required | Description                                             |
+| -------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------- |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)             | `string`           |          | The style name (`Drop Shadow`, `Stroke`, ...).          |
+| `properties` (TypeScript, Java, Python, Rust, C++) · `Properties` (C#, Go) | `object` \| `null` |          | The style properties keyed by After Effects match name. |
 
 ## AeLayerType {#AeLayerType}
 
@@ -830,7 +862,15 @@ A shape geometry item with its paint details.
 | `gradientStartX` (TypeScript, Java, Python) · `GradientStartX` (C#, Go) · `gradient_start_x` (Rust, C++)      | `number` \| `null`  |          | The gradient start point.                                      |
 | `gradientStartY` (TypeScript, Java, Python) · `GradientStartY` (C#, Go) · `gradient_start_y` (Rust, C++)      | `number` \| `null`  |          | The gradient start point.                                      |
 | `gradientType` (TypeScript, Java, Python) · `GradientType` (C#, Go) · `gradient_type` (Rust, C++)             | `string` \| `null`  |          | The gradient type (`linear`, `radial`).                        |
+| `groupAnchorX` (TypeScript, Java, Python) · `GroupAnchorX` (C#, Go) · `group_anchor_x` (Rust, C++)            | `number` \| `null`  |          | Shape group transform anchor x.                                |
+| `groupAnchorY` (TypeScript, Java, Python) · `GroupAnchorY` (C#, Go) · `group_anchor_y` (Rust, C++)            | `number` \| `null`  |          | Shape group transform anchor y.                                |
+| `groupOpacity` (TypeScript, Java, Python) · `GroupOpacity` (C#, Go) · `group_opacity` (Rust, C++)             | `number` \| `null`  |          | Shape group opacity in percent.                                |
 | `groupPath` (TypeScript, Java, Python) · `GroupPath` (C#, Go) · `group_path` (Rust, C++)                      | `string` \| `null`  |          | The shape group path (`name/name`), when nested.               |
+| `groupPositionX` (TypeScript, Java, Python) · `GroupPositionX` (C#, Go) · `group_position_x` (Rust, C++)      | `number` \| `null`  |          | Shape group transform position x.                              |
+| `groupPositionY` (TypeScript, Java, Python) · `GroupPositionY` (C#, Go) · `group_position_y` (Rust, C++)      | `number` \| `null`  |          | Shape group transform position y.                              |
+| `groupRotation` (TypeScript, Java, Python) · `GroupRotation` (C#, Go) · `group_rotation` (Rust, C++)          | `number` \| `null`  |          | Shape group transform rotation in degrees.                     |
+| `groupScaleX` (TypeScript, Java, Python) · `GroupScaleX` (C#, Go) · `group_scale_x` (Rust, C++)               | `number` \| `null`  |          | Shape group transform scale x (percent).                       |
+| `groupScaleY` (TypeScript, Java, Python) · `GroupScaleY` (C#, Go) · `group_scale_y` (Rust, C++)               | `number` \| `null`  |          | Shape group transform scale y (percent).                       |
 | `hasDash` (TypeScript, Java, Python) · `HasDash` (C#, Go) · `has_dash` (Rust, C++)                            | `boolean`           |          | The hasDash field of AeShape.                                  |
 | `hasFill` (TypeScript, Java, Python) · `HasFill` (C#, Go) · `has_fill` (Rust, C++)                            | `boolean`           |          | The hasFill field of AeShape.                                  |
 | `hasStroke` (TypeScript, Java, Python) · `HasStroke` (C#, Go) · `has_stroke` (Rust, C++)                      | `boolean`           |          | The hasStroke field of AeShape.                                |
@@ -967,59 +1007,76 @@ One of `"aep"`, `"aepx"`.
 
 Options for [`from_ae_project`].
 
-| Name                                                                                                                              | Type                                                                             | Required | Description                                                                 |
-| --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
-| `assetPrefix` (TypeScript, Java, Python) · `AssetPrefix` (C#, Go) · `asset_prefix` (Rust, C++)                                    | `string`                                                                         |          | Prepended to each asset path (e.g. `sb/`).                                  |
-| `assetStripPrefix` (TypeScript, Java, Python) · `AssetStripPrefix` (C#, Go) · `asset_strip_prefix` (Rust, C++)                    | `string`                                                                         |          | Removed from the start of each asset path when present (e.g. `assets/`).    |
-| `clipToLayer` (TypeScript, Java, Python) · `ClipToLayer` (C#, Go) · `clip_to_layer` (Rust, C++)                                   | `boolean`                                                                        |          | Clip each sprite's commands to its layer's in/out points.                   |
-| `composition` (TypeScript, Java, Python, Rust, C++) · `Composition` (C#, Go)                                                      | `string` \| `null`                                                               |          | Bake only the composition with this name (every composition when unset).    |
-| `defaultLayer` (TypeScript, Java, Python) · `DefaultLayer` (C#, Go) · `default_layer` (Rust, C++)                                 | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null`                           |          | The osu! layer for layers without an assigned one (`Background`).           |
-| `expressionEnabled` (TypeScript, Java, Python) · `ExpressionEnabled` (C#, Go) · `expression_enabled` (Rust, C++)                  | `boolean`                                                                        |          | Evaluate enabled property expressions into sampled channels (default true). |
-| `expressionErrors` (TypeScript, Java, Python) · `ExpressionErrors` (C#, Go) · `expression_errors` (Rust, C++)                     | [AeExpressionErrorMode](/reference/sdk/models/a#AeExpressionErrorMode) \| `null` |          | Expression error policy (`fallback` by default).                            |
-| `expressionMaxSteps` (TypeScript, Java, Python) · `ExpressionMaxSteps` (C#, Go) · `expression_max_steps` (Rust, C++)              | `integer` \| `null`                                                              |          | Maximum expression samples per channel (default 10000).                     |
-| `expressionSampleStepMs` (TypeScript, Java, Python) · `ExpressionSampleStepMs` (C#, Go) · `expression_sample_step_ms` (Rust, C++) | `number` \| `null`                                                               |          | Expression sampling step in milliseconds (default 1000 / 60).               |
-| `includeInvisible` (TypeScript, Java, Python) · `IncludeInvisible` (C#, Go) · `include_invisible` (Rust, C++)                     | `boolean`                                                                        |          | Include layers that are not visible.                                        |
+| Name                                                                                                                              | Type                                                                             | Required | Description                                                                                                   |
+| --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| `assetPrefix` (TypeScript, Java, Python) · `AssetPrefix` (C#, Go) · `asset_prefix` (Rust, C++)                                    | `string`                                                                         |          | Prepended to each asset path (e.g. `sb/`).                                                                    |
+| `assetStripPrefix` (TypeScript, Java, Python) · `AssetStripPrefix` (C#, Go) · `asset_strip_prefix` (Rust, C++)                    | `string`                                                                         |          | Removed from the start of each asset path when present (e.g. `assets/`).                                      |
+| `bakeTextures` (TypeScript, Java, Python) · `BakeTextures` (C#, Go) · `bake_textures` (Rust, C++)                                 | `boolean`                                                                        |          | Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).               |
+| `clipToLayer` (TypeScript, Java, Python) · `ClipToLayer` (C#, Go) · `clip_to_layer` (Rust, C++)                                   | `boolean`                                                                        |          | Clip each sprite's commands to its layer's in/out points.                                                     |
+| `composition` (TypeScript, Java, Python, Rust, C++) · `Composition` (C#, Go)                                                      | `string` \| `null`                                                               |          | Bake only the composition with this name (every composition when unset).                                      |
+| `defaultLayer` (TypeScript, Java, Python) · `DefaultLayer` (C#, Go) · `default_layer` (Rust, C++)                                 | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null`                           |          | The osu! layer for layers without an assigned one (`Background`).                                             |
+| `expandPrecompositions` (TypeScript, Java, Python) · `ExpandPrecompositions` (C#, Go) · `expand_precompositions` (Rust, C++)      | `boolean`                                                                        |          | Expand precomposition layers into their child layers (default true).                                          |
+| `expressionEnabled` (TypeScript, Java, Python) · `ExpressionEnabled` (C#, Go) · `expression_enabled` (Rust, C++)                  | `boolean`                                                                        |          | Evaluate enabled property expressions into sampled channels (default true).                                   |
+| `expressionErrors` (TypeScript, Java, Python) · `ExpressionErrors` (C#, Go) · `expression_errors` (Rust, C++)                     | [AeExpressionErrorMode](/reference/sdk/models/a#AeExpressionErrorMode) \| `null` |          | Expression error policy (`fallback` by default).                                                              |
+| `expressionMaxSteps` (TypeScript, Java, Python) · `ExpressionMaxSteps` (C#, Go) · `expression_max_steps` (Rust, C++)              | `integer` \| `null`                                                              |          | Maximum expression samples per channel (default 10000).                                                       |
+| `expressionSampleStepMs` (TypeScript, Java, Python) · `ExpressionSampleStepMs` (C#, Go) · `expression_sample_step_ms` (Rust, C++) | `number` \| `null`                                                               |          | Expression sampling step in milliseconds (default 1000 / 60).                                                 |
+| `includeInvisible` (TypeScript, Java, Python) · `IncludeInvisible` (C#, Go) · `include_invisible` (Rust, C++)                     | `boolean`                                                                        |          | Include layers that are not visible.                                                                          |
+| `perGlyphText` (TypeScript, Java, Python) · `PerGlyphText` (C#, Go) · `per_glyph_text` (Rust, C++)                                | `boolean`                                                                        |          | Bake text layers as per-glyph sprites with M/S/R/F/C commands.                                                |
+| `textureDirectory` (TypeScript, Java, Python) · `TextureDirectory` (C#, Go) · `texture_directory` (Rust, C++)                     | `string` \| `null`                                                               |          | Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files. |
+| `texturePrefix` (TypeScript, Java, Python) · `TexturePrefix` (C#, Go) · `texture_prefix` (Rust, C++)                              | `string` \| `null`                                                               |          | Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).                                |
+| `textureSupersample` (TypeScript, Java, Python) · `TextureSupersample` (C#, Go) · `texture_supersample` (Rust, C++)               | `integer`                                                                        |          | Supersampling factor used for generated shape/solid textures.                                                 |
 
 ## AeText {#AeText}
 
 A text layer's document details.
 
-| Name                                                                                                       | Type                                                               | Required | Description                                     |
-| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | ----------------------------------------------- |
-| `allCaps` (TypeScript, Java, Python) · `AllCaps` (C#, Go) · `all_caps` (Rust, C++)                         | `boolean`                                                          |          | The allCaps field of AeText.                    |
-| `applyFill` (TypeScript, Java, Python) · `ApplyFill` (C#, Go) · `apply_fill` (Rust, C++)                   | `boolean`                                                          |          | Whether fill is applied.                        |
-| `applyStroke` (TypeScript, Java, Python) · `ApplyStroke` (C#, Go) · `apply_stroke` (Rust, C++)             | `boolean`                                                          |          | Whether stroke is applied.                      |
-| `baselineLocs` (TypeScript, Java, Python) · `BaselineLocs` (C#, Go) · `baseline_locs` (Rust, C++)          | `string` \| `null`                                                 |          | The baselineLocs field of AeText.               |
-| `baselineShift` (TypeScript, Java, Python) · `BaselineShift` (C#, Go) · `baseline_shift` (Rust, C++)       | `number` \| `null`                                                 |          | The baselineShift field of AeText.              |
-| `boxFrame` (TypeScript, Java, Python) · `BoxFrame` (C#, Go) · `box_frame` (Rust, C++)                      | [AeTextBox](/reference/sdk/models/a#AeTextBox) \| `null`           |          | The paragraph (box) text frame.                 |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                                           | `string` \| `null`                                                 |          | The color field of AeText.                      |
-| `fauxBold` (TypeScript, Java, Python) · `FauxBold` (C#, Go) · `faux_bold` (Rust, C++)                      | `boolean`                                                          |          | Whether faux bold is on.                        |
-| `fauxItalic` (TypeScript, Java, Python) · `FauxItalic` (C#, Go) · `faux_italic` (Rust, C++)                | `boolean`                                                          |          | Whether faux italic is on.                      |
-| `fontFamily` (TypeScript, Java, Python) · `FontFamily` (C#, Go) · `font_family` (Rust, C++)                | `string` \| `null`                                                 |          | The fontFamily field of AeText.                 |
-| `fontIndex` (TypeScript, Java, Python) · `FontIndex` (C#, Go) · `font_index` (Rust, C++)                   | `integer` \| `null`                                                |          | The selected font index.                        |
-| `fontLocation` (TypeScript, Java, Python) · `FontLocation` (C#, Go) · `font_location` (Rust, C++)          | `string` \| `null`                                                 |          | The fontLocation field of AeText.               |
-| `fontName` (TypeScript, Java, Python) · `FontName` (C#, Go) · `font_name` (Rust, C++)                      | `string` \| `null`                                                 |          | The fontName field of AeText.                   |
-| `fontSize` (TypeScript, Java, Python) · `FontSize` (C#, Go) · `font_size` (Rust, C++)                      | `number` \| `null`                                                 |          | The fontSize field of AeText.                   |
-| `fontStyle` (TypeScript, Java, Python) · `FontStyle` (C#, Go) · `font_style` (Rust, C++)                   | `string` \| `null`                                                 |          | The fontStyle field of AeText.                  |
-| `fonts` (TypeScript, Java, Python, Rust, C++) · `Fonts` (C#, Go)                                           | `string`[]                                                         |          | The document's font list.                       |
-| `hasColorFill` (TypeScript, Java, Python) · `HasColorFill` (C#, Go) · `has_color_fill` (Rust, C++)         | `boolean`                                                          |          | The hasColorFill field of AeText.               |
-| `hasStroke` (TypeScript, Java, Python) · `HasStroke` (C#, Go) · `has_stroke` (Rust, C++)                   | `boolean`                                                          |          | The hasStroke field of AeText.                  |
-| `horizontal` (TypeScript, Java, Python, Rust, C++) · `Horizontal` (C#, Go)                                 | `boolean`                                                          |          | The horizontal field of AeText.                 |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go)                                           | `string`                                                           |          | The input field of AeText.                      |
-| `justification` (TypeScript, Java, Python, Rust, C++) · `Justification` (C#, Go)                           | `string` \| `null`                                                 |          | The paragraph justification.                    |
-| `kerning` (TypeScript, Java, Python, Rust, C++) · `Kerning` (C#, Go)                                       | [AeKernRun](/reference/sdk/models/a#AeKernRun)[]                   |          | Manual kerning runs.                            |
-| `lineHeight` (TypeScript, Java, Python) · `LineHeight` (C#, Go) · `line_height` (Rust, C++)                | `number` \| `null`                                                 |          | The lineHeight field of AeText.                 |
-| `lineOrientation` (TypeScript, Java, Python) · `LineOrientation` (C#, Go) · `line_orientation` (Rust, C++) | `string` \| `null`                                                 |          | The line orientation (`horizontal`/`vertical`). |
-| `paragraphRuns` (TypeScript, Java, Python) · `ParagraphRuns` (C#, Go) · `paragraph_runs` (Rust, C++)       | [AeTextParagraphRun](/reference/sdk/models/a#AeTextParagraphRun)[] |          | Paragraph runs.                                 |
-| `scaleX` (TypeScript, Java, Python) · `ScaleX` (C#, Go) · `scale_x` (Rust, C++)                            | `number` \| `null`                                                 |          | The scaleX field of AeText.                     |
-| `scaleY` (TypeScript, Java, Python) · `ScaleY` (C#, Go) · `scale_y` (Rust, C++)                            | `number` \| `null`                                                 |          | The scaleY field of AeText.                     |
-| `strokeColor` (TypeScript, Java, Python) · `StrokeColor` (C#, Go) · `stroke_color` (Rust, C++)             | `string` \| `null`                                                 |          | The strokeColor field of AeText.                |
-| `strokeOverFill` (TypeScript, Java, Python) · `StrokeOverFill` (C#, Go) · `stroke_over_fill` (Rust, C++)   | `boolean`                                                          |          | Whether stroke draws over fill.                 |
-| `strokeThickness` (TypeScript, Java, Python) · `StrokeThickness` (C#, Go) · `stroke_thickness` (Rust, C++) | `number` \| `null`                                                 |          | The strokeThickness field of AeText.            |
-| `styleRuns` (TypeScript, Java, Python) · `StyleRuns` (C#, Go) · `style_runs` (Rust, C++)                   | [AeTextStyleRun](/reference/sdk/models/a#AeTextStyleRun)[]         |          | Style runs.                                     |
-| `textComposer` (TypeScript, Java, Python) · `TextComposer` (C#, Go) · `text_composer` (Rust, C++)          | `string` \| `null`                                                 |          | The text composer name.                         |
-| `tracking` (TypeScript, Java, Python, Rust, C++) · `Tracking` (C#, Go)                                     | `number` \| `null`                                                 |          | The tracking field of AeText.                   |
-| `tsume` (TypeScript, Java, Python, Rust, C++) · `Tsume` (C#, Go)                                           | `number` \| `null`                                                 |          | The tsume field of AeText.                      |
+| Name                                                                                                       | Type                                                               | Required | Description                                              |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------------------------------- |
+| `allCaps` (TypeScript, Java, Python) · `AllCaps` (C#, Go) · `all_caps` (Rust, C++)                         | `boolean`                                                          |          | The allCaps field of AeText.                             |
+| `animators` (TypeScript, Java, Python, Rust, C++) · `Animators` (C#, Go)                                   | [AeTextAnimator](/reference/sdk/models/a#AeTextAnimator)[]         |          | Text animators (per-character properties and selectors). |
+| `applyFill` (TypeScript, Java, Python) · `ApplyFill` (C#, Go) · `apply_fill` (Rust, C++)                   | `boolean`                                                          |          | Whether fill is applied.                                 |
+| `applyStroke` (TypeScript, Java, Python) · `ApplyStroke` (C#, Go) · `apply_stroke` (Rust, C++)             | `boolean`                                                          |          | Whether stroke is applied.                               |
+| `baselineLocs` (TypeScript, Java, Python) · `BaselineLocs` (C#, Go) · `baseline_locs` (Rust, C++)          | `string` \| `null`                                                 |          | The baselineLocs field of AeText.                        |
+| `baselineShift` (TypeScript, Java, Python) · `BaselineShift` (C#, Go) · `baseline_shift` (Rust, C++)       | `number` \| `null`                                                 |          | The baselineShift field of AeText.                       |
+| `boxFrame` (TypeScript, Java, Python) · `BoxFrame` (C#, Go) · `box_frame` (Rust, C++)                      | [AeTextBox](/reference/sdk/models/a#AeTextBox) \| `null`           |          | The paragraph (box) text frame.                          |
+| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                                           | `string` \| `null`                                                 |          | The color field of AeText.                               |
+| `fauxBold` (TypeScript, Java, Python) · `FauxBold` (C#, Go) · `faux_bold` (Rust, C++)                      | `boolean`                                                          |          | Whether faux bold is on.                                 |
+| `fauxItalic` (TypeScript, Java, Python) · `FauxItalic` (C#, Go) · `faux_italic` (Rust, C++)                | `boolean`                                                          |          | Whether faux italic is on.                               |
+| `fontFamily` (TypeScript, Java, Python) · `FontFamily` (C#, Go) · `font_family` (Rust, C++)                | `string` \| `null`                                                 |          | The fontFamily field of AeText.                          |
+| `fontIndex` (TypeScript, Java, Python) · `FontIndex` (C#, Go) · `font_index` (Rust, C++)                   | `integer` \| `null`                                                |          | The selected font index.                                 |
+| `fontLocation` (TypeScript, Java, Python) · `FontLocation` (C#, Go) · `font_location` (Rust, C++)          | `string` \| `null`                                                 |          | The fontLocation field of AeText.                        |
+| `fontName` (TypeScript, Java, Python) · `FontName` (C#, Go) · `font_name` (Rust, C++)                      | `string` \| `null`                                                 |          | The fontName field of AeText.                            |
+| `fontSize` (TypeScript, Java, Python) · `FontSize` (C#, Go) · `font_size` (Rust, C++)                      | `number` \| `null`                                                 |          | The fontSize field of AeText.                            |
+| `fontStyle` (TypeScript, Java, Python) · `FontStyle` (C#, Go) · `font_style` (Rust, C++)                   | `string` \| `null`                                                 |          | The fontStyle field of AeText.                           |
+| `fonts` (TypeScript, Java, Python, Rust, C++) · `Fonts` (C#, Go)                                           | `string`[]                                                         |          | The document's font list.                                |
+| `hasColorFill` (TypeScript, Java, Python) · `HasColorFill` (C#, Go) · `has_color_fill` (Rust, C++)         | `boolean`                                                          |          | The hasColorFill field of AeText.                        |
+| `hasStroke` (TypeScript, Java, Python) · `HasStroke` (C#, Go) · `has_stroke` (Rust, C++)                   | `boolean`                                                          |          | The hasStroke field of AeText.                           |
+| `horizontal` (TypeScript, Java, Python, Rust, C++) · `Horizontal` (C#, Go)                                 | `boolean`                                                          |          | The horizontal field of AeText.                          |
+| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go)                                           | `string`                                                           |          | The input field of AeText.                               |
+| `justification` (TypeScript, Java, Python, Rust, C++) · `Justification` (C#, Go)                           | `string` \| `null`                                                 |          | The paragraph justification.                             |
+| `kerning` (TypeScript, Java, Python, Rust, C++) · `Kerning` (C#, Go)                                       | [AeKernRun](/reference/sdk/models/a#AeKernRun)[]                   |          | Manual kerning runs.                                     |
+| `lineHeight` (TypeScript, Java, Python) · `LineHeight` (C#, Go) · `line_height` (Rust, C++)                | `number` \| `null`                                                 |          | The lineHeight field of AeText.                          |
+| `lineOrientation` (TypeScript, Java, Python) · `LineOrientation` (C#, Go) · `line_orientation` (Rust, C++) | `string` \| `null`                                                 |          | The line orientation (`horizontal`/`vertical`).          |
+| `paragraphRuns` (TypeScript, Java, Python) · `ParagraphRuns` (C#, Go) · `paragraph_runs` (Rust, C++)       | [AeTextParagraphRun](/reference/sdk/models/a#AeTextParagraphRun)[] |          | Paragraph runs.                                          |
+| `scaleX` (TypeScript, Java, Python) · `ScaleX` (C#, Go) · `scale_x` (Rust, C++)                            | `number` \| `null`                                                 |          | The scaleX field of AeText.                              |
+| `scaleY` (TypeScript, Java, Python) · `ScaleY` (C#, Go) · `scale_y` (Rust, C++)                            | `number` \| `null`                                                 |          | The scaleY field of AeText.                              |
+| `strokeColor` (TypeScript, Java, Python) · `StrokeColor` (C#, Go) · `stroke_color` (Rust, C++)             | `string` \| `null`                                                 |          | The strokeColor field of AeText.                         |
+| `strokeOverFill` (TypeScript, Java, Python) · `StrokeOverFill` (C#, Go) · `stroke_over_fill` (Rust, C++)   | `boolean`                                                          |          | Whether stroke draws over fill.                          |
+| `strokeThickness` (TypeScript, Java, Python) · `StrokeThickness` (C#, Go) · `stroke_thickness` (Rust, C++) | `number` \| `null`                                                 |          | The strokeThickness field of AeText.                     |
+| `styleRuns` (TypeScript, Java, Python) · `StyleRuns` (C#, Go) · `style_runs` (Rust, C++)                   | [AeTextStyleRun](/reference/sdk/models/a#AeTextStyleRun)[]         |          | Style runs.                                              |
+| `textComposer` (TypeScript, Java, Python) · `TextComposer` (C#, Go) · `text_composer` (Rust, C++)          | `string` \| `null`                                                 |          | The text composer name.                                  |
+| `tracking` (TypeScript, Java, Python, Rust, C++) · `Tracking` (C#, Go)                                     | `number` \| `null`                                                 |          | The tracking field of AeText.                            |
+| `tsume` (TypeScript, Java, Python, Rust, C++) · `Tsume` (C#, Go)                                           | `number` \| `null`                                                 |          | The tsume field of AeText.                               |
+
+## AeTextAnimator {#AeTextAnimator}
+
+A text animator group: per-character properties and selectors.
+
+| Name                                                                       | Type                                                       | Required | Description                                                                                                                                    |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)             | `string`                                                   |          | The animator name.                                                                                                                             |
+| `properties` (TypeScript, Java, Python, Rust, C++) · `Properties` (C#, Go) | `object` \| `null`                                         |          | Animator properties keyed by After Effects match name (positions are pixels, scale/opacities percent, rotation/skew degrees, tracking pixels). |
+| `selectors` (TypeScript, Java, Python, Rust, C++) · `Selectors` (C#, Go)   | [AeTextSelector](/reference/sdk/models/a#AeTextSelector)[] |          | The animator's selectors.                                                                                                                      |
 
 ## AeTextBox {#AeTextBox}
 
@@ -1092,6 +1149,28 @@ A `text` row of a live After Effects extraction.
 | `text_composer` (TypeScript, Java, Python, Rust, C++) · `Text_composer` (C#, Go)             | `string` \| `null`  |          | The text_composer field of AeTextRow.       |
 | `tracking` (TypeScript, Java, Python, Rust, C++) · `Tracking` (C#, Go)                       | `number` \| `null`  |          | The tracking field of AeTextRow.            |
 | `tsume` (TypeScript, Java, Python, Rust, C++) · `Tsume` (C#, Go)                             | `number` \| `null`  |          | The tsume field of AeTextRow.               |
+
+## AeTextSelector {#AeTextSelector}
+
+A text animator selector (range, wiggly, expression).
+
+| Name                                                                                  | Type               | Required | Description                                                                                            |
+| ------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------------------------------------------------------ |
+| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go)                    | `number`           |          | The selector amount in percent.                                                                        |
+| `basedOn` (TypeScript, Java, Python) · `BasedOn` (C#, Go) · `based_on` (Rust, C++)    | `string`           |          | What the selector is based on (`characters`, `charactersExcludingSpaces`, `words`, `lines`, `glyphs`). |
+| `easeHigh` (TypeScript, Java, Python) · `EaseHigh` (C#, Go) · `ease_high` (Rust, C++) | `number`           |          | Ease high in percent.                                                                                  |
+| `easeLow` (TypeScript, Java, Python) · `EaseLow` (C#, Go) · `ease_low` (Rust, C++)    | `number`           |          | Ease low in percent.                                                                                   |
+| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                          | `number`           |          | The selector end.                                                                                      |
+| `expression` (TypeScript, Java, Python, Rust, C++) · `Expression` (C#, Go)            | `string` \| `null` |          | The expression selector source, when present.                                                          |
+| `mode` (TypeScript, Java, Python, Rust, C++) · `Mode` (C#, Go)                        | `string`           |          | The combine mode (`add`, `subtract`, `intersect`, `min`, `max`, `difference`).                         |
+| `offset` (TypeScript, Java, Python, Rust, C++) · `Offset` (C#, Go)                    | `number`           |          | The selector offset.                                                                                   |
+| `properties` (TypeScript, Java, Python, Rust, C++) · `Properties` (C#, Go)            | `object` \| `null` |          | Additional raw selector properties.                                                                    |
+| `randomize` (TypeScript, Java, Python, Rust, C++) · `Randomize` (C#, Go)              | `boolean`          |          | Whether the selector order is randomized.                                                              |
+| `seed` (TypeScript, Java, Python, Rust, C++) · `Seed` (C#, Go)                        | `integer`          |          | The randomize seed.                                                                                    |
+| `shape` (TypeScript, Java, Python, Rust, C++) · `Shape` (C#, Go)                      | `string`           |          | The range shape (`square`, `rampUp`, `rampDown`, `triangle`, `round`, `smooth`).                       |
+| `smoothness` (TypeScript, Java, Python, Rust, C++) · `Smoothness` (C#, Go)            | `number`           |          | The selector smoothness in percent.                                                                    |
+| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                      | `number`           |          | The selector start.                                                                                    |
+| `units` (TypeScript, Java, Python, Rust, C++) · `Units` (C#, Go)                      | `string`           |          | The selector units (`percent`, `index`).                                                               |
 
 ## AeTextStyleRun {#AeTextStyleRun}
 

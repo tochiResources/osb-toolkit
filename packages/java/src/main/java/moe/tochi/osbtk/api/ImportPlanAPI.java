@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.AeBakeResult;
 import moe.tochi.osbtk.model.ImportEstimate;
 import moe.tochi.osbtk.model.ImportPlan;
 import moe.tochi.osbtk.model.ImportPlanBaseNameRequest;
@@ -79,6 +80,133 @@ public class ImportPlanAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for bakeAeProject
+     * @param importPlanFromAeProjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The storyboard and bake report </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call bakeAeProjectCall(@javax.annotation.Nonnull ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = importPlanFromAeProjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/ImportPlan.bakeAeProject";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call bakeAeProjectValidateBeforeCall(@javax.annotation.Nonnull ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'importPlanFromAeProjectRequest' is set
+        if (importPlanFromAeProjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'importPlanFromAeProjectRequest' when calling bakeAeProject(Async)");
+        }
+
+        return bakeAeProjectCall(importPlanFromAeProjectRequest, _callback);
+
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     * @param importPlanFromAeProjectRequest  (required)
+     * @return AeBakeResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The storyboard and bake report </td><td>  -  </td></tr>
+     </table>
+     */
+    public AeBakeResult bakeAeProject(@javax.annotation.Nonnull ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest) throws ApiException {
+        ApiResponse<AeBakeResult> localVarResp = _bakeAeProjectWithHttpInfo(importPlanFromAeProjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     * @param importPlanFromAeProjectRequest  (required)
+     * @return ApiResponse&lt;AeBakeResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The storyboard and bake report </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<AeBakeResult> _bakeAeProjectWithHttpInfo(@javax.annotation.Nonnull ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = bakeAeProjectValidateBeforeCall(importPlanFromAeProjectRequest, null);
+        Type localVarReturnType = new TypeToken<AeBakeResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report. (asynchronously)
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     * @param importPlanFromAeProjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The storyboard and bake report </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call bakeAeProjectAsync(@javax.annotation.Nonnull ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest, final ApiCallback<AeBakeResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = bakeAeProjectValidateBeforeCall(importPlanFromAeProjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<AeBakeResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for baseName
      * @param importPlanBaseNameRequest  (required)

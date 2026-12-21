@@ -24,6 +24,7 @@ from osbtk.models.interop.ae_camera import AeCamera
 from osbtk.models.interop.ae_channel import AeChannel
 from osbtk.models.interop.ae_effect import AeEffect
 from osbtk.models.interop.ae_expression import AeExpression
+from osbtk.models.interop.ae_layer_style import AeLayerStyle
 from osbtk.models.interop.ae_layer_type import AeLayerType
 from osbtk.models.interop.ae_light import AeLight
 from osbtk.models.interop.ae_marker import AeMarker
@@ -69,6 +70,7 @@ class AeLayer(BaseModel):
     index: Annotated[int, Field(strict=True, ge=0)] = Field(description="The 1-based layer index in its composition.")
     label: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The layer label color index.")
     layer_group: Optional[StrictStr] = Field(default=None, description="AeToOsb's `group;<name>;` marker comment, when present.", alias="layerGroup")
+    layer_styles: Optional[List[AeLayerStyle]] = Field(default=None, description="Layer styles (drop shadow, stroke, glows, bevel, overlays).", alias="layerStyles")
     layer_type: AeLayerType = Field(description="The layer type.", alias="layerType")
     light: Optional[AeLight] = Field(default=None, description="Light properties, for light layers.")
     locked: Optional[StrictBool] = Field(default=None, description="Whether the layer is locked.")
@@ -95,7 +97,7 @@ class AeLayer(BaseModel):
     three_d: Optional[StrictBool] = Field(default=None, description="Whether the layer is a 3D layer.", alias="threeD")
     time_remap: Optional[Dict[str, Any]] = Field(default=None, description="The time remap property, when present.", alias="timeRemap")
     visible: Optional[StrictBool] = Field(default=None, description="Whether the layer is visible (video enabled).")
-    __properties: ClassVar[List[str]] = ["additive", "adjustment", "aeLayerId", "audioEnabled", "audioLevelLeft", "audioLevelRight", "autoGen", "blendingMode", "camera", "channels", "collapseTransformations", "comment", "effects", "effectsEnabled", "endTime", "expressions", "frameBlending", "frameRate", "guide", "id", "ignore", "index", "label", "layerGroup", "layerType", "light", "locked", "markers", "masks", "matte", "motionBlur", "name", "origin", "osbLayer", "parentId", "path", "quality", "sampling", "shapes", "shy", "solid", "solo", "sourceAeItemId", "sourceId", "startTime", "stretch", "text", "threeD", "timeRemap", "visible"]
+    __properties: ClassVar[List[str]] = ["additive", "adjustment", "aeLayerId", "audioEnabled", "audioLevelLeft", "audioLevelRight", "autoGen", "blendingMode", "camera", "channels", "collapseTransformations", "comment", "effects", "effectsEnabled", "endTime", "expressions", "frameBlending", "frameRate", "guide", "id", "ignore", "index", "label", "layerGroup", "layerStyles", "layerType", "light", "locked", "markers", "masks", "matte", "motionBlur", "name", "origin", "osbLayer", "parentId", "path", "quality", "sampling", "shapes", "shy", "solid", "solo", "sourceAeItemId", "sourceId", "startTime", "stretch", "text", "threeD", "timeRemap", "visible"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -182,6 +184,12 @@ class AeLayer(BaseModel):
             for _item_expressions in self.expressions:
                 _items.append(_item_expressions.to_dict() if _item_expressions is not None else None)
             _dict['expressions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in layer_styles (list)
+        _items = []
+        if self.layer_styles:
+            for _item_layer_styles in self.layer_styles:
+                _items.append(_item_layer_styles.to_dict() if _item_layer_styles is not None else None)
+            _dict['layerStyles'] = _items
         # override the default output from pydantic by calling `to_dict()` of light
         if self.light:
             _dict['light'] = self.light.to_dict()
@@ -358,6 +366,7 @@ class AeLayer(BaseModel):
             "index": obj.get("index"),
             "label": obj.get("label"),
             "layerGroup": obj.get("layerGroup"),
+            "layerStyles": [AeLayerStyle.from_dict(_item) for _item in obj["layerStyles"]] if obj.get("layerStyles") is not None else None,
             "layerType": obj.get("layerType"),
             "light": AeLight.from_dict(obj["light"]) if obj.get("light") is not None else None,
             "locked": obj.get("locked"),

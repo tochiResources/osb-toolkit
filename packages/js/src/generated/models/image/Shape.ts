@@ -34,6 +34,13 @@ import {
     LinearGradientToJSON,
     LinearGradientToJSONTyped,
 } from '../color/LinearGradient';
+import type { StrokeTaper } from '../curve/StrokeTaper';
+import {
+    StrokeTaperFromJSON,
+    StrokeTaperFromJSONTyped,
+    StrokeTaperToJSON,
+    StrokeTaperToJSONTyped,
+} from '../curve/StrokeTaper';
 import type { CurveKind } from '../curve/CurveKind';
 import {
     CurveKindFromJSON,
@@ -48,6 +55,13 @@ import {
     Vector2ToJSON,
     Vector2ToJSONTyped,
 } from '../core/Vector2';
+import type { GradientFill } from './GradientFill';
+import {
+    GradientFillFromJSON,
+    GradientFillFromJSONTyped,
+    GradientFillToJSON,
+    GradientFillToJSONTyped,
+} from './GradientFill';
 import type { BooleanOperation } from '../curve/BooleanOperation';
 import {
     BooleanOperationFromJSON,
@@ -55,6 +69,13 @@ import {
     BooleanOperationToJSON,
     BooleanOperationToJSONTyped,
 } from '../curve/BooleanOperation';
+import type { FillRule } from './FillRule';
+import {
+    FillRuleFromJSON,
+    FillRuleFromJSONTyped,
+    FillRuleToJSON,
+    FillRuleToJSONTyped,
+} from './FillRule';
 import type { LineCap } from './LineCap';
 import {
     LineCapFromJSON,
@@ -112,6 +133,10 @@ export interface Shape {
      */
     dash?: Array<number> | null;
     /**
+     * Dash pattern offset in pixels (default `0`).
+     */
+    dashOffset?: number | null;
+    /**
      * The fill colour.
      */
     fill?: RgbaColor | null;
@@ -120,9 +145,17 @@ export interface Shape {
      */
     fillGradient?: LinearGradient | null;
     /**
+     * A multi-stop linear/radial gradient fill; highest fill priority.
+     */
+    fillMultiGradient?: GradientFill | null;
+    /**
      * A pattern fill; overrides `fill`.
      */
     fillPattern?: PatternFill | null;
+    /**
+     * How multiple contours are filled (default `nonZero`).
+     */
+    fillRule?: FillRule | null;
     /**
      * The stroke corner join (default `miter`).
      */
@@ -143,6 +176,10 @@ export interface Shape {
      * The stroke colour.
      */
     stroke?: RgbaColor | null;
+    /**
+     * A variable stroke taper/wave profile.
+     */
+    strokeTaper?: StrokeTaper | null;
     /**
      * The stroke width in pixels (default `1`).
      */
@@ -188,14 +225,18 @@ export function ShapeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Sha
         'cornerRadius': json['cornerRadius'] === undefined ? undefined : json['cornerRadius'] === null ? null : json['cornerRadius'],
         'curveKind': json['curveKind'] === undefined ? undefined : json['curveKind'] === null ? null : CurveKindFromJSON(json['curveKind']),
         'dash': json['dash'] === undefined ? undefined : json['dash'] === null ? null : json['dash'],
+        'dashOffset': json['dashOffset'] === undefined ? undefined : json['dashOffset'] === null ? null : json['dashOffset'],
         'fill': json['fill'] === undefined ? undefined : json['fill'] === null ? null : RgbaColorFromJSON(json['fill']),
         'fillGradient': json['fillGradient'] === undefined ? undefined : json['fillGradient'] === null ? null : LinearGradientFromJSON(json['fillGradient']),
+        'fillMultiGradient': json['fillMultiGradient'] === undefined ? undefined : json['fillMultiGradient'] === null ? null : GradientFillFromJSON(json['fillMultiGradient']),
         'fillPattern': json['fillPattern'] === undefined ? undefined : json['fillPattern'] === null ? null : PatternFillFromJSON(json['fillPattern']),
+        'fillRule': json['fillRule'] === undefined ? undefined : json['fillRule'] === null ? null : FillRuleFromJSON(json['fillRule']),
         'join': json['join'] === undefined ? undefined : json['join'] === null ? null : LineJoinFromJSON(json['join']),
         'kind': ShapeKindFromJSON(json['kind']),
         'points': json['points'] === undefined ? undefined : json['points'] === null ? null : ((json['points'] as Array<any>).map(Vector2FromJSON)),
         'size': Vector2FromJSON(json['size']),
         'stroke': json['stroke'] === undefined ? undefined : json['stroke'] === null ? null : RgbaColorFromJSON(json['stroke']),
+        'strokeTaper': json['strokeTaper'] === undefined ? undefined : json['strokeTaper'] === null ? null : StrokeTaperFromJSON(json['strokeTaper']),
         'strokeWidth': json['strokeWidth'] === undefined ? undefined : json['strokeWidth'] === null ? null : json['strokeWidth'],
         'text': json['text'] === undefined ? undefined : json['text'] === null ? null : json['text'],
     };
@@ -225,14 +266,18 @@ export function ShapeToJSONTyped(value?: Shape | null, ignoreDiscriminator: bool
         'cornerRadius': value['cornerRadius'],
         'curveKind': CurveKindToJSON(value['curveKind']),
         'dash': value['dash'],
+        'dashOffset': value['dashOffset'],
         'fill': RgbaColorToJSON(value['fill']),
         'fillGradient': LinearGradientToJSON(value['fillGradient']),
+        'fillMultiGradient': GradientFillToJSON(value['fillMultiGradient']),
         'fillPattern': PatternFillToJSON(value['fillPattern']),
+        'fillRule': FillRuleToJSON(value['fillRule']),
         'join': LineJoinToJSON(value['join']),
         'kind': ShapeKindToJSON(value['kind']),
         'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(Vector2ToJSON)),
         'size': Vector2ToJSON(value['size']),
         'stroke': RgbaColorToJSON(value['stroke']),
+        'strokeTaper': StrokeTaperToJSON(value['strokeTaper']),
         'strokeWidth': value['strokeWidth'],
         'text': value['text'],
     };

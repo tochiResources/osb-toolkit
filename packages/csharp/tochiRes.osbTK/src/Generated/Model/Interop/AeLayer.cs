@@ -87,6 +87,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="index">The 1-based layer index in its composition. (required).</param>
         /// <param name="label">The layer label color index..</param>
         /// <param name="layerGroup">AeToOsb&#39;s &#x60;group;&lt;name&gt;;&#x60; marker comment, when present..</param>
+        /// <param name="layerStyles">Layer styles (drop shadow, stroke, glows, bevel, overlays)..</param>
         /// <param name="layerType">The layer type. (required).</param>
         /// <param name="light">Light properties, for light layers..</param>
         /// <param name="locked">Whether the layer is locked..</param>
@@ -113,7 +114,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="threeD">Whether the layer is a 3D layer..</param>
         /// <param name="timeRemap">The time remap property, when present..</param>
         /// <param name="visible">Whether the layer is visible (video enabled)..</param>
-        public AeLayer(bool additive = default, bool adjustment = default, long? aeLayerId = default, bool audioEnabled = default, double? audioLevelLeft = default, double? audioLevelRight = default, bool autoGen = default, string blendingMode = default, AeCamera camera = default, List<AeChannel> channels = default, bool collapseTransformations = default, string comment = default, List<AeEffect> effects = default, bool effectsEnabled = default, double endTime = default, List<AeExpression> expressions = default, string frameBlending = default, double? frameRate = default, bool guide = default, int id = default, bool ignore = default, int index = default, int? label = default, string layerGroup = default, AeLayerType layerType = default, AeLight light = default, bool locked = default, List<AeMarker> markers = default, List<AeMask> masks = default, AeTrackMatte matte = default, bool motionBlur = default, string name = default, OsbOrigin? origin = default, OsbLayer? osbLayer = default, int? parentId = default, string path = default, string quality = default, string sampling = default, List<AeShape> shapes = default, bool shy = default, AeSolid solid = default, bool solo = default, long? sourceAeItemId = default, int? sourceId = default, double startTime = default, double? stretch = default, AeText text = default, bool threeD = default, Object timeRemap = default, bool visible = default)
+        public AeLayer(bool additive = default, bool adjustment = default, long? aeLayerId = default, bool audioEnabled = default, double? audioLevelLeft = default, double? audioLevelRight = default, bool autoGen = default, string blendingMode = default, AeCamera camera = default, List<AeChannel> channels = default, bool collapseTransformations = default, string comment = default, List<AeEffect> effects = default, bool effectsEnabled = default, double endTime = default, List<AeExpression> expressions = default, string frameBlending = default, double? frameRate = default, bool guide = default, int id = default, bool ignore = default, int index = default, int? label = default, string layerGroup = default, List<AeLayerStyle> layerStyles = default, AeLayerType layerType = default, AeLight light = default, bool locked = default, List<AeMarker> markers = default, List<AeMask> masks = default, AeTrackMatte matte = default, bool motionBlur = default, string name = default, OsbOrigin? origin = default, OsbLayer? osbLayer = default, int? parentId = default, string path = default, string quality = default, string sampling = default, List<AeShape> shapes = default, bool shy = default, AeSolid solid = default, bool solo = default, long? sourceAeItemId = default, int? sourceId = default, double startTime = default, double? stretch = default, AeText text = default, bool threeD = default, Object timeRemap = default, bool visible = default)
         {
             this.EndTime = endTime;
             this.Id = id;
@@ -147,6 +148,7 @@ namespace tochiRes.osbTK.Model
             this.Ignore = ignore;
             this.Label = label;
             this.LayerGroup = layerGroup;
+            this.LayerStyles = layerStyles;
             this.Light = light;
             this.Locked = locked;
             this.Markers = markers;
@@ -360,6 +362,13 @@ namespace tochiRes.osbTK.Model
         public string LayerGroup { get; set; }
 
         /// <summary>
+        /// Layer styles (drop shadow, stroke, glows, bevel, overlays).
+        /// </summary>
+        /// <value>Layer styles (drop shadow, stroke, glows, bevel, overlays).</value>
+        [DataMember(Name = "layerStyles", EmitDefaultValue = false)]
+        public List<AeLayerStyle> LayerStyles { get; set; }
+
+        /// <summary>
         /// Light properties, for light layers.
         /// </summary>
         /// <value>Light properties, for light layers.</value>
@@ -552,6 +561,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  Label: ").Append(Label).Append("\n");
             sb.Append("  LayerGroup: ").Append(LayerGroup).Append("\n");
+            sb.Append("  LayerStyles: ").Append(LayerStyles).Append("\n");
             sb.Append("  LayerType: ").Append(LayerType).Append("\n");
             sb.Append("  Light: ").Append(Light).Append("\n");
             sb.Append("  Locked: ").Append(Locked).Append("\n");

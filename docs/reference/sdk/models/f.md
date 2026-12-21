@@ -62,6 +62,12 @@ The filesystem context a generator request runs in.
 
 One of `"native"`, `"memory"`.
 
+## FillRule {#FillRule}
+
+How the interior of a shape with multiple contours is filled.
+
+One of `"NonZero"`, `"EvenOdd"`.
+
 ## FitRequest {#FitRequest}
 
 A curve-fitting request: approximate a polyline with cubic Béziers.

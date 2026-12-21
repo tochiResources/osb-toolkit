@@ -15683,12 +15683,24 @@ pub struct TextStyleCreateOptions {
     /// How lines align inside the block.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub align: Option<models::TextAlign>,
+    /// Paragraph box height; glyphs outside are clipped when rendered.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub box_height: Option<f64>,
+    /// Paragraph box width used for wrapping and alignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub box_width: Option<f64>,
     /// The reading direction.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub direction: Option<models::TextDirection>,
     /// Image effects (glow, shadow, outline, gradient, pattern, ...) applied to each rendered image.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub effects: Option<models::ImageOptions>,
+    /// Paragraph justification; overrides `align` when set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub justify: Option<models::TextJustify>,
+    /// Per-character manual kerning runs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kerning: Option<Vec<models::TextKernRun>>,
     /// Extra space between characters in pixels (tracking).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub letter_spacing: Option<f64>,
@@ -15701,6 +15713,9 @@ pub struct TextStyleCreateOptions {
     /// Transparent pixels around each rendered image, leaving room for effects.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub padding: Option<i32>,
+    /// Per-character style runs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub runs: Option<Vec<models::TextStyleRun>>,
     /// Extra space added to whitespace characters in pixels.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub word_spacing: Option<f64>,
@@ -39302,6 +39317,18 @@ impl ImageGen {
 pub struct ImportPlan;
 
 impl ImportPlan {
+    /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+    pub fn bake_ae_project(
+        options: impl Into<ImportPlanFromAeProjectOptions>,
+    ) -> Result<models::AeBakeResult, Error> {
+        let options: ImportPlanFromAeProjectOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ImportPlan.bakeAeProject"));
+        }
+        crate::client::call::<models::AeBakeResult>(request)
+    }
+
     /// The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
     pub fn base_name(options: impl Into<ImportPlanBaseNameOptions>) -> Result<String, Error> {
         let options: ImportPlanBaseNameOptions = options.into();

@@ -64,9 +64,41 @@ export interface AeShape {
      */
     gradientType?: string | null;
     /**
+     * Shape group transform anchor x.
+     */
+    groupAnchorX?: number | null;
+    /**
+     * Shape group transform anchor y.
+     */
+    groupAnchorY?: number | null;
+    /**
+     * Shape group opacity in percent.
+     */
+    groupOpacity?: number | null;
+    /**
      * The shape group path (`name/name`), when nested.
      */
     groupPath?: string | null;
+    /**
+     * Shape group transform position x.
+     */
+    groupPositionX?: number | null;
+    /**
+     * Shape group transform position y.
+     */
+    groupPositionY?: number | null;
+    /**
+     * Shape group transform rotation in degrees.
+     */
+    groupRotation?: number | null;
+    /**
+     * Shape group transform scale x (percent).
+     */
+    groupScaleX?: number | null;
+    /**
+     * Shape group transform scale y (percent).
+     */
+    groupScaleY?: number | null;
     /**
      * The hasDash field of AeShape.
      */
@@ -271,7 +303,15 @@ export function AeShapeFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
         'gradientStartX': json['gradientStartX'] === undefined ? undefined : json['gradientStartX'] === null ? null : json['gradientStartX'],
         'gradientStartY': json['gradientStartY'] === undefined ? undefined : json['gradientStartY'] === null ? null : json['gradientStartY'],
         'gradientType': json['gradientType'] === undefined ? undefined : json['gradientType'] === null ? null : json['gradientType'],
+        'groupAnchorX': json['groupAnchorX'] === undefined ? undefined : json['groupAnchorX'] === null ? null : json['groupAnchorX'],
+        'groupAnchorY': json['groupAnchorY'] === undefined ? undefined : json['groupAnchorY'] === null ? null : json['groupAnchorY'],
+        'groupOpacity': json['groupOpacity'] === undefined ? undefined : json['groupOpacity'] === null ? null : json['groupOpacity'],
         'groupPath': json['groupPath'] === undefined ? undefined : json['groupPath'] === null ? null : json['groupPath'],
+        'groupPositionX': json['groupPositionX'] === undefined ? undefined : json['groupPositionX'] === null ? null : json['groupPositionX'],
+        'groupPositionY': json['groupPositionY'] === undefined ? undefined : json['groupPositionY'] === null ? null : json['groupPositionY'],
+        'groupRotation': json['groupRotation'] === undefined ? undefined : json['groupRotation'] === null ? null : json['groupRotation'],
+        'groupScaleX': json['groupScaleX'] === undefined ? undefined : json['groupScaleX'] === null ? null : json['groupScaleX'],
+        'groupScaleY': json['groupScaleY'] === undefined ? undefined : json['groupScaleY'] === null ? null : json['groupScaleY'],
         'hasDash': json['hasDash'] == null ? undefined : json['hasDash'],
         'hasFill': json['hasFill'] == null ? undefined : json['hasFill'],
         'hasStroke': json['hasStroke'] == null ? undefined : json['hasStroke'],
@@ -345,7 +385,15 @@ export function AeShapeToJSONTyped(value?: AeShape | null, ignoreDiscriminator: 
         'gradientStartX': value['gradientStartX'],
         'gradientStartY': value['gradientStartY'],
         'gradientType': value['gradientType'],
+        'groupAnchorX': value['groupAnchorX'],
+        'groupAnchorY': value['groupAnchorY'],
+        'groupOpacity': value['groupOpacity'],
         'groupPath': value['groupPath'],
+        'groupPositionX': value['groupPositionX'],
+        'groupPositionY': value['groupPositionY'],
+        'groupRotation': value['groupRotation'],
+        'groupScaleX': value['groupScaleX'],
+        'groupScaleY': value['groupScaleY'],
         'hasDash': value['hasDash'],
         'hasFill': value['hasFill'],
         'hasStroke': value['hasStroke'],

@@ -85,6 +85,18 @@ class ImportPlanBase {
 public:
     /// Pure virtual destructor so the stateless base client cannot be instantiated.
     virtual ~ImportPlanBase() = 0;
+    /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+    static Json bake_ae_project(const ImportPlanFromAeProjectOptions& options);
+
+    /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+    template <typename T, std::enable_if_t<std::is_constructible_v<AeProject, T>, int> = 0> static Json bake_ae_project(T&& value);
+
+    /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+    static Json bake_ae_project(AeProject project, std::optional<AeStoryboardOptions> options);
+
+    /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+    static Json bake_ae_project(AeProject project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate);
+
     /// The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
     static std::string base_name(const ImportPlanBaseNameOptions& options);
 

@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.AeKernRun;
+import moe.tochi.osbtk.model.AeTextAnimator;
 import moe.tochi.osbtk.model.AeTextBox;
 import moe.tochi.osbtk.model.AeTextParagraphRun;
 import moe.tochi.osbtk.model.AeTextStyleRun;
@@ -62,6 +63,11 @@ public class AeText {
   @SerializedName(SERIALIZED_NAME_ALL_CAPS)
   @javax.annotation.Nullable
   private Boolean allCaps = false;
+
+  public static final String SERIALIZED_NAME_ANIMATORS = "animators";
+  @SerializedName(SERIALIZED_NAME_ANIMATORS)
+  @javax.annotation.Nullable
+  private List<AeTextAnimator> animators = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_APPLY_FILL = "applyFill";
   @SerializedName(SERIALIZED_NAME_APPLY_FILL)
@@ -247,6 +253,33 @@ public class AeText {
 
   public void setAllCaps(@javax.annotation.Nullable Boolean allCaps) {
     this.allCaps = allCaps;
+  }
+
+
+  public AeText animators(@javax.annotation.Nullable List<AeTextAnimator> animators) {
+    this.animators = animators;
+    return this;
+  }
+
+  public AeText addAnimatorsItem(AeTextAnimator animatorsItem) {
+    if (this.animators == null) {
+      this.animators = new ArrayList<>();
+    }
+    this.animators.add(animatorsItem);
+    return this;
+  }
+
+  /**
+   * Text animators (per-character properties and selectors).
+   * @return animators
+   */
+  @javax.annotation.Nullable
+  public List<AeTextAnimator> getAnimators() {
+    return animators;
+  }
+
+  public void setAnimators(@javax.annotation.Nullable List<AeTextAnimator> animators) {
+    this.animators = animators;
   }
 
 
@@ -921,6 +954,7 @@ public class AeText {
     }
     AeText aeText = (AeText) o;
     return Objects.equals(this.allCaps, aeText.allCaps) &&
+        Objects.equals(this.animators, aeText.animators) &&
         Objects.equals(this.applyFill, aeText.applyFill) &&
         Objects.equals(this.applyStroke, aeText.applyStroke) &&
         Objects.equals(this.baselineLocs, aeText.baselineLocs) &&
@@ -962,7 +996,7 @@ public class AeText {
 
   @Override
   public int hashCode() {
-    return Objects.hash(allCaps, applyFill, applyStroke, baselineLocs, baselineShift, boxFrame, color, fauxBold, fauxItalic, fontFamily, fontIndex, fontLocation, fontName, fontSize, fontStyle, fonts, hasColorFill, hasStroke, horizontal, input, justification, kerning, lineHeight, lineOrientation, paragraphRuns, scaleX, scaleY, strokeColor, strokeOverFill, strokeThickness, styleRuns, textComposer, tracking, tsume);
+    return Objects.hash(allCaps, animators, applyFill, applyStroke, baselineLocs, baselineShift, boxFrame, color, fauxBold, fauxItalic, fontFamily, fontIndex, fontLocation, fontName, fontSize, fontStyle, fonts, hasColorFill, hasStroke, horizontal, input, justification, kerning, lineHeight, lineOrientation, paragraphRuns, scaleX, scaleY, strokeColor, strokeOverFill, strokeThickness, styleRuns, textComposer, tracking, tsume);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -977,6 +1011,7 @@ public class AeText {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeText {\n");
     sb.append("    allCaps: ").append(toIndentedString(allCaps)).append("\n");
+    sb.append("    animators: ").append(toIndentedString(animators)).append("\n");
     sb.append("    applyFill: ").append(toIndentedString(applyFill)).append("\n");
     sb.append("    applyStroke: ").append(toIndentedString(applyStroke)).append("\n");
     sb.append("    baselineLocs: ").append(toIndentedString(baselineLocs)).append("\n");
@@ -1028,7 +1063,7 @@ public class AeText {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("allCaps", "applyFill", "applyStroke", "baselineLocs", "baselineShift", "boxFrame", "color", "fauxBold", "fauxItalic", "fontFamily", "fontIndex", "fontLocation", "fontName", "fontSize", "fontStyle", "fonts", "hasColorFill", "hasStroke", "horizontal", "input", "justification", "kerning", "lineHeight", "lineOrientation", "paragraphRuns", "scaleX", "scaleY", "strokeColor", "strokeOverFill", "strokeThickness", "styleRuns", "textComposer", "tracking", "tsume"));
+    openapiFields = new HashSet<String>(Arrays.asList("allCaps", "animators", "applyFill", "applyStroke", "baselineLocs", "baselineShift", "boxFrame", "color", "fauxBold", "fauxItalic", "fontFamily", "fontIndex", "fontLocation", "fontName", "fontSize", "fontStyle", "fonts", "hasColorFill", "hasStroke", "horizontal", "input", "justification", "kerning", "lineHeight", "lineOrientation", "paragraphRuns", "scaleX", "scaleY", "strokeColor", "strokeOverFill", "strokeThickness", "styleRuns", "textComposer", "tracking", "tsume"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1055,6 +1090,20 @@ public class AeText {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("animators") != null && !jsonObj.get("animators").isJsonNull()) {
+        JsonArray jsonArrayanimators = jsonObj.getAsJsonArray("animators");
+        if (jsonArrayanimators != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("animators").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `animators` to be an array in the JSON string but got `%s`", jsonObj.get("animators").toString()));
+          }
+
+          // validate the optional field `animators` (array)
+          for (int i = 0; i < jsonArrayanimators.size(); i++) {
+            AeTextAnimator.validateJsonElement(jsonArrayanimators.get(i));
+          };
+        }
+      }
       if ((jsonObj.get("baselineLocs") != null && !jsonObj.get("baselineLocs").isJsonNull()) && !jsonObj.get("baselineLocs").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `baselineLocs` to be a primitive type in the JSON string but got `%s`", jsonObj.get("baselineLocs").toString()));
       }

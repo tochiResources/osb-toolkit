@@ -25,6 +25,9 @@ from osbtk.models.image.image_options import ImageOptions
 from osbtk.models.text.text_align import TextAlign
 from osbtk.models.text.text_direction import TextDirection
 from osbtk.models.text.text_font import TextFont
+from osbtk.models.text.text_justify import TextJustify
+from osbtk.models.text.text_kern_run import TextKernRun
+from osbtk.models.text.text_style_run import TextStyleRun
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,17 +37,22 @@ class TextStyle(BaseModel):
     The look and layout of a text.
     """ # noqa: E501
     align: Optional[TextAlign] = Field(default=None, description="How lines align inside the block.")
+    box_height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Paragraph box height; glyphs outside are clipped when rendered.", alias="boxHeight")
+    box_width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Paragraph box width used for wrapping and alignment.", alias="boxWidth")
     color: Optional[Color4] = Field(default=None, description="The fill color.")
     direction: Optional[TextDirection] = Field(default=None, description="The reading direction.")
     effects: Optional[ImageOptions] = Field(default=None, description="Image effects (glow, shadow, outline, gradient, pattern, ...) applied to each rendered image.")
     font: Optional[TextFont] = Field(default=None, description="The font.")
+    justify: Optional[TextJustify] = Field(default=None, description="Paragraph justification; overrides `align` when set.")
+    kerning: Optional[List[TextKernRun]] = Field(default=None, description="Per-character manual kerning runs.")
     letter_spacing: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Extra space between characters in pixels (tracking).", alias="letterSpacing")
     line_height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The line height as a multiple of the font's natural line height.", alias="lineHeight")
     max_width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Wrap horizontal lines longer than this many pixels at word boundaries.", alias="maxWidth")
     padding: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Transparent pixels around each rendered image, leaving room for effects.")
+    runs: Optional[List[TextStyleRun]] = Field(default=None, description="Per-character style runs.")
     size: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The font size in pixels (the em height).")
     word_spacing: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Extra space added to whitespace characters in pixels.", alias="wordSpacing")
-    __properties: ClassVar[List[str]] = ["align", "color", "direction", "effects", "font", "letterSpacing", "lineHeight", "maxWidth", "padding", "size", "wordSpacing"]
+    __properties: ClassVar[List[str]] = ["align", "boxHeight", "boxWidth", "color", "direction", "effects", "font", "justify", "kerning", "letterSpacing", "lineHeight", "maxWidth", "padding", "runs", "size", "wordSpacing"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,10 +102,37 @@ class TextStyle(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of font
         if self.font:
             _dict['font'] = self.font.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in kerning (list)
+        _items = []
+        if self.kerning:
+            for _item_kerning in self.kerning:
+                _items.append(_item_kerning.to_dict() if _item_kerning is not None else None)
+            _dict['kerning'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in runs (list)
+        _items = []
+        if self.runs:
+            for _item_runs in self.runs:
+                _items.append(_item_runs.to_dict() if _item_runs is not None else None)
+            _dict['runs'] = _items
+        # set to None if box_height (nullable) is None
+        # and model_fields_set contains the field
+        if self.box_height is None and "box_height" in self.model_fields_set:
+            _dict['boxHeight'] = None
+
+        # set to None if box_width (nullable) is None
+        # and model_fields_set contains the field
+        if self.box_width is None and "box_width" in self.model_fields_set:
+            _dict['boxWidth'] = None
+
         # set to None if effects (nullable) is None
         # and model_fields_set contains the field
         if self.effects is None and "effects" in self.model_fields_set:
             _dict['effects'] = None
+
+        # set to None if justify (nullable) is None
+        # and model_fields_set contains the field
+        if self.justify is None and "justify" in self.model_fields_set:
+            _dict['justify'] = None
 
         # set to None if max_width (nullable) is None
         # and model_fields_set contains the field
@@ -117,14 +152,19 @@ class TextStyle(BaseModel):
 
         _obj = cls.model_validate({
             "align": obj.get("align"),
+            "boxHeight": obj.get("boxHeight"),
+            "boxWidth": obj.get("boxWidth"),
             "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
             "direction": obj.get("direction"),
             "effects": ImageOptions.from_dict(obj["effects"]) if obj.get("effects") is not None else None,
             "font": TextFont.from_dict(obj["font"]) if obj.get("font") is not None else None,
+            "justify": obj.get("justify"),
+            "kerning": [TextKernRun.from_dict(_item) for _item in obj["kerning"]] if obj.get("kerning") is not None else None,
             "letterSpacing": obj.get("letterSpacing"),
             "lineHeight": obj.get("lineHeight"),
             "maxWidth": obj.get("maxWidth"),
             "padding": obj.get("padding"),
+            "runs": [TextStyleRun.from_dict(_item) for _item in obj["runs"]] if obj.get("runs") is not None else None,
             "size": obj.get("size"),
             "wordSpacing": obj.get("wordSpacing")
         })

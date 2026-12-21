@@ -35,12 +35,18 @@ type Shape struct {
 	CurveKind NullableCurveKind `json:"curveKind,omitempty"`
 	// A dash pattern as `[dash, gap]` lengths.
 	Dash []float64 `json:"dash,omitempty"`
+	// Dash pattern offset in pixels (default `0`).
+	DashOffset NullableFloat64 `json:"dashOffset,omitempty"`
 	// The fill colour.
 	Fill NullableRgbaColor `json:"fill,omitempty"`
 	// A linear-gradient fill; overrides `fill`.
 	FillGradient NullableLinearGradient `json:"fillGradient,omitempty"`
+	// A multi-stop linear/radial gradient fill; highest fill priority.
+	FillMultiGradient NullableGradientFill `json:"fillMultiGradient,omitempty"`
 	// A pattern fill; overrides `fill`.
 	FillPattern NullablePatternFill `json:"fillPattern,omitempty"`
+	// How multiple contours are filled (default `nonZero`).
+	FillRule NullableFillRule `json:"fillRule,omitempty"`
 	// The stroke corner join (default `miter`).
 	Join NullableLineJoin `json:"join,omitempty"`
 	// The shape kind.
@@ -51,6 +57,8 @@ type Shape struct {
 	Size Vector2 `json:"size"`
 	// The stroke colour.
 	Stroke NullableRgbaColor `json:"stroke,omitempty"`
+	// A variable stroke taper/wave profile.
+	StrokeTaper NullableStrokeTaper `json:"strokeTaper,omitempty"`
 	// The stroke width in pixels (default `1`).
 	StrokeWidth NullableFloat64 `json:"strokeWidth,omitempty"`
 	// The text payload for a `Text` shape.
@@ -341,6 +349,49 @@ func (o *Shape) SetDash(v []float64) {
 	o.Dash = v
 }
 
+// GetDashOffset returns the DashOffset field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetDashOffset() float64 {
+	if o == nil || IsNil(o.DashOffset.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.DashOffset.Get()
+}
+
+// GetDashOffsetOk returns a tuple with the DashOffset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetDashOffsetOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DashOffset.Get(), o.DashOffset.IsSet()
+}
+
+// HasDashOffset returns a boolean if a field has been set.
+func (o *Shape) HasDashOffset() bool {
+	if o != nil && o.DashOffset.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDashOffset gets a reference to the given NullableFloat64 and assigns it to the DashOffset field.
+func (o *Shape) SetDashOffset(v float64) {
+	o.DashOffset.Set(&v)
+}
+
+// SetDashOffsetNil sets the value for DashOffset to be an explicit nil
+func (o *Shape) SetDashOffsetNil() {
+	o.DashOffset.Set(nil)
+}
+
+// UnsetDashOffset ensures that no value is present for DashOffset, not even an explicit nil
+func (o *Shape) UnsetDashOffset() {
+	o.DashOffset.Unset()
+}
+
 // GetFill returns the Fill field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Shape) GetFill() RgbaColor {
 	if o == nil || IsNil(o.Fill.Get()) {
@@ -427,6 +478,49 @@ func (o *Shape) UnsetFillGradient() {
 	o.FillGradient.Unset()
 }
 
+// GetFillMultiGradient returns the FillMultiGradient field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetFillMultiGradient() GradientFill {
+	if o == nil || IsNil(o.FillMultiGradient.Get()) {
+		var ret GradientFill
+		return ret
+	}
+	return *o.FillMultiGradient.Get()
+}
+
+// GetFillMultiGradientOk returns a tuple with the FillMultiGradient field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetFillMultiGradientOk() (*GradientFill, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FillMultiGradient.Get(), o.FillMultiGradient.IsSet()
+}
+
+// HasFillMultiGradient returns a boolean if a field has been set.
+func (o *Shape) HasFillMultiGradient() bool {
+	if o != nil && o.FillMultiGradient.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFillMultiGradient gets a reference to the given NullableGradientFill and assigns it to the FillMultiGradient field.
+func (o *Shape) SetFillMultiGradient(v GradientFill) {
+	o.FillMultiGradient.Set(&v)
+}
+
+// SetFillMultiGradientNil sets the value for FillMultiGradient to be an explicit nil
+func (o *Shape) SetFillMultiGradientNil() {
+	o.FillMultiGradient.Set(nil)
+}
+
+// UnsetFillMultiGradient ensures that no value is present for FillMultiGradient, not even an explicit nil
+func (o *Shape) UnsetFillMultiGradient() {
+	o.FillMultiGradient.Unset()
+}
+
 // GetFillPattern returns the FillPattern field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Shape) GetFillPattern() PatternFill {
 	if o == nil || IsNil(o.FillPattern.Get()) {
@@ -468,6 +562,49 @@ func (o *Shape) SetFillPatternNil() {
 // UnsetFillPattern ensures that no value is present for FillPattern, not even an explicit nil
 func (o *Shape) UnsetFillPattern() {
 	o.FillPattern.Unset()
+}
+
+// GetFillRule returns the FillRule field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetFillRule() FillRule {
+	if o == nil || IsNil(o.FillRule.Get()) {
+		var ret FillRule
+		return ret
+	}
+	return *o.FillRule.Get()
+}
+
+// GetFillRuleOk returns a tuple with the FillRule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetFillRuleOk() (*FillRule, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FillRule.Get(), o.FillRule.IsSet()
+}
+
+// HasFillRule returns a boolean if a field has been set.
+func (o *Shape) HasFillRule() bool {
+	if o != nil && o.FillRule.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFillRule gets a reference to the given NullableFillRule and assigns it to the FillRule field.
+func (o *Shape) SetFillRule(v FillRule) {
+	o.FillRule.Set(&v)
+}
+
+// SetFillRuleNil sets the value for FillRule to be an explicit nil
+func (o *Shape) SetFillRuleNil() {
+	o.FillRule.Set(nil)
+}
+
+// UnsetFillRule ensures that no value is present for FillRule, not even an explicit nil
+func (o *Shape) UnsetFillRule() {
+	o.FillRule.Unset()
 }
 
 // GetJoin returns the Join field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -637,6 +774,49 @@ func (o *Shape) UnsetStroke() {
 	o.Stroke.Unset()
 }
 
+// GetStrokeTaper returns the StrokeTaper field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetStrokeTaper() StrokeTaper {
+	if o == nil || IsNil(o.StrokeTaper.Get()) {
+		var ret StrokeTaper
+		return ret
+	}
+	return *o.StrokeTaper.Get()
+}
+
+// GetStrokeTaperOk returns a tuple with the StrokeTaper field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetStrokeTaperOk() (*StrokeTaper, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StrokeTaper.Get(), o.StrokeTaper.IsSet()
+}
+
+// HasStrokeTaper returns a boolean if a field has been set.
+func (o *Shape) HasStrokeTaper() bool {
+	if o != nil && o.StrokeTaper.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStrokeTaper gets a reference to the given NullableStrokeTaper and assigns it to the StrokeTaper field.
+func (o *Shape) SetStrokeTaper(v StrokeTaper) {
+	o.StrokeTaper.Set(&v)
+}
+
+// SetStrokeTaperNil sets the value for StrokeTaper to be an explicit nil
+func (o *Shape) SetStrokeTaperNil() {
+	o.StrokeTaper.Set(nil)
+}
+
+// UnsetStrokeTaper ensures that no value is present for StrokeTaper, not even an explicit nil
+func (o *Shape) UnsetStrokeTaper() {
+	o.StrokeTaper.Unset()
+}
+
 // GetStrokeWidth returns the StrokeWidth field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Shape) GetStrokeWidth() float64 {
 	if o == nil || IsNil(o.StrokeWidth.Get()) {
@@ -752,14 +932,23 @@ func (o Shape) ToMap() (map[string]interface{}, error) {
 	if o.Dash != nil {
 		toSerialize["dash"] = o.Dash
 	}
+	if o.DashOffset.IsSet() {
+		toSerialize["dashOffset"] = o.DashOffset.Get()
+	}
 	if o.Fill.IsSet() {
 		toSerialize["fill"] = o.Fill.Get()
 	}
 	if o.FillGradient.IsSet() {
 		toSerialize["fillGradient"] = o.FillGradient.Get()
 	}
+	if o.FillMultiGradient.IsSet() {
+		toSerialize["fillMultiGradient"] = o.FillMultiGradient.Get()
+	}
 	if o.FillPattern.IsSet() {
 		toSerialize["fillPattern"] = o.FillPattern.Get()
+	}
+	if o.FillRule.IsSet() {
+		toSerialize["fillRule"] = o.FillRule.Get()
 	}
 	if o.Join.IsSet() {
 		toSerialize["join"] = o.Join.Get()
@@ -771,6 +960,9 @@ func (o Shape) ToMap() (map[string]interface{}, error) {
 	toSerialize["size"] = o.Size
 	if o.Stroke.IsSet() {
 		toSerialize["stroke"] = o.Stroke.Get()
+	}
+	if o.StrokeTaper.IsSet() {
+		toSerialize["strokeTaper"] = o.StrokeTaper.Get()
 	}
 	if o.StrokeWidth.IsSet() {
 		toSerialize["strokeWidth"] = o.StrokeWidth.Get()

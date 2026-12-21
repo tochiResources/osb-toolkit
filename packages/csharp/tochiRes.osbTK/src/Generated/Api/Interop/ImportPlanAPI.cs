@@ -30,6 +30,26 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </summary>
+        /// <remarks>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="importPlanFromAeProjectRequest"></param>
+        /// <returns>AeBakeResult</returns>
+        AeBakeResult BakeAeProject(ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest);
+
+        /// <summary>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </summary>
+        /// <remarks>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="importPlanFromAeProjectRequest"></param>
+        /// <returns>ApiResponse of AeBakeResult</returns>
+        /// <summary>
         /// The storyboard base name for a mapset folder and optional beatmap metadata: &#x60;&lt;mapsetId&gt; &lt;artist&gt; - &lt;title&gt;&#x60;.
         /// </summary>
         /// <remarks>
@@ -118,6 +138,28 @@ namespace tochiRes.osbTK.Api
     public interface IImportPlanAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </summary>
+        /// <remarks>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="importPlanFromAeProjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AeBakeResult</returns>
+        System.Threading.Tasks.Task<AeBakeResult> BakeAeProjectAsync(ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </summary>
+        /// <remarks>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="importPlanFromAeProjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AeBakeResult)</returns>
         /// <summary>
         /// The storyboard base name for a mapset folder and optional beatmap metadata: &#x60;&lt;mapsetId&gt; &lt;artist&gt; - &lt;title&gt;&#x60;.
         /// </summary>
@@ -417,6 +459,123 @@ namespace tochiRes.osbTK.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report. Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="importPlanFromAeProjectRequest"></param>
+        /// <returns>AeBakeResult</returns>
+        public AeBakeResult BakeAeProject(ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AeBakeResult> localVarResponse = _BakeAeProjectWithHttpInfo(importPlanFromAeProjectRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report. Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="importPlanFromAeProjectRequest"></param>
+        /// <returns>ApiResponse of AeBakeResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<AeBakeResult> _BakeAeProjectWithHttpInfo(ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest)
+        {
+            // verify the required parameter 'importPlanFromAeProjectRequest' is set
+            if (importPlanFromAeProjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'importPlanFromAeProjectRequest' when calling ImportPlanAPI->BakeAeProject");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = importPlanFromAeProjectRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AeBakeResult>("/bridge/ImportPlan.bakeAeProject", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BakeAeProject", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report. Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="importPlanFromAeProjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AeBakeResult</returns>
+        public async System.Threading.Tasks.Task<AeBakeResult> BakeAeProjectAsync(ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AeBakeResult> localVarResponse = await _BakeAeProjectWithHttpInfoAsync(importPlanFromAeProjectRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report. Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="importPlanFromAeProjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AeBakeResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<AeBakeResult>> _BakeAeProjectWithHttpInfoAsync(ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'importPlanFromAeProjectRequest' is set
+            if (importPlanFromAeProjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'importPlanFromAeProjectRequest' when calling ImportPlanAPI->BakeAeProject");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = importPlanFromAeProjectRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AeBakeResult>("/bridge/ImportPlan.bakeAeProject", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BakeAeProject", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

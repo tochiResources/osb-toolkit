@@ -120,8 +120,11 @@ import type { StorybrewScriptOptions } from '../models/interop/StorybrewScriptOp
 import type { TextAlign } from '../models/text/TextAlign';
 import type { TextDirection } from '../models/text/TextDirection';
 import type { TextFont } from '../models/text/TextFont';
+import type { TextJustify } from '../models/text/TextJustify';
+import type { TextKernRun } from '../models/text/TextKernRun';
 import type { TextOptions } from '../models/text/TextOptions';
 import type { TextStyle } from '../models/text/TextStyle';
+import type { TextStyleRun } from '../models/text/TextStyleRun';
 import type { TextUnit } from '../models/text/TextUnit';
 import type { TimelineContext } from '../models/timeline/TimelineContext';
 import type { TimelineTree } from '../models/timeline/TimelineTree';
@@ -12445,6 +12448,14 @@ export interface TextStyleCreateOptions {
      */
     align?: TextAlign;
     /**
+     * Paragraph box height; glyphs outside are clipped when rendered.
+     */
+    boxHeight?: number | null;
+    /**
+     * Paragraph box width used for wrapping and alignment.
+     */
+    boxWidth?: number | null;
+    /**
      * The fill color.
      */
     color?: Color4;
@@ -12460,6 +12471,14 @@ export interface TextStyleCreateOptions {
      * The font.
      */
     font?: TextFont;
+    /**
+     * Paragraph justification; overrides `align` when set.
+     */
+    justify?: TextJustify | null;
+    /**
+     * Per-character manual kerning runs.
+     */
+    kerning?: TextKernRun[];
     /**
      * Extra space between characters in pixels (tracking).
      */
@@ -12477,6 +12496,10 @@ export interface TextStyleCreateOptions {
      */
     padding?: number;
     /**
+     * Per-character style runs.
+     */
+    runs?: TextStyleRun[];
+    /**
      * The font size in pixels (the em height).
      */
     size?: number;
@@ -12488,7 +12511,7 @@ export interface TextStyleCreateOptions {
 
 /** Type guard for {@link TextStyleCreateOptions}. */
 export function isTextStyleCreateOptions(value: unknown): value is TextStyleCreateOptions {
-    return typeof value === 'object' && value !== null && ('align' in value || 'color' in value || 'direction' in value || 'effects' in value || 'font' in value || 'letterSpacing' in value || 'lineHeight' in value || 'maxWidth' in value || 'padding' in value || 'size' in value || 'wordSpacing' in value);
+    return typeof value === 'object' && value !== null && ('align' in value || 'boxHeight' in value || 'boxWidth' in value || 'color' in value || 'direction' in value || 'effects' in value || 'font' in value || 'justify' in value || 'kerning' in value || 'letterSpacing' in value || 'lineHeight' in value || 'maxWidth' in value || 'padding' in value || 'runs' in value || 'size' in value || 'wordSpacing' in value);
 }
 
 /**

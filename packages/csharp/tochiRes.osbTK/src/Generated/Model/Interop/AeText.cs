@@ -38,6 +38,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="AeText" /> class.
         /// </summary>
         /// <param name="allCaps">The allCaps field of AeText. (default to false).</param>
+        /// <param name="animators">Text animators (per-character properties and selectors)..</param>
         /// <param name="applyFill">Whether fill is applied. (default to false).</param>
         /// <param name="applyStroke">Whether stroke is applied. (default to false).</param>
         /// <param name="baselineLocs">The baselineLocs field of AeText..</param>
@@ -71,9 +72,10 @@ namespace tochiRes.osbTK.Model
         /// <param name="textComposer">The text composer name..</param>
         /// <param name="tracking">The tracking field of AeText..</param>
         /// <param name="tsume">The tsume field of AeText..</param>
-        public AeText(bool allCaps = false, bool applyFill = false, bool applyStroke = false, string baselineLocs = default, double? baselineShift = default, AeTextBox boxFrame = default, string color = default, bool fauxBold = false, bool fauxItalic = false, string fontFamily = default, int? fontIndex = default, string fontLocation = default, string fontName = default, double? fontSize = default, string fontStyle = default, List<string> fonts = default, bool hasColorFill = false, bool hasStroke = false, bool horizontal = false, string input = @"", string justification = default, List<AeKernRun> kerning = default, double? lineHeight = default, string lineOrientation = default, List<AeTextParagraphRun> paragraphRuns = default, double? scaleX = default, double? scaleY = default, string strokeColor = default, bool strokeOverFill = false, double? strokeThickness = default, List<AeTextStyleRun> styleRuns = default, string textComposer = default, double? tracking = default, double? tsume = default)
+        public AeText(bool allCaps = false, List<AeTextAnimator> animators = default, bool applyFill = false, bool applyStroke = false, string baselineLocs = default, double? baselineShift = default, AeTextBox boxFrame = default, string color = default, bool fauxBold = false, bool fauxItalic = false, string fontFamily = default, int? fontIndex = default, string fontLocation = default, string fontName = default, double? fontSize = default, string fontStyle = default, List<string> fonts = default, bool hasColorFill = false, bool hasStroke = false, bool horizontal = false, string input = @"", string justification = default, List<AeKernRun> kerning = default, double? lineHeight = default, string lineOrientation = default, List<AeTextParagraphRun> paragraphRuns = default, double? scaleX = default, double? scaleY = default, string strokeColor = default, bool strokeOverFill = false, double? strokeThickness = default, List<AeTextStyleRun> styleRuns = default, string textComposer = default, double? tracking = default, double? tsume = default)
         {
             this.AllCaps = allCaps;
+            this.Animators = animators;
             this.ApplyFill = applyFill;
             this.ApplyStroke = applyStroke;
             this.BaselineLocs = baselineLocs;
@@ -116,6 +118,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The allCaps field of AeText.</value>
         [DataMember(Name = "allCaps", EmitDefaultValue = true)]
         public bool AllCaps { get; set; }
+
+        /// <summary>
+        /// Text animators (per-character properties and selectors).
+        /// </summary>
+        /// <value>Text animators (per-character properties and selectors).</value>
+        [DataMember(Name = "animators", EmitDefaultValue = false)]
+        public List<AeTextAnimator> Animators { get; set; }
 
         /// <summary>
         /// Whether fill is applied.
@@ -357,6 +366,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeText {\n");
             sb.Append("  AllCaps: ").Append(AllCaps).Append("\n");
+            sb.Append("  Animators: ").Append(Animators).Append("\n");
             sb.Append("  ApplyFill: ").Append(ApplyFill).Append("\n");
             sb.Append("  ApplyStroke: ").Append(ApplyStroke).Append("\n");
             sb.Append("  BaselineLocs: ").Append(BaselineLocs).Append("\n");

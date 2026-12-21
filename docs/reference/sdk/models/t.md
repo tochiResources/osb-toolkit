@@ -11,6 +11,12 @@ How lines (or columns) align inside the text block.
 
 One of `"Start"`, `"Center"`, `"End"`.
 
+## TextCaps {#TextCaps}
+
+Capitalisation applied to a style run.
+
+One of `"Normal"`, `"All"`, `"Small"`.
+
 ## TextDirection {#TextDirection}
 
 The direction glyphs advance in.
@@ -56,6 +62,22 @@ A rendered text image.
 | `metrics` (TypeScript, Java, Python, Rust, C++) · `Metrics` (C#, Go) | [TextMetrics](/reference/sdk/models/t#TextMetrics) | yes      | The measured layout.                          |
 | `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`                                           | yes      | The image path.                               |
 | `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)     | `integer`                                          | yes      | The image width in pixels, padding included.  |
+
+## TextJustify {#TextJustify}
+
+Paragraph justification (After Effects and CSS-like full justification).
+
+One of `"Left"`, `"Right"`, `"Center"`, `"FullLeft"`, `"FullRight"`, `"FullCenter"`, `"FullAll"`.
+
+## TextKernRun {#TextKernRun}
+
+A manual kerning override over `length` characters (the amount is added
+before each character in the run, in pixels).
+
+| Name                                                               | Type      | Required | Description                         |
+| ------------------------------------------------------------------ | --------- | -------- | ----------------------------------- |
+| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`  | yes      | Extra horizontal advance in pixels. |
+| `length` (TypeScript, Java, Python, Rust, C++) · `Length` (C#, Go) | `integer` | yes      | The run length in characters.       |
 
 ## TextLayoutRequest {#TextLayoutRequest}
 
@@ -149,14 +171,19 @@ The look and layout of a text.
 | Name                                                                                                 | Type                                                           | Required | Description                                                                                   |
 | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------- |
 | `align` (TypeScript, Java, Python, Rust, C++) · `Align` (C#, Go)                                     | [TextAlign](/reference/sdk/models/t#TextAlign)                 |          | How lines align inside the block.                                                             |
+| `boxHeight` (TypeScript, Java, Python) · `BoxHeight` (C#, Go) · `box_height` (Rust, C++)             | `number` \| `null`                                             |          | Paragraph box height; glyphs outside are clipped when rendered.                               |
+| `boxWidth` (TypeScript, Java, Python) · `BoxWidth` (C#, Go) · `box_width` (Rust, C++)                | `number` \| `null`                                             |          | Paragraph box width used for wrapping and alignment.                                          |
 | `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                                     | [Color4](/reference/sdk/models/c#Color4)                       |          | The fill color.                                                                               |
 | `direction` (TypeScript, Java, Python, Rust, C++) · `Direction` (C#, Go)                             | [TextDirection](/reference/sdk/models/t#TextDirection)         |          | The reading direction.                                                                        |
 | `effects` (TypeScript, Java, Python, Rust, C++) · `Effects` (C#, Go)                                 | [ImageOptions](/reference/sdk/models/i#ImageOptions) \| `null` |          | Image effects (glow, shadow, outline, gradient, pattern, ...) applied to each rendered image. |
 | `font` (TypeScript, Java, Python, Rust, C++) · `Font` (C#, Go)                                       | [TextFont](/reference/sdk/models/t#TextFont)                   |          | The font.                                                                                     |
+| `justify` (TypeScript, Java, Python, Rust, C++) · `Justify` (C#, Go)                                 | [TextJustify](/reference/sdk/models/t#TextJustify) \| `null`   |          | Paragraph justification; overrides `align` when set.                                          |
+| `kerning` (TypeScript, Java, Python, Rust, C++) · `Kerning` (C#, Go)                                 | [TextKernRun](/reference/sdk/models/t#TextKernRun)[]           |          | Per-character manual kerning runs.                                                            |
 | `letterSpacing` (TypeScript, Java, Python) · `LetterSpacing` (C#, Go) · `letter_spacing` (Rust, C++) | `number`                                                       |          | Extra space between characters in pixels (tracking).                                          |
 | `lineHeight` (TypeScript, Java, Python) · `LineHeight` (C#, Go) · `line_height` (Rust, C++)          | `number`                                                       |          | The line height as a multiple of the font's natural line height.                              |
 | `maxWidth` (TypeScript, Java, Python) · `MaxWidth` (C#, Go) · `max_width` (Rust, C++)                | `number` \| `null`                                             |          | Wrap horizontal lines longer than this many pixels at word boundaries.                        |
 | `padding` (TypeScript, Java, Python, Rust, C++) · `Padding` (C#, Go)                                 | `integer`                                                      |          | Transparent pixels around each rendered image, leaving room for effects.                      |
+| `runs` (TypeScript, Java, Python, Rust, C++) · `Runs` (C#, Go)                                       | [TextStyleRun](/reference/sdk/models/t#TextStyleRun)[]         |          | Per-character style runs.                                                                     |
 | `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                       | `number`                                                       |          | The font size in pixels (the em height).                                                      |
 | `wordSpacing` (TypeScript, Java, Python) · `WordSpacing` (C#, Go) · `word_spacing` (Rust, C++)       | `number`                                                       |          | Extra space added to whitespace characters in pixels.                                         |
 
@@ -165,6 +192,22 @@ The look and layout of a text.
 A request to create a text style with defaults filled in.
 
 A [TextStyle](/reference/sdk/models/t#TextStyle).
+
+## TextStyleRun {#TextStyleRun}
+
+A style override over `length` characters (characters are counted from the
+start of the text; runs are applied in order).
+
+| Name                                                                                                 | Type                                                   | Required | Description                                                              |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
+| `baselineShift` (TypeScript, Java, Python) · `BaselineShift` (C#, Go) · `baseline_shift` (Rust, C++) | `number` \| `null`                                     |          | Baseline shift in pixels (positive raises the baseline).                 |
+| `caps` (TypeScript, Java, Python, Rust, C++) · `Caps` (C#, Go)                                       | [TextCaps](/reference/sdk/models/t#TextCaps) \| `null` |          | Capitalisation override.                                                 |
+| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                                     | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | Fill color override.                                                     |
+| `fauxBold` (TypeScript, Java, Python) · `FauxBold` (C#, Go) · `faux_bold` (Rust, C++)                | `boolean`                                              |          | Faux bold.                                                               |
+| `fauxItalic` (TypeScript, Java, Python) · `FauxItalic` (C#, Go) · `faux_italic` (Rust, C++)          | `boolean`                                              |          | Faux italic.                                                             |
+| `length` (TypeScript, Java, Python, Rust, C++) · `Length` (C#, Go)                                   | `integer`                                              | yes      | The run length in characters.                                            |
+| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                       | `number` \| `null`                                     |          | Font size override.                                                      |
+| `tracking` (TypeScript, Java, Python, Rust, C++) · `Tracking` (C#, Go)                               | `number` \| `null`                                     |          | Extra tracking in pixels between characters (replaces `letter_spacing`). |
 
 ## TextUnit {#TextUnit}
 

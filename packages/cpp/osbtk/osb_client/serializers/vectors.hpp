@@ -266,6 +266,18 @@ inline std::string json(const std::vector<AeMaskPathKey>& value) {
     });
 }
 
+inline std::string json(const std::vector<AeTextSelector>& value) {
+    return detail::array_json(value, [](const AeTextSelector& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeTextAnimator>& value) {
+    return detail::array_json(value, [](const AeTextAnimator& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<AeKernRun>& value) {
     return detail::array_json(value, [](const AeKernRun& item) {
         return json(item);
@@ -292,6 +304,12 @@ inline std::string json(const std::vector<AeChannel>& value) {
 
 inline std::string json(const std::vector<AeEffect>& value) {
     return detail::array_json(value, [](const AeEffect& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeLayerStyle>& value) {
+    return detail::array_json(value, [](const AeLayerStyle& item) {
         return json(item);
     });
 }
@@ -328,6 +346,18 @@ inline std::string json(const std::vector<AeDiagnostic>& value) {
 
 inline std::string json(const std::vector<AeItem>& value) {
     return detail::array_json(value, [](const AeItem& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<TextKernRun>& value) {
+    return detail::array_json(value, [](const TextKernRun& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<TextStyleRun>& value) {
+    return detail::array_json(value, [](const TextStyleRun& item) {
         return json(item);
     });
 }
@@ -424,6 +454,12 @@ inline std::string json(const std::vector<sdk::Vector3>& value) {
 
 inline std::string json(const std::vector<ProjectComposition>& value) {
     return detail::array_json(value, [](const ProjectComposition& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<GradientStop>& value) {
+    return detail::array_json(value, [](const GradientStop& item) {
         return json(item);
     });
 }

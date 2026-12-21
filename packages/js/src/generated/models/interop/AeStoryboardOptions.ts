@@ -43,6 +43,11 @@ export interface AeStoryboardOptions {
      */
     assetStripPrefix?: string;
     /**
+     * Bake shape/text/solid layers into cached textures when a rasterizer is
+     * supplied (default true).
+     */
+    bakeTextures?: boolean;
+    /**
      * Clip each sprite's commands to its layer's in/out points.
      */
     clipToLayer?: boolean;
@@ -54,6 +59,10 @@ export interface AeStoryboardOptions {
      * The osu! layer for layers without an assigned one (`Background`).
      */
     defaultLayer?: OsbLayer | null;
+    /**
+     * Expand precomposition layers into their child layers (default true).
+     */
+    expandPrecompositions?: boolean;
     /**
      * Evaluate enabled property expressions into sampled channels (default true).
      */
@@ -74,6 +83,23 @@ export interface AeStoryboardOptions {
      * Include layers that are not visible.
      */
     includeInvisible?: boolean;
+    /**
+     * Bake text layers as per-glyph sprites with M/S/R/F/C commands.
+     */
+    perGlyphText?: boolean;
+    /**
+     * Output folder for generated texture PNGs. When unset the storyboard
+     * paths are produced without writing files.
+     */
+    textureDirectory?: string | null;
+    /**
+     * Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).
+     */
+    texturePrefix?: string | null;
+    /**
+     * Supersampling factor used for generated shape/solid textures.
+     */
+    textureSupersample?: number;
 }
 
 
@@ -103,14 +129,20 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
         
         'assetPrefix': json['assetPrefix'] == null ? undefined : json['assetPrefix'],
         'assetStripPrefix': json['assetStripPrefix'] == null ? undefined : json['assetStripPrefix'],
+        'bakeTextures': json['bakeTextures'] == null ? undefined : json['bakeTextures'],
         'clipToLayer': json['clipToLayer'] == null ? undefined : json['clipToLayer'],
         'composition': json['composition'] === undefined ? undefined : json['composition'] === null ? null : json['composition'],
         'defaultLayer': json['defaultLayer'] === undefined ? undefined : json['defaultLayer'] === null ? null : OsbLayerFromJSON(json['defaultLayer']),
+        'expandPrecompositions': json['expandPrecompositions'] == null ? undefined : json['expandPrecompositions'],
         'expressionEnabled': json['expressionEnabled'] == null ? undefined : json['expressionEnabled'],
         'expressionErrors': json['expressionErrors'] === undefined ? undefined : json['expressionErrors'] === null ? null : AeExpressionErrorModeFromJSON(json['expressionErrors']),
         'expressionMaxSteps': json['expressionMaxSteps'] === undefined ? undefined : json['expressionMaxSteps'] === null ? null : json['expressionMaxSteps'],
         'expressionSampleStepMs': json['expressionSampleStepMs'] === undefined ? undefined : json['expressionSampleStepMs'] === null ? null : json['expressionSampleStepMs'],
         'includeInvisible': json['includeInvisible'] == null ? undefined : json['includeInvisible'],
+        'perGlyphText': json['perGlyphText'] == null ? undefined : json['perGlyphText'],
+        'textureDirectory': json['textureDirectory'] === undefined ? undefined : json['textureDirectory'] === null ? null : json['textureDirectory'],
+        'texturePrefix': json['texturePrefix'] === undefined ? undefined : json['texturePrefix'] === null ? null : json['texturePrefix'],
+        'textureSupersample': json['textureSupersample'] == null ? undefined : json['textureSupersample'],
     };
 }
 
@@ -133,14 +165,20 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
         
         'assetPrefix': value['assetPrefix'],
         'assetStripPrefix': value['assetStripPrefix'],
+        'bakeTextures': value['bakeTextures'],
         'clipToLayer': value['clipToLayer'],
         'composition': value['composition'],
         'defaultLayer': OsbLayerToJSON(value['defaultLayer']),
+        'expandPrecompositions': value['expandPrecompositions'],
         'expressionEnabled': value['expressionEnabled'],
         'expressionErrors': AeExpressionErrorModeToJSON(value['expressionErrors']),
         'expressionMaxSteps': value['expressionMaxSteps'],
         'expressionSampleStepMs': value['expressionSampleStepMs'],
         'includeInvisible': value['includeInvisible'],
+        'perGlyphText': value['perGlyphText'],
+        'textureDirectory': value['textureDirectory'],
+        'texturePrefix': value['texturePrefix'],
+        'textureSupersample': value['textureSupersample'],
     };
 }
 

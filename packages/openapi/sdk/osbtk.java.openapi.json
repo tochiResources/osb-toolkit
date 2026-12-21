@@ -212,6 +212,78 @@
         ],
         "type": "object"
       },
+      "AeBakeReport": {
+        "description": "Details collected while baking an AE project into a storyboard.",
+        "properties": {
+          "markers": {
+            "default": [],
+            "description": "Layer markers mapped to loop/trigger groups.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "parentLoops": {
+            "default": [],
+            "description": "Parenting cycles that were broken during flattening.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "precompositionLoops": {
+            "default": [],
+            "description": "Precomposition cycles that were skipped.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "textures": {
+            "default": [],
+            "description": "Generated texture storyboard paths (unique).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "timeRemaps": {
+            "default": [],
+            "description": "Time remaps that were resampled.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "unsupported": {
+            "default": [],
+            "description": "Unsupported features or renderer errors (reported, not fatal).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "AeBakeResult": {
+        "description": "The result of `ImportPlan.bakeAeProject`: the storyboard plus the bake report.",
+        "properties": {
+          "report": {
+            "$ref": "#/components/schemas/AeBakeReport",
+            "description": "Generated textures, unsupported features, loops and mapped markers."
+          },
+          "storyboard": {
+            "$ref": "#/components/schemas/Storyboard",
+            "description": "The baked storyboard."
+          }
+        },
+        "required": [
+          "storyboard",
+          "report"
+        ],
+        "type": "object"
+      },
       "AeBrewComposition": {
         "description": "A composition the AeBrew entry selects through AeBrew's composition data API.",
         "properties": {
@@ -1804,6 +1876,13 @@
               "null"
             ]
           },
+          "layerStyles": {
+            "description": "Layer styles (drop shadow, stroke, glows, bevel, overlays).",
+            "items": {
+              "$ref": "#/components/schemas/AeLayerStyle"
+            },
+            "type": "array"
+          },
           "layerType": {
             "$ref": "#/components/schemas/AeLayerType",
             "description": "The layer type."
@@ -2329,6 +2408,24 @@
             "default": false,
             "description": "Whether the layer was 3D (before conversion).",
             "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "AeLayerStyle": {
+        "description": "One layer style (Drop Shadow, Outer Glow, Bevel and Emboss, ...).",
+        "properties": {
+          "name": {
+            "default": "",
+            "description": "The style name (`Drop Shadow`, `Stroke`, ...).",
+            "type": "string"
+          },
+          "properties": {
+            "description": "The style properties keyed by After Effects match name.",
+            "type": [
+              "object",
+              "null"
+            ]
           }
         },
         "type": "object"
@@ -3497,11 +3594,83 @@
               "null"
             ]
           },
+          "groupAnchorX": {
+            "default": null,
+            "description": "Shape group transform anchor x.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "groupAnchorY": {
+            "default": null,
+            "description": "Shape group transform anchor y.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "groupOpacity": {
+            "default": null,
+            "description": "Shape group opacity in percent.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "groupPath": {
             "default": null,
             "description": "The shape group path (`name/name`), when nested.",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "groupPositionX": {
+            "default": null,
+            "description": "Shape group transform position x.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "groupPositionY": {
+            "default": null,
+            "description": "Shape group transform position y.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "groupRotation": {
+            "default": null,
+            "description": "Shape group transform rotation in degrees.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "groupScaleX": {
+            "default": null,
+            "description": "Shape group transform scale x (percent).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "groupScaleY": {
+            "default": null,
+            "description": "Shape group transform scale y (percent).",
+            "format": "double",
+            "type": [
+              "number",
               "null"
             ]
           },
@@ -4410,6 +4579,11 @@
             "description": "Removed from the start of each asset path when present (e.g. `assets/`).",
             "type": "string"
           },
+          "bakeTextures": {
+            "default": true,
+            "description": "Bake shape/text/solid layers into cached textures when a rasterizer is\nsupplied (default true).",
+            "type": "boolean"
+          },
           "clipToLayer": {
             "default": false,
             "description": "Clip each sprite's commands to its layer's in/out points.",
@@ -4435,6 +4609,11 @@
               }
             ],
             "description": "The osu! layer for layers without an assigned one (`Background`)."
+          },
+          "expandPrecompositions": {
+            "default": true,
+            "description": "Expand precomposition layers into their child layers (default true).",
+            "type": "boolean"
           },
           "expressionEnabled": {
             "default": true,
@@ -4477,6 +4656,34 @@
             "default": false,
             "description": "Include layers that are not visible.",
             "type": "boolean"
+          },
+          "perGlyphText": {
+            "default": false,
+            "description": "Bake text layers as per-glyph sprites with M/S/R/F/C commands.",
+            "type": "boolean"
+          },
+          "textureDirectory": {
+            "default": null,
+            "description": "Output folder for generated texture PNGs. When unset the storyboard\npaths are produced without writing files.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "texturePrefix": {
+            "default": null,
+            "description": "Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "textureSupersample": {
+            "default": 1,
+            "description": "Supersampling factor used for generated shape/solid textures.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
           }
         },
         "type": "object"
@@ -4488,6 +4695,14 @@
             "default": false,
             "type": "boolean",
             "description": "The allCaps field of AeText."
+          },
+          "animators": {
+            "default": [],
+            "description": "Text animators (per-character properties and selectors).",
+            "items": {
+              "$ref": "#/components/schemas/AeTextAnimator"
+            },
+            "type": "array"
           },
           "applyFill": {
             "default": false,
@@ -4740,6 +4955,32 @@
               "null"
             ],
             "description": "The tsume field of AeText."
+          }
+        },
+        "type": "object"
+      },
+      "AeTextAnimator": {
+        "description": "A text animator group: per-character properties and selectors.",
+        "properties": {
+          "name": {
+            "default": "",
+            "description": "The animator name.",
+            "type": "string"
+          },
+          "properties": {
+            "description": "Animator properties keyed by After Effects match name (positions are\npixels, scale/opacities percent, rotation/skew degrees, tracking pixels).",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "selectors": {
+            "default": [],
+            "description": "The animator's selectors.",
+            "items": {
+              "$ref": "#/components/schemas/AeTextSelector"
+            },
+            "type": "array"
           }
         },
         "type": "object"
@@ -5119,6 +5360,101 @@
               "null"
             ],
             "description": "The tsume field of AeTextRow."
+          }
+        },
+        "type": "object"
+      },
+      "AeTextSelector": {
+        "description": "A text animator selector (range, wiggly, expression).",
+        "properties": {
+          "amount": {
+            "default": 100,
+            "description": "The selector amount in percent.",
+            "format": "double",
+            "type": "number"
+          },
+          "basedOn": {
+            "default": "characters",
+            "description": "What the selector is based on (`characters`, `charactersExcludingSpaces`, `words`, `lines`, `glyphs`).",
+            "type": "string"
+          },
+          "easeHigh": {
+            "default": 0,
+            "description": "Ease high in percent.",
+            "format": "double",
+            "type": "number"
+          },
+          "easeLow": {
+            "default": 0,
+            "description": "Ease low in percent.",
+            "format": "double",
+            "type": "number"
+          },
+          "end": {
+            "default": 100,
+            "description": "The selector end.",
+            "format": "double",
+            "type": "number"
+          },
+          "expression": {
+            "default": null,
+            "description": "The expression selector source, when present.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mode": {
+            "default": "add",
+            "description": "The combine mode (`add`, `subtract`, `intersect`, `min`, `max`, `difference`).",
+            "type": "string"
+          },
+          "offset": {
+            "default": 0,
+            "description": "The selector offset.",
+            "format": "double",
+            "type": "number"
+          },
+          "properties": {
+            "description": "Additional raw selector properties.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "randomize": {
+            "default": false,
+            "description": "Whether the selector order is randomized.",
+            "type": "boolean"
+          },
+          "seed": {
+            "default": 0,
+            "description": "The randomize seed.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "shape": {
+            "default": "square",
+            "description": "The range shape (`square`, `rampUp`, `rampDown`, `triangle`, `round`, `smooth`).",
+            "type": "string"
+          },
+          "smoothness": {
+            "default": 0,
+            "description": "The selector smoothness in percent.",
+            "format": "double",
+            "type": "number"
+          },
+          "start": {
+            "default": 0,
+            "description": "The selector start.",
+            "format": "double",
+            "type": "number"
+          },
+          "units": {
+            "default": "percent",
+            "description": "The selector units (`percent`, `index`).",
+            "type": "string"
           }
         },
         "type": "object"
@@ -12646,6 +12982,14 @@
         ],
         "type": "string"
       },
+      "FillRule": {
+        "description": "How the interior of a shape with multiple contours is filled.",
+        "enum": [
+          "NonZero",
+          "EvenOdd"
+        ],
+        "type": "string"
+      },
       "FitRequest": {
         "description": "A curve-fitting request: approximate a polyline with cubic Béziers.",
         "properties": {
@@ -14216,6 +14560,64 @@
             "type": "number"
           }
         },
+        "type": "object"
+      },
+      "GradientFill": {
+        "description": "A multi-stop linear or radial gradient fill, in offsets from the shape center.",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The start point (linear) or center (radial), relative to the shape center."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/GradientKind",
+            "description": "Linear or radial."
+          },
+          "stops": {
+            "description": "The color stops (offset `0..=1`); unsorted stops are sorted by offset.",
+            "items": {
+              "$ref": "#/components/schemas/GradientStop"
+            },
+            "type": "array"
+          },
+          "to": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The end point (linear) or edge point (radial), relative to the shape center."
+          }
+        },
+        "required": [
+          "kind",
+          "from",
+          "to",
+          "stops"
+        ],
+        "type": "object"
+      },
+      "GradientKind": {
+        "description": "The geometry of a multi-stop gradient fill.",
+        "enum": [
+          "Linear",
+          "Radial"
+        ],
+        "type": "string"
+      },
+      "GradientStop": {
+        "description": "A multi-stop gradient color stop.",
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/RgbaColor",
+            "description": "The stop color."
+          },
+          "offset": {
+            "description": "The stop position in `0.0..=1.0`.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "offset",
+          "color"
+        ],
         "type": "object"
       },
       "GroupAddIndexRequest": {
@@ -30005,6 +30407,14 @@
               "null"
             ]
           },
+          "dashOffset": {
+            "description": "Dash pattern offset in pixels (default `0`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "fill": {
             "oneOf": [
               {
@@ -30029,6 +30439,18 @@
             ],
             "description": "A linear-gradient fill; overrides `fill`."
           },
+          "fillMultiGradient": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GradientFill",
+                "description": "A multi-stop linear/radial gradient fill; highest fill priority."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A multi-stop linear/radial gradient fill; highest fill priority."
+          },
           "fillPattern": {
             "oneOf": [
               {
@@ -30040,6 +30462,18 @@
               }
             ],
             "description": "A pattern fill; overrides `fill`."
+          },
+          "fillRule": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FillRule",
+                "description": "How multiple contours are filled (default `nonZero`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How multiple contours are filled (default `nonZero`)."
           },
           "join": {
             "oneOf": [
@@ -30082,6 +30516,18 @@
               }
             ],
             "description": "The stroke colour."
+          },
+          "strokeTaper": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StrokeTaper",
+                "description": "A variable stroke taper/wave profile."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A variable stroke taper/wave profile."
           },
           "strokeWidth": {
             "description": "The stroke width in pixels (default `1`).",
@@ -32954,6 +33400,36 @@
         ],
         "type": "object"
       },
+      "StrokeTaper": {
+        "description": "A variable stroke width profile: linear taper from `start` to `end` times a\nsine wave of `wave` amplitude at `wave_frequency` cycles over the path.",
+        "properties": {
+          "end": {
+            "description": "Width multiplier at the end of the stroke (1 = unchanged).",
+            "format": "double",
+            "type": "number"
+          },
+          "start": {
+            "description": "Width multiplier at the start of the stroke (1 = unchanged).",
+            "format": "double",
+            "type": "number"
+          },
+          "wave": {
+            "description": "Wave amplitude as a fraction of the width (0 = no wave).",
+            "format": "double",
+            "type": "number"
+          },
+          "waveFrequency": {
+            "description": "Wave frequency in cycles over the whole stroke.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
       "SubSpriteOutput": {
         "description": "One subdivided cell.",
         "properties": {
@@ -33077,6 +33553,15 @@
           "Start",
           "Center",
           "End"
+        ],
+        "type": "string"
+      },
+      "TextCaps": {
+        "description": "Capitalisation applied to a style run.",
+        "enum": [
+          "Normal",
+          "All",
+          "Small"
         ],
         "type": "string"
       },
@@ -33220,6 +33705,40 @@
           "width",
           "height",
           "metrics"
+        ],
+        "type": "object"
+      },
+      "TextJustify": {
+        "description": "Paragraph justification (After Effects and CSS-like full justification).",
+        "enum": [
+          "Left",
+          "Right",
+          "Center",
+          "FullLeft",
+          "FullRight",
+          "FullCenter",
+          "FullAll"
+        ],
+        "type": "string"
+      },
+      "TextKernRun": {
+        "description": "A manual kerning override over `length` characters (the amount is added\nbefore each character in the run, in pixels).",
+        "properties": {
+          "amount": {
+            "description": "Extra horizontal advance in pixels.",
+            "format": "double",
+            "type": "number"
+          },
+          "length": {
+            "description": "The run length in characters.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "length",
+          "amount"
         ],
         "type": "object"
       },
@@ -33473,6 +33992,22 @@
             "$ref": "#/components/schemas/TextAlign",
             "description": "How lines align inside the block."
           },
+          "boxHeight": {
+            "description": "Paragraph box height; glyphs outside are clipped when rendered.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "boxWidth": {
+            "description": "Paragraph box width used for wrapping and alignment.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "color": {
             "$ref": "#/components/schemas/Color4",
             "description": "The fill color."
@@ -33496,6 +34031,25 @@
           "font": {
             "$ref": "#/components/schemas/TextFont",
             "description": "The font."
+          },
+          "justify": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TextJustify",
+                "description": "Paragraph justification; overrides `align` when set."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Paragraph justification; overrides `align` when set."
+          },
+          "kerning": {
+            "description": "Per-character manual kerning runs.",
+            "items": {
+              "$ref": "#/components/schemas/TextKernRun"
+            },
+            "type": "array"
           },
           "letterSpacing": {
             "description": "Extra space between characters in pixels (tracking).",
@@ -33521,6 +34075,13 @@
             "minimum": 0,
             "type": "integer"
           },
+          "runs": {
+            "description": "Per-character style runs.",
+            "items": {
+              "$ref": "#/components/schemas/TextStyleRun"
+            },
+            "type": "array"
+          },
           "size": {
             "description": "The font size in pixels (the em height).",
             "format": "double",
@@ -33542,6 +34103,77 @@
           }
         ],
         "description": "A request to create a text style with defaults filled in."
+      },
+      "TextStyleRun": {
+        "description": "A style override over `length` characters (characters are counted from the\nstart of the text; runs are applied in order).",
+        "properties": {
+          "baselineShift": {
+            "description": "Baseline shift in pixels (positive raises the baseline).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "caps": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TextCaps",
+                "description": "Capitalisation override."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Capitalisation override."
+          },
+          "color": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Color4",
+                "description": "Fill color override."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Fill color override."
+          },
+          "fauxBold": {
+            "description": "Faux bold.",
+            "type": "boolean"
+          },
+          "fauxItalic": {
+            "description": "Faux italic.",
+            "type": "boolean"
+          },
+          "length": {
+            "description": "The run length in characters.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "size": {
+            "description": "Font size override.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tracking": {
+            "description": "Extra tracking in pixels between characters (replaces `letter_spacing`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "length"
+        ],
+        "type": "object"
       },
       "TextUnit": {
         "description": "How text is split into separately rendered units.",
@@ -53250,6 +53882,95 @@
         }
       }
     },
+    "/bridge/ImportPlan.bakeAeProject": {
+      "post": {
+        "description": "Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.",
+        "operationId": "ImportPlan.bakeAeProject",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportPlanFromAeProjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AeBakeResult"
+                }
+              }
+            },
+            "description": "The storyboard and bake report"
+          }
+        },
+        "tags": [
+          "ImportPlan"
+        ],
+        "summary": "Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.",
+        "x-osbtk-sdk-method": {
+          "class": "ImportPlan",
+          "method": "bakeAeProject",
+          "static": true,
+          "runtime": false,
+          "options": "ImportPlanFromAeProjectOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "project",
+                  "fields": [
+                    "project"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "project",
+                  "fields": [
+                    "project"
+                  ]
+                },
+                {
+                  "name": "options",
+                  "fields": [
+                    "options"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "project",
+                  "fields": [
+                    "project"
+                  ]
+                },
+                {
+                  "name": "options",
+                  "fields": [
+                    "options"
+                  ]
+                },
+                {
+                  "name": "generate",
+                  "fields": [
+                    "generate"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     "/bridge/ImportPlan.baseName": {
       "post": {
         "description": "The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.",
@@ -63086,12 +63807,17 @@
                 "type": "Options.Builder (positional values take precedence)",
                 "fields": [
                   "align",
+                  "boxHeight",
+                  "boxWidth",
                   "direction",
                   "effects",
+                  "justify",
+                  "kerning",
                   "letterSpacing",
                   "lineHeight",
                   "maxWidth",
                   "padding",
+                  "runs",
                   "wordSpacing"
                 ]
               }

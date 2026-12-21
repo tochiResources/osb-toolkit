@@ -1950,12 +1950,16 @@ struct AeStoryboardOptions {
     std::optional<std::string> asset_prefix;
     /// Removed from the start of each asset path when present (e.g. `assets/`).
     std::optional<std::string> asset_strip_prefix;
+    /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
+    std::optional<bool> bake_textures;
     /// Clip each sprite's commands to its layer's in/out points.
     std::optional<bool> clip_to_layer;
     /// Bake only the composition with this name (every composition when unset).
     std::optional<std::string> composition;
     /// The osu! layer for layers without an assigned one (`Background`).
     std::optional<sdk::OsbLayer> default_layer;
+    /// Expand precomposition layers into their child layers (default true).
+    std::optional<bool> expand_precompositions;
     /// Evaluate enabled property expressions into sampled channels (default true).
     std::optional<bool> expression_enabled;
     /// Expression error policy (`fallback` by default).
@@ -1966,6 +1970,14 @@ struct AeStoryboardOptions {
     std::optional<double> expression_sample_step_ms;
     /// Include layers that are not visible.
     std::optional<bool> include_invisible;
+    /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
+    std::optional<bool> per_glyph_text;
+    /// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
+    std::optional<std::string> texture_directory;
+    /// Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).
+    std::optional<std::string> texture_prefix;
+    /// Supersampling factor used for generated shape/solid textures.
+    std::optional<int> texture_supersample;
 };
 
 /// One diagnostic from optional static enrichment or row normalization.
@@ -2152,6 +2164,14 @@ struct AeEffect {
     std::optional<std::string> params;
 };
 
+/// One layer style (Drop Shadow, Outer Glow, Bevel and Emboss, ...).
+struct AeLayerStyle {
+    /// The style name (`Drop Shadow`, `Stroke`, ...).
+    std::optional<std::string> name;
+    /// The style properties keyed by After Effects match name.
+    std::optional<std::string> properties;
+};
+
 /// A normalized light layer's properties.
 struct AeLight {
     /// Whether the light casts shadows.
@@ -2262,8 +2282,24 @@ struct AeShape {
     std::optional<double> gradient_start_y;
     /// The gradient type (`linear`, `radial`).
     std::optional<std::string> gradient_type;
+    /// Shape group transform anchor x.
+    std::optional<double> group_anchor_x;
+    /// Shape group transform anchor y.
+    std::optional<double> group_anchor_y;
+    /// Shape group opacity in percent.
+    std::optional<double> group_opacity;
     /// The shape group path (`name/name`), when nested.
     std::optional<std::string> group_path;
+    /// Shape group transform position x.
+    std::optional<double> group_position_x;
+    /// Shape group transform position y.
+    std::optional<double> group_position_y;
+    /// Shape group transform rotation in degrees.
+    std::optional<double> group_rotation;
+    /// Shape group transform scale x (percent).
+    std::optional<double> group_scale_x;
+    /// Shape group transform scale y (percent).
+    std::optional<double> group_scale_y;
     /// The hasDash field of AeShape.
     std::optional<bool> has_dash;
     /// The hasFill field of AeShape.
@@ -2360,6 +2396,50 @@ struct AeSolid {
     std::optional<std::string> color;
     /// The hide field of AeSolid.
     std::optional<bool> hide;
+};
+
+/// A text animator selector (range, wiggly, expression).
+struct AeTextSelector {
+    /// The selector amount in percent.
+    std::optional<double> amount;
+    /// What the selector is based on (`characters`, `charactersExcludingSpaces`, `words`, `lines`, `glyphs`).
+    std::optional<std::string> based_on;
+    /// Ease high in percent.
+    std::optional<double> ease_high;
+    /// Ease low in percent.
+    std::optional<double> ease_low;
+    /// The selector end.
+    std::optional<double> end;
+    /// The expression selector source, when present.
+    std::optional<std::string> expression;
+    /// The combine mode (`add`, `subtract`, `intersect`, `min`, `max`, `difference`).
+    std::optional<std::string> mode;
+    /// The selector offset.
+    std::optional<double> offset;
+    /// Additional raw selector properties.
+    std::optional<std::string> properties;
+    /// Whether the selector order is randomized.
+    std::optional<bool> randomize;
+    /// The randomize seed.
+    std::optional<int> seed;
+    /// The range shape (`square`, `rampUp`, `rampDown`, `triangle`, `round`, `smooth`).
+    std::optional<std::string> shape;
+    /// The selector smoothness in percent.
+    std::optional<double> smoothness;
+    /// The selector start.
+    std::optional<double> start;
+    /// The selector units (`percent`, `index`).
+    std::optional<std::string> units;
+};
+
+/// A text animator group: per-character properties and selectors.
+struct AeTextAnimator {
+    /// The animator name.
+    std::optional<std::string> name;
+    /// Animator properties keyed by After Effects match name (positions are pixels, scale/opacities percent, rotation/skew degrees, tracking pixels).
+    std::optional<std::string> properties;
+    /// The animator's selectors.
+    std::optional<std::vector<AeTextSelector>> selectors;
 };
 
 /// A paragraph (box) text frame.
@@ -2470,6 +2550,8 @@ struct AeTextStyleRun {
 struct AeText {
     /// The allCaps field of AeText.
     std::optional<bool> all_caps;
+    /// Text animators (per-character properties and selectors).
+    std::optional<std::vector<AeTextAnimator>> animators;
     /// Whether fill is applied.
     std::optional<bool> apply_fill;
     /// Whether stroke is applied.
@@ -2588,6 +2670,8 @@ struct AeLayer {
     std::optional<int> label;
     /// AeToOsb's `group;<name>;` marker comment, when present.
     std::optional<std::string> layer_group;
+    /// Layer styles (drop shadow, stroke, glows, bevel, overlays).
+    std::optional<std::vector<AeLayerStyle>> layer_styles;
     /// The layer type.
     std::string layer_type = "Composition";
     /// Light properties, for light layers.
@@ -2806,10 +2890,42 @@ struct TextFont {
     std::optional<std::string> path;
 };
 
+/// A manual kerning override over `length` characters (the amount is added before each character in the run, in pixels).
+struct TextKernRun {
+    /// Extra horizontal advance in pixels.
+    double amount = 0.0;
+    /// The run length in characters.
+    int length = 0;
+};
+
+/// A style override over `length` characters (characters are counted from the start of the text; runs are applied in order).
+struct TextStyleRun {
+    /// Baseline shift in pixels (positive raises the baseline).
+    std::optional<double> baseline_shift;
+    /// Capitalisation override.
+    std::optional<std::string> caps;
+    /// Fill color override.
+    std::optional<sdk::Color4> color;
+    /// Faux bold.
+    std::optional<bool> faux_bold;
+    /// Faux italic.
+    std::optional<bool> faux_italic;
+    /// The run length in characters.
+    int length = 0;
+    /// Font size override.
+    std::optional<double> size;
+    /// Extra tracking in pixels between characters (replaces `letter_spacing`).
+    std::optional<double> tracking;
+};
+
 /// The look and layout of a text.
 struct TextStyle {
     /// How lines align inside the block.
     std::optional<std::string> align;
+    /// Paragraph box height; glyphs outside are clipped when rendered.
+    std::optional<double> box_height;
+    /// Paragraph box width used for wrapping and alignment.
+    std::optional<double> box_width;
     /// The fill color.
     std::optional<sdk::Color4> color;
     /// The reading direction.
@@ -2818,6 +2934,10 @@ struct TextStyle {
     std::optional<ImageOptions> effects;
     /// The font.
     std::optional<TextFont> font;
+    /// Paragraph justification; overrides `align` when set.
+    std::optional<std::string> justify;
+    /// Per-character manual kerning runs.
+    std::optional<std::vector<TextKernRun>> kerning;
     /// Extra space between characters in pixels (tracking).
     std::optional<double> letter_spacing;
     /// The line height as a multiple of the font's natural line height.
@@ -2826,6 +2946,8 @@ struct TextStyle {
     std::optional<double> max_width;
     /// Transparent pixels around each rendered image, leaving room for effects.
     std::optional<int> padding;
+    /// Per-character style runs.
+    std::optional<std::vector<TextStyleRun>> runs;
     /// The font size in pixels (the em height).
     std::optional<double> size;
     /// Extra space added to whitespace characters in pixels.
@@ -3564,6 +3686,26 @@ struct LinearGradient {
     RgbaColor to = {};
 };
 
+/// A multi-stop gradient color stop.
+struct GradientStop {
+    /// The stop color.
+    RgbaColor color = {};
+    /// The stop position in `0.0..=1.0`.
+    double offset = 0.0;
+};
+
+/// A multi-stop linear or radial gradient fill, in offsets from the shape center.
+struct GradientFill {
+    /// The start point (linear) or center (radial), relative to the shape center.
+    sdk::Vector2 from = {};
+    /// Linear or radial.
+    std::string kind = "Linear";
+    /// The color stops (offset `0..=1`); unsorted stops are sorted by offset.
+    std::vector<GradientStop> stops = {};
+    /// The end point (linear) or edge point (radial), relative to the shape center.
+    sdk::Vector2 to = {};
+};
+
 /// A pattern fill.
 struct PatternFill {
     /// The pattern colour.
@@ -3574,6 +3716,18 @@ struct PatternFill {
     double opacity = 0.0;
     /// The cell size in pixels.
     double size = 0.0;
+};
+
+/// A variable stroke width profile: linear taper from `start` to `end` times a sine wave of `wave` amplitude at `wave_frequency` cycles over the path.
+struct StrokeTaper {
+    /// Width multiplier at the end of the stroke (1 = unchanged).
+    double end = 0.0;
+    /// Width multiplier at the start of the stroke (1 = unchanged).
+    double start = 0.0;
+    /// Wave amplitude as a fraction of the width (0 = no wave).
+    std::optional<double> wave;
+    /// Wave frequency in cycles over the whole stroke.
+    std::optional<double> wave_frequency;
 };
 
 /// A shape to draw.
@@ -3592,12 +3746,18 @@ struct Shape {
     std::optional<sdk::CurveKind> curve_kind;
     /// A dash pattern as `[dash, gap]` lengths.
     std::optional<std::vector<double>> dash;
+    /// Dash pattern offset in pixels (default `0`).
+    std::optional<double> dash_offset;
     /// The fill colour.
     std::optional<RgbaColor> fill;
     /// A linear-gradient fill; overrides `fill`.
     std::optional<LinearGradient> fill_gradient;
+    /// A multi-stop linear/radial gradient fill; highest fill priority.
+    std::optional<GradientFill> fill_multi_gradient;
     /// A pattern fill; overrides `fill`.
     std::optional<PatternFill> fill_pattern;
+    /// How multiple contours are filled (default `nonZero`).
+    std::optional<std::string> fill_rule;
     /// The stroke corner join (default `miter`).
     std::optional<std::string> join;
     /// The shape kind.
@@ -3608,6 +3768,8 @@ struct Shape {
     sdk::Vector2 size = {};
     /// The stroke colour.
     std::optional<RgbaColor> stroke;
+    /// A variable stroke taper/wave profile.
+    std::optional<StrokeTaper> stroke_taper;
     /// The stroke width in pixels (default `1`).
     std::optional<double> stroke_width;
     /// The text payload for a `Text` shape.

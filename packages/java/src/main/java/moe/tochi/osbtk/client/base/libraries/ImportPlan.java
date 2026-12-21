@@ -5,6 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.ImportPlanAPI;
+import moe.tochi.osbtk.model.AeBakeResult;
 import moe.tochi.osbtk.model.AeProject;
 import moe.tochi.osbtk.model.AeStoryboardOptions;
 import moe.tochi.osbtk.model.GenerateOptions;
@@ -33,6 +34,56 @@ public abstract class ImportPlan {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     *
+     * @return The storyboard and bake report
+     */
+    public static moe.tochi.osbtk.model.AeBakeResult bakeAeProject(AeProject project) throws ApiException {
+        return bakeAeProject(ImportPlanFromAeProjectOptions.builder().project(project).build());
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param options The baking options.
+     *
+     * @return The storyboard and bake report
+     */
+    public static moe.tochi.osbtk.model.AeBakeResult bakeAeProject(AeProject project, AeStoryboardOptions options) throws ApiException {
+        return bakeAeProject(ImportPlanFromAeProjectOptions.builder().project(project).options(options).build());
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param options The baking options.
+     * @param generate Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
+     *
+     * @return The storyboard and bake report
+     */
+    public static moe.tochi.osbtk.model.AeBakeResult bakeAeProject(AeProject project, AeStoryboardOptions options, GenerateOptions generate) throws ApiException {
+        return bakeAeProject(ImportPlanFromAeProjectOptions.builder().project(project).options(options).generate(generate).build());
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param options `ImportPlan.fromAeProject`.
+     *
+     * @return The storyboard and bake report
+     */
+    public static moe.tochi.osbtk.model.AeBakeResult bakeAeProject(ImportPlanFromAeProjectOptions options) throws ApiException {
+        return new ImportPlanAPI(configuration()).bakeAeProject(new ImportPlanFromAeProjectRequest()
+            .generate(options.generate)
+            .options(options.options)
+            .project(options.project));
     }
 
     /**

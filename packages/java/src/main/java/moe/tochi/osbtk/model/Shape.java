@@ -25,12 +25,15 @@ import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.BooleanOperation;
 import moe.tochi.osbtk.model.CurveKind;
+import moe.tochi.osbtk.model.FillRule;
+import moe.tochi.osbtk.model.GradientFill;
 import moe.tochi.osbtk.model.LineCap;
 import moe.tochi.osbtk.model.LineJoin;
 import moe.tochi.osbtk.model.LinearGradient;
 import moe.tochi.osbtk.model.PatternFill;
 import moe.tochi.osbtk.model.RgbaColor;
 import moe.tochi.osbtk.model.ShapeKind;
+import moe.tochi.osbtk.model.StrokeTaper;
 import moe.tochi.osbtk.model.Vector2;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -98,6 +101,11 @@ public class Shape {
   @javax.annotation.Nullable
   private List<Double> dash;
 
+  public static final String SERIALIZED_NAME_DASH_OFFSET = "dashOffset";
+  @SerializedName(SERIALIZED_NAME_DASH_OFFSET)
+  @javax.annotation.Nullable
+  private Double dashOffset;
+
   public static final String SERIALIZED_NAME_FILL = "fill";
   @SerializedName(SERIALIZED_NAME_FILL)
   @javax.annotation.Nullable
@@ -108,10 +116,20 @@ public class Shape {
   @javax.annotation.Nullable
   private LinearGradient fillGradient;
 
+  public static final String SERIALIZED_NAME_FILL_MULTI_GRADIENT = "fillMultiGradient";
+  @SerializedName(SERIALIZED_NAME_FILL_MULTI_GRADIENT)
+  @javax.annotation.Nullable
+  private GradientFill fillMultiGradient;
+
   public static final String SERIALIZED_NAME_FILL_PATTERN = "fillPattern";
   @SerializedName(SERIALIZED_NAME_FILL_PATTERN)
   @javax.annotation.Nullable
   private PatternFill fillPattern;
+
+  public static final String SERIALIZED_NAME_FILL_RULE = "fillRule";
+  @SerializedName(SERIALIZED_NAME_FILL_RULE)
+  @javax.annotation.Nullable
+  private FillRule fillRule;
 
   public static final String SERIALIZED_NAME_JOIN = "join";
   @SerializedName(SERIALIZED_NAME_JOIN)
@@ -137,6 +155,11 @@ public class Shape {
   @SerializedName(SERIALIZED_NAME_STROKE)
   @javax.annotation.Nullable
   private RgbaColor stroke;
+
+  public static final String SERIALIZED_NAME_STROKE_TAPER = "strokeTaper";
+  @SerializedName(SERIALIZED_NAME_STROKE_TAPER)
+  @javax.annotation.Nullable
+  private StrokeTaper strokeTaper;
 
   public static final String SERIALIZED_NAME_STROKE_WIDTH = "strokeWidth";
   @SerializedName(SERIALIZED_NAME_STROKE_WIDTH)
@@ -313,6 +336,25 @@ public class Shape {
   }
 
 
+  public Shape dashOffset(@javax.annotation.Nullable Double dashOffset) {
+    this.dashOffset = dashOffset;
+    return this;
+  }
+
+  /**
+   * Dash pattern offset in pixels (default &#x60;0&#x60;).
+   * @return dashOffset
+   */
+  @javax.annotation.Nullable
+  public Double getDashOffset() {
+    return dashOffset;
+  }
+
+  public void setDashOffset(@javax.annotation.Nullable Double dashOffset) {
+    this.dashOffset = dashOffset;
+  }
+
+
   public Shape fill(@javax.annotation.Nullable RgbaColor fill) {
     this.fill = fill;
     return this;
@@ -351,6 +393,25 @@ public class Shape {
   }
 
 
+  public Shape fillMultiGradient(@javax.annotation.Nullable GradientFill fillMultiGradient) {
+    this.fillMultiGradient = fillMultiGradient;
+    return this;
+  }
+
+  /**
+   * A multi-stop linear/radial gradient fill; highest fill priority.
+   * @return fillMultiGradient
+   */
+  @javax.annotation.Nullable
+  public GradientFill getFillMultiGradient() {
+    return fillMultiGradient;
+  }
+
+  public void setFillMultiGradient(@javax.annotation.Nullable GradientFill fillMultiGradient) {
+    this.fillMultiGradient = fillMultiGradient;
+  }
+
+
   public Shape fillPattern(@javax.annotation.Nullable PatternFill fillPattern) {
     this.fillPattern = fillPattern;
     return this;
@@ -367,6 +428,25 @@ public class Shape {
 
   public void setFillPattern(@javax.annotation.Nullable PatternFill fillPattern) {
     this.fillPattern = fillPattern;
+  }
+
+
+  public Shape fillRule(@javax.annotation.Nullable FillRule fillRule) {
+    this.fillRule = fillRule;
+    return this;
+  }
+
+  /**
+   * How multiple contours are filled (default &#x60;nonZero&#x60;).
+   * @return fillRule
+   */
+  @javax.annotation.Nullable
+  public FillRule getFillRule() {
+    return fillRule;
+  }
+
+  public void setFillRule(@javax.annotation.Nullable FillRule fillRule) {
+    this.fillRule = fillRule;
   }
 
 
@@ -473,6 +553,25 @@ public class Shape {
   }
 
 
+  public Shape strokeTaper(@javax.annotation.Nullable StrokeTaper strokeTaper) {
+    this.strokeTaper = strokeTaper;
+    return this;
+  }
+
+  /**
+   * A variable stroke taper/wave profile.
+   * @return strokeTaper
+   */
+  @javax.annotation.Nullable
+  public StrokeTaper getStrokeTaper() {
+    return strokeTaper;
+  }
+
+  public void setStrokeTaper(@javax.annotation.Nullable StrokeTaper strokeTaper) {
+    this.strokeTaper = strokeTaper;
+  }
+
+
   public Shape strokeWidth(@javax.annotation.Nullable Double strokeWidth) {
     this.strokeWidth = strokeWidth;
     return this;
@@ -528,14 +627,18 @@ public class Shape {
         Objects.equals(this.cornerRadius, shape.cornerRadius) &&
         Objects.equals(this.curveKind, shape.curveKind) &&
         Objects.equals(this.dash, shape.dash) &&
+        Objects.equals(this.dashOffset, shape.dashOffset) &&
         Objects.equals(this.fill, shape.fill) &&
         Objects.equals(this.fillGradient, shape.fillGradient) &&
+        Objects.equals(this.fillMultiGradient, shape.fillMultiGradient) &&
         Objects.equals(this.fillPattern, shape.fillPattern) &&
+        Objects.equals(this.fillRule, shape.fillRule) &&
         Objects.equals(this.join, shape.join) &&
         Objects.equals(this.kind, shape.kind) &&
         Objects.equals(this.points, shape.points) &&
         Objects.equals(this.size, shape.size) &&
         Objects.equals(this.stroke, shape.stroke) &&
+        Objects.equals(this.strokeTaper, shape.strokeTaper) &&
         Objects.equals(this.strokeWidth, shape.strokeWidth) &&
         Objects.equals(this.text, shape.text);
   }
@@ -546,7 +649,7 @@ public class Shape {
 
   @Override
   public int hashCode() {
-    return Objects.hash(booleanOperation, cap, center, clip, cornerRadius, curveKind, dash, fill, fillGradient, fillPattern, join, kind, points, size, stroke, strokeWidth, text);
+    return Objects.hash(booleanOperation, cap, center, clip, cornerRadius, curveKind, dash, dashOffset, fill, fillGradient, fillMultiGradient, fillPattern, fillRule, join, kind, points, size, stroke, strokeTaper, strokeWidth, text);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -567,14 +670,18 @@ public class Shape {
     sb.append("    cornerRadius: ").append(toIndentedString(cornerRadius)).append("\n");
     sb.append("    curveKind: ").append(toIndentedString(curveKind)).append("\n");
     sb.append("    dash: ").append(toIndentedString(dash)).append("\n");
+    sb.append("    dashOffset: ").append(toIndentedString(dashOffset)).append("\n");
     sb.append("    fill: ").append(toIndentedString(fill)).append("\n");
     sb.append("    fillGradient: ").append(toIndentedString(fillGradient)).append("\n");
+    sb.append("    fillMultiGradient: ").append(toIndentedString(fillMultiGradient)).append("\n");
     sb.append("    fillPattern: ").append(toIndentedString(fillPattern)).append("\n");
+    sb.append("    fillRule: ").append(toIndentedString(fillRule)).append("\n");
     sb.append("    join: ").append(toIndentedString(join)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    points: ").append(toIndentedString(points)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
     sb.append("    stroke: ").append(toIndentedString(stroke)).append("\n");
+    sb.append("    strokeTaper: ").append(toIndentedString(strokeTaper)).append("\n");
     sb.append("    strokeWidth: ").append(toIndentedString(strokeWidth)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("}");
@@ -595,7 +702,7 @@ public class Shape {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("booleanOperation", "cap", "center", "clip", "cornerRadius", "curveKind", "dash", "fill", "fillGradient", "fillPattern", "join", "kind", "points", "size", "stroke", "strokeWidth", "text"));
+    openapiFields = new HashSet<String>(Arrays.asList("booleanOperation", "cap", "center", "clip", "cornerRadius", "curveKind", "dash", "dashOffset", "fill", "fillGradient", "fillMultiGradient", "fillPattern", "fillRule", "join", "kind", "points", "size", "stroke", "strokeTaper", "strokeWidth", "text"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("center", "kind", "size"));
@@ -669,9 +776,17 @@ public class Shape {
       if (jsonObj.get("fillGradient") != null && !jsonObj.get("fillGradient").isJsonNull()) {
         LinearGradient.validateJsonElement(jsonObj.get("fillGradient"));
       }
+      // validate the optional field `fillMultiGradient`
+      if (jsonObj.get("fillMultiGradient") != null && !jsonObj.get("fillMultiGradient").isJsonNull()) {
+        GradientFill.validateJsonElement(jsonObj.get("fillMultiGradient"));
+      }
       // validate the optional field `fillPattern`
       if (jsonObj.get("fillPattern") != null && !jsonObj.get("fillPattern").isJsonNull()) {
         PatternFill.validateJsonElement(jsonObj.get("fillPattern"));
+      }
+      // validate the optional field `fillRule`
+      if (jsonObj.get("fillRule") != null && !jsonObj.get("fillRule").isJsonNull()) {
+        FillRule.validateJsonElement(jsonObj.get("fillRule"));
       }
       // validate the optional field `join`
       if (jsonObj.get("join") != null && !jsonObj.get("join").isJsonNull()) {
@@ -698,6 +813,10 @@ public class Shape {
       // validate the optional field `stroke`
       if (jsonObj.get("stroke") != null && !jsonObj.get("stroke").isJsonNull()) {
         RgbaColor.validateJsonElement(jsonObj.get("stroke"));
+      }
+      // validate the optional field `strokeTaper`
+      if (jsonObj.get("strokeTaper") != null && !jsonObj.get("strokeTaper").isJsonNull()) {
+        StrokeTaper.validateJsonElement(jsonObj.get("strokeTaper"));
       }
       if ((jsonObj.get("text") != null && !jsonObj.get("text").isJsonNull()) && !jsonObj.get("text").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("text").toString()));

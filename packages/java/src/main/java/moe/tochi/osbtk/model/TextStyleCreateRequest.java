@@ -20,12 +20,17 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.ImageOptions;
 import moe.tochi.osbtk.model.TextAlign;
 import moe.tochi.osbtk.model.TextDirection;
 import moe.tochi.osbtk.model.TextFont;
+import moe.tochi.osbtk.model.TextJustify;
+import moe.tochi.osbtk.model.TextKernRun;
+import moe.tochi.osbtk.model.TextStyleRun;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -62,6 +67,16 @@ public class TextStyleCreateRequest {
   @javax.annotation.Nullable
   private TextAlign align;
 
+  public static final String SERIALIZED_NAME_BOX_HEIGHT = "boxHeight";
+  @SerializedName(SERIALIZED_NAME_BOX_HEIGHT)
+  @javax.annotation.Nullable
+  private Double boxHeight;
+
+  public static final String SERIALIZED_NAME_BOX_WIDTH = "boxWidth";
+  @SerializedName(SERIALIZED_NAME_BOX_WIDTH)
+  @javax.annotation.Nullable
+  private Double boxWidth;
+
   public static final String SERIALIZED_NAME_COLOR = "color";
   @SerializedName(SERIALIZED_NAME_COLOR)
   @javax.annotation.Nullable
@@ -82,6 +97,16 @@ public class TextStyleCreateRequest {
   @javax.annotation.Nullable
   private TextFont font;
 
+  public static final String SERIALIZED_NAME_JUSTIFY = "justify";
+  @SerializedName(SERIALIZED_NAME_JUSTIFY)
+  @javax.annotation.Nullable
+  private TextJustify justify;
+
+  public static final String SERIALIZED_NAME_KERNING = "kerning";
+  @SerializedName(SERIALIZED_NAME_KERNING)
+  @javax.annotation.Nullable
+  private List<TextKernRun> kerning = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_LETTER_SPACING = "letterSpacing";
   @SerializedName(SERIALIZED_NAME_LETTER_SPACING)
   @javax.annotation.Nullable
@@ -101,6 +126,11 @@ public class TextStyleCreateRequest {
   @SerializedName(SERIALIZED_NAME_PADDING)
   @javax.annotation.Nullable
   private Integer padding;
+
+  public static final String SERIALIZED_NAME_RUNS = "runs";
+  @SerializedName(SERIALIZED_NAME_RUNS)
+  @javax.annotation.Nullable
+  private List<TextStyleRun> runs = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_SIZE = "size";
   @SerializedName(SERIALIZED_NAME_SIZE)
@@ -131,6 +161,44 @@ public class TextStyleCreateRequest {
 
   public void setAlign(@javax.annotation.Nullable TextAlign align) {
     this.align = align;
+  }
+
+
+  public TextStyleCreateRequest boxHeight(@javax.annotation.Nullable Double boxHeight) {
+    this.boxHeight = boxHeight;
+    return this;
+  }
+
+  /**
+   * Paragraph box height; glyphs outside are clipped when rendered.
+   * @return boxHeight
+   */
+  @javax.annotation.Nullable
+  public Double getBoxHeight() {
+    return boxHeight;
+  }
+
+  public void setBoxHeight(@javax.annotation.Nullable Double boxHeight) {
+    this.boxHeight = boxHeight;
+  }
+
+
+  public TextStyleCreateRequest boxWidth(@javax.annotation.Nullable Double boxWidth) {
+    this.boxWidth = boxWidth;
+    return this;
+  }
+
+  /**
+   * Paragraph box width used for wrapping and alignment.
+   * @return boxWidth
+   */
+  @javax.annotation.Nullable
+  public Double getBoxWidth() {
+    return boxWidth;
+  }
+
+  public void setBoxWidth(@javax.annotation.Nullable Double boxWidth) {
+    this.boxWidth = boxWidth;
   }
 
 
@@ -207,6 +275,52 @@ public class TextStyleCreateRequest {
 
   public void setFont(@javax.annotation.Nullable TextFont font) {
     this.font = font;
+  }
+
+
+  public TextStyleCreateRequest justify(@javax.annotation.Nullable TextJustify justify) {
+    this.justify = justify;
+    return this;
+  }
+
+  /**
+   * Paragraph justification; overrides &#x60;align&#x60; when set.
+   * @return justify
+   */
+  @javax.annotation.Nullable
+  public TextJustify getJustify() {
+    return justify;
+  }
+
+  public void setJustify(@javax.annotation.Nullable TextJustify justify) {
+    this.justify = justify;
+  }
+
+
+  public TextStyleCreateRequest kerning(@javax.annotation.Nullable List<TextKernRun> kerning) {
+    this.kerning = kerning;
+    return this;
+  }
+
+  public TextStyleCreateRequest addKerningItem(TextKernRun kerningItem) {
+    if (this.kerning == null) {
+      this.kerning = new ArrayList<>();
+    }
+    this.kerning.add(kerningItem);
+    return this;
+  }
+
+  /**
+   * Per-character manual kerning runs.
+   * @return kerning
+   */
+  @javax.annotation.Nullable
+  public List<TextKernRun> getKerning() {
+    return kerning;
+  }
+
+  public void setKerning(@javax.annotation.Nullable List<TextKernRun> kerning) {
+    this.kerning = kerning;
   }
 
 
@@ -287,6 +401,33 @@ public class TextStyleCreateRequest {
   }
 
 
+  public TextStyleCreateRequest runs(@javax.annotation.Nullable List<TextStyleRun> runs) {
+    this.runs = runs;
+    return this;
+  }
+
+  public TextStyleCreateRequest addRunsItem(TextStyleRun runsItem) {
+    if (this.runs == null) {
+      this.runs = new ArrayList<>();
+    }
+    this.runs.add(runsItem);
+    return this;
+  }
+
+  /**
+   * Per-character style runs.
+   * @return runs
+   */
+  @javax.annotation.Nullable
+  public List<TextStyleRun> getRuns() {
+    return runs;
+  }
+
+  public void setRuns(@javax.annotation.Nullable List<TextStyleRun> runs) {
+    this.runs = runs;
+  }
+
+
   public TextStyleCreateRequest size(@javax.annotation.Nullable Double size) {
     this.size = size;
     return this;
@@ -336,14 +477,19 @@ public class TextStyleCreateRequest {
     }
     TextStyleCreateRequest textStyleCreateRequest = (TextStyleCreateRequest) o;
     return Objects.equals(this.align, textStyleCreateRequest.align) &&
+        Objects.equals(this.boxHeight, textStyleCreateRequest.boxHeight) &&
+        Objects.equals(this.boxWidth, textStyleCreateRequest.boxWidth) &&
         Objects.equals(this.color, textStyleCreateRequest.color) &&
         Objects.equals(this.direction, textStyleCreateRequest.direction) &&
         Objects.equals(this.effects, textStyleCreateRequest.effects) &&
         Objects.equals(this.font, textStyleCreateRequest.font) &&
+        Objects.equals(this.justify, textStyleCreateRequest.justify) &&
+        Objects.equals(this.kerning, textStyleCreateRequest.kerning) &&
         Objects.equals(this.letterSpacing, textStyleCreateRequest.letterSpacing) &&
         Objects.equals(this.lineHeight, textStyleCreateRequest.lineHeight) &&
         Objects.equals(this.maxWidth, textStyleCreateRequest.maxWidth) &&
         Objects.equals(this.padding, textStyleCreateRequest.padding) &&
+        Objects.equals(this.runs, textStyleCreateRequest.runs) &&
         Objects.equals(this.size, textStyleCreateRequest.size) &&
         Objects.equals(this.wordSpacing, textStyleCreateRequest.wordSpacing);
   }
@@ -354,7 +500,7 @@ public class TextStyleCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(align, color, direction, effects, font, letterSpacing, lineHeight, maxWidth, padding, size, wordSpacing);
+    return Objects.hash(align, boxHeight, boxWidth, color, direction, effects, font, justify, kerning, letterSpacing, lineHeight, maxWidth, padding, runs, size, wordSpacing);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -369,14 +515,19 @@ public class TextStyleCreateRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class TextStyleCreateRequest {\n");
     sb.append("    align: ").append(toIndentedString(align)).append("\n");
+    sb.append("    boxHeight: ").append(toIndentedString(boxHeight)).append("\n");
+    sb.append("    boxWidth: ").append(toIndentedString(boxWidth)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    direction: ").append(toIndentedString(direction)).append("\n");
     sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
     sb.append("    font: ").append(toIndentedString(font)).append("\n");
+    sb.append("    justify: ").append(toIndentedString(justify)).append("\n");
+    sb.append("    kerning: ").append(toIndentedString(kerning)).append("\n");
     sb.append("    letterSpacing: ").append(toIndentedString(letterSpacing)).append("\n");
     sb.append("    lineHeight: ").append(toIndentedString(lineHeight)).append("\n");
     sb.append("    maxWidth: ").append(toIndentedString(maxWidth)).append("\n");
     sb.append("    padding: ").append(toIndentedString(padding)).append("\n");
+    sb.append("    runs: ").append(toIndentedString(runs)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
     sb.append("    wordSpacing: ").append(toIndentedString(wordSpacing)).append("\n");
     sb.append("}");
@@ -397,7 +548,7 @@ public class TextStyleCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("align", "color", "direction", "effects", "font", "letterSpacing", "lineHeight", "maxWidth", "padding", "size", "wordSpacing"));
+    openapiFields = new HashSet<String>(Arrays.asList("align", "boxHeight", "boxWidth", "color", "direction", "effects", "font", "justify", "kerning", "letterSpacing", "lineHeight", "maxWidth", "padding", "runs", "size", "wordSpacing"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -443,6 +594,38 @@ public class TextStyleCreateRequest {
       // validate the optional field `font`
       if (jsonObj.get("font") != null && !jsonObj.get("font").isJsonNull()) {
         TextFont.validateJsonElement(jsonObj.get("font"));
+      }
+      // validate the optional field `justify`
+      if (jsonObj.get("justify") != null && !jsonObj.get("justify").isJsonNull()) {
+        TextJustify.validateJsonElement(jsonObj.get("justify"));
+      }
+      if (jsonObj.get("kerning") != null && !jsonObj.get("kerning").isJsonNull()) {
+        JsonArray jsonArraykerning = jsonObj.getAsJsonArray("kerning");
+        if (jsonArraykerning != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("kerning").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `kerning` to be an array in the JSON string but got `%s`", jsonObj.get("kerning").toString()));
+          }
+
+          // validate the optional field `kerning` (array)
+          for (int i = 0; i < jsonArraykerning.size(); i++) {
+            TextKernRun.validateJsonElement(jsonArraykerning.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("runs") != null && !jsonObj.get("runs").isJsonNull()) {
+        JsonArray jsonArrayruns = jsonObj.getAsJsonArray("runs");
+        if (jsonArrayruns != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("runs").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `runs` to be an array in the JSON string but got `%s`", jsonObj.get("runs").toString()));
+          }
+
+          // validate the optional field `runs` (array)
+          for (int i = 0; i < jsonArrayruns.size(); i++) {
+            TextStyleRun.validateJsonElement(jsonArrayruns.get(i));
+          };
+        }
       }
   }
 

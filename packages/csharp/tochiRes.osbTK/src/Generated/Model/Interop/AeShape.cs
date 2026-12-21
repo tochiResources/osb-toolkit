@@ -48,7 +48,15 @@ namespace tochiRes.osbTK.Model
         /// <param name="gradientStartX">The gradient start point..</param>
         /// <param name="gradientStartY">The gradient start point..</param>
         /// <param name="gradientType">The gradient type (&#x60;linear&#x60;, &#x60;radial&#x60;)..</param>
+        /// <param name="groupAnchorX">Shape group transform anchor x..</param>
+        /// <param name="groupAnchorY">Shape group transform anchor y..</param>
+        /// <param name="groupOpacity">Shape group opacity in percent..</param>
         /// <param name="groupPath">The shape group path (&#x60;name/name&#x60;), when nested..</param>
+        /// <param name="groupPositionX">Shape group transform position x..</param>
+        /// <param name="groupPositionY">Shape group transform position y..</param>
+        /// <param name="groupRotation">Shape group transform rotation in degrees..</param>
+        /// <param name="groupScaleX">Shape group transform scale x (percent)..</param>
+        /// <param name="groupScaleY">Shape group transform scale y (percent)..</param>
         /// <param name="hasDash">The hasDash field of AeShape. (default to false).</param>
         /// <param name="hasFill">The hasFill field of AeShape. (default to false).</param>
         /// <param name="hasStroke">The hasStroke field of AeShape. (default to false).</param>
@@ -91,7 +99,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="wiggleFrequency">Wiggle Paths frequency..</param>
         /// <param name="zigzagRidges">Zig Zag ridges per segment..</param>
         /// <param name="zigzagSize">Zig Zag size..</param>
-        public AeShape(double? dashGap = default, double? dashOffset = default, double? dashSpacing = default, string fillColor = default, string fillComposite = default, double? fillOpacity = default, double? gradientEndX = default, double? gradientEndY = default, double? gradientStartX = default, double? gradientStartY = default, string gradientType = default, string groupPath = default, bool hasDash = false, bool hasFill = false, bool hasStroke = false, double? innerRadius = default, double? innerRoundness = default, string lineCap = default, string lineJoin = default, double? lineMiterLimit = default, long? mergeMode = default, double? offsetAmount = default, Object operators = default, double? outerRadius = default, double? outerRoundness = default, double? polyPoints = default, double? posOffsetX = default, double? posOffsetY = default, double? puckerAmount = default, double? rectRoundness = default, double? repeaterCopies = default, double? repeaterOffsetX = default, double? repeaterOffsetY = default, double? repeaterRotation = default, double? repeaterScale = default, double? rotation = default, double? roundRadius = default, double? shapeSizeX = default, double? shapeSizeY = default, string shapeType = @"", double? skew = default, double? skewAxis = default, string strokeColor = default, double? strokeOpacity = default, double? strokeWidth = default, double? trimEnd = default, double? trimOffset = default, double? trimStart = default, double? twistAngle = default, string verticesJson = default, double? wiggleAmount = default, double? wiggleFrequency = default, double? zigzagRidges = default, double? zigzagSize = default)
+        public AeShape(double? dashGap = default, double? dashOffset = default, double? dashSpacing = default, string fillColor = default, string fillComposite = default, double? fillOpacity = default, double? gradientEndX = default, double? gradientEndY = default, double? gradientStartX = default, double? gradientStartY = default, string gradientType = default, double? groupAnchorX = default, double? groupAnchorY = default, double? groupOpacity = default, string groupPath = default, double? groupPositionX = default, double? groupPositionY = default, double? groupRotation = default, double? groupScaleX = default, double? groupScaleY = default, bool hasDash = false, bool hasFill = false, bool hasStroke = false, double? innerRadius = default, double? innerRoundness = default, string lineCap = default, string lineJoin = default, double? lineMiterLimit = default, long? mergeMode = default, double? offsetAmount = default, Object operators = default, double? outerRadius = default, double? outerRoundness = default, double? polyPoints = default, double? posOffsetX = default, double? posOffsetY = default, double? puckerAmount = default, double? rectRoundness = default, double? repeaterCopies = default, double? repeaterOffsetX = default, double? repeaterOffsetY = default, double? repeaterRotation = default, double? repeaterScale = default, double? rotation = default, double? roundRadius = default, double? shapeSizeX = default, double? shapeSizeY = default, string shapeType = @"", double? skew = default, double? skewAxis = default, string strokeColor = default, double? strokeOpacity = default, double? strokeWidth = default, double? trimEnd = default, double? trimOffset = default, double? trimStart = default, double? twistAngle = default, string verticesJson = default, double? wiggleAmount = default, double? wiggleFrequency = default, double? zigzagRidges = default, double? zigzagSize = default)
         {
             this.DashGap = dashGap;
             this.DashOffset = dashOffset;
@@ -104,7 +112,15 @@ namespace tochiRes.osbTK.Model
             this.GradientStartX = gradientStartX;
             this.GradientStartY = gradientStartY;
             this.GradientType = gradientType;
+            this.GroupAnchorX = groupAnchorX;
+            this.GroupAnchorY = groupAnchorY;
+            this.GroupOpacity = groupOpacity;
             this.GroupPath = groupPath;
+            this.GroupPositionX = groupPositionX;
+            this.GroupPositionY = groupPositionY;
+            this.GroupRotation = groupRotation;
+            this.GroupScaleX = groupScaleX;
+            this.GroupScaleY = groupScaleY;
             this.HasDash = hasDash;
             this.HasFill = hasFill;
             this.HasStroke = hasStroke;
@@ -228,11 +244,67 @@ namespace tochiRes.osbTK.Model
         public string GradientType { get; set; }
 
         /// <summary>
+        /// Shape group transform anchor x.
+        /// </summary>
+        /// <value>Shape group transform anchor x.</value>
+        [DataMember(Name = "groupAnchorX", EmitDefaultValue = true)]
+        public double? GroupAnchorX { get; set; }
+
+        /// <summary>
+        /// Shape group transform anchor y.
+        /// </summary>
+        /// <value>Shape group transform anchor y.</value>
+        [DataMember(Name = "groupAnchorY", EmitDefaultValue = true)]
+        public double? GroupAnchorY { get; set; }
+
+        /// <summary>
+        /// Shape group opacity in percent.
+        /// </summary>
+        /// <value>Shape group opacity in percent.</value>
+        [DataMember(Name = "groupOpacity", EmitDefaultValue = true)]
+        public double? GroupOpacity { get; set; }
+
+        /// <summary>
         /// The shape group path (&#x60;name/name&#x60;), when nested.
         /// </summary>
         /// <value>The shape group path (&#x60;name/name&#x60;), when nested.</value>
         [DataMember(Name = "groupPath", EmitDefaultValue = true)]
         public string GroupPath { get; set; }
+
+        /// <summary>
+        /// Shape group transform position x.
+        /// </summary>
+        /// <value>Shape group transform position x.</value>
+        [DataMember(Name = "groupPositionX", EmitDefaultValue = true)]
+        public double? GroupPositionX { get; set; }
+
+        /// <summary>
+        /// Shape group transform position y.
+        /// </summary>
+        /// <value>Shape group transform position y.</value>
+        [DataMember(Name = "groupPositionY", EmitDefaultValue = true)]
+        public double? GroupPositionY { get; set; }
+
+        /// <summary>
+        /// Shape group transform rotation in degrees.
+        /// </summary>
+        /// <value>Shape group transform rotation in degrees.</value>
+        [DataMember(Name = "groupRotation", EmitDefaultValue = true)]
+        public double? GroupRotation { get; set; }
+
+        /// <summary>
+        /// Shape group transform scale x (percent).
+        /// </summary>
+        /// <value>Shape group transform scale x (percent).</value>
+        [DataMember(Name = "groupScaleX", EmitDefaultValue = true)]
+        public double? GroupScaleX { get; set; }
+
+        /// <summary>
+        /// Shape group transform scale y (percent).
+        /// </summary>
+        /// <value>Shape group transform scale y (percent).</value>
+        [DataMember(Name = "groupScaleY", EmitDefaultValue = true)]
+        public double? GroupScaleY { get; set; }
 
         /// <summary>
         /// The hasDash field of AeShape.
@@ -547,7 +619,15 @@ namespace tochiRes.osbTK.Model
             sb.Append("  GradientStartX: ").Append(GradientStartX).Append("\n");
             sb.Append("  GradientStartY: ").Append(GradientStartY).Append("\n");
             sb.Append("  GradientType: ").Append(GradientType).Append("\n");
+            sb.Append("  GroupAnchorX: ").Append(GroupAnchorX).Append("\n");
+            sb.Append("  GroupAnchorY: ").Append(GroupAnchorY).Append("\n");
+            sb.Append("  GroupOpacity: ").Append(GroupOpacity).Append("\n");
             sb.Append("  GroupPath: ").Append(GroupPath).Append("\n");
+            sb.Append("  GroupPositionX: ").Append(GroupPositionX).Append("\n");
+            sb.Append("  GroupPositionY: ").Append(GroupPositionY).Append("\n");
+            sb.Append("  GroupRotation: ").Append(GroupRotation).Append("\n");
+            sb.Append("  GroupScaleX: ").Append(GroupScaleX).Append("\n");
+            sb.Append("  GroupScaleY: ").Append(GroupScaleY).Append("\n");
             sb.Append("  HasDash: ").Append(HasDash).Append("\n");
             sb.Append("  HasFill: ").Append(HasFill).Append("\n");
             sb.Append("  HasStroke: ").Append(HasStroke).Append("\n");

@@ -65,6 +65,14 @@ pub struct Shape {
         skip_serializing_if = "Option::is_none"
     )]
     pub dash: Option<Option<Vec<f64>>>,
+    /// Dash pattern offset in pixels (default `0`).
+    #[serde(
+        rename = "dashOffset",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dash_offset: Option<Option<f64>>,
     /// The fill colour.
     #[serde(
         rename = "fill",
@@ -81,6 +89,14 @@ pub struct Shape {
         skip_serializing_if = "Option::is_none"
     )]
     pub fill_gradient: Option<Option<Box<models::LinearGradient>>>,
+    /// A multi-stop linear/radial gradient fill; highest fill priority.
+    #[serde(
+        rename = "fillMultiGradient",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fill_multi_gradient: Option<Option<Box<models::GradientFill>>>,
     /// A pattern fill; overrides `fill`.
     #[serde(
         rename = "fillPattern",
@@ -89,6 +105,14 @@ pub struct Shape {
         skip_serializing_if = "Option::is_none"
     )]
     pub fill_pattern: Option<Option<Box<models::PatternFill>>>,
+    /// How multiple contours are filled (default `nonZero`).
+    #[serde(
+        rename = "fillRule",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fill_rule: Option<Option<models::FillRule>>,
     /// The stroke corner join (default `miter`).
     #[serde(
         rename = "join",
@@ -119,6 +143,14 @@ pub struct Shape {
         skip_serializing_if = "Option::is_none"
     )]
     pub stroke: Option<Option<Box<models::RgbaColor>>>,
+    /// A variable stroke taper/wave profile.
+    #[serde(
+        rename = "strokeTaper",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stroke_taper: Option<Option<Box<models::StrokeTaper>>>,
     /// The stroke width in pixels (default `1`).
     #[serde(
         rename = "strokeWidth",
@@ -148,14 +180,18 @@ impl Shape {
             corner_radius: None,
             curve_kind: None,
             dash: None,
+            dash_offset: None,
             fill: None,
             fill_gradient: None,
+            fill_multi_gradient: None,
             fill_pattern: None,
+            fill_rule: None,
             join: None,
             kind,
             points: None,
             size: Box::new(size),
             stroke: None,
+            stroke_taper: None,
             stroke_width: None,
             text: None,
         }

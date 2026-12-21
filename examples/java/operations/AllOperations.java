@@ -466,6 +466,7 @@ public final class AllOperations {
                     new OperationCoverage("ImportPlan.create", "ImportPlan", "client", "create", "client.create(options)"),
                     new OperationCoverage("ImportPlan.estimate", "ImportPlan", "client", "estimate", "client.estimate(options)"),
                     new OperationCoverage("ImportPlan.fromAeProject", "ImportPlan", "client", "fromAeProject", "client.fromAeProject(options)"),
+                    new OperationCoverage("ImportPlan.bakeAeProject", "ImportPlan", "client", "bakeAeProject", "client.bakeAeProject(options)"),
                     new OperationCoverage("Keyframe.alignKeyframes", "Keyframe", "client", "alignKeyframes", "client.alignKeyframes(options)"),
                     new OperationCoverage("Keyframe.call", "Keyframe", "client", "call", "client.call(options)"),
                     new OperationCoverage("Keyframe.easeKeyframes", "Keyframe", "client", "easeKeyframes", "client.easeKeyframes(options)"),

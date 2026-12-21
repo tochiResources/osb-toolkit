@@ -7,6 +7,7 @@ _EXPORTS = {
     "ActiveItemResult": "timeline.active_item_result",
     "AdapterIdRequest": "interop.adapter_id_request",
     "AdapterRegisterRequest": "interop.adapter_register_request",
+    "AeBakeResult": "interop.ae_bake_result",
     "AeDocumentParseRequest": "interop.ae_document_parse_request",
     "AeParseAepRequest": "interop.ae_parse_aep_request",
     "AeParseAepxRequest": "interop.ae_parse_aepx_request",

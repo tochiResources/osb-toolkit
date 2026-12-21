@@ -21,6 +21,8 @@ var _ MappedNullable = &AeText{}
 type AeText struct {
 	// The allCaps field of AeText.
 	AllCaps *bool `json:"allCaps,omitempty"`
+	// Text animators (per-character properties and selectors).
+	Animators []AeTextAnimator `json:"animators,omitempty"`
 	// Whether fill is applied.
 	ApplyFill *bool `json:"applyFill,omitempty"`
 	// Whether stroke is applied.
@@ -176,6 +178,38 @@ func (o *AeText) HasAllCaps() bool {
 // SetAllCaps gets a reference to the given bool and assigns it to the AllCaps field.
 func (o *AeText) SetAllCaps(v bool) {
 	o.AllCaps = &v
+}
+
+// GetAnimators returns the Animators field value if set, zero value otherwise.
+func (o *AeText) GetAnimators() []AeTextAnimator {
+	if o == nil || IsNil(o.Animators) {
+		var ret []AeTextAnimator
+		return ret
+	}
+	return o.Animators
+}
+
+// GetAnimatorsOk returns a tuple with the Animators field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeText) GetAnimatorsOk() ([]AeTextAnimator, bool) {
+	if o == nil || IsNil(o.Animators) {
+		return nil, false
+	}
+	return o.Animators, true
+}
+
+// HasAnimators returns a boolean if a field has been set.
+func (o *AeText) HasAnimators() bool {
+	if o != nil && !IsNil(o.Animators) {
+		return true
+	}
+
+	return false
+}
+
+// SetAnimators gets a reference to the given []AeTextAnimator and assigns it to the Animators field.
+func (o *AeText) SetAnimators(v []AeTextAnimator) {
+	o.Animators = v
 }
 
 // GetApplyFill returns the ApplyFill field value if set, zero value otherwise.
@@ -1466,6 +1500,9 @@ func (o AeText) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.AllCaps) {
 		toSerialize["allCaps"] = o.AllCaps
+	}
+	if !IsNil(o.Animators) {
+		toSerialize["animators"] = o.Animators
 	}
 	if !IsNil(o.ApplyFill) {
 		toSerialize["applyFill"] = o.ApplyFill

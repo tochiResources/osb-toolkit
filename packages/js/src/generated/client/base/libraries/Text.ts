@@ -66,7 +66,7 @@ export abstract class Text {
      * @param size The font size in pixels (the em height).
      * @param color The fill color.
      * @param font The font.
-     * @param options The remaining options (`align`, `direction`, `effects`, `letterSpacing`, `lineHeight`, `maxWidth`, `padding`, `wordSpacing`).
+     * @param options The remaining options (`align`, `boxHeight`, `boxWidth`, `direction`, `effects`, `justify`, `kerning`, `letterSpacing`, `lineHeight`, `maxWidth`, `padding`, `runs`, `wordSpacing`).
      *
      * @returns The text style
      */

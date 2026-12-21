@@ -20,6 +20,9 @@ pub struct AeStoryboardOptions {
     /// Removed from the start of each asset path when present (e.g. `assets/`).
     #[serde(rename = "assetStripPrefix", skip_serializing_if = "Option::is_none")]
     pub asset_strip_prefix: Option<String>,
+    /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
+    #[serde(rename = "bakeTextures", skip_serializing_if = "Option::is_none")]
+    pub bake_textures: Option<bool>,
     /// Clip each sprite's commands to its layer's in/out points.
     #[serde(rename = "clipToLayer", skip_serializing_if = "Option::is_none")]
     pub clip_to_layer: Option<bool>,
@@ -39,6 +42,12 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub default_layer: Option<Option<models::OsbLayer>>,
+    /// Expand precomposition layers into their child layers (default true).
+    #[serde(
+        rename = "expandPrecompositions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expand_precompositions: Option<bool>,
     /// Evaluate enabled property expressions into sampled channels (default true).
     #[serde(rename = "expressionEnabled", skip_serializing_if = "Option::is_none")]
     pub expression_enabled: Option<bool>,
@@ -69,6 +78,28 @@ pub struct AeStoryboardOptions {
     /// Include layers that are not visible.
     #[serde(rename = "includeInvisible", skip_serializing_if = "Option::is_none")]
     pub include_invisible: Option<bool>,
+    /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
+    #[serde(rename = "perGlyphText", skip_serializing_if = "Option::is_none")]
+    pub per_glyph_text: Option<bool>,
+    /// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
+    #[serde(
+        rename = "textureDirectory",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub texture_directory: Option<Option<String>>,
+    /// Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).
+    #[serde(
+        rename = "texturePrefix",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub texture_prefix: Option<Option<String>>,
+    /// Supersampling factor used for generated shape/solid textures.
+    #[serde(rename = "textureSupersample", skip_serializing_if = "Option::is_none")]
+    pub texture_supersample: Option<i32>,
 }
 
 impl AeStoryboardOptions {
@@ -77,14 +108,20 @@ impl AeStoryboardOptions {
         AeStoryboardOptions {
             asset_prefix: None,
             asset_strip_prefix: None,
+            bake_textures: None,
             clip_to_layer: None,
             composition: None,
             default_layer: None,
+            expand_precompositions: None,
             expression_enabled: None,
             expression_errors: None,
             expression_max_steps: None,
             expression_sample_step_ms: None,
             include_invisible: None,
+            per_glyph_text: None,
+            texture_directory: None,
+            texture_prefix: None,
+            texture_supersample: None,
         }
     }
 }

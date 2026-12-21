@@ -213,6 +213,25 @@ fn bakes_the_golden_snapshot_into_the_golden_osb() {
 }
 
 #[test]
+fn bakes_with_report_and_keeps_golden_output() {
+    let project = golden_project();
+    let storyboard = call(json!({
+        "op": "ImportPlan.fromAeProject",
+        "project": project,
+        "options": { "assetStripPrefix": "assets/", "assetPrefix": "sb/" }
+    }));
+    let result = call(json!({
+        "op": "ImportPlan.bakeAeProject",
+        "project": project,
+        "options": { "assetStripPrefix": "assets/", "assetPrefix": "sb/" }
+    }));
+    assert!(result["error"].is_null(), "{result}");
+    assert_eq!(summary(&result["storyboard"]), summary(&storyboard));
+    assert!(result["report"]["textures"].is_array(), "{result}");
+    assert!(result["report"]["unsupported"].is_array(), "{result}");
+}
+
+#[test]
 fn plans_and_estimates_the_golden_import() {
     let storyboard = parse(&fixture("golden.osb"));
     let plan = call(json!({

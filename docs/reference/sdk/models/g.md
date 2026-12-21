@@ -358,6 +358,32 @@ A bitmap glyph atlas keyed by character.
 | `glyphs` (TypeScript, Java, Python, Rust, C++) · `Glyphs` (C#, Go)                          | map<string, [Glyph](/reference/sdk/models/g#Glyph)> |          | The glyphs keyed by character. |
 | `lineHeight` (TypeScript, Java, Python) · `LineHeight` (C#, Go) · `line_height` (Rust, C++) | `number`                                            |          | The line height.               |
 
+## GradientFill {#GradientFill}
+
+A multi-stop linear or radial gradient fill, in offsets from the shape center.
+
+| Name                                                             | Type                                                   | Required | Description                                                                  |
+| ---------------------------------------------------------------- | ------------------------------------------------------ | -------- | ---------------------------------------------------------------------------- |
+| `from` (TypeScript, Java, Python, Rust, C++) · `From` (C#, Go)   | [Vector2](/reference/sdk/models/v#Vector2)             | yes      | The start point (linear) or center (radial), relative to the shape center.   |
+| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)   | [GradientKind](/reference/sdk/models/g#GradientKind)   | yes      | Linear or radial.                                                            |
+| `stops` (TypeScript, Java, Python, Rust, C++) · `Stops` (C#, Go) | [GradientStop](/reference/sdk/models/g#GradientStop)[] | yes      | The color stops (offset `0..=1`); unsorted stops are sorted by offset.       |
+| `to` (TypeScript, Java, Python, Rust, C++) · `To` (C#, Go)       | [Vector2](/reference/sdk/models/v#Vector2)             | yes      | The end point (linear) or edge point (radial), relative to the shape center. |
+
+## GradientKind {#GradientKind}
+
+The geometry of a multi-stop gradient fill.
+
+One of `"Linear"`, `"Radial"`.
+
+## GradientStop {#GradientStop}
+
+A multi-stop gradient color stop.
+
+| Name                                                               | Type                                           | Required | Description                       |
+| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | --------------------------------- |
+| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [RgbaColor](/reference/sdk/models/r#RgbaColor) | yes      | The stop color.                   |
+| `offset` (TypeScript, Java, Python, Rust, C++) · `Offset` (C#, Go) | `number`                                       | yes      | The stop position in `0.0..=1.0`. |
+
 ## GroupAddIndexRequest {#GroupAddIndexRequest}
 
 Record a depth index on a group.

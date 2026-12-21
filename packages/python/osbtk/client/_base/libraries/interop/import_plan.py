@@ -3,6 +3,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.interop.import_plan_api import ImportPlanAPI
+from osbtk.models.api.interop.ae_bake_result import AeBakeResult
 from osbtk.models.interop.ae_project import AeProject
 from osbtk.models.interop.ae_storyboard_options import AeStoryboardOptions
 from osbtk.models.storyboard.generate_options import GenerateOptions
@@ -32,6 +33,71 @@ class ImportPlan(ABC):
     def _api(cls) -> ImportPlanAPI:
         """Returns the generated `ImportPlan` API bound to the stateless native bridge."""
         return ImportPlanAPI(cls._configuration())
+
+    @overload
+    @classmethod
+    def bake_ae_project(cls, project: AeProject) -> AeBakeResult:
+        """Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+
+        Args:
+            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+
+        Returns:
+            The storyboard and bake report
+        """
+        ...
+
+    @overload
+    @classmethod
+    def bake_ae_project(cls, project: AeProject, options: Optional[AeStoryboardOptions]) -> AeBakeResult:
+        """Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+
+        Args:
+            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+            options: The baking options.
+
+        Returns:
+            The storyboard and bake report
+        """
+        ...
+
+    @overload
+    @classmethod
+    def bake_ae_project(cls, project: AeProject, options: Optional[AeStoryboardOptions], generate: Optional[GenerateOptions]) -> AeBakeResult:
+        """Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+
+        Args:
+            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+            options: The baking options.
+            generate: Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
+
+        Returns:
+            The storyboard and bake report
+        """
+        ...
+
+    @overload
+    @classmethod
+    def bake_ae_project(cls, options: ImportPlanFromAeProjectOptions) -> AeBakeResult:
+        """Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+
+        Args:
+            options: `ImportPlan.fromAeProject`.
+
+        Returns:
+            The storyboard and bake report
+        """
+        ...
+
+    @classmethod
+    def bake_ae_project(cls, *args: object, **kwargs: object) -> AeBakeResult:
+        """Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+
+        Returns:
+            The storyboard and bake report
+        """
+        options = args[0] if args and isinstance(args[0], ImportPlanFromAeProjectOptions) else ImportPlanFromAeProjectOptions(*args, **kwargs)
+        return ImportPlanAPI(cls._configuration()).bake_ae_project(ImportPlanFromAeProjectRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

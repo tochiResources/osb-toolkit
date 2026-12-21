@@ -134,6 +134,9 @@ pub struct AeLayer {
         skip_serializing_if = "Option::is_none"
     )]
     pub layer_group: Option<Option<String>>,
+    /// Layer styles (drop shadow, stroke, glows, bevel, overlays).
+    #[serde(rename = "layerStyles", skip_serializing_if = "Option::is_none")]
+    pub layer_styles: Option<Vec<models::AeLayerStyle>>,
     /// The layer type.
     #[serde(rename = "layerType")]
     pub layer_type: models::AeLayerType,
@@ -314,6 +317,7 @@ impl AeLayer {
             index,
             label: None,
             layer_group: None,
+            layer_styles: None,
             layer_type,
             light: None,
             locked: None,

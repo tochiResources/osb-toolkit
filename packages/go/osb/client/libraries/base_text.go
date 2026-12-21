@@ -26,6 +26,12 @@ func (c textBase) CreateStyle(ctx context.Context, options osbClient.TextStyleCr
 	if options.Align != nil {
 		body.SetAlign(*options.Align)
 	}
+	if options.BoxHeight != nil {
+		body.SetBoxHeight(*options.BoxHeight)
+	}
+	if options.BoxWidth != nil {
+		body.SetBoxWidth(*options.BoxWidth)
+	}
 	if options.Color != nil {
 		body.SetColor(*options.Color)
 	}
@@ -38,6 +44,12 @@ func (c textBase) CreateStyle(ctx context.Context, options osbClient.TextStyleCr
 	if options.Font != nil {
 		body.SetFont(*options.Font)
 	}
+	if options.Justify != nil {
+		body.SetJustify(*options.Justify)
+	}
+	if options.Kerning != nil {
+		body.SetKerning(options.Kerning)
+	}
 	if options.LetterSpacing != nil {
 		body.SetLetterSpacing(*options.LetterSpacing)
 	}
@@ -49,6 +61,9 @@ func (c textBase) CreateStyle(ctx context.Context, options osbClient.TextStyleCr
 	}
 	if options.Padding != nil {
 		body.SetPadding(*options.Padding)
+	}
+	if options.Runs != nil {
+		body.SetRuns(options.Runs)
 	}
 	if options.Size != nil {
 		body.SetSize(*options.Size)

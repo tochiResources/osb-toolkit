@@ -48,34 +48,65 @@ namespace tochiRes.osbTK.Model
         /// <value>The reading direction.</value>
         [DataMember(Name = "direction", EmitDefaultValue = false)]
         public TextDirection? Direction { get; set; }
+
+        /// <summary>
+        /// Paragraph justification; overrides &#x60;align&#x60; when set.
+        /// </summary>
+        /// <value>Paragraph justification; overrides &#x60;align&#x60; when set.</value>
+        [DataMember(Name = "justify", EmitDefaultValue = true)]
+        public TextJustify? Justify { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="TextStyle" /> class.
         /// </summary>
         /// <param name="align">How lines align inside the block..</param>
+        /// <param name="boxHeight">Paragraph box height; glyphs outside are clipped when rendered..</param>
+        /// <param name="boxWidth">Paragraph box width used for wrapping and alignment..</param>
         /// <param name="color">The fill color..</param>
         /// <param name="direction">The reading direction..</param>
         /// <param name="effects">Image effects (glow, shadow, outline, gradient, pattern, ...) applied to each rendered image..</param>
         /// <param name="font">The font..</param>
+        /// <param name="justify">Paragraph justification; overrides &#x60;align&#x60; when set..</param>
+        /// <param name="kerning">Per-character manual kerning runs..</param>
         /// <param name="letterSpacing">Extra space between characters in pixels (tracking)..</param>
         /// <param name="lineHeight">The line height as a multiple of the font&#39;s natural line height..</param>
         /// <param name="maxWidth">Wrap horizontal lines longer than this many pixels at word boundaries..</param>
         /// <param name="padding">Transparent pixels around each rendered image, leaving room for effects..</param>
+        /// <param name="runs">Per-character style runs..</param>
         /// <param name="size">The font size in pixels (the em height)..</param>
         /// <param name="wordSpacing">Extra space added to whitespace characters in pixels..</param>
-        public TextStyle(TextAlign? align = default, Color4 color = default, TextDirection? direction = default, ImageOptions effects = default, TextFont font = default, double letterSpacing = default, double lineHeight = default, double? maxWidth = default, int padding = default, double size = default, double wordSpacing = default)
+        public TextStyle(TextAlign? align = default, double? boxHeight = default, double? boxWidth = default, Color4 color = default, TextDirection? direction = default, ImageOptions effects = default, TextFont font = default, TextJustify? justify = default, List<TextKernRun> kerning = default, double letterSpacing = default, double lineHeight = default, double? maxWidth = default, int padding = default, List<TextStyleRun> runs = default, double size = default, double wordSpacing = default)
         {
             this.Align = align;
+            this.BoxHeight = boxHeight;
+            this.BoxWidth = boxWidth;
             this.Color = color;
             this.Direction = direction;
             this.Effects = effects;
             this.Font = font;
+            this.Justify = justify;
+            this.Kerning = kerning;
             this.LetterSpacing = letterSpacing;
             this.LineHeight = lineHeight;
             this.MaxWidth = maxWidth;
             this.Padding = padding;
+            this.Runs = runs;
             this.Size = size;
             this.WordSpacing = wordSpacing;
         }
+
+        /// <summary>
+        /// Paragraph box height; glyphs outside are clipped when rendered.
+        /// </summary>
+        /// <value>Paragraph box height; glyphs outside are clipped when rendered.</value>
+        [DataMember(Name = "boxHeight", EmitDefaultValue = true)]
+        public double? BoxHeight { get; set; }
+
+        /// <summary>
+        /// Paragraph box width used for wrapping and alignment.
+        /// </summary>
+        /// <value>Paragraph box width used for wrapping and alignment.</value>
+        [DataMember(Name = "boxWidth", EmitDefaultValue = true)]
+        public double? BoxWidth { get; set; }
 
         /// <summary>
         /// The fill color.
@@ -97,6 +128,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The font.</value>
         [DataMember(Name = "font", EmitDefaultValue = false)]
         public TextFont Font { get; set; }
+
+        /// <summary>
+        /// Per-character manual kerning runs.
+        /// </summary>
+        /// <value>Per-character manual kerning runs.</value>
+        [DataMember(Name = "kerning", EmitDefaultValue = false)]
+        public List<TextKernRun> Kerning { get; set; }
 
         /// <summary>
         /// Extra space between characters in pixels (tracking).
@@ -127,6 +165,13 @@ namespace tochiRes.osbTK.Model
         public int Padding { get; set; }
 
         /// <summary>
+        /// Per-character style runs.
+        /// </summary>
+        /// <value>Per-character style runs.</value>
+        [DataMember(Name = "runs", EmitDefaultValue = false)]
+        public List<TextStyleRun> Runs { get; set; }
+
+        /// <summary>
         /// The font size in pixels (the em height).
         /// </summary>
         /// <value>The font size in pixels (the em height).</value>
@@ -149,14 +194,19 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class TextStyle {\n");
             sb.Append("  Align: ").Append(Align).Append("\n");
+            sb.Append("  BoxHeight: ").Append(BoxHeight).Append("\n");
+            sb.Append("  BoxWidth: ").Append(BoxWidth).Append("\n");
             sb.Append("  Color: ").Append(Color).Append("\n");
             sb.Append("  Direction: ").Append(Direction).Append("\n");
             sb.Append("  Effects: ").Append(Effects).Append("\n");
             sb.Append("  Font: ").Append(Font).Append("\n");
+            sb.Append("  Justify: ").Append(Justify).Append("\n");
+            sb.Append("  Kerning: ").Append(Kerning).Append("\n");
             sb.Append("  LetterSpacing: ").Append(LetterSpacing).Append("\n");
             sb.Append("  LineHeight: ").Append(LineHeight).Append("\n");
             sb.Append("  MaxWidth: ").Append(MaxWidth).Append("\n");
             sb.Append("  Padding: ").Append(Padding).Append("\n");
+            sb.Append("  Runs: ").Append(Runs).Append("\n");
             sb.Append("  Size: ").Append(Size).Append("\n");
             sb.Append("  WordSpacing: ").Append(WordSpacing).Append("\n");
             sb.Append("}\n");

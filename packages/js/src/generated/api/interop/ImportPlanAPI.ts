@@ -14,6 +14,11 @@
 
 import * as runtime from '../../runtime';
 import {
+    type AeBakeResult,
+    AeBakeResultFromJSON,
+    AeBakeResultToJSON,
+} from '../../models/api/interop/AeBakeResult';
+import {
     type ImportEstimate,
     ImportEstimateFromJSON,
     ImportEstimateToJSON,
@@ -54,6 +59,13 @@ import {
     StringResultToJSON,
 } from '../../models/api/core/StringResult';
 
+export interface ApiImportPlanAPIBakeAeProjectRequest {
+    /**
+     * 
+     */
+    importPlanFromAeProjectRequest: ImportPlanFromAeProjectRequest;
+}
+
 export interface ApiImportPlanAPIBaseNameRequest {
     /**
      * 
@@ -86,6 +98,55 @@ export interface ApiImportPlanAPIFromAeProjectRequest {
  * 
  */
 export class ImportPlanAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for bakeAeProject without sending the request
+     */
+    protected async _bakeAeProjectRequestOpts(requestParameters: ApiImportPlanAPIBakeAeProjectRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['importPlanFromAeProjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'importPlanFromAeProjectRequest',
+                'Required parameter "importPlanFromAeProjectRequest" was null or undefined when calling bakeAeProject().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/ImportPlan.bakeAeProject`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ImportPlanFromAeProjectRequestToJSON(requestParameters['importPlanFromAeProjectRequest']),
+        };
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     */
+    protected async _bakeAeProjectRaw(requestParameters: ApiImportPlanAPIBakeAeProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeBakeResult>> {
+        const requestOptions = await this._bakeAeProjectRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AeBakeResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     */
+    async bakeAeProject(importPlanFromAeProjectRequest: ImportPlanFromAeProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeBakeResult> {
+        const response = await this._bakeAeProjectRaw({ importPlanFromAeProjectRequest: importPlanFromAeProjectRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for baseName without sending the request

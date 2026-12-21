@@ -17,6 +17,9 @@ pub struct AeText {
     /// The allCaps field of AeText.
     #[serde(rename = "allCaps", skip_serializing_if = "Option::is_none")]
     pub all_caps: Option<bool>,
+    /// Text animators (per-character properties and selectors).
+    #[serde(rename = "animators", skip_serializing_if = "Option::is_none")]
+    pub animators: Option<Vec<models::AeTextAnimator>>,
     /// Whether fill is applied.
     #[serde(rename = "applyFill", skip_serializing_if = "Option::is_none")]
     pub apply_fill: Option<bool>,
@@ -223,6 +226,7 @@ impl AeText {
     pub fn new() -> AeText {
         AeText {
             all_caps: None,
+            animators: None,
             apply_fill: None,
             apply_stroke: None,
             baseline_locs: None,

@@ -20,6 +20,13 @@ import {
     AeLayerTypeToJSON,
     AeLayerTypeToJSONTyped,
 } from './AeLayerType';
+import type { AeLayerStyle } from './AeLayerStyle';
+import {
+    AeLayerStyleFromJSON,
+    AeLayerStyleFromJSONTyped,
+    AeLayerStyleToJSON,
+    AeLayerStyleToJSONTyped,
+} from './AeLayerStyle';
 import type { AeChannel } from './AeChannel';
 import {
     AeChannelFromJSON,
@@ -215,6 +222,10 @@ export interface AeLayer {
      */
     layerGroup?: string | null;
     /**
+     * Layer styles (drop shadow, stroke, glows, bevel, overlays).
+     */
+    layerStyles?: Array<AeLayerStyle>;
+    /**
      * The layer type.
      */
     layerType: AeLayerType;
@@ -375,6 +386,7 @@ export function AeLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
         'index': json['index'],
         'label': json['label'] === undefined ? undefined : json['label'] === null ? null : json['label'],
         'layerGroup': json['layerGroup'] === undefined ? undefined : json['layerGroup'] === null ? null : json['layerGroup'],
+        'layerStyles': json['layerStyles'] == null ? undefined : ((json['layerStyles'] as Array<any>).map(AeLayerStyleFromJSON)),
         'layerType': AeLayerTypeFromJSON(json['layerType']),
         'light': json['light'] === undefined ? undefined : json['light'] === null ? null : AeLightFromJSON(json['light']),
         'locked': json['locked'] == null ? undefined : json['locked'],
@@ -445,6 +457,7 @@ export function AeLayerToJSONTyped(value?: AeLayer | null, ignoreDiscriminator: 
         'index': value['index'],
         'label': value['label'],
         'layerGroup': value['layerGroup'],
+        'layerStyles': value['layerStyles'] == null ? undefined : ((value['layerStyles'] as Array<any>).map(AeLayerStyleToJSON)),
         'layerType': AeLayerTypeToJSON(value['layerType']),
         'light': AeLightToJSON(value['light']),
         'locked': value['locked'],

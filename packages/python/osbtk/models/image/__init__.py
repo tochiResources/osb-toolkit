@@ -6,6 +6,10 @@ from importlib import import_module
 _EXPORTS = {
     "AtlasFrame": "atlas_frame",
     "BitmapInfo": "bitmap_info",
+    "FillRule": "fill_rule",
+    "GradientFill": "gradient_fill",
+    "GradientKind": "gradient_kind",
+    "GradientStop": "gradient_stop",
     "ImageBevel": "image_bevel",
     "ImageColor": "image_color",
     "ImageCrop": "image_crop",

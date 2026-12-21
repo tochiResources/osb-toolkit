@@ -57,6 +57,13 @@ namespace tochiRes.osbTK.Model
         public CurveKind? CurveKind { get; set; }
 
         /// <summary>
+        /// How multiple contours are filled (default &#x60;nonZero&#x60;).
+        /// </summary>
+        /// <value>How multiple contours are filled (default &#x60;nonZero&#x60;).</value>
+        [DataMember(Name = "fillRule", EmitDefaultValue = true)]
+        public FillRule? FillRule { get; set; }
+
+        /// <summary>
         /// The stroke corner join (default &#x60;miter&#x60;).
         /// </summary>
         /// <value>The stroke corner join (default &#x60;miter&#x60;).</value>
@@ -84,17 +91,21 @@ namespace tochiRes.osbTK.Model
         /// <param name="cornerRadius">The corner radius for a rounded rectangle..</param>
         /// <param name="curveKind">How a &#x60;Path&#x60;&#39;s points are joined (default &#x60;catmullRom&#x60;)..</param>
         /// <param name="dash">A dash pattern as &#x60;[dash, gap]&#x60; lengths..</param>
+        /// <param name="dashOffset">Dash pattern offset in pixels (default &#x60;0&#x60;)..</param>
         /// <param name="fill">The fill colour..</param>
         /// <param name="fillGradient">A linear-gradient fill; overrides &#x60;fill&#x60;..</param>
+        /// <param name="fillMultiGradient">A multi-stop linear/radial gradient fill; highest fill priority..</param>
         /// <param name="fillPattern">A pattern fill; overrides &#x60;fill&#x60;..</param>
+        /// <param name="fillRule">How multiple contours are filled (default &#x60;nonZero&#x60;)..</param>
         /// <param name="join">The stroke corner join (default &#x60;miter&#x60;)..</param>
         /// <param name="kind">The shape kind. (required).</param>
         /// <param name="points">Explicit points (line endpoints, polygon/path vertices)..</param>
         /// <param name="size">The size (width and height; a circle&#39;s diameter is &#x60;size.x&#x60;). (required).</param>
         /// <param name="stroke">The stroke colour..</param>
+        /// <param name="strokeTaper">A variable stroke taper/wave profile..</param>
         /// <param name="strokeWidth">The stroke width in pixels (default &#x60;1&#x60;)..</param>
         /// <param name="text">The text payload for a &#x60;Text&#x60; shape..</param>
-        public Shape(BooleanOperation? booleanOperation = default, LineCap? cap = default, Vector2 center = default, List<Vector2> clip = default, double? cornerRadius = default, CurveKind? curveKind = default, List<double> dash = default, RgbaColor fill = default, LinearGradient fillGradient = default, PatternFill fillPattern = default, LineJoin? join = default, ShapeKind kind = default, List<Vector2> points = default, Vector2 size = default, RgbaColor stroke = default, double? strokeWidth = default, string text = default)
+        public Shape(BooleanOperation? booleanOperation = default, LineCap? cap = default, Vector2 center = default, List<Vector2> clip = default, double? cornerRadius = default, CurveKind? curveKind = default, List<double> dash = default, double? dashOffset = default, RgbaColor fill = default, LinearGradient fillGradient = default, GradientFill fillMultiGradient = default, PatternFill fillPattern = default, FillRule? fillRule = default, LineJoin? join = default, ShapeKind kind = default, List<Vector2> points = default, Vector2 size = default, RgbaColor stroke = default, StrokeTaper strokeTaper = default, double? strokeWidth = default, string text = default)
         {
             // to ensure "center" is required (not null)
             if (center == null)
@@ -115,12 +126,16 @@ namespace tochiRes.osbTK.Model
             this.CornerRadius = cornerRadius;
             this.CurveKind = curveKind;
             this.Dash = dash;
+            this.DashOffset = dashOffset;
             this.Fill = fill;
             this.FillGradient = fillGradient;
+            this.FillMultiGradient = fillMultiGradient;
             this.FillPattern = fillPattern;
+            this.FillRule = fillRule;
             this.Join = join;
             this.Points = points;
             this.Stroke = stroke;
+            this.StrokeTaper = strokeTaper;
             this.StrokeWidth = strokeWidth;
             this.Text = text;
         }
@@ -167,6 +182,13 @@ namespace tochiRes.osbTK.Model
         public List<double> Dash { get; set; }
 
         /// <summary>
+        /// Dash pattern offset in pixels (default &#x60;0&#x60;).
+        /// </summary>
+        /// <value>Dash pattern offset in pixels (default &#x60;0&#x60;).</value>
+        [DataMember(Name = "dashOffset", EmitDefaultValue = true)]
+        public double? DashOffset { get; set; }
+
+        /// <summary>
         /// The fill colour.
         /// </summary>
         /// <value>The fill colour.</value>
@@ -179,6 +201,13 @@ namespace tochiRes.osbTK.Model
         /// <value>A linear-gradient fill; overrides &#x60;fill&#x60;.</value>
         [DataMember(Name = "fillGradient", EmitDefaultValue = true)]
         public LinearGradient FillGradient { get; set; }
+
+        /// <summary>
+        /// A multi-stop linear/radial gradient fill; highest fill priority.
+        /// </summary>
+        /// <value>A multi-stop linear/radial gradient fill; highest fill priority.</value>
+        [DataMember(Name = "fillMultiGradient", EmitDefaultValue = true)]
+        public GradientFill FillMultiGradient { get; set; }
 
         /// <summary>
         /// A pattern fill; overrides &#x60;fill&#x60;.
@@ -209,6 +238,13 @@ namespace tochiRes.osbTK.Model
         public RgbaColor Stroke { get; set; }
 
         /// <summary>
+        /// A variable stroke taper/wave profile.
+        /// </summary>
+        /// <value>A variable stroke taper/wave profile.</value>
+        [DataMember(Name = "strokeTaper", EmitDefaultValue = true)]
+        public StrokeTaper StrokeTaper { get; set; }
+
+        /// <summary>
         /// The stroke width in pixels (default &#x60;1&#x60;).
         /// </summary>
         /// <value>The stroke width in pixels (default &#x60;1&#x60;).</value>
@@ -237,14 +273,18 @@ namespace tochiRes.osbTK.Model
             sb.Append("  CornerRadius: ").Append(CornerRadius).Append("\n");
             sb.Append("  CurveKind: ").Append(CurveKind).Append("\n");
             sb.Append("  Dash: ").Append(Dash).Append("\n");
+            sb.Append("  DashOffset: ").Append(DashOffset).Append("\n");
             sb.Append("  Fill: ").Append(Fill).Append("\n");
             sb.Append("  FillGradient: ").Append(FillGradient).Append("\n");
+            sb.Append("  FillMultiGradient: ").Append(FillMultiGradient).Append("\n");
             sb.Append("  FillPattern: ").Append(FillPattern).Append("\n");
+            sb.Append("  FillRule: ").Append(FillRule).Append("\n");
             sb.Append("  Join: ").Append(Join).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Points: ").Append(Points).Append("\n");
             sb.Append("  Size: ").Append(Size).Append("\n");
             sb.Append("  Stroke: ").Append(Stroke).Append("\n");
+            sb.Append("  StrokeTaper: ").Append(StrokeTaper).Append("\n");
             sb.Append("  StrokeWidth: ").Append(StrokeWidth).Append("\n");
             sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("}\n");

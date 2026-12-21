@@ -75,7 +75,7 @@ public abstract class Text
     /// </summary>
     /// <param name="options">A request to create a text style with defaults filled in.</param>
     /// <returns>The text style</returns>
-    public static Model.TextStyle CreateStyle(TextStyleCreateOptions options) => Api.CreateStyle(new Model.TextStyleCreateRequest(align: options.Align, color: options.Color, direction: options.Direction, effects: options.Effects, font: options.Font, letterSpacing: options.LetterSpacing, lineHeight: options.LineHeight, maxWidth: options.MaxWidth, padding: options.Padding, size: options.Size, wordSpacing: options.WordSpacing));
+    public static Model.TextStyle CreateStyle(TextStyleCreateOptions options) => Api.CreateStyle(new Model.TextStyleCreateRequest(align: options.Align, boxHeight: options.BoxHeight, boxWidth: options.BoxWidth, color: options.Color, direction: options.Direction, effects: options.Effects, font: options.Font, justify: options.Justify, kerning: options.Kerning, letterSpacing: options.LetterSpacing, lineHeight: options.LineHeight, maxWidth: options.MaxWidth, padding: options.Padding, runs: options.Runs, size: options.Size, wordSpacing: options.WordSpacing));
 
     /// <summary>
     /// Lay out text against a bitmap glyph atlas and return positioned glyphs.

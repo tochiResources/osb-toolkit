@@ -31037,6 +31037,16 @@ public sealed class TextStyleCreateOptions
     public TextAlign? Align { get; set; }
 
     /// <summary>
+    /// Paragraph box height; glyphs outside are clipped when rendered.
+    /// </summary>
+    public double? BoxHeight { get; set; }
+
+    /// <summary>
+    /// Paragraph box width used for wrapping and alignment.
+    /// </summary>
+    public double? BoxWidth { get; set; }
+
+    /// <summary>
     /// The fill color.
     /// </summary>
     public Color4 Color { get; set; }
@@ -31057,6 +31067,16 @@ public sealed class TextStyleCreateOptions
     public TextFont Font { get; set; }
 
     /// <summary>
+    /// Paragraph justification; overrides `align` when set.
+    /// </summary>
+    public TextJustify? Justify { get; set; }
+
+    /// <summary>
+    /// Per-character manual kerning runs.
+    /// </summary>
+    public List<TextKernRun> Kerning { get; set; }
+
+    /// <summary>
     /// Extra space between characters in pixels (tracking).
     /// </summary>
     public double LetterSpacing { get; set; }
@@ -31075,6 +31095,11 @@ public sealed class TextStyleCreateOptions
     /// Transparent pixels around each rendered image, leaving room for effects.
     /// </summary>
     public int Padding { get; set; }
+
+    /// <summary>
+    /// Per-character style runs.
+    /// </summary>
+    public List<TextStyleRun> Runs { get; set; }
 
     /// <summary>
     /// The font size in pixels (the em height).
@@ -31132,24 +31157,53 @@ public sealed class TextStyleCreateOptions
     /// <summary>
     /// Initializes a new instance of TextStyleCreateOptions with positional values.
     /// </summary>
-    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction)
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight)
     {
         this.Size = Size;
         this.Color = Color;
         this.Font = Font;
         this.Align = Align;
+        this.BoxHeight = BoxHeight;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight, double? BoxWidth)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.BoxHeight = BoxHeight;
+        this.BoxWidth = BoxWidth;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight, double? BoxWidth, TextDirection? Direction)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.BoxHeight = BoxHeight;
+        this.BoxWidth = BoxWidth;
         this.Direction = Direction;
     }
 
     /// <summary>
     /// Initializes a new instance of TextStyleCreateOptions with positional values.
     /// </summary>
-    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects)
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight, double? BoxWidth, TextDirection? Direction, ImageOptions Effects)
     {
         this.Size = Size;
         this.Color = Color;
         this.Font = Font;
         this.Align = Align;
+        this.BoxHeight = BoxHeight;
+        this.BoxWidth = BoxWidth;
         this.Direction = Direction;
         this.Effects = Effects;
     }
@@ -31157,28 +31211,69 @@ public sealed class TextStyleCreateOptions
     /// <summary>
     /// Initializes a new instance of TextStyleCreateOptions with positional values.
     /// </summary>
-    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects, double LetterSpacing)
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight, double? BoxWidth, TextDirection? Direction, ImageOptions Effects, TextJustify? Justify)
     {
         this.Size = Size;
         this.Color = Color;
         this.Font = Font;
         this.Align = Align;
+        this.BoxHeight = BoxHeight;
+        this.BoxWidth = BoxWidth;
         this.Direction = Direction;
         this.Effects = Effects;
+        this.Justify = Justify;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight, double? BoxWidth, TextDirection? Direction, ImageOptions Effects, TextJustify? Justify, List<TextKernRun> Kerning)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.BoxHeight = BoxHeight;
+        this.BoxWidth = BoxWidth;
+        this.Direction = Direction;
+        this.Effects = Effects;
+        this.Justify = Justify;
+        this.Kerning = Kerning;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight, double? BoxWidth, TextDirection? Direction, ImageOptions Effects, TextJustify? Justify, List<TextKernRun> Kerning, double LetterSpacing)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.BoxHeight = BoxHeight;
+        this.BoxWidth = BoxWidth;
+        this.Direction = Direction;
+        this.Effects = Effects;
+        this.Justify = Justify;
+        this.Kerning = Kerning;
         this.LetterSpacing = LetterSpacing;
     }
 
     /// <summary>
     /// Initializes a new instance of TextStyleCreateOptions with positional values.
     /// </summary>
-    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects, double LetterSpacing, double LineHeight)
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight, double? BoxWidth, TextDirection? Direction, ImageOptions Effects, TextJustify? Justify, List<TextKernRun> Kerning, double LetterSpacing, double LineHeight)
     {
         this.Size = Size;
         this.Color = Color;
         this.Font = Font;
         this.Align = Align;
+        this.BoxHeight = BoxHeight;
+        this.BoxWidth = BoxWidth;
         this.Direction = Direction;
         this.Effects = Effects;
+        this.Justify = Justify;
+        this.Kerning = Kerning;
         this.LetterSpacing = LetterSpacing;
         this.LineHeight = LineHeight;
     }
@@ -31186,14 +31281,18 @@ public sealed class TextStyleCreateOptions
     /// <summary>
     /// Initializes a new instance of TextStyleCreateOptions with positional values.
     /// </summary>
-    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects, double LetterSpacing, double LineHeight, double? MaxWidth)
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight, double? BoxWidth, TextDirection? Direction, ImageOptions Effects, TextJustify? Justify, List<TextKernRun> Kerning, double LetterSpacing, double LineHeight, double? MaxWidth)
     {
         this.Size = Size;
         this.Color = Color;
         this.Font = Font;
         this.Align = Align;
+        this.BoxHeight = BoxHeight;
+        this.BoxWidth = BoxWidth;
         this.Direction = Direction;
         this.Effects = Effects;
+        this.Justify = Justify;
+        this.Kerning = Kerning;
         this.LetterSpacing = LetterSpacing;
         this.LineHeight = LineHeight;
         this.MaxWidth = MaxWidth;
@@ -31202,14 +31301,18 @@ public sealed class TextStyleCreateOptions
     /// <summary>
     /// Initializes a new instance of TextStyleCreateOptions with positional values.
     /// </summary>
-    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects, double LetterSpacing, double LineHeight, double? MaxWidth, int Padding)
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight, double? BoxWidth, TextDirection? Direction, ImageOptions Effects, TextJustify? Justify, List<TextKernRun> Kerning, double LetterSpacing, double LineHeight, double? MaxWidth, int Padding)
     {
         this.Size = Size;
         this.Color = Color;
         this.Font = Font;
         this.Align = Align;
+        this.BoxHeight = BoxHeight;
+        this.BoxWidth = BoxWidth;
         this.Direction = Direction;
         this.Effects = Effects;
+        this.Justify = Justify;
+        this.Kerning = Kerning;
         this.LetterSpacing = LetterSpacing;
         this.LineHeight = LineHeight;
         this.MaxWidth = MaxWidth;
@@ -31219,18 +31322,45 @@ public sealed class TextStyleCreateOptions
     /// <summary>
     /// Initializes a new instance of TextStyleCreateOptions with positional values.
     /// </summary>
-    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects, double LetterSpacing, double LineHeight, double? MaxWidth, int Padding, double WordSpacing)
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight, double? BoxWidth, TextDirection? Direction, ImageOptions Effects, TextJustify? Justify, List<TextKernRun> Kerning, double LetterSpacing, double LineHeight, double? MaxWidth, int Padding, List<TextStyleRun> Runs)
     {
         this.Size = Size;
         this.Color = Color;
         this.Font = Font;
         this.Align = Align;
+        this.BoxHeight = BoxHeight;
+        this.BoxWidth = BoxWidth;
         this.Direction = Direction;
         this.Effects = Effects;
+        this.Justify = Justify;
+        this.Kerning = Kerning;
         this.LetterSpacing = LetterSpacing;
         this.LineHeight = LineHeight;
         this.MaxWidth = MaxWidth;
         this.Padding = Padding;
+        this.Runs = Runs;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, double? BoxHeight, double? BoxWidth, TextDirection? Direction, ImageOptions Effects, TextJustify? Justify, List<TextKernRun> Kerning, double LetterSpacing, double LineHeight, double? MaxWidth, int Padding, List<TextStyleRun> Runs, double WordSpacing)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.BoxHeight = BoxHeight;
+        this.BoxWidth = BoxWidth;
+        this.Direction = Direction;
+        this.Effects = Effects;
+        this.Justify = Justify;
+        this.Kerning = Kerning;
+        this.LetterSpacing = LetterSpacing;
+        this.LineHeight = LineHeight;
+        this.MaxWidth = MaxWidth;
+        this.Padding = Padding;
+        this.Runs = Runs;
         this.WordSpacing = WordSpacing;
     }
 }

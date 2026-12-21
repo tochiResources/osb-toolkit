@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.interop.ae_kern_run import AeKernRun
+from osbtk.models.interop.ae_text_animator import AeTextAnimator
 from osbtk.models.interop.ae_text_box import AeTextBox
 from osbtk.models.interop.ae_text_paragraph_run import AeTextParagraphRun
 from osbtk.models.interop.ae_text_style_run import AeTextStyleRun
@@ -33,6 +34,7 @@ class AeText(BaseModel):
     A text layer's document details.
     """ # noqa: E501
     all_caps: Optional[StrictBool] = Field(default=False, description="The allCaps field of AeText.", alias="allCaps")
+    animators: Optional[List[AeTextAnimator]] = Field(default=None, description="Text animators (per-character properties and selectors).")
     apply_fill: Optional[StrictBool] = Field(default=False, description="Whether fill is applied.", alias="applyFill")
     apply_stroke: Optional[StrictBool] = Field(default=False, description="Whether stroke is applied.", alias="applyStroke")
     baseline_locs: Optional[StrictStr] = Field(default=None, description="The baselineLocs field of AeText.", alias="baselineLocs")
@@ -66,7 +68,7 @@ class AeText(BaseModel):
     text_composer: Optional[StrictStr] = Field(default=None, description="The text composer name.", alias="textComposer")
     tracking: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The tracking field of AeText.")
     tsume: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The tsume field of AeText.")
-    __properties: ClassVar[List[str]] = ["allCaps", "applyFill", "applyStroke", "baselineLocs", "baselineShift", "boxFrame", "color", "fauxBold", "fauxItalic", "fontFamily", "fontIndex", "fontLocation", "fontName", "fontSize", "fontStyle", "fonts", "hasColorFill", "hasStroke", "horizontal", "input", "justification", "kerning", "lineHeight", "lineOrientation", "paragraphRuns", "scaleX", "scaleY", "strokeColor", "strokeOverFill", "strokeThickness", "styleRuns", "textComposer", "tracking", "tsume"]
+    __properties: ClassVar[List[str]] = ["allCaps", "animators", "applyFill", "applyStroke", "baselineLocs", "baselineShift", "boxFrame", "color", "fauxBold", "fauxItalic", "fontFamily", "fontIndex", "fontLocation", "fontName", "fontSize", "fontStyle", "fonts", "hasColorFill", "hasStroke", "horizontal", "input", "justification", "kerning", "lineHeight", "lineOrientation", "paragraphRuns", "scaleX", "scaleY", "strokeColor", "strokeOverFill", "strokeThickness", "styleRuns", "textComposer", "tracking", "tsume"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -107,6 +109,12 @@ class AeText(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in animators (list)
+        _items = []
+        if self.animators:
+            for _item_animators in self.animators:
+                _items.append(_item_animators.to_dict() if _item_animators is not None else None)
+            _dict['animators'] = _items
         # override the default output from pydantic by calling `to_dict()` of box_frame
         if self.box_frame:
             _dict['boxFrame'] = self.box_frame.to_dict()
@@ -241,6 +249,7 @@ class AeText(BaseModel):
 
         _obj = cls.model_validate({
             "allCaps": obj.get("allCaps") if obj.get("allCaps") is not None else False,
+            "animators": [AeTextAnimator.from_dict(_item) for _item in obj["animators"]] if obj.get("animators") is not None else None,
             "applyFill": obj.get("applyFill") if obj.get("applyFill") is not None else False,
             "applyStroke": obj.get("applyStroke") if obj.get("applyStroke") is not None else False,
             "baselineLocs": obj.get("baselineLocs"),

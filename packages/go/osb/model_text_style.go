@@ -21,6 +21,10 @@ var _ MappedNullable = &TextStyle{}
 type TextStyle struct {
 	// How lines align inside the block.
 	Align *TextAlign `json:"align,omitempty"`
+	// Paragraph box height; glyphs outside are clipped when rendered.
+	BoxHeight NullableFloat64 `json:"boxHeight,omitempty"`
+	// Paragraph box width used for wrapping and alignment.
+	BoxWidth NullableFloat64 `json:"boxWidth,omitempty"`
 	// The fill color.
 	Color *Color4 `json:"color,omitempty"`
 	// The reading direction.
@@ -29,6 +33,10 @@ type TextStyle struct {
 	Effects NullableImageOptions `json:"effects,omitempty"`
 	// The font.
 	Font *TextFont `json:"font,omitempty"`
+	// Paragraph justification; overrides `align` when set.
+	Justify NullableTextJustify `json:"justify,omitempty"`
+	// Per-character manual kerning runs.
+	Kerning []TextKernRun `json:"kerning,omitempty"`
 	// Extra space between characters in pixels (tracking).
 	LetterSpacing *float64 `json:"letterSpacing,omitempty"`
 	// The line height as a multiple of the font's natural line height.
@@ -37,6 +45,8 @@ type TextStyle struct {
 	MaxWidth NullableFloat64 `json:"maxWidth,omitempty"`
 	// Transparent pixels around each rendered image, leaving room for effects.
 	Padding *int32 `json:"padding,omitempty"`
+	// Per-character style runs.
+	Runs []TextStyleRun `json:"runs,omitempty"`
 	// The font size in pixels (the em height).
 	Size *float64 `json:"size,omitempty"`
 	// Extra space added to whitespace characters in pixels.
@@ -90,6 +100,92 @@ func (o *TextStyle) HasAlign() bool {
 // SetAlign gets a reference to the given TextAlign and assigns it to the Align field.
 func (o *TextStyle) SetAlign(v TextAlign) {
 	o.Align = &v
+}
+
+// GetBoxHeight returns the BoxHeight field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *TextStyle) GetBoxHeight() float64 {
+	if o == nil || IsNil(o.BoxHeight.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.BoxHeight.Get()
+}
+
+// GetBoxHeightOk returns a tuple with the BoxHeight field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *TextStyle) GetBoxHeightOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BoxHeight.Get(), o.BoxHeight.IsSet()
+}
+
+// HasBoxHeight returns a boolean if a field has been set.
+func (o *TextStyle) HasBoxHeight() bool {
+	if o != nil && o.BoxHeight.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBoxHeight gets a reference to the given NullableFloat64 and assigns it to the BoxHeight field.
+func (o *TextStyle) SetBoxHeight(v float64) {
+	o.BoxHeight.Set(&v)
+}
+
+// SetBoxHeightNil sets the value for BoxHeight to be an explicit nil
+func (o *TextStyle) SetBoxHeightNil() {
+	o.BoxHeight.Set(nil)
+}
+
+// UnsetBoxHeight ensures that no value is present for BoxHeight, not even an explicit nil
+func (o *TextStyle) UnsetBoxHeight() {
+	o.BoxHeight.Unset()
+}
+
+// GetBoxWidth returns the BoxWidth field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *TextStyle) GetBoxWidth() float64 {
+	if o == nil || IsNil(o.BoxWidth.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.BoxWidth.Get()
+}
+
+// GetBoxWidthOk returns a tuple with the BoxWidth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *TextStyle) GetBoxWidthOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BoxWidth.Get(), o.BoxWidth.IsSet()
+}
+
+// HasBoxWidth returns a boolean if a field has been set.
+func (o *TextStyle) HasBoxWidth() bool {
+	if o != nil && o.BoxWidth.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBoxWidth gets a reference to the given NullableFloat64 and assigns it to the BoxWidth field.
+func (o *TextStyle) SetBoxWidth(v float64) {
+	o.BoxWidth.Set(&v)
+}
+
+// SetBoxWidthNil sets the value for BoxWidth to be an explicit nil
+func (o *TextStyle) SetBoxWidthNil() {
+	o.BoxWidth.Set(nil)
+}
+
+// UnsetBoxWidth ensures that no value is present for BoxWidth, not even an explicit nil
+func (o *TextStyle) UnsetBoxWidth() {
+	o.BoxWidth.Unset()
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
@@ -231,6 +327,81 @@ func (o *TextStyle) SetFont(v TextFont) {
 	o.Font = &v
 }
 
+// GetJustify returns the Justify field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *TextStyle) GetJustify() TextJustify {
+	if o == nil || IsNil(o.Justify.Get()) {
+		var ret TextJustify
+		return ret
+	}
+	return *o.Justify.Get()
+}
+
+// GetJustifyOk returns a tuple with the Justify field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *TextStyle) GetJustifyOk() (*TextJustify, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Justify.Get(), o.Justify.IsSet()
+}
+
+// HasJustify returns a boolean if a field has been set.
+func (o *TextStyle) HasJustify() bool {
+	if o != nil && o.Justify.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetJustify gets a reference to the given NullableTextJustify and assigns it to the Justify field.
+func (o *TextStyle) SetJustify(v TextJustify) {
+	o.Justify.Set(&v)
+}
+
+// SetJustifyNil sets the value for Justify to be an explicit nil
+func (o *TextStyle) SetJustifyNil() {
+	o.Justify.Set(nil)
+}
+
+// UnsetJustify ensures that no value is present for Justify, not even an explicit nil
+func (o *TextStyle) UnsetJustify() {
+	o.Justify.Unset()
+}
+
+// GetKerning returns the Kerning field value if set, zero value otherwise.
+func (o *TextStyle) GetKerning() []TextKernRun {
+	if o == nil || IsNil(o.Kerning) {
+		var ret []TextKernRun
+		return ret
+	}
+	return o.Kerning
+}
+
+// GetKerningOk returns a tuple with the Kerning field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TextStyle) GetKerningOk() ([]TextKernRun, bool) {
+	if o == nil || IsNil(o.Kerning) {
+		return nil, false
+	}
+	return o.Kerning, true
+}
+
+// HasKerning returns a boolean if a field has been set.
+func (o *TextStyle) HasKerning() bool {
+	if o != nil && !IsNil(o.Kerning) {
+		return true
+	}
+
+	return false
+}
+
+// SetKerning gets a reference to the given []TextKernRun and assigns it to the Kerning field.
+func (o *TextStyle) SetKerning(v []TextKernRun) {
+	o.Kerning = v
+}
+
 // GetLetterSpacing returns the LetterSpacing field value if set, zero value otherwise.
 func (o *TextStyle) GetLetterSpacing() float64 {
 	if o == nil || IsNil(o.LetterSpacing) {
@@ -370,6 +541,38 @@ func (o *TextStyle) SetPadding(v int32) {
 	o.Padding = &v
 }
 
+// GetRuns returns the Runs field value if set, zero value otherwise.
+func (o *TextStyle) GetRuns() []TextStyleRun {
+	if o == nil || IsNil(o.Runs) {
+		var ret []TextStyleRun
+		return ret
+	}
+	return o.Runs
+}
+
+// GetRunsOk returns a tuple with the Runs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TextStyle) GetRunsOk() ([]TextStyleRun, bool) {
+	if o == nil || IsNil(o.Runs) {
+		return nil, false
+	}
+	return o.Runs, true
+}
+
+// HasRuns returns a boolean if a field has been set.
+func (o *TextStyle) HasRuns() bool {
+	if o != nil && !IsNil(o.Runs) {
+		return true
+	}
+
+	return false
+}
+
+// SetRuns gets a reference to the given []TextStyleRun and assigns it to the Runs field.
+func (o *TextStyle) SetRuns(v []TextStyleRun) {
+	o.Runs = v
+}
+
 // GetSize returns the Size field value if set, zero value otherwise.
 func (o *TextStyle) GetSize() float64 {
 	if o == nil || IsNil(o.Size) {
@@ -447,6 +650,12 @@ func (o TextStyle) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Align) {
 		toSerialize["align"] = o.Align
 	}
+	if o.BoxHeight.IsSet() {
+		toSerialize["boxHeight"] = o.BoxHeight.Get()
+	}
+	if o.BoxWidth.IsSet() {
+		toSerialize["boxWidth"] = o.BoxWidth.Get()
+	}
 	if !IsNil(o.Color) {
 		toSerialize["color"] = o.Color
 	}
@@ -459,6 +668,12 @@ func (o TextStyle) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Font) {
 		toSerialize["font"] = o.Font
 	}
+	if o.Justify.IsSet() {
+		toSerialize["justify"] = o.Justify.Get()
+	}
+	if !IsNil(o.Kerning) {
+		toSerialize["kerning"] = o.Kerning
+	}
 	if !IsNil(o.LetterSpacing) {
 		toSerialize["letterSpacing"] = o.LetterSpacing
 	}
@@ -470,6 +685,9 @@ func (o TextStyle) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Padding) {
 		toSerialize["padding"] = o.Padding
+	}
+	if !IsNil(o.Runs) {
+		toSerialize["runs"] = o.Runs
 	}
 	if !IsNil(o.Size) {
 		toSerialize["size"] = o.Size

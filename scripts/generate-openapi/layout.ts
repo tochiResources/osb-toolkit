@@ -210,7 +210,7 @@ const modelRules: [RegExp, Category][] = [
     'media',
   ],
   [/^(?:Fft|GetFft|Audio)/, 'audio'],
-  [/^(?:Image|Atlas|PatternFill|Shape|RenderShapes|LineCap|LineJoin|BitmapInfo)/, 'image'],
+  [/^(?:Image|Atlas|PatternFill|GradientFill|GradientKind|GradientStop|FillRule|StrokeTaper|Shape|RenderShapes|LineCap|LineJoin|BitmapInfo)/, 'image'],
   [
     /^(?:Beatmap|ControlPoint|HitObject|Osz|SliderData|SliderCurveType|SampleSet|DifficultyRange|LoadBeatmap|OptionalBeatmap|OptionalControlPoint|Timing)/,
     'beatmap',

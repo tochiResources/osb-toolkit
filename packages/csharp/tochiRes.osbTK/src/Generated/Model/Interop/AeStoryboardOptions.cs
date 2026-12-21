@@ -53,28 +53,40 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="assetPrefix">Prepended to each asset path (e.g. &#x60;sb/&#x60;). (default to &quot;&quot;).</param>
         /// <param name="assetStripPrefix">Removed from the start of each asset path when present (e.g. &#x60;assets/&#x60;). (default to &quot;&quot;).</param>
+        /// <param name="bakeTextures">Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true). (default to true).</param>
         /// <param name="clipToLayer">Clip each sprite&#39;s commands to its layer&#39;s in/out points. (default to false).</param>
         /// <param name="composition">Bake only the composition with this name (every composition when unset)..</param>
         /// <param name="defaultLayer">The osu! layer for layers without an assigned one (&#x60;Background&#x60;)..</param>
+        /// <param name="expandPrecompositions">Expand precomposition layers into their child layers (default true). (default to true).</param>
         /// <param name="expressionEnabled">Evaluate enabled property expressions into sampled channels (default true). (default to true).</param>
         /// <param name="expressionErrors">Expression error policy (&#x60;fallback&#x60; by default)..</param>
         /// <param name="expressionMaxSteps">Maximum expression samples per channel (default 10000)..</param>
         /// <param name="expressionSampleStepMs">Expression sampling step in milliseconds (default 1000 / 60)..</param>
         /// <param name="includeInvisible">Include layers that are not visible. (default to false).</param>
-        public AeStoryboardOptions(string assetPrefix = @"", string assetStripPrefix = @"", bool clipToLayer = false, string composition = default, OsbLayer? defaultLayer = default, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, bool includeInvisible = false)
+        /// <param name="perGlyphText">Bake text layers as per-glyph sprites with M/S/R/F/C commands. (default to false).</param>
+        /// <param name="textureDirectory">Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files..</param>
+        /// <param name="texturePrefix">Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;)..</param>
+        /// <param name="textureSupersample">Supersampling factor used for generated shape/solid textures. (default to 1).</param>
+        public AeStoryboardOptions(string assetPrefix = @"", string assetStripPrefix = @"", bool bakeTextures = true, bool clipToLayer = false, string composition = default, OsbLayer? defaultLayer = default, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, bool includeInvisible = false, bool perGlyphText = false, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
         {
             // use default value if no "assetPrefix" provided
             this.AssetPrefix = assetPrefix ?? @"";
             // use default value if no "assetStripPrefix" provided
             this.AssetStripPrefix = assetStripPrefix ?? @"";
+            this.BakeTextures = bakeTextures;
             this.ClipToLayer = clipToLayer;
             this.Composition = composition;
             this.DefaultLayer = defaultLayer;
+            this.ExpandPrecompositions = expandPrecompositions;
             this.ExpressionEnabled = expressionEnabled;
             this.ExpressionErrors = expressionErrors;
             this.ExpressionMaxSteps = expressionMaxSteps;
             this.ExpressionSampleStepMs = expressionSampleStepMs;
             this.IncludeInvisible = includeInvisible;
+            this.PerGlyphText = perGlyphText;
+            this.TextureDirectory = textureDirectory;
+            this.TexturePrefix = texturePrefix;
+            this.TextureSupersample = textureSupersample;
         }
 
         /// <summary>
@@ -92,6 +104,13 @@ namespace tochiRes.osbTK.Model
         public string AssetStripPrefix { get; set; }
 
         /// <summary>
+        /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
+        /// </summary>
+        /// <value>Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).</value>
+        [DataMember(Name = "bakeTextures", EmitDefaultValue = true)]
+        public bool BakeTextures { get; set; }
+
+        /// <summary>
         /// Clip each sprite&#39;s commands to its layer&#39;s in/out points.
         /// </summary>
         /// <value>Clip each sprite&#39;s commands to its layer&#39;s in/out points.</value>
@@ -104,6 +123,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Bake only the composition with this name (every composition when unset).</value>
         [DataMember(Name = "composition", EmitDefaultValue = true)]
         public string Composition { get; set; }
+
+        /// <summary>
+        /// Expand precomposition layers into their child layers (default true).
+        /// </summary>
+        /// <value>Expand precomposition layers into their child layers (default true).</value>
+        [DataMember(Name = "expandPrecompositions", EmitDefaultValue = true)]
+        public bool ExpandPrecompositions { get; set; }
 
         /// <summary>
         /// Evaluate enabled property expressions into sampled channels (default true).
@@ -134,6 +160,34 @@ namespace tochiRes.osbTK.Model
         public bool IncludeInvisible { get; set; }
 
         /// <summary>
+        /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
+        /// </summary>
+        /// <value>Bake text layers as per-glyph sprites with M/S/R/F/C commands.</value>
+        [DataMember(Name = "perGlyphText", EmitDefaultValue = true)]
+        public bool PerGlyphText { get; set; }
+
+        /// <summary>
+        /// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
+        /// </summary>
+        /// <value>Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.</value>
+        [DataMember(Name = "textureDirectory", EmitDefaultValue = true)]
+        public string TextureDirectory { get; set; }
+
+        /// <summary>
+        /// Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;).
+        /// </summary>
+        /// <value>Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;).</value>
+        [DataMember(Name = "texturePrefix", EmitDefaultValue = true)]
+        public string TexturePrefix { get; set; }
+
+        /// <summary>
+        /// Supersampling factor used for generated shape/solid textures.
+        /// </summary>
+        /// <value>Supersampling factor used for generated shape/solid textures.</value>
+        [DataMember(Name = "textureSupersample", EmitDefaultValue = false)]
+        public int TextureSupersample { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -143,14 +197,20 @@ namespace tochiRes.osbTK.Model
             sb.Append("class AeStoryboardOptions {\n");
             sb.Append("  AssetPrefix: ").Append(AssetPrefix).Append("\n");
             sb.Append("  AssetStripPrefix: ").Append(AssetStripPrefix).Append("\n");
+            sb.Append("  BakeTextures: ").Append(BakeTextures).Append("\n");
             sb.Append("  ClipToLayer: ").Append(ClipToLayer).Append("\n");
             sb.Append("  Composition: ").Append(Composition).Append("\n");
             sb.Append("  DefaultLayer: ").Append(DefaultLayer).Append("\n");
+            sb.Append("  ExpandPrecompositions: ").Append(ExpandPrecompositions).Append("\n");
             sb.Append("  ExpressionEnabled: ").Append(ExpressionEnabled).Append("\n");
             sb.Append("  ExpressionErrors: ").Append(ExpressionErrors).Append("\n");
             sb.Append("  ExpressionMaxSteps: ").Append(ExpressionMaxSteps).Append("\n");
             sb.Append("  ExpressionSampleStepMs: ").Append(ExpressionSampleStepMs).Append("\n");
             sb.Append("  IncludeInvisible: ").Append(IncludeInvisible).Append("\n");
+            sb.Append("  PerGlyphText: ").Append(PerGlyphText).Append("\n");
+            sb.Append("  TextureDirectory: ").Append(TextureDirectory).Append("\n");
+            sb.Append("  TexturePrefix: ").Append(TexturePrefix).Append("\n");
+            sb.Append("  TextureSupersample: ").Append(TextureSupersample).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -175,6 +235,12 @@ namespace tochiRes.osbTK.Model
             if (this.ExpressionMaxSteps < (int?)0)
             {
                 yield return new ValidationResult("Invalid value for ExpressionMaxSteps, must be a value greater than or equal to 0.", new [] { "ExpressionMaxSteps" });
+            }
+
+            // TextureSupersample (int) minimum
+            if (this.TextureSupersample < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for TextureSupersample, must be a value greater than or equal to 0.", new [] { "TextureSupersample" });
             }
 
             yield break;

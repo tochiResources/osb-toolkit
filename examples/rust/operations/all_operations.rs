@@ -467,6 +467,7 @@ const OPERATIONS: &[OperationCoverage] = &[
     OperationCoverage { operation: "ImportPlan.create", tag: "ImportPlan", client: "client", method: "create", call: "client.create(options)" },
     OperationCoverage { operation: "ImportPlan.estimate", tag: "ImportPlan", client: "client", method: "estimate", call: "client.estimate(options)" },
     OperationCoverage { operation: "ImportPlan.fromAeProject", tag: "ImportPlan", client: "client", method: "from_ae_project", call: "client.from_ae_project(options)" },
+    OperationCoverage { operation: "ImportPlan.bakeAeProject", tag: "ImportPlan", client: "client", method: "bake_ae_project", call: "client.bake_ae_project(options)" },
     OperationCoverage { operation: "Keyframe.alignKeyframes", tag: "Keyframe", client: "client", method: "align_keyframes", call: "client.align_keyframes(options)" },
     OperationCoverage { operation: "Keyframe.call", tag: "Keyframe", client: "client", method: "call", call: "client.call(options)" },
     OperationCoverage { operation: "Keyframe.easeKeyframes", tag: "Keyframe", client: "client", method: "ease_keyframes", call: "client.ease_keyframes(options)" },

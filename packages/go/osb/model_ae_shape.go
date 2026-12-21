@@ -41,8 +41,24 @@ type AeShape struct {
 	GradientStartY NullableFloat64 `json:"gradientStartY,omitempty"`
 	// The gradient type (`linear`, `radial`).
 	GradientType NullableString `json:"gradientType,omitempty"`
+	// Shape group transform anchor x.
+	GroupAnchorX NullableFloat64 `json:"groupAnchorX,omitempty"`
+	// Shape group transform anchor y.
+	GroupAnchorY NullableFloat64 `json:"groupAnchorY,omitempty"`
+	// Shape group opacity in percent.
+	GroupOpacity NullableFloat64 `json:"groupOpacity,omitempty"`
 	// The shape group path (`name/name`), when nested.
 	GroupPath NullableString `json:"groupPath,omitempty"`
+	// Shape group transform position x.
+	GroupPositionX NullableFloat64 `json:"groupPositionX,omitempty"`
+	// Shape group transform position y.
+	GroupPositionY NullableFloat64 `json:"groupPositionY,omitempty"`
+	// Shape group transform rotation in degrees.
+	GroupRotation NullableFloat64 `json:"groupRotation,omitempty"`
+	// Shape group transform scale x (percent).
+	GroupScaleX NullableFloat64 `json:"groupScaleX,omitempty"`
+	// Shape group transform scale y (percent).
+	GroupScaleY NullableFloat64 `json:"groupScaleY,omitempty"`
 	// The hasDash field of AeShape.
 	HasDash *bool `json:"hasDash,omitempty"`
 	// The hasFill field of AeShape.
@@ -635,6 +651,135 @@ func (o *AeShape) UnsetGradientType() {
 	o.GradientType.Unset()
 }
 
+// GetGroupAnchorX returns the GroupAnchorX field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGroupAnchorX() float64 {
+	if o == nil || IsNil(o.GroupAnchorX.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GroupAnchorX.Get()
+}
+
+// GetGroupAnchorXOk returns a tuple with the GroupAnchorX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGroupAnchorXOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GroupAnchorX.Get(), o.GroupAnchorX.IsSet()
+}
+
+// HasGroupAnchorX returns a boolean if a field has been set.
+func (o *AeShape) HasGroupAnchorX() bool {
+	if o != nil && o.GroupAnchorX.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupAnchorX gets a reference to the given NullableFloat64 and assigns it to the GroupAnchorX field.
+func (o *AeShape) SetGroupAnchorX(v float64) {
+	o.GroupAnchorX.Set(&v)
+}
+
+// SetGroupAnchorXNil sets the value for GroupAnchorX to be an explicit nil
+func (o *AeShape) SetGroupAnchorXNil() {
+	o.GroupAnchorX.Set(nil)
+}
+
+// UnsetGroupAnchorX ensures that no value is present for GroupAnchorX, not even an explicit nil
+func (o *AeShape) UnsetGroupAnchorX() {
+	o.GroupAnchorX.Unset()
+}
+
+// GetGroupAnchorY returns the GroupAnchorY field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGroupAnchorY() float64 {
+	if o == nil || IsNil(o.GroupAnchorY.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GroupAnchorY.Get()
+}
+
+// GetGroupAnchorYOk returns a tuple with the GroupAnchorY field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGroupAnchorYOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GroupAnchorY.Get(), o.GroupAnchorY.IsSet()
+}
+
+// HasGroupAnchorY returns a boolean if a field has been set.
+func (o *AeShape) HasGroupAnchorY() bool {
+	if o != nil && o.GroupAnchorY.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupAnchorY gets a reference to the given NullableFloat64 and assigns it to the GroupAnchorY field.
+func (o *AeShape) SetGroupAnchorY(v float64) {
+	o.GroupAnchorY.Set(&v)
+}
+
+// SetGroupAnchorYNil sets the value for GroupAnchorY to be an explicit nil
+func (o *AeShape) SetGroupAnchorYNil() {
+	o.GroupAnchorY.Set(nil)
+}
+
+// UnsetGroupAnchorY ensures that no value is present for GroupAnchorY, not even an explicit nil
+func (o *AeShape) UnsetGroupAnchorY() {
+	o.GroupAnchorY.Unset()
+}
+
+// GetGroupOpacity returns the GroupOpacity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGroupOpacity() float64 {
+	if o == nil || IsNil(o.GroupOpacity.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GroupOpacity.Get()
+}
+
+// GetGroupOpacityOk returns a tuple with the GroupOpacity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGroupOpacityOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GroupOpacity.Get(), o.GroupOpacity.IsSet()
+}
+
+// HasGroupOpacity returns a boolean if a field has been set.
+func (o *AeShape) HasGroupOpacity() bool {
+	if o != nil && o.GroupOpacity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupOpacity gets a reference to the given NullableFloat64 and assigns it to the GroupOpacity field.
+func (o *AeShape) SetGroupOpacity(v float64) {
+	o.GroupOpacity.Set(&v)
+}
+
+// SetGroupOpacityNil sets the value for GroupOpacity to be an explicit nil
+func (o *AeShape) SetGroupOpacityNil() {
+	o.GroupOpacity.Set(nil)
+}
+
+// UnsetGroupOpacity ensures that no value is present for GroupOpacity, not even an explicit nil
+func (o *AeShape) UnsetGroupOpacity() {
+	o.GroupOpacity.Unset()
+}
+
 // GetGroupPath returns the GroupPath field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeShape) GetGroupPath() string {
 	if o == nil || IsNil(o.GroupPath.Get()) {
@@ -676,6 +821,221 @@ func (o *AeShape) SetGroupPathNil() {
 // UnsetGroupPath ensures that no value is present for GroupPath, not even an explicit nil
 func (o *AeShape) UnsetGroupPath() {
 	o.GroupPath.Unset()
+}
+
+// GetGroupPositionX returns the GroupPositionX field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGroupPositionX() float64 {
+	if o == nil || IsNil(o.GroupPositionX.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GroupPositionX.Get()
+}
+
+// GetGroupPositionXOk returns a tuple with the GroupPositionX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGroupPositionXOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GroupPositionX.Get(), o.GroupPositionX.IsSet()
+}
+
+// HasGroupPositionX returns a boolean if a field has been set.
+func (o *AeShape) HasGroupPositionX() bool {
+	if o != nil && o.GroupPositionX.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupPositionX gets a reference to the given NullableFloat64 and assigns it to the GroupPositionX field.
+func (o *AeShape) SetGroupPositionX(v float64) {
+	o.GroupPositionX.Set(&v)
+}
+
+// SetGroupPositionXNil sets the value for GroupPositionX to be an explicit nil
+func (o *AeShape) SetGroupPositionXNil() {
+	o.GroupPositionX.Set(nil)
+}
+
+// UnsetGroupPositionX ensures that no value is present for GroupPositionX, not even an explicit nil
+func (o *AeShape) UnsetGroupPositionX() {
+	o.GroupPositionX.Unset()
+}
+
+// GetGroupPositionY returns the GroupPositionY field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGroupPositionY() float64 {
+	if o == nil || IsNil(o.GroupPositionY.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GroupPositionY.Get()
+}
+
+// GetGroupPositionYOk returns a tuple with the GroupPositionY field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGroupPositionYOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GroupPositionY.Get(), o.GroupPositionY.IsSet()
+}
+
+// HasGroupPositionY returns a boolean if a field has been set.
+func (o *AeShape) HasGroupPositionY() bool {
+	if o != nil && o.GroupPositionY.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupPositionY gets a reference to the given NullableFloat64 and assigns it to the GroupPositionY field.
+func (o *AeShape) SetGroupPositionY(v float64) {
+	o.GroupPositionY.Set(&v)
+}
+
+// SetGroupPositionYNil sets the value for GroupPositionY to be an explicit nil
+func (o *AeShape) SetGroupPositionYNil() {
+	o.GroupPositionY.Set(nil)
+}
+
+// UnsetGroupPositionY ensures that no value is present for GroupPositionY, not even an explicit nil
+func (o *AeShape) UnsetGroupPositionY() {
+	o.GroupPositionY.Unset()
+}
+
+// GetGroupRotation returns the GroupRotation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGroupRotation() float64 {
+	if o == nil || IsNil(o.GroupRotation.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GroupRotation.Get()
+}
+
+// GetGroupRotationOk returns a tuple with the GroupRotation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGroupRotationOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GroupRotation.Get(), o.GroupRotation.IsSet()
+}
+
+// HasGroupRotation returns a boolean if a field has been set.
+func (o *AeShape) HasGroupRotation() bool {
+	if o != nil && o.GroupRotation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupRotation gets a reference to the given NullableFloat64 and assigns it to the GroupRotation field.
+func (o *AeShape) SetGroupRotation(v float64) {
+	o.GroupRotation.Set(&v)
+}
+
+// SetGroupRotationNil sets the value for GroupRotation to be an explicit nil
+func (o *AeShape) SetGroupRotationNil() {
+	o.GroupRotation.Set(nil)
+}
+
+// UnsetGroupRotation ensures that no value is present for GroupRotation, not even an explicit nil
+func (o *AeShape) UnsetGroupRotation() {
+	o.GroupRotation.Unset()
+}
+
+// GetGroupScaleX returns the GroupScaleX field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGroupScaleX() float64 {
+	if o == nil || IsNil(o.GroupScaleX.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GroupScaleX.Get()
+}
+
+// GetGroupScaleXOk returns a tuple with the GroupScaleX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGroupScaleXOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GroupScaleX.Get(), o.GroupScaleX.IsSet()
+}
+
+// HasGroupScaleX returns a boolean if a field has been set.
+func (o *AeShape) HasGroupScaleX() bool {
+	if o != nil && o.GroupScaleX.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupScaleX gets a reference to the given NullableFloat64 and assigns it to the GroupScaleX field.
+func (o *AeShape) SetGroupScaleX(v float64) {
+	o.GroupScaleX.Set(&v)
+}
+
+// SetGroupScaleXNil sets the value for GroupScaleX to be an explicit nil
+func (o *AeShape) SetGroupScaleXNil() {
+	o.GroupScaleX.Set(nil)
+}
+
+// UnsetGroupScaleX ensures that no value is present for GroupScaleX, not even an explicit nil
+func (o *AeShape) UnsetGroupScaleX() {
+	o.GroupScaleX.Unset()
+}
+
+// GetGroupScaleY returns the GroupScaleY field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeShape) GetGroupScaleY() float64 {
+	if o == nil || IsNil(o.GroupScaleY.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GroupScaleY.Get()
+}
+
+// GetGroupScaleYOk returns a tuple with the GroupScaleY field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeShape) GetGroupScaleYOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GroupScaleY.Get(), o.GroupScaleY.IsSet()
+}
+
+// HasGroupScaleY returns a boolean if a field has been set.
+func (o *AeShape) HasGroupScaleY() bool {
+	if o != nil && o.GroupScaleY.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupScaleY gets a reference to the given NullableFloat64 and assigns it to the GroupScaleY field.
+func (o *AeShape) SetGroupScaleY(v float64) {
+	o.GroupScaleY.Set(&v)
+}
+
+// SetGroupScaleYNil sets the value for GroupScaleY to be an explicit nil
+func (o *AeShape) SetGroupScaleYNil() {
+	o.GroupScaleY.Set(nil)
+}
+
+// UnsetGroupScaleY ensures that no value is present for GroupScaleY, not even an explicit nil
+func (o *AeShape) UnsetGroupScaleY() {
+	o.GroupScaleY.Unset()
 }
 
 // GetHasDash returns the HasDash field value if set, zero value otherwise.
@@ -2473,8 +2833,32 @@ func (o AeShape) ToMap() (map[string]interface{}, error) {
 	if o.GradientType.IsSet() {
 		toSerialize["gradientType"] = o.GradientType.Get()
 	}
+	if o.GroupAnchorX.IsSet() {
+		toSerialize["groupAnchorX"] = o.GroupAnchorX.Get()
+	}
+	if o.GroupAnchorY.IsSet() {
+		toSerialize["groupAnchorY"] = o.GroupAnchorY.Get()
+	}
+	if o.GroupOpacity.IsSet() {
+		toSerialize["groupOpacity"] = o.GroupOpacity.Get()
+	}
 	if o.GroupPath.IsSet() {
 		toSerialize["groupPath"] = o.GroupPath.Get()
+	}
+	if o.GroupPositionX.IsSet() {
+		toSerialize["groupPositionX"] = o.GroupPositionX.Get()
+	}
+	if o.GroupPositionY.IsSet() {
+		toSerialize["groupPositionY"] = o.GroupPositionY.Get()
+	}
+	if o.GroupRotation.IsSet() {
+		toSerialize["groupRotation"] = o.GroupRotation.Get()
+	}
+	if o.GroupScaleX.IsSet() {
+		toSerialize["groupScaleX"] = o.GroupScaleX.Get()
+	}
+	if o.GroupScaleY.IsSet() {
+		toSerialize["groupScaleY"] = o.GroupScaleY.Get()
 	}
 	if !IsNil(o.HasDash) {
 		toSerialize["hasDash"] = o.HasDash

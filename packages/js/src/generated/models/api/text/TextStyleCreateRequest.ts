@@ -27,6 +27,13 @@ import {
     TextDirectionToJSON,
     TextDirectionToJSONTyped,
 } from '../../text/TextDirection';
+import type { TextStyleRun } from '../../text/TextStyleRun';
+import {
+    TextStyleRunFromJSON,
+    TextStyleRunFromJSONTyped,
+    TextStyleRunToJSON,
+    TextStyleRunToJSONTyped,
+} from '../../text/TextStyleRun';
 import type { TextAlign } from '../../text/TextAlign';
 import {
     TextAlignFromJSON,
@@ -41,6 +48,13 @@ import {
     ImageOptionsToJSON,
     ImageOptionsToJSONTyped,
 } from '../../image/ImageOptions';
+import type { TextJustify } from '../../text/TextJustify';
+import {
+    TextJustifyFromJSON,
+    TextJustifyFromJSONTyped,
+    TextJustifyToJSON,
+    TextJustifyToJSONTyped,
+} from '../../text/TextJustify';
 import type { TextFont } from '../../text/TextFont';
 import {
     TextFontFromJSON,
@@ -48,6 +62,13 @@ import {
     TextFontToJSON,
     TextFontToJSONTyped,
 } from '../../text/TextFont';
+import type { TextKernRun } from '../../text/TextKernRun';
+import {
+    TextKernRunFromJSON,
+    TextKernRunFromJSONTyped,
+    TextKernRunToJSON,
+    TextKernRunToJSONTyped,
+} from '../../text/TextKernRun';
 
 /**
  * A request to create a text style with defaults filled in.
@@ -59,6 +80,14 @@ export interface TextStyleCreateRequest {
      * How lines align inside the block.
      */
     align?: TextAlign;
+    /**
+     * Paragraph box height; glyphs outside are clipped when rendered.
+     */
+    boxHeight?: number | null;
+    /**
+     * Paragraph box width used for wrapping and alignment.
+     */
+    boxWidth?: number | null;
     /**
      * The fill color.
      */
@@ -76,6 +105,14 @@ export interface TextStyleCreateRequest {
      */
     font?: TextFont;
     /**
+     * Paragraph justification; overrides `align` when set.
+     */
+    justify?: TextJustify | null;
+    /**
+     * Per-character manual kerning runs.
+     */
+    kerning?: Array<TextKernRun>;
+    /**
      * Extra space between characters in pixels (tracking).
      */
     letterSpacing?: number;
@@ -91,6 +128,10 @@ export interface TextStyleCreateRequest {
      * Transparent pixels around each rendered image, leaving room for effects.
      */
     padding?: number;
+    /**
+     * Per-character style runs.
+     */
+    runs?: Array<TextStyleRun>;
     /**
      * The font size in pixels (the em height).
      */
@@ -127,14 +168,19 @@ export function TextStyleCreateRequestFromJSONTyped(json: any, ignoreDiscriminat
     return {
         
         'align': json['align'] == null ? undefined : TextAlignFromJSON(json['align']),
+        'boxHeight': json['boxHeight'] === undefined ? undefined : json['boxHeight'] === null ? null : json['boxHeight'],
+        'boxWidth': json['boxWidth'] === undefined ? undefined : json['boxWidth'] === null ? null : json['boxWidth'],
         'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
         'direction': json['direction'] == null ? undefined : TextDirectionFromJSON(json['direction']),
         'effects': json['effects'] === undefined ? undefined : json['effects'] === null ? null : ImageOptionsFromJSON(json['effects']),
         'font': json['font'] == null ? undefined : TextFontFromJSON(json['font']),
+        'justify': json['justify'] === undefined ? undefined : json['justify'] === null ? null : TextJustifyFromJSON(json['justify']),
+        'kerning': json['kerning'] == null ? undefined : ((json['kerning'] as Array<any>).map(TextKernRunFromJSON)),
         'letterSpacing': json['letterSpacing'] == null ? undefined : json['letterSpacing'],
         'lineHeight': json['lineHeight'] == null ? undefined : json['lineHeight'],
         'maxWidth': json['maxWidth'] === undefined ? undefined : json['maxWidth'] === null ? null : json['maxWidth'],
         'padding': json['padding'] == null ? undefined : json['padding'],
+        'runs': json['runs'] == null ? undefined : ((json['runs'] as Array<any>).map(TextStyleRunFromJSON)),
         'size': json['size'] == null ? undefined : json['size'],
         'wordSpacing': json['wordSpacing'] == null ? undefined : json['wordSpacing'],
     };
@@ -158,14 +204,19 @@ export function TextStyleCreateRequestToJSONTyped(value?: TextStyleCreateRequest
     return {
         
         'align': TextAlignToJSON(value['align']),
+        'boxHeight': value['boxHeight'],
+        'boxWidth': value['boxWidth'],
         'color': Color4ToJSON(value['color']),
         'direction': TextDirectionToJSON(value['direction']),
         'effects': ImageOptionsToJSON(value['effects']),
         'font': TextFontToJSON(value['font']),
+        'justify': TextJustifyToJSON(value['justify']),
+        'kerning': value['kerning'] == null ? undefined : ((value['kerning'] as Array<any>).map(TextKernRunToJSON)),
         'letterSpacing': value['letterSpacing'],
         'lineHeight': value['lineHeight'],
         'maxWidth': value['maxWidth'],
         'padding': value['padding'],
+        'runs': value['runs'] == null ? undefined : ((value['runs'] as Array<any>).map(TextStyleRunToJSON)),
         'size': value['size'],
         'wordSpacing': value['wordSpacing'],
     };

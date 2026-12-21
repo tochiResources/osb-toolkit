@@ -23,12 +23,16 @@ type AeStoryboardOptions struct {
 	AssetPrefix *string `json:"assetPrefix,omitempty"`
 	// Removed from the start of each asset path when present (e.g. `assets/`).
 	AssetStripPrefix *string `json:"assetStripPrefix,omitempty"`
+	// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
+	BakeTextures *bool `json:"bakeTextures,omitempty"`
 	// Clip each sprite's commands to its layer's in/out points.
 	ClipToLayer *bool `json:"clipToLayer,omitempty"`
 	// Bake only the composition with this name (every composition when unset).
 	Composition NullableString `json:"composition,omitempty"`
 	// The osu! layer for layers without an assigned one (`Background`).
 	DefaultLayer NullableOsbLayer `json:"defaultLayer,omitempty"`
+	// Expand precomposition layers into their child layers (default true).
+	ExpandPrecompositions *bool `json:"expandPrecompositions,omitempty"`
 	// Evaluate enabled property expressions into sampled channels (default true).
 	ExpressionEnabled *bool `json:"expressionEnabled,omitempty"`
 	// Expression error policy (`fallback` by default).
@@ -39,6 +43,14 @@ type AeStoryboardOptions struct {
 	ExpressionSampleStepMs NullableFloat64 `json:"expressionSampleStepMs,omitempty"`
 	// Include layers that are not visible.
 	IncludeInvisible *bool `json:"includeInvisible,omitempty"`
+	// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
+	PerGlyphText *bool `json:"perGlyphText,omitempty"`
+	// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
+	TextureDirectory NullableString `json:"textureDirectory,omitempty"`
+	// Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).
+	TexturePrefix NullableString `json:"texturePrefix,omitempty"`
+	// Supersampling factor used for generated shape/solid textures.
+	TextureSupersample *int32 `json:"textureSupersample,omitempty"`
 }
 
 // NewAeStoryboardOptions instantiates a new AeStoryboardOptions object
@@ -51,12 +63,20 @@ func NewAeStoryboardOptions() *AeStoryboardOptions {
 	this.AssetPrefix = &assetPrefix
 	var assetStripPrefix string = ""
 	this.AssetStripPrefix = &assetStripPrefix
+	var bakeTextures bool = true
+	this.BakeTextures = &bakeTextures
 	var clipToLayer bool = false
 	this.ClipToLayer = &clipToLayer
+	var expandPrecompositions bool = true
+	this.ExpandPrecompositions = &expandPrecompositions
 	var expressionEnabled bool = true
 	this.ExpressionEnabled = &expressionEnabled
 	var includeInvisible bool = false
 	this.IncludeInvisible = &includeInvisible
+	var perGlyphText bool = false
+	this.PerGlyphText = &perGlyphText
+	var textureSupersample int32 = 1
+	this.TextureSupersample = &textureSupersample
 	return &this
 }
 
@@ -69,12 +89,20 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	this.AssetPrefix = &assetPrefix
 	var assetStripPrefix string = ""
 	this.AssetStripPrefix = &assetStripPrefix
+	var bakeTextures bool = true
+	this.BakeTextures = &bakeTextures
 	var clipToLayer bool = false
 	this.ClipToLayer = &clipToLayer
+	var expandPrecompositions bool = true
+	this.ExpandPrecompositions = &expandPrecompositions
 	var expressionEnabled bool = true
 	this.ExpressionEnabled = &expressionEnabled
 	var includeInvisible bool = false
 	this.IncludeInvisible = &includeInvisible
+	var perGlyphText bool = false
+	this.PerGlyphText = &perGlyphText
+	var textureSupersample int32 = 1
+	this.TextureSupersample = &textureSupersample
 	return &this
 }
 
@@ -140,6 +168,38 @@ func (o *AeStoryboardOptions) HasAssetStripPrefix() bool {
 // SetAssetStripPrefix gets a reference to the given string and assigns it to the AssetStripPrefix field.
 func (o *AeStoryboardOptions) SetAssetStripPrefix(v string) {
 	o.AssetStripPrefix = &v
+}
+
+// GetBakeTextures returns the BakeTextures field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetBakeTextures() bool {
+	if o == nil || IsNil(o.BakeTextures) {
+		var ret bool
+		return ret
+	}
+	return *o.BakeTextures
+}
+
+// GetBakeTexturesOk returns a tuple with the BakeTextures field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetBakeTexturesOk() (*bool, bool) {
+	if o == nil || IsNil(o.BakeTextures) {
+		return nil, false
+	}
+	return o.BakeTextures, true
+}
+
+// HasBakeTextures returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasBakeTextures() bool {
+	if o != nil && !IsNil(o.BakeTextures) {
+		return true
+	}
+
+	return false
+}
+
+// SetBakeTextures gets a reference to the given bool and assigns it to the BakeTextures field.
+func (o *AeStoryboardOptions) SetBakeTextures(v bool) {
+	o.BakeTextures = &v
 }
 
 // GetClipToLayer returns the ClipToLayer field value if set, zero value otherwise.
@@ -258,6 +318,38 @@ func (o *AeStoryboardOptions) SetDefaultLayerNil() {
 // UnsetDefaultLayer ensures that no value is present for DefaultLayer, not even an explicit nil
 func (o *AeStoryboardOptions) UnsetDefaultLayer() {
 	o.DefaultLayer.Unset()
+}
+
+// GetExpandPrecompositions returns the ExpandPrecompositions field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetExpandPrecompositions() bool {
+	if o == nil || IsNil(o.ExpandPrecompositions) {
+		var ret bool
+		return ret
+	}
+	return *o.ExpandPrecompositions
+}
+
+// GetExpandPrecompositionsOk returns a tuple with the ExpandPrecompositions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetExpandPrecompositionsOk() (*bool, bool) {
+	if o == nil || IsNil(o.ExpandPrecompositions) {
+		return nil, false
+	}
+	return o.ExpandPrecompositions, true
+}
+
+// HasExpandPrecompositions returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasExpandPrecompositions() bool {
+	if o != nil && !IsNil(o.ExpandPrecompositions) {
+		return true
+	}
+
+	return false
+}
+
+// SetExpandPrecompositions gets a reference to the given bool and assigns it to the ExpandPrecompositions field.
+func (o *AeStoryboardOptions) SetExpandPrecompositions(v bool) {
+	o.ExpandPrecompositions = &v
 }
 
 // GetExpressionEnabled returns the ExpressionEnabled field value if set, zero value otherwise.
@@ -453,6 +545,156 @@ func (o *AeStoryboardOptions) SetIncludeInvisible(v bool) {
 	o.IncludeInvisible = &v
 }
 
+// GetPerGlyphText returns the PerGlyphText field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetPerGlyphText() bool {
+	if o == nil || IsNil(o.PerGlyphText) {
+		var ret bool
+		return ret
+	}
+	return *o.PerGlyphText
+}
+
+// GetPerGlyphTextOk returns a tuple with the PerGlyphText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetPerGlyphTextOk() (*bool, bool) {
+	if o == nil || IsNil(o.PerGlyphText) {
+		return nil, false
+	}
+	return o.PerGlyphText, true
+}
+
+// HasPerGlyphText returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasPerGlyphText() bool {
+	if o != nil && !IsNil(o.PerGlyphText) {
+		return true
+	}
+
+	return false
+}
+
+// SetPerGlyphText gets a reference to the given bool and assigns it to the PerGlyphText field.
+func (o *AeStoryboardOptions) SetPerGlyphText(v bool) {
+	o.PerGlyphText = &v
+}
+
+// GetTextureDirectory returns the TextureDirectory field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetTextureDirectory() string {
+	if o == nil || IsNil(o.TextureDirectory.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.TextureDirectory.Get()
+}
+
+// GetTextureDirectoryOk returns a tuple with the TextureDirectory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetTextureDirectoryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TextureDirectory.Get(), o.TextureDirectory.IsSet()
+}
+
+// HasTextureDirectory returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasTextureDirectory() bool {
+	if o != nil && o.TextureDirectory.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTextureDirectory gets a reference to the given NullableString and assigns it to the TextureDirectory field.
+func (o *AeStoryboardOptions) SetTextureDirectory(v string) {
+	o.TextureDirectory.Set(&v)
+}
+
+// SetTextureDirectoryNil sets the value for TextureDirectory to be an explicit nil
+func (o *AeStoryboardOptions) SetTextureDirectoryNil() {
+	o.TextureDirectory.Set(nil)
+}
+
+// UnsetTextureDirectory ensures that no value is present for TextureDirectory, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetTextureDirectory() {
+	o.TextureDirectory.Unset()
+}
+
+// GetTexturePrefix returns the TexturePrefix field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetTexturePrefix() string {
+	if o == nil || IsNil(o.TexturePrefix.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.TexturePrefix.Get()
+}
+
+// GetTexturePrefixOk returns a tuple with the TexturePrefix field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetTexturePrefixOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TexturePrefix.Get(), o.TexturePrefix.IsSet()
+}
+
+// HasTexturePrefix returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasTexturePrefix() bool {
+	if o != nil && o.TexturePrefix.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTexturePrefix gets a reference to the given NullableString and assigns it to the TexturePrefix field.
+func (o *AeStoryboardOptions) SetTexturePrefix(v string) {
+	o.TexturePrefix.Set(&v)
+}
+
+// SetTexturePrefixNil sets the value for TexturePrefix to be an explicit nil
+func (o *AeStoryboardOptions) SetTexturePrefixNil() {
+	o.TexturePrefix.Set(nil)
+}
+
+// UnsetTexturePrefix ensures that no value is present for TexturePrefix, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetTexturePrefix() {
+	o.TexturePrefix.Unset()
+}
+
+// GetTextureSupersample returns the TextureSupersample field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetTextureSupersample() int32 {
+	if o == nil || IsNil(o.TextureSupersample) {
+		var ret int32
+		return ret
+	}
+	return *o.TextureSupersample
+}
+
+// GetTextureSupersampleOk returns a tuple with the TextureSupersample field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetTextureSupersampleOk() (*int32, bool) {
+	if o == nil || IsNil(o.TextureSupersample) {
+		return nil, false
+	}
+	return o.TextureSupersample, true
+}
+
+// HasTextureSupersample returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasTextureSupersample() bool {
+	if o != nil && !IsNil(o.TextureSupersample) {
+		return true
+	}
+
+	return false
+}
+
+// SetTextureSupersample gets a reference to the given int32 and assigns it to the TextureSupersample field.
+func (o *AeStoryboardOptions) SetTextureSupersample(v int32) {
+	o.TextureSupersample = &v
+}
+
 func (o AeStoryboardOptions) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -469,6 +711,9 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AssetStripPrefix) {
 		toSerialize["assetStripPrefix"] = o.AssetStripPrefix
 	}
+	if !IsNil(o.BakeTextures) {
+		toSerialize["bakeTextures"] = o.BakeTextures
+	}
 	if !IsNil(o.ClipToLayer) {
 		toSerialize["clipToLayer"] = o.ClipToLayer
 	}
@@ -477,6 +722,9 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.DefaultLayer.IsSet() {
 		toSerialize["defaultLayer"] = o.DefaultLayer.Get()
+	}
+	if !IsNil(o.ExpandPrecompositions) {
+		toSerialize["expandPrecompositions"] = o.ExpandPrecompositions
 	}
 	if !IsNil(o.ExpressionEnabled) {
 		toSerialize["expressionEnabled"] = o.ExpressionEnabled
@@ -492,6 +740,18 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IncludeInvisible) {
 		toSerialize["includeInvisible"] = o.IncludeInvisible
+	}
+	if !IsNil(o.PerGlyphText) {
+		toSerialize["perGlyphText"] = o.PerGlyphText
+	}
+	if o.TextureDirectory.IsSet() {
+		toSerialize["textureDirectory"] = o.TextureDirectory.Get()
+	}
+	if o.TexturePrefix.IsSet() {
+		toSerialize["texturePrefix"] = o.TexturePrefix.Get()
+	}
+	if !IsNil(o.TextureSupersample) {
+		toSerialize["textureSupersample"] = o.TextureSupersample
 	}
 	return toSerialize, nil
 }

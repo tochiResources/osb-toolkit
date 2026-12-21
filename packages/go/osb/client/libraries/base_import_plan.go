@@ -15,6 +15,23 @@ func (c importPlanBase) api() *osb.ImportPlanService {
 	return osb.StatelessAPI().ImportPlanAPI
 }
 
+// BakeAeProject: Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+//
+// ctx: The request context.
+// options: `ImportPlan.fromAeProject`.
+//
+// returns: The storyboard and bake report
+func (c importPlanBase) BakeAeProject(ctx context.Context, options osbClient.ImportPlanFromAeProjectOptions) (*osb.AeBakeResult, *http.Response, error) {
+	body := osb.NewImportPlanFromAeProjectRequest(options.Project)
+	if options.Generate != nil {
+		body.SetGenerate(*options.Generate)
+	}
+	if options.Options != nil {
+		body.SetOptions(*options.Options)
+	}
+	return c.api().BakeAeProject(ctx).ImportPlanFromAeProjectRequest(*body).Execute()
+}
+
 // BaseName: The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
 //
 // ctx: The request context.

@@ -38,7 +38,15 @@ class AeShape(BaseModel):
     gradient_start_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gradient start point.", alias="gradientStartX")
     gradient_start_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gradient start point.", alias="gradientStartY")
     gradient_type: Optional[StrictStr] = Field(default=None, description="The gradient type (`linear`, `radial`).", alias="gradientType")
+    group_anchor_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Shape group transform anchor x.", alias="groupAnchorX")
+    group_anchor_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Shape group transform anchor y.", alias="groupAnchorY")
+    group_opacity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Shape group opacity in percent.", alias="groupOpacity")
     group_path: Optional[StrictStr] = Field(default=None, description="The shape group path (`name/name`), when nested.", alias="groupPath")
+    group_position_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Shape group transform position x.", alias="groupPositionX")
+    group_position_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Shape group transform position y.", alias="groupPositionY")
+    group_rotation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Shape group transform rotation in degrees.", alias="groupRotation")
+    group_scale_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Shape group transform scale x (percent).", alias="groupScaleX")
+    group_scale_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Shape group transform scale y (percent).", alias="groupScaleY")
     has_dash: Optional[StrictBool] = Field(default=False, description="The hasDash field of AeShape.", alias="hasDash")
     has_fill: Optional[StrictBool] = Field(default=False, description="The hasFill field of AeShape.", alias="hasFill")
     has_stroke: Optional[StrictBool] = Field(default=False, description="The hasStroke field of AeShape.", alias="hasStroke")
@@ -81,7 +89,7 @@ class AeShape(BaseModel):
     wiggle_frequency: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Wiggle Paths frequency.", alias="wiggleFrequency")
     zigzag_ridges: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Zig Zag ridges per segment.", alias="zigzagRidges")
     zigzag_size: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Zig Zag size.", alias="zigzagSize")
-    __properties: ClassVar[List[str]] = ["dashGap", "dashOffset", "dashSpacing", "fillColor", "fillComposite", "fillOpacity", "gradientEndX", "gradientEndY", "gradientStartX", "gradientStartY", "gradientType", "groupPath", "hasDash", "hasFill", "hasStroke", "innerRadius", "innerRoundness", "lineCap", "lineJoin", "lineMiterLimit", "mergeMode", "offsetAmount", "operators", "outerRadius", "outerRoundness", "polyPoints", "posOffsetX", "posOffsetY", "puckerAmount", "rectRoundness", "repeaterCopies", "repeaterOffsetX", "repeaterOffsetY", "repeaterRotation", "repeaterScale", "rotation", "roundRadius", "shapeSizeX", "shapeSizeY", "shapeType", "skew", "skewAxis", "strokeColor", "strokeOpacity", "strokeWidth", "trimEnd", "trimOffset", "trimStart", "twistAngle", "verticesJson", "wiggleAmount", "wiggleFrequency", "zigzagRidges", "zigzagSize"]
+    __properties: ClassVar[List[str]] = ["dashGap", "dashOffset", "dashSpacing", "fillColor", "fillComposite", "fillOpacity", "gradientEndX", "gradientEndY", "gradientStartX", "gradientStartY", "gradientType", "groupAnchorX", "groupAnchorY", "groupOpacity", "groupPath", "groupPositionX", "groupPositionY", "groupRotation", "groupScaleX", "groupScaleY", "hasDash", "hasFill", "hasStroke", "innerRadius", "innerRoundness", "lineCap", "lineJoin", "lineMiterLimit", "mergeMode", "offsetAmount", "operators", "outerRadius", "outerRoundness", "polyPoints", "posOffsetX", "posOffsetY", "puckerAmount", "rectRoundness", "repeaterCopies", "repeaterOffsetX", "repeaterOffsetY", "repeaterRotation", "repeaterScale", "rotation", "roundRadius", "shapeSizeX", "shapeSizeY", "shapeType", "skew", "skewAxis", "strokeColor", "strokeOpacity", "strokeWidth", "trimEnd", "trimOffset", "trimStart", "twistAngle", "verticesJson", "wiggleAmount", "wiggleFrequency", "zigzagRidges", "zigzagSize"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -177,10 +185,50 @@ class AeShape(BaseModel):
         if self.gradient_type is None and "gradient_type" in self.model_fields_set:
             _dict['gradientType'] = None
 
+        # set to None if group_anchor_x (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_anchor_x is None and "group_anchor_x" in self.model_fields_set:
+            _dict['groupAnchorX'] = None
+
+        # set to None if group_anchor_y (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_anchor_y is None and "group_anchor_y" in self.model_fields_set:
+            _dict['groupAnchorY'] = None
+
+        # set to None if group_opacity (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_opacity is None and "group_opacity" in self.model_fields_set:
+            _dict['groupOpacity'] = None
+
         # set to None if group_path (nullable) is None
         # and model_fields_set contains the field
         if self.group_path is None and "group_path" in self.model_fields_set:
             _dict['groupPath'] = None
+
+        # set to None if group_position_x (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_position_x is None and "group_position_x" in self.model_fields_set:
+            _dict['groupPositionX'] = None
+
+        # set to None if group_position_y (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_position_y is None and "group_position_y" in self.model_fields_set:
+            _dict['groupPositionY'] = None
+
+        # set to None if group_rotation (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_rotation is None and "group_rotation" in self.model_fields_set:
+            _dict['groupRotation'] = None
+
+        # set to None if group_scale_x (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_scale_x is None and "group_scale_x" in self.model_fields_set:
+            _dict['groupScaleX'] = None
+
+        # set to None if group_scale_y (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_scale_y is None and "group_scale_y" in self.model_fields_set:
+            _dict['groupScaleY'] = None
 
         # set to None if inner_radius (nullable) is None
         # and model_fields_set contains the field
@@ -395,7 +443,15 @@ class AeShape(BaseModel):
             "gradientStartX": obj.get("gradientStartX"),
             "gradientStartY": obj.get("gradientStartY"),
             "gradientType": obj.get("gradientType"),
+            "groupAnchorX": obj.get("groupAnchorX"),
+            "groupAnchorY": obj.get("groupAnchorY"),
+            "groupOpacity": obj.get("groupOpacity"),
             "groupPath": obj.get("groupPath"),
+            "groupPositionX": obj.get("groupPositionX"),
+            "groupPositionY": obj.get("groupPositionY"),
+            "groupRotation": obj.get("groupRotation"),
+            "groupScaleX": obj.get("groupScaleX"),
+            "groupScaleY": obj.get("groupScaleY"),
             "hasDash": obj.get("hasDash") if obj.get("hasDash") is not None else False,
             "hasFill": obj.get("hasFill") if obj.get("hasFill") is not None else False,
             "hasStroke": obj.get("hasStroke") if obj.get("hasStroke") is not None else False,

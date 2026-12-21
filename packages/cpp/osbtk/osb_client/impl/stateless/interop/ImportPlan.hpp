@@ -6,6 +6,31 @@
 
 namespace osbtk::osb_client::detail {
 
+inline Json ImportPlanBase::bake_ae_project(const ImportPlanFromAeProjectOptions& options) {
+    return detail::call(configuration(), "ImportPlan.bakeAeProject", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<AeProject, T>, int>> inline Json ImportPlanBase::bake_ae_project(T&& value) {
+    ImportPlanFromAeProjectOptions positional_options;
+    positional_options.project = std::forward<T>(value);
+    return ImportPlanBase::bake_ae_project(positional_options);
+}
+
+inline Json ImportPlanBase::bake_ae_project(AeProject project, std::optional<AeStoryboardOptions> options) {
+    ImportPlanFromAeProjectOptions positional_options;
+    positional_options.project = project;
+    positional_options.options = options;
+    return ImportPlanBase::bake_ae_project(positional_options);
+}
+
+inline Json ImportPlanBase::bake_ae_project(AeProject project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate) {
+    ImportPlanFromAeProjectOptions positional_options;
+    positional_options.project = project;
+    positional_options.options = options;
+    positional_options.generate = generate;
+    return ImportPlanBase::bake_ae_project(positional_options);
+}
+
 inline std::string ImportPlanBase::base_name(const ImportPlanBaseNameOptions& options) {
     return detail::call(configuration(), "ImportPlan.baseName", request_json(options)).at("value").string();
 }

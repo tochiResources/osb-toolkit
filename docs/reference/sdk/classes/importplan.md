@@ -7,12 +7,69 @@ outline: [2]
 
 A library class: its methods are called on the class itself.
 
-| Method                          | Summary                                                                                                                                                                                                                                      |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [baseName](#baseName)           | The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.                                                                                                                                 |
-| [create](#create)               | Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer. |
-| [estimate](#estimate)           | Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.                                                                                                                                                |
-| [fromAeProject](#fromAeProject) | Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).   |
+| Method                          | Summary                                                                                                                                                                                                                                                                          |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [bakeAeProject](#bakeAeProject) | Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report. |
+| [baseName](#baseName)           | The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.                                                                                                                                                                     |
+| [create](#create)               | Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.                                     |
+| [estimate](#estimate)           | Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.                                                                                                                                                                                    |
+| [fromAeProject](#fromAeProject) | Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).                                       |
+
+## bakeAeProject {#bakeAeProject}
+
+Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await ImportPlan.bakeAeProject(project);
+const result = await ImportPlan.bakeAeProject(project, options);
+const result = await ImportPlan.bakeAeProject(project, options, generate);
+```
+
+```csharp [C#]
+var result = ImportPlan.BakeAeProject(project);
+var result = ImportPlan.BakeAeProject(project, options);
+var result = ImportPlan.BakeAeProject(project, options, generate);
+```
+
+```java [Java]
+var result = ImportPlan.bakeAeProject(project);
+var result = ImportPlan.bakeAeProject(project, options);
+var result = ImportPlan.bakeAeProject(project, options, generate);
+```
+
+```python [Python]
+result = ImportPlan.bake_ae_project(project)
+result = ImportPlan.bake_ae_project(project, options)
+result = ImportPlan.bake_ae_project(project, options, generate)
+```
+
+```go [Go]
+result, _, err := client.ImportPlan.BakeAeProject(ctx, options.ImportPlanFromAeProjectOptions{Project: project})
+```
+
+```rust [Rust]
+let result = ImportPlan::bake_ae_project(ImportPlanFromAeProjectOptions::new(project))?;
+```
+
+```cpp [C++]
+auto result = ImportPlan::bake_ae_project(project);
+auto result = ImportPlan::bake_ae_project(project, options);
+auto result = ImportPlan::bake_ae_project(project, options, generate);
+```
+
+:::
+
+**Parameters** (the fields of `ImportPlanFromAeProjectOptions`)
+
+| Name                                                                   | Type                                                                         | Required | Description                                                                                                                              |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `generate` (TypeScript, Java, Python, Rust, C++) · `Generate` (C#, Go) | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null`         |          | Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops. |
+| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go)   | [AeStoryboardOptions](/reference/sdk/models/a#AeStoryboardOptions) \| `null` |          | The baking options.                                                                                                                      |
+| `project` (TypeScript, Java, Python, Rust, C++) · `Project` (C#, Go)   | [AeProject](/reference/sdk/models/a#AeProject)                               | yes      | The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).                                                        |
+
+**Returns** [AeBakeResult](/reference/sdk/models/a#AeBakeResult): The storyboard and bake report
 
 ## baseName {#baseName}
 

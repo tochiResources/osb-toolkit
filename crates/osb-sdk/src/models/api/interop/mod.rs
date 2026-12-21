@@ -2,6 +2,8 @@ mod adapter_id_request;
 pub use self::adapter_id_request::AdapterIdRequest;
 mod adapter_register_request;
 pub use self::adapter_register_request::AdapterRegisterRequest;
+mod ae_bake_result;
+pub use self::ae_bake_result::AeBakeResult;
 mod ae_document_parse_request;
 pub use self::ae_document_parse_request::AeDocumentParseRequest;
 mod ae_parse_aep_request;
