@@ -21,6 +21,15 @@
 
 pub mod aepx;
 mod aepx_write;
+pub mod build;
+mod build_chunks;
+mod build_config;
+mod build_content;
+mod build_shapes;
+mod build_spec;
+#[cfg(test)]
+mod build_tests;
+mod build_text_effects;
 pub mod document;
 mod error;
 mod item;
@@ -36,6 +45,7 @@ use std::io::Read;
 use std::path::Path;
 
 pub use aepx::{index_aepx, is_aepx, parse_any, AepxDrafts};
+pub use build::*;
 pub use document::AeDocument;
 pub use error::{AeError, AeResult};
 pub use item::{FootageType, Item, ItemType};

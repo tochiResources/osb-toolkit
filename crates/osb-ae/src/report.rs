@@ -85,7 +85,7 @@ impl fmt::Display for AeReport {
 /// Standing limitations of [`crate::AeDocument`]'s writers.
 pub fn document_limitations() -> Vec<String> {
     vec![
-        "Documents serialize parsed or constructed chunk trees; new-project default tables (effects, layer styles, ICC profiles) are not synthesized.".into(),
+        "Writers serialize the chunk tree as given; use `DocumentBuilder` to populate new-project settings, effect definitions, layer styles, ICC profiles and default tables.".into(),
         "`.aepx` XML stores odd-body pad bytes as an implicit zero; non-zero pad bytes are reported losses.".into(),
         "`.aepx` XML maps `LIST btdk` to `<btdk bdata>`; opaque lists of other types are reported losses.".into(),
         "Non-canonical `alas` alias JSON is written as `<alas bdata>` and reported as a mapping loss; it still round-trips through this crate's reader.".into(),
