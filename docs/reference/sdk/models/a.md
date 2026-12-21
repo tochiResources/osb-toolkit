@@ -309,6 +309,12 @@ A normalized property expression on a layer or effect.
 | `property` (TypeScript, Java, Python, Rust, C++) · `Property` (C#, Go)                         | `string`            |          | The property name or match name.                           |
 | `source` (TypeScript, Java, Python, Rust, C++) · `Source` (C#, Go)                             | `string`            |          | The expression source.                                     |
 
+## AeExpressionErrorMode {#AeExpressionErrorMode}
+
+How expression errors are handled when baking.
+
+One of `"fallback"`, `"ignore"`.
+
 ## AeExpressionRow {#AeExpressionRow}
 
 An `expressions` row of a live After Effects extraction.
@@ -961,14 +967,18 @@ One of `"aep"`, `"aepx"`.
 
 Options for [`from_ae_project`].
 
-| Name                                                                                                           | Type                                                   | Required | Description                                                              |
-| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
-| `assetPrefix` (TypeScript, Java, Python) · `AssetPrefix` (C#, Go) · `asset_prefix` (Rust, C++)                 | `string`                                               |          | Prepended to each asset path (e.g. `sb/`).                               |
-| `assetStripPrefix` (TypeScript, Java, Python) · `AssetStripPrefix` (C#, Go) · `asset_strip_prefix` (Rust, C++) | `string`                                               |          | Removed from the start of each asset path when present (e.g. `assets/`). |
-| `clipToLayer` (TypeScript, Java, Python) · `ClipToLayer` (C#, Go) · `clip_to_layer` (Rust, C++)                | `boolean`                                              |          | Clip each sprite's commands to its layer's in/out points.                |
-| `composition` (TypeScript, Java, Python, Rust, C++) · `Composition` (C#, Go)                                   | `string` \| `null`                                     |          | Bake only the composition with this name (every composition when unset). |
-| `defaultLayer` (TypeScript, Java, Python) · `DefaultLayer` (C#, Go) · `default_layer` (Rust, C++)              | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The osu! layer for layers without an assigned one (`Background`).        |
-| `includeInvisible` (TypeScript, Java, Python) · `IncludeInvisible` (C#, Go) · `include_invisible` (Rust, C++)  | `boolean`                                              |          | Include layers that are not visible.                                     |
+| Name                                                                                                                              | Type                                                                             | Required | Description                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
+| `assetPrefix` (TypeScript, Java, Python) · `AssetPrefix` (C#, Go) · `asset_prefix` (Rust, C++)                                    | `string`                                                                         |          | Prepended to each asset path (e.g. `sb/`).                                  |
+| `assetStripPrefix` (TypeScript, Java, Python) · `AssetStripPrefix` (C#, Go) · `asset_strip_prefix` (Rust, C++)                    | `string`                                                                         |          | Removed from the start of each asset path when present (e.g. `assets/`).    |
+| `clipToLayer` (TypeScript, Java, Python) · `ClipToLayer` (C#, Go) · `clip_to_layer` (Rust, C++)                                   | `boolean`                                                                        |          | Clip each sprite's commands to its layer's in/out points.                   |
+| `composition` (TypeScript, Java, Python, Rust, C++) · `Composition` (C#, Go)                                                      | `string` \| `null`                                                               |          | Bake only the composition with this name (every composition when unset).    |
+| `defaultLayer` (TypeScript, Java, Python) · `DefaultLayer` (C#, Go) · `default_layer` (Rust, C++)                                 | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null`                           |          | The osu! layer for layers without an assigned one (`Background`).           |
+| `expressionEnabled` (TypeScript, Java, Python) · `ExpressionEnabled` (C#, Go) · `expression_enabled` (Rust, C++)                  | `boolean`                                                                        |          | Evaluate enabled property expressions into sampled channels (default true). |
+| `expressionErrors` (TypeScript, Java, Python) · `ExpressionErrors` (C#, Go) · `expression_errors` (Rust, C++)                     | [AeExpressionErrorMode](/reference/sdk/models/a#AeExpressionErrorMode) \| `null` |          | Expression error policy (`fallback` by default).                            |
+| `expressionMaxSteps` (TypeScript, Java, Python) · `ExpressionMaxSteps` (C#, Go) · `expression_max_steps` (Rust, C++)              | `integer` \| `null`                                                              |          | Maximum expression samples per channel (default 10000).                     |
+| `expressionSampleStepMs` (TypeScript, Java, Python) · `ExpressionSampleStepMs` (C#, Go) · `expression_sample_step_ms` (Rust, C++) | `number` \| `null`                                                               |          | Expression sampling step in milliseconds (default 1000 / 60).               |
+| `includeInvisible` (TypeScript, Java, Python) · `IncludeInvisible` (C#, Go) · `include_invisible` (Rust, C++)                     | `boolean`                                                                        |          | Include layers that are not visible.                                        |
 
 ## AeText {#AeText}
 

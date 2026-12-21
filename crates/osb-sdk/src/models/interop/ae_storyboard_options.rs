@@ -39,6 +39,33 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub default_layer: Option<Option<models::OsbLayer>>,
+    /// Evaluate enabled property expressions into sampled channels (default true).
+    #[serde(rename = "expressionEnabled", skip_serializing_if = "Option::is_none")]
+    pub expression_enabled: Option<bool>,
+    /// Expression error policy (`fallback` by default).
+    #[serde(
+        rename = "expressionErrors",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expression_errors: Option<Option<models::AeExpressionErrorMode>>,
+    /// Maximum expression samples per channel (default 10000).
+    #[serde(
+        rename = "expressionMaxSteps",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expression_max_steps: Option<Option<i32>>,
+    /// Expression sampling step in milliseconds (default 1000 / 60).
+    #[serde(
+        rename = "expressionSampleStepMs",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expression_sample_step_ms: Option<Option<f64>>,
     /// Include layers that are not visible.
     #[serde(rename = "includeInvisible", skip_serializing_if = "Option::is_none")]
     pub include_invisible: Option<bool>,
@@ -53,6 +80,10 @@ impl AeStoryboardOptions {
             clip_to_layer: None,
             composition: None,
             default_layer: None,
+            expression_enabled: None,
+            expression_errors: None,
+            expression_max_steps: None,
+            expression_sample_step_ms: None,
             include_invisible: None,
         }
     }

@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.AeExpressionErrorMode;
 import moe.tochi.osbtk.model.OsbLayer;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -77,6 +78,26 @@ public class AeStoryboardOptions {
   @SerializedName(SERIALIZED_NAME_DEFAULT_LAYER)
   @javax.annotation.Nullable
   private OsbLayer defaultLayer;
+
+  public static final String SERIALIZED_NAME_EXPRESSION_ENABLED = "expressionEnabled";
+  @SerializedName(SERIALIZED_NAME_EXPRESSION_ENABLED)
+  @javax.annotation.Nullable
+  private Boolean expressionEnabled = true;
+
+  public static final String SERIALIZED_NAME_EXPRESSION_ERRORS = "expressionErrors";
+  @SerializedName(SERIALIZED_NAME_EXPRESSION_ERRORS)
+  @javax.annotation.Nullable
+  private AeExpressionErrorMode expressionErrors;
+
+  public static final String SERIALIZED_NAME_EXPRESSION_MAX_STEPS = "expressionMaxSteps";
+  @SerializedName(SERIALIZED_NAME_EXPRESSION_MAX_STEPS)
+  @javax.annotation.Nullable
+  private Integer expressionMaxSteps;
+
+  public static final String SERIALIZED_NAME_EXPRESSION_SAMPLE_STEP_MS = "expressionSampleStepMs";
+  @SerializedName(SERIALIZED_NAME_EXPRESSION_SAMPLE_STEP_MS)
+  @javax.annotation.Nullable
+  private Double expressionSampleStepMs;
 
   public static final String SERIALIZED_NAME_INCLUDE_INVISIBLE = "includeInvisible";
   @SerializedName(SERIALIZED_NAME_INCLUDE_INVISIBLE)
@@ -181,6 +202,83 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions expressionEnabled(@javax.annotation.Nullable Boolean expressionEnabled) {
+    this.expressionEnabled = expressionEnabled;
+    return this;
+  }
+
+  /**
+   * Evaluate enabled property expressions into sampled channels (default true).
+   * @return expressionEnabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getExpressionEnabled() {
+    return expressionEnabled;
+  }
+
+  public void setExpressionEnabled(@javax.annotation.Nullable Boolean expressionEnabled) {
+    this.expressionEnabled = expressionEnabled;
+  }
+
+
+  public AeStoryboardOptions expressionErrors(@javax.annotation.Nullable AeExpressionErrorMode expressionErrors) {
+    this.expressionErrors = expressionErrors;
+    return this;
+  }
+
+  /**
+   * Expression error policy (&#x60;fallback&#x60; by default).
+   * @return expressionErrors
+   */
+  @javax.annotation.Nullable
+  public AeExpressionErrorMode getExpressionErrors() {
+    return expressionErrors;
+  }
+
+  public void setExpressionErrors(@javax.annotation.Nullable AeExpressionErrorMode expressionErrors) {
+    this.expressionErrors = expressionErrors;
+  }
+
+
+  public AeStoryboardOptions expressionMaxSteps(@javax.annotation.Nullable Integer expressionMaxSteps) {
+    this.expressionMaxSteps = expressionMaxSteps;
+    return this;
+  }
+
+  /**
+   * Maximum expression samples per channel (default 10000).
+   * minimum: 0
+   * @return expressionMaxSteps
+   */
+  @javax.annotation.Nullable
+  public Integer getExpressionMaxSteps() {
+    return expressionMaxSteps;
+  }
+
+  public void setExpressionMaxSteps(@javax.annotation.Nullable Integer expressionMaxSteps) {
+    this.expressionMaxSteps = expressionMaxSteps;
+  }
+
+
+  public AeStoryboardOptions expressionSampleStepMs(@javax.annotation.Nullable Double expressionSampleStepMs) {
+    this.expressionSampleStepMs = expressionSampleStepMs;
+    return this;
+  }
+
+  /**
+   * Expression sampling step in milliseconds (default 1000 / 60).
+   * @return expressionSampleStepMs
+   */
+  @javax.annotation.Nullable
+  public Double getExpressionSampleStepMs() {
+    return expressionSampleStepMs;
+  }
+
+  public void setExpressionSampleStepMs(@javax.annotation.Nullable Double expressionSampleStepMs) {
+    this.expressionSampleStepMs = expressionSampleStepMs;
+  }
+
+
   public AeStoryboardOptions includeInvisible(@javax.annotation.Nullable Boolean includeInvisible) {
     this.includeInvisible = includeInvisible;
     return this;
@@ -215,6 +313,10 @@ public class AeStoryboardOptions {
         Objects.equals(this.clipToLayer, aeStoryboardOptions.clipToLayer) &&
         Objects.equals(this.composition, aeStoryboardOptions.composition) &&
         Objects.equals(this.defaultLayer, aeStoryboardOptions.defaultLayer) &&
+        Objects.equals(this.expressionEnabled, aeStoryboardOptions.expressionEnabled) &&
+        Objects.equals(this.expressionErrors, aeStoryboardOptions.expressionErrors) &&
+        Objects.equals(this.expressionMaxSteps, aeStoryboardOptions.expressionMaxSteps) &&
+        Objects.equals(this.expressionSampleStepMs, aeStoryboardOptions.expressionSampleStepMs) &&
         Objects.equals(this.includeInvisible, aeStoryboardOptions.includeInvisible);
   }
 
@@ -224,7 +326,7 @@ public class AeStoryboardOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(assetPrefix, assetStripPrefix, clipToLayer, composition, defaultLayer, includeInvisible);
+    return Objects.hash(assetPrefix, assetStripPrefix, clipToLayer, composition, defaultLayer, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, includeInvisible);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -243,6 +345,10 @@ public class AeStoryboardOptions {
     sb.append("    clipToLayer: ").append(toIndentedString(clipToLayer)).append("\n");
     sb.append("    composition: ").append(toIndentedString(composition)).append("\n");
     sb.append("    defaultLayer: ").append(toIndentedString(defaultLayer)).append("\n");
+    sb.append("    expressionEnabled: ").append(toIndentedString(expressionEnabled)).append("\n");
+    sb.append("    expressionErrors: ").append(toIndentedString(expressionErrors)).append("\n");
+    sb.append("    expressionMaxSteps: ").append(toIndentedString(expressionMaxSteps)).append("\n");
+    sb.append("    expressionSampleStepMs: ").append(toIndentedString(expressionSampleStepMs)).append("\n");
     sb.append("    includeInvisible: ").append(toIndentedString(includeInvisible)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -262,7 +368,7 @@ public class AeStoryboardOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("assetPrefix", "assetStripPrefix", "clipToLayer", "composition", "defaultLayer", "includeInvisible"));
+    openapiFields = new HashSet<String>(Arrays.asList("assetPrefix", "assetStripPrefix", "clipToLayer", "composition", "defaultLayer", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -301,6 +407,10 @@ public class AeStoryboardOptions {
       // validate the optional field `defaultLayer`
       if (jsonObj.get("defaultLayer") != null && !jsonObj.get("defaultLayer").isJsonNull()) {
         OsbLayer.validateJsonElement(jsonObj.get("defaultLayer"));
+      }
+      // validate the optional field `expressionErrors`
+      if (jsonObj.get("expressionErrors") != null && !jsonObj.get("expressionErrors").isJsonNull()) {
+        AeExpressionErrorMode.validateJsonElement(jsonObj.get("expressionErrors"));
       }
   }
 

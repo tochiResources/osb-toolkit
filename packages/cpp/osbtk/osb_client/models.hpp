@@ -1956,6 +1956,14 @@ struct AeStoryboardOptions {
     std::optional<std::string> composition;
     /// The osu! layer for layers without an assigned one (`Background`).
     std::optional<sdk::OsbLayer> default_layer;
+    /// Evaluate enabled property expressions into sampled channels (default true).
+    std::optional<bool> expression_enabled;
+    /// Expression error policy (`fallback` by default).
+    std::optional<std::string> expression_errors;
+    /// Maximum expression samples per channel (default 10000).
+    std::optional<int> expression_max_steps;
+    /// Expression sampling step in milliseconds (default 1000 / 60).
+    std::optional<double> expression_sample_step_ms;
     /// Include layers that are not visible.
     std::optional<bool> include_invisible;
 };

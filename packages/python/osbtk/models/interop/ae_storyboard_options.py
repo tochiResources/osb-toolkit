@@ -17,8 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
+from osbtk.models.interop.ae_expression_error_mode import AeExpressionErrorMode
 from osbtk.models.core.osb_layer import OsbLayer
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,8 +35,12 @@ class AeStoryboardOptions(BaseModel):
     clip_to_layer: Optional[StrictBool] = Field(default=False, description="Clip each sprite's commands to its layer's in/out points.", alias="clipToLayer")
     composition: Optional[StrictStr] = Field(default=None, description="Bake only the composition with this name (every composition when unset).")
     default_layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer for layers without an assigned one (`Background`).", alias="defaultLayer")
+    expression_enabled: Optional[StrictBool] = Field(default=True, description="Evaluate enabled property expressions into sampled channels (default true).", alias="expressionEnabled")
+    expression_errors: Optional[AeExpressionErrorMode] = Field(default=None, description="Expression error policy (`fallback` by default).", alias="expressionErrors")
+    expression_max_steps: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum expression samples per channel (default 10000).", alias="expressionMaxSteps")
+    expression_sample_step_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Expression sampling step in milliseconds (default 1000 / 60).", alias="expressionSampleStepMs")
     include_invisible: Optional[StrictBool] = Field(default=False, description="Include layers that are not visible.", alias="includeInvisible")
-    __properties: ClassVar[List[str]] = ["assetPrefix", "assetStripPrefix", "clipToLayer", "composition", "defaultLayer", "includeInvisible"]
+    __properties: ClassVar[List[str]] = ["assetPrefix", "assetStripPrefix", "clipToLayer", "composition", "defaultLayer", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +91,21 @@ class AeStoryboardOptions(BaseModel):
         if self.default_layer is None and "default_layer" in self.model_fields_set:
             _dict['defaultLayer'] = None
 
+        # set to None if expression_errors (nullable) is None
+        # and model_fields_set contains the field
+        if self.expression_errors is None and "expression_errors" in self.model_fields_set:
+            _dict['expressionErrors'] = None
+
+        # set to None if expression_max_steps (nullable) is None
+        # and model_fields_set contains the field
+        if self.expression_max_steps is None and "expression_max_steps" in self.model_fields_set:
+            _dict['expressionMaxSteps'] = None
+
+        # set to None if expression_sample_step_ms (nullable) is None
+        # and model_fields_set contains the field
+        if self.expression_sample_step_ms is None and "expression_sample_step_ms" in self.model_fields_set:
+            _dict['expressionSampleStepMs'] = None
+
         return _dict
 
     @classmethod
@@ -102,6 +123,10 @@ class AeStoryboardOptions(BaseModel):
             "clipToLayer": obj.get("clipToLayer") if obj.get("clipToLayer") is not None else False,
             "composition": obj.get("composition"),
             "defaultLayer": obj.get("defaultLayer"),
+            "expressionEnabled": obj.get("expressionEnabled") if obj.get("expressionEnabled") is not None else True,
+            "expressionErrors": obj.get("expressionErrors"),
+            "expressionMaxSteps": obj.get("expressionMaxSteps"),
+            "expressionSampleStepMs": obj.get("expressionSampleStepMs"),
             "includeInvisible": obj.get("includeInvisible") if obj.get("includeInvisible") is not None else False
         })
         return _obj

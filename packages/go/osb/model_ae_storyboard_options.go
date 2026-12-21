@@ -29,6 +29,14 @@ type AeStoryboardOptions struct {
 	Composition NullableString `json:"composition,omitempty"`
 	// The osu! layer for layers without an assigned one (`Background`).
 	DefaultLayer NullableOsbLayer `json:"defaultLayer,omitempty"`
+	// Evaluate enabled property expressions into sampled channels (default true).
+	ExpressionEnabled *bool `json:"expressionEnabled,omitempty"`
+	// Expression error policy (`fallback` by default).
+	ExpressionErrors NullableAeExpressionErrorMode `json:"expressionErrors,omitempty"`
+	// Maximum expression samples per channel (default 10000).
+	ExpressionMaxSteps NullableInt32 `json:"expressionMaxSteps,omitempty"`
+	// Expression sampling step in milliseconds (default 1000 / 60).
+	ExpressionSampleStepMs NullableFloat64 `json:"expressionSampleStepMs,omitempty"`
 	// Include layers that are not visible.
 	IncludeInvisible *bool `json:"includeInvisible,omitempty"`
 }
@@ -45,6 +53,8 @@ func NewAeStoryboardOptions() *AeStoryboardOptions {
 	this.AssetStripPrefix = &assetStripPrefix
 	var clipToLayer bool = false
 	this.ClipToLayer = &clipToLayer
+	var expressionEnabled bool = true
+	this.ExpressionEnabled = &expressionEnabled
 	var includeInvisible bool = false
 	this.IncludeInvisible = &includeInvisible
 	return &this
@@ -61,6 +71,8 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	this.AssetStripPrefix = &assetStripPrefix
 	var clipToLayer bool = false
 	this.ClipToLayer = &clipToLayer
+	var expressionEnabled bool = true
+	this.ExpressionEnabled = &expressionEnabled
 	var includeInvisible bool = false
 	this.IncludeInvisible = &includeInvisible
 	return &this
@@ -248,6 +260,167 @@ func (o *AeStoryboardOptions) UnsetDefaultLayer() {
 	o.DefaultLayer.Unset()
 }
 
+// GetExpressionEnabled returns the ExpressionEnabled field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetExpressionEnabled() bool {
+	if o == nil || IsNil(o.ExpressionEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.ExpressionEnabled
+}
+
+// GetExpressionEnabledOk returns a tuple with the ExpressionEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetExpressionEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.ExpressionEnabled) {
+		return nil, false
+	}
+	return o.ExpressionEnabled, true
+}
+
+// HasExpressionEnabled returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasExpressionEnabled() bool {
+	if o != nil && !IsNil(o.ExpressionEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetExpressionEnabled gets a reference to the given bool and assigns it to the ExpressionEnabled field.
+func (o *AeStoryboardOptions) SetExpressionEnabled(v bool) {
+	o.ExpressionEnabled = &v
+}
+
+// GetExpressionErrors returns the ExpressionErrors field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetExpressionErrors() AeExpressionErrorMode {
+	if o == nil || IsNil(o.ExpressionErrors.Get()) {
+		var ret AeExpressionErrorMode
+		return ret
+	}
+	return *o.ExpressionErrors.Get()
+}
+
+// GetExpressionErrorsOk returns a tuple with the ExpressionErrors field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetExpressionErrorsOk() (*AeExpressionErrorMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExpressionErrors.Get(), o.ExpressionErrors.IsSet()
+}
+
+// HasExpressionErrors returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasExpressionErrors() bool {
+	if o != nil && o.ExpressionErrors.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExpressionErrors gets a reference to the given NullableAeExpressionErrorMode and assigns it to the ExpressionErrors field.
+func (o *AeStoryboardOptions) SetExpressionErrors(v AeExpressionErrorMode) {
+	o.ExpressionErrors.Set(&v)
+}
+
+// SetExpressionErrorsNil sets the value for ExpressionErrors to be an explicit nil
+func (o *AeStoryboardOptions) SetExpressionErrorsNil() {
+	o.ExpressionErrors.Set(nil)
+}
+
+// UnsetExpressionErrors ensures that no value is present for ExpressionErrors, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetExpressionErrors() {
+	o.ExpressionErrors.Unset()
+}
+
+// GetExpressionMaxSteps returns the ExpressionMaxSteps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetExpressionMaxSteps() int32 {
+	if o == nil || IsNil(o.ExpressionMaxSteps.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.ExpressionMaxSteps.Get()
+}
+
+// GetExpressionMaxStepsOk returns a tuple with the ExpressionMaxSteps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetExpressionMaxStepsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExpressionMaxSteps.Get(), o.ExpressionMaxSteps.IsSet()
+}
+
+// HasExpressionMaxSteps returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasExpressionMaxSteps() bool {
+	if o != nil && o.ExpressionMaxSteps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExpressionMaxSteps gets a reference to the given NullableInt32 and assigns it to the ExpressionMaxSteps field.
+func (o *AeStoryboardOptions) SetExpressionMaxSteps(v int32) {
+	o.ExpressionMaxSteps.Set(&v)
+}
+
+// SetExpressionMaxStepsNil sets the value for ExpressionMaxSteps to be an explicit nil
+func (o *AeStoryboardOptions) SetExpressionMaxStepsNil() {
+	o.ExpressionMaxSteps.Set(nil)
+}
+
+// UnsetExpressionMaxSteps ensures that no value is present for ExpressionMaxSteps, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetExpressionMaxSteps() {
+	o.ExpressionMaxSteps.Unset()
+}
+
+// GetExpressionSampleStepMs returns the ExpressionSampleStepMs field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetExpressionSampleStepMs() float64 {
+	if o == nil || IsNil(o.ExpressionSampleStepMs.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.ExpressionSampleStepMs.Get()
+}
+
+// GetExpressionSampleStepMsOk returns a tuple with the ExpressionSampleStepMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetExpressionSampleStepMsOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExpressionSampleStepMs.Get(), o.ExpressionSampleStepMs.IsSet()
+}
+
+// HasExpressionSampleStepMs returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasExpressionSampleStepMs() bool {
+	if o != nil && o.ExpressionSampleStepMs.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExpressionSampleStepMs gets a reference to the given NullableFloat64 and assigns it to the ExpressionSampleStepMs field.
+func (o *AeStoryboardOptions) SetExpressionSampleStepMs(v float64) {
+	o.ExpressionSampleStepMs.Set(&v)
+}
+
+// SetExpressionSampleStepMsNil sets the value for ExpressionSampleStepMs to be an explicit nil
+func (o *AeStoryboardOptions) SetExpressionSampleStepMsNil() {
+	o.ExpressionSampleStepMs.Set(nil)
+}
+
+// UnsetExpressionSampleStepMs ensures that no value is present for ExpressionSampleStepMs, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetExpressionSampleStepMs() {
+	o.ExpressionSampleStepMs.Unset()
+}
+
 // GetIncludeInvisible returns the IncludeInvisible field value if set, zero value otherwise.
 func (o *AeStoryboardOptions) GetIncludeInvisible() bool {
 	if o == nil || IsNil(o.IncludeInvisible) {
@@ -304,6 +477,18 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.DefaultLayer.IsSet() {
 		toSerialize["defaultLayer"] = o.DefaultLayer.Get()
+	}
+	if !IsNil(o.ExpressionEnabled) {
+		toSerialize["expressionEnabled"] = o.ExpressionEnabled
+	}
+	if o.ExpressionErrors.IsSet() {
+		toSerialize["expressionErrors"] = o.ExpressionErrors.Get()
+	}
+	if o.ExpressionMaxSteps.IsSet() {
+		toSerialize["expressionMaxSteps"] = o.ExpressionMaxSteps.Get()
+	}
+	if o.ExpressionSampleStepMs.IsSet() {
+		toSerialize["expressionSampleStepMs"] = o.ExpressionSampleStepMs.Get()
 	}
 	if !IsNil(o.IncludeInvisible) {
 		toSerialize["includeInvisible"] = o.IncludeInvisible

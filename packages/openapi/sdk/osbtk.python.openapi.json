@@ -1158,6 +1158,14 @@
         },
         "type": "object"
       },
+      "AeExpressionErrorMode": {
+        "description": "How expression errors are handled when baking.",
+        "enum": [
+          "fallback",
+          "ignore"
+        ],
+        "type": "string"
+      },
       "AeExpressionRow": {
         "description": "An `expressions` row of a live After Effects extraction.",
         "properties": {
@@ -4427,6 +4435,43 @@
               }
             ],
             "description": "The osu! layer for layers without an assigned one (`Background`)."
+          },
+          "expressionEnabled": {
+            "default": true,
+            "description": "Evaluate enabled property expressions into sampled channels (default true).",
+            "type": "boolean"
+          },
+          "expressionErrors": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeExpressionErrorMode",
+                "description": "Expression error policy (`fallback` by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Expression error policy (`fallback` by default)."
+          },
+          "expressionMaxSteps": {
+            "default": null,
+            "description": "Maximum expression samples per channel (default 10000).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "expressionSampleStepMs": {
+            "default": null,
+            "description": "Expression sampling step in milliseconds (default 1000 / 60).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "includeInvisible": {
             "default": false,

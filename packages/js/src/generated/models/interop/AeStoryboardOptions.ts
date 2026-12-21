@@ -20,6 +20,13 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../core/OsbLayer';
+import type { AeExpressionErrorMode } from './AeExpressionErrorMode';
+import {
+    AeExpressionErrorModeFromJSON,
+    AeExpressionErrorModeFromJSONTyped,
+    AeExpressionErrorModeToJSON,
+    AeExpressionErrorModeToJSONTyped,
+} from './AeExpressionErrorMode';
 
 /**
  * Options for [`from_ae_project`].
@@ -47,6 +54,22 @@ export interface AeStoryboardOptions {
      * The osu! layer for layers without an assigned one (`Background`).
      */
     defaultLayer?: OsbLayer | null;
+    /**
+     * Evaluate enabled property expressions into sampled channels (default true).
+     */
+    expressionEnabled?: boolean;
+    /**
+     * Expression error policy (`fallback` by default).
+     */
+    expressionErrors?: AeExpressionErrorMode | null;
+    /**
+     * Maximum expression samples per channel (default 10000).
+     */
+    expressionMaxSteps?: number | null;
+    /**
+     * Expression sampling step in milliseconds (default 1000 / 60).
+     */
+    expressionSampleStepMs?: number | null;
     /**
      * Include layers that are not visible.
      */
@@ -83,6 +106,10 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
         'clipToLayer': json['clipToLayer'] == null ? undefined : json['clipToLayer'],
         'composition': json['composition'] === undefined ? undefined : json['composition'] === null ? null : json['composition'],
         'defaultLayer': json['defaultLayer'] === undefined ? undefined : json['defaultLayer'] === null ? null : OsbLayerFromJSON(json['defaultLayer']),
+        'expressionEnabled': json['expressionEnabled'] == null ? undefined : json['expressionEnabled'],
+        'expressionErrors': json['expressionErrors'] === undefined ? undefined : json['expressionErrors'] === null ? null : AeExpressionErrorModeFromJSON(json['expressionErrors']),
+        'expressionMaxSteps': json['expressionMaxSteps'] === undefined ? undefined : json['expressionMaxSteps'] === null ? null : json['expressionMaxSteps'],
+        'expressionSampleStepMs': json['expressionSampleStepMs'] === undefined ? undefined : json['expressionSampleStepMs'] === null ? null : json['expressionSampleStepMs'],
         'includeInvisible': json['includeInvisible'] == null ? undefined : json['includeInvisible'],
     };
 }
@@ -109,6 +136,10 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
         'clipToLayer': value['clipToLayer'],
         'composition': value['composition'],
         'defaultLayer': OsbLayerToJSON(value['defaultLayer']),
+        'expressionEnabled': value['expressionEnabled'],
+        'expressionErrors': AeExpressionErrorModeToJSON(value['expressionErrors']),
+        'expressionMaxSteps': value['expressionMaxSteps'],
+        'expressionSampleStepMs': value['expressionSampleStepMs'],
         'includeInvisible': value['includeInvisible'],
     };
 }

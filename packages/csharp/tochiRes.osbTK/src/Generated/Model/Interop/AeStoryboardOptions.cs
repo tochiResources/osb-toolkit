@@ -41,6 +41,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The osu! layer for layers without an assigned one (&#x60;Background&#x60;).</value>
         [DataMember(Name = "defaultLayer", EmitDefaultValue = true)]
         public OsbLayer? DefaultLayer { get; set; }
+
+        /// <summary>
+        /// Expression error policy (&#x60;fallback&#x60; by default).
+        /// </summary>
+        /// <value>Expression error policy (&#x60;fallback&#x60; by default).</value>
+        [DataMember(Name = "expressionErrors", EmitDefaultValue = true)]
+        public AeExpressionErrorMode? ExpressionErrors { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="AeStoryboardOptions" /> class.
         /// </summary>
@@ -49,8 +56,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="clipToLayer">Clip each sprite&#39;s commands to its layer&#39;s in/out points. (default to false).</param>
         /// <param name="composition">Bake only the composition with this name (every composition when unset)..</param>
         /// <param name="defaultLayer">The osu! layer for layers without an assigned one (&#x60;Background&#x60;)..</param>
+        /// <param name="expressionEnabled">Evaluate enabled property expressions into sampled channels (default true). (default to true).</param>
+        /// <param name="expressionErrors">Expression error policy (&#x60;fallback&#x60; by default)..</param>
+        /// <param name="expressionMaxSteps">Maximum expression samples per channel (default 10000)..</param>
+        /// <param name="expressionSampleStepMs">Expression sampling step in milliseconds (default 1000 / 60)..</param>
         /// <param name="includeInvisible">Include layers that are not visible. (default to false).</param>
-        public AeStoryboardOptions(string assetPrefix = @"", string assetStripPrefix = @"", bool clipToLayer = false, string composition = default, OsbLayer? defaultLayer = default, bool includeInvisible = false)
+        public AeStoryboardOptions(string assetPrefix = @"", string assetStripPrefix = @"", bool clipToLayer = false, string composition = default, OsbLayer? defaultLayer = default, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, bool includeInvisible = false)
         {
             // use default value if no "assetPrefix" provided
             this.AssetPrefix = assetPrefix ?? @"";
@@ -59,6 +70,10 @@ namespace tochiRes.osbTK.Model
             this.ClipToLayer = clipToLayer;
             this.Composition = composition;
             this.DefaultLayer = defaultLayer;
+            this.ExpressionEnabled = expressionEnabled;
+            this.ExpressionErrors = expressionErrors;
+            this.ExpressionMaxSteps = expressionMaxSteps;
+            this.ExpressionSampleStepMs = expressionSampleStepMs;
             this.IncludeInvisible = includeInvisible;
         }
 
@@ -91,6 +106,27 @@ namespace tochiRes.osbTK.Model
         public string Composition { get; set; }
 
         /// <summary>
+        /// Evaluate enabled property expressions into sampled channels (default true).
+        /// </summary>
+        /// <value>Evaluate enabled property expressions into sampled channels (default true).</value>
+        [DataMember(Name = "expressionEnabled", EmitDefaultValue = true)]
+        public bool ExpressionEnabled { get; set; }
+
+        /// <summary>
+        /// Maximum expression samples per channel (default 10000).
+        /// </summary>
+        /// <value>Maximum expression samples per channel (default 10000).</value>
+        [DataMember(Name = "expressionMaxSteps", EmitDefaultValue = true)]
+        public int? ExpressionMaxSteps { get; set; }
+
+        /// <summary>
+        /// Expression sampling step in milliseconds (default 1000 / 60).
+        /// </summary>
+        /// <value>Expression sampling step in milliseconds (default 1000 / 60).</value>
+        [DataMember(Name = "expressionSampleStepMs", EmitDefaultValue = true)]
+        public double? ExpressionSampleStepMs { get; set; }
+
+        /// <summary>
         /// Include layers that are not visible.
         /// </summary>
         /// <value>Include layers that are not visible.</value>
@@ -110,6 +146,10 @@ namespace tochiRes.osbTK.Model
             sb.Append("  ClipToLayer: ").Append(ClipToLayer).Append("\n");
             sb.Append("  Composition: ").Append(Composition).Append("\n");
             sb.Append("  DefaultLayer: ").Append(DefaultLayer).Append("\n");
+            sb.Append("  ExpressionEnabled: ").Append(ExpressionEnabled).Append("\n");
+            sb.Append("  ExpressionErrors: ").Append(ExpressionErrors).Append("\n");
+            sb.Append("  ExpressionMaxSteps: ").Append(ExpressionMaxSteps).Append("\n");
+            sb.Append("  ExpressionSampleStepMs: ").Append(ExpressionSampleStepMs).Append("\n");
             sb.Append("  IncludeInvisible: ").Append(IncludeInvisible).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -131,6 +171,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // ExpressionMaxSteps (int?) minimum
+            if (this.ExpressionMaxSteps < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for ExpressionMaxSteps, must be a value greater than or equal to 0.", new [] { "ExpressionMaxSteps" });
+            }
+
             yield break;
         }
     }

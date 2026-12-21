@@ -1296,6 +1296,14 @@
         },
         "type": "object"
       },
+      "AeExpressionErrorMode": {
+        "description": "How expression errors are handled when baking.",
+        "enum": [
+          "fallback",
+          "ignore"
+        ],
+        "type": "string"
+      },
       "AeExpressionRow": {
         "description": "An `expressions` row of a live After Effects extraction.",
         "properties": {
@@ -4969,6 +4977,47 @@
             ],
             "description": "The osu! layer for layers without an assigned one (`Background`).",
             "x-osbtk-sdk-name": "DefaultLayer"
+          },
+          "expressionEnabled": {
+            "default": true,
+            "description": "Evaluate enabled property expressions into sampled channels (default true).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "ExpressionEnabled"
+          },
+          "expressionErrors": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeExpressionErrorMode",
+                "description": "Expression error policy (`fallback` by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Expression error policy (`fallback` by default).",
+            "x-osbtk-sdk-name": "ExpressionErrors"
+          },
+          "expressionMaxSteps": {
+            "default": null,
+            "description": "Maximum expression samples per channel (default 10000).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ExpressionMaxSteps"
+          },
+          "expressionSampleStepMs": {
+            "default": null,
+            "description": "Expression sampling step in milliseconds (default 1000 / 60).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ExpressionSampleStepMs"
           },
           "includeInvisible": {
             "default": false,

@@ -22,6 +22,7 @@ export * from './api/interop/AeDocumentParseRequest';
 export * from './interop/AeEffect';
 export * from './interop/AeEffectRow';
 export * from './interop/AeExpression';
+export * from './interop/AeExpressionErrorMode';
 export * from './interop/AeExpressionRow';
 export * from './interop/AeHueSaturation';
 export * from './interop/AeHueSaturationRange';

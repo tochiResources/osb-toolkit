@@ -678,6 +678,10 @@ inline std::string json(const AeStoryboardOptions& value) {
     if (value.clip_to_layer) add("clipToLayer", (*value.clip_to_layer ? "true" : "false"));
     if (value.composition) add("composition", sdk::detail::quote(*value.composition));
     if (value.default_layer) add("defaultLayer", sdk::detail::quote(sdk::to_string(*value.default_layer)));
+    if (value.expression_enabled) add("expressionEnabled", (*value.expression_enabled ? "true" : "false"));
+    if (value.expression_errors) add("expressionErrors", sdk::detail::quote(*value.expression_errors));
+    if (value.expression_max_steps) add("expressionMaxSteps", std::to_string(*value.expression_max_steps));
+    if (value.expression_sample_step_ms) add("expressionSampleStepMs", sdk::detail::number(*value.expression_sample_step_ms));
     if (value.include_invisible) add("includeInvisible", (*value.include_invisible ? "true" : "false"));
     body += "}";
     return body;

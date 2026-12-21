@@ -23,6 +23,7 @@ _EXPORTS = {
     "AeEffect": "ae_effect",
     "AeEffectRow": "ae_effect_row",
     "AeExpression": "ae_expression",
+    "AeExpressionErrorMode": "ae_expression_error_mode",
     "AeExpressionRow": "ae_expression_row",
     "AeHueSaturation": "ae_hue_saturation",
     "AeHueSaturationRange": "ae_hue_saturation_range",

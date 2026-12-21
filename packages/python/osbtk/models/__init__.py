@@ -750,6 +750,7 @@ from osbtk.models.interop.ae_document_format import AeDocumentFormat
 from osbtk.models.interop.ae_effect import AeEffect
 from osbtk.models.interop.ae_effect_row import AeEffectRow
 from osbtk.models.interop.ae_expression import AeExpression
+from osbtk.models.interop.ae_expression_error_mode import AeExpressionErrorMode
 from osbtk.models.interop.ae_expression_row import AeExpressionRow
 from osbtk.models.interop.ae_hue_saturation import AeHueSaturation
 from osbtk.models.interop.ae_hue_saturation_range import AeHueSaturationRange

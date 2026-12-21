@@ -36,6 +36,8 @@ mod ae_effect_row;
 pub use self::ae_effect_row::AeEffectRow;
 mod ae_expression;
 pub use self::ae_expression::AeExpression;
+mod ae_expression_error_mode;
+pub use self::ae_expression_error_mode::AeExpressionErrorMode;
 mod ae_expression_row;
 pub use self::ae_expression_row::AeExpressionRow;
 mod ae_hue_saturation;
