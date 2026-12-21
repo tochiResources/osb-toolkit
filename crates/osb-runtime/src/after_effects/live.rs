@@ -304,6 +304,7 @@ impl AeProject {
     pub(super) fn with_options(mut self, options: &AeParseOptions) -> Self {
         let intensity = options.easing_intensity.unwrap_or(AE_EASING_INTENSITY);
         let custom = options.custom_easing.unwrap_or(true);
+        normalize_engine_extras(&mut self);
         for item in &mut self.items {
             for layer in &mut item.layers {
                 for channel in &mut layer.channels {
@@ -593,6 +594,8 @@ impl AeProject {
                     .get(&row.id)
                     .map(|light| map_light_row(light)),
                 layer_styles: Vec::new(),
+                primitive: None,
+                puppet: None,
             };
             let item = match items.iter().position(|item| item.id == row.comp_id) {
                 Some(index) => &mut items[index],

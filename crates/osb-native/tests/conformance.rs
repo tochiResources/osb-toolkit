@@ -497,3 +497,113 @@ fn lists_and_registers_adapters() {
     );
     assert!(call(json!({ "op": "Adapter.get", "id": "resolve-test" }))["error"].is_string());
 }
+
+#[test]
+fn generate_filters_select_after_effects_layers_by_name_and_osb_layer() {
+    let by_name = call(json!({
+        "op": "ImportPlan.fromAeProject",
+        "project": golden_project(),
+        "generate": { "include": { "names": ["bg"] } }
+    }));
+    let (sprites, samples) = summary(&by_name);
+    assert_eq!(sprites.len(), 1, "{by_name}");
+    assert!(sprites[0].1.ends_with("bg.png"), "{by_name}");
+    assert!(samples.is_empty(), "{by_name}");
+    let by_layer = call(json!({
+        "op": "ImportPlan.fromAeProject",
+        "project": golden_project(),
+        "generate": { "include": { "layers": ["Foreground"] } }
+    }));
+    let (sprites, samples) = summary(&by_layer);
+    assert_eq!(sprites.len(), 1, "{by_layer}");
+    assert!(sprites[0].1.ends_with("seq_.png"), "{by_layer}");
+    assert!(samples.is_empty(), "{by_layer}");
+}
+
+#[test]
+fn auto_bakes_animated_effects_to_numbered_cpu_frames() {
+    let directory =
+        std::env::temp_dir().join(format!("osbtk-ae-native-frames-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&directory);
+    std::fs::create_dir_all(&directory).unwrap();
+    let project = json!({
+        "items": [{
+            "id": 1,
+            "name": "Main",
+            "kind": "composition",
+            "width": 640,
+            "height": 480,
+            "frameRate": 10,
+            "duration": 400,
+            "layers": [{
+                "id": 10,
+                "index": 1,
+                "name": "blur",
+                "layerType": "Shape",
+                "visible": true,
+                "osbLayer": "Foreground",
+                "startTime": 0,
+                "endTime": 400,
+                "effectsEnabled": true,
+                "shapes": [{
+                    "shapeType": "rect",
+                    "shapeSizeX": 40,
+                    "shapeSizeY": 40,
+                    "hasFill": true,
+                    "fillColor": "#ff0000",
+                    "fillOpacity": 100
+                }],
+                "effects": [{
+                    "effectIndex": 1,
+                    "matchName": "ADBE Invert",
+                    "effectType": "invert",
+                    "enabled": true,
+                    "params": { "blend": [
+                        { "time": 0, "value": 0 },
+                        { "time": 400, "value": 100 }
+                    ] }
+                }]
+            }]
+        }]
+    });
+    let result = call(json!({
+        "op": "ImportPlan.bakeAeProject",
+        "project": project,
+        "options": {
+            "textureDirectory": directory.to_string_lossy(),
+            "animationFrameRate": 10
+        }
+    }));
+    assert!(result["error"].is_null(), "{result}");
+    let report = &result["report"];
+    assert_eq!(report["bakedFrames"], 4, "{report}");
+    assert_eq!(
+        report["animations"].as_array().unwrap().len(),
+        1,
+        "{report}"
+    );
+    let base = report["animations"][0].as_str().unwrap();
+    let stem = base.trim_end_matches(".png").rsplit('/').next().unwrap();
+    for frame in 0..4 {
+        let frame_path = directory.join(format!("{stem}{frame}.png"));
+        assert!(frame_path.exists(), "missing {}", frame_path.display());
+    }
+    let sprites = result["storyboard"]["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|layer| layer["sprites"].as_array().unwrap())
+        .collect::<Vec<_>>();
+    assert_eq!(sprites.len(), 1, "{result}");
+    assert_eq!(sprites[0]["animation"]["frames"], 4, "{result}");
+    assert_eq!(sprites[0]["animation"]["frameDelay"], 100.0, "{result}");
+    assert!(
+        !report["unsupported"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|entry| { entry.as_str().is_some_and(|text| text.contains("effect")) }),
+        "{report}"
+    );
+    let _ = std::fs::remove_dir_all(&directory);
+}

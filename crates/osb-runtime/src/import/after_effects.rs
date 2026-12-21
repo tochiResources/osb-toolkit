@@ -17,6 +17,48 @@ pub enum AeExpressionErrorMode {
     Ignore,
 }
 
+/// Fine-grained import/export selection for After Effects baking.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeBakeFilter {
+    /// Composition names/patterns to include (empty includes all).
+    #[serde(default)]
+    pub compositions: Vec<String>,
+    /// Layer names/patterns (`*`/`?` wildcards; `id:<n>` / `ae:<n>` ids).
+    #[serde(default)]
+    pub include_layers: Vec<String>,
+    /// Layer names/patterns to exclude.
+    #[serde(default)]
+    pub exclude_layers: Vec<String>,
+    /// Layer types to include (`shape`, `text`, `image`, `solid`, `composition`, ...).
+    #[serde(default)]
+    pub include_layer_types: Vec<String>,
+    /// Layer types to exclude.
+    #[serde(default)]
+    pub exclude_layer_types: Vec<String>,
+    /// Storyboard layer identifiers (`Background`, `Foreground`, ...) to include.
+    #[serde(default)]
+    pub include_osb_layers: Vec<String>,
+    /// Storyboard layer identifiers to exclude.
+    #[serde(default)]
+    pub exclude_osb_layers: Vec<String>,
+    /// Effect match/display names or effect types to include (empty includes all).
+    #[serde(default)]
+    pub include_effects: Vec<String>,
+    /// Effect match/display names or effect types to exclude.
+    #[serde(default)]
+    pub exclude_effects: Vec<String>,
+    /// Channel/property names to include (e.g. `position`, `opacity`).
+    #[serde(default)]
+    pub include_channels: Vec<String>,
+    /// Channel/property names to exclude.
+    #[serde(default)]
+    pub exclude_channels: Vec<String>,
+    /// Vector axes/dimensions to include (`x`, `y`, `z`; empty includes all).
+    #[serde(default)]
+    pub dimensions: Vec<String>,
+}
+
 /// Options for [`from_ae_project`].
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]
@@ -62,6 +104,20 @@ pub struct AeStoryboardOptions {
     pub texture_supersample: u32,
     /// Expand precomposition layers into their child layers (default true).
     pub expand_precompositions: bool,
+    /// Fine-grained composition/layer/type/effect/channel/dimension selection.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bake_filter: Option<AeBakeFilter>,
+    /// Rasterize per-frame texture animations (CPU, no aerender) for layers
+    /// whose effects or animated content cannot be represented by commands
+    /// (default true when a rasterizer is supplied).
+    pub auto_bake_frames: bool,
+    /// Frame rate for automatically baked texture animations (default: the
+    /// composition frame rate, then 30 fps).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub animation_frame_rate: Option<f64>,
+    /// Maximum number of frames generated for one layer (default 600).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_baked_frames: Option<u32>,
 }
 
 impl Default for AeStoryboardOptions {
@@ -83,6 +139,10 @@ impl Default for AeStoryboardOptions {
             per_glyph_text: false,
             texture_supersample: 1,
             expand_precompositions: true,
+            bake_filter: None,
+            auto_bake_frames: true,
+            animation_frame_rate: None,
+            max_baked_frames: None,
         }
     }
 }
@@ -434,6 +494,20 @@ pub(super) fn prepared_project<'a>(
     let mut prepared = project.clone();
     crate::after_effects::bake_ae_expressions(&mut prepared, &expression_options);
     std::borrow::Cow::Owned(prepared)
+}
+
+/// Apply the fine-grained composition/layer/type/osb-layer/effect/channel/
+/// dimension selection to a project clone.
+pub(super) fn filtered_project<'a>(
+    project: &'a AeProject,
+    options: &AeStoryboardOptions,
+) -> std::borrow::Cow<'a, AeProject> {
+    let Some(filter) = options.bake_filter.as_ref() else {
+        return prepared_project(project, options);
+    };
+    let mut filtered = prepared_project(project, options).into_owned();
+    super::ae_filter::apply(&mut filtered, filter);
+    std::borrow::Cow::Owned(filtered)
 }
 
 pub fn bake_ae_layers(project: &AeProject, options: &AeStoryboardOptions) -> Vec<BakedLayer> {

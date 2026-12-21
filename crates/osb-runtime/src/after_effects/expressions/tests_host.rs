@@ -364,3 +364,84 @@ fn storyboard_options_control_expression_baking_and_wire_defaults() {
     );
     assert_ne!(enabled, disabled);
 }
+
+#[test]
+fn bakes_effect_parameter_and_path_expressions() {
+    use crate::after_effects::{AeEffect, AeMask};
+    let mut effect_layer = layer(1, "Effect");
+    effect_layer.effects_enabled = true;
+    effect_layer.effects.push(AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Exposure2".to_string(),
+        effect_type: "exposure".to_string(),
+        params: Some(serde_json::json!({
+            "ADBE Exposure2-0001": [
+                { "time": 0.0, "value": 0.0 },
+                { "time": 1000.0, "value": 2.0 }
+            ]
+        })),
+        enabled: true,
+        ..Default::default()
+    });
+    effect_layer.expressions.push(AeExpression {
+        property: "ADBE Exposure2-0001".to_string(),
+        match_name: Some("ADBE Exposure2-0001".to_string()),
+        effect_index: Some(1),
+        source: "value + 1".to_string(),
+        enabled: true,
+        ..Default::default()
+    });
+
+    let mut path_layer = layer(2, "Path");
+    path_layer.masks.push(AeMask {
+        name: Some("Mask 1".to_string()),
+        ..Default::default()
+    });
+    path_layer.expressions.push(AeExpression {
+        property: "ADBE Mask Shape".to_string(),
+        match_name: Some("ADBE Mask Shape".to_string()),
+        source: "createPath([[0,0],[time * 10,0],[0,10]], [], [], true)".to_string(),
+        enabled: true,
+        ..Default::default()
+    });
+
+    let mut project = AeProject {
+        items: vec![AeItem {
+            id: 1,
+            name: "Main".to_string(),
+            kind: AeItemKind::Composition,
+            width: 640,
+            height: 480,
+            frame_rate: 30.0,
+            duration: 2000.0,
+            layers: vec![effect_layer, path_layer],
+            ..AeItem::default()
+        }],
+        ..AeProject::default()
+    };
+    let options = ExpressionOptions {
+        sample_step_ms: 500.0,
+        max_steps: 100,
+        ..ExpressionOptions::default()
+    };
+    let diagnostics = bake_ae_expressions(&mut project, &options);
+    assert!(diagnostics.is_empty(), "{diagnostics:?}");
+    let sampled = project.items[0].layers[0].effects[0]
+        .params
+        .as_ref()
+        .unwrap()["ADBE Exposure2-0001"]
+        .as_array()
+        .unwrap();
+    let values: Vec<f64> = sampled
+        .iter()
+        .map(|key| key["value"].as_f64().unwrap())
+        .collect();
+    assert_eq!(values, vec![1.0, 2.0, 3.0, 3.0, 3.0]);
+    assert!(!project.items[0].layers[0].expressions[0].enabled);
+    let mask = &project.items[0].layers[1].masks[0];
+    assert_eq!(mask.path_keys.len(), 5);
+    let second = mask.path_keys[1].value.as_ref().unwrap();
+    assert_eq!(second["closed"], true);
+    assert_eq!(second["vertices"][1]["position"][0], 5.0);
+    assert!(!project.items[0].layers[1].expressions[0].enabled);
+}

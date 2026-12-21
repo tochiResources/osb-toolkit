@@ -1,8 +1,10 @@
 //! After Effects layer rasterization: shapes, text, solids, masks and
 //! layer-style approximations rendered into centered RGBA textures.
 
+pub mod effects;
 pub mod extras;
 pub mod masks;
+pub mod primitives;
 pub mod shapes;
 pub mod text;
 
@@ -35,11 +37,16 @@ pub struct AeGlyphImage {
 pub struct AeLayerImage {
     pub image: RgbaImage,
     pub glyphs: Vec<AeGlyphImage>,
+    /// Non-fatal warnings from effects or adjustments that were not rendered.
+    pub warnings: Vec<String>,
 }
 
 /// Rendering settings supplied by the runtime orchestration layer.
 #[derive(Debug, Clone, Default)]
 pub struct AeRenderSettings<'a> {
+    /// Composition time in milliseconds (animated masks, effects, operators
+    /// and text animators are sampled at this time).
+    pub time_ms: f64,
     pub per_glyph_text: bool,
     pub supersample: u32,
     /// Per-animator expression-selector weights (empty when not an expression
@@ -72,50 +79,101 @@ fn solid_image(layer: &AeLayer, scale: f64) -> Result<AeLayerImage, String> {
         b: 255,
         a: 255,
     });
-    let mut image = RgbaImage::from_pixel(
+    let image = RgbaImage::from_pixel(
         side.min(4096),
         side.min(4096),
         image::Rgba([color.r, color.g, color.b, color.a]),
     );
-    masks::apply_masks(&mut image, layer, scale)?;
-    extras::apply_layer_styles(&mut image, layer, scale);
     Ok(AeLayerImage {
         image,
         glyphs: Vec::new(),
+        warnings: Vec::new(),
     })
 }
 
-/// Render one layer's vector content into a centered texture. Returns the
-/// rendered image and, for per-glyph text baking, the glyph sprites.
+/// Render one layer's content into a centered texture. Returns the rendered
+/// image and, for per-glyph text baking, the glyph sprites.
 pub fn render_layer(
     layer: &AeLayer,
     comp: &AeItem,
     settings: &AeRenderSettings<'_>,
 ) -> Result<AeLayerImage, String> {
     let scale = field_scale(comp);
-    match layer.layer_type {
-        AeLayerType::Text => {
-            if layer.text.is_some() {
-                return text::render_text_layer(layer, scale, settings);
-            }
-            solid_image(layer, scale)
+    let mut rendered = if let Some(primitive) = &layer.primitive {
+        AeLayerImage {
+            image: primitives::render_primitive(primitive, scale)?,
+            glyphs: Vec::new(),
+            warnings: Vec::new(),
         }
-        AeLayerType::Shape | AeLayerType::Vector => {
-            if !layer.shapes.is_empty() {
-                return render_shape_layer(layer, scale, settings);
+    } else {
+        match layer.layer_type {
+            AeLayerType::Text => {
+                if layer.text.is_some() {
+                    text::render_text_layer(layer, scale, settings)?
+                } else {
+                    solid_image(layer, scale)?
+                }
             }
-            solid_image(layer, scale)
-        }
-        AeLayerType::Solid => solid_image(layer, scale),
-        _ => {
-            if layer.text.is_some() {
-                text::render_text_layer(layer, scale, settings)
-            } else if !layer.shapes.is_empty() {
-                render_shape_layer(layer, scale, settings)
-            } else {
-                solid_image(layer, scale)
+            AeLayerType::Shape | AeLayerType::Vector => {
+                if !layer.shapes.is_empty() {
+                    render_shape_layer(layer, scale, settings)?
+                } else {
+                    solid_image(layer, scale)?
+                }
+            }
+            AeLayerType::Solid => solid_image(layer, scale)?,
+            _ => {
+                if layer.text.is_some() {
+                    text::render_text_layer(layer, scale, settings)?
+                } else if !layer.shapes.is_empty() {
+                    render_shape_layer(layer, scale, settings)?
+                } else if let Some(image) = load_layer_image(layer, scale)? {
+                    AeLayerImage {
+                        image,
+                        glyphs: Vec::new(),
+                        warnings: Vec::new(),
+                    }
+                } else {
+                    solid_image(layer, scale)?
+                }
             }
         }
+    };
+    if settings.per_glyph_text && !rendered.glyphs.is_empty() {
+        return Ok(rendered);
+    }
+    masks::apply_masks_at(&mut rendered.image, layer, scale, settings.time_ms)?;
+    extras::apply_layer_styles(&mut rendered.image, layer, scale);
+    effects::apply_adjustments_and_effects(
+        &mut rendered.image,
+        layer,
+        comp,
+        settings.time_ms,
+        scale,
+        &mut rendered.warnings,
+    );
+    Ok(rendered)
+}
+
+fn load_layer_image(layer: &AeLayer, scale: f64) -> Result<Option<RgbaImage>, String> {
+    let Some(path) = layer.path.as_deref().filter(|path| !path.is_empty()) else {
+        return Ok(None);
+    };
+    let bytes = osb_core::io::read(path)
+        .map_err(|error| format!("cannot read layer image `{path}`: {error}"))?;
+    let decoded = image::load_from_memory(&bytes).map_err(|error| error.to_string())?;
+    let rendered = decoded.to_rgba8();
+    let width = (rendered.width() as f64 * scale).round().max(1.0) as u32;
+    let height = (rendered.height() as f64 * scale).round().max(1.0) as u32;
+    if (width, height) == rendered.dimensions() {
+        Ok(Some(rendered))
+    } else {
+        Ok(Some(image::imageops::resize(
+            &rendered,
+            width,
+            height,
+            image::imageops::FilterType::Lanczos3,
+        )))
     }
 }
 
@@ -124,7 +182,7 @@ fn render_shape_layer(
     scale: f64,
     settings: &AeRenderSettings<'_>,
 ) -> Result<AeLayerImage, String> {
-    let local = shapes::shape_wires(layer, scale)?;
+    let local = shapes::shape_wires_at(layer, scale, settings.time_ms)?;
     let mut extent: f64 = 8.0 * scale.max(1.0);
     for shape in &local {
         if let Some(points) = &shape.points {
@@ -144,6 +202,7 @@ fn render_shape_layer(
         return Ok(AeLayerImage {
             image: RgbaImage::from_pixel(1, 1, image::Rgba([0, 0, 0, 0])),
             glyphs: Vec::new(),
+            warnings: Vec::new(),
         });
     }
     if let Some(mask_extent) = masks::mask_extent(layer, scale) {
@@ -187,11 +246,10 @@ fn render_shape_layer(
         output: String::new(),
         supersample: Some(settings.supersample.clamp(1, 4)),
     };
-    let mut rendered = crate::render_image(&request)?;
-    masks::apply_masks(&mut rendered, layer, scale)?;
-    extras::apply_layer_styles(&mut rendered, layer, scale);
+    let rendered = crate::render_image(&request)?;
     Ok(AeLayerImage {
         image: rendered,
         glyphs: Vec::new(),
+        warnings: Vec::new(),
     })
 }

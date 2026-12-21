@@ -176,6 +176,7 @@ pub use plan::*;
 mod estimate;
 pub use estimate::*;
 mod ae_bake;
+mod ae_bake_frames;
 mod ae_bake_support;
 #[cfg(test)]
 mod ae_bake_tests;
@@ -183,5 +184,7 @@ mod ae_bake_transform;
 pub use ae_bake::*;
 mod ae_raster;
 pub use ae_raster::*;
+mod ae_filter;
+mod ae_frames;
 mod after_effects;
 pub use after_effects::*;

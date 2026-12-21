@@ -319,6 +319,105 @@ pub struct AeTextAnimator {
     pub selectors: Vec<AeTextSelector>,
 }
 
+/// A native parametric 3D primitive layer rendered with a 2D CPU projection.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AePrimitive3d {
+    /// `cube`, `sphere`, `plane`, `torus`, `cone` or `cylinder`.
+    pub kind: String,
+    /// Width in composition pixels.
+    pub size_x: f64,
+    /// Height in composition pixels.
+    pub size_y: f64,
+    /// Depth in composition pixels.
+    pub size_z: f64,
+    /// Longitude/radial segments.
+    pub segments: u32,
+    /// Latitude/ring segments.
+    pub rings: u32,
+    /// Base color (`#rrggbb`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<String>,
+    /// X rotation in degrees.
+    pub rotation_x: f64,
+    /// Y rotation in degrees.
+    pub rotation_y: f64,
+    /// Z rotation in degrees.
+    pub rotation_z: f64,
+    /// Draw face outlines instead of filled faces.
+    pub wireframe: bool,
+}
+
+impl Default for AePrimitive3d {
+    fn default() -> Self {
+        AePrimitive3d {
+            kind: "cube".to_string(),
+            size_x: 100.0,
+            size_y: 100.0,
+            size_z: 100.0,
+            segments: 24,
+            rings: 12,
+            color: Some("#cccccc".to_string()),
+            rotation_x: 25.0,
+            rotation_y: 35.0,
+            rotation_z: 0.0,
+            wireframe: false,
+        }
+    }
+}
+
+/// One Puppet pin with position, starch, bend and advanced/overlap data.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AePuppetPin {
+    /// Pin name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// Current pin position `[x, y]` (normalized `0..1` or pixels when > 2).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub position: Vec<f64>,
+    /// Rest position `[x, y]` at binding time.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rest_position: Option<Vec<f64>>,
+    /// Starch amount in percent.
+    pub starch: f64,
+    /// Bend amount in percent/degrees.
+    pub bend: f64,
+    /// Advanced puppet options as JSON.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
+    pub advanced: Option<serde_json::Value>,
+    /// Overlap/overlay options as JSON.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
+    pub overlap: Option<serde_json::Value>,
+}
+
+/// Puppet pin data on a layer.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AePuppet {
+    /// Whether the puppet effect is enabled.
+    pub enabled: bool,
+    /// The pins.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub pins: Vec<AePuppetPin>,
+    /// Raw mesh/advanced data as JSON.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
+    pub mesh: Option<serde_json::Value>,
+}
+
+impl Default for AePuppet {
+    fn default() -> Self {
+        AePuppet {
+            enabled: true,
+            pins: Vec::new(),
+            mesh: None,
+        }
+    }
+}
+
 /// A text layer's document details.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]

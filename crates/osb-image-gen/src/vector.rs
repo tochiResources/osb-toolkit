@@ -198,6 +198,122 @@ impl BezierPath {
         )
     }
 
+    /// Pucker & Bloat: move flattened points toward/away from the centroid.
+    pub fn pucker_bloat(&self, amount_percent: f64) -> Self {
+        let points = self.flatten(24);
+        if points.len() < 2 || amount_percent.abs() < 1e-9 {
+            return self.clone();
+        }
+        let (cx, cy) = centroid(&points);
+        let factor = 1.0 + amount_percent / 100.0 * 0.25;
+        BezierPath::polygon(
+            points
+                .into_iter()
+                .map(|point| Vector2 {
+                    x: cx + (point.x - cx) * factor,
+                    y: cy + (point.y - cy) * factor,
+                })
+                .collect(),
+            self.closed,
+        )
+    }
+
+    /// Twist: rotate flattened points progressively around the centroid.
+    pub fn twist(&self, angle_degrees: f64) -> Self {
+        let points = self.flatten(24);
+        if points.len() < 2 || angle_degrees.abs() < 1e-9 {
+            return self.clone();
+        }
+        let (cx, cy) = centroid(&points);
+        let max_distance = points
+            .iter()
+            .map(|point| ((point.x - cx).powi(2) + (point.y - cy).powi(2)).sqrt())
+            .fold(0.0, f64::max)
+            .max(1e-9);
+        let angle = angle_degrees.to_radians();
+        BezierPath::polygon(
+            points
+                .into_iter()
+                .map(|point| {
+                    let factor =
+                        ((point.x - cx).powi(2) + (point.y - cy).powi(2)).sqrt() / max_distance;
+                    let theta = angle * factor;
+                    let (sin, cos) = theta.sin_cos();
+                    Vector2 {
+                        x: cx + (point.x - cx) * cos - (point.y - cy) * sin,
+                        y: cy + (point.x - cx) * sin + (point.y - cy) * cos,
+                    }
+                })
+                .collect(),
+            self.closed,
+        )
+    }
+
+    /// Zig Zag: subdivide edges and displace alternate points along normals.
+    pub fn zigzag(&self, size: f64, ridges: usize) -> Self {
+        let points = self.flatten(24);
+        if points.len() < 2 || size.abs() < 1e-9 {
+            return self.clone();
+        }
+        let ridges = ridges.clamp(1, 64);
+        let count = points.len();
+        let segments = if self.closed { count } else { count - 1 };
+        let mut out = Vec::new();
+        for segment in 0..segments {
+            let a = points[segment];
+            let b = points[(segment + 1) % count];
+            let dx = b.x - a.x;
+            let dy = b.y - a.y;
+            let length = (dx * dx + dy * dy).sqrt().max(1e-12);
+            let normal = Vector2 {
+                x: -dy / length,
+                y: dx / length,
+            };
+            let steps = ridges * 2 + 1;
+            for step in 0..steps {
+                let t = step as f64 / steps as f64;
+                let sign = if step % 2 == 1 { 1.0 } else { 0.0 };
+                let jitter = size * 0.25 * sign;
+                out.push(Vector2 {
+                    x: a.x + dx * t + normal.x * jitter,
+                    y: a.y + dy * t + normal.y * jitter,
+                });
+            }
+        }
+        if !self.closed {
+            out.push(points[count - 1]);
+        }
+        BezierPath::polygon(out, self.closed)
+    }
+
+    /// Wiggle Paths: deterministic normal displacement along the path.
+    pub fn wiggle(&self, amount: f64, frequency: f64, seed: u64) -> Self {
+        let points = self.flatten(24);
+        if points.len() < 2 || amount.abs() < 1e-9 {
+            return self.clone();
+        }
+        let phase = (seed % 997) as f64 * 0.137;
+        let frequency = frequency.max(0.01);
+        let mut out = Vec::with_capacity(points.len());
+        for (index, point) in points.iter().enumerate() {
+            let previous = points[(index + points.len() - 1) % points.len()];
+            let next = points[(index + 1) % points.len()];
+            let dx = next.x - previous.x;
+            let dy = next.y - previous.y;
+            let length = (dx * dx + dy * dy).sqrt().max(1e-12);
+            let t = index as f64 / points.len() as f64;
+            let offset = amount
+                * 0.5
+                * ((t * frequency * 12.0 + phase).sin()
+                    + 0.5 * (t * frequency * 22.0 + phase * 0.7).sin());
+            out.push(Vector2 {
+                x: point.x - dy / length * offset,
+                y: point.y + dx / length * offset,
+            });
+        }
+        BezierPath::polygon(out, self.closed)
+    }
+
     /// Repeat this path `copies` times, each transformed by an incremental
     /// translation, rotation and scale around `anchor`.
     pub fn repeat(
@@ -392,6 +508,13 @@ impl Transform2d {
             ty: next.m10 * self.tx + next.m11 * self.ty + next.ty,
         }
     }
+}
+
+fn centroid(points: &[Vector2]) -> (f64, f64) {
+    let count = points.len().max(1) as f64;
+    let x = points.iter().map(|point| point.x).sum::<f64>() / count;
+    let y = points.iter().map(|point| point.y).sum::<f64>() / count;
+    (x, y)
 }
 
 fn cubic(a: Vector2, b: Vector2, c: Vector2, d: Vector2, t: f64) -> Vector2 {

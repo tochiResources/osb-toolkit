@@ -12,6 +12,7 @@ impl AeRasterizer for ImageGenRaster {
         request: &AeLayerRenderRequest<'_>,
     ) -> Result<AeLayerTexture, String> {
         let settings = osb_image_gen::ae::AeRenderSettings {
+            time_ms: request.time_ms,
             per_glyph_text: request.per_glyph_text,
             supersample: request.supersample,
             animator_expression_weights: &request.animator_expression_weights,
@@ -19,6 +20,7 @@ impl AeRasterizer for ImageGenRaster {
         let rendered = osb_image_gen::ae::render_layer(request.layer, request.comp, &settings)?;
         Ok(AeLayerTexture {
             image: rendered.image,
+            warnings: rendered.warnings,
             glyphs: rendered
                 .glyphs
                 .into_iter()

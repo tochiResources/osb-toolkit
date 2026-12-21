@@ -51,6 +51,8 @@ pub enum AeLayerType {
     Camera,
     /// A light.
     Light,
+    /// A 3D environment layer (scene lighting/reflection context).
+    Environment,
     /// A solid.
     Solid,
     /// A missing-footage placeholder.
@@ -92,6 +94,7 @@ impl AeLayerType {
             self,
             Self::Adjustment
                 | Self::Light
+                | Self::Environment
                 | Self::Placeholder
                 | Self::Video
                 | Self::Camera
@@ -295,6 +298,12 @@ pub struct AeLayer {
     /// Layer styles (drop shadow, stroke, glows, bevel, overlays).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub layer_styles: Vec<AeLayerStyle>,
+    /// A parametric 3D primitive rendered with 2D CPU projection.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub primitive: Option<AePrimitive3d>,
+    /// Puppet pin deformation data.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub puppet: Option<AePuppet>,
 }
 
 fn default_true() -> bool {
@@ -458,11 +467,13 @@ pub use live_rows_extra::*;
 mod live_models;
 pub use live_models::*;
 mod channels;
+mod engine_extras;
 mod live_enrich;
 mod live_enrich_layer;
 mod live_enrich_map;
 mod live_enrich_merge;
 use channels::*;
+use engine_extras::normalize_engine_extras;
 pub mod expressions;
 pub use expressions::{
     bake_ae_expressions, parse_program, sample_channel_keyframes, AeHost, ExprContext, ExprError,

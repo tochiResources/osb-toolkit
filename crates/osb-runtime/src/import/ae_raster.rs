@@ -10,6 +10,9 @@ use crate::math::Vec2;
 pub struct AeLayerRenderRequest<'a> {
     pub layer: &'a AeLayer,
     pub comp: &'a AeItem,
+    /// Composition time in milliseconds for animated masks, effects, shape
+    /// operators and text animators.
+    pub time_ms: f64,
     pub per_glyph_text: bool,
     pub supersample: u32,
     /// Per-animator expression-selector weights (one vector per animator; an
@@ -38,6 +41,8 @@ pub struct AeGlyphTexture {
 pub struct AeLayerTexture {
     pub image: RgbaImage,
     pub glyphs: Vec<AeGlyphTexture>,
+    /// Non-fatal raster warnings (e.g. effects that could not be rendered).
+    pub warnings: Vec<String>,
 }
 
 /// Host renderer used when baking shape, text and solid layers.

@@ -236,34 +236,177 @@ fn geometry_paths(shape: &AeShape) -> Vec<(BezierPath, bool)> {
     }
 }
 
-fn apply_operators(shape: &AeShape, mut path: BezierPath) -> Vec<BezierPath> {
-    if let (Some(start), Some(end)) = (shape.trim_start, shape.trim_end) {
-        path = path.trim(start, end, shape.trim_offset.unwrap_or(0.0));
+fn find_operator_value(value: &serde_json::Value, hints: &[&str], time_ms: f64) -> Option<f64> {
+    match value {
+        serde_json::Value::Object(map) => {
+            for (key, raw) in map {
+                let lower = key.to_ascii_lowercase();
+                if hints.iter().any(|hint| lower.contains(hint)) {
+                    let sampled = super::effects::sample_param(raw, time_ms);
+                    if let Some(number) = super::effects::number_of(&sampled) {
+                        return Some(number);
+                    }
+                }
+            }
+            map.values()
+                .find_map(|child| find_operator_value(child, hints, time_ms))
+        }
+        serde_json::Value::Array(items)
+            if !items.is_empty()
+                && items.iter().all(|item| {
+                    item.as_object()
+                        .is_some_and(|map| map.contains_key("time") && map.contains_key("value"))
+                }) =>
+        {
+            let sampled = super::effects::sample_param(value, time_ms);
+            super::effects::number_of(&sampled)
+        }
+        serde_json::Value::Array(items) => items
+            .iter()
+            .find_map(|child| find_operator_value(child, hints, time_ms)),
+        _ => None,
     }
-    if let Some(radius) = shape.round_radius.filter(|radius| *radius > 0.0) {
+}
+
+fn operator_number(
+    shape: &AeShape,
+    field: Option<f64>,
+    hints: &[&str],
+    time_ms: f64,
+) -> Option<f64> {
+    let animated = shape
+        .operators
+        .as_ref()
+        .and_then(|operators| find_operator_value(operators, hints, time_ms));
+    animated.or(field)
+}
+
+fn apply_operators(shape: &AeShape, mut path: BezierPath, time_ms: f64) -> Vec<BezierPath> {
+    let trim_start = operator_number(
+        shape,
+        shape.trim_start,
+        &["trim start", "trimstart"],
+        time_ms,
+    );
+    let trim_end = operator_number(shape, shape.trim_end, &["trim end", "trimend"], time_ms);
+    if let (Some(start), Some(end)) = (trim_start, trim_end) {
+        let offset = operator_number(
+            shape,
+            shape.trim_offset,
+            &["trim offset", "trimoffset"],
+            time_ms,
+        )
+        .unwrap_or(0.0);
+        path = path.trim(start, end, offset);
+    }
+    if let Some(radius) = operator_number(
+        shape,
+        shape.round_radius,
+        &["round corner", "round radius", "roundness"],
+        time_ms,
+    )
+    .filter(|radius| *radius > 0.0)
+    {
         path = path.round_corners(radius, 8);
     }
-    if let Some(amount) = shape.offset_amount.filter(|amount| amount.abs() > 1e-9) {
+    if let Some(amount) = operator_number(
+        shape,
+        shape.offset_amount,
+        &["offset amount", "offset paths"],
+        time_ms,
+    )
+    .filter(|amount| amount.abs() > 1e-9)
+    {
         path = path.offset(amount);
     }
-    let copies = shape
-        .repeater_copies
+    if let Some(amount) = operator_number(shape, shape.pucker_amount, &["pucker", "bloat"], time_ms)
+        .filter(|amount| amount.abs() > 1e-9)
+    {
+        path = path.pucker_bloat(amount);
+    }
+    if let Some(angle) = operator_number(shape, shape.twist_angle, &["twist"], time_ms)
+        .filter(|angle| angle.abs() > 1e-9)
+    {
+        path = path.twist(angle);
+    }
+    if let Some(size) = operator_number(shape, shape.zigzag_size, &["zigzag", "zig zag"], time_ms)
+        .filter(|size| size.abs() > 1e-9)
+    {
+        let ridges = operator_number(
+            shape,
+            shape.zigzag_ridges,
+            &["zigzag ridges", "zig zag ridges", "ridges"],
+            time_ms,
+        )
+        .unwrap_or(4.0)
+        .round()
+        .max(1.0) as usize;
+        path = path.zigzag(size, ridges);
+    }
+    if let Some(amount) = operator_number(
+        shape,
+        shape.wiggle_amount,
+        &["wiggle amount", "wiggle"],
+        time_ms,
+    )
+    .filter(|amount| amount.abs() > 1e-9)
+    {
+        let frequency = operator_number(
+            shape,
+            shape.wiggle_frequency,
+            &["wiggle frequency", "frequency"],
+            time_ms,
+        )
+        .unwrap_or(2.0);
+        let seed = (time_ms * 1000.0).round().max(0.0) as u64;
+        path = path.wiggle(amount, frequency, seed);
+    }
+    let repeater_copies = operator_number(
+        shape,
+        shape.repeater_copies,
+        &["repeater copies", "copies"],
+        time_ms,
+    );
+    let copies = repeater_copies
         .filter(|copies| *copies > 1.0)
         .map(|copies| copies.round().clamp(1.0, 256.0) as u32)
         .unwrap_or(1);
     if copies > 1 {
-        let scale = shape.repeater_scale.unwrap_or(100.0) / 100.0;
+        let scale = operator_number(shape, shape.repeater_scale, &["repeater scale"], time_ms)
+            .unwrap_or(100.0)
+            / 100.0;
         let anchor = Vector2 {
             x: shape.group_anchor_x.unwrap_or(0.0),
             y: shape.group_anchor_y.unwrap_or(0.0),
         };
+        let offset_x = operator_number(
+            shape,
+            shape.repeater_offset_x,
+            &["repeater offset x", "repeater offset"],
+            time_ms,
+        )
+        .unwrap_or(0.0);
+        let offset_y = operator_number(
+            shape,
+            shape.repeater_offset_y,
+            &["repeater offset y"],
+            time_ms,
+        )
+        .unwrap_or(0.0);
+        let rotation = operator_number(
+            shape,
+            shape.repeater_rotation,
+            &["repeater rotation"],
+            time_ms,
+        )
+        .unwrap_or(0.0);
         path.repeat(
             copies,
             Vector2 {
-                x: shape.repeater_offset_x.unwrap_or(0.0),
-                y: shape.repeater_offset_y.unwrap_or(0.0),
+                x: offset_x,
+                y: offset_y,
             },
-            shape.repeater_rotation.unwrap_or(0.0),
+            rotation,
             scale,
             anchor,
         )
@@ -395,6 +538,12 @@ fn wire_shape(
 /// Convert all shape items of a layer into wire shapes in storyboard units
 /// (`scale` maps composition pixels to storyboard units).
 pub fn shape_wires(layer: &AeLayer, scale: f64) -> Result<Vec<Shape>, String> {
+    shape_wires_at(layer, scale, 0.0)
+}
+
+/// Convert all shape items of a layer at a composition time, sampling keyed
+/// operator parameters from `operators` JSON.
+pub fn shape_wires_at(layer: &AeLayer, scale: f64, time_ms: f64) -> Result<Vec<Shape>, String> {
     let mut out = Vec::new();
     for item in &layer.shapes {
         let group_opacity = item.group_opacity.unwrap_or(100.0).clamp(0.0, 100.0);
@@ -419,7 +568,7 @@ pub fn shape_wires(layer: &AeLayer, scale: f64) -> Result<Vec<Shape>, String> {
                 .compose(&Transform2d::scale(Vector2 { x: scale, y: scale }))
         };
         for (path, closed) in geometry_paths(item) {
-            for copy in apply_operators(item, path) {
+            for copy in apply_operators(item, path, time_ms) {
                 let transformed = copy.transform(&group_transform);
                 let points = transformed.flatten(16);
                 if points.len() < 2 {

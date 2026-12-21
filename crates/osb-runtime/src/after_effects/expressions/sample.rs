@@ -306,6 +306,466 @@ fn sample_times(start_ms: f64, end_ms: f64, options: &ExpressionOptions) -> Expr
     Ok(times)
 }
 
+fn json_number(value: &serde_json::Value) -> Option<f64> {
+    match value {
+        serde_json::Value::Number(number) => number.as_f64(),
+        serde_json::Value::Array(items) => items.first().and_then(json_number),
+        serde_json::Value::String(text) => text.trim().parse::<f64>().ok(),
+        _ => None,
+    }
+}
+
+fn sample_json_value(value: &serde_json::Value, time_ms: f64) -> serde_json::Value {
+    let serde_json::Value::Array(items) = value else {
+        return value.clone();
+    };
+    let keyed = !items.is_empty()
+        && items.iter().all(|item| {
+            item.as_object()
+                .is_some_and(|map| map.contains_key("time") && map.contains_key("value"))
+        });
+    if !keyed {
+        return value.clone();
+    }
+    let keys: Vec<(f64, &serde_json::Value)> = items
+        .iter()
+        .filter_map(|item| Some((item.get("time")?.as_f64()?, item.get("value")?)))
+        .collect();
+    if keys.is_empty() {
+        return serde_json::Value::Null;
+    }
+    if time_ms <= keys[0].0 {
+        return keys[0].1.clone();
+    }
+    if let Some(last) = keys.last().filter(|last| time_ms >= last.0) {
+        return last.1.clone();
+    }
+    for pair in keys.windows(2) {
+        if time_ms <= pair[1].0 {
+            let span = (pair[1].0 - pair[0].0).max(1e-9);
+            let t = ((time_ms - pair[0].0) / span).clamp(0.0, 1.0);
+            let a = json_number(pair[0].1);
+            let b = json_number(pair[1].1);
+            if let (Some(a), Some(b)) = (a, b) {
+                return serde_json::json!(a + (b - a) * t);
+            }
+            return if t < 0.5 {
+                pair[0].1.clone()
+            } else {
+                pair[1].1.clone()
+            };
+        }
+    }
+    keys.last()
+        .map(|last| last.1.clone())
+        .unwrap_or(serde_json::Value::Null)
+}
+
+fn json_to_value(value: &serde_json::Value) -> Value {
+    match value {
+        serde_json::Value::Null => Value::Null,
+        serde_json::Value::Bool(flag) => Value::Bool(*flag),
+        serde_json::Value::Number(number) => Value::Number(number.as_f64().unwrap_or(0.0)),
+        serde_json::Value::String(text) => Value::String(text.clone()),
+        serde_json::Value::Array(items) => Value::Array(items.iter().map(json_to_value).collect()),
+        serde_json::Value::Object(map) => Value::Object(
+            map.iter()
+                .map(|(key, value)| (key.clone(), json_to_value(value)))
+                .collect(),
+        ),
+    }
+}
+
+fn value_to_json(value: &Value) -> serde_json::Value {
+    match value.unboxed() {
+        Value::Undefined | Value::Null => serde_json::Value::Null,
+        Value::Bool(flag) => serde_json::json!(flag),
+        Value::Number(number) => serde_json::json!(number),
+        Value::String(text) => serde_json::json!(text),
+        Value::Array(items) => serde_json::Value::Array(items.iter().map(value_to_json).collect()),
+        Value::Object(map) => serde_json::Value::Object(
+            map.iter()
+                .filter(|(key, _)| key.as_str() != Value::BOXED_VALUE)
+                .map(|(key, value)| (key.clone(), value_to_json(value)))
+                .collect(),
+        ),
+    }
+}
+
+fn effect_param_lookup(
+    effect: &crate::after_effects::AeEffect,
+    expression: &AeExpression,
+) -> Option<(String, serde_json::Value)> {
+    let wanted = if !expression.property.is_empty() {
+        expression.property.as_str()
+    } else {
+        expression.match_name.as_deref().unwrap_or_default()
+    };
+    let compact = |text: &str| -> String {
+        text.chars()
+            .filter(|ch| !matches!(ch, ' ' | '_' | '-'))
+            .flat_map(char::to_lowercase)
+            .collect()
+    };
+    let wanted_compact = compact(wanted);
+    let matches = |name: &str| {
+        name.eq_ignore_ascii_case(wanted)
+            || compact(name) == wanted_compact
+            || expression
+                .match_name
+                .as_deref()
+                .is_some_and(|match_name| name.eq_ignore_ascii_case(match_name))
+    };
+    if let Some(map) = effect
+        .params
+        .as_ref()
+        .and_then(serde_json::Value::as_object)
+    {
+        if let Some((key, value)) = map.iter().find(|(key, _)| matches(key)) {
+            return Some((key.clone(), value.clone()));
+        }
+    }
+    if let Some(definitions) = effect
+        .param_definitions
+        .as_ref()
+        .and_then(serde_json::Value::as_array)
+    {
+        for definition in definitions {
+            let match_name = definition
+                .get("matchName")
+                .and_then(serde_json::Value::as_str);
+            let name = definition.get("name").and_then(serde_json::Value::as_str);
+            if match_name.is_some_and(matches) || name.is_some_and(matches) {
+                let key = match_name.or(name).unwrap_or(wanted).to_string();
+                let value = definition
+                    .get("value")
+                    .or_else(|| definition.get("default"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null);
+                return Some((key, value));
+            }
+        }
+    }
+    if let Some(map) = effect
+        .defaults
+        .as_ref()
+        .and_then(serde_json::Value::as_object)
+    {
+        if let Some((key, value)) = map.iter().find(|(key, _)| matches(key)) {
+            return Some((key.clone(), value.clone()));
+        }
+    }
+    (!wanted.is_empty()).then(|| (wanted.to_string(), serde_json::Value::Null))
+}
+
+fn path_json_from_value(value: &Value) -> Option<serde_json::Value> {
+    let json = value_to_json(value);
+    let object = json.as_object()?;
+    let closed = object
+        .get("closed")
+        .and_then(serde_json::Value::as_bool)
+        .unwrap_or(false);
+    let points = object
+        .get("vertices")
+        .or_else(|| object.get("points"))?
+        .as_array()?;
+    let mut vertices = Vec::new();
+    for point in points {
+        if let Some(array) = point.as_array() {
+            let x = array.first().and_then(json_number)?;
+            let y = array.get(1).and_then(json_number)?;
+            vertices.push(serde_json::json!({
+                "position": [x, y],
+                "inHandle": [x, y],
+                "outHandle": [x, y],
+            }));
+        } else if point.is_object() {
+            vertices.push(point.clone());
+        }
+    }
+    (!vertices.is_empty()).then(|| {
+        serde_json::json!({
+            "closed": closed,
+            "vertices": vertices,
+        })
+    })
+}
+
+#[allow(clippy::too_many_arguments)]
+fn bake_effect_expression(
+    original: &AeProject,
+    project: &mut AeProject,
+    session: &ExprSession<'_>,
+    options: &ExpressionOptions,
+    comp_idx: usize,
+    layer_idx: usize,
+    expression: &AeExpression,
+    diagnostics: &mut Vec<AeDiagnostic>,
+) {
+    let comp = &original.items[comp_idx];
+    let layer_info = &comp.layers[layer_idx];
+    let Some(effect_index) = layer_info
+        .effects
+        .iter()
+        .position(|effect| Some(effect.effect_index) == expression.effect_index)
+        .or_else(|| {
+            expression
+                .effect_index
+                .and_then(|index| index.checked_sub(1))
+                .map(|index| index as usize)
+                .filter(|index| *index < layer_info.effects.len())
+        })
+    else {
+        if options.error_policy == ExpressionErrorPolicy::Fallback {
+            diagnostics.push(diagnostic(
+                comp,
+                layer_info,
+                &expression.property,
+                "expression-unsupported",
+                "effect parameter expression references a missing effect",
+            ));
+        }
+        return;
+    };
+    let effect = &layer_info.effects[effect_index];
+    let Some((param_key, base_param)) = effect_param_lookup(effect, expression) else {
+        return;
+    };
+    if let Err(error) = session.parse(&expression.source) {
+        if options.error_policy == ExpressionErrorPolicy::Fallback {
+            diagnostics.push(diagnostic(
+                comp,
+                layer_info,
+                &expression.property,
+                &format!("expression-{}", error.kind()),
+                &error.to_string(),
+            ));
+        }
+        return;
+    }
+    let times = match sample_times(layer_info.start_time, layer_info.end_time, options) {
+        Ok(times) => times,
+        Err(error) => {
+            if options.error_policy == ExpressionErrorPolicy::Fallback {
+                diagnostics.push(diagnostic(
+                    comp,
+                    layer_info,
+                    &expression.property,
+                    "expression-budget",
+                    &error.to_string(),
+                ));
+            }
+            return;
+        }
+    };
+    let mut samples = Vec::with_capacity(times.len());
+    for time_ms in times {
+        let base_json = sample_json_value(&base_param, time_ms);
+        let ctx = ExprContext {
+            time_seconds: time_ms / 1000.0,
+            layer: layer_info.name.clone(),
+            comp: comp.name.clone(),
+            property: param_key.clone(),
+            axis: expression.axis.clone(),
+            value: json_to_value(&base_json),
+            seed: property_seed(&layer_info.name, &param_key, 0),
+        };
+        let result = session
+            .evaluate_source(&expression.source, &ctx, comp_idx, layer_idx)
+            .map(|value| value_to_json(&value));
+        match result {
+            Ok(value) => samples.push(serde_json::json!({
+                "time": time_ms,
+                "value": value,
+            })),
+            Err(error) => {
+                if options.error_policy == ExpressionErrorPolicy::Fallback {
+                    diagnostics.push(diagnostic(
+                        comp,
+                        layer_info,
+                        &expression.property,
+                        &format!("expression-{}", error.kind()),
+                        &error.to_string(),
+                    ));
+                }
+                return;
+            }
+        }
+    }
+    let sampled = serde_json::Value::Array(samples);
+    let effect = &mut project.items[comp_idx].layers[layer_idx].effects[effect_index];
+    if !effect
+        .params
+        .as_ref()
+        .is_some_and(serde_json::Value::is_object)
+    {
+        effect.params = Some(serde_json::Value::Object(serde_json::Map::new()));
+    }
+    if let Some(map) = effect
+        .params
+        .as_mut()
+        .and_then(serde_json::Value::as_object_mut)
+    {
+        map.insert(param_key.clone(), sampled.clone());
+    }
+    if let Some(definitions) = effect
+        .param_definitions
+        .as_mut()
+        .and_then(serde_json::Value::as_array_mut)
+    {
+        for definition in definitions {
+            let matches = definition
+                .get("matchName")
+                .and_then(serde_json::Value::as_str)
+                .is_some_and(|name| name == param_key)
+                || definition
+                    .get("name")
+                    .and_then(serde_json::Value::as_str)
+                    .is_some_and(|name| name.eq_ignore_ascii_case(&param_key));
+            if matches {
+                if let Some(object) = definition.as_object_mut() {
+                    object.insert("value".to_string(), sampled.clone());
+                    object.insert("animated".to_string(), serde_json::json!(true));
+                }
+            }
+        }
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn bake_path_expression(
+    original: &AeProject,
+    project: &mut AeProject,
+    session: &ExprSession<'_>,
+    options: &ExpressionOptions,
+    comp_idx: usize,
+    layer_idx: usize,
+    expression: &AeExpression,
+    diagnostics: &mut Vec<AeDiagnostic>,
+) -> bool {
+    let comp = &original.items[comp_idx];
+    let layer_info = &comp.layers[layer_idx];
+    let lower = expression.property.to_ascii_lowercase();
+    let match_lower = expression
+        .match_name
+        .as_deref()
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    if !(lower.contains("mask")
+        || lower.contains("path")
+        || lower.contains("shape")
+        || match_lower.contains("mask shape")
+        || match_lower.contains("vector shape"))
+    {
+        return false;
+    }
+    if !layer_info.masks.is_empty() && !lower.contains("shape") && !lower.contains("vector") {
+        // Mask path expression.
+    } else if layer_info.masks.is_empty()
+        && !layer_info
+            .shapes
+            .iter()
+            .any(|shape| matches!(shape.shape_type.as_str(), "path" | "operator"))
+    {
+        return false;
+    }
+    if let Err(error) = session.parse(&expression.source) {
+        if options.error_policy == ExpressionErrorPolicy::Fallback {
+            diagnostics.push(diagnostic(
+                comp,
+                layer_info,
+                &expression.property,
+                &format!("expression-{}", error.kind()),
+                &error.to_string(),
+            ));
+        }
+        return true;
+    }
+    let times = match sample_times(layer_info.start_time, layer_info.end_time, options) {
+        Ok(times) => times,
+        Err(error) => {
+            if options.error_policy == ExpressionErrorPolicy::Fallback {
+                diagnostics.push(diagnostic(
+                    comp,
+                    layer_info,
+                    &expression.property,
+                    "expression-budget",
+                    &error.to_string(),
+                ));
+            }
+            return true;
+        }
+    };
+    let mut samples: Vec<crate::after_effects::AeMaskPathKey> = Vec::new();
+    for time_ms in times {
+        let ctx = ExprContext {
+            time_seconds: time_ms / 1000.0,
+            layer: layer_info.name.clone(),
+            comp: comp.name.clone(),
+            property: expression.property.clone(),
+            axis: expression.axis.clone(),
+            value: Value::Null,
+            seed: property_seed(&layer_info.name, &expression.property, 0),
+        };
+        let result = session.evaluate_source(&expression.source, &ctx, comp_idx, layer_idx);
+        match result.ok().as_ref().and_then(path_json_from_value) {
+            Some(path) => samples.push(crate::after_effects::AeMaskPathKey {
+                time: time_ms,
+                value: Some(path),
+                easing: OsbEasing::None,
+                hold: false,
+            }),
+            None => {
+                if options.error_policy == ExpressionErrorPolicy::Fallback {
+                    diagnostics.push(diagnostic(
+                        comp,
+                        layer_info,
+                        &expression.property,
+                        "expression-type",
+                        "path expression did not return a path value",
+                    ));
+                }
+                return true;
+            }
+        }
+    }
+    let layer = &mut project.items[comp_idx].layers[layer_idx];
+    if let Some(mask) = layer.masks.first_mut() {
+        mask.path_keys = samples.clone();
+        if let Some(path) = mask.path_keys.first().and_then(|key| key.value.clone()) {
+            mask.path = Some(path);
+        }
+    } else if let Some(shape) = layer
+        .shapes
+        .iter_mut()
+        .find(|shape| matches!(shape.shape_type.as_str(), "path" | "operator"))
+    {
+        if let Some(path) = samples.first().and_then(|key| key.value.clone()) {
+            shape.vertices_json = Some(serde_json::to_string(&path).unwrap_or_default());
+            shape.shape_type = "path".to_string();
+        }
+        if samples.len() > 1 {
+            let animated: Vec<serde_json::Value> = samples
+                .iter()
+                .filter_map(|key| {
+                    Some(serde_json::json!({
+                        "time": key.time,
+                        "value": key.value.clone()?,
+                    }))
+                })
+                .collect();
+            let mut map = shape
+                .operators
+                .take()
+                .and_then(|value| value.as_object().cloned())
+                .unwrap_or_default();
+            map.insert("pathKeys".to_string(), serde_json::Value::Array(animated));
+            shape.operators = Some(serde_json::Value::Object(map));
+        }
+    }
+    true
+}
+
 /// Bake all enabled layer expressions into sampled channels.
 ///
 /// The project is cloned for cross-property queries so evaluation stays
@@ -335,17 +795,28 @@ pub fn bake_ae_expressions(
                 }
                 let mut mark_disabled = true;
                 if expression.effect_index.is_some() {
-                    if options.error_policy == ExpressionErrorPolicy::Fallback {
-                        let layer = &original.items[comp_idx].layers[layer_idx];
-                        diagnostics.push(diagnostic(
-                            &original.items[comp_idx],
-                            layer,
-                            &expression.property,
-                            "expression-unsupported",
-                            "effect parameter expressions are baked with effects",
-                        ));
-                    }
+                    bake_effect_expression(
+                        &original,
+                        project,
+                        &session,
+                        options,
+                        comp_idx,
+                        layer_idx,
+                        expression,
+                        &mut diagnostics,
+                    );
                     mark_disabled = true;
+                } else if bake_path_expression(
+                    &original,
+                    project,
+                    &session,
+                    options,
+                    comp_idx,
+                    layer_idx,
+                    expression,
+                    &mut diagnostics,
+                ) {
+                    // Path expressions populate mask path keys / shape paths.
                 } else {
                     let targets =
                         resolve_targets(&original.items[comp_idx].layers[layer_idx], expression);

@@ -11,6 +11,8 @@ use crate::storyboarding::{CommandType, CommandValue, OsbOrigin};
 
 struct MockRasterizer {
     pub calls: usize,
+    pub times: Vec<f64>,
+    pub effects: Vec<Vec<String>>,
     per_glyph: bool,
 }
 
@@ -18,6 +20,8 @@ impl Default for MockRasterizer {
     fn default() -> Self {
         MockRasterizer {
             calls: 0,
+            times: Vec::new(),
+            effects: Vec::new(),
             per_glyph: true,
         }
     }
@@ -29,6 +33,16 @@ impl AeRasterizer for MockRasterizer {
         request: &AeLayerRenderRequest<'_>,
     ) -> Result<AeLayerTexture, String> {
         self.calls += 1;
+        self.times.push(request.time_ms);
+        self.effects.push(
+            request
+                .layer
+                .effects
+                .iter()
+                .filter(|effect| effect.enabled)
+                .map(|effect| effect.match_name.clone())
+                .collect(),
+        );
         let mut image = RgbaImage::from_pixel(4, 4, Rgba([200, 100, 50, 255]));
         if request.layer.name == "matte" {
             image = RgbaImage::from_pixel(4, 4, Rgba([255, 255, 255, 128]));
@@ -58,11 +72,16 @@ impl AeRasterizer for MockRasterizer {
                     color: "#0000ff".to_string(),
                 },
             ];
-            return Ok(AeLayerTexture { image, glyphs });
+            return Ok(AeLayerTexture {
+                image,
+                glyphs,
+                warnings: Vec::new(),
+            });
         }
         Ok(AeLayerTexture {
             image,
             glyphs: Vec::new(),
+            warnings: Vec::new(),
         })
     }
 }
@@ -547,4 +566,311 @@ fn from_ae_project_with_returns_storyboard_and_report() {
     assert_eq!(report.textures.len(), 1);
     let layer = storyboard.layer(OsbLayer::Foreground);
     assert_eq!(layer.sprites().len(), 1);
+}
+
+#[test]
+fn auto_bakes_animated_effects_into_cpu_texture_animation_frames() {
+    let directory = temp_dir("auto-frames");
+    let mut shape = shape_layer(10, "blurred");
+    shape.effects_enabled = true;
+    shape.channels.push(static_channel("position", "x", 42.0));
+    shape.channels.push(static_channel("position", "y", 24.0));
+    shape.effects.push(crate::after_effects::AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Gaussian Blur 2".to_string(),
+        effect_type: "gaussian blur".to_string(),
+        params: Some(serde_json::json!({
+            "blurriness": [
+                { "time": 0.0, "value": 0.0 },
+                { "time": 1000.0, "value": 12.0 }
+            ]
+        })),
+        enabled: true,
+        ..Default::default()
+    });
+    let project = make_project("Main", vec![shape]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        animation_frame_rate: Some(10.0),
+        max_baked_frames: Some(4),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert_eq!(raster.times, vec![0.0, 250.0, 500.0, 750.0]);
+    assert_eq!(raster.effects[0], vec!["ADBE Gaussian Blur 2".to_string()]);
+    let baked = sprites(baked);
+    assert_eq!(baked.len(), 1);
+    let sprite = sprite_of(&baked[0]);
+    assert_eq!(
+        sprite.animation,
+        Some(crate::storyboarding::AnimationMeta {
+            frame_count: 4,
+            frame_delay: 250.0,
+            loop_type: crate::storyboarding::OsbLoopType::LoopOnce,
+        })
+    );
+    assert_eq!(report.animations.len(), 1);
+    assert_eq!(report.animations[0], sprite.texture_path);
+    assert_eq!(report.baked_frames, 4);
+    assert_eq!(report.textures.len(), 4);
+    assert!(report
+        .unsupported
+        .iter()
+        .any(|entry| entry.contains("frame-limit")));
+    assert!(!report
+        .unsupported
+        .iter()
+        .any(|entry| entry.contains("effect: `ADBE Gaussian Blur 2`")));
+    let stem = sprite.texture_path.trim_end_matches(".png");
+    assert!(directory
+        .join(format!("{}0.png", stem.rsplit('/').next().unwrap()))
+        .exists());
+    assert!(directory
+        .join(format!("{}3.png", stem.rsplit('/').next().unwrap()))
+        .exists());
+    // The synthetic sprite keeps the layer's transform state.
+    assert!((sprite.initial_position.x - 42.0).abs() < 1e-9);
+    assert!((sprite.initial_position.y - 24.0).abs() < 1e-9);
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
+fn auto_bakes_animated_masks_and_skips_adjustment_and_environment_layers() {
+    let directory = temp_dir("auto-mask");
+    let mut shape = shape_layer(10, "masked");
+    shape.masks.push(crate::after_effects::AeMask {
+        name: Some("Reveal".to_string()),
+        mode: "add".to_string(),
+        path_keys: vec![
+            crate::after_effects::AeMaskPathKey {
+                time: 0.0,
+                value: Some(serde_json::json!({
+                    "closed": true,
+                    "vertices": [
+                        { "position": [-20.0, -20.0] },
+                        { "position": [20.0, -20.0] },
+                        { "position": [20.0, 20.0] },
+                        { "position": [-20.0, 20.0] }
+                    ]
+                })),
+                ..Default::default()
+            },
+            crate::after_effects::AeMaskPathKey {
+                time: 500.0,
+                value: Some(serde_json::json!({
+                    "closed": true,
+                    "vertices": [
+                        { "position": [-5.0, -5.0] },
+                        { "position": [5.0, -5.0] },
+                        { "position": [5.0, 5.0] },
+                        { "position": [-5.0, 5.0] }
+                    ]
+                })),
+                ..Default::default()
+            },
+        ],
+        ..Default::default()
+    });
+    shape.end_time = 500.0;
+    let mut adjustment = layer(11, "Grade", AeLayerType::Adjustment);
+    adjustment.adjustment = true;
+    adjustment.effects_enabled = true;
+    adjustment.effects.push(crate::after_effects::AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Exposure2".to_string(),
+        effect_type: "exposure".to_string(),
+        params: Some(serde_json::json!({ "exposure": 1.0 })),
+        enabled: true,
+        ..Default::default()
+    });
+    let environment = layer(12, "Env", AeLayerType::Environment);
+    let project = make_project("Main", vec![adjustment, environment, shape]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        animation_frame_rate: Some(10.0),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert_eq!(raster.times, vec![0.0, 100.0, 200.0, 300.0, 400.0]);
+    let baked = sprites(baked);
+    assert_eq!(baked.len(), 1);
+    assert_eq!(baked[0].name, "masked");
+    assert!(sprite_of(&baked[0]).animation.is_some());
+    assert!(!report
+        .unsupported
+        .iter()
+        .any(|entry| entry.contains("adjustment") || entry.contains("masked")));
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
+fn applies_fine_grained_bake_filters_and_generate_filters() {
+    let directory = temp_dir("filters");
+    let mut keep = shape_layer(10, "Keep Box");
+    keep.effects_enabled = true;
+    keep.channels.push(AeChannel {
+        property: "position".to_string(),
+        axis: "x".to_string(),
+        keyframes: vec![
+            AeKeyframe {
+                time: 0.0,
+                value: 10.0,
+                ..Default::default()
+            },
+            AeKeyframe {
+                time: 1000.0,
+                value: 30.0,
+                ..Default::default()
+            },
+        ],
+    });
+    keep.channels.push(static_channel("position", "y", 20.0));
+    keep.channels.push(static_channel("rotation", "", 0.5));
+    keep.effects.push(crate::after_effects::AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Fill".to_string(),
+        effect_type: "fill".to_string(),
+        params: Some(serde_json::json!({ "color": "#ff0000" })),
+        enabled: true,
+        ..Default::default()
+    });
+    keep.effects.push(crate::after_effects::AeEffect {
+        effect_index: 2,
+        match_name: "ADBE Tint".to_string(),
+        effect_type: "tint".to_string(),
+        enabled: true,
+        ..Default::default()
+    });
+    let mut drop = shape_layer(11, "Drop Box");
+    drop.layer_type = AeLayerType::Text;
+    drop.text = Some(AeText {
+        input: "Drop".to_string(),
+        ..Default::default()
+    });
+    let hidden_comp = shape_layer(12, "Hidden Box");
+    let hidden_comp = make_project("Skipped", vec![hidden_comp]);
+    let mut project = make_project("Main", vec![keep, drop]);
+    project.items.extend(hidden_comp.items);
+    let filter = crate::import::AeBakeFilter {
+        compositions: vec!["Main*".to_string()],
+        include_layers: vec!["Keep*".to_string()],
+        include_layer_types: vec!["shape".to_string()],
+        include_effects: vec!["ADBE Fill".to_string()],
+        dimensions: vec!["x".to_string()],
+        ..Default::default()
+    };
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        bake_filter: Some(filter),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, _report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    let baked = sprites(baked);
+    assert_eq!(baked.len(), 1);
+    assert_eq!(baked[0].name, "Keep Box");
+    assert_eq!(raster.effects, vec![vec!["ADBE Fill".to_string()]]);
+    let sprite = sprite_of(&baked[0]);
+    assert!(sprite.commands().contains_key(&CommandType::MoveX));
+    assert!(!sprite.commands().contains_key(&CommandType::MoveY));
+    assert!(sprite.commands().contains_key(&CommandType::Rotate));
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
+fn normalizes_3d_primitives_and_puppet_pins_and_bakes_them() {
+    let mut primitive = layer(10, "Sphere", AeLayerType::ThreeD);
+    primitive.primitive = Some(crate::after_effects::AePrimitive3d {
+        kind: "sphere".to_string(),
+        size_x: 40.0,
+        size_y: 40.0,
+        size_z: 40.0,
+        segments: 12,
+        rings: 6,
+        color: Some("#33ccff".to_string()),
+        ..Default::default()
+    });
+    let mut puppet_layer = shape_layer(11, "Pinned");
+    puppet_layer.puppet = Some(crate::after_effects::AePuppet {
+        enabled: true,
+        pins: vec![crate::after_effects::AePuppetPin {
+            name: Some("head".to_string()),
+            position: vec![0.4, 0.3],
+            rest_position: Some(vec![0.5, 0.5]),
+            starch: 20.0,
+            bend: 15.0,
+            ..Default::default()
+        }],
+        mesh: None,
+    });
+    let project = make_project("Main", vec![primitive, puppet_layer]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(temp_dir("extras").to_string_lossy().to_string()),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    let baked = sprites(baked);
+    assert_eq!(baked.len(), 2);
+    assert!(report.unsupported.is_empty(), "{report:?}");
+    assert!(baked
+        .iter()
+        .all(|layer| matches!(layer.object, BakedObject::Sprite(_))));
+
+    // Live normalization infers primitives from ThreeD layers and Puppet from
+    // effect data with pins.
+    use crate::after_effects::{AeEffectRow, AeLayerRow, AeLiveSnapshot};
+    let snapshot = AeLiveSnapshot {
+        compositions: vec![crate::after_effects::AeCompositionRow {
+            id: 1,
+            name: "Main".to_string(),
+            width: 640,
+            height: 480,
+            ..Default::default()
+        }],
+        layers: vec![
+            AeLayerRow {
+                id: 1,
+                comp_id: 1,
+                name: "Cube".to_string(),
+                layer_type: AeLayerType::ThreeD,
+                visible: true,
+                ..Default::default()
+            },
+            AeLayerRow {
+                id: 2,
+                comp_id: 1,
+                name: "Puppet".to_string(),
+                layer_type: AeLayerType::Image,
+                visible: true,
+                ..Default::default()
+            },
+        ],
+        effects: vec![AeEffectRow {
+            id: 5,
+            layer_id: 2,
+            effect_index: 1,
+            match_name: "ADBE FreePin3".to_string(),
+            effect_type: "puppet".to_string(),
+            arbitrary_json: Some(
+                serde_json::json!({
+                    "kind": "puppet",
+                    "pins": [
+                        { "name": "tail", "position": [0.2, 0.8], "restPosition": [0.5, 0.5], "starch": 10.0, "bend": 5.0 }
+                    ]
+                })
+                .to_string(),
+            ),
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+    let normalized = crate::after_effects::AeProject::from_live(&snapshot, &Default::default());
+    let layers = &normalized.items[0].layers;
+    assert_eq!(layers[0].primitive.as_ref().unwrap().kind, "cube");
+    let puppet = layers[1].puppet.as_ref().expect("puppet");
+    assert_eq!(puppet.pins.len(), 1);
+    assert_eq!(puppet.pins[0].name.as_deref(), Some("tail"));
 }

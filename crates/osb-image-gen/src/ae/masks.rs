@@ -63,16 +63,9 @@ fn path_from_object(value: &serde_json::Value) -> Option<(BezierPath, bool)> {
     None
 }
 
-/// Parse the path JSON of a mask (object, array of path objects or point list).
-pub fn mask_paths(mask: &AeMask) -> Vec<(BezierPath, bool)> {
-    let value = mask
-        .path
-        .clone()
-        .or_else(|| mask.path_keys.first().and_then(|key| key.value.clone()));
-    let Some(value) = value else {
-        return Vec::new();
-    };
-    match &value {
+/// Parse a path JSON value (object, array of path objects or point list).
+fn parse_mask_value(value: &serde_json::Value) -> Vec<(BezierPath, bool)> {
+    match value {
         serde_json::Value::Array(items) => {
             let mut out: Vec<(BezierPath, bool)> =
                 items.iter().filter_map(path_from_object).collect();
@@ -93,8 +86,97 @@ pub fn mask_paths(mask: &AeMask) -> Vec<(BezierPath, bool)> {
             }
             out
         }
-        _ => path_from_object(&value).into_iter().collect(),
+        _ => path_from_object(value).into_iter().collect(),
     }
+}
+
+fn lerp_vec2(a: Vector2, b: Vector2, t: f64) -> Vector2 {
+    Vector2 {
+        x: a.x + (b.x - a.x) * t,
+        y: a.y + (b.y - a.y) * t,
+    }
+}
+
+fn interpolate_paths(
+    a: &[(BezierPath, bool)],
+    b: &[(BezierPath, bool)],
+    t: f64,
+) -> Vec<(BezierPath, bool)> {
+    if a.len() != b.len() {
+        return if t < 0.5 { a.to_vec() } else { b.to_vec() };
+    }
+    a.iter()
+        .zip(b)
+        .map(|((path_a, closed_a), (path_b, closed_b))| {
+            if path_a.vertices.len() != path_b.vertices.len() {
+                return (
+                    if t < 0.5 {
+                        path_a.clone()
+                    } else {
+                        path_b.clone()
+                    },
+                    if t < 0.5 { *closed_a } else { *closed_b },
+                );
+            }
+            let vertices = path_a
+                .vertices
+                .iter()
+                .zip(&path_b.vertices)
+                .map(|(va, vb)| PathVertex {
+                    position: lerp_vec2(va.position, vb.position, t),
+                    in_handle: lerp_vec2(va.in_handle, vb.in_handle, t),
+                    out_handle: lerp_vec2(va.out_handle, vb.out_handle, t),
+                })
+                .collect();
+            (BezierPath::new(vertices, *closed_a), *closed_a)
+        })
+        .collect()
+}
+
+/// Sample a mask's path at `time_ms`, interpolating animated `path_keys` when
+/// their values are present.
+pub fn mask_paths_at(mask: &AeMask, time_ms: f64) -> Vec<(BezierPath, bool)> {
+    let mut keys: Vec<(f64, Vec<(BezierPath, bool)>)> = mask
+        .path_keys
+        .iter()
+        .filter_map(|key| {
+            let value = key.value.as_ref()?;
+            let paths = parse_mask_value(value);
+            (!paths.is_empty()).then_some((key.time, paths))
+        })
+        .collect();
+    keys.sort_by(|a, b| a.0.total_cmp(&b.0));
+    if keys.len() >= 2 {
+        let first = &keys[0];
+        if time_ms <= first.0 {
+            return first.1.clone();
+        }
+        let last = &keys[keys.len() - 1];
+        if time_ms >= last.0 {
+            return last.1.clone();
+        }
+        for pair in keys.windows(2) {
+            if time_ms <= pair[1].0 {
+                let span = (pair[1].0 - pair[0].0).max(1e-9);
+                let t = ((time_ms - pair[0].0) / span).clamp(0.0, 1.0);
+                return interpolate_paths(&pair[0].1, &pair[1].1, t);
+            }
+        }
+        return last.1.clone();
+    }
+    if let Some((_, paths)) = keys.first() {
+        return paths.clone();
+    }
+    let value = mask
+        .path
+        .clone()
+        .or_else(|| mask.path_keys.first().and_then(|key| key.value.clone()));
+    value.as_ref().map(parse_mask_value).unwrap_or_default()
+}
+
+/// Parse the path JSON of a mask (object, array of path objects or point list).
+pub fn mask_paths(mask: &AeMask) -> Vec<(BezierPath, bool)> {
+    mask_paths_at(mask, 0.0)
 }
 
 /// The maximum extent of any mask path relative to the layer origin.
@@ -127,8 +209,9 @@ fn mask_image(
     width: u32,
     height: u32,
     scale: f64,
+    time_ms: f64,
 ) -> Result<Option<RgbaImage>, String> {
-    let paths = mask_paths(mask);
+    let paths = mask_paths_at(mask, time_ms);
     if paths.is_empty() {
         return Ok(None);
     }
@@ -195,13 +278,23 @@ fn mask_image(
 /// Apply a layer's masks to a rendered layer image. Mask coordinates are in
 /// composition pixels, scaled by `scale` around the layer's centered origin.
 pub fn apply_masks(image: &mut RgbaImage, layer: &AeLayer, scale: f64) -> Result<(), String> {
+    apply_masks_at(image, layer, scale, 0.0)
+}
+
+/// Apply masks at a composition time, interpolating animated mask paths.
+pub fn apply_masks_at(
+    image: &mut RgbaImage,
+    layer: &AeLayer,
+    scale: f64,
+    time_ms: f64,
+) -> Result<(), String> {
     if layer.masks.is_empty() {
         return Ok(());
     }
     let (width, height) = image.dimensions();
     let mut total: Option<Vec<f32>> = None;
     for mask in &layer.masks {
-        let Some(mask_polygon) = mask_image(mask, width, height, scale)? else {
+        let Some(mask_polygon) = mask_image(mask, width, height, scale, time_ms)? else {
             continue;
         };
         // Apply feather/expansion/inversion/opacity to an opaque white image so

@@ -188,6 +188,7 @@ pub(super) fn text_animator_weights(
     comp: &AeItem,
     options: &AeStoryboardOptions,
     report: &mut AeBakeReport,
+    time_ms: f64,
 ) -> Vec<Vec<f64>> {
     let Some(text) = layer.text.as_ref() else {
         return Vec::new();
@@ -213,7 +214,7 @@ pub(super) fn text_animator_weights(
             for index in 1..=total {
                 match crate::after_effects::expressions::evaluate_selector_expression(
                     source,
-                    0.0,
+                    time_ms,
                     &layer.name,
                     &comp.name,
                     index,

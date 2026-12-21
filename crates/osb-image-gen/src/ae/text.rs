@@ -7,7 +7,6 @@ use osb_api::{
 };
 
 use super::extras::apply_layer_styles;
-use super::masks::apply_masks;
 use super::{AeGlyphImage, AeLayerImage, AeRenderSettings};
 use crate::animator::{glyph_animator_states, AnimatorProperties, TextAnimatorSpec};
 use crate::selector::{
@@ -194,7 +193,53 @@ fn selector_based_on(text: &str) -> SelectorBasedOn {
     }
 }
 
-fn selector_of(selector: &AeTextSelector) -> RangeSelector {
+fn selector_at(selector: &AeTextSelector, time_ms: f64) -> AeTextSelector {
+    let mut sampled = selector.clone();
+    let Some(map) = selector
+        .properties
+        .as_ref()
+        .and_then(serde_json::Value::as_object)
+    else {
+        return sampled;
+    };
+    let value = |hints: &[&str]| -> Option<f64> {
+        for (key, raw) in map {
+            let lower = key.to_ascii_lowercase();
+            if hints.iter().any(|hint| lower.contains(hint)) {
+                let value = super::effects::sample_param(raw, time_ms);
+                if let Some(number) = super::effects::number_of(&value) {
+                    return Some(number);
+                }
+            }
+        }
+        None
+    };
+    if let Some(v) = value(&["selector start"]) {
+        sampled.start = v;
+    }
+    if let Some(v) = value(&["selector end"]) {
+        sampled.end = v;
+    }
+    if let Some(v) = value(&["selector offset"]) {
+        sampled.offset = v;
+    }
+    if let Some(v) = value(&["selector amount"]) {
+        sampled.amount = v;
+    }
+    if let Some(v) = value(&["smoothness"]) {
+        sampled.smoothness = v;
+    }
+    if let Some(v) = value(&["ease high"]) {
+        sampled.ease_high = v;
+    }
+    if let Some(v) = value(&["ease low"]) {
+        sampled.ease_low = v;
+    }
+    sampled
+}
+
+fn selector_of(selector: &AeTextSelector, time_ms: f64) -> RangeSelector {
+    let selector = selector_at(selector, time_ms);
     RangeSelector {
         units: selector_units(&selector.units),
         mode: selector_mode(&selector.mode),
@@ -212,11 +257,25 @@ fn selector_of(selector: &AeTextSelector) -> RangeSelector {
     }
 }
 
+fn sample_property_map(
+    properties: Option<&serde_json::Value>,
+    time_ms: f64,
+) -> Option<serde_json::Value> {
+    let map = properties?.as_object()?;
+    let sampled: serde_json::Map<String, serde_json::Value> = map
+        .iter()
+        .map(|(key, value)| (key.clone(), super::effects::sample_param(value, time_ms)))
+        .collect();
+    Some(serde_json::Value::Object(sampled))
+}
+
 fn scaled_animator_properties(
     properties: Option<&serde_json::Value>,
     scale: f64,
+    time_ms: f64,
 ) -> AnimatorProperties {
-    let mut properties = AnimatorProperties::from_ae_map(properties);
+    let sampled = sample_property_map(properties, time_ms);
+    let mut properties = AnimatorProperties::from_ae_map(sampled.as_ref());
     properties.position.x *= scale;
     properties.position.y *= scale;
     properties.anchor.x *= scale;
@@ -244,8 +303,16 @@ fn animator_specs(
                 .filter(|weights| !weights.is_empty())
                 .cloned();
             TextAnimatorSpec {
-                properties: scaled_animator_properties(animator.properties.as_ref(), scale),
-                selectors: animator.selectors.iter().map(selector_of).collect(),
+                properties: scaled_animator_properties(
+                    animator.properties.as_ref(),
+                    scale,
+                    settings.time_ms,
+                ),
+                selectors: animator
+                    .selectors
+                    .iter()
+                    .map(|selector| selector_of(selector, settings.time_ms))
+                    .collect(),
                 expression_weights,
             }
         })
@@ -332,14 +399,14 @@ pub fn render_text_layer(
             return Ok(AeLayerImage {
                 image: image::RgbaImage::from_pixel(1, 1, image::Rgba([0, 0, 0, 0])),
                 glyphs,
+                warnings: Vec::new(),
             });
         }
     }
-    let (mut image, _metrics) = crate::text::render_centered(&input, &style)?;
-    apply_masks(&mut image, layer, scale)?;
-    apply_layer_styles(&mut image, layer, scale);
+    let (image, _metrics) = crate::text::render_centered(&input, &style)?;
     Ok(AeLayerImage {
         image,
         glyphs: Vec::new(),
+        warnings: Vec::new(),
     })
 }

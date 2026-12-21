@@ -93,8 +93,29 @@ pub(super) fn bake_ae(
     osb_runtime::after_effects::AeProject,
     osb_api::import_plan::AeStoryboardOptions,
 ) {
-    let options = options.unwrap_or_default();
+    let mut options = options.unwrap_or_default();
     let mut project = project;
+    if let Some(generate) = generate {
+        let mut merge = |filter: &osb_api::GenerateFilter, include: bool| {
+            if filter.names.is_empty() && filter.layers.is_empty() {
+                return;
+            }
+            let target = options.bake_filter.get_or_insert_with(Default::default);
+            let (layers, osb_layers) = if include {
+                (&mut target.include_layers, &mut target.include_osb_layers)
+            } else {
+                (&mut target.exclude_layers, &mut target.exclude_osb_layers)
+            };
+            layers.extend(filter.names.iter().cloned());
+            osb_layers.extend(filter.layers.iter().cloned());
+        };
+        if let Some(filter) = &generate.include {
+            merge(filter, true);
+        }
+        if let Some(filter) = &generate.exclude {
+            merge(filter, false);
+        }
+    }
     let expression_options = options.expression_options();
     if let Some(generate) = generate {
         let context =

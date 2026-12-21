@@ -1,6 +1,6 @@
 use osb_api::after_effects::{
-    AeItem, AeLayer, AeLayerStyle, AeLayerType, AeMask, AeShape, AeText, AeTextAnimator,
-    AeTextSelector,
+    AeEffect, AeItem, AeLayer, AeLayerStyle, AeLayerType, AeMask, AePrimitive3d, AeShape, AeText,
+    AeTextAnimator, AeTextSelector,
 };
 
 use super::*;
@@ -117,6 +117,7 @@ fn renders_whole_and_per_glyph_text_with_animators() {
         &layer,
         &comp,
         &AeRenderSettings {
+            time_ms: 0.0,
             per_glyph_text: true,
             supersample: 1,
             animator_expression_weights: &[],
@@ -135,4 +136,182 @@ fn renders_whole_and_per_glyph_text_with_animators() {
         .any(|pixel| pixel[3] > 100 && pixel[0] > 200 && pixel[1] > 200 && pixel[2] > 200));
     assert!(second.center.x > first.center.x);
     assert!(second.opacity < first.opacity + 1e-9);
+}
+
+#[test]
+fn applies_cpu_effects_adjustments_and_puppet() {
+    let comp = AeItem {
+        width: 640,
+        height: 480,
+        ..AeItem::default()
+    };
+    let mut layer = AeLayer {
+        layer_type: AeLayerType::Shape,
+        effects_enabled: true,
+        shapes: vec![rect_shape("#ff0000")],
+        ..AeLayer::default()
+    };
+    layer.effects.push(AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Invert".to_string(),
+        effect_type: "invert".to_string(),
+        params: Some(serde_json::json!({ "blend": 100.0 })),
+        enabled: true,
+        ..Default::default()
+    });
+    let rendered = render_layer(&layer, &comp, &AeRenderSettings::default()).unwrap();
+    let (width, height) = rendered.image.dimensions();
+    let center = rendered.image.get_pixel(width / 2, height / 2);
+    assert!(center[0] < 40, "{center:?}");
+    assert!(center[1] > 200 && center[2] > 200, "{center:?}");
+    assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+
+    // An adjustment layer above the shape applies its effect to the shape.
+    let mut adjustment = AeLayer {
+        id: 2,
+        index: 1,
+        layer_type: AeLayerType::Adjustment,
+        adjustment: true,
+        effects_enabled: true,
+        visible: true,
+        ..AeLayer::default()
+    };
+    adjustment.effects.push(AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Invert".to_string(),
+        effect_type: "invert".to_string(),
+        params: Some(serde_json::json!({ "blend": 100.0 })),
+        enabled: true,
+        ..Default::default()
+    });
+    let mut adjusted_layer = layer.clone();
+    adjusted_layer.index = 2;
+    adjusted_layer.effects.clear();
+    let mut adjusted_comp = comp.clone();
+    adjusted_comp.layers = vec![adjustment.clone(), adjusted_layer.clone()];
+    let adjusted = render_layer(
+        &adjusted_layer,
+        &adjusted_comp,
+        &AeRenderSettings::default(),
+    )
+    .unwrap();
+    let (width, height) = adjusted.image.dimensions();
+    let center = adjusted.image.get_pixel(width / 2, height / 2);
+    assert!(
+        center[0] < 40 && center[1] > 200 && center[2] > 200,
+        "adjustment should invert red: {center:?}"
+    );
+
+    // Puppet pins displace content without needing a renderer.
+    let mut puppet = AeLayer {
+        layer_type: AeLayerType::Shape,
+        shapes: vec![rect_shape("#00ff00")],
+        ..AeLayer::default()
+    };
+    puppet.puppet = Some(osb_api::after_effects::AePuppet {
+        enabled: true,
+        pins: vec![osb_api::after_effects::AePuppetPin {
+            name: Some("pin".to_string()),
+            position: vec![0.25, 0.25],
+            rest_position: Some(vec![0.5, 0.5]),
+            starch: 10.0,
+            bend: 25.0,
+            ..Default::default()
+        }],
+        mesh: None,
+    });
+    let deformed = render_layer(&puppet, &comp, &AeRenderSettings::default()).unwrap();
+    assert!(deformed
+        .image
+        .pixels()
+        .any(|pixel| pixel[3] > 200 && pixel[1] > 180));
+}
+
+#[test]
+fn renders_parametric_3d_primitives_and_animated_masks() {
+    let comp = AeItem {
+        width: 640,
+        height: 480,
+        ..AeItem::default()
+    };
+    for kind in ["cube", "sphere", "plane", "torus", "cone", "cylinder"] {
+        let layer = AeLayer {
+            layer_type: AeLayerType::ThreeD,
+            primitive: Some(AePrimitive3d {
+                kind: kind.to_string(),
+                size_x: 60.0,
+                size_y: 60.0,
+                size_z: 60.0,
+                segments: 12,
+                rings: 8,
+                color: Some("#33ccff".to_string()),
+                rotation_x: 20.0,
+                rotation_y: 35.0,
+                ..Default::default()
+            }),
+            ..AeLayer::default()
+        };
+        let rendered = render_layer(&layer, &comp, &AeRenderSettings::default()).unwrap();
+        assert!(
+            rendered
+                .image
+                .pixels()
+                .any(|pixel| pixel[3] > 200 && pixel[2] > 100),
+            "{kind} did not render"
+        );
+    }
+    let mask = AeMask {
+        name: Some("Animated".to_string()),
+        mode: "add".to_string(),
+        opacity: 100.0,
+        path_keys: vec![
+            osb_api::after_effects::AeMaskPathKey {
+                time: 0.0,
+                value: Some(serde_json::json!({
+                    "closed": true,
+                    "vertices": [
+                        { "position": [-100.0, -100.0] },
+                        { "position": [100.0, -100.0] },
+                        { "position": [100.0, 100.0] },
+                        { "position": [-100.0, 100.0] }
+                    ]
+                })),
+                ..Default::default()
+            },
+            osb_api::after_effects::AeMaskPathKey {
+                time: 100.0,
+                value: Some(serde_json::json!({
+                    "closed": true,
+                    "vertices": [
+                        { "position": [-1.0, -1.0] },
+                        { "position": [1.0, -1.0] },
+                        { "position": [1.0, 1.0] },
+                        { "position": [-1.0, 1.0] }
+                    ]
+                })),
+                ..Default::default()
+            },
+        ],
+        ..Default::default()
+    };
+    let mut layer = AeLayer {
+        layer_type: AeLayerType::Shape,
+        shapes: vec![rect_shape("#ffffff")],
+        masks: vec![mask],
+        ..Default::default()
+    };
+    layer.shapes[0].shape_size_x = Some(160.0);
+    layer.shapes[0].shape_size_y = Some(160.0);
+    let start = render_layer(&layer, &comp, &AeRenderSettings::default()).unwrap();
+    let end = render_layer(
+        &layer,
+        &comp,
+        &AeRenderSettings {
+            time_ms: 100.0,
+            ..AeRenderSettings::default()
+        },
+    )
+    .unwrap();
+    let opaque = |image: &image::RgbaImage| image.pixels().filter(|pixel| pixel[3] > 128).count();
+    assert!(opaque(&start.image) > opaque(&end.image));
 }

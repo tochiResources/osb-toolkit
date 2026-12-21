@@ -422,6 +422,50 @@ fn effect_type_of(match_name: &str) -> String {
     }
 }
 
+fn key_value_json(kind: typed::ParamKind, values: &[f64]) -> serde_json::Value {
+    match kind {
+        typed::ParamKind::Color => rgba_hex(values)
+            .map(serde_json::Value::String)
+            .unwrap_or(serde_json::Value::Null),
+        typed::ParamKind::Checkbox
+        | typed::ParamKind::Popup
+        | typed::ParamKind::IntSlider
+        | typed::ParamKind::FloatSlider
+        | typed::ParamKind::FixedSlider
+        | typed::ParamKind::Angle => values
+            .first()
+            .map(|value| serde_json::json!(value))
+            .unwrap_or(serde_json::Value::Null),
+        _ if values.len() == 1 => serde_json::json!(values[0]),
+        _ => serde_json::json!(values),
+    }
+}
+
+fn param_params_json(param: &typed::EffectParam<'_, '_>) -> Option<serde_json::Value> {
+    let property = param.stored()?;
+    if let Some(keys) = property.keys() {
+        let scale = property.time_scale().unwrap_or(0);
+        let keyframes: Vec<serde_json::Value> = keys
+            .keyframes()
+            .filter_map(|key| {
+                let time = key.seconds(scale)? * 1000.0;
+                let values = key.value()?;
+                Some(serde_json::json!({
+                    "time": time,
+                    "value": key_value_json(param.kind, &values),
+                }))
+            })
+            .collect();
+        if !keyframes.is_empty() {
+            return Some(serde_json::Value::Array(keyframes));
+        }
+    }
+    if let Some(recorded) = param.recorded_value().or_else(|| param.value()) {
+        return Some(param_value_json(recorded));
+    }
+    None
+}
+
 fn effects_of(view: &typed::Project<'_, '_>, layer: &typed::Layer<'_, '_>) -> Vec<AeEffect> {
     layer
         .effects()
@@ -430,6 +474,7 @@ fn effects_of(view: &typed::Project<'_, '_>, layer: &typed::Layer<'_, '_>) -> Ve
         .map(|(index, effect)| {
             let params = view.effect_params(&effect);
             let mut defaults = serde_json::Map::new();
+            let mut param_values = serde_json::Map::new();
             let mut definitions = Vec::new();
             let mut arbitrary = None;
             let mut curves = None;
@@ -440,6 +485,9 @@ fn effects_of(view: &typed::Project<'_, '_>, layer: &typed::Layer<'_, '_>) -> Ve
             for param in &params {
                 let default = param.pard_default();
                 let value = param.value();
+                if let Some(sampled) = param_params_json(param) {
+                    param_values.insert(param.match_name.clone(), sampled);
+                }
                 definitions.push(serde_json::json!({
                     "index": param.index,
                     "matchName": param.match_name,
@@ -511,7 +559,8 @@ fn effects_of(view: &typed::Project<'_, '_>, layer: &typed::Layer<'_, '_>) -> Ve
                 hue_saturation,
                 mesh_warp,
                 expressions,
-                params: None,
+                params: (!param_values.is_empty())
+                    .then_some(serde_json::Value::Object(param_values)),
             }
         })
         .collect()

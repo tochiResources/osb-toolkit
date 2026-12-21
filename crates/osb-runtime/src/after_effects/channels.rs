@@ -115,6 +115,7 @@ pub(super) fn static_layer(
         3 => AeLayerType::Text,
         4 => AeLayerType::Shape,
         5 | 7 => AeLayerType::ThreeD,
+        6 => AeLayerType::Environment,
         _ if layer.adjustment_layer_enabled => AeLayerType::Adjustment,
         _ => match source {
             None => AeLayerType::NullLayer,
